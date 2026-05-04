@@ -1,21 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
-  m_Name: TallNut
-  m_EditorClassIdentifier: 
-  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  plantName: "\u9AD8\u575A\u679C"
-  icon: {fileID: 21300000, guid: 491b2a6db8b73c242bb30f7758aaebb9, type: 3}
-  plant: {fileID: 4403649091270803263, guid: 46baf19e8c01f54439f51a4b3e0bba2b, type: 3}
-  cost: 125
-  cooldown: 30
+version https://git-lfs.github.com/spec/v1
+oid sha256:7143535f4a27c45291df7d6a2a95bb15c69967e4399db40974aa818f62e145d1
+size 740

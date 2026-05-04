@@ -1,24 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
-  m_Name: SnorkleZombie
-  m_EditorClassIdentifier: 
-  type: 1
-  groundSprite: {fileID: 21300000, guid: 507a3817ac4975147b2689589f69f510, type: 3}
-  image: {fileID: 21300000, guid: 03a13adf516e1834c9451fad14f5e1c5, type: 3}
-  cost: 125
-  prefab: {fileID: 2419309811825591371, guid: 8aef74c63e5c8f74086035479a404de1, type: 3}
-  prefabName: "\u6F5C\u6C34\u50F5\u5C38"
-  objDescription: "\u5927\u90E8\u5206\u65F6\u95F4\u6F5C\u5728\u6C34\u4E2D\uFF0C\u53EA\u5728\u653B\u51FB\u690D\u7269\u65F6\u6D6E\u51FA\u6C34\u9762\u3002\u4F1A\u88AB\u7F20\u7ED5\u6C34\u8349\u62C9\u4E0B\u6C34\u3002"
-  objectData: "\u6218\u529B\u503C\uFF1A3\n\u51FA\u602A\u6743\u91CD\uFF1A1750"
-  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u901F\u5EA6\u63D0\u534740%\n\u8001\u5175\u7EA7\uFF1A\u65E0\n\u7CBE\u82F1\u7EA7\uFF1A\u65E0"
-  objectPopCapQuote: "\u50F5\u5C38\u4EEC\u4E0D\u7528\u547C\u5438\uFF0C\u4ED6\u4EEC\u53C8\u4E0D\u9700\u8981\u7A7A\u6C14\u3002\u90A3\u4E48\uFF0C\u4E3A\u4EC0\u4E48\u6F5C\u6C34\u50F5\u5C38\u8FD8\u54AC\u7740\u4E00\u4E2A\u901A\u6C14\u7BA1\uFF1F\u7B54\u6848\uFF1A\u540C\u884C\u538B\u529B\u3002"
+version https://git-lfs.github.com/spec/v1
+oid sha256:c3225bbe1e5b1a65678a9b400ee87dd76765198b0ea86055bf87cff413967fcc
+size 1470

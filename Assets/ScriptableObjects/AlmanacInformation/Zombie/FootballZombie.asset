@@ -1,24 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
-  m_Name: FootballZombie
-  m_EditorClassIdentifier: 
-  type: 1
-  groundSprite: {fileID: 21300000, guid: 507a3817ac4975147b2689589f69f510, type: 3}
-  image: {fileID: 21300000, guid: 88a1f54e43399ae4698e6d845bd1d83a, type: 3}
-  cost: 125
-  prefab: {fileID: 4246996252137700284, guid: 3b19c36f92ddc66438786727191fc2c3, type: 3}
-  prefabName: "\u6A44\u6984\u7403\u50F5\u5C38"
-  objDescription: "\u79FB\u52A8\u901F\u5EA6\u6781\u5FEB\uFF0C\u751F\u547D\u503C\u975E\u5E38\u9AD8\u3002"
-  objectData: "\u6218\u529B\u503C\uFF1A7\n\u51FA\u602A\u6743\u91CD\uFF1A1000"
-  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u901F\u5EA6\u63D0\u534740%\n\u8001\u5175\u7EA7\uFF1A\u65E0\n\u7CBE\u82F1\u7EA7\uFF1A\u79D2\u6740\u7B2C\u4E00\u4E2A\u653B\u51FB\u7684\u690D\u7269\u3002"
-  objectPopCapQuote: "\u6A44\u6984\u7403\u50F5\u5C38\u5728\u573A\u4E0A\u6709\u767E\u5206\u4E4B\u4E8C\u767E\u7684\u529B\u6C14\uFF0C\u4ED6\u540C\u65F6\u8D1F\u8D23\u8FDB\u653B\u548C\u9632\u5B88\u2014\u2014\u867D\u7136\u4ED6\u81EA\u5DF1\u5E76\u4E0D\u77E5\u9053\u6A44\u6984\u7403\u662F\u4E2A\u4EC0\u4E48\u4E1C\u897F\u3002"
+version https://git-lfs.github.com/spec/v1
+oid sha256:d4d544fce3488b9ce273b5fc0eb3dc6caf2bb07e5494d0e139c77fd50bd074f9
+size 1459

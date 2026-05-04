@@ -1,21 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
-  m_Name: HypnoShroom
-  m_EditorClassIdentifier: 
-  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  plantName: "\u9B45\u60D1\u83C7"
-  icon: {fileID: 21300000, guid: c41ba84e1bc030f4cb92a8abe40b98db, type: 3}
-  plant: {fileID: 8949408356700414387, guid: 42e0cee14930d804a97dfff90e5e75e1, type: 3}
-  cost: 75
-  cooldown: 30
+version https://git-lfs.github.com/spec/v1
+oid sha256:45d7968d98c49e79fcdcd0334aa41841612c0666121ca391ca68ddbc62328ab2
+size 743

@@ -1,21 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
-  m_Name: TorchWood
-  m_EditorClassIdentifier: 
-  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  plantName: "\u706B\u70AC\u6811\u6869"
-  icon: {fileID: 21300000, guid: 3d09775b76c521d429289d853b8af87c, type: 3}
-  plant: {fileID: 7683714184446978197, guid: df089ec2c2c4cd24ca4f9e31c4df18c2, type: 3}
-  cost: 175
-  cooldown: 7.5
+version https://git-lfs.github.com/spec/v1
+oid sha256:ddb76a7ef85d3764131a323d6e9578748b2e09e0fd6bbe57ddddbb2151def634
+size 749

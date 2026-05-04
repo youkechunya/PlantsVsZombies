@@ -1,24 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
-  m_Name: FumeShroom
-  m_EditorClassIdentifier: 
-  type: 0
-  groundSprite: {fileID: 21300000, guid: 8b16247b2db9e08479a5db995be74ebb, type: 3}
-  image: {fileID: 21300000, guid: 31873401677a5954487e1121fc764cd0, type: 3}
-  cost: 75
-  prefab: {fileID: 4531558240449625106, guid: addd1724cebe0474592e4bef43f22d70, type: 3}
-  prefabName: "\u5927\u55B7\u83C7"
-  objDescription: "\u5927\u55B7\u83C7\u55B7\u51FA\u7684\u70DF\u96FE\u53EF\u4EE5\u7A7F\u900F\u50F5\u5C38\u7684\u9632\u62A4\u88C5\u5907\uFF08\u5982\u68AF\u5B50\u3001\u62A5\u7EB8\uFF09\uFF0C\u4E14\u80FD\u653B\u51FB\u76F4\u7EBF\u4E0A\u7684\u591A\u4E2A\u50F5\u5C38\u3002"
-  objectData: "\u82B1\u8D39\uFF1A75\n\u51B7\u5374\uFF1A7.5\u79D2\n"
-  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u653B\u901F\u63D0\u534740%\n\u8001\u5175\u7EA7\uFF1A\u653B\u51FB\u8303\u56F4\u63D0\u5347\u81F3\u4E00\u6574\u884C\r\n\u7CBE\u82F1\u7EA7\uFF1A\u653B\u51FB\u9644\u5E26\u51CF\u901F\u4E14\u67094%\u51B0\u51BB\u50F5\u5C38"
-  objectPopCapQuote: "\u201C\u6211\u4EE5\u524D\u90A3\u4EFD\u6CA1\u524D\u9014\u7684\u5DE5\u4F5C\u662F\u4E3A\u9762\u5305\u623F\u751F\u4EA7\u9175\u6BCD\u5B62\u3002\u201D\u5927\u55B7\u83C7\u8BF4\uFF0C\u201C\u7136\u540E\u5C0F\u55B7\u83C7\u544A\u8BC9\u4E86\u6211\u8FD9\u4E2A\u55B7\u6740\u50F5\u5C38\u7684\u673A\u4F1A\uFF0C\u73B0\u5728\u6211\u771F\u89C9\u5F97\u81EA\u5DF1\u5B8C\u5168\u4E0D\u540C\u4E86\u3002\u201D"
+version https://git-lfs.github.com/spec/v1
+oid sha256:354836844db7dbd8a520e31f092217808428806c392ba433bb13e89df0777c9c
+size 1748

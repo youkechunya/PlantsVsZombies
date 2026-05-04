@@ -1,25 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
-  m_Name: DoublePeaShooter
-  m_EditorClassIdentifier: 
-  type: 0
-  groundSprite: {fileID: 21300000, guid: 507a3817ac4975147b2689589f69f510, type: 3}
-  image: {fileID: 21300000, guid: e49a8edc2b5ee3f4cb025d363cb4026c, type: 3}
-  cost: 200
-  prefab: {fileID: 3848357314932390890, guid: e02f00ad4499f364cb2c9850eb204961, type: 3}
-  prefabName: "\u53CC\u53D1\u5C04\u624B"
-  objDescription: "\u53CC\u53D1\u5C04\u624B\u4E00\u6B21\u53D1\u5C04\u4E24\u679A\u8C4C\u8C46\u3002"
-  objectData: "\u82B1\u8D39\uFF1A200\n\u51B7\u5374\uFF1A7.5\u79D2"
-  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u653B\u901F\u63D0\u534740%\n\u8001\u5175\u7EA7\uFF1A\u4E00\u6B21\u53D1\u5C044\u9897\u8C4C\u8C46\r\n\u7CBE\u82F1\u7EA7\uFF1A\u7531\u53D1\u5C04\u8C4C\u8C46\u8F6C\u4E3A\u53D1\u5C04\u6BD2\u7D20\u5F39\r\n   
-    \u6BD2\u7D20\u5F39\uFF1A\u6BCF\u53D1\u9020\u621030\u4F24\u5BB3\uFF0C\u653B\u51FB\u9020\u62105\u79D2\u6BD2\u7D20\u4F24\u5BB3"
-  objectPopCapQuote: "\u53CC\u53D1\u5C04\u624B\u5F88\u51F6\u608D\uFF0C\u4ED6\u662F\u5728\u8857\u5934\u6DF7\u7684\uFF0C\u4E0D\u5728\u4E4E\u4EFB\u4F55\u4EBA\u7684\u770B\u6CD5\u3002\u4ED6\u6253\u51FA\u8C4C\u8C46\u662F\u4E3A\u4E86\u8BA9\u522B\u4EBA\u79BB\u4ED6\u8FDC\u70B9\uFF0C\u5176\u5B9E\u5462\uFF0C\u4ED6\u4E00\u76F4\u6697\u6697\u5730\u6E34\u671B\u7740\u7231\u60C5\u3002\r"
+version https://git-lfs.github.com/spec/v1
+oid sha256:f557c01cf65036273f90063752af1304fa00bb322446e401746c5425ee542f8b
+size 1674

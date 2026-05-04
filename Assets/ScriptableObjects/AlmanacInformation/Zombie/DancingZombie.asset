@@ -1,24 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
-  m_Name: DancingZombie
-  m_EditorClassIdentifier: 
-  type: 1
-  groundSprite: {fileID: 21300000, guid: 507a3817ac4975147b2689589f69f510, type: 3}
-  image: {fileID: 21300000, guid: 9c070234f4161cc40813cda0f90c4b71, type: 3}
-  cost: 125
-  prefab: {fileID: 7775004569337815202, guid: df5f060e5cdbb49499619d3563df778d, type: 3}
-  prefabName: "\u821E\u738B\u50F5\u5C38"
-  objDescription: "\u51FA\u573A\u65F6\u53EC\u51FA4\u53EA\u4F34\u821E\u50F5\u5C38\uFF0C\u968F\u540E\u6BCF\u9694\u4E00\u6BB5\u65F6\u95F4\u4F1A\u91CD\u65B0\u53EC\u5524\u3002"
-  objectData: "\u7279\u70B9\uFF1A\u53EC\u5524\u7684\u4F34\u821E\u8DDF\u968F\u81EA\u8EAB\u7B49\u7EA7\n\u6218\u529B\u503C\uFF1A5\n\u51FA\u602A\u6743\u91CD\uFF1A500"
-  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u901F\u5EA6\u63D0\u534740%\n\u8001\u5175\u7EA7\uFF1A\u65E0\n\u7CBE\u82F1\u7EA7\uFF1A\u6BCF\u6B21\u53EC\u5524\u4F34\u821E\u90FD\u4F1A\u5524\u9192\u573A\u4E0A\u6240\u6709\u5893\u7891"
-  objectPopCapQuote: "\u821E\u738B\u50F5\u5C38\u7684\u6700\u65B0\u4E13\u8F91\u201C\u6293\u4F4F\u8111\u888B\u54AC\u554A\u54AC\u201D\u5DF2\u4E0A\u5E02\uFF0C\u5176\u5728\u4E0D\u6B7B\u754C\u4E2D\u7684\u4EBA\u6C14\u4E00\u8DEF\u98D9\u5347\u3002"
+version https://git-lfs.github.com/spec/v1
+oid sha256:3c40be1d15c459ad5d6a44733e443bceff33da7492220dbbe29198bfe01dc96d
+size 1556

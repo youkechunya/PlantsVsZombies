@@ -1,21 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
-  m_Name: DoublePeaShooter
-  m_EditorClassIdentifier: 
-  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  plantName: "\u53CC\u53D1\u5C04\u624B"
-  icon: {fileID: 21300000, guid: e49a8edc2b5ee3f4cb025d363cb4026c, type: 3}
-  plant: {fileID: 3848357314932390890, guid: 037d4356cffcb0b41af34319a4b278af, type: 3}
-  cost: 200
-  cooldown: 7.5
+version https://git-lfs.github.com/spec/v1
+oid sha256:bed41ff4a59679de09948d311f9181de05b457e68f2994defd0d98173f934fa3
+size 756

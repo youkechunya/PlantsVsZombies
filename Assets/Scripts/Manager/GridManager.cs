@@ -65,37 +65,12 @@ public class GridManager : MonoBehaviour
     /// 种植网格
     /// </summary>
     public static Grid grid;
+
+    #region 种植信息
     /// <summary>
     /// 种植网格信息
     /// </summary>
     private bool[,] plantGridInfo;
-
-    
-    /// <summary>
-    /// 箱子网格信息
-    /// </summary>
-    private bool[,] crateGridInfo;
-    /// <summary>
-    /// 泳池网格信息  为 2 即陆地，否则为泳池：0为无睡莲   1为有睡莲
-    /// </summary>
-    private int[,] poolGridInfo;
-    /// <summary>
-    /// 墓碑网格信息
-    /// </summary>
-    private GameObject[,] tombstoneGridInfo;
-    /// <summary>
-    /// 泳池漂浮父物体信息
-    /// </summary>
-    private GameObject[,] floatGridInfo;
-    /// <summary>
-    /// 泳池睡莲信息
-    /// </summary>
-    private LilyPad[,] lilyPadGridInfo;
-    /// <summary>
-    /// 冰道信息
-    /// </summary>
-    private bool[,] iceGridInfo;
-
     /// <summary>
     /// 查看当前格子是否可以种植   True：可种植     False：不可种植
     /// </summary>
@@ -121,24 +96,6 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 查看当前格子是否可以生成箱子
-    /// </summary>
-    /// <param name="cellPosition"></param>
-    /// <returns></returns>
-    public bool CheckGridCanPlaceCrate(Vector3Int cellPosition)
-    {
-        return !ExistPlant(cellPosition) && !ExistCrate(cellPosition) && !ExistLilyPad(cellPosition);
-    }
-
-    public bool CheckGridCanPlaceLilyPad(Vector3Int cellPosition)
-    {
-        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
-            return false;
-
-        return !ExistLilyPad(cellPosition);
-    }
-
-    /// <summary>
     /// 更新网格状态，status = 0时为放置，= 1时为销毁
     /// </summary>
     /// <param name="position"></param>
@@ -159,6 +116,38 @@ public class GridManager : MonoBehaviour
     public bool ExistPlant(Vector3Int position)
     {
         return plantGridInfo[position.x + 6, position.y + 3];
+    }
+
+    /// <summary>
+    /// 检查格子是否合法
+    /// </summary>
+    public bool CheckLegalGrid(Vector3Int cellPosition)
+    {
+        // 检查 plantGridInfo 是否已初始化
+        if (plantGridInfo == null) return false;
+
+        int cols = plantGridInfo.GetLength(0);
+        int rows = plantGridInfo.GetLength(1);
+
+        int x = cellPosition.x + 6;
+        int y = cellPosition.y + 3;
+        return x >= 0 && x < cols && y >= 0 && y < rows;
+    }
+    #endregion
+
+    #region 箱子信息
+    /// <summary>
+    /// 箱子网格信息
+    /// </summary>
+    private bool[,] crateGridInfo;
+    /// <summary>
+    /// 查看当前格子是否可以生成箱子
+    /// </summary>
+    /// <param name="cellPosition"></param>
+    /// <returns></returns>
+    public bool CheckGridCanPlaceCrate(Vector3Int cellPosition)
+    {
+        return !ExistPlant(cellPosition) && !ExistCrate(cellPosition) && !ExistLilyPad(cellPosition);
     }
 
     /// <summary>
@@ -203,6 +192,20 @@ public class GridManager : MonoBehaviour
         }
         return false;
     }
+    #endregion
+
+    #region 泳池信息
+    /// <summary>
+    /// 泳池网格信息  为 2 即陆地，否则为泳池：0为无睡莲   1为有睡莲
+    /// </summary>
+    private int[,] poolGridInfo;
+    public bool CheckGridCanPlaceLilyPad(Vector3Int cellPosition)
+    {
+        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
+            return false;
+
+        return !ExistLilyPad(cellPosition);
+    }
 
     /// <summary>
     /// 更新水池网格状态，status = 0时为销毁睡莲，= 1时为放置睡莲， = 2时为陆地标记
@@ -227,6 +230,22 @@ public class GridManager : MonoBehaviour
         return poolGridInfo[position.x + 6, position.y + 3] == 1;
     }
 
+    /// <summary>
+    /// 判断当前格子是否为水池  True:水池    False:陆地
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool CheckIsPool(Vector3Int position)
+    {
+        return poolGridInfo[position.x + 6, position.y + 3] != 2;
+    }
+    #endregion
+
+    #region 墓碑信息
+    /// <summary>
+    /// 墓碑网格信息
+    /// </summary>
+    private GameObject[,] tombstoneGridInfo;
     /// <summary>
     /// 更新墓碑网格状态，status = 0时为放置，= 1时为销毁
     /// </summary>
@@ -259,33 +278,13 @@ public class GridManager : MonoBehaviour
     {
         return tombstoneGridInfo[cellPosition.x + 6, cellPosition.y + 3];
     }
+    #endregion
 
+    #region 漂浮物信息
     /// <summary>
-    /// 检查格子是否合法
+    /// 泳池漂浮父物体信息
     /// </summary>
-    public bool CheckLegalGrid(Vector3Int cellPosition)
-    {
-        // 检查 plantGridInfo 是否已初始化
-        if (plantGridInfo == null) return false;
-
-        int cols = plantGridInfo.GetLength(0);
-        int rows = plantGridInfo.GetLength(1);
-
-        int x = cellPosition.x + 6;
-        int y = cellPosition.y + 3;
-        return x >= 0 && x < cols && y >= 0 && y < rows;
-    }
-
-    /// <summary>
-    /// 判断当前格子是否为水池  True:水池    False:陆地
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool CheckIsPool(Vector3Int position)
-    {
-        return poolGridInfo[position.x + 6, position.y + 3] != 2;
-    }
-
+    private GameObject[,] floatGridInfo;
     /// <summary>
     /// 查看当前格是否存在漂浮物
     /// </summary>
@@ -320,7 +319,13 @@ public class GridManager : MonoBehaviour
     {
         return floatGridInfo[position.x + 6, position.y + 3];
     }
+    #endregion
 
+    #region 睡莲信息
+    /// <summary>
+    /// 泳池睡莲信息
+    /// </summary>
+    private LilyPad[,] lilyPadGridInfo;
     /// <summary>
     /// 只用于放置时更新，其余当睡莲被销毁时可不用更新
     /// </summary>
@@ -340,6 +345,36 @@ public class GridManager : MonoBehaviour
     {
         return lilyPadGridInfo[position.x + 6, position.y + 3];
     }
+    #endregion
+
+    #region 冰道信息
+    /// <summary>
+    /// 冰道信息
+    /// </summary>
+    private bool[,] iceGridInfo;
+    /// <summary>
+    /// 更新网格状态，status = 0时为消除，= 1时为铺冰
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="status"></param>
+    public void UpdateIceGrid(Vector3Int position, int status)
+    {
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        iceGridInfo[x, y] = status == 1;
+    }
+
+    /// <summary>
+    /// 查看该格子是否被占用，True 为存在， False 为不存在
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool ExistIce(Vector3Int position)
+    {
+        return iceGridInfo[position.x + 6, position.y + 3];
+    }
+    #endregion
 
     /// <summary>
     /// 初始化水池
@@ -363,29 +398,6 @@ public class GridManager : MonoBehaviour
                 }
             }
         }
-    }
-
-    /// <summary>
-    /// 更新网格状态，status = 0时为消除，= 1时为铺冰
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="status"></param>
-    public void UpdateIceGrid(Vector3Int position, int status)
-    {
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        iceGridInfo[x, y] = status == 1;
-    }
-
-    /// <summary>
-    /// 查看该格子是否被占用，True 为存在， False 为不存在
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool ExistIce(Vector3Int position)
-    {
-        return iceGridInfo[position.x + 6, position.y + 3];
     }
 
     /// <summary>

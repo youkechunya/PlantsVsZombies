@@ -1,21 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
-  m_Name: ThreePeater
-  m_EditorClassIdentifier: 
-  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  plantName: "\u4E09\u7EBF\u5C04\u624B"
-  icon: {fileID: 21300000, guid: 842479e916ccb434bb43df3b14ffa3af, type: 3}
-  plant: {fileID: 2693507703938643828, guid: 81310176d9a26c24791961352e99f1cb, type: 3}
-  cost: 325
-  cooldown: 7.5
+version https://git-lfs.github.com/spec/v1
+oid sha256:5dbae800b4121b94ed24f791b68f3be6a9093404a5e731e22147818d8456463c
+size 751

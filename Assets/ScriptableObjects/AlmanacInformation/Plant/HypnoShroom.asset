@@ -1,24 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
-  m_Name: HypnoShroom
-  m_EditorClassIdentifier: 
-  type: 0
-  groundSprite: {fileID: 21300000, guid: 8b16247b2db9e08479a5db995be74ebb, type: 3}
-  image: {fileID: 21300000, guid: c41ba84e1bc030f4cb92a8abe40b98db, type: 3}
-  cost: 75
-  prefab: {fileID: 8949408356700414387, guid: 98fa3064a8a68b94db589661a48ab94e, type: 3}
-  prefabName: "\u9B45\u60D1\u83C7"
-  objDescription: "\u9B45\u60D1\u83C7\u4F1A\u8BA9\u5543\u54AC\u5B83\u7684\u50F5\u5C38\u8F6C\u8EAB\u4E3A\u4F60\u6218\u6597\u3002"
-  objectData: "\u7279\u70B9\uFF1A\u9B45\u60D1\u7684\u50F5\u5C38\u5C06\u63D0\u5347\u81F3\u81EA\u8EAB\u7B49\u7EA7+1\n\u82B1\u8D39\uFF1A75\n\u51B7\u5374\uFF1A30\u79D2"
-  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\n\u8001\u5175\u7EA7\uFF1A\u65E0\r\n\u7CBE\u82F1\u7EA7\uFF1A\u9B45\u60D1\u540E\u518D\u751F\u6210\u4E00\u4E2A\u5543\u54AC\u7684\u50F5\u5C38"
-  objectPopCapQuote: "\u9B45\u60D1\u83C7\u58F0\u79F0\uFF1A\u201C\u50F5\u5C38\u4EEC\u662F\u6211\u4EEC\u7684\u670B\u53CB\uFF0C\u4ED6\u4EEC\u88AB\u4E25\u91CD\u8BEF\u89E3\u4E86\u3002\u4ED6\u4EEC\u5728\u751F\u6001\u73AF\u5883\u91CC\u626E\u6F14\u7740\u91CD\u8981\u89D2\u8272\uFF0C\u6211\u4EEC\u5E94\u8BE5\u66F4\u52AA\u529B\u5730\u8BA9\u4ED6\u4EEC\u5B66\u4F1A\u7528\u6211\u4EEC\u7684\u65B9\u5F0F\u6765\u601D\u8003\u3002\u201D"
+version https://git-lfs.github.com/spec/v1
+oid sha256:a9df99b25eddbeb7f5430aee4ffc28c93566a7fccee55640f4472775077e0a82
+size 1637

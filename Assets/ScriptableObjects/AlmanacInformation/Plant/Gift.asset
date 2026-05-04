@@ -1,25 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
-  m_Name: Gift
-  m_EditorClassIdentifier: 
-  type: 0
-  groundSprite: {fileID: 21300000, guid: 122f8fbe85d15c44b8e0ed0be71c7260, type: 3}
-  image: {fileID: 21300000, guid: 684d32ffb0202bf47a360b6e16072a18, type: 3}
-  cost: 999
-  prefab: {fileID: 4929526740058147900, guid: 6c4d548e6d0eeb346b1fa31d08cfb9ba, type: 3}
-  prefabName: "\u793C\u76D2"
-  objDescription: "\u8C4C\u8C46\u5C04\u624B\u53D1\u5C04\u8C4C\u8C46\u6765\u653B\u51FB\u50F5
-    \u5C38\uFF0C\u662F\u4F60\u7684\u7B2C\u4E00\u9053\u9632\u7EBF\u3002"
-  objectData: "\u4F24\u5BB3\uFF1A20 / 1.5\u79D2"
-  objectExtraData: "\u82B1\u8D39\uFF1A100\n\u51B7\u5374\uFF1A7.5\u79D2"
-  objectPopCapQuote: 
+version https://git-lfs.github.com/spec/v1
+oid sha256:663ee2624626da1d40e715ac91dd2fdf13b01a6f6636e6643b0050f0ad9035da
+size 1001
