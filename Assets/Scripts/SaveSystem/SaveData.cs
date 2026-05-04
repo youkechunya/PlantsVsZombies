@@ -1,0 +1,17 @@
+public class SaveData
+{
+    public int advantureLevel = 1;
+    public bool[] advantureCompleted;
+    public bool[] miniGameCompleted;
+
+    public bool[] unlockPlant;
+    public bool[] encounteredZombie;
+
+    public float bgmVolume = 1.0f;
+    public float sfxVolume = 1.0f;
+    public TimeState timeState = TimeState.Normal;
+
+    public int difficult = 1;
+
+    public bool unLockWheelBarrow; 
+}

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
+  m_Name: SplitPea
+  m_EditorClassIdentifier: 
+  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  plantName: "\u88C2\u835A\u5C04\u624B"
+  icon: {fileID: 21300000, guid: e19d4ce03d21c4546805d6e521df04ee, type: 3}
+  plant: {fileID: 4656771690784043762, guid: 9803b0ddd3499fe4c81882d4398be056, type: 3}
+  cost: 125
+  cooldown: 7.5

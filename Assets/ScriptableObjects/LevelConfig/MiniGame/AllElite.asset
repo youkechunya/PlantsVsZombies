@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e7877c43c645646b8d4f19b4f8a598, type: 3}
+  m_Name: AllElite
+  m_EditorClassIdentifier: 
+  type: 1
+  levelID: 1
+  levelName: "\u4E09\u661F\u5806"
+  mapType: 1
+  selectable: 1
+  spawnCrate: 0
+  spawnCrateDuration: 180
+  unLockPlantsID: 
+  encounteredZombiesId: 
+  bgm:
+  - {fileID: 8300000, guid: ec95f8a3cc509aa419f2c972639a10b6, type: 3}
+  totalWave: 50
+  flagWave: 10
+  zombieSpeedMagnification: 1
+  cooldownMagnification: 1
+  spawnMagnification: 4
+  protectWaveNumber: 5
+  zombieList:
+  - {fileID: 11400000, guid: 109221d78e3725341905f9ea3f273054, type: 2}
+  - {fileID: 11400000, guid: 73a802307144a1e4082fc08066f98428, type: 2}
+  - {fileID: 11400000, guid: 07279c01b6261ae48877b8bb8848081e, type: 2}
+  - {fileID: 11400000, guid: 3c990f74a06354846b4c8fa1997a673e, type: 2}
+  - {fileID: 11400000, guid: 7184f1d19831fe44b84a30f2a3a070d8, type: 2}
+  - {fileID: 11400000, guid: 762650c818b124941a5cacce4cf7a507, type: 2}
+  - {fileID: 11400000, guid: 6ae0f379441d4d340b60ec0e26a027d9, type: 2}
+  - {fileID: 11400000, guid: 21e7331196bf6b34b95b5cb9df3b4ca6, type: 2}
+  tombstoneData: 000000000000000000000000000000000000000000000000000000000000000000000000
+  bossList: []
+  originPlants: []
+  conveyorBeltPlants: []
+  disposableSeeds: []
+  disposableSeedSpawnDuration: 60
+  lightColor: {r: 1, g: 0.48113203, b: 0.48113203, a: 1}
+  originSun: 3000
+  originPlantRank: 3
+  originZombieRank: 3

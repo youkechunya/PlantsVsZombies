@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
+  m_Name: SunShroom
+  m_EditorClassIdentifier: 
+  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  plantName: "\u9633\u5149\u83C7"
+  icon: {fileID: 21300000, guid: 5017e60dc41582a49b44a359baa59ab3, type: 3}
+  plant: {fileID: 3915582801965934258, guid: 1622e6b07891aab488396f0c46f4503e, type: 3}
+  cost: 25
+  cooldown: 7.5

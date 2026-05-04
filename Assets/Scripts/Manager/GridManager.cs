@@ -1,0 +1,478 @@
+using UnityEngine;
+
+[DefaultExecutionOrder(-100)]
+public class GridManager : MonoBehaviour
+{
+    public static GridManager Instance;
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    /// <summary>
+    /// 关卡配置
+    /// </summary>
+    private LevelConfig config;
+    public LevelConfig Config
+    {
+        get => config;
+        set
+        {
+            config = value;
+
+            grid = LevelManager.Instance.grid;
+            switch (config.mapType)
+            {
+                case MapType.FrontyardDay:
+                case MapType.FrontyardNight:
+                case MapType.Roof:
+                    plantGridInfo = new bool[9, 5];
+                    crateGridInfo = new bool[9, 5];
+                    poolGridInfo = new int[9, 5];
+                    tombstoneGridInfo = new GameObject[9, 5];
+                    floatGridInfo = new GameObject[9, 5];
+                    lilyPadGridInfo = new LilyPad[9, 5];
+                    iceGridInfo = new bool[9, 5];
+                    hasPool = false;
+                    InitializedPool(9, 5);
+                    break;
+                case MapType.BackyardDay:
+                case MapType.BackyardNight:
+                    plantGridInfo = new bool[9, 6];
+                    crateGridInfo = new bool[9, 6];
+                    poolGridInfo = new int[9, 6];
+                    tombstoneGridInfo = new GameObject[9, 6];
+                    floatGridInfo = new GameObject[9, 6];
+                    lilyPadGridInfo = new LilyPad[9, 6];
+                    iceGridInfo = new bool[9, 6];
+                    hasPool = true;
+                    InitializedPool(9, 6);
+                    break;
+            }
+        }
+    }
+
+    private bool hasPool;
+
+    /// <summary>
+    /// 种植网格
+    /// </summary>
+    public static Grid grid;
+    /// <summary>
+    /// 种植网格信息
+    /// </summary>
+    private bool[,] plantGridInfo;
+
+    
+    /// <summary>
+    /// 箱子网格信息
+    /// </summary>
+    private bool[,] crateGridInfo;
+    /// <summary>
+    /// 泳池网格信息  为 2 即陆地，否则为泳池：0为无睡莲   1为有睡莲
+    /// </summary>
+    private int[,] poolGridInfo;
+    /// <summary>
+    /// 墓碑网格信息
+    /// </summary>
+    private GameObject[,] tombstoneGridInfo;
+    /// <summary>
+    /// 泳池漂浮父物体信息
+    /// </summary>
+    private GameObject[,] floatGridInfo;
+    /// <summary>
+    /// 泳池睡莲信息
+    /// </summary>
+    private LilyPad[,] lilyPadGridInfo;
+    /// <summary>
+    /// 冰道信息
+    /// </summary>
+    private bool[,] iceGridInfo;
+
+    /// <summary>
+    /// 查看当前格子是否可以种植   True：可种植     False：不可种植
+    /// </summary>
+    /// <param name="cellPosition"></param>
+    /// <returns></returns>
+    public bool CheckGridPlaceable(Vector3Int cellPosition)
+    {
+        if (!CheckLegalGrid(cellPosition)) return false;
+
+        // 如果在陆地上
+        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
+        {
+            //       不存在植物                    不存在墓碑                       不存在冰道
+            return !ExistPlant(cellPosition) && !ExistTombstone(cellPosition) && !ExistIce(cellPosition);
+        }
+        // 如果在水池上
+        else
+        {
+            //      不存在植物                   存在睡莲
+            return !ExistPlant(cellPosition) && ExistLilyPad(cellPosition);
+        }
+
+    }
+
+    /// <summary>
+    /// 查看当前格子是否可以生成箱子
+    /// </summary>
+    /// <param name="cellPosition"></param>
+    /// <returns></returns>
+    public bool CheckGridCanPlaceCrate(Vector3Int cellPosition)
+    {
+        return !ExistPlant(cellPosition) && !ExistCrate(cellPosition) && !ExistLilyPad(cellPosition);
+    }
+
+    public bool CheckGridCanPlaceLilyPad(Vector3Int cellPosition)
+    {
+        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
+            return false;
+
+        return !ExistLilyPad(cellPosition);
+    }
+
+    /// <summary>
+    /// 更新网格状态，status = 0时为放置，= 1时为销毁
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="status"></param>
+    public void UpdatePlantGrid(Vector3Int position, int status)
+    {
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        plantGridInfo[x, y] = status == 0;
+    }
+
+    /// <summary>
+    /// 查看该格子是否被占用，True 为存在， False 为不存在
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool ExistPlant(Vector3Int position)
+    {
+        return plantGridInfo[position.x + 6, position.y + 3];
+    }
+
+    /// <summary>
+    /// 更新网格状态，status = 0时为放置，= 1时为销毁
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="status"></param>
+    public void UpdateCrateGrid(Vector3Int position, int status)
+    {
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        crateGridInfo[x, y] = status == 0;
+    }
+
+    /// <summary>
+    /// 查看该格子是否存在箱子
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool ExistCrate(Vector3Int position)
+    {
+        return crateGridInfo[position.x + 6, position.y + 3];
+    }
+
+    /// <summary>
+    /// 查看当前是否存在合法格子用来放置箱子
+    /// </summary>
+    /// <returns></returns>
+    public bool ExistLegalGridToPlaceCrate()
+    {
+        int cols = plantGridInfo.GetLength(0);
+        int rows = plantGridInfo.GetLength(1);
+        for (int i = 0; i < cols; i++)
+        {
+            for (int j = 0; j < rows; j++)
+            {
+                // 没有被植物占用且没有被箱子占用的格子
+                if (!plantGridInfo[i, j] && !crateGridInfo[i, j])
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// 更新水池网格状态，status = 0时为销毁睡莲，= 1时为放置睡莲， = 2时为陆地标记
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="status"></param>
+    public void UpdatePoolGrid(Vector3Int position, int status)
+    {
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        poolGridInfo[x, y] = status;
+    }
+
+    /// <summary>
+    /// 查看该水格子是否存在睡莲 
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool ExistLilyPad(Vector3Int position)
+    {
+        return poolGridInfo[position.x + 6, position.y + 3] == 1;
+    }
+
+    /// <summary>
+    /// 更新墓碑网格状态，status = 0时为放置，= 1时为销毁
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="status"></param>
+    public void UpdateTombstoneGrid(Vector3Int position, GameObject obj)
+    {
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        tombstoneGridInfo[x, y] = obj;
+    }
+
+    /// <summary>
+    /// 查看该格子是否存在墓碑
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool ExistTombstone(Vector3Int position)
+    {
+        return tombstoneGridInfo[position.x + 6, position.y + 3] != null && !ExistPlant(position);
+    }
+
+    /// <summary>
+    /// 获取当前格子的墓碑
+    /// </summary>
+    /// <param name="cellPosition"></param>
+    /// <returns></returns>
+    public GameObject GetGridStone(Vector3Int cellPosition)
+    {
+        return tombstoneGridInfo[cellPosition.x + 6, cellPosition.y + 3];
+    }
+
+    /// <summary>
+    /// 检查格子是否合法
+    /// </summary>
+    public bool CheckLegalGrid(Vector3Int cellPosition)
+    {
+        // 检查 plantGridInfo 是否已初始化
+        if (plantGridInfo == null) return false;
+
+        int cols = plantGridInfo.GetLength(0);
+        int rows = plantGridInfo.GetLength(1);
+
+        int x = cellPosition.x + 6;
+        int y = cellPosition.y + 3;
+        return x >= 0 && x < cols && y >= 0 && y < rows;
+    }
+
+    /// <summary>
+    /// 判断当前格子是否为水池  True:水池    False:陆地
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool CheckIsPool(Vector3Int position)
+    {
+        return poolGridInfo[position.x + 6, position.y + 3] != 2;
+    }
+
+    /// <summary>
+    /// 查看当前格是否存在漂浮物
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool CheckFloatExist(Vector3Int position)
+    {
+        return floatGridInfo[position.x + 6, position.y + 3] != null;
+    }
+
+    /// <summary>
+    /// 设置漂浮物
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="floatObj"></param>
+    public void UpdateFloatGrid(Vector3Int position, GameObject floatObj)
+    {
+        if (floatGridInfo == null) return;
+
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        floatGridInfo[x, y] = floatObj;
+    }
+
+    /// <summary>
+    /// 获取当前格的漂浮物
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public GameObject GetFloatObj(Vector3Int position)
+    {
+        return floatGridInfo[position.x + 6, position.y + 3];
+    }
+
+    /// <summary>
+    /// 只用于放置时更新，其余当睡莲被销毁时可不用更新
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="lilyPad"></param>
+    public void UpdateLilyPadGrid(Vector3Int position, LilyPad lilyPad)
+    {
+        if (lilyPadGridInfo == null) return;
+
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        lilyPadGridInfo[x, y] = lilyPad;
+    }
+
+    public LilyPad GetLilyPad(Vector3Int position)
+    {
+        return lilyPadGridInfo[position.x + 6, position.y + 3];
+    }
+
+    /// <summary>
+    /// 初始化水池
+    /// </summary>
+    private void InitializedPool(int width, int height)
+    {
+        for (int x = -6; x < width - 6; x++)
+        {
+            for (int y = -3; y <= height - 4; y++)
+            {
+                UpdatePoolGrid(new Vector3Int(x, y), 2);
+            }
+        }
+        if (hasPool)
+        {
+            for (int x = -6; x <= 2; x++)
+            {
+                for (int y = -1; y < 1; y++)
+                {
+                    UpdatePoolGrid(new Vector3Int(x, y), 0);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 更新网格状态，status = 0时为消除，= 1时为铺冰
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="status"></param>
+    public void UpdateIceGrid(Vector3Int position, int status)
+    {
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        iceGridInfo[x, y] = status == 1;
+    }
+
+    /// <summary>
+    /// 查看该格子是否被占用，True 为存在， False 为不存在
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool ExistIce(Vector3Int position)
+    {
+        return iceGridInfo[position.x + 6, position.y + 3];
+    }
+
+    /// <summary>
+    /// 获取当前格子的类型
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public CellType GetCellType(Vector3Int position)
+    {
+        if (CheckIsPool(position))
+        {
+            if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay)
+                return CellType.PoolDay;
+            else
+                return CellType.PoolNight;
+        }
+        else
+        {
+            if (config.mapType == MapType.Roof)
+            {
+                if (position.x + 6 <= 5)
+                    return CellType.RoofLeft;
+                else
+                    return CellType.RoofCenter;
+            }
+            else if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay)
+                return CellType.GroundDay;
+            else
+                return CellType.GroundNight;
+        }
+    }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (!Application.isPlaying) return;
+        if (plantGridInfo == null) return;
+        if (grid == null) return;
+
+        int cols = plantGridInfo.GetLength(0);
+        int rows = plantGridInfo.GetLength(1);
+
+        for (int x = 0; x < cols; x++)
+        {
+            for (int y = 0; y < rows; y++)
+            {
+                Vector3Int worldPos = new Vector3Int(x - 6, y - 3, 0);
+                Vector3 center = grid.GetCellCenterWorld(worldPos);
+
+                int poolType = poolGridInfo[x, y];
+                bool hasPlant = plantGridInfo[x, y];
+                bool hasTombstone = tombstoneGridInfo[x, y] != null;
+                bool hasLilyPad = poolType == 1;
+                bool hasIce = iceGridInfo != null && iceGridInfo[x, y]; // 添加冰道检查
+
+                // 优先显示冰道
+                if (hasIce)
+                {
+                    Gizmos.color = Color.cyan;
+                    Gizmos.DrawCube(center, Vector3.one * 0.7f);
+                    Gizmos.color = Color.white;
+                    Gizmos.DrawWireCube(center, Vector3.one * 0.8f);
+                    UnityEditor.Handles.Label(center, "ice");
+                    continue;
+                }
+
+                // 原有逻辑...
+                if (poolType == 2)  // 陆地
+                {
+                    if (hasPlant)
+                        Gizmos.color = Color.red;
+                    else if (hasTombstone)
+                        Gizmos.color = new Color(0.5f, 0.25f, 0f);
+                    else
+                        Gizmos.color = Color.green;
+                }
+                else  // 水池
+                {
+                    if (hasLilyPad)
+                        Gizmos.color = Color.green;
+                    else
+                        Gizmos.color = Color.blue;
+                }
+
+                Gizmos.DrawWireCube(center, Vector3.one * 0.8f);
+            }
+        }
+    }
+#endif
+}

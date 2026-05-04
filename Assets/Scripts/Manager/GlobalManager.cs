@@ -1,0 +1,122 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class GlobalManager : MonoBehaviour
+{
+    public static GlobalManager Instance { get; private set; }
+    private void Awake()
+    {
+        if (ui == null)
+        {
+            Debug.Log("注意！你没挂 ui 脚本！");
+        }
+
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+        advantureCompleted = new bool[advantureLevelCount];
+        miniGameCompleted = new bool[miniGameCount];
+        Physics2D.queriesHitTriggers = true;
+        gameInput = new Game();
+        gameInput.Enable();
+        InTheGame = false;
+        for (int i = 0; i < 5; i++) unlockPlant[i] = true;
+        encounteredZombie[0] = true;
+    }
+
+    /// <summary>
+    /// 存储当前选中的关卡数据
+    /// </summary>
+    public LevelConfig currentLevel;
+
+    [SerializeField] private bool inTheGame;
+    /// <summary>
+    /// 是否在进行游戏
+    /// </summary>
+    public bool InTheGame
+    {
+        get { return inTheGame; }
+        set
+        {
+            inTheGame = value;
+        }
+    }
+
+    public UIManager ui;
+
+    private Game gameInput;
+
+    private bool openMenu;
+    
+    public bool[] unlockPlant = new bool[54];
+    public bool[] encounteredZombie = new bool[27];
+    public bool unLockWheelBarrow;
+
+    private int advantureLevelCount = 43;
+    public bool[] advantureCompleted;
+    private int miniGameCount = 2;
+    public bool[] miniGameCompleted;
+
+    public bool showHealthBar;
+
+    public AlmanacBoard almanac;
+
+    private void OnEnable()
+    {
+        gameInput.UI.OptionMenu.performed += OpenOptionMenu;
+        GameEvents.OnReturnToMenu += ReturnToMenu;
+    }
+
+    private void Update()
+    {
+        var targetPos = Camera.main.transform.position;
+        targetPos.z = 0;
+        transform.position = targetPos;
+    }
+
+    void OpenOptionMenu(InputAction.CallbackContext ctx)
+    {
+        if (InTheGame)
+        {
+            if (openMenu)
+            {
+                GameEvents.OnGameUnPause?.Invoke();
+            }
+            else
+            {
+                GameEvents.OnGamePause?.Invoke();
+            }
+            openMenu = !openMenu;
+        }
+    }
+
+    public void CloseBoard(GameObject obj)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("buttonclick");
+        obj.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        if (gameInput != null)
+        {
+            gameInput.UI.OptionMenu.performed -= OpenOptionMenu;
+            gameInput.Disable();
+        }
+        GameEvents.OnReturnToMenu -= ReturnToMenu;
+    }
+
+    private void ReturnToMenu()
+    {
+        InTheGame = false;
+        transform.position = new Vector3(0, 0, 0);
+        SceneManager.LoadSceneAsync(LoadingManager.START_MENU);
+    }
+}

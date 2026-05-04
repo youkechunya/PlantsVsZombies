@@ -1,0 +1,70 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class HealthBar : MonoBehaviour
+{
+    private BaseCharacter character;
+
+    private Slider healthSlider;
+    private Image healthImage;
+    [SerializeField] private Gradient gradient = new();
+
+    private void Awake()
+    {
+        Canvas canvas = GetComponent<Canvas>();
+        canvas.sortingLayerName = "Character";
+        canvas.sortingOrder = 999;
+        character = GetComponentInParent<BaseCharacter>();
+        healthSlider = GetComponent<Slider>();
+        healthSlider.interactable = false;
+        healthImage = transform.Find("Health").GetComponent<Image>();
+        gradient.mode = GradientMode.Fixed;
+        gradient.colorKeys = new GradientColorKey[]
+        {
+            new(Color.red,0.25f),
+            new(Color.yellow,0.6f),
+            new(Color.green,1)
+        };
+        character.OnHealthBarUpdate += OnHealthChanged;
+    }
+
+    private void OnEnable()
+    {
+        gameObject.SetActive(GlobalManager.Instance.showHealthBar);
+    }
+
+    private void OnDestroy()
+    {
+        character.OnHealthBarUpdate -= OnHealthChanged;
+    }
+
+    private void OnHealthChanged()
+    {
+        if (character.Health <= 0)
+        {
+            UpdateHealthBar(0);
+        }
+
+        if (character is BasePlant)
+        {
+            UpdateHealthBar((float)character.Health / (float)character.MaxHealth);
+        }
+        else if (character is BaseZombie zombie)
+        {
+            if (zombie.hasArmor)
+            {
+                UpdateHealthBar(((float)character.Health + zombie.armor.GetCurrentHealth()) / ((float)character.MaxHealth + zombie.armor.GetMaxHealth()));
+            }
+            else
+            {
+                UpdateHealthBar((float)character.Health / (float)character.MaxHealth);
+            }
+        }
+    }
+
+    private void UpdateHealthBar(float value)
+    {
+        healthSlider.value = value;
+        healthImage.color = gradient.Evaluate(healthSlider.normalizedValue);
+    }
+}

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
+  m_Name: Cactus
+  m_EditorClassIdentifier: 
+  type: 0
+  groundSprite: {fileID: 21300000, guid: 7e58211f7f6ff544188d6a4900fbb9d8, type: 3}
+  image: {fileID: 21300000, guid: 8a6df3764259e6b48b36a21a61c86023, type: 3}
+  cost: 125
+  prefab: {fileID: 7816842668141700707, guid: 8442a2dacef6aff4f8937680e7f6c58c, type: 3}
+  prefabName: "\u4ED9\u4EBA\u638C"
+  objDescription: "\u4ED9\u4EBA\u638C\u4F1A\u523A\u7834\u6C14\u7403\uFF0C\u51FB\u843D\u6C14\u7403\u50F5\u5C38\u3002"
+  objectData: "\u82B1\u8D39\uFF1A125\n\u51B7\u5374\uFF1A7.5\u79D2"
+  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u653B\u901F\u63D0\u534740%\uFF0C\u8840\u91CF\u63D0\u534725%\n\u8001\u5175\u7EA7\uFF1A\u53D1\u5C04\u4E24\u679A\u5C16\u523A\n\u7CBE\u82F1\u7EA7\uFF1A\u53D1\u5C04\u7684\u5C16\u523A\u53EF\u4EE5\u7A7F\u900F\u4E24\u53EA\u50F5\u5C38"
+  objectPopCapQuote: "\u4ED9\u4EBA\u638C\u6EE1\u8EAB\u662F\u523A\uFF0C\u4F46\u523A\u4E0B\u9690\u85CF\u7740\u6E29\u67D4\u7684\u5FC3\u3002\u5979\u53EA\u662F\u60F3\u62E5\u62B1\u522B\u4EBA\u3002\u5927\u591A\u6570\u4EBA\u505A\u4E0D\u5230\u8FD9\u4E00\u70B9\uFF0C\u4F46\u5979\u4E0D\u4ECB\u610F\u3002\u5979\u6CE8\u89C6\u7740\u4E00\u53EA\u94E0\u7532\u9F20\u826F\u4E45\uFF0C\u8FD9\u6B21\u597D\u50CF\u771F\u7684\u53EF\u4EE5\u62B1\u62B1\u4E86\u3002"

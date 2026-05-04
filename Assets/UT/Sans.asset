@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
+  m_Name: Sans
+  m_EditorClassIdentifier: 
+  background: {fileID: -1924593022, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
+  color: {r: 1, g: 1, b: 0, a: 1}
+  plantName: Sans
+  icon: {fileID: 21300000, guid: ba3028aac9cfa704eb24585eec3d8c3d, type: 3}
+  plant: {fileID: 1551039968100759058, guid: 2c5424054b9d40048bde13fbfb9c69ef, type: 3}
+  cost: 1000
+  cooldown: 2.147484e+9

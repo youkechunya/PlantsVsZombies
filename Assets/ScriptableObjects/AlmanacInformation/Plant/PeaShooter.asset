@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
+  m_Name: PeaShooter
+  m_EditorClassIdentifier: 
+  type: 0
+  groundSprite: {fileID: 21300000, guid: 507a3817ac4975147b2689589f69f510, type: 3}
+  image: {fileID: 21300000, guid: 653de43cd6c569d4984b222a5855ba24, type: 3}
+  cost: 100
+  prefab: {fileID: 5063107519413848080, guid: de67251b08062594983f57848fb31d69, type: 3}
+  prefabName: "\u8C4C\u8C46\u5C04\u624B"
+  objDescription: "\u8C4C\u8C46\u5C04\u624B\u53D1\u5C04\u8C4C\u8C46\u6765\u653B\u51FB\u50F5
+    \u5C38\uFF0C\u662F\u4F60\u7684\u7B2C\u4E00\u9053\u9632\u7EBF\u3002"
+  objectData: "\u82B1\u8D39\uFF1A100\n\u51B7\u5374\uFF1A7.5\u79D2"
+  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u653B\u901F\u63D0\u534740%\n\u8001\u5175\u7EA7\uFF1A\u53D1\u5C04\u4E24\u9897\u8C4C\u8C46\n\u7CBE\u82F1\u7EA7\uFF1A\u53D1\u5C04\u706B\u7130\u8C4C\u8C46"
+  objectPopCapQuote: "\u201D\u4E00\u68F5\u690D\u7269\uFF0C\u600E\u4E48\u80FD\u5982\u6B64\u5FEB\u901F\u5730\u751F\u957F\uFF0C\u5E76\u5C04\u51FA\u8FD9\u4E48\u591A\u8C4C\u8C46\u5462\uFF1F\u201D\u8C4C\u8C46\u5C04\u624B\u8BED\u91CD\u5FC3\u957F\u5730\u56DE\u7B54\u9053\uFF1A\u201C\u52AA\u529B\u5DE5\u4F5C\uFF0C\u5949\u732E\u81EA\u5DF1\uFF0C\u518D\u52A0\u4E0A\u4E00\u4EFD\u9633\u5149\u3001\u9AD8\u7EA4\u7EF4\u548C\u78B3\u5316\u7269\u5747\u8861\u642D\u914D\u7684\u5065\u5EB7\u65E9\u9910\uFF0C\u8BA9\u4E00\u5207\u6210\u4E3A\u53EF\u80FD\u3002\u201C"

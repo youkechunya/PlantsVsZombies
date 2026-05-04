@@ -1,0 +1,58 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class IceShroom : BasePlant
+{
+    private readonly List<BaseZombie> affectedZombies = new();
+    [SerializeField] private Color iceColor;
+
+    private BaseShroom shroom;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        shroom = GetComponent<BaseShroom>();
+        IsInvincible = true;
+    }
+
+    protected override void UpdateAction() { }
+
+    protected override void UpdateIdle() { }
+
+    public void FrozenZombie()
+    {
+        if (shroom.IsSleeping)
+            return;
+
+        CameraEvents.Instance.ColorScreen(iceColor);
+
+        // 初始获取所有僵尸
+        affectedZombies.Clear();
+        affectedZombies.AddRange(FindObjectsOfType<BaseZombie>());
+
+        // 应用减速效果
+        foreach (var zombie in affectedZombies)
+        {
+            if (LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")
+                continue;
+
+            if (zombie != null)
+            {
+                if (Elite)
+                {
+                    zombie.OnDebuffGetter += zombie.TryPoisoning;
+                }
+                if (!zombie.flyable)
+                {
+                    zombie.OnDebuffGetter += zombie.TryFrozen;
+                    zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0));
+                }
+            }
+        }
+
+        GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+
+        affectedZombies.Clear();
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+}

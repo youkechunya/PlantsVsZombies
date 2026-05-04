@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
+  m_Name: Pumpkin
+  m_EditorClassIdentifier: 
+  type: 0
+  groundSprite: {fileID: 21300000, guid: 7e58211f7f6ff544188d6a4900fbb9d8, type: 3}
+  image: {fileID: 21300000, guid: bf58a60c8aff96a43b8a87d77071aacf, type: 3}
+  cost: 125
+  prefab: {fileID: 6463229613354037186, guid: 5b0ee1621041db64a8add9a7f4df26d2, type: 3}
+  prefabName: "\u5357\u74DC\u58F3"
+  objDescription: "\u5357\u74DC\u5934\u53EF\u4EE5\u5957\u5728\u5176\u4ED6\u690D\u7269\u5916\u9762\uFF0C\u4FDD\u62A4\u5B83\u4EEC\u4E0D\u88AB\u50F5\u5C38\u5403\u6389\u3002"
+  objectData: "\u82B1\u8D39\uFF1A125\n\u51B7\u5374\uFF1A30\u79D2"
+  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\n\u8001\u5175\u7EA7\uFF1A\u65E0\n\u7CBE\u82F1\u7EA7\uFF1A\u65E0"
+  objectPopCapQuote: "\u5357\u74DC\u5934\u6700\u8FD1\u90FD\u6CA1\u4E86\u4ED6\u8868\u54E5\u7684\u6D88\u606F\uFF0C\u8868\u54E5\u662F\u4E2A\u5927\u660E\u661F\uFF0C\u73A9\u4EC0\u4E48\u8DF3\u8DF3\u7403\u8FD0\u52A8\u3002\u603B\u4E4B\u5357\u74DC\u5934\u53EA\u60F3\u505A\u597D\u81EA\u5DF1\u7684\u672C\u804C\u5DE5\u4F5C\u3002"

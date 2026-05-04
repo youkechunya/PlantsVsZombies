@@ -1,0 +1,160 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Buff : MonoBehaviour
+{
+    [SerializeField] private AnimationClip animate;
+
+    /// <summary>
+    /// µ√buff’ﬂ
+    /// </summary>
+    public BaseCharacter getBuffObj;
+    [SerializeField] private BuffType buffType;
+    [SerializeField] private LayerMask getBuffLayer;
+
+    [SerializeField] private Sprite buffImage;
+
+    public LayerMask GetBuffLayer
+    {
+        get { return getBuffLayer; }
+        set
+        {
+            getBuffLayer = value;
+            switch (buffType)
+            {
+                case BuffType.Armor:
+                    Armor(GetBuffLayer);
+                    break;
+                case BuffType.Firepower:
+                    Firepower(GetBuffLayer);
+                    break;
+                case BuffType.Healall:
+                    Healall(GetBuffLayer);
+                    break;
+                case BuffType.Money:
+                    Money(GetBuffLayer);
+                    break;
+                case BuffType.Speed:
+                    Speed(GetBuffLayer);
+                    break;
+                case BuffType.Veteran:
+                    Veteran(GetBuffLayer);
+                    break;
+            }
+        }
+    }
+
+    [SerializeField] private GameObject sun;
+
+    private void OnEnable()
+    {
+        StartCoroutine(ReturnToPool());
+    }
+
+    IEnumerator ReturnToPool()
+    {
+        yield return new WaitForSeconds(animate.length);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    private void Armor(LayerMask layerMask)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("gcraarmo");
+
+        string layer = Util.GetLayerMaskName(layerMask);
+        if (layer == "Plant")
+        {
+            AudioManager.Instance.adjutant.PlaySound("armor");
+        }
+
+        if (!getBuffObj.getArmor)
+        {
+            getBuffObj.getArmor = true;
+            SetBuffGetter();
+        }
+    }
+
+    private void Firepower(LayerMask layerMask)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("gcrafire");
+
+        string layer = Util.GetLayerMaskName(layerMask);
+        if (layer == "Plant")
+        {
+            AudioManager.Instance.adjutant.PlaySound("firepower");
+        }
+
+        if (!getBuffObj.GetFirepower)
+        {
+            getBuffObj.GetFirepower = true;
+            SetBuffGetter();
+        }
+    }
+
+    private void Healall(LayerMask layerMask)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("gcraheal");
+        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, 99f, layerMask);
+        foreach (var coll in colls)
+        {
+            BaseCharacter character = coll.GetComponent<BaseCharacter>();
+            character.Health = character.MaxHealth;
+        }
+    }
+
+    private void Money(LayerMask layerMask)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("ubonus");
+        string layer = Util.GetLayerMaskName(layerMask);
+        if (layer == "Plant")
+        {
+            int randomCount = Random.Range(6, 10);
+            for (int i = 0; i < randomCount; i++)
+            {
+                GameObject sun = ObjectPool.Instance.GetFromPool(this.sun.name);
+                sun.GetComponent<Sun>().SunValue = 25;
+                sun.transform.position = transform.position;
+            }
+        }
+        else if (layer == "Zombie")
+        {
+            LevelManager.Instance.zombieSpawner.getMoneyTimes++;
+        }
+    }
+
+    private void Speed(LayerMask layerMask)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("gcraspee");
+
+        string layer = Util.GetLayerMaskName(layerMask);
+        if (layer == "Plant")
+        {
+            AudioManager.Instance.adjutant.PlaySound("speed");
+        }
+
+        if (!getBuffObj.GetSpeed)
+        {
+            getBuffObj.GetSpeed = true;
+            SetBuffGetter();
+        }
+    }
+
+    private void Veteran(LayerMask layerMask)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("gcraprom");
+        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, 1.2f, layerMask);
+        foreach (var coll in colls)
+        {
+            if (coll == null)
+                return;
+            coll.GetComponent<VeterancySystem>().InstantUpgrade(1);
+        }
+    }
+
+    private void SetBuffGetter()
+    {
+        GameObject buff = Instantiate(new GameObject(), getBuffObj.transform.Find("BuffGetter").transform);
+        buff.AddComponent<Image>().sprite = buffImage;
+    }
+}

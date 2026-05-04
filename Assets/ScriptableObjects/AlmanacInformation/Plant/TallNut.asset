@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
+  m_Name: TallNut
+  m_EditorClassIdentifier: 
+  type: 0
+  groundSprite: {fileID: 21300000, guid: 7e58211f7f6ff544188d6a4900fbb9d8, type: 3}
+  image: {fileID: 21300000, guid: 491b2a6db8b73c242bb30f7758aaebb9, type: 3}
+  cost: 125
+  prefab: {fileID: 4403649091270803263, guid: 6899d79a93a32b249b4a3d0ac44eb5b5, type: 3}
+  prefabName: "\u9AD8\u575A\u679C"
+  objDescription: "\u9AD8\u575A\u679C\u662F\u575A\u679C\u5899\u7684\u5347\u7EA7\u7248\uFF0C\u80FD\u963B\u6321\u8DF3\u6746\u50F5\u5C38\u3001\u6D77\u8C5A\u9A91\u624B\u50F5\u5C38\u7B49\u8DF3\u8FC7\u5B83\u7684\u50F5\u5C38\u3002"
+  objectData: "\u7279\u70B9\uFF1A\u6BCF\u79D2\u83B7\u5F971\u70B9\u7ECF\u9A8C\n\u82B1\u8D39\uFF1A125\n\u51B7\u5374\uFF1A30\u79D2"
+  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u51CF\u4F24\u6BD4\u4F8B\u63D0\u534720%\n\u8001\u5175\u7EA7\uFF1A\u65E0\r\n\u7CBE\u82F1\u7EA7\uFF1A\u53D7\u5230\u50F5\u5C38\u653B\u51FB\u5219\u53CD\u5F3925%\u7684\u4F24\u5BB3\u7ED9\u50F5\u5C38"
+  objectPopCapQuote: "\u201C\u4EBA\u4EEC\u90FD\u60F3\u77E5\u9053\u575A\u679C\u5899\u548C\u6211\u662F\u5426\u5B58\u5728\u7ADE\u4E89\uFF1F\u201D\u9AD8\u575A\u679C\u7B11\u4E86\uFF0C\u201C\u6211\u4EEC\u4E4B\u95F4\u600E\u4E48\u4F1A\u5B58\u5728\u7ADE\u4E89\uFF1F\u6211\u4EEC\u662F\u54E5\u4EEC\uFF01\u201D\u4ED6\u7684\u58F0\u97F3\u8D8A\u6765\u8D8A\u5C0F\uFF0C\u72E1\u9EE0\u5730\u7B11\u7740\u3002"

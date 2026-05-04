@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e7877c43c645646b8d4f19b4f8a598, type: 3}
+  m_Name: Level29
+  m_EditorClassIdentifier: 
+  type: 0
+  levelID: 29
+  levelName: "\u7B2C\u4E8C\u5341\u4E5D\u5173"
+  mapType: 3
+  selectable: 0
+  spawnCrate: 1
+  spawnCrateDuration: 120
+  unLockPlantsID: 
+  encounteredZombiesId: 
+  bgm:
+  - {fileID: 8300000, guid: 2a33845b50c89d246bb2df2b7d66f799, type: 3}
+  totalWave: 20
+  flagWave: 2
+  zombieSpeedMagnification: 1
+  cooldownMagnification: 1
+  spawnMagnification: 2
+  protectWaveNumber: 3
+  zombieList:
+  - {fileID: 11400000, guid: 07279c01b6261ae48877b8bb8848081e, type: 2}
+  - {fileID: 11400000, guid: 9bffd0f9454e35543adab85bc7eca2b2, type: 2}
+  - {fileID: 11400000, guid: 9bffd0f9454e35543adab85bc7eca2b2, type: 2}
+  - {fileID: 11400000, guid: 9bffd0f9454e35543adab85bc7eca2b2, type: 2}
+  - {fileID: 11400000, guid: 9bffd0f9454e35543adab85bc7eca2b2, type: 2}
+  tombstoneData: 000000000000000000000000000000000000000000000000000000000000000000000000
+  bossList: []
+  originPlants: []
+  conveyorBeltPlants:
+  - seed: {fileID: 11400000, guid: 262737129d08d924e836e135fa658554, type: 2}
+    weight: 4000
+  - seed: {fileID: 11400000, guid: b9a3c19090cab4f44aa471465801fdb9, type: 2}
+    weight: 2500
+  - seed: {fileID: 11400000, guid: 59b395d7034dd084e9be4455cf4c61fd, type: 2}
+    weight: 2000
+  - seed: {fileID: 11400000, guid: e733d4bdd40ae3d43a43f8fe5b978965, type: 2}
+    weight: 3000
+  conveyorBeltSeedSpawnDuration: 3
+  disposableSeeds: []
+  disposableSeedSpawnDuration: 4
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  originSun: 50
+  originPlantRank: 1
+  originZombieRank: 1
+  generateFog: 1
+  fogSprites:
+  - {fileID: -1924328612, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  - {fileID: 394462933, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  - {fileID: 460439071, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  - {fileID: -1450776970, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  - {fileID: 683783859, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  - {fileID: -1910794496, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  - {fileID: -129492274, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  - {fileID: -1994932985, guid: 07f19bfaaa1329f4cb9a30213a6e3b98, type: 3}
+  fogXRange: {x: 5, y: 12}
+  fogYRange: {x: 0, y: 9}

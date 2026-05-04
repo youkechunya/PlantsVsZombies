@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 808925559b6ac754598baa88f720abc1, type: 3}
+  m_Name: Gravebuster
+  m_EditorClassIdentifier: 
+  background: {fileID: -1578119363, guid: ca84ae1468075884d830b6571bd9d130, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  plantName: "\u5893\u7891\u541E\u566C\u8005"
+  icon: {fileID: 21300000, guid: ca9c7e083fa1fe24a9a823f9e362f9de, type: 3}
+  plant: {fileID: 4850633588465362522, guid: 6e02e41a851605240a89940c396ae34e, type: 3}
+  cost: 75
+  cooldown: 7.5

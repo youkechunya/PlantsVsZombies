@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!74 &7400000
+AnimationClip:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TanglekelpGrab
+  serializedVersion: 7
+  m_Legacy: 0
+  m_Compressed: 0
+  m_UseHighQualityCurve: 1
+  m_RotationCurves: []
+  m_CompressedRotationCurves: []
+  m_EulerCurves: []
+  m_PositionCurves: []
+  m_ScaleCurves: []
+  m_FloatCurves:
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.4
+        value: 0
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_IsActive
+    path: Tanglekelp_grab_back1
+    classID: 1
+    script: {fileID: 0}
+    flags: 0
+  m_PPtrCurves:
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 21300000, guid: c391e050a6fe0e946b39a20781dbee00, type: 3}
+    - time: 0.1
+      value: {fileID: 21300000, guid: 7989da3a5ee36f84cb37358a503fc0c6, type: 3}
+    - time: 0.2
+      value: {fileID: 21300000, guid: 0775c93461b237c4e9aebb8989b1bd4b, type: 3}
+    - time: 0.3
+      value: {fileID: 21300000, guid: 11af14c23777eec49ab056f93d8e5f15, type: 3}
+    attribute: m_Sprite
+    path: Tanglekelp_grab_back1
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 21300000, guid: 8c9599c139307c74dbe0442bd52f824f, type: 3}
+    - time: 0.1
+      value: {fileID: 21300000, guid: 5d891b61eeaa2614e8ac97ab3c732612, type: 3}
+    - time: 0.2
+      value: {fileID: 21300000, guid: 38b249fbc83d8094aa4bd5e0c5ce88c9, type: 3}
+    - time: 0.3
+      value: {fileID: 21300000, guid: 87213ecaeb35c334d905e3739c22b3e5, type: 3}
+    - time: 0.4
+      value: {fileID: 21300000, guid: 43d9f74a0389cc749af01709d4e9c5f2, type: 3}
+    attribute: m_Sprite
+    path: Tanglekelp_grab_front1
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
+  m_SampleRate: 10
+  m_WrapMode: 0
+  m_Bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_ClipBindingConstant:
+    genericBindings:
+    - serializedVersion: 2
+      path: 3630923065
+      attribute: 2086281974
+      script: {fileID: 0}
+      typeID: 1
+      customType: 0
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 3630923065
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 2713937301
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    pptrCurveMapping:
+    - {fileID: 21300000, guid: c391e050a6fe0e946b39a20781dbee00, type: 3}
+    - {fileID: 21300000, guid: 7989da3a5ee36f84cb37358a503fc0c6, type: 3}
+    - {fileID: 21300000, guid: 0775c93461b237c4e9aebb8989b1bd4b, type: 3}
+    - {fileID: 21300000, guid: 11af14c23777eec49ab056f93d8e5f15, type: 3}
+    - {fileID: 21300000, guid: 8c9599c139307c74dbe0442bd52f824f, type: 3}
+    - {fileID: 21300000, guid: 5d891b61eeaa2614e8ac97ab3c732612, type: 3}
+    - {fileID: 21300000, guid: 38b249fbc83d8094aa4bd5e0c5ce88c9, type: 3}
+    - {fileID: 21300000, guid: 87213ecaeb35c334d905e3739c22b3e5, type: 3}
+    - {fileID: 21300000, guid: 43d9f74a0389cc749af01709d4e9c5f2, type: 3}
+  m_AnimationClipSettings:
+    serializedVersion: 2
+    m_AdditiveReferencePoseClip: {fileID: 0}
+    m_AdditiveReferencePoseTime: 0
+    m_StartTime: 0
+    m_StopTime: 0.5
+    m_OrientationOffsetY: 0
+    m_Level: 0
+    m_CycleOffset: 0
+    m_HasAdditiveReferencePose: 0
+    m_LoopTime: 0
+    m_LoopBlend: 0
+    m_LoopBlendOrientation: 0
+    m_LoopBlendPositionY: 0
+    m_LoopBlendPositionXZ: 0
+    m_KeepOriginalOrientation: 0
+    m_KeepOriginalPositionY: 1
+    m_KeepOriginalPositionXZ: 0
+    m_HeightFromFeet: 0
+    m_Mirror: 0
+  m_EditorCurves:
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.4
+        value: 0
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_IsActive
+    path: Tanglekelp_grab_back1
+    classID: 1
+    script: {fileID: 0}
+    flags: 0
+  m_EulerEditorCurves: []
+  m_HasGenericRootTransform: 0
+  m_HasMotionFloatCurves: 0
+  m_Events:
+  - time: 0.5
+    functionName: Grab
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0

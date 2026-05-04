@@ -1,0 +1,245 @@
+using System.Linq;
+using UnityEngine;
+
+public class Armor : MonoBehaviour
+{
+    [Header("防具配置")]
+    [SerializeField] private ArmorData primaryArmor;
+    [SerializeField] private ArmorData secondaryArmor;
+
+    /// <summary>
+    /// 防具列表与防具优先级
+    /// </summary>
+    [SerializeField] private ArmorData[] armors;
+
+    /// <summary>
+    /// 本体
+    /// </summary>
+    private BaseZombie character;
+
+    private void Awake()
+    {
+        character = GetComponent<BaseZombie>();
+        // 默认二类防具优先被攻击
+        if (secondaryArmor.armor == null && primaryArmor.armor == null)
+        {
+            Debug.LogError("挂了脚本但没设置任何防具！");
+            return;
+        }
+        else if (secondaryArmor.armor == null && primaryArmor.armor != null)
+            armors = new[] { primaryArmor };
+        else if (secondaryArmor.armor != null && primaryArmor.armor == null)
+            armors = new[] { secondaryArmor };
+        else
+            armors = new[] { secondaryArmor, primaryArmor };
+    }
+
+    private void OnEnable()
+    {
+        foreach (var armor in armors)
+        {
+            if (armor == null) continue;
+            armor.Initialize();
+        }
+    }
+
+    /// <summary>
+    /// 受到伤害
+    /// </summary>
+    /// <param name="attacker"></param>
+    /// <param name="damage"></param>
+    /// <param name="hitPoint"></param>
+    /// <param name="penetrate"></param>
+    /// <returns>是否被防具完全阻挡（免疫状态效果）</returns>
+    public bool TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool penetrate)
+    {
+        // 获取当前防具
+        var activeArmor = armors.FirstOrDefault(a => a.currentHP > 0);
+
+        // 遍历防具列表
+        if (armors.All(a => a.currentHP <= 0))
+        {
+            character.TakeDamage(attacker, damage, hitPoint, true);
+            return false;
+        }
+
+        // 如果当前为二类防具且被穿透类攻击
+        if (activeArmor.type == ArmorData.ArmorType.II && penetrate)
+        {
+            // 搜索一类防具
+            activeArmor = armors.FirstOrDefault(a => a.type == ArmorData.ArmorType.I && a.currentHP > 0);
+            // 如果存在一类防具
+            if (activeArmor != null)
+            {
+                ArmorDefend(activeArmor, attacker, damage, hitPoint);
+                return false;
+            }
+            // 本体承受伤害
+            else
+            {
+                character.TakeDamage(attacker, damage, hitPoint, true);
+                return false;
+            }
+        }
+        // 如果不是穿透伤害且为二类防具，则判断角度由决定由防具还是本体承受伤害
+        else if (!penetrate && activeArmor.type == ArmorData.ArmorType.II)
+        {
+            // 如果被二类防具挡住则免疫此次攻击的减速中毒和冰冻效果
+            Debug.Log($"transform= {activeArmor.centerPoint} hitpoint= {hitPoint}");
+            Debug.Log($"攻击角度：{GetHitAngle(activeArmor.centerPoint, hitPoint)}");
+            if (activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.centerPoint, hitPoint)))
+            {
+                ArmorDefend(activeArmor, attacker, damage, hitPoint);
+                return true;
+            }
+            else
+            {
+                character.TakeDamage(attacker, damage, hitPoint, true);
+                return false;
+            }
+        }
+        // 否则只剩一类防具
+        else
+        {
+            ArmorDefend(activeArmor, attacker, damage, hitPoint);
+            return false;
+        }
+    }
+
+    private void ArmorDefend(ArmorData activeArmor, GameObject attacker, int damage, Vector2 hitPoint)
+    {
+        // 计算防具受到的实际伤害
+        int actualDamage = Mathf.Min(damage, activeArmor.currentHP);
+        // 计算溢出伤害
+        int overflow = damage - actualDamage;
+        activeArmor.currentHP -= actualDamage;
+        character.OnHealthBarUpdate?.Invoke();
+        // 播放受击音效
+        PlayHitSound(activeArmor);
+        // 更新防具外观
+        UpdateAppearance(activeArmor);
+        if (character.spawner != null)
+        {
+            // 更新波长
+            UpdateWaveHP(actualDamage);
+        }
+
+        if (overflow > 0)
+            character.TakeDamage(attacker, overflow, hitPoint, true);
+
+        if (activeArmor.currentHP <= 0)
+            BreakArmor(activeArmor);
+    }
+
+    /// <summary>
+    /// 获取防具剩余血量
+    /// </summary>
+    /// <returns></returns>
+    public int GetArmorHPRemain()
+    {
+        int result = 0;
+        foreach (var item in armors)
+        {
+            result += item.currentHP;
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// 计算对当前波的血量影响
+    /// </summary>
+    /// <param name="actualDamage"></param>
+    private void UpdateWaveHP(int actualDamage)
+    {
+        // 判断当前敌人是否在当前波
+        if (character.belongingWave != character.spawner.wave)
+            return;
+
+        character.spawner.currentWaveHP -= actualDamage;
+    }
+
+    /// <summary>
+    /// 更新外观
+    /// </summary>
+    /// <param name="activeArmor"></param>
+    private void UpdateAppearance(ArmorData activeArmor)
+    {
+        activeArmor.armor.GetComponent<SpriteRenderer>().sprite = activeArmor.GetCurrentAppearance();
+    }
+
+    /// <summary>
+    /// 播放受击音效
+    /// </summary>
+    /// <param name="activeArmor"></param>
+    private void PlayHitSound(ArmorData activeArmor)
+    {
+        if (activeArmor.hitSounds.Length == 0)
+            return;
+
+        int randomSound = Random.Range(0, activeArmor.hitSounds.Length);
+        AudioManager.Instance.sfxPool.PlaySFX(activeArmor.hitSounds[randomSound].name);
+    }
+
+    /// <summary>
+    /// 获取受击点到防具的角度
+    /// </summary>
+    /// <param name="hitPoint"></param>
+    /// <returns></returns>
+    private float GetHitAngle(Transform armor, Vector2 hitPoint)
+    {
+        Vector2 direction = (hitPoint - (Vector2)armor.position).normalized;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        return (angle + 360) % 360;
+    }
+
+    /// <summary>
+    /// 防具损坏
+    /// </summary>
+    /// <param name="armor"></param>
+    private void BreakArmor(ArmorData armor)
+    {
+        armor.armor.GetComponent<SpriteRenderer>().sprite = null;
+
+        if (armor.drop != null)
+            armor.drop.Play();
+
+        //// 遍历防具列表
+        //if (armors.All(a => a.currentHP <= 0))
+        //    character.armor = null;
+
+        character.OnArmorBreak?.Invoke();
+    }
+
+    public void BeCharred()
+    {
+        foreach (var armor in armors)
+        {
+            if (armor.currentHP > 0)
+            {
+                character.spawner.currentWaveHP -= armor.currentHP;
+                //if (!character.Bewitched)
+                //    BreakArmor(armor);
+            }
+        }
+    }
+
+    public int GetMaxHealth()
+    {
+        int result = 0;
+        foreach (var armor in armors)
+        {
+            result += armor.maxHP;
+        }
+        return result;
+    }
+
+    public int GetCurrentHealth()
+    {
+        int result = 0;
+        foreach (var armor in armors)
+        {
+            result += armor.currentHP;
+        }
+        return result;
+    }
+}

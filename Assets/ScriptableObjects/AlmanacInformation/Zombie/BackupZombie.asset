@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
+  m_Name: BackupZombie
+  m_EditorClassIdentifier: 
+  type: 1
+  groundSprite: {fileID: 21300000, guid: 507a3817ac4975147b2689589f69f510, type: 3}
+  image: {fileID: 21300000, guid: 1ef0ede340048f14ea48d7af02faf7ad, type: 3}
+  cost: 125
+  prefab: {fileID: 1801624050172130063, guid: 0f671dd68717f4e4b9c621975021d3e4, type: 3}
+  prefabName: "\u4F34\u821E\u50F5\u5C38"
+  objDescription: "\u7531\u821E\u738B\u50F5\u5C38\u53EC\u5524\uFF0C\u4E0E\u821E\u738B\u50F5\u5C38\u540C\u6B65\u79FB\u52A8\u548C\u8DF3\u821E\u3002"
+  objectData: "\u6218\u529B\u503C\uFF1A0\n\u51FA\u602A\u6743\u91CD\uFF1A0"
+  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\uFF0C\u901F\u5EA6\u63D0\u534740%\n\u8001\u5175\u7EA7\uFF1A\u65E0\n\u7CBE\u82F1\u7EA7\uFF1A\u65E0"
+  objectPopCapQuote: "\u4F34\u821E\u50F5\u5C38\u66FE\u5728\u4F4D\u4E8E\u50F5\u5C38\u7EBD\u7EA6\u7684\u201C\u5480\u8389\u4E9A\u8868\u6F14\u827A\u672F\u5B66\u9662\u201D\u94BB\u7814\u8FC7\u516D\u5E74\u7684\u821E\u6280\u3002"

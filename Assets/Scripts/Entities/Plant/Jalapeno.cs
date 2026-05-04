@@ -1,0 +1,68 @@
+using UnityEngine;
+
+public class Jalapeno : CharredPlant
+{
+    private readonly float fireScale = 0.75f;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
+
+    protected override void Boom()
+    {
+        if (LevelManager.Instance.iceLineRenderers[row] != null)
+        {
+            Destroy(LevelManager.Instance.iceLineRenderers[row]);
+            LevelManager.Instance.iceLineRenderers[row] = null;
+        }
+        ScreenShake.Instance.Shake(0.15f, 0.2f);
+        Vector3 explosionPosition = transform.position + new Vector3(-10, 0, 0);
+        explosionPosition.y = 1.66f - row * 0.9f;
+        for (int i = 0; i < 23; i++)
+        {
+            if (Elite)
+            {
+                SummonBoom(explosionPosition);
+                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0));
+                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0));
+                explosionPosition += new Vector3(0.8f, 0, 0);
+            }
+            else
+            {
+                SummonBoom(explosionPosition);
+                explosionPosition += new Vector3(0.8f, 0, 0);
+            }
+        }
+        explosionPosition = transform.position + new Vector3(0, -4.2f, 0);
+        if (veterancySystem.Rank >= 2 || Elite)
+        {
+            for (int i = 0; i < 14; i++)
+            {
+                SummonBoom(explosionPosition);
+                explosionPosition += new Vector3(0, 0.9f, 0);
+            }
+        }
+        for (int i = 0; i < 9; i++)
+        {
+            GridManager.Instance.UpdateIceGrid(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4), 0);
+        }
+        AudioManager.Instance.sfxPool.PlaySFX(sound.name);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    private void SummonBoom(Vector3 explosionPosition)
+    {
+        GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosive.name);
+        boomParticle.transform.position = explosionPosition;
+        boomParticle.transform.localScale = Vector3.one * fireScale;
+        GameObject boom = ObjectPool.Instance.GetFromPool(explosion.name);
+        boom.transform.position = boomParticle.transform.position;
+        Boom boomConfig = boom.GetComponent<Boom>();
+        boomConfig.isCharred = true;
+        boomConfig.isJalapeno = true;
+        boomConfig.damage = 1800;
+        boomConfig.BoomRadius = explodeRange;
+    }
+}

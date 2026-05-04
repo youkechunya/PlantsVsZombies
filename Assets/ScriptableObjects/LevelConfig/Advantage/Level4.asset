@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e7877c43c645646b8d4f19b4f8a598, type: 3}
+  m_Name: Level4
+  m_EditorClassIdentifier: 
+  type: 0
+  levelID: 4
+  levelName: "\u7B2C\u56DB\u5173"
+  mapType: 0
+  selectable: 0
+  spawnCrate: 0
+  spawnCrateDuration: 0
+  unLockPlantsID: 07000000
+  encounteredZombiesId: 
+  bgm:
+  - {fileID: 8300000, guid: b539c1fc141bc7545b84069129a7efa1, type: 3}
+  totalWave: 16
+  flagWave: 1
+  zombieSpeedMagnification: 1
+  cooldownMagnification: 1
+  spawnMagnification: 1
+  protectWaveNumber: 1
+  zombieList:
+  - {fileID: 11400000, guid: 07279c01b6261ae48877b8bb8848081e, type: 2}
+  - {fileID: 11400000, guid: 73a802307144a1e4082fc08066f98428, type: 2}
+  - {fileID: 11400000, guid: 109221d78e3725341905f9ea3f273054, type: 2}
+  tombstoneData: 000000000000000000000000000000000000000000000000000000000000000000000000
+  bossList: []
+  originPlants:
+  - position: {x: 5, y: 3, z: 0}
+    plant: {fileID: 2829607557189492463, guid: 531ca9209b9b45342b90060f90d0ea9e, type: 3}
+    originVeterancy: 0
+  - position: {x: 5, y: 1, z: 0}
+    plant: {fileID: 2829607557189492463, guid: 531ca9209b9b45342b90060f90d0ea9e, type: 3}
+    originVeterancy: 0
+  - position: {x: 1, y: 2, z: 0}
+    plant: {fileID: 6466387249146197879, guid: c0a7c27e5b3a7d64cb5498b2aa353d5e, type: 3}
+    originVeterancy: 0
+  - position: {x: 0, y: 0, z: 0}
+    plant: {fileID: 6447306434421479404, guid: dc109e4a51daa744da01953a747805c9, type: 3}
+    originVeterancy: 0
+  - position: {x: 0, y: 4, z: 0}
+    plant: {fileID: 6447306434421479404, guid: dc109e4a51daa744da01953a747805c9, type: 3}
+    originVeterancy: 0
+  - position: {x: 0, y: 2, z: 0}
+    plant: {fileID: 8965118783221000105, guid: f1c4f5f1ef8a4484a8f6a700d43f0523, type: 3}
+    originVeterancy: 0
+  conveyorBeltPlants: []
+  disposableSeeds: []
+  disposableSeedSpawnDuration: 60
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  originSun: 50
+  originPlantRank: 1
+  originZombieRank: 1

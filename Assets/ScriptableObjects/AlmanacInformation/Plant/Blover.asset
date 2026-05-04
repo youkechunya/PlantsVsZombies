@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
+  m_Name: Blover
+  m_EditorClassIdentifier: 
+  type: 0
+  groundSprite: {fileID: 21300000, guid: 7e58211f7f6ff544188d6a4900fbb9d8, type: 3}
+  image: {fileID: 21300000, guid: 29c1501ad645b294a8bbe3f4f5a11b33, type: 3}
+  cost: 100
+  prefab: {fileID: 7955471854004275497, guid: a363fc22a39aa354faa11b296f3c0e22, type: 3}
+  prefabName: "\u4E09\u53F6\u8349"
+  objDescription: "\u4E09\u53F6\u8349\u4F1A\u5439\u8D70\u6240\u6709\u6C14\u7403\u50F5\u5C38\u548C\u8FF7\u96FE\u3002\u5BF9\u96FE\u4E2D\u51FA\u73B0\u7684\u5927\u7247\u6C14\u7403\u50F5\u5C38\u7279\u522B\u6709\u6548\u3002"
+  objectData: "\u82B1\u8D39\uFF1A100\n\u51B7\u5374\uFF1A30\u79D2"
+  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u653B\u901F\u63D0\u534740%\uFF0C\u8840\u91CF\u63D0\u534725%\n\u8001\u5175\u7EA7\uFF1A\u65E0\n\u7CBE\u82F1\u7EA7\uFF1A\u51B0\u51BB\u5168\u573A\u50F5\u5C38\u5E76\u9020\u6210100\u70B9\u4F24\u5BB3"
+  objectPopCapQuote: "\u4E94\u5C81\u751F\u65E5\u65F6\uFF0C\u4E09\u53F6\u8349\u5F97\u5230\u4E86\u4E00\u4E2A\u95EA\u4EAE\u7684\u86CB\u7CD5\u3002\u5979\u8BB8\u597D\u613F\uFF0C\u6DF1\u5438\u4E00\u53E3\u6C14\uFF0C\u5374\u53EA\u5439\u706D\u4E8660%\u7684\u8721\u70DB\u3002\u5979\u6CA1\u6709\u653E\u5F03\uFF0C\u5C0F\u65F6\u5019\u7684\u5931\u8D25\u4FC3\u4F7F\u5979\u66F4\u52A0\u52AA\u529B\u3002"

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be968dc86464ca489aa2f767eec61cd, type: 3}
+  m_Name: Plantern
+  m_EditorClassIdentifier: 
+  type: 0
+  groundSprite: {fileID: 21300000, guid: 8b16247b2db9e08479a5db995be74ebb, type: 3}
+  image: {fileID: 21300000, guid: bd87fbb6bc15b1e40be33a041183fdf7, type: 3}
+  cost: 25
+  prefab: {fileID: 4880965527207776585, guid: 2d1d9bb836c952546a3a8002b7668db5, type: 3}
+  prefabName: "\u8DEF\u706F\u82B1"
+  objDescription: "\u8DEF\u706F\u82B1\u53EF\u4EE5\u7167\u4EAE\u8FF7\u96FE\uFF0C\u8BA9\u4F60\u770B\u6E05\u8303\u56F4\u5185\u7684\u50F5\u5C38\u3002"
+  objectData: "\u7279\u70B9\uFF1A\u53EA\u6709\u5728\u8FF7\u96FE\u4E2D\u624D\u80FD\u6BCF\u79D2\u83B7\u5F971\u70B9\u7ECF\u9A8C\n\u82B1\u8D39\uFF1A50\n\u51B7\u5374\uFF1A30\u79D2"
+  objectExtraData: "\u57FA\u7840\u5347\u7EA7\uFF1A\u8840\u91CF\u63D0\u534725%\r\n\u8001\u5175\u7EA7\uFF1A\u7167\u660E\u8303\u56F4\u6269\u592750%\r\n\u7CBE\u82F1\u7EA7\uFF1A3x3\u8303\u56F4\u5185\u7684\u50F5\u5C38\u5C06\u6301\u7EED\u83B7\u5F974\u79D2\u6050\u60E7\u6548\u679C"
+  objectPopCapQuote: "\u8DEF\u706F\u82B1\u62B5\u89E6\u79D1\u5B66\uFF0C\u4ED6\u53EA\u4F1A\u57CB\u5934\u86EE\u5E72\u3002\u5176\u4ED6\u690D\u7269\u5403\u7684\u662F\u5149\uFF0C\u6324\u51FA\u7684\u662F\u6C27\u6C14\uFF1B\u8DEF\u706F\u82B1\u5403\u7684\u662F\u9ED1\u6697\uFF0C\u6324\u51FA\u7684\u5374\u662F\u5149\u3002\u201C\u6211\u4E0D\u4F1A\u8BF4\u8FD9\u662F\u5DEB\u672F\u2026\u2026\u201D\u4ED6\u8BF4\u3002"

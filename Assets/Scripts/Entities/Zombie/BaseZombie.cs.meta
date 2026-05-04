@@ -1,0 +1,31 @@
+fileFormatVersion: 2
+guid: 010d739cdd84c464ab1fce019122f1e3
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - iceTrap: {instanceID: 0}
+  - outerUpperArmSprite: {instanceID: 0}
+  - outerLowerArmSprite: {instanceID: 0}
+  - outerHandSprite: {instanceID: 0}
+  - innerUpperArmSprite: {instanceID: 0}
+  - innerLowerArmSprite: {instanceID: 0}
+  - innerHandSprite: {instanceID: 0}
+  - lossArmSprite: {instanceID: 0}
+  - outerEatingHandSprite: {instanceID: 0}
+  - outerUpperArm: {instanceID: 0}
+  - outerLowerArm: {instanceID: 0}
+  - outerHand: {instanceID: 0}
+  - innerUpperArm: {instanceID: 0}
+  - innerLowerArm: {instanceID: 0}
+  - innerHand: {instanceID: 0}
+  - arm: {fileID: 3326097819344920118, guid: 06f99890c03cda64db0522c65c4d208c, type: 3}
+  - armSprite: {instanceID: 0}
+  - armor: {instanceID: 0}
+  - spawner: {instanceID: 0}
+  - headDrop: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
