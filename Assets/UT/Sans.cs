@@ -92,7 +92,7 @@ public class Sans : PeaShooter
 
     public override void Attack()
     {
-        for (int i = 0; i < shootCount; i++)
+        for (int i = 0; i < ShootCount; i++)
         {
             float randomX = Random.Range(transform.position.x - 1f, transform.position.x + 1f);
             float randomY = Random.Range(transform.position.y - 1f, transform.position.y + 1f);
@@ -114,16 +114,16 @@ public class Sans : PeaShooter
     {
         if (Elite)
         {
-            shootCount = 3;
+            ShootCount = 3;
             return;
         }
         if (upgradeCount == 0)
         {
-            shootCount = 1;
+            ShootCount = 1;
         }
         else if (upgradeCount == 1)
         {
-            shootCount = 2;
+            ShootCount = 2;
         }
     }
 

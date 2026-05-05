@@ -37,13 +37,13 @@ public class PuffShroom : PeaShooter
         if (Elite)
         {
             detectedRange = 8f;
-            shootCount = 2;
+            ShootCount = 2;
             return;
         }
         if (upgradeCount == 0)
         {
             detectedRange = baseDetectedRange;
-            shootCount = 1;
+            ShootCount = 1;
         }
         else if (upgradeCount == 1)
         {

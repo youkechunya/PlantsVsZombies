@@ -4,18 +4,18 @@ public class SnowPeaShooter : PeaShooter
     {
         if (Elite)
         {
-            shootCount = 3;
+            ShootCount = 3;
             pea = projectile[1];
             return;
         }
         if (upgradeCount == 0)
         {
-            shootCount = 1;
+            ShootCount = 1;
             pea = projectile[0];
         }
         if (upgradeCount == 1)
         {
-            shootCount = 3;
+            ShootCount = 3;
         }
     }
 }

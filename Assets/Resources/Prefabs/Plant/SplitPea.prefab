@@ -326,7 +326,6 @@ Transform:
   m_Children:
   - {fileID: 8770110486114776302}
   - {fileID: 8031893494681907488}
-  - {fileID: 3060149278822244817}
   m_Father: {fileID: 7859805734265752905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4551283052149272354
@@ -1085,6 +1084,7 @@ Transform:
   - {fileID: 3275379489005609712}
   - {fileID: 7232135367304995906}
   - {fileID: 2585973691152527258}
+  - {fileID: 3060149278822244817}
   - {fileID: 1925513613523895390}
   - {fileID: 4893591127105177128}
   - {fileID: 5891678158927255904}
@@ -1140,6 +1140,7 @@ MonoBehaviour:
   lilyPad: 0
   aquatic: 0
   cannotPlaceOnLilyPad: 0
+  stackable: 0
   xRange: {x: 0, y: 0}
   yRange: {x: 0, y: 0}
 --- !u!114 &1585756638789942020
@@ -1219,6 +1220,7 @@ MonoBehaviour:
   shootPoint: {fileID: 8031893494681907488}
   shootDuration: 1.4
   shootCount: 1
+  currentShootCount: 0
   baseDetectedRange: 8
   detectedRange: 0
   shootSound:
@@ -2044,14 +2046,14 @@ Transform:
   m_GameObject: {fileID: 8503580497047399696}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.44297662, y: 0.093724154, z: 0}
-  m_LocalScale: {x: 0.9953662, y: 1.0285703, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_LocalPosition: {x: -0.38973987, y: 0.06157644, z: -0.08636555}
+  m_LocalScale: {x: 0.8716989, y: 0.89152455, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9044598646562459183}
   - {fileID: 5821991911022928108}
   - {fileID: 2659252655732000681}
-  m_Father: {fileID: 1925513613523895390}
+  m_Father: {fileID: 7859805734265752905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2555767823087979416
 SpriteRenderer:

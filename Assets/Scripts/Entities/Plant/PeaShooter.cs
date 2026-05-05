@@ -24,14 +24,25 @@ public class PeaShooter : BasePlant
     /// 下次射击间隔
     /// </summary>
     [SerializeField] protected float shootDuration = 1.4f;
-    protected readonly float shootDurationMin = 1.36f - 0.2f;
-    protected readonly float shootDurationMax = 1.5f - 0.2f;
+    protected readonly float shootDurationMin = 1.36f;
+    protected readonly float shootDurationMax = 1.5f;
     protected bool shootCompleted = true;
     protected float shootSpeed = 1.0f;
     /// <summary>
     /// 一次射击数量
     /// </summary>
-    [SerializeField] protected int shootCount = 1;
+    [SerializeField] private int shootCount = 1;
+
+    protected int ShootCount
+    {
+        get => shootCount;
+        set
+        {
+            shootCount = value;
+            animator.SetInteger("ShootCount", shootCount);
+        }
+    }
+    [SerializeField] protected int currentShootCount = 0;
 
     [SerializeField] protected float baseDetectedRange = 8f;
     [SerializeField] protected float detectedRange;
@@ -70,42 +81,40 @@ public class PeaShooter : BasePlant
         shootSpeed = 1.0f;
         pea = projectile[0];
         detectedRange = baseDetectedRange;
+        animator.SetInteger("ShootCount", ShootCount);
     }
 
     public virtual void Attack()
     {
-        float x = shootPoint.position.x;
-        for (int i = 0; i < shootCount; i++)
+        // 发射豌豆
+        GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+        pea.transform.DOKill();
+        pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
+        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+        if (projectile != null)
         {
-            // 发射豌豆
-            GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
-            pea.transform.DOKill();
-            pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
-            BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-            if (projectile != null)
-            {
-                projectile.antiAir = false;
-                projectile.Row = row;
-                projectile.needChangeRow = false;
-                projectile.Shooter = gameObject;
-            }
-            x -= 0.3f;
+            projectile.antiAir = false;
+            projectile.Row = row;
+            projectile.needChangeRow = false;
+            projectile.Shooter = gameObject;
         }
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        currentShootCount++;
         // 刷新冷却时间
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-    }
-
-    protected override void UpdateAction()
-    {
-        if (!DetectedRay(transform.position, false, transform.right))
+        if (currentShootCount == ShootCount)
         {
+            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            currentShootCount = 0;
             shootCompleted = true;
             animator.SetLayerWeight(1, 0f);
             ChangeState(PlantState.Idle);
         }
+    }
+
+    protected override void UpdateAction()
+    {
     }
 
     protected override void UpdateIdle()
@@ -118,8 +127,11 @@ public class PeaShooter : BasePlant
         ChangeState(PlantState.Action);
     }
 
-    protected bool DetectedRay(Vector2 detectedPoint, bool antiAir, Vector3 dir,bool globalFind = false)
+    protected virtual bool DetectedRay(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
     {
+        if (shootDuration > 0)
+            return false;
+
         // 检测前方是否有僵尸
         RaycastHit2D[] hits = Physics2D.RaycastAll(detectedPoint, dir, detectedRange, enemyLayer);
         if (hits.Length == 0)
@@ -128,8 +140,7 @@ public class PeaShooter : BasePlant
         zombies.Clear();
         foreach (var hit in hits)
         {
-            var character = hit.collider.GetComponent<BaseCharacter>();
-            if (character != null)
+            if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
             {
                 if (globalFind && character.row == row)
                     continue;
@@ -144,9 +155,6 @@ public class PeaShooter : BasePlant
         if (zombies.Count == 0)
             return false;
 
-        if (shootDuration > 0)
-            return false;
-
         return true;
     }
 
@@ -154,18 +162,18 @@ public class PeaShooter : BasePlant
     {
         if (Elite)
         {
-            shootCount = 2;
+            ShootCount = 2;
             pea = projectile[1];
             return;
         }
         if (upgradeCount == 0)
         {
             pea = projectile[0];
-            shootCount = 1;
+            ShootCount = 1;
         }
         else if (upgradeCount == 1)
         {
-            shootCount = 2;
+            ShootCount = 2;
         }
     }
 

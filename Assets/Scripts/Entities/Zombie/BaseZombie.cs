@@ -41,7 +41,7 @@ public abstract class BaseZombie : BaseCharacter
     protected float baseDetectRange = 0.05f;
     [SerializeField] protected float currentDetectRange;
     protected Vector3 detectedBoxSize;
-    private bool detectedTarget;
+    protected bool detectedTarget;
     // ÄÚ²¿×´Ì¬
     [SerializeField] protected ZombieState currentState = ZombieState.Walking;
     /// <summary>

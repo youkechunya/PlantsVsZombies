@@ -82,80 +82,86 @@ public class ThreePeater : PeaShooter
             return;
 
         shootCompleted = false;
+        animator.SetLayerWeight(1, 1f);
         ChangeState(PlantState.Action);
     }
 
     public override void Attack()
     {
-        for (int i = 0; i < shootCount; i++)
+        for (int j = 0; j < 3; j++)
         {
-            for (int j = 0; j < 3; j++)
+            float x = shootPoint.position.x;
+            // ∑¢…‰Õ„∂π
+            GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+            pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
+            BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+            switch (j)
             {
-                float x = shootPoint.position.x;
-                // ∑¢…‰Õ„∂π
-                GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
-                pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
-                BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-                switch (j)
-                {
-                    case 0:
-                        if (row == 0)
+                case 0:
+                    if (row == 0)
+                    {
+                        projectile.Row = 0;
+                        pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
+                    }
+                    else
+                    {
+                        projectile.Row = row - 1;
+                        if (LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight)
                         {
-                            projectile.Row = 0;
-                            pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
+                            if (projectile.Row == 0 || projectile.Row == 1 || projectile.Row == 2)
+                                projectile.changeRowY = 2 - projectile.Row;
+                            else
+                                projectile.changeRowY = 2.4f - projectile.Row;
                         }
                         else
+                            projectile.changeRowY = 1.8f - projectile.Row;
+                        projectile.startMovingTween = projectile.transform.parent.DOMoveY(projectile.changeRowY, 0.3f);
+                    }
+                    projectile.needChangeRow = true;
+                    break;
+                case 1:
+                    projectile.Row = row;
+                    projectile.needChangeRow = false;
+                    break;
+                case 2:
+                    if (row == edgeRowIndex)
+                    {
+                        projectile.Row = edgeRowIndex;
+                        pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
+                    }
+                    else
+                    {
+                        projectile.Row = row + 1;
+                        if (LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight)
                         {
-                            projectile.Row = row - 1;
-                            if (LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight)
-                            {
-                                if (projectile.Row == 0 || projectile.Row == 1 || projectile.Row == 2)
-                                    projectile.changeRowY = 2 - projectile.Row;
-                                else
-                                    projectile.changeRowY = 2.4f - projectile.Row;
-                            }
+                            if (projectile.Row == 0 || projectile.Row == 1 || projectile.Row == 2)
+                                projectile.changeRowY = 2 - projectile.Row;
                             else
-                                projectile.changeRowY = 1.8f - projectile.Row;
-                            projectile.startMovingTween = projectile.transform.parent.DOMoveY(projectile.changeRowY, 0.3f);
-                        }
-                        projectile.needChangeRow = true;
-                        break;
-                    case 1:
-                        projectile.Row = row;
-                        projectile.needChangeRow = false;
-                        break;
-                    case 2:
-                        if (row == edgeRowIndex)
-                        {
-                            projectile.Row = edgeRowIndex;
-                            pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
+                                projectile.changeRowY = 2.4f - projectile.Row;
                         }
                         else
-                        {
-                            projectile.Row = row + 1;
-                            if (LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight)
-                            {
-                                if (projectile.Row == 0 || projectile.Row == 1 || projectile.Row == 2)
-                                    projectile.changeRowY = 2 - projectile.Row;
-                                else
-                                    projectile.changeRowY = 2.4f - projectile.Row;
-                            }
-                            else
-                                projectile.changeRowY = 1.8f - projectile.Row;
-                            projectile.startMovingTween = projectile.transform.parent.DOMoveY(projectile.changeRowY, 0.3f);
-                        }
-                        projectile.needChangeRow = true;
-                        break;
-                }
-
-                projectile.Shooter = gameObject;
+                            projectile.changeRowY = 1.8f - projectile.Row;
+                        projectile.startMovingTween = projectile.transform.parent.DOMoveY(projectile.changeRowY, 0.3f);
+                    }
+                    projectile.needChangeRow = true;
+                    break;
             }
+
+            projectile.Shooter = gameObject;
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        currentShootCount++;
         // À¢–¬¿‰»¥ ±º‰
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        if (currentShootCount == ShootCount)
+        {
+            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            currentShootCount = 0;
+            shootCompleted = true;
+            animator.SetLayerWeight(1, 0f);
+            ChangeState(PlantState.Idle);
+        }
     }
 
     protected void ChangePea()

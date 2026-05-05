@@ -11,7 +11,7 @@ public class Cactus : PeaShooter
     public override void Attack()
     {
         float x = shootPoint.position.x;
-        for (int i = 0; i < shootCount; i++)
+        for (int i = 0; i < ShootCount; i++)
         {
             GameObject cactus = ObjectPool.Instance.GetFromPool(this.pea.name);
             cactus.transform.DOKill();
@@ -52,18 +52,18 @@ public class Cactus : PeaShooter
         if (Elite)
         {
             projectileAttackableCount = 3;
-            shootCount = 2;
+            ShootCount = 2;
             return;
         }
         if (upgradeCount == 0)
         {
             projectileAttackableCount = 1;
-            shootCount = 1;
+            ShootCount = 1;
         }
         else if (upgradeCount == 1)
         {
             projectileAttackableCount = 1;
-            shootCount = 2;
+            ShootCount = 2;
         }
     }
 }

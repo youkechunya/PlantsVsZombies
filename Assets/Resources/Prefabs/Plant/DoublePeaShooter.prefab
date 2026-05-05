@@ -712,11 +712,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5927564056857163401}
+  - component: {fileID: 7671509086823418470}
   - component: {fileID: 6746677809497308813}
   - component: {fileID: 9122742421696701156}
   - component: {fileID: 3215290397439461104}
   - component: {fileID: 1185538689895340349}
-  - component: {fileID: 7671509086823418470}
   - component: {fileID: 1853808566344662522}
   - component: {fileID: -6382371745910918521}
   - component: {fileID: -2051395289918578450}
@@ -755,6 +755,27 @@ Transform:
   - {fileID: 6925391783506285410}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &7671509086823418470
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3848357314932390890}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a53034797d945224296dbc1c5eaf9970, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &6746677809497308813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -782,6 +803,7 @@ MonoBehaviour:
   lilyPad: 0
   aquatic: 0
   cannotPlaceOnLilyPad: 0
+  stackable: 0
   xRange: {x: 0, y: 0}
   yRange: {x: 0, y: 0}
 --- !u!114 &9122742421696701156
@@ -860,6 +882,7 @@ MonoBehaviour:
   shootPoint: {fileID: 4319869601493594338}
   shootDuration: 1.4
   shootCount: 2
+  currentShootCount: 0
   baseDetectedRange: 8
   detectedRange: 0
   shootSound:
@@ -938,27 +961,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!95 &7671509086823418470
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3848357314932390890}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a53034797d945224296dbc1c5eaf9970, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1853808566344662522
 MonoBehaviour:
   m_ObjectHideFlags: 0

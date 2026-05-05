@@ -3,61 +3,118 @@ using UnityEngine;
 
 public class SplitPea : PeaShooter
 {
+    /// <summary>
+    /// œ¬¥Œ…‰ª˜º‰∏Ù
+    /// </summary>
+    [SerializeField] protected float splitShootDuration = 1.4f;
+    protected bool splitShootCompleted = true;
+    protected int splitShootCount = 2;
+    protected int currentSplitShootCount = 0;
+
     [SerializeField] private Transform splitShootPoint;
 
     [SerializeField] private GameObject splitPea;
 
+    protected override void Update()
+    {
+        base.Update();
+
+        if (splitShootCompleted)
+            splitShootDuration -= Time.deltaTime;
+    }
+
+    protected override void Initial()
+    {
+        base.Initial();
+        currentSplitShootCount = 0;
+    }
+
+    protected override bool DetectedRay(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
+    {
+        if (splitShootDuration > 0)
+            return false;
+
+        return base.DetectedRay(detectedPoint, antiAir, dir, globalFind);
+    }
+
     protected override void UpdateIdle()
     {
-        if (!DetectedRay(transform.position, false, transform.right) &&
-            !DetectedRay(transform.position, false, -transform.right))
+        bool left = DetectedRay(transform.position, false, -transform.right);
+        bool right = DetectedRay(transform.position, false, transform.right);
+
+        animator.SetBool("Left", left);
+        animator.SetBool("Right", right);
+        if (!left && !right)
+        {
+            ChangeState(PlantState.Idle);
             return;
+        }
 
         shootCompleted = false;
+        splitShootCompleted = false;
         ChangeState(PlantState.Action);
+        if (left)
+            animator.SetLayerWeight(1, 1f);
+        if (right)
+            animator.SetLayerWeight(2, 1f);
     }
 
     public override void Attack()
     {
-        float x = shootPoint.position.x;
-        float splitX = splitShootPoint.position.x;
-        for (int i = 0; i < shootCount; i++)
+        // ∑¢…‰Õ„∂π
+        GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+        pea.transform.DOKill();
+        pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
+        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+        if (projectile != null)
         {
-            // ∑¢…‰Õ„∂π
-            GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
-            pea.transform.DOKill();
-            pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
-            BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-            if (projectile != null)
-            {
-                projectile.antiAir = false;
-                projectile.Row = row;
-                projectile.needChangeRow = false;
-                projectile.Shooter = gameObject;
-            }
-            x -= 0.3f;
-            for (int j = 0; j < 2; j++)
-            {
-                // ∑¢…‰Õ„∂π
-                GameObject splitPea = ObjectPool.Instance.GetFromPool(this.splitPea.name);
-                splitPea.transform.DOKill();
-                splitPea.transform.SetPositionAndRotation(new Vector2(splitX, splitShootPoint.position.y), Quaternion.Euler(0, 180, 0));
-                BaseProjectile splitProjectile = splitPea.GetComponentInChildren<BaseProjectile>(true);
-                if (splitProjectile != null)
-                {
-                    splitProjectile.antiAir = false;
-                    splitProjectile.Row = row;
-                    splitProjectile.needChangeRow = false;
-                    splitProjectile.Shooter = gameObject;
-                }
-                splitX += 0.3f;
-            }
+            projectile.antiAir = false;
+            projectile.Row = row;
+            projectile.needChangeRow = false;
+            projectile.Shooter = gameObject;
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        currentShootCount++;
         // À¢–¬¿‰»¥ ±º‰
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        if (currentShootCount == ShootCount)
+        {
+            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            currentShootCount = 0;
+            shootCompleted = true;
+            animator.SetLayerWeight(2, 0f);
+            ChangeState(PlantState.Idle);
+        }
+    }
+
+    public void SplitAttack()
+    {
+        // ∑¢…‰Õ„∂π
+        GameObject splitPea = ObjectPool.Instance.GetFromPool(this.splitPea.name);
+        splitPea.transform.DOKill();
+        splitPea.transform.SetPositionAndRotation(splitShootPoint.position, Quaternion.Euler(0, 180, 0));
+        BaseProjectile splitProjectile = splitPea.GetComponentInChildren<BaseProjectile>(true);
+        if (splitProjectile != null)
+        {
+            splitProjectile.antiAir = false;
+            splitProjectile.Row = row;
+            splitProjectile.needChangeRow = false;
+            splitProjectile.Shooter = gameObject;
+        }
+        // ≤•∑≈…˘“Ù
+        int randomSound = Random.Range(0, shootSound.Length);
+        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        currentSplitShootCount++;
+        // À¢–¬¿‰»¥ ±º‰
+        if (currentSplitShootCount == splitShootCount)
+        {
+            splitShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            currentSplitShootCount = 0;
+            splitShootCompleted = true;
+            animator.SetLayerWeight(1, 0f);
+            ChangeState(PlantState.Idle);
+        }
     }
 
     protected override void SpecialEffect()
