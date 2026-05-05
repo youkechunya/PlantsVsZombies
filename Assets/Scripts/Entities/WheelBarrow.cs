@@ -1,4 +1,6 @@
 using System.Collections;
+using Unity.VisualScripting;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -73,6 +75,47 @@ public class WheelBarrow : Prop
             return;
         }
 
+        UpdateCellPosition();
+        bool flowControl = CheckPlacement();
+        if (!flowControl)
+            return;
+    }
+
+    private bool CheckPlacement()
+    {
+        if (currentPlant == null)
+            return false;
+
+        if (!currentPlant.gameObject.activeInHierarchy)
+        {
+            PlantDeadOnWheelBarrow();
+            return false;
+        }
+
+        bool showableTip;
+        if (beforePlace.stackable)
+        {
+            showableTip = !GridManager.Instance.FindStackablePlant(cellPosition, currentPlant.GetType());
+        }
+        else
+        {
+            showableTip = GridManager.Instance.CheckGridPlaceable(cellPosition);
+        }
+
+        if (showableTip)
+        {
+            GetTip();
+        }
+        else if (tip != null)
+        {
+            tip.SetActive(false);
+        }
+
+        return true;
+    }
+
+    private void UpdateCellPosition()
+    {
         // 获取鼠标的世界坐标
         mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
@@ -80,32 +123,13 @@ public class WheelBarrow : Prop
         cellPosition = GridManager.grid.WorldToCell(mousePos);
         cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
         cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
-
-        if (currentPlant == null)
-            return;
-
-        if (!currentPlant.gameObject.activeInHierarchy)
-        {
-            PlantDeadOnWheelBarrow();
-            return;
-        }
-
-        // 如果当前格子没有植物
-        if (GridManager.Instance.CheckGridPlaceable(cellPosition))
-        {
-            // 获取当前格子坐标的中心位置
-            GetTip();
-        }
-        // 如果当前格子有植物
-        else
-        {
-            if (tip != null)
-                tip.SetActive(false);
-        }
     }
 
     private void GetTip()
     {
+        if (tip == null)
+            return;
+
         targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition);
         targetPosition.y += beforePlace.offset;
         tip.SetActive(true);
@@ -122,52 +146,70 @@ public class WheelBarrow : Prop
 
     void Pick(InputAction.CallbackContext ctx)
     {
-        if (!focus || isPick || currentFocusPlant == null)
+        if (!focus || isPick || currentFocusPlant == null ||
+            currentFocusPlant.beforePlaceScript == null ||
+            !currentFocusPlant.gameObject.activeInHierarchy)
         {
             propMovement.Cancel();
+            return;
+        }
+
+        if (currentFocusPlant.beforePlaceScript.gravebuster
+            || currentFocusPlant.beforePlaceScript.lilyPad
+            || currentFocusPlant.beforePlaceScript.aquatic)
+        {
+            propMovement.Cancel();
+            return;
+        }
+
+        AudioManager.Instance.sfxPool.PlaySFX("plant2");
+
+        currentPlant = currentFocusPlant;
+        beforePlace = currentPlant.GetComponent<BeforePlace>();
+        if (beforePlace.stackable)
+        {
+            GridManager.Instance.RemoveStackableGrid(currentPlant.cellPosition, currentPlant.GetType());
         }
         else
         {
-            if (currentFocusPlant.beforePlaceScript.gravebuster
-                || currentFocusPlant.beforePlaceScript.lilyPad
-                || currentFocusPlant.beforePlaceScript.aquatic)
-            {
-                propMovement.Cancel();
-                return;
-            }
-
-            AudioManager.Instance.sfxPool.PlaySFX("plant2");
-
-            currentPlant = currentFocusPlant;
-            beforePlace = currentPlant.GetComponent<BeforePlace>();
-
             GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, 1);
-
-            currentPlant.Pause = true;
-            beforeTag = currentPlant.tag;
-            currentPlant.tag = "AbsoluteImmunity";
-
-            // 设置为无敌状态
-            originScale = currentPlant.transform.localScale;
-            currentPlant.transform.localScale = originScale / 2;
-            if (currentPlant.TryGetComponent(out SortingGroup sortingGroup))
-                sortingGroup.sortingLayerName = "Tip";
-            currentPlant.transform.position = propMovement.bankPosition.position + new Vector3(0.1f, 0.24f);
-
-            currentPlant.transform.SetParent(objectPool);
-
-            currentPlant.OnPlantDeadOnWheelBarrow += PlantDeadOnWheelBarrow;
-
-            if (currentPlant.lilyPad != null)
-            {
-                currentPlant.lilyPad.RemoveFromLilyPad();
-            }
-
-            tip = ObjectPool.Instance.GetFromPool(currentPlant.name.Replace("(Clone)", "").Trim() + "Tip");
-            tip.SetActive(false);
-            isPick = true;
-            propMovement.Cancel();
         }
+
+        currentPlant.Pause = true;
+        beforeTag = currentPlant.tag;
+        currentPlant.tag = "AbsoluteImmunity";
+
+        // 设置为无敌状态
+        originScale = currentPlant.transform.localScale;
+        currentPlant.transform.localScale = originScale / 2;
+        if (currentPlant.TryGetComponent(out SortingGroup sortingGroup))
+            sortingGroup.sortingLayerName = "Tip";
+        currentPlant.transform.position = propMovement.bankPosition.position + new Vector3(0.1f, 0.24f);
+
+        currentPlant.transform.SetParent(objectPool);
+
+        currentPlant.OnPlantDeadOnWheelBarrow += PlantDeadOnWheelBarrow;
+
+        if (currentPlant.lilyPad != null)
+        {
+            currentPlant.lilyPad.RemoveFromLilyPad();
+        }
+
+        tip = ObjectPool.Instance.GetFromPool(currentPlant.name.Replace("(Clone)", "").Trim() + "Tip");
+        if (tip == null)
+        {
+            Debug.LogError($"无法从对象池获取Tip: {currentPlant.name}Tip");
+            // 清理已执行的操作
+            currentPlant.Pause = false;
+            currentPlant.tag = beforeTag;
+            currentPlant = null;
+            isPick = false;
+            propMovement.Cancel();
+            return;
+        }
+        tip.SetActive(false);
+        isPick = true;
+        propMovement.Cancel();
     }
 
     void Place(InputAction.CallbackContext ctx)
@@ -180,98 +222,116 @@ public class WheelBarrow : Prop
 
     private void PlaceEvent()
     {
-        // 如果当前格子没有植物
-        if (GridManager.Instance.CheckGridPlaceable(cellPosition))
+        if (beforePlace.stackable)
         {
-            // 更新当前格子信息
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 0);
-            // 将当前格子赋给 BasePlant 脚本
-            BasePlant basePlant = currentPlant.GetComponent<BasePlant>();
-            basePlant.cellPosition = cellPosition;
-            if (GridManager.Instance.CheckIsPool(cellPosition))
+            if (!GridManager.Instance.FindStackablePlant(cellPosition, currentPlant.GetType()))
             {
-                targetPosition.y += beforePlace.backyardOffset;
-                GameObject water = ParticlePool.Instance.GetFromPool("Water");
-                Vector3 ground = targetPosition;
-                ground.y -= 0.3f;
-                water.transform.position = ground;
-                // 播放种植声音
-                AudioManager.Instance.sfxPool.PlaySFX("plant_water");
-
-                // 如果当前格存在漂浮物
-                if (GridManager.Instance.CheckFloatExist(cellPosition))
-                {
-                    // 设置为父物体
-                    currentPlant.transform.SetParent(GridManager.Instance.GetFloatObj(cellPosition).transform);
-                }
-                else
-                {
-                    GameObject floatObj = new();
-                    floatObj.transform.position = cellPosition;
-                    floatObj.AddComponent<FloatOnPool>();
-                    currentPlant.transform.SetParent(floatObj.transform);
-                    GridManager.Instance.UpdateFloatGrid(cellPosition, floatObj);
-                }
-                if (!beforePlace.lilyPad)
-                {
-                    LilyPad pad = GridManager.Instance.GetLilyPad(cellPosition);
-                    if (pad != null)
-                    {
-                        pad.plant = basePlant;
-                        basePlant.lilyPad = pad;
-                    }
-                }
+                Place();
+                return;
             }
-            else
-            {
-                // 获取种植土特效
-                GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
-                // 获取种植土特效的位置
-                Vector3 ground = targetPosition;
-                ground.y -= 0.3f;
-                dirt.transform.position = ground;
-                // 播放种植声音
-                AudioManager.Instance.sfxPool.PlaySFX("plant1");
-            }
-
-            // 视觉确认
-            currentPlant.transform.localScale = originScale;
-            if (currentPlant.TryGetComponent(out SortingGroup sortingGroup))
-                sortingGroup.sortingLayerName = "Character";
-            // 确认放置位置
-            Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + new Vector3(0, beforePlace.offset);
-            if (GridManager.Instance.CheckIsPool(cellPosition))
-                placePos += new Vector3(0, beforePlace.backyardOffset);
-            // 再次确认当前位置
-            if (placePos == targetPosition)
-                // 更新当前位置
-                currentPlant.transform.position = targetPosition;
-            else
-                currentPlant.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
-
-            basePlant.row = totalRow - cellPosition.y - 4;
-
-            currentPlant.OnPlantDeadOnWheelBarrow -= PlantDeadOnWheelBarrow;
-
-            currentPlant.UpdateSortingLayer();
-
-            // 恢复
-            currentPlant.Pause = false;
-            StartCoroutine(ReTaggedPlant(currentPlant));
-
-            // 将提示体丢回对象池
-            GameEvents.OnReturnToPool(tip.name, tip);
-            StartCoroutine(propMovement.Cooldown());
-            tip = null;
-            currentPlant = null;
-            isPick = false;
-            propMovement.Cancel();
         }
-        // 如果当前格子有植物
+        // 如果当前格子没有植物
+        else if (GridManager.Instance.CheckGridPlaceable(cellPosition))
+        {
+            Place();
+            return;
+        }
+        AudioManager.Instance.sfxPool.PlaySFX("buzzer");
+    }
+
+    private void Place()
+    {
+        // 更新当前格子信息
+        if (beforePlace.stackable)
+        {
+            GridManager.Instance.UpdateStackableGrid(cellPosition, currentPlant.GetType());
+        }
         else
         {
-            AudioManager.Instance.sfxPool.PlaySFX("buzzer");
+            GridManager.Instance.UpdatePlantGrid(cellPosition, 0);
         }
+        // 将当前格子赋给 BasePlant 脚本
+        BasePlant basePlant = currentPlant.GetComponent<BasePlant>();
+        basePlant.cellPosition = cellPosition;
+        if (GridManager.Instance.CheckIsPool(cellPosition))
+        {
+            targetPosition.y += beforePlace.backyardOffset;
+            GameObject water = ParticlePool.Instance.GetFromPool("Water");
+            Vector3 ground = targetPosition;
+            ground.y -= 0.3f;
+            water.transform.position = ground;
+            // 播放种植声音
+            AudioManager.Instance.sfxPool.PlaySFX("plant_water");
+
+            // 如果当前格存在漂浮物
+            if (GridManager.Instance.CheckFloatExist(cellPosition))
+            {
+                // 设置为父物体
+                currentPlant.transform.SetParent(GridManager.Instance.GetFloatObj(cellPosition).transform);
+            }
+            else
+            {
+                GameObject floatObj = new();
+                floatObj.transform.position = cellPosition;
+                floatObj.AddComponent<FloatOnPool>();
+                currentPlant.transform.SetParent(floatObj.transform);
+                GridManager.Instance.UpdateFloatGrid(cellPosition, floatObj);
+            }
+            if (!beforePlace.lilyPad)
+            {
+                LilyPad pad = GridManager.Instance.GetLilyPad(cellPosition);
+                if (pad != null)
+                {
+                    pad.plant = basePlant;
+                    basePlant.lilyPad = pad;
+                }
+            }
+        }
+        else
+        {
+            // 获取种植土特效
+            GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
+            // 获取种植土特效的位置
+            Vector3 ground = targetPosition;
+            ground.y -= 0.3f;
+            dirt.transform.position = ground;
+            // 播放种植声音
+            AudioManager.Instance.sfxPool.PlaySFX("plant1");
+        }
+
+        // 视觉确认
+        currentPlant.transform.localScale = originScale;
+        if (currentPlant.TryGetComponent(out SortingGroup sortingGroup))
+            sortingGroup.sortingLayerName = "Character";
+        // 确认放置位置
+        Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + new Vector3(0, beforePlace.offset);
+        if (GridManager.Instance.CheckIsPool(cellPosition))
+            placePos += new Vector3(0, beforePlace.backyardOffset);
+        // 再次确认当前位置
+        if (placePos == targetPosition)
+            // 更新当前位置
+            currentPlant.transform.position = targetPosition;
+        else
+            currentPlant.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
+
+        basePlant.row = totalRow - cellPosition.y - 4;
+
+        currentPlant.OnPlantDeadOnWheelBarrow -= PlantDeadOnWheelBarrow;
+
+        currentPlant.UpdateSortingLayer();
+
+        // 恢复
+        currentPlant.Pause = false;
+        StartCoroutine(ReTaggedPlant(currentPlant));
+
+        // 将提示体丢回对象池
+        if (tip != null)
+            GameEvents.OnReturnToPool(tip.name, tip);
+        StartCoroutine(propMovement.Cooldown());
+        tip = null;
+        currentPlant = null;
+        isPick = false;
+        propMovement.Cancel();
     }
 
     private IEnumerator ReTaggedPlant(BasePlant plant)

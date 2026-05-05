@@ -24,8 +24,8 @@ public class PeaShooter : BasePlant
     /// 下次射击间隔
     /// </summary>
     [SerializeField] protected float shootDuration = 1.4f;
-    protected readonly float shootDurationMin = 1.36f;
-    protected readonly float shootDurationMax = 1.5f;
+    protected readonly float shootDurationMin = 1.36f - 0.2f;
+    protected readonly float shootDurationMax = 1.5f - 0.2f;
     protected bool shootCompleted = true;
     protected float shootSpeed = 1.0f;
     /// <summary>
@@ -96,16 +96,16 @@ public class PeaShooter : BasePlant
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
         // 刷新冷却时间
         shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-        ShootCompleted();
     }
 
-    protected override void UpdateAction() { }
-
-    public virtual void ShootCompleted()
+    protected override void UpdateAction()
     {
-        shootCompleted = true;
-        animator.SetBool("Action", false);
-        ChangeState(PlantState.Idle);
+        if (!DetectedRay(transform.position, false, transform.right))
+        {
+            shootCompleted = true;
+            animator.SetLayerWeight(1, 0f);
+            ChangeState(PlantState.Idle);
+        }
     }
 
     protected override void UpdateIdle()
@@ -114,6 +114,7 @@ public class PeaShooter : BasePlant
             return;
 
         shootCompleted = false;
+        animator.SetLayerWeight(1, 1f);
         ChangeState(PlantState.Action);
     }
 

@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
@@ -40,6 +42,8 @@ public class GridManager : MonoBehaviour
                     floatGridInfo = new GameObject[9, 5];
                     lilyPadGridInfo = new LilyPad[9, 5];
                     iceGridInfo = new bool[9, 5];
+                    stackableGridInfo = new List<Type>[9, 5];
+                    InitializedStackableGrid(9, 5);
                     hasPool = false;
                     InitializedPool(9, 5);
                     break;
@@ -52,6 +56,8 @@ public class GridManager : MonoBehaviour
                     floatGridInfo = new GameObject[9, 6];
                     lilyPadGridInfo = new LilyPad[9, 6];
                     iceGridInfo = new bool[9, 6];
+                    stackableGridInfo = new List<Type>[9, 6];
+                    InitializedStackableGrid(9, 6);
                     hasPool = true;
                     InitializedPool(9, 6);
                     break;
@@ -239,6 +245,30 @@ public class GridManager : MonoBehaviour
     {
         return poolGridInfo[position.x + 6, position.y + 3] != 2;
     }
+
+    /// <summary>
+    /// 初始化水池
+    /// </summary>
+    private void InitializedPool(int width, int height)
+    {
+        for (int x = -6; x < width - 6; x++)
+        {
+            for (int y = -3; y <= height - 4; y++)
+            {
+                UpdatePoolGrid(new Vector3Int(x, y), 2);
+            }
+        }
+        if (hasPool)
+        {
+            for (int x = -6; x <= 2; x++)
+            {
+                for (int y = -1; y < 1; y++)
+                {
+                    UpdatePoolGrid(new Vector3Int(x, y), 0);
+                }
+            }
+        }
+    }
     #endregion
 
     #region 墓碑信息
@@ -377,28 +407,51 @@ public class GridManager : MonoBehaviour
     #endregion
 
     /// <summary>
-    /// 初始化水池
+    /// 可叠种信息
     /// </summary>
-    private void InitializedPool(int width, int height)
+    private List<Type>[,] stackableGridInfo;
+
+    /// <summary>
+    /// 查看该格子是否存在该叠种植物
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="plant"></param>
+    public bool FindStackablePlant(Vector3Int position, Type plant)
     {
-        for (int x = -6; x < width - 6; x++)
+        return stackableGridInfo[position.x + 6, position.y + 3].Contains(plant);
+    }
+
+    /// <summary>
+    /// 添加格子的叠种信息
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="plant"></param>
+    public void UpdateStackableGrid(Vector3Int position, Type plant)
+    {
+        stackableGridInfo[position.x + 6, position.y + 3].Add(plant);
+    }
+
+    /// <summary>
+    /// 移除该格子对于该植物的信息
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="plant"></param>
+    public void RemoveStackableGrid(Vector3Int position,Type plant)
+    {
+        stackableGridInfo[position.x + 6, position.y + 3].Remove(plant);
+    }
+
+    private void InitializedStackableGrid(int width, int height)
+    {
+        for (int i = 0; i < width; i++)
         {
-            for (int y = -3; y <= height - 4; y++)
+            for (int j = 0; j < height; j++)
             {
-                UpdatePoolGrid(new Vector3Int(x, y), 2);
-            }
-        }
-        if (hasPool)
-        {
-            for (int x = -6; x <= 2; x++)
-            {
-                for (int y = -1; y < 1; y++)
-                {
-                    UpdatePoolGrid(new Vector3Int(x, y), 0);
-                }
+                stackableGridInfo[i, j] = new List<Type>();
             }
         }
     }
+
 
     /// <summary>
     /// 获取当前格子的类型

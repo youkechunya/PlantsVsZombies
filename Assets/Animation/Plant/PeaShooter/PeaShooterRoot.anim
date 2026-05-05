@@ -744,7 +744,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: -0.035, y: -0.024, z: -0.08636555}
+        value: {x: -0.038, y: -0.066, z: -0.08636555}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -753,16 +753,16 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.4
-        value: {x: 0.071, y: 0.07, z: -0.08636555}
-        inSlope: {x: 0.23590909, y: 0, z: 0}
-        outSlope: {x: 0.23590909, y: 0, z: 0}
+        value: {x: 0.059, y: 0.008, z: -0.08636555}
+        inSlope: {x: 0.23181818, y: 0, z: 0}
+        outSlope: {x: 0.23181818, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.73333335
-        value: {x: 0.138, y: 0.017, z: -0.08636555}
+        value: {x: 0.132, y: -0.032, z: -0.08636555}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -771,16 +771,16 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 1.0666667
-        value: {x: 0.071, y: 0.07, z: -0.08636555}
-        inSlope: {x: -0.23590909, y: 0, z: 0}
-        outSlope: {x: -0.23590909, y: 0, z: 0}
+        value: {x: 0.059, y: 0.008, z: -0.08636555}
+        inSlope: {x: -0.23181818, y: 0, z: 0}
+        outSlope: {x: -0.23181818, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 1.4666667
-        value: {x: -0.035, y: -0.024, z: -0.08636555}
+        value: {x: -0.038, y: -0.066, z: -0.08636555}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -3199,7 +3199,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.035
+        value: -0.038
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -3208,16 +3208,16 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.4
-        value: 0.071
-        inSlope: 0.23590909
-        outSlope: 0.23590909
+        value: 0.059
+        inSlope: 0.23181818
+        outSlope: 0.23181818
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.73333335
-        value: 0.138
+        value: 0.132
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -3226,16 +3226,16 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.0666667
-        value: 0.071
-        inSlope: -0.23590909
-        outSlope: -0.23590909
+        value: 0.059
+        inSlope: -0.23181818
+        outSlope: -0.23181818
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.4666667
-        value: -0.035
+        value: -0.038
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -3256,7 +3256,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.024
+        value: -0.066
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -3265,7 +3265,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.4
-        value: 0.07
+        value: 0.008
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -3274,7 +3274,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.73333335
-        value: 0.017
+        value: -0.032
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -3283,7 +3283,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.0666667
-        value: 0.07
+        value: 0.008
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -3292,7 +3292,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.4666667
-        value: -0.024
+        value: -0.066
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -5524,7 +5524,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: PeaShooter_backleaf_lefttip
+    path: PeaShooter_Head/PeaShooter_sprout
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5536,7 +5536,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: PeaShooter_backleaf_lefttip
+    path: PeaShooter_Head/PeaShooter_sprout
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5548,7 +5548,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: PeaShooter_backleaf_lefttip
+    path: PeaShooter_Head/PeaShooter_sprout
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5560,7 +5560,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: PeaShooter_frontleaf_righttip
+    path: PeaShooter_backleaf_righttip
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5572,7 +5572,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: PeaShooter_frontleaf_righttip
+    path: PeaShooter_backleaf_righttip
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5584,7 +5584,43 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: PeaShooter_frontleaf_righttip
+    path: PeaShooter_backleaf_righttip
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: PeaShooter_Head
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: PeaShooter_Head
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: PeaShooter_Head
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5632,7 +5668,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: PeaShooter_backleaf_righttip
+    path: PeaShooter_backleaf_lefttip
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5644,7 +5680,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: PeaShooter_backleaf_righttip
+    path: PeaShooter_backleaf_lefttip
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5656,7 +5692,43 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: PeaShooter_backleaf_righttip
+    path: PeaShooter_backleaf_lefttip
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.z
+    path: PeaShooter_frontleaf_lefttip
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.y
+    path: PeaShooter_frontleaf_lefttip
+    classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_LocalEulerAngles.x
+    path: PeaShooter_frontleaf_lefttip
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5740,7 +5812,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: PeaShooter_frontleaf_lefttip
+    path: PeaShooter_frontleaf_righttip
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5752,7 +5824,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: PeaShooter_frontleaf_lefttip
+    path: PeaShooter_frontleaf_righttip
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -5764,79 +5836,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: PeaShooter_frontleaf_lefttip
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: PeaShooter_Head
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: PeaShooter_Head
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: PeaShooter_Head
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: PeaShooter_Head/PeaShooter_sprout
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.y
-    path: PeaShooter_Head/PeaShooter_sprout
-    classID: 4
-    script: {fileID: 0}
-    flags: 0
-  - serializedVersion: 2
-    curve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: PeaShooter_Head/PeaShooter_sprout
+    path: PeaShooter_frontleaf_righttip
     classID: 4
     script: {fileID: 0}
     flags: 0

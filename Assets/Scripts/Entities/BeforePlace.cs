@@ -107,6 +107,8 @@ public class BeforePlace : MonoBehaviour
     public bool aquatic;
     [Header("不可种植于睡莲")]
     public bool cannotPlaceOnLilyPad;
+    [Header("是否可以叠种")]
+    public bool stackable;
 
     /// <summary>
     /// x 轴可种植范围
@@ -144,6 +146,8 @@ public class BeforePlace : MonoBehaviour
         else if (cannotPlaceOnLilyPad)
             placementCondition = pos => !GridManager.Instance.CheckIsPool(pos)
             && GridManager.Instance.CheckGridPlaceable(pos);
+        else if (stackable)
+            placementCondition = pos => !GridManager.Instance.FindStackablePlant(pos, plant.GetType());
         else
             placementCondition = pos => GridManager.Instance.CheckGridPlaceable(pos);
     }
@@ -311,7 +315,14 @@ public class BeforePlace : MonoBehaviour
         else
         {
             // 更新当前格子信息
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 0);
+            if (stackable)
+            {
+                GridManager.Instance.UpdateStackableGrid(cellPosition, plant.GetType());
+            }
+            else
+            {
+                GridManager.Instance.UpdatePlantGrid(cellPosition, 0);
+            }
         }
         LevelManager.Instance.selectedSeed = false;
         // 启用植物碰撞体

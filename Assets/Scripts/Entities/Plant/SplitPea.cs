@@ -58,7 +58,6 @@ public class SplitPea : PeaShooter
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
         // À¢–¬¿‰»¥ ±º‰
         shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-        ShootCompleted();
     }
 
     protected override void SpecialEffect()
