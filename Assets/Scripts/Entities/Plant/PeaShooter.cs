@@ -140,6 +140,7 @@ public class PeaShooter : BasePlant
         zombies.Clear();
         foreach (var hit in hits)
         {
+            if (hit.collider == null) continue;
             if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
             {
                 if (globalFind && character.row == row)

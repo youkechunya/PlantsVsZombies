@@ -125,7 +125,8 @@ public class ZombieSpawner : MonoBehaviour
     private readonly List<ZombieType> swimmableZombies = new()
     {
         ZombieType.RegularZombie, ZombieType.FlagZombie, ZombieType.ConeHeadZombie, ZombieType.BucketHeadZombie,
-        ZombieType.SnorkleZombie, ZombieType.DolphinriderZombie,ZombieType.BalloonZombie
+        ZombieType.SnorkleZombie, ZombieType.DolphinriderZombie,
+        ZombieType.BalloonZombie
     };
 
     private readonly List<ZombieType> poolZombies = new()
@@ -163,9 +164,10 @@ public class ZombieSpawner : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.M))
         {
+            int randomZombie = Random.Range(0, levelConfig.zombieList.Count);
             int randomRow = Random.Range(0, totalRow);
             // 如果当前生成的僵尸只在水池生成但生成的行不为 2 或 3（水池）
-            if (poolZombies.Contains(LevelConfig.zombieList[0].type) && (randomRow != 2 && randomRow != 3))
+            if (poolZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow != 2 && randomRow != 3))
             {
                 do
                 {
@@ -173,7 +175,7 @@ public class ZombieSpawner : MonoBehaviour
                 } while (randomRow != 2 && randomRow != 3);
             }
             // 如果当前生成的僵尸不可游泳但生成的行为 2 或 3（水池）
-            if (!swimmableZombies.Contains(LevelConfig.zombieList[0].type) && (randomRow == 2 || randomRow == 3))
+            if (!swimmableZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow == 2 || randomRow == 3))
             {
                 do
                 {
@@ -182,15 +184,15 @@ public class ZombieSpawner : MonoBehaviour
             }
             float randomOffset = Random.Range(-0.5f, 0.5f);
             float randomSpeed = Random.Range(0.7f, 1.1f);
-            GameObject newZombie = ObjectPool.Instance.GetFromPool(LevelConfig.zombieList[0].type.ToString());
+            GameObject newZombie = ObjectPool.Instance.GetFromPool(LevelConfig.zombieList[randomZombie].type.ToString());
             BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
             zombie.masterSpeed = randomSpeed;
             zombie.row = randomRow;
             zombie.UpdateSortingLayer();
-            newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
             newZombie.GetComponent<Animator>().speed = randomSpeed;
             newZombie.transform.position = new Vector3(6.2f + randomOffset, yStart - randomRow * yOffset) + zombie.spawnOffset;
             zombie.WaitingStart = false;
+            newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
             OnSpawnNewZombie(newZombie);
         }
     }
@@ -310,11 +312,11 @@ public class ZombieSpawner : MonoBehaviour
                     zombie.masterSpeed = randomSpeed;
                     zombie.row = randomRow;
                     zombie.UpdateSortingLayer();
-                    newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
                     newZombie.GetComponent<Animator>().speed = randomSpeed;
                     newZombie.transform.position = new Vector3(6.2f + randomOffset, yStart - randomRow * yOffset) + zombie.spawnOffset;
                     zombie.WaitingStart = false;
                     OnSpawnNewZombie(newZombie);
+                    newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
                 }
             }
             if (wave == LevelConfig.totalWave)

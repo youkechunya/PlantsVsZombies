@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class DancingZombie : BaseZombie
 {
@@ -17,8 +16,6 @@ public class DancingZombie : BaseZombie
     [SerializeField] protected List<BackupDancer> deadDancerList = new();
     protected int spawnableDancerCount = 4;
 
-    [SerializeField] protected Sprite spawnHand;
-
     protected Vector3 currentPosition;
     [SerializeField] protected bool needStop;
     private int moveIndex = 0;
@@ -29,6 +26,8 @@ public class DancingZombie : BaseZombie
 
     [SerializeField] private GameObject splotlight;
     [SerializeField] private GameObject splotlightObj;
+
+    private bool poolMap;
 
     protected override void Initialized()
     {
@@ -50,6 +49,7 @@ public class DancingZombie : BaseZombie
         }
         animator.SetBool("Moving", true);
         OnBewitched += BewitchedEvent;
+        poolMap = LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight;
     }
 
     protected override void Update()
@@ -200,6 +200,9 @@ public class DancingZombie : BaseZombie
                 case 2:
                     if (row == 0)
                         continue;
+                    if (poolMap)
+                        if (row == 4)
+                            continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0, 1f, 0);
                     backupRow = row - 1;
@@ -207,6 +210,9 @@ public class DancingZombie : BaseZombie
                 case 3:
                     if (row == LevelManager.Instance.totalRow - 1)
                         continue;
+                    if (poolMap)
+                        if (row == 1)
+                            continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0, -1f, 0);
                     backupRow = row + 1;
@@ -284,14 +290,6 @@ public class DancingZombie : BaseZombie
         animator.SetBool("Dancing", false);
     }
 
-    protected override void MovingAnimation()
-    {
-        if (spawning)
-            UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, outerHandSprite, innerUpperArmSprite, innerLowerArmSprite, spawnHand);
-        else
-            base.MovingAnimation();
-    }
-
     private void BewitchedEvent()
     {
         foreach (var dancer in existDancerList)
@@ -308,6 +306,12 @@ public class DancingZombie : BaseZombie
             deadDancerList.Add(dancer);
         }
         StartSpawn();
+    }
+
+    public override void InstantDead()
+    {
+        GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
+        base.InstantDead();
     }
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);

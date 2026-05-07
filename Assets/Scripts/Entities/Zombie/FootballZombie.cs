@@ -3,7 +3,6 @@ using UnityEngine;
 public class FootballZombie : BaseZombie
 {
     private int firstAttack = 0;
-    [SerializeField] protected Sprite innerEatingHandSprite;
 
     protected override void Initialized()
     {
@@ -36,10 +35,6 @@ public class FootballZombie : BaseZombie
             ChangeState(ZombieState.Walking);
         }
     }
-
-    protected override void AttackingAnimation() => UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, outerEatingHandSprite, innerUpperArmSprite, innerLowerArmSprite, innerEatingHandSprite);
-
-    protected override void MovingLostArmAnimation() => UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, outerHandSprite, lossArmSprite, null, null);
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);
 }

@@ -2,13 +2,6 @@ using UnityEngine;
 
 public class PaperZombie : BaseZombie
 {
-    [SerializeField] protected Sprite angryHead;
-    [SerializeField] protected Sprite pickPaperHand;
-
-    [SerializeField] protected SpriteRenderer head;
-    [SerializeField] protected GameObject leftEye;
-    [SerializeField] protected GameObject rightEye;
-
     protected bool paperExist = true;
 
     protected override void Initialized()
@@ -16,9 +9,6 @@ public class PaperZombie : BaseZombie
         base.Initialized();
         animator.SetBool("Moving", true);
         paperExist = true;
-        head.sprite = headSprite;
-        leftEye.SetActive(true);
-        rightEye.SetActive(true);
         OnArmorBreak += BreakPaper;
     }
 
@@ -41,9 +31,7 @@ public class PaperZombie : BaseZombie
 
     public void Angry()
     {
-        head.sprite = angryHead;
-        leftEye.SetActive(false);
-        rightEye.SetActive(false);
+        animator.SetLayerWeight(2, 1f);
         masterSpeed *= 3f;
         UpdateBuffStatus();
 
@@ -59,21 +47,6 @@ public class PaperZombie : BaseZombie
             plant.fearDuration = 12.0f;
             plant.Fear = true;
         }
-    }
-
-    protected override void AttackingAnimation() => MovingAnimation();
-
-    protected override void MovingAnimation()
-    {
-        if (paperExist)
-            UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, pickPaperHand, innerUpperArmSprite, innerLowerArmSprite, null);
-        else
-            UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, outerHandSprite, innerUpperArmSprite, innerLowerArmSprite, innerHandSprite);
-    }
-
-    protected override void MovingLostArmAnimation()
-    {
-        UpdateArmSprite(lossArmSprite, null, null, innerUpperArmSprite, innerLowerArmSprite, innerHandSprite);
     }
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);

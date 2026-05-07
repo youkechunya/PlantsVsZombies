@@ -40,30 +40,6 @@ public class ScaredyShroom : PeaShooter
         }
     }
 
-    //public override void ShootCompleted()
-    //{
-    //    if (!Elite)
-    //    {
-    //        ReturnIdle();
-    //    }
-    //    else
-    //    {
-    //        // 检测前方是否有僵尸
-    //        RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, detectedRange, enemyLayer);
-    //        if (hit.collider == null)
-    //        {
-    //            ReturnIdle();
-    //        }
-    //    }
-    //}
-
-    private void ReturnIdle()
-    {
-        shootCompleted = true;
-        animator.SetBool("Action", false);
-        ChangeState(PlantState.Idle);
-    }
-
     protected override void OnFear()
     {
         animator.SetBool("Scared", true);

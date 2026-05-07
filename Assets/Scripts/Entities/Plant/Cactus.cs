@@ -1,5 +1,4 @@
 using DG.Tweening;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -10,34 +9,41 @@ public class Cactus : PeaShooter
 
     public override void Attack()
     {
-        float x = shootPoint.position.x;
-        for (int i = 0; i < ShootCount; i++)
+        GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+        pea.transform.DOKill();
+        pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
+        CactusProjectile projectile = pea.GetComponentInChildren<CactusProjectile>(true);
+        if (projectile != null)
         {
-            GameObject cactus = ObjectPool.Instance.GetFromPool(this.pea.name);
-            cactus.transform.DOKill();
-            cactus.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
-            CactusProjectile projectile = cactus.GetComponentInChildren<CactusProjectile>(true);
-            if (projectile != null)
-            {
-                projectile.attackableCount = projectileAttackableCount;
-                projectile.antiAir = stretch;
-                projectile.Row = row;
-                projectile.needChangeRow = false;
-                projectile.Shooter = gameObject;
-            }
-            x -= 0.3f;
+            projectile.antiAir = stretch;
+            projectile.attackableCount = projectileAttackableCount;
+            projectile.Row = row;
+            projectile.needChangeRow = false;
+            projectile.Shooter = gameObject;
         }
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        currentShootCount++;
         // 刷新冷却时间
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        if (currentShootCount == ShootCount)
+        {
+            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            currentShootCount = 0;
+            shootCompleted = true;
+            animator.SetLayerWeight(1, 0f);
+            ChangeState(PlantState.Idle);
+        }
     }
 
     protected override void UpdateIdle()
     {
+        stretch = false;
         if (!DetectedRay(transform.position, true, transform.right))
+        {
+            animator.SetBool("Stretch", stretch);
             return;
+        }
 
         bool hasAirZombie = zombies.Any(z => z != null && z.flyable);
         stretch = hasAirZombie;
@@ -45,6 +51,14 @@ public class Cactus : PeaShooter
 
         shootCompleted = false;
         ChangeState(PlantState.Action);
+    }
+
+    protected override void UpdateAction()
+    {
+        bool hasAirZombie = zombies.Any(z => z != null && z.flyable);
+        stretch = hasAirZombie;
+        animator.SetBool("Stretch", stretch);
+        base.UpdateAction();
     }
 
     protected override void SpecialEffect()

@@ -85,8 +85,6 @@ public class Armor : MonoBehaviour
         else if (!penetrate && activeArmor.type == ArmorData.ArmorType.II)
         {
             // 如果被二类防具挡住则免疫此次攻击的减速中毒和冰冻效果
-            Debug.Log($"transform= {activeArmor.centerPoint} hitpoint= {hitPoint}");
-            Debug.Log($"攻击角度：{GetHitAngle(activeArmor.centerPoint, hitPoint)}");
             if (activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.centerPoint, hitPoint)))
             {
                 ArmorDefend(activeArmor, attacker, damage, hitPoint);
@@ -203,10 +201,6 @@ public class Armor : MonoBehaviour
         if (armor.drop != null)
             armor.drop.Play();
 
-        //// 遍历防具列表
-        //if (armors.All(a => a.currentHP <= 0))
-        //    character.armor = null;
-
         character.OnArmorBreak?.Invoke();
     }
 
@@ -217,8 +211,6 @@ public class Armor : MonoBehaviour
             if (armor.currentHP > 0)
             {
                 character.spawner.currentWaveHP -= armor.currentHP;
-                //if (!character.Bewitched)
-                //    BreakArmor(armor);
             }
         }
     }
@@ -241,5 +233,13 @@ public class Armor : MonoBehaviour
             result += armor.currentHP;
         }
         return result;
+    }
+
+    public void BreakAllArmor()
+    {
+        foreach (var armor in armors)
+        {
+            BreakArmor(armor);
+        }
     }
 }

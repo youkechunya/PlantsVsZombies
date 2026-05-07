@@ -307,11 +307,6 @@ public class LevelManager : MonoBehaviour
             crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
             GridManager.Instance.UpdateCrateGrid(position, 0);
         }
-
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            InitialDisposableSeed(rainSeed, 3);
-        }
     }
 
     private GameObject InitialDisposableSeed(SeedData seedData, int rank)

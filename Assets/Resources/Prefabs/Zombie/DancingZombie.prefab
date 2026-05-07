@@ -444,6 +444,37 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1363506752641941430
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1782779603061653214}
+  m_Layer: 0
+  m_Name: IceTrapPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1782779603061653214
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1363506752641941430}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.024, y: 0.071, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2453121463439086721}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1476137790748474594
 GameObject:
   m_ObjectHideFlags: 0
@@ -2337,6 +2368,7 @@ Transform:
   - {fileID: 612656488483712820}
   - {fileID: 738241715031735531}
   - {fileID: 275576797336404545}
+  - {fileID: 1782779603061653214}
   - {fileID: 9180435556493097521}
   - {fileID: 6671630988601537385}
   - {fileID: 1868522455726777202}
@@ -2396,9 +2428,11 @@ MonoBehaviour:
   brightness: 1
   spriteList: []
   controllable: 1
+  slowable: 1
   slowed: 0
+  frozenable: 1
   iceTrap: {fileID: 0}
-  iceTrapOffset: {x: 0, y: 0, z: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
@@ -2432,6 +2466,7 @@ MonoBehaviour:
   pause: 0
   inPool: 0
   isGrab: 0
+  flyable: 0
   zombieType: 8
   waitingStart: 0
   detectedPoint: {fileID: 4003720050012308828}
@@ -2442,34 +2477,19 @@ MonoBehaviour:
   deadHP: 166
   attacking: 0
   lossArm: 0
-  outerUpperArmSprite: {fileID: 21300000, guid: 7776de3bd46cf4e4192edb87348041a0, type: 3}
-  outerLowerArmSprite: {fileID: 21300000, guid: 13dc0735d486c99419aba74100d0cd67, type: 3}
-  outerHandSprite: {fileID: 21300000, guid: 2af034d9883227941b8668ad55c37206, type: 3}
-  innerUpperArmSprite: {fileID: 21300000, guid: d3d0c1149a2d0514591a407951fdc93c, type: 3}
-  innerLowerArmSprite: {fileID: 21300000, guid: eedaaf2e609897c43be564fd6da7a740, type: 3}
-  innerHandSprite: {fileID: 21300000, guid: 92e0defd9fef5cb40b99728539b83417, type: 3}
-  lossArmSprite: {fileID: 21300000, guid: b73a04094b1b5f34c9b32992582e7c50, type: 3}
-  outerEatingHandSprite: {fileID: 21300000, guid: 2af034d9883227941b8668ad55c37206, type: 3}
-  outerUpperArm: {fileID: 6428828585240880123}
-  outerLowerArm: {fileID: 7270149744432653428}
-  outerHand: {fileID: 3680301746176420531}
-  innerUpperArm: {fileID: 4456288184907697750}
-  innerLowerArm: {fileID: 3570308867343047369}
-  innerHand: {fileID: 8635021017763179584}
+  lostArmPosition: {fileID: 2640959288790981167}
   arm: {fileID: 3326097819344920118, guid: 06f99890c03cda64db0522c65c4d208c, type: 3}
   armSprite: {fileID: 21300000, guid: eedaaf2e609897c43be564fd6da7a740, type: 3}
   armScale: 1
-  headSpriteRenderer: {fileID: 6915677933067326775}
-  headSprite: {fileID: 21300000, guid: 76dedafd41237f142a3ee2237ff2c361, type: 3}
   hasArmor: 0
   armor: {fileID: 0}
   belongingWave: 0
   spawner: {fileID: 0}
   headDrop: {fileID: 1282846033715711049}
+  rotate: 0
   backupDancer: {fileID: 1801624050172130063, guid: 65f5e4ceb6afb4840b1b9b8c9d161212, type: 3}
   existDancerList: []
   deadDancerList: []
-  spawnHand: {fileID: 21300000, guid: 4592615792a0d0646901732182666de6, type: 3}
   needStop: 0
   cloud: {fileID: 2530451596269601810, guid: 4fcba0da3e5565b418d4171e6e09da44, type: 3}
   splotlight: {fileID: 1181313944552949550, guid: fd9ea147bac26ad4d8cbd160b12d2d37, type: 3}

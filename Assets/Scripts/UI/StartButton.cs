@@ -27,6 +27,12 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         zombieRemainText.SetActive(false);
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.K))
+            SpawnCleaner();
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         startLight.SetActive(true);
@@ -58,37 +64,8 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         yield return new WaitForSeconds(1.5f);
 
         // 生成小推车
-        float y = 1.6f, eachCarInterval = 1f;
-        int lines = 5;
-        switch (levelConfig.mapType)
-        {
-            case MapType.FrontyardDay:
-            case MapType.FrontyardNight:
-                lines = 5;
-                eachCarInterval = 1f;
-                // 地图外还得再算两圈
-                mapSize = new Vector2Int(13, 9);
-                break;
-            case MapType.BackyardDay:
-            case MapType.BackyardNight:
-                lines = 6;
-                eachCarInterval = 0.85f;
-                mapSize = new Vector2Int(13, 10);
-                break;
-            case MapType.Roof:
-                break;
-        }
-        for (int i = 0; i < lines; i++)
-        {
-            GameObject cleaner;
-            if (lines == 6 && (i == 2 || i == 3))
-                cleaner = Instantiate(poolCleaner, new Vector2(-3.7f, y), Quaternion.identity);
-            else
-                cleaner = Instantiate(lawnMower, new Vector2(-3.7f, y), Quaternion.identity);
-            y -= eachCarInterval;
-            cleaner.GetComponent<LawnMover>().belongRow = i;
-            cleaner.transform.DOMoveX(-3.18f, 0.5f);
-        }
+        SpawnCleaner();
+
         yield return new WaitForSeconds(0.5f);
         startText.SetActive(true);
         yield return new WaitForSeconds(2f);
@@ -121,5 +98,43 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         yield return new WaitForSeconds(0.5f);
         conveyorBelt.GetComponent<ConveyorBelt>().enabled = true;
         conveyorBelt.GetComponent<ConveyorBelt>().LevelConfig = levelConfig;
+    }
+
+    /// <summary>
+    /// 生成小推车
+    /// </summary>
+    private void SpawnCleaner()
+    {
+        float y = 1.6f, eachCarInterval = 1f;
+        int lines = 5;
+        switch (levelConfig.mapType)
+        {
+            case MapType.FrontyardDay:
+            case MapType.FrontyardNight:
+                lines = 5;
+                eachCarInterval = 1f;
+                // 地图外还得再算两圈
+                mapSize = new Vector2Int(13, 9);
+                break;
+            case MapType.BackyardDay:
+            case MapType.BackyardNight:
+                lines = 6;
+                eachCarInterval = 0.85f;
+                mapSize = new Vector2Int(13, 10);
+                break;
+            case MapType.Roof:
+                break;
+        }
+        for (int i = 0; i < lines; i++)
+        {
+            GameObject cleaner;
+            if (lines == 6 && (i == 2 || i == 3))
+                cleaner = Instantiate(poolCleaner, new Vector2(-3.7f, y), Quaternion.identity);
+            else
+                cleaner = Instantiate(lawnMower, new Vector2(-3.7f, y), Quaternion.identity);
+            y -= eachCarInterval;
+            cleaner.GetComponent<LawnMover>().belongRow = i;
+            cleaner.transform.DOMoveX(-3.18f, 0.5f);
+        }
     }
 }

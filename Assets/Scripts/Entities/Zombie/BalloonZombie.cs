@@ -11,6 +11,8 @@ public class BalloonZombie : BaseZombie
         animator.SetBool("Moving", true);
         flyable = true;
         flying = true;
+        slowable = true;
+        frozenable = false;
         AudioManager.Instance.sfxPool.PlaySFX("ballooninflate");
     }
 
@@ -46,6 +48,8 @@ public class BalloonZombie : BaseZombie
         flying = false;
         flyable = false;
         AudioManager.Instance.sfxPool.PlaySFX("balloon_pop");
+        slowable = true;
+        frozenable = true;
         RaycastHit2D checkPool = Physics2D.Raycast(detectedPoint.position + new Vector3(0, -0.2f, 0), -transform.right, 9f, poolLayer);
         if (checkPool.collider != null)
             InstantDead();

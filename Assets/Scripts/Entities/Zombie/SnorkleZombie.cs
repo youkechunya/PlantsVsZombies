@@ -2,9 +2,6 @@ using UnityEngine;
 
 public class SnorkleZombie : BaseZombie
 {
-    [SerializeField] private Sprite floatHeadSprite;
-    [SerializeField] private Sprite eatingHeadSprite;
-
     [SerializeField] bool isJump = false;
 
     [SerializeField] protected LayerMask poolLayer;
@@ -45,21 +42,6 @@ public class SnorkleZombie : BaseZombie
     }
 
     public void Jump() => animator.SetTrigger("Jump");
-
-    /// <summary>
-    /// 在动画器上调用
-    /// </summary>
-    public void FloatHead() => headSpriteRenderer.sprite = floatHeadSprite;
-
-    /// <summary>
-    /// 在动画器上调用
-    /// </summary>
-    public void EatingHead() => headSpriteRenderer.sprite = eatingHeadSprite;
-
-    /// <summary>
-    /// 在动画器上调用
-    /// </summary>
-    public void OriginHead() => headSpriteRenderer.sprite = headSprite;
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);
 }

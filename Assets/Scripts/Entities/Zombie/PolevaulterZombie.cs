@@ -2,10 +2,6 @@ using UnityEngine;
 
 public class PolevaulterZombie : BaseZombie
 {
-    [SerializeField] private Sprite beforeJumpInnerHand;
-    [SerializeField] private Sprite afterJumpInnerHand;
-    [SerializeField] private Sprite beforeJumpInnerLowerArm;
-
     Collider2D coll;
 
     int randomMovingState;
@@ -29,8 +25,6 @@ public class PolevaulterZombie : BaseZombie
         jumpSound = false;
         animator.SetBool("Moving", true);
         jumpSoundName = "polevault";
-        innerHandSprite = beforeJumpInnerHand;
-        innerLowerArmSprite = beforeJumpInnerLowerArm;
     }
 
     protected override void UpdateWalking()
@@ -92,10 +86,4 @@ public class PolevaulterZombie : BaseZombie
     }
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);
-
-    public void JumpHandChange()
-    {
-        innerHandSprite = afterJumpInnerHand;
-        innerLowerArmSprite = outerLowerArmSprite;
-    }
 }

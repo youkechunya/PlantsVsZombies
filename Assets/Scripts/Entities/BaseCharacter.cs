@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class BaseCharacter : MonoBehaviour
 {
@@ -180,6 +179,8 @@ public class BaseCharacter : MonoBehaviour
     {
         if (slowedCoroutine != null)
             StopCoroutine(slowedCoroutine);
+        if (!gameObject.activeInHierarchy)
+            return;
         if (!(currentColor == slowedColor || currentColor == slowedAndPoisoningColor))
         {
             AudioManager.Instance.sfxPool.PlaySFX("frozen");
@@ -210,7 +211,7 @@ public class BaseCharacter : MonoBehaviour
     [SerializeField] protected bool frozenable = true;
     [SerializeField] private GameObject iceTrap;
 
-    [SerializeField] private Vector3 iceTrapOffset = new(-0.4f, 0, 0);
+    [SerializeField] private Transform iceTrapPosition;
     /// <summary>
     /// ±ù¶³Ð­³Ì
     /// </summary>
@@ -257,6 +258,8 @@ public class BaseCharacter : MonoBehaviour
         if (IsDead)
             return;
 
+        if (!gameObject.activeInHierarchy)
+            return;
         CancelFrozen();
         if (!(currentColor == slowedColor || currentColor == slowedAndPoisoningColor))
         {
@@ -272,7 +275,7 @@ public class BaseCharacter : MonoBehaviour
         UpdateColor(slowedColor);
 
         GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
-        newIceTrap.transform.position = transform.position + iceTrapOffset;
+        newIceTrap.transform.position = iceTrapPosition.position;
         iceTrap = newIceTrap;
 
         yield return new WaitForSeconds(frozenDuration);
@@ -361,6 +364,8 @@ public class BaseCharacter : MonoBehaviour
             StopCoroutine(poisoningCoroutine);
             radiation = false;
         }
+        if (!gameObject.activeInHierarchy)
+            return;
         poisoningCoroutine = StartCoroutine(PoisoningIEnumerator(decelerationDuration));
     }
 
@@ -457,6 +462,8 @@ public class BaseCharacter : MonoBehaviour
                 return;
             if (fearCoroutine != null)
                 return;
+            if (!gameObject.activeInHierarchy)
+                return;
             fearCoroutine = StartCoroutine(FearIEnumerator(fearDuration));
             UpdateBuffStatus();
         }
@@ -494,6 +501,8 @@ public class BaseCharacter : MonoBehaviour
 
             if (fragileIEnumerator != null)
                 StopCoroutine(fragileIEnumerator);
+            if (!gameObject.activeInHierarchy)
+                return;
             fragileIEnumerator = StartCoroutine(FragileIEnumerator(5f));
         }
     }
@@ -718,6 +727,7 @@ public class BaseCharacter : MonoBehaviour
         veterancySystem = GetComponent<VeterancySystem>();
         propertyBlocks = new MaterialPropertyBlock();
         healthBar = GetComponentInChildren<HealthBar>().gameObject;
+        iceTrapPosition = transform.Find("IceTrapPosition");
     }
 
     protected virtual void OnEnable()
@@ -992,8 +1002,10 @@ public class BaseCharacter : MonoBehaviour
     /// </summary>
     public void VeterancyUpEvent()
     {
+        int beforeUpgradeHP = maxHealth;
         maxHealth += (int)(MaxHealth * 0.25f);
         masterSpeed *= 1.4f;
+        Health += MaxHealth - beforeUpgradeHP;
         UpdateBuffStatus();
         ProperityUpgrade();
         SpecialUpgrade();

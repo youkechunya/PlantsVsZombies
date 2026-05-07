@@ -1,12 +1,5 @@
-using UnityEngine;
-using UnityEngine.Rendering;
-
 public class BobsledZombie : BaseZombie
 {
-    [SerializeField] private Sprite pushingInnerHand;
-    [SerializeField] private Sprite pushingOuterHand;
-
-    private bool pushing = true;
     private int pushingCount = 0;
 
     public Bobsled bobsled;
@@ -20,7 +13,6 @@ public class BobsledZombie : BaseZombie
     {
         base.Initialized();
         animator.SetBool("Moving", true);
-        pushing = true;
         pushingCount = 0;
     }
 
@@ -28,7 +20,6 @@ public class BobsledZombie : BaseZombie
     {
         animator.SetTrigger("LostBobsled");
         UpdateSortingLayer();
-        pushing = false;
     }
 
     public void JumpToCart()
@@ -40,13 +31,5 @@ public class BobsledZombie : BaseZombie
             UpdateSortingLayer();
         }
         pushingCount++;
-    }
-
-    protected override void MovingAnimation()
-    {
-        if (pushing)
-            UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, pushingOuterHand, innerUpperArmSprite, innerLowerArmSprite, pushingInnerHand);
-        else
-            base.MovingAnimation();
     }
 }

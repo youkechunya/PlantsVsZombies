@@ -6,10 +6,6 @@ public class NormalZombie : BaseZombie
 {
     int randomMovingState;
 
-    [SerializeField] protected Sprite outerUpperArmWithScreenDoorSprite;
-    [SerializeField] protected Sprite innerHandWithScreenDoorSprite;
-    [SerializeField] protected Sprite innerUpperArmWithScreenDoorSprite;
-
     [SerializeField] protected bool hasScreenDoor;
     [SerializeField] protected bool currentDoorExist;
 
@@ -27,15 +23,15 @@ public class NormalZombie : BaseZombie
             randomMovingState = Random.Range(-1, 2);
         } while (randomMovingState == 0);
         animator.SetFloat("Moving", randomMovingState);
-        if (currentDoorExist)
-        {
-            animator.SetFloat("LossDoor", -1);
-        }
         currentDoorExist = hasScreenDoor;
+        if (currentDoorExist)
+            animator.SetFloat("LostDoor", -1);
         OnArmorBreak += BreakArmor;
         inPool = false;
         detecting = true;
         RaycastHit2D hit = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, currentDetectRange, poolLayer);
+        if (duckytube == null)
+            return;
         if (hit.collider != null)
             duckytube.SetActive(true);
         else
@@ -52,6 +48,9 @@ public class NormalZombie : BaseZombie
         base.UpdateWalking();
 
         if (!detecting)
+            return;
+
+        if (duckytube == null)
             return;
 
         RaycastHit2D checkPool = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, 9, poolLayer);
@@ -95,6 +94,16 @@ public class NormalZombie : BaseZombie
         }
     }
 
+    protected override void DeadEvent()
+    {
+        if (armor != null)
+        {
+            OnArmorBreak();
+            armor.BreakAllArmor();
+        }
+        base.DeadEvent();
+    }
+
     private IEnumerator ReDetected()
     {
         yield return new WaitForSeconds(1f);
@@ -107,56 +116,13 @@ public class NormalZombie : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX("zombie_falling_" + randomSound);
     }
 
-    private void LossDoor() => animator.SetFloat("LossDoor", 1);
-
     private void BreakArmor()
     {
         if (!currentDoorExist)
             return;
 
         currentDoorExist = false;
-        LossDoor();
-    }
-
-    protected override void AttackingLostArmAnimation()
-    {
-        // 如果当前持有铁门
-        if (currentDoorExist)
-            UpdateArmSprite(lossArmSprite, null, null, innerUpperArmSprite, innerLowerArmSprite, innerHandWithScreenDoorSprite);
-        else
-            base.AttackingLostArmAnimation();
-    }
-
-    protected override void AttackingAnimation()
-    {
-        // 正常动画
-        if (currentDoorExist)
-        {
-            UpdateArmSprite(outerUpperArmWithScreenDoorSprite, null, null, innerUpperArmWithScreenDoorSprite, null, innerHandWithScreenDoorSprite);
-            innerHand.sortingOrder = 13;
-        }
-        // 铁门动画
-        else
-            base.AttackingAnimation();
-    }
-
-    protected override void MovingAnimation()
-    {
-        if (currentDoorExist)
-        {
-            UpdateArmSprite(outerUpperArmWithScreenDoorSprite, null, null, innerUpperArmWithScreenDoorSprite, null, innerHandWithScreenDoorSprite);
-            innerHand.sortingOrder = 13;
-        }
-        else
-            base.MovingAnimation();
-    }
-
-    protected override void MovingLostArmAnimation()
-    {
-        if (currentDoorExist)
-            UpdateArmSprite(lossArmSprite, null, null, innerUpperArmWithScreenDoorSprite, null, innerHandWithScreenDoorSprite);
-        else
-            base.MovingLostArmAnimation();
+        animator.SetFloat("LostDoor", 1);
     }
 
     protected override void WaitingEvent()

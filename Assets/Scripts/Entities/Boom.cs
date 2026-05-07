@@ -34,7 +34,8 @@ public class Boom : MonoBehaviour
                     zamboni.BeDestroyByJalapeno = isJalapeno;
                 }
                 zombie.charred = isCharred;
-                zombie.spawner.currentWaveHP -= damage;
+                if (zombie.spawner != null)
+                    zombie.spawner.currentWaveHP -= damage;
                 zombie.TakeDamage(gameObject, damage, transform.position, isCharred);
                 StartCoroutine(ReturnToPool());
             }

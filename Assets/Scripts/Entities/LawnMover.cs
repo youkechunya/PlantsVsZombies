@@ -11,9 +11,33 @@ public class LawnMover : MonoBehaviour
     /// </summary>
     public int belongRow;
 
+    [SerializeField] private LayerMask enemyLayer;
+
     protected void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void Update()
+    {
+        if (!moving)
+            return;
+
+        if (transform.position.x > 10)
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+
+        RaycastHit2D[] zombies = Physics2D.BoxCastAll(transform.position, new Vector2(0.1f, 9f), 0, -transform.right, 0.1f, enemyLayer);
+        if (zombies.Length == 0)
+            return;
+
+        foreach (var zombie in zombies)
+        {
+            if (!zombie.transform.TryGetComponent(out BaseZombie zombieConfig))
+                return;
+
+            if (zombieConfig.row == belongRow)
+                zombieConfig.InstantDead();
+        }
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
@@ -29,7 +53,9 @@ public class LawnMover : MonoBehaviour
         if (zombie.row != belongRow)
             return;
 
-        zombie.TakeDamage(gameObject, 9999999, transform.position);
+        if (zombie.rotate)
+            return;
+
         if (!moving)
         {
             AudioManager.Instance.sfxPool.PlaySFX("lawnmower");

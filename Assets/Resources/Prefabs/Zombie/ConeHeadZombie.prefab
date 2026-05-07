@@ -6246,6 +6246,7 @@ Transform:
   - {fileID: 8065164770196396808}
   - {fileID: 3058964686683148590}
   - {fileID: 6441094377306946379}
+  - {fileID: 8193433218608513882}
   - {fileID: 400613232523101266}
   - {fileID: 644891327897253476}
   - {fileID: 6384555151283501122}
@@ -6307,9 +6308,11 @@ MonoBehaviour:
   brightness: 1
   spriteList: []
   controllable: 1
+  slowable: 1
   slowed: 0
+  frozenable: 1
   iceTrap: {fileID: 0}
-  iceTrapOffset: {x: -0.4, y: 0, z: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
@@ -6343,6 +6346,7 @@ MonoBehaviour:
   pause: 0
   inPool: 0
   isGrab: 0
+  flyable: 0
   zombieType: 2
   waitingStart: 0
   detectedPoint: {fileID: 6295302864337058356}
@@ -6353,33 +6357,16 @@ MonoBehaviour:
   deadHP: 90
   attacking: 0
   lossArm: 0
-  outerUpperArmSprite: {fileID: 21300000, guid: 7a9a9aa36f0667449822e676365f1dc5, type: 3}
-  outerLowerArmSprite: {fileID: 21300000, guid: 470e4d11ab7f9c640b83bd7855bb61ee, type: 3}
-  outerHandSprite: {fileID: 21300000, guid: 20f3956dc2d97934281796528237b160, type: 3}
-  innerUpperArmSprite: {fileID: 21300000, guid: c52896fa669ba3946b8e157c2aa6fcae, type: 3}
-  innerLowerArmSprite: {fileID: 21300000, guid: 73f54b30b350d594cbdc021890f8ad00, type: 3}
-  innerHandSprite: {fileID: 21300000, guid: e68f0d341e3cf75428b2c46df0bbd66a, type: 3}
-  lossArmSprite: {fileID: 21300000, guid: c9f386c8b29313e4e8564d4c7260c8cb, type: 3}
-  outerEatingHandSprite: {fileID: 21300000, guid: c5e7570538e368441a057cc10ac3f820, type: 3}
-  outerUpperArm: {fileID: 959317707552324728}
-  outerLowerArm: {fileID: 4877218801861900662}
-  outerHand: {fileID: 6646480165723252436}
-  innerUpperArm: {fileID: 5494558192577436157}
-  innerLowerArm: {fileID: 7296167222096883690}
-  innerHand: {fileID: 6724906218788535494}
+  lostArmPosition: {fileID: 6441094377306946379}
   arm: {fileID: 3326097819344920118, guid: 06f99890c03cda64db0522c65c4d208c, type: 3}
   armSprite: {fileID: 21300000, guid: 6ae37e27ae5dfdd41b5a23b890b11960, type: 3}
   armScale: 1
-  headSpriteRenderer: {fileID: 6875205219665108524}
-  headSprite: {fileID: 21300000, guid: f8e3ce3cccc5d074dbd3418b40248df2, type: 3}
   hasArmor: 0
   armor: {fileID: 7907426219699440109}
   belongingWave: 0
   spawner: {fileID: 0}
   headDrop: {fileID: 5281091330727607040}
-  outerUpperArmWithScreenDoorSprite: {fileID: 21300000, guid: 4c0505db266051946a8de3cbc533f164, type: 3}
-  innerHandWithScreenDoorSprite: {fileID: 21300000, guid: 256885e1d02c0464e924c45d53b44017, type: 3}
-  innerUpperArmWithScreenDoorSprite: {fileID: 21300000, guid: df5ed21bded5d624eb1c0e1f33a5f052, type: 3}
+  rotate: 0
   hasScreenDoor: 0
   currentDoorExist: 0
   poolLayer:
@@ -6455,6 +6442,7 @@ MonoBehaviour:
     hitSounds:
     - {fileID: 8300000, guid: 03aa73bf411ffe849876a8e8d2481c83, type: 3}
     - {fileID: 8300000, guid: 0e051fda7042bc544965b74a7e13a278, type: 3}
+    centerPoint: {fileID: 0}
     defenseAngleRange: {x: 0, y: 360}
     type: 0
     criticalHps: 
@@ -6465,6 +6453,7 @@ MonoBehaviour:
     maxHP: 0
     appearances: []
     hitSounds: []
+    centerPoint: {fileID: 0}
     defenseAngleRange: {x: 135, y: 225}
     type: 0
     criticalHps: 
@@ -11556,6 +11545,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &6128517129906581969
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8193433218608513882}
+  m_Layer: 0
+  m_Name: IceTrapPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8193433218608513882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6128517129906581969}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.476, y: -0.016, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3536801010594247542}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6188155918127080167
 GameObject:
   m_ObjectHideFlags: 0

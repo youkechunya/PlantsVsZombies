@@ -79,22 +79,7 @@ public abstract class BaseZombie : BaseCharacter
     /// 判断僵尸是否断手
     /// </summary>
     [SerializeField] protected bool lossArm;
-    [SerializeField] protected Sprite outerUpperArmSprite;
-    [SerializeField] protected Sprite outerLowerArmSprite;
-    [SerializeField] protected Sprite outerHandSprite;
-    [SerializeField] protected Sprite innerUpperArmSprite;
-    [SerializeField] protected Sprite innerLowerArmSprite;
-    [SerializeField] protected Sprite innerHandSprite;
-
-    [SerializeField] protected Sprite lossArmSprite;
-    [SerializeField] protected Sprite outerEatingHandSprite;
-
-    [SerializeField] protected SpriteRenderer outerUpperArm;
-    [SerializeField] protected SpriteRenderer outerLowerArm;
-    [SerializeField] protected SpriteRenderer outerHand;
-    [SerializeField] protected SpriteRenderer innerUpperArm;
-    [SerializeField] protected SpriteRenderer innerLowerArm;
-    [SerializeField] protected SpriteRenderer innerHand;
+    [SerializeField] protected Transform lostArmPosition;
     /// <summary>
     /// 对应的手臂预制体
     /// </summary>
@@ -108,9 +93,6 @@ public abstract class BaseZombie : BaseCharacter
     /// 待生成的手臂
     /// </summary>
     private GameObject lossArmObj;
-
-    [SerializeField] protected SpriteRenderer headSpriteRenderer;
-    [SerializeField] protected Sprite headSprite;
 
     public bool hasArmor;
     /// <summary>
@@ -129,6 +111,8 @@ public abstract class BaseZombie : BaseCharacter
     [SerializeField] private ParticleSystem headDrop;
 
     protected int randomEatingSound;
+
+    public bool rotate;
 
     protected override void Awake()
     {
@@ -151,20 +135,29 @@ public abstract class BaseZombie : BaseCharacter
         IsDead = false;
         lossArm = false;
         flyable = false;
+
         if (upgradeCount != 2)
             Elite = false;
         controllable = !Elite;
+
         gameObject.layer = Util.GetFirstLayerIndex(zombieLayer);
         tag = ZOMBIE_TAG;
         enemyLayer = plantLayer;
+
         transform.rotation = Quaternion.Euler(0, 0, 0);
-        headSpriteRenderer.sprite = headSprite;
+
         randomEatingSound = UnityEngine.Random.Range(1, 4);
+
         detectedBoxSize = new Vector3(currentDetectRange, 2f);
         currentDetectRange = baseDetectRange;
+
+        animator.SetLayerWeight(1, 0);
+
         OnFearEvent += OnFear;
         OnFearReliefEvent += OnFearRelief;
+
         UpdateColor(new Color(1, 1, 1, 1));
+
         ChangeState(ZombieState.Walking);
     }
 
@@ -185,7 +178,6 @@ public abstract class BaseZombie : BaseCharacter
                 UpdateAttacking();
                 break;
         }
-        UpdateAnimation();
     }
 
     protected override void OnDisable()
@@ -334,6 +326,7 @@ public abstract class BaseZombie : BaseCharacter
                 {
                     // 触发断手
                     lossArm = true;
+                    animator.SetLayerWeight(1, 1);
                     StartCoroutine(LossArm());
                 }
             }
@@ -383,7 +376,7 @@ public abstract class BaseZombie : BaseCharacter
         lossArmObj = ObjectPool.Instance.GetFromPool(arm.name);
         lossArmObj.transform.localScale = Vector3.one * armScale;
         lossArmObj.GetComponent<SpriteRenderer>().sprite = this.armSprite;
-        lossArmObj.transform.position = outerLowerArm.transform.position;
+        lossArmObj.transform.position = lostArmPosition.position;
         // 获取手臂的 SpriteRenderer 组件
         SpriteRenderer armSprite = lossArmObj.GetComponent<SpriteRenderer>();
         armSprite.color = new Color(1, 1, 1, a);
@@ -425,7 +418,7 @@ public abstract class BaseZombie : BaseCharacter
         // 如果不是被灰烬植物秒杀
         if (!charred)
         {
-            headSpriteRenderer.sprite = null;
+            //headSpriteRenderer.sprite = null;
             // 播放掉头音效
             AudioManager.Instance.sfxPool.PlaySFX("limbs_pop");
             headDrop.Play();
@@ -496,7 +489,7 @@ public abstract class BaseZombie : BaseCharacter
         damage = (int)(damage * 1.1f);
     }
 
-    public void InstantDead()
+    public virtual void InstantDead()
     {
         DeadInWaveInfluence();
         IsDead = true;
@@ -536,92 +529,6 @@ public abstract class BaseZombie : BaseCharacter
     private void OnFearRelief()
     {
         damageMagnification = 1f;
-    }
-
-    /// <summary>
-    /// 更新手臂动画
-    /// </summary>
-    protected virtual void UpdateAnimation()
-    {
-        if (IsDead) return;
-
-        // 攻击动画要与其他动画区分开
-        if (attacking)
-        {
-            // 断手
-            if (lossArm)
-                AttackingLostArmAnimation();
-            // 没断手
-            else
-                AttackingAnimation();
-        }
-        else
-        {
-            // 正常动画---向外的手与手臂为原始图像，向内的手与手臂为原始图像
-            if (!lossArm)
-                MovingAnimation();
-            // 断手动画---向外的手隐藏，上手臂显示断手，下手臂隐藏，向内不变
-            else if (lossArm)
-                MovingLostArmAnimation();
-        }
-    }
-
-    /// <summary>
-    /// 没断手时攻击动画
-    /// </summary>
-    protected virtual void AttackingAnimation()
-    {
-        if (outerUpperArmSprite == null || outerLowerArmSprite == null || outerEatingHandSprite == null || innerUpperArmSprite == null || innerLowerArmSprite == null || innerHandSprite == null)
-            return;
-
-        UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, outerEatingHandSprite, innerUpperArmSprite, innerLowerArmSprite, innerHandSprite);
-    }
-
-    /// <summary>
-    /// 断手时攻击动画
-    /// </summary>
-    protected virtual void AttackingLostArmAnimation() => MovingLostArmAnimation();
-
-    /// <summary>
-    /// 没断手移动动画
-    /// </summary>
-    protected virtual void MovingAnimation()
-    {
-        if (outerUpperArmSprite == null || outerLowerArmSprite == null || outerHandSprite == null || innerUpperArmSprite == null || innerLowerArmSprite == null || innerHandSprite == null)
-            return;
-
-        UpdateArmSprite(outerUpperArmSprite, outerLowerArmSprite, outerHandSprite, innerUpperArmSprite, innerLowerArmSprite, innerHandSprite);
-    }
-
-    /// <summary>
-    /// 断手移动动画
-    /// </summary>
-    protected virtual void MovingLostArmAnimation()
-    {
-        if (lossArmSprite == null || innerUpperArmSprite == null || innerLowerArmSprite == null || innerHandSprite == null)
-            return;
-
-        UpdateArmSprite(lossArmSprite, null, null, innerUpperArmSprite, innerLowerArmSprite, innerHandSprite);
-    }
-
-    /// <summary>
-    /// 更新手臂图像
-    /// </summary>
-    /// <param name="outerUpperArmSprite"></param>
-    /// <param name="outerLowerArmSprite"></param>
-    /// <param name="outerHandSprite"></param>
-    /// <param name="innerUpperArmSprite"></param>
-    /// <param name="innerLowerArmSprite"></param>
-    /// <param name="innerHandSprite"></param>
-    protected void UpdateArmSprite(Sprite outerUpperArmSprite, Sprite outerLowerArmSprite, Sprite outerHandSprite,
-        Sprite innerUpperArmSprite, Sprite innerLowerArmSprite, Sprite innerHandSprite)
-    {
-        outerUpperArm.sprite = outerUpperArmSprite;
-        outerLowerArm.sprite = outerLowerArmSprite;
-        outerHand.sprite = outerHandSprite;
-        innerUpperArm.sprite = innerUpperArmSprite;
-        innerLowerArm.sprite = innerLowerArmSprite;
-        innerHand.sprite = innerHandSprite;
     }
 
     public override void UpdateSortingLayer()
