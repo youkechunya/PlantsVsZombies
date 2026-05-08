@@ -114,7 +114,7 @@ MonoBehaviour:
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
-  changeable: 0
+  unchangeable: 1
   canFrozen: 1
 --- !u!1 &5564292608912392032
 GameObject:

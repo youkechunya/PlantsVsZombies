@@ -97,7 +97,7 @@ public class WallNut : BasePlant
 
     protected override void DeadEvent(GameObject attacker)
     {
-        if (this is not TallNut)
+        if (this is not TallNut && this is not Pumpkin)
         {
             if (Elite)
             {

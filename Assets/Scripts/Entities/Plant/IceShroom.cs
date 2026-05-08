@@ -47,10 +47,14 @@ public class IceShroom : BasePlant
                     zombie.OnDebuffGetter += zombie.TryFrozen;
                     zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0));
                 }
+                else
+                {
+                    zombie.OnDebuffGetter += zombie.TrySlowed;
+                }
             }
         }
 
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
 
         affectedZombies.Clear();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);

@@ -31,7 +31,7 @@ public class Shovel : Prop
             LevelManager.Instance.selectedProp = false;
             AudioManager.Instance.sfxPool.PlaySFX("plant2");
             Vector3Int cellPosition = currentFocusPlant.cellPosition;
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
             if (currentFocusPlant.GetComponent<BeforePlace>().lilyPad)
                 GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
             if (currentFocusPlant.lilyPad != null)

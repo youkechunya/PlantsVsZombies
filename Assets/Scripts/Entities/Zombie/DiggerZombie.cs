@@ -15,6 +15,14 @@ public class DiggerZombie : BaseZombie
     [SerializeField] protected GameObject[] spawnZombies;
     private int spawnIndex = 0;
 
+    public bool hasPickaxe;
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        OnIronItemLost += OnPickaxeLost;
+    }
+
     protected override void Initialized()
     {
         base.Initialized();
@@ -25,6 +33,10 @@ public class DiggerZombie : BaseZombie
         spawnIndex = 0;
         slowable = false;
         frozenable = false;
+        projectileAttackable = false;
+        hasPickaxe = true;
+        animator.SetLayerWeight(2, 0);
+        OnIronItemLost += OnPickaxeLost;
     }
 
     protected override void WaitingEvent()
@@ -39,18 +51,22 @@ public class DiggerZombie : BaseZombie
 
         if (digging)
         {
-            if (Elite)
+            if (hasPickaxe)
             {
-                RaycastHit2D hit = DetectedEnemy(9f, enemyLayer, false);
-                if (hit.collider != null)
-                    return;
-            }
-            else
-            {
-                if (transform.position.x > -2.45f)
-                    return;
+                if (Elite)
+                {
+                    RaycastHit2D hit = DetectedEnemy(9f, enemyLayer, false);
+                    if (hit.collider != null)
+                        return;
+                }
+                else
+                {
+                    if (transform.position.x > -2.45f)
+                        return;
+                }
             }
 
+            rotate = hasPickaxe;
             if (transform.position.x > 4.88f)
                 rotate = false;
 
@@ -58,11 +74,13 @@ public class DiggerZombie : BaseZombie
             animator.SetTrigger("Unearthed");
             slowable = true;
             frozenable = true;
+            projectileAttackable = true;
             if (Spawnable)
             {
                 GameObject zombie = ObjectPool.Instance.GetFromPool(spawnZombies[spawnIndex].name);
+                spawner.OnSpawnNewZombie(zombie);
                 Vector3 spawnPoint = transform.position;
-                spawnPoint -= spawnOffset + new Vector3(0.3f, 0.1f, 0);
+                spawnPoint -= spawnOffset + new Vector3(0, 0.1f, 0);
                 BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
                 zombieConfig.rotate = rotate;
                 zombieConfig.WaitingStart = false;
@@ -117,5 +135,11 @@ public class DiggerZombie : BaseZombie
             spawnIndex = 0;
             Spawnable = true;
         }
+    }
+
+    private void OnPickaxeLost()
+    {
+        hasPickaxe = false;
+        animator.SetLayerWeight(2, 1);
     }
 }

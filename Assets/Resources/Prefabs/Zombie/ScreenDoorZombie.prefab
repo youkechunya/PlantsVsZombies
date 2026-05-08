@@ -6499,7 +6499,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 125
+  cost: 100
   upgradeCount: 0
   elite: 0
   experienceGainRate: 1
@@ -6522,6 +6522,9 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  projectileAttackable: 1
+  ironArmor:
+  - {fileID: 4888359652969966020}
   zombieType: 5
   waitingStart: 0
   detectedPoint: {fileID: 804293576951254164}

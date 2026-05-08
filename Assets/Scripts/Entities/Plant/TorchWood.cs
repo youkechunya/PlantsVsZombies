@@ -96,7 +96,7 @@ public class TorchWood : BasePlant
         if (projectile == null)
             return;
 
-        if (!projectile.changeable)
+        if (projectile.unchangeable)
             return;
 
         // 检查是否已处理过

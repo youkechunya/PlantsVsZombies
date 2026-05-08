@@ -6418,6 +6418,9 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  projectileAttackable: 1
+  ironArmor:
+  - {fileID: 3004196181169231737}
   zombieType: 3
   waitingStart: 0
   detectedPoint: {fileID: 5063882192677305101}

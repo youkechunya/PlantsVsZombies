@@ -107,7 +107,7 @@ public class Squash : BasePlant
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         }
         if (beforePlaceScript == null)
         {

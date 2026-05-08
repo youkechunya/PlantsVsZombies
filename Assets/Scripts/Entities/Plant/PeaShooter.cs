@@ -115,11 +115,22 @@ public class PeaShooter : BasePlant
 
     protected override void UpdateAction()
     {
+        if (DetectedCondition())
+            return;
+
+        shootCompleted = true;
+        animator.SetLayerWeight(1, 0f);
+        ChangeState(PlantState.Idle);
+    }
+
+    protected virtual bool DetectedCondition()
+    {
+        return DetectedRay(transform.position, false, transform.right);
     }
 
     protected override void UpdateIdle()
     {
-        if (!DetectedRay(transform.position, false, transform.right))
+        if (!DetectedCondition())
             return;
 
         shootCompleted = false;

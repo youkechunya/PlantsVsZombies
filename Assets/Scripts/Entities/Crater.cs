@@ -60,7 +60,7 @@ public class Crater : MonoBehaviour
         yield return new WaitForSeconds(45f);
         spriteRenderer.sprite = fadingSprite;
         yield return new WaitForSeconds(45f);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

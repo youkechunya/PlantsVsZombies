@@ -73,16 +73,11 @@ public class ThreePeater : PeaShooter
         }
     }
 
-    protected override void UpdateIdle()
+    protected override bool DetectedCondition()
     {
-        if (!DetectedRay(transform.position, false, transform.right) &&
-            !DetectedRay(transform.position + new Vector3(0, yOffset, 0), false, transform.right) &&
-            !DetectedRay(transform.position + new Vector3(0, -yOffset, 0), false, transform.right))
-            return;
-
-        shootCompleted = false;
-        animator.SetLayerWeight(1, 1f);
-        ChangeState(PlantState.Action);
+        return DetectedRay(transform.position, false, transform.right) ||
+            DetectedRay(transform.position + new Vector3(0, yOffset, 0), false, transform.right) ||
+            DetectedRay(transform.position + new Vector3(0, -yOffset, 0), false, transform.right);
     }
 
     public override void Attack()

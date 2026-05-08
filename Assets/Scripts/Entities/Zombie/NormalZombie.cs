@@ -98,7 +98,7 @@ public class NormalZombie : BaseZombie
     {
         if (armor != null)
         {
-            OnArmorBreak();
+            OnArmorBreak?.Invoke();
             armor.BreakAllArmor();
         }
         base.DeadEvent();

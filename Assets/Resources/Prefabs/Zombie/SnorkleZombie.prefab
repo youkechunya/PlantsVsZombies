@@ -5702,7 +5702,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 75
+  cost: 125
   upgradeCount: 0
   elite: 0
   experienceGainRate: 1

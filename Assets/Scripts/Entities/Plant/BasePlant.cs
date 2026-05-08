@@ -88,7 +88,7 @@ public abstract class BasePlant : BaseCharacter
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
     {
-        if (IsDead) 
+        if (IsDead)
             return;
 
         if (IsInvincible)
@@ -101,6 +101,14 @@ public abstract class BasePlant : BaseCharacter
         if (Fragile)
             damage *= 2;
         damage = damage == 0 ? 1 : damage;
+
+        BasePlant pumpkin = GridManager.Instance.ExistStackablePlant(cellPosition, typeof(Pumpkin));
+        if (pumpkin != null)
+        {
+            pumpkin.TakeDamage(attacker,damage, hitPoint, ignoreArmor);
+            return;
+        }
+
         Health -= damage;
         OnHealthBarUpdate?.Invoke();
         if (Health <= 0)
@@ -132,7 +140,7 @@ public abstract class BasePlant : BaseCharacter
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         }
         if (beforePlaceScript == null)
         {

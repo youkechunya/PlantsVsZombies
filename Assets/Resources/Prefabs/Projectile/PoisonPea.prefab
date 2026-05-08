@@ -300,7 +300,7 @@ MonoBehaviour:
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
-  changeable: 0
+  unchangeable: 1
 --- !u!1 &5960621276389477749
 GameObject:
   m_ObjectHideFlags: 0

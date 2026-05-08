@@ -223,7 +223,7 @@ public class PotatoMine : BasePlant
         boomConfig.damage = 1800;
         boomConfig.BoomRadius = explodeRange;
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
 
         if (veterancySystem.Rank == 3)
         {

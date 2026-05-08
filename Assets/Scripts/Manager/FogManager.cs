@@ -55,7 +55,12 @@ public class FogManager : MonoBehaviour
         transform.DOMoveX(0.37f, 15f).OnComplete(() => transform.position = new(0.37f, 0.4f));
     }
 
-    public void GenerateFog(Sprite[] fogSprites ,int mapX, int mapY, Vector2Int xRange, Vector2Int yRange)
+    protected void OnDestroy()
+    {
+        transform.DOKill(); // Í£Ö¹ËùÓÐ¶¯»­
+    }
+
+    public void GenerateFog(Sprite[] fogSprites, int mapX, int mapY, Vector2Int xRange, Vector2Int yRange)
     {
         transform.position = new Vector3(6f, 0.4f);
         fogGrid = new bool[mapX, mapY];

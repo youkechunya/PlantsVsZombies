@@ -310,7 +310,8 @@ public class DancingZombie : BaseZombie
 
     public override void InstantDead()
     {
-        GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
+        if (splotlightObj != null)
+            GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
         base.InstantDead();
     }
 

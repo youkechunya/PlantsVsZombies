@@ -66,7 +66,7 @@ public class BaseProjectile : MonoBehaviour
 
     public bool antiAir;
 
-    public bool changeable = true;
+    public bool unchangeable;
 
     protected virtual void Awake()
     {
@@ -90,6 +90,9 @@ public class BaseProjectile : MonoBehaviour
 
         if (hit.collider.TryGetComponent(out BaseCharacter enemy))
         {
+            if (!enemy.projectileAttackable)
+                return;
+
             if (row == enemy.row)
             {
                 if (antiAir)
@@ -104,7 +107,18 @@ public class BaseProjectile : MonoBehaviour
                 }
             }
             else if (row >= 10)
-                HitEvent(enemy);
+            {
+                if (antiAir)
+                {
+                    if (enemy.flyable)
+                        HitEvent(enemy);
+                }
+                else
+                {
+                    if (!enemy.flyable)
+                        HitEvent(enemy);
+                }
+            }
         }
         else if (hit.collider.TryGetComponent(out Bobsled bobsled))
         {

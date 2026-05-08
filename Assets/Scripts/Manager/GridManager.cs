@@ -36,13 +36,14 @@ public class GridManager : MonoBehaviour
                 case MapType.FrontyardNight:
                 case MapType.Roof:
                     plantGridInfo = new bool[9, 5];
+                    plantObjGridInfo = new BasePlant[9, 5];
                     crateGridInfo = new bool[9, 5];
                     poolGridInfo = new int[9, 5];
                     tombstoneGridInfo = new GameObject[9, 5];
                     floatGridInfo = new GameObject[9, 5];
                     lilyPadGridInfo = new LilyPad[9, 5];
                     iceGridInfo = new bool[9, 5];
-                    stackableGridInfo = new List<Type>[9, 5];
+                    stackableGridInfo = new Dictionary<Type, BasePlant>[9, 5];
                     InitializedStackableGrid(9, 5);
                     hasPool = false;
                     InitializedPool(9, 5);
@@ -50,13 +51,14 @@ public class GridManager : MonoBehaviour
                 case MapType.BackyardDay:
                 case MapType.BackyardNight:
                     plantGridInfo = new bool[9, 6];
+                    plantObjGridInfo = new BasePlant[9, 6];
                     crateGridInfo = new bool[9, 6];
                     poolGridInfo = new int[9, 6];
                     tombstoneGridInfo = new GameObject[9, 6];
                     floatGridInfo = new GameObject[9, 6];
                     lilyPadGridInfo = new LilyPad[9, 6];
                     iceGridInfo = new bool[9, 6];
-                    stackableGridInfo = new List<Type>[9, 6];
+                    stackableGridInfo = new Dictionary<Type, BasePlant>[9, 6];
                     InitializedStackableGrid(9, 6);
                     hasPool = true;
                     InitializedPool(9, 6);
@@ -77,6 +79,7 @@ public class GridManager : MonoBehaviour
     /// 种植网格信息
     /// </summary>
     private bool[,] plantGridInfo;
+    private BasePlant[,] plantObjGridInfo;
     /// <summary>
     /// 查看当前格子是否可以种植   True：可种植     False：不可种植
     /// </summary>
@@ -106,12 +109,13 @@ public class GridManager : MonoBehaviour
     /// </summary>
     /// <param name="position"></param>
     /// <param name="status"></param>
-    public void UpdatePlantGrid(Vector3Int position, int status)
+    public void UpdatePlantGrid(Vector3Int position, int status, BasePlant plant)
     {
         int x = position.x + 6;
         int y = position.y + 3;
 
         plantGridInfo[x, y] = status == 0;
+        plantObjGridInfo[x, y] = plant;
     }
 
     /// <summary>
@@ -138,6 +142,12 @@ public class GridManager : MonoBehaviour
         int x = cellPosition.x + 6;
         int y = cellPosition.y + 3;
         return x >= 0 && x < cols && y >= 0 && y < rows;
+    }
+
+    ///
+    public BasePlant GetCellPlant(Vector3Int position)
+    {
+        return plantObjGridInfo[position.x + 6, position.y + 3];
     }
     #endregion
 
@@ -409,26 +419,26 @@ public class GridManager : MonoBehaviour
     /// <summary>
     /// 可叠种信息
     /// </summary>
-    private List<Type>[,] stackableGridInfo;
+    private Dictionary<Type, BasePlant>[,] stackableGridInfo;
 
     /// <summary>
     /// 查看该格子是否存在该叠种植物
     /// </summary>
     /// <param name="position"></param>
     /// <param name="plant"></param>
-    public bool FindStackablePlant(Vector3Int position, Type plant)
+    public bool CheckExistStackablePlant(Vector3Int position, Type plant)
     {
-        return stackableGridInfo[position.x + 6, position.y + 3].Contains(plant);
+        return stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plant);
     }
 
     /// <summary>
     /// 添加格子的叠种信息
     /// </summary>
     /// <param name="position"></param>
-    /// <param name="plant"></param>
-    public void UpdateStackableGrid(Vector3Int position, Type plant)
+    /// <param name="plantType"></param>
+    public void UpdateStackableGrid(Vector3Int position, Type plantType,BasePlant plantObj)
     {
-        stackableGridInfo[position.x + 6, position.y + 3].Add(plant);
+        stackableGridInfo[position.x + 6, position.y + 3].Add(plantType,plantObj);
     }
 
     /// <summary>
@@ -436,10 +446,29 @@ public class GridManager : MonoBehaviour
     /// </summary>
     /// <param name="position"></param>
     /// <param name="plant"></param>
-    public void RemoveStackableGrid(Vector3Int position,Type plant)
+    public void RemoveStackableGrid(Vector3Int position, Type plant)
     {
         stackableGridInfo[position.x + 6, position.y + 3].Remove(plant);
     }
+
+    /// <summary>
+    /// 查找当前格子是否存在该种植物，存在返回该植物，否则返回 null
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="plant"></param>
+    /// <returns></returns>
+    public BasePlant ExistStackablePlant(Vector3Int position, Type plant)
+    {
+        foreach(var item in stackableGridInfo[position.x + 6,position.y + 3])
+        {
+            if (item.Equals(plant))
+            {
+                return item.Value;
+            }
+        }
+        return null;
+    }
+
 
     private void InitializedStackableGrid(int width, int height)
     {
@@ -447,7 +476,7 @@ public class GridManager : MonoBehaviour
         {
             for (int j = 0; j < height; j++)
             {
-                stackableGridInfo[i, j] = new List<Type>();
+                stackableGridInfo[i, j] = new Dictionary<Type, BasePlant>();
             }
         }
     }

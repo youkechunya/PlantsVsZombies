@@ -39,7 +39,7 @@ public class Cactus : PeaShooter
     protected override void UpdateIdle()
     {
         stretch = false;
-        if (!DetectedRay(transform.position, true, transform.right))
+        if (!DetectedCondition())
         {
             animator.SetBool("Stretch", stretch);
             return;

@@ -19,6 +19,7 @@ public class Starfruit : PeaShooter
             StarProjectile projectile = pea.GetComponentInChildren<StarProjectile>(true);
             if (projectile != null)
             {
+                projectile.StarType = StarType.Normal;
                 if (Elite)
                 {
                     int randomType = Random.Range(0, 7);
@@ -33,34 +34,41 @@ public class Starfruit : PeaShooter
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        currentShootCount++;
         // 刷新冷却时间
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        if (currentShootCount == ShootCount)
+        {
+            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            currentShootCount = 0;
+            shootCompleted = true;
+            animator.SetLayerWeight(1, 0f);
+            ChangeState(PlantState.Idle);
+        }
     }
 
-    protected override void UpdateIdle()
+    protected override bool DetectedCondition()
     {
-        if (!DetectedRay(centerPoint.position, false, (shootPointList[0].position - centerPoint.position).normalized) &&
-            !DetectedRay(centerPoint.position, false, (shootPointList[1].position - centerPoint.position).normalized) &&
-            !DetectedRay(centerPoint.position, false, (shootPointList[2].position - centerPoint.position).normalized) &&
-            !DetectedRay(centerPoint.position, false, (shootPointList[3].position - centerPoint.position).normalized) &&
-            !DetectedRay(centerPoint.position, false, (shootPointList[4].position - centerPoint.position).normalized))
-            return;
-
-        shootCompleted = false;
-        ChangeState(PlantState.Action);
+        return DetectedRay(centerPoint.position, false, (shootPointList[0].position - centerPoint.position).normalized) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[1].position - centerPoint.position).normalized) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[2].position - centerPoint.position).normalized) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[3].position - centerPoint.position).normalized) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[4].position - centerPoint.position).normalized);
     }
 
     protected override void SpecialEffect()
     {
         if (Elite)
         {
+            ShootCount = 2;
             return;
         }
         if (upgradeCount == 0)
         {
+            ShootCount = 1;
         }
         else if (upgradeCount == 1)
         {
+            ShootCount = 2;
         }
     }
 

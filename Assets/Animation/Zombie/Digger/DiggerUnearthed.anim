@@ -3836,6 +3836,15 @@ AnimationClip:
     classID: 212
     script: {fileID: 0}
     flags: 2
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 21300000, guid: e50e4d1c681cc424f8436c6c931f32e1, type: 3}
+    attribute: m_Sprite
+    path: Zombie_digger_pickaxe
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
   m_SampleRate: 16
   m_WrapMode: 0
   m_Bounds:
@@ -4545,6 +4554,15 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 1743534129
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
     pptrCurveMapping:
     - {fileID: 21300000, guid: 3ccd95f2842806b4cb16a180649ceacf, type: 3}
     - {fileID: 21300000, guid: 57c2b9b6340fc894ba86612117b8116d, type: 3}
@@ -4562,6 +4580,7 @@ AnimationClip:
     - {fileID: 21300000, guid: d8e1990d25db1c549a49cadc8ffdf9a4, type: 3}
     - {fileID: 21300000, guid: 65e1c6d52576b144091d1661d5cd67a4, type: 3}
     - {fileID: 21300000, guid: 3ccd95f2842806b4cb16a180649ceacf, type: 3}
+    - {fileID: 21300000, guid: e50e4d1c681cc424f8436c6c931f32e1, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

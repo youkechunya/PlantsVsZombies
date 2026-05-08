@@ -198,6 +198,8 @@ MonoBehaviour:
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
+  unchangeable: 1
+  attackableCount: 1
 --- !u!1 &6421076655213661521
 GameObject:
   m_ObjectHideFlags: 0

@@ -196,6 +196,10 @@ public class Armor : MonoBehaviour
     /// <param name="armor"></param>
     private void BreakArmor(ArmorData armor)
     {
+        Sprite sprite = armor.armor.GetComponent<SpriteRenderer>().sprite;
+        if (sprite == null)
+            return;
+
         armor.armor.GetComponent<SpriteRenderer>().sprite = null;
 
         if (armor.drop != null)
@@ -208,10 +212,11 @@ public class Armor : MonoBehaviour
     {
         foreach (var armor in armors)
         {
-            if (armor.currentHP > 0)
-            {
+            if (armor.currentHP <= 0)
+                continue;
+
+            if (character.spawner.wave == character.belongingWave)
                 character.spawner.currentWaveHP -= armor.currentHP;
-            }
         }
     }
 
@@ -241,5 +246,29 @@ public class Armor : MonoBehaviour
         {
             BreakArmor(armor);
         }
+    }
+
+    /// <summary>
+    /// 防具直接消失（如磁力菇吸取铁器）
+    /// </summary>
+    /// <param name="name"></param>
+    /// <returns></returns>
+    public Sprite ArmorInstantDisappear(string name)
+    {
+        foreach (var armor in armors)
+        {
+            if (armor.armor.name == name)
+            {
+                Sprite result = armor.armor.GetComponent<SpriteRenderer>().sprite;
+                armor.armor.GetComponent<SpriteRenderer>().sprite = null;
+                if (character.belongingWave == character.spawner.wave)
+                    character.spawner.currentWaveHP -= armor.currentHP;
+                armor.currentHP = 0;
+                character.OnArmorBreak?.Invoke();
+                character.OnHealthBarUpdate?.Invoke();
+                return result;
+            }
+        }
+        return null;
     }
 }

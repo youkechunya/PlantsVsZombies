@@ -7,6 +7,9 @@ using UnityEngine;
 public class BaseCharacter : MonoBehaviour
 {
     public Action OnBewitched;
+    public Action OnIronItemLost;
+
+    public float originSize = 1f;
 
     /// <summary>
     /// 动画机
@@ -55,6 +58,7 @@ public class BaseCharacter : MonoBehaviour
         set
         {
             health = value;
+            health = (int)MathF.Min(health, maxHealth);
             OnHealthChanged();
             OnHealthBarUpdate?.Invoke();
         }
@@ -655,8 +659,6 @@ public class BaseCharacter : MonoBehaviour
     }
     #endregion
 
-    [SerializeField] private float originSize = 1f;
-
     [Header("两种阵营")]
     public LayerMask plantLayer;
     protected const string PLANT_TAG = "Plant";
@@ -720,6 +722,14 @@ public class BaseCharacter : MonoBehaviour
     /// 是否为飞行物
     /// </summary>
     public bool flyable;
+    /// <summary>
+    /// 是否可被子弹打中
+    /// </summary>
+    public bool projectileAttackable = true;
+    /// <summary>
+    /// 铁质防具
+    /// </summary>
+    public GameObject[] ironArmor;
 
     protected virtual void Awake()
     {
@@ -738,19 +748,16 @@ public class BaseCharacter : MonoBehaviour
     protected virtual void Update()
     {
         healthBar.SetActive(GlobalManager.Instance.showHealthBar);
-        if (elite)
-        {
-            if (health > maxHealth)
-                return;
+        if (!elite)
+            return;
 
-            if (currentRecoverTime > 0f)
-            {
-                currentRecoverTime -= Time.deltaTime;
-                return;
-            }
-            Health += eliteRecoverPerTime;
-            currentRecoverTime = eliteRecoverDuration;
+        if (currentRecoverTime > 0f)
+        {
+            currentRecoverTime -= Time.deltaTime;
+            return;
         }
+        Health += eliteRecoverPerTime;
+        currentRecoverTime = eliteRecoverDuration;
     }
 
     protected virtual void OnDisable()
@@ -783,6 +790,7 @@ public class BaseCharacter : MonoBehaviour
         fear = false;
         bewitched = false;
         flyable = false;
+        projectileAttackable = true;
 
         inPool = false;
         isGrab = false;

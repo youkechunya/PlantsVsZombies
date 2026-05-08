@@ -16,8 +16,9 @@ public class PoolCleaner : LawnMover
         animator = GetComponent<Animator>();
     }
 
-    void Update()
+    protected override void Update()
     {
+        base.Update();
         RaycastHit2D hit = Physics2D.Raycast(transform.position + detectOffset, transform.right, 0.1f, poolLayer);
         if (hit.collider != null)
         {
@@ -59,6 +60,9 @@ public class PoolCleaner : LawnMover
             return;
 
         if (zombie.row != belongRow)
+            return;
+
+        if (zombie.rotate)
             return;
 
         base.OnTriggerEnter2D(collision);

@@ -18,7 +18,7 @@ public class LawnMover : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         if (!moving)
             return;

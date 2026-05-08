@@ -95,7 +95,7 @@ public class WheelBarrow : Prop
         bool showableTip;
         if (beforePlace.stackable)
         {
-            showableTip = !GridManager.Instance.FindStackablePlant(cellPosition, currentPlant.GetType());
+            showableTip = !GridManager.Instance.CheckExistStackablePlant(cellPosition, currentPlant.GetType());
         }
         else
         {
@@ -172,7 +172,7 @@ public class WheelBarrow : Prop
         }
         else
         {
-            GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, 1);
+            GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, 1, null);
         }
 
         currentPlant.Pause = true;
@@ -224,7 +224,7 @@ public class WheelBarrow : Prop
     {
         if (beforePlace.stackable)
         {
-            if (!GridManager.Instance.FindStackablePlant(cellPosition, currentPlant.GetType()))
+            if (!GridManager.Instance.CheckExistStackablePlant(cellPosition, currentPlant.GetType()))
             {
                 Place();
                 return;
@@ -244,15 +244,14 @@ public class WheelBarrow : Prop
         // 更新当前格子信息
         if (beforePlace.stackable)
         {
-            GridManager.Instance.UpdateStackableGrid(cellPosition, currentPlant.GetType());
+            GridManager.Instance.UpdateStackableGrid(cellPosition, currentPlant.GetType(),currentPlant);
         }
         else
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 0);
+            GridManager.Instance.UpdatePlantGrid(cellPosition, 0, currentPlant);
         }
         // 将当前格子赋给 BasePlant 脚本
-        BasePlant basePlant = currentPlant.GetComponent<BasePlant>();
-        basePlant.cellPosition = cellPosition;
+        currentPlant.cellPosition = cellPosition;
         if (GridManager.Instance.CheckIsPool(cellPosition))
         {
             targetPosition.y += beforePlace.backyardOffset;
@@ -282,8 +281,8 @@ public class WheelBarrow : Prop
                 LilyPad pad = GridManager.Instance.GetLilyPad(cellPosition);
                 if (pad != null)
                 {
-                    pad.plant = basePlant;
-                    basePlant.lilyPad = pad;
+                    pad.plant = currentPlant;
+                    currentPlant.lilyPad = pad;
                 }
             }
         }
@@ -314,7 +313,7 @@ public class WheelBarrow : Prop
         else
             currentPlant.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
 
-        basePlant.row = totalRow - cellPosition.y - 4;
+        currentPlant.row = totalRow - cellPosition.y - 4;
 
         currentPlant.OnPlantDeadOnWheelBarrow -= PlantDeadOnWheelBarrow;
 

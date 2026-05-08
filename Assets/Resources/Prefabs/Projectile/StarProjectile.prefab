@@ -114,7 +114,7 @@ MonoBehaviour:
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
-  changeable: 0
+  unchangeable: 1
   starType: 0
 --- !u!1 &6517898498811037162
 GameObject:
