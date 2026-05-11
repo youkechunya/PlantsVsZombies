@@ -45,6 +45,8 @@ public class GridManager : MonoBehaviour
                     iceGridInfo = new bool[9, 5];
                     stackableGridInfo = new Dictionary<Type, BasePlant>[9, 5];
                     InitializedStackableGrid(9, 5);
+                    basePlantGridInfo = new Dictionary<Type, GameObject>[9, 5];
+                    InitializedBasePlabtGrid(9, 5);
                     hasPool = false;
                     InitializedPool(9, 5);
                     break;
@@ -60,6 +62,8 @@ public class GridManager : MonoBehaviour
                     iceGridInfo = new bool[9, 6];
                     stackableGridInfo = new Dictionary<Type, BasePlant>[9, 6];
                     InitializedStackableGrid(9, 6);
+                    basePlantGridInfo = new Dictionary<Type, GameObject>[9, 6];
+                    InitializedBasePlabtGrid(9, 6);
                     hasPool = true;
                     InitializedPool(9, 6);
                     break;
@@ -416,17 +420,36 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
+    #region 可叠种信息
     /// <summary>
     /// 可叠种信息
     /// </summary>
     private Dictionary<Type, BasePlant>[,] stackableGridInfo;
+    public bool CheckStackableGridPlaceable(Vector3Int cellPosition, Type plant)
+    {
+        if (!CheckLegalGrid(cellPosition)) return false;
+
+        // 如果在陆地上
+        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
+        {
+            //       不存在该种植物                                不存在墓碑                       不存在冰道
+            return !ExistStackablePlant(cellPosition, plant) && !ExistTombstone(cellPosition) && !ExistIce(cellPosition);
+        }
+        // 如果在水池上
+        else
+        {
+            //      不存在该种植物                                  存在睡莲
+            return !ExistStackablePlant(cellPosition, plant) && ExistLilyPad(cellPosition);
+        }
+
+    }
 
     /// <summary>
     /// 查看该格子是否存在该叠种植物
     /// </summary>
     /// <param name="position"></param>
     /// <param name="plant"></param>
-    public bool CheckExistStackablePlant(Vector3Int position, Type plant)
+    public bool ExistStackablePlant(Vector3Int position, Type plant)
     {
         return stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plant);
     }
@@ -436,9 +459,11 @@ public class GridManager : MonoBehaviour
     /// </summary>
     /// <param name="position"></param>
     /// <param name="plantType"></param>
-    public void UpdateStackableGrid(Vector3Int position, Type plantType,BasePlant plantObj)
+    public void UpdateStackableGrid(Vector3Int position, Type plantType, BasePlant plantObj)
     {
-        stackableGridInfo[position.x + 6, position.y + 3].Add(plantType,plantObj);
+        if (stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plantType))
+            return;
+        stackableGridInfo[position.x + 6, position.y + 3].Add(plantType, plantObj);
     }
 
     /// <summary>
@@ -457,9 +482,9 @@ public class GridManager : MonoBehaviour
     /// <param name="position"></param>
     /// <param name="plant"></param>
     /// <returns></returns>
-    public BasePlant ExistStackablePlant(Vector3Int position, Type plant)
+    public BasePlant GetStackablePlant(Vector3Int position, Type plant)
     {
-        foreach(var item in stackableGridInfo[position.x + 6,position.y + 3])
+        foreach (var item in stackableGridInfo[position.x + 6, position.y + 3])
         {
             if (item.Equals(plant))
             {
@@ -468,7 +493,6 @@ public class GridManager : MonoBehaviour
         }
         return null;
     }
-
 
     private void InitializedStackableGrid(int width, int height)
     {
@@ -480,7 +504,85 @@ public class GridManager : MonoBehaviour
             }
         }
     }
+    #endregion
 
+    #region 底座植物信息
+    /// <summary>
+    /// 底座植物信息
+    /// </summary>
+    private Dictionary<Type, GameObject>[,] basePlantGridInfo;
+
+    /// <summary>
+    /// 更新底座网格信息
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="plantType"></param>
+    /// <param name="plant"></param>
+    public void UpdateBasePlantGrid(Vector3Int position, Type plantType, GameObject plant)
+    {
+        if (plantType == null || plant == null)
+            return;
+
+        basePlantGridInfo[position.x + 6, position.y + 3].Add(plantType, plant);
+    }
+
+    /// <summary>
+    /// 移除底座网格信息
+    /// </summary>
+    /// <param name="position"></param>
+    public void RemoveBasePlantGrid(Vector3Int position)
+    {
+        basePlantGridInfo[position.x + 6, position.y + 3].Clear();
+    }
+
+    /// <summary>
+    /// 查看当前格子是否为目标底座
+    /// </summary>
+    /// <param name="position"></param>
+    /// <param name="plantType"></param>
+    /// <returns></returns>
+    public bool CheckIsTargetBase(Vector3Int position, Type plantType)
+    {
+        return basePlantGridInfo[position.x + 6, position.y + 3].ContainsKey(plantType);
+    }
+
+    /// <summary>
+    /// 获取场上所有底座类植物
+    /// </summary>
+    /// <param name="plantType"></param>
+    /// <returns></returns>
+    public List<GameObject> GetAllBasePlant(Type plantType)
+    {
+        List<GameObject> result = new();
+
+        int width = basePlantGridInfo.GetLength(0);
+        int height = basePlantGridInfo.GetLength(1);
+
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                var dict = basePlantGridInfo[i, j];
+                if (dict != null && dict.ContainsKey(plantType))
+                {
+                    result.Add(dict[plantType]);
+                }
+            }
+        }
+        return result;
+    }
+
+    private void InitializedBasePlabtGrid(int width, int height)
+    {
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                basePlantGridInfo[i, j] = new Dictionary<Type, GameObject>();
+            }
+        }
+    }
+    #endregion
 
     /// <summary>
     /// 获取当前格子的类型

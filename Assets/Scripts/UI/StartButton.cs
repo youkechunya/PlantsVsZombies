@@ -81,13 +81,14 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         // 播放BGM
         GameEvents.OnBGMPlay(LevelManager.Instance.levelConfig.bgm);
 
+        // 初始化阳光
+        GameEvents.OnSunManagerInitial?.Invoke();
+
         LevelManager.Instance.GameStart();
 
         if (levelConfig.generateFog)
             FogManager.Instance.GenerateFog(levelConfig.fogSprites, mapSize.x, mapSize.y, levelConfig.fogXRange, levelConfig.fogYRange);
 
-        // 初始化阳光
-        GameEvents.OnSunManagerInitial?.Invoke();
         yield return new WaitForSeconds(18f);
         LevelManager.Instance.ZombieSpawner();
     }

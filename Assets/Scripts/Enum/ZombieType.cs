@@ -78,7 +78,7 @@ public enum ZombieType
     /// <summary>
     /// Ð¡³ó½©Ê¬
     /// </summary>
-    JackInTheBoxZombie,
+    JackboxZombie,
 
     /// <summary>
     /// ÆøÇò½©Ê¬

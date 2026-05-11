@@ -1189,6 +1189,11 @@ MonoBehaviour:
   gravebuster: 0
   lilyPad: 0
   aquatic: 0
+  cannotPlaceOnLilyPad: 0
+  stackable: 0
+  isBase: 1
+  baseRequired: 0
+  requireBaseType: 0
   xRange: {x: 0, y: 0}
   yRange: {x: 0, y: 0}
 --- !u!61 &5701681378001438948
@@ -1296,6 +1301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a86a07d7e6facb4688df9a625545a20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 1.2
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -1307,15 +1313,18 @@ MonoBehaviour:
   damageMagnification: 1
   brightness: 1
   spriteList: []
-  iceTrap: {fileID: 0}
   controllable: 1
+  slowable: 1
   slowed: 0
-  iceTrapOffset: {x: -0.4, y: 0, z: 0}
+  frozenable: 1
+  iceTrap: {fileID: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
   bewitched: 0
+  fearDuration: 12
   fear: 0
   fragile: 0
   flashBrightness: 3
@@ -1325,10 +1334,10 @@ MonoBehaviour:
   upgradeCount: 0
   elite: 0
   experienceGainRate: 0.5
+  isInvincible: 0
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 1.2
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -1342,6 +1351,9 @@ MonoBehaviour:
   pause: 0
   inPool: 0
   isGrab: 0
+  flyable: 0
+  projectileAttackable: 1
+  ironArmor: []
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   beforePlaceScript: {fileID: 0}
@@ -1370,7 +1382,6 @@ MonoBehaviour:
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
   rank: 0
-  veterancySpriteRenderer: {fileID: 0}
 --- !u!210 &2709346106587153309
 SortingGroup:
   m_ObjectHideFlags: 0

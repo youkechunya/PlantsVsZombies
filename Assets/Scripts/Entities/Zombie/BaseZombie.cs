@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System;
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -271,6 +272,12 @@ public abstract class BaseZombie : BaseCharacter
         if (IsInvincible)
             return;
 
+        if (IgnoreNextDamage)
+        {
+            IgnoreNextDamage = false;
+            return;
+        }
+
         // 基类的为视觉效果
         base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
         TakeDamageEvent(attacker, damage, hitPoint, ignoreArmor, penetrate);
@@ -489,8 +496,9 @@ public abstract class BaseZombie : BaseCharacter
         damage = (int)(damage * 1.1f);
     }
 
-    public virtual void InstantDead()
+    public override void InstantDead()
     {
+        base.InstantDead();
         DeadInWaveInfluence();
         IsDead = true;
         if (lossArmObj != null)
@@ -510,6 +518,17 @@ public abstract class BaseZombie : BaseCharacter
         {
             return;
         }
+
+        if (target.TryGetComponent(out BasePlant plant))
+        {
+            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
+            if (pumpkin != null && !pumpkin.IsDead)
+            {
+                pumpkin.TakeDamage(gameObject, damage, transform.position, false, false);
+                return;
+            }
+        }
+
         // 造成伤害
         target.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position, false, false);
 

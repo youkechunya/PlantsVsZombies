@@ -56,9 +56,10 @@ public class DisposableSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private Vector2 xRange;
     private Vector2 yRange;
 
-    private readonly float disappearTime = 6f;
+    private readonly float disappearTime = 10f;
     private float currentTime = 0;
     private bool readyDisappear;
+    public bool rainSeed;
 
     private void Start()
     {
@@ -68,11 +69,41 @@ public class DisposableSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             gameInput.Enable();
         }
         gameInput.GamePlay.SelectingSeed.performed += Selected;
-        float randomSummonX = Random.Range(-2.3f, 3.7f);
-        transform.position = new Vector3(randomSummonX, 4, 0);
-        float randomSummonY = Random.Range(-2.25f, -1.35f);
-        transform.DOMoveY(randomSummonY, 5f);
+        if (rainSeed)
+        {
+            float randomSummonX = Random.Range(-2.3f, 3.7f);
+            transform.position = new Vector3(randomSummonX, 4, 0);
+            float randomSummonY = Random.Range(-2.25f, -1.35f);
+            transform.DOMoveY(randomSummonY, 5f);
+        }
+        else
+        {
+            float randomSummonX = Random.Range(transform.position.x - 2.3f, transform.position.x + 3.7f);
+            float randomSummonY = Random.Range(transform.position.y - 0.3f, transform.position.y + 0.2f);
+            StartSpawn(transform.position, new Vector3(randomSummonX, randomSummonY));
+        }
         readyDisappear = false;
+    }
+
+
+    /// <summary>
+    /// 抛物线运动
+    /// </summary>
+    public void StartSpawn(Vector3 startPosition, Vector3 targetPosition)
+    {
+        transform.position = startPosition;
+
+        // 计算抛物线中点（上方偏移）
+        Vector3 midPoint = (startPosition + targetPosition) / 2;
+        float yOffset = Random.Range(0.2f, 0.5f);
+        midPoint.y += yOffset;
+
+        // 创建曲线路径
+        Vector3[] path = new Vector3[] { startPosition, midPoint, targetPosition };
+
+        // 抛物线飞出
+        transform.DOPath(path, 0.75f, PathType.CatmullRom)
+            .SetEase(Ease.OutQuad);
     }
 
     private void Update()

@@ -220,6 +220,7 @@ public class ZombieSpawner : MonoBehaviour
             }
             // 进行当前一波
             wave++;
+            LevelManager.Instance.CurrentWave++;
             // 重置下一波出现时间
             nextWaveRemain = Random.Range(waveIntervalMin, waveIntervalMax);
             // 获取当前波僵尸情况
@@ -305,7 +306,7 @@ public class ZombieSpawner : MonoBehaviour
                             } while (randomRow == 2 || randomRow == 3);
                         }
                     }
-                    float randomOffset = Random.Range(-0.5f, 0.5f);
+                    float randomOffset = Random.Range(-0.2f, 0.2f);
                     float randomSpeed = Random.Range(0.7f, 1.1f);
                     GameObject newZombie = ObjectPool.Instance.GetFromPool(waveInfo[i].type.ToString());
                     BaseZombie zombie = newZombie.GetComponent<BaseZombie>();

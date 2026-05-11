@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class BaseCharacter : MonoBehaviour
@@ -80,6 +81,16 @@ public class BaseCharacter : MonoBehaviour
             CancelFrozen();
 
             UpdateBuffStatus();
+        }
+    }
+
+    [SerializeField] private bool ignoreNextDamage;
+    public bool IgnoreNextDamage
+    {
+        get => ignoreNextDamage;
+        set
+        {
+            ignoreNextDamage = value;
         }
     }
 
@@ -589,9 +600,6 @@ public class BaseCharacter : MonoBehaviour
         get => getFirepower;
         set
         {
-            //if (Fear)
-            //    return;
-
             if (!getFirepower)
             {
                 getFirepower = true;
@@ -606,9 +614,6 @@ public class BaseCharacter : MonoBehaviour
         get => getSpeed;
         set
         {
-            //if (Fear)
-            //    return;
-
             if (!getSpeed)
             {
                 getSpeed = true;
@@ -791,7 +796,7 @@ public class BaseCharacter : MonoBehaviour
         bewitched = false;
         flyable = false;
         projectileAttackable = true;
-
+        IgnoreNextDamage = false;
         inPool = false;
         isGrab = false;
 
@@ -877,6 +882,12 @@ public class BaseCharacter : MonoBehaviour
         if (IsInvincible)
             return;
 
+        if (IgnoreNextDamage)
+        {
+            IgnoreNextDamage = false;
+            return;
+        }
+
         OnHealthChanged(attacker);
         if (Health - damage > 0)
         {
@@ -887,6 +898,10 @@ public class BaseCharacter : MonoBehaviour
             if (gameObject.activeInHierarchy)
                 flashCoroutine = StartCoroutine(FlashIEnumerator());
         }
+        //if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction)
+        //{
+        //    AudioManager.Instance.adjutant.PlaySound("underattack");
+        //}
     }
 
     /// <summary>
@@ -916,6 +931,17 @@ public class BaseCharacter : MonoBehaviour
                 }
             }
             veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * experienceGainRate);
+        }
+    }
+
+    public virtual void InstantDead()
+    {
+        if (isDead)
+            return;
+
+        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+        {
+            AudioManager.Instance.adjutant.PlaySound("unitlost");
         }
     }
 

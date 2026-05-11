@@ -47,6 +47,7 @@ public class CharredPlant : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool(explosion.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
+        boomConfig.enemyLayer = enemyLayer;
         boomConfig.isCharred = true;
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;

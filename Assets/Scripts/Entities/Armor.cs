@@ -196,6 +196,8 @@ public class Armor : MonoBehaviour
     /// <param name="armor"></param>
     private void BreakArmor(ArmorData armor)
     {
+        character.OnArmorBreak?.Invoke();
+
         Sprite sprite = armor.armor.GetComponent<SpriteRenderer>().sprite;
         if (sprite == null)
             return;
@@ -205,7 +207,6 @@ public class Armor : MonoBehaviour
         if (armor.drop != null)
             armor.drop.Play();
 
-        character.OnArmorBreak?.Invoke();
     }
 
     public void BeCharred()

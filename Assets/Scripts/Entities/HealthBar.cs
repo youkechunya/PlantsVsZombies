@@ -9,6 +9,8 @@ public class HealthBar : MonoBehaviour
     private Image healthImage;
     [SerializeField] private Gradient gradient = new();
 
+    public Image border;
+
     private void Awake()
     {
         Canvas canvas = GetComponent<Canvas>();
@@ -26,11 +28,19 @@ public class HealthBar : MonoBehaviour
             new(Color.green,1)
         };
         character.OnHealthBarUpdate += OnHealthChanged;
+        border = transform.Find("Border").GetComponent<Image>();
     }
 
     private void OnEnable()
     {
         gameObject.SetActive(GlobalManager.Instance.showHealthBar);
+    }
+
+    private void Update()
+    {
+        if (border == null)
+            border = transform.Find("Border").GetComponent<Image>();
+        border.color = character.IgnoreNextDamage ? Color.yellow : Color.black;
     }
 
     private void OnDestroy()

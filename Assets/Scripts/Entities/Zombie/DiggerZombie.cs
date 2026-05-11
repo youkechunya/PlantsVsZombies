@@ -20,7 +20,7 @@ public class DiggerZombie : BaseZombie
     protected override void OnDisable()
     {
         base.OnDisable();
-        OnIronItemLost += OnPickaxeLost;
+        OnIronItemLost -= OnPickaxeLost;
     }
 
     protected override void Initialized()
@@ -80,7 +80,7 @@ public class DiggerZombie : BaseZombie
                 GameObject zombie = ObjectPool.Instance.GetFromPool(spawnZombies[spawnIndex].name);
                 spawner.OnSpawnNewZombie(zombie);
                 Vector3 spawnPoint = transform.position;
-                spawnPoint -= spawnOffset + new Vector3(0, 0.1f, 0);
+                spawnPoint -= spawnOffset + new Vector3(0.1f, 0.1f, 0);
                 BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
                 zombieConfig.rotate = rotate;
                 zombieConfig.WaitingStart = false;

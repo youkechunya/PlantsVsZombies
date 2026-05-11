@@ -53,6 +53,11 @@ public class Cactus : PeaShooter
         ChangeState(PlantState.Action);
     }
 
+    protected override bool DetectedCondition()
+    {
+        return DetectedRay(transform.position, true, transform.right);
+    }
+
     protected override void UpdateAction()
     {
         bool hasAirZombie = zombies.Any(z => z != null && z.flyable);

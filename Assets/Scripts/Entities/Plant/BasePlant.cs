@@ -94,6 +94,12 @@ public abstract class BasePlant : BaseCharacter
         if (IsInvincible)
             return;
 
+        if (IgnoreNextDamage)
+        {
+            IgnoreNextDamage = false;
+            return;
+        }
+
         base.TakeDamage(attacker, damage, hitPoint, ignoreArmor);
         if (getArmor)
             damage = (int)(damage / 1.5f);
@@ -101,13 +107,6 @@ public abstract class BasePlant : BaseCharacter
         if (Fragile)
             damage *= 2;
         damage = damage == 0 ? 1 : damage;
-
-        BasePlant pumpkin = GridManager.Instance.ExistStackablePlant(cellPosition, typeof(Pumpkin));
-        if (pumpkin != null)
-        {
-            pumpkin.TakeDamage(attacker,damage, hitPoint, ignoreArmor);
-            return;
-        }
 
         Health -= damage;
         OnHealthBarUpdate?.Invoke();
@@ -117,6 +116,46 @@ public abstract class BasePlant : BaseCharacter
             Dead(attacker);
             return;
         }
+    }
+
+    public override void InstantDead()
+    {
+        base.InstantDead();
+        if (lilyPad != null)
+        {
+            lilyPad.RemoveFromLilyPad();
+        }
+        // 停止当前所有协程
+        StopAllCoroutines();
+        // 丢回对象池
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        onDeadEvent = null;
+
+        // 在死亡时立即更新格子状态
+        if (LevelManager.Instance != null && cellPosition != null)
+        {
+            if (beforePlaceScript.isBase)
+            {
+                GridManager.Instance.RemoveBasePlantGrid(cellPosition);
+            }
+            if (beforePlaceScript.stackable)
+            {
+                GridManager.Instance.RemoveStackableGrid(cellPosition, GetType());
+            }
+            if (beforePlaceScript.lilyPad)
+            {
+                GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
+            }
+            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        }
+        if (beforePlaceScript == null)
+        {
+            Debug.Log("警告！预放置脚本丢失！！！");
+            return;
+        }
+
+        // 重新启用预放置脚本
+        beforePlaceScript.enabled = true;
     }
 
     protected override void Dead(GameObject attacker)
@@ -140,6 +179,10 @@ public abstract class BasePlant : BaseCharacter
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
+            if (beforePlaceScript.isBase)
+            {
+                GridManager.Instance.RemoveBasePlantGrid(cellPosition);
+            }
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         }
         if (beforePlaceScript == null)

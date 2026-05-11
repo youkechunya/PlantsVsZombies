@@ -804,6 +804,9 @@ MonoBehaviour:
   aquatic: 0
   cannotPlaceOnLilyPad: 0
   stackable: 0
+  isBase: 1
+  baseRequired: 0
+  requireBaseType: 0
   xRange: {x: 0, y: 0}
   yRange: {x: 0, y: 0}
 --- !u!114 &9122742421696701156
@@ -818,6 +821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f0aa805e745f7b499d2210b389722f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 0.64
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -834,7 +838,7 @@ MonoBehaviour:
   slowed: 0
   frozenable: 1
   iceTrap: {fileID: 0}
-  iceTrapOffset: {x: -0.4, y: 0, z: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
@@ -854,7 +858,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 0.64
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -869,6 +872,8 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  projectileAttackable: 1
+  ironArmor: []
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   beforePlaceScript: {fileID: 0}

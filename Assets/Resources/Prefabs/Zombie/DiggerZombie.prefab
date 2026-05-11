@@ -533,6 +533,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -603,9 +604,7 @@ MonoBehaviour:
   spawnZombies:
   - {fileID: 4359377191940448949, guid: 67608c97c8c50184680623a0e3f9afa7, type: 3}
   - {fileID: 4359377191940448949, guid: b7bd5e268d2a73e41ab220e0be60b904, type: 3}
-  hasPickaxe: 0
-  pickaxe: {fileID: 345559547756074724}
-  pickaxeSprite: {fileID: 21300000, guid: e50e4d1c681cc424f8436c6c931f32e1, type: 3}
+  hasPickaxe: 1
 --- !u!114 &2772191855770175922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -697,7 +696,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.05696404, y: 0.06636885}
+  m_Offset: {x: 0.05696404, y: -0.11442396}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -708,7 +707,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.55607665, y: 1.4784482}
+  m_Size: {x: 0.55607665, y: 1.1168625}
   m_EdgeRadius: 0
 --- !u!50 &5775223945081833398
 Rigidbody2D:
@@ -12220,6 +12219,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &6422044066071324953
 GameObject:
   m_ObjectHideFlags: 0

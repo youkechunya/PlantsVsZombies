@@ -206,10 +206,13 @@ public class PotatoMine : BasePlant
         if (!ready || hasExploded)
             return;
 
-        if (collision.GetComponent<BaseZombie>() == null)
+        if (!collision.TryGetComponent(out BaseZombie zombie))
             return;
 
         if (collision.CompareTag("Plant") || collision.CompareTag("AbsoluteImmunity"))
+            return;
+
+        if (zombie.flyable)
             return;
 
         hasExploded = true;

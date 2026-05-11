@@ -144,10 +144,8 @@ public class AlmanacBoard : MonoBehaviour
 
     private void ShowView(bool[] list, Transform cardContent, List<AlmanacInformation> infos)
     {
-        Debug.Log($"卡片长度：{list.Length}");
         for (int i = cardContent.childCount; i < list.Length; i++)
         {
-            Debug.Log($"第 {i} 个卡片解锁信息：{list[i]}");
             if (list[i])
             {
                 GameObject card = Instantiate(almanacCard, cardContent);
@@ -254,6 +252,9 @@ public class AlmanacBoard : MonoBehaviour
                         break;
                     case "海豚僵尸":
                         newObj.transform.localPosition = new Vector3(-2, 17, 0);
+                        break;
+                    case "小丑僵尸":
+                        newObj.transform.localPosition = new Vector3(2, 0, 0);
                         break;
                 }
             }

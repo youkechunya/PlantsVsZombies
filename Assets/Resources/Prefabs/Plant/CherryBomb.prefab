@@ -771,6 +771,10 @@ MonoBehaviour:
   lilyPad: 0
   aquatic: 0
   cannotPlaceOnLilyPad: 0
+  stackable: 0
+  isBase: 0
+  baseRequired: 0
+  requireBaseType: 0
   xRange: {x: 0, y: 0}
   yRange: {x: 0, y: 0}
 --- !u!61 &-701701075124182043
@@ -878,6 +882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 575b9981b591e544189d95455b07dc90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 1
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -885,14 +890,17 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
   spriteList: []
   controllable: 1
+  slowable: 1
   slowed: 0
+  frozenable: 1
   iceTrap: {fileID: 0}
-  iceTrapOffset: {x: -0.4, y: 0, z: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
@@ -912,7 +920,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 1
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -926,6 +933,9 @@ MonoBehaviour:
   pause: 0
   inPool: 0
   isGrab: 0
+  flyable: 0
+  projectileAttackable: 1
+  ironArmor: []
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   beforePlaceScript: {fileID: 0}
@@ -934,7 +944,7 @@ MonoBehaviour:
   caltrop: 0
   baseExplodeRange: 1.25
   explodeRange: 0
-  explosive: {fileID: 4602465737370019217, guid: ad0227a3aa880934e9b9b8ad1b544f0b, type: 3}
+  explosive: {fileID: 7176221975022981163, guid: f348648cc050a2949b1d8a0e5bccd659, type: 3}
   explosion: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   sound: {fileID: 8300000, guid: 0d9e7dc09b0c6654fa18c86e4a25da33, type: 3}
   potatoMine: {fileID: 8126283435811176278, guid: c5e0efd6fffc0b34fbd36147f4d72550, type: 3}
@@ -2114,6 +2124,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &8603203301154127189
 GameObject:
   m_ObjectHideFlags: 0

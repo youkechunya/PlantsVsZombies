@@ -37,6 +37,14 @@ public class LilyPad : BasePlant
             plant.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
     }
 
+    public override void InstantDead()
+    {
+        if (plant == null)
+            base.InstantDead();
+        else
+            plant.InstantDead();
+    }
+
     protected override void DeadEvent(GameObject attacker)
     {
         base.DeadEvent(attacker);

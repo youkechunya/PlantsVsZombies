@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -49,10 +51,6 @@ public class BeforePlace : MonoBehaviour
     /// 格子坐标
     /// </summary>
     Vector3Int cellPosition;
-    /// <summary>
-    /// 子图像数组
-    /// </summary>
-    private SpriteRenderer[] sprites;
     /// <summary>
     /// 植物脚本
     /// </summary>
@@ -109,6 +107,17 @@ public class BeforePlace : MonoBehaviour
     public bool cannotPlaceOnLilyPad;
     [Header("是否可以叠种")]
     public bool stackable;
+    [Header("是否为底座类植物")]
+    public bool isBase;
+    [Header("是否需要底座")]
+    public bool baseRequired;
+    [Header("需要的底座类型")]
+    public BasePlantType requireBaseType;
+
+    /// <summary>
+    /// 底座植物闪烁协程
+    /// </summary>
+    private Coroutine basePlantHighlightCoroutine;
 
     /// <summary>
     /// x 轴可种植范围
@@ -120,6 +129,10 @@ public class BeforePlace : MonoBehaviour
     public Vector2 yRange;
 
     private Camera mainCamera;
+
+    private List<GameObject> currentBasePlants = new();
+
+    private bool directPlace = false;
 
     private void Awake()
     {
@@ -147,7 +160,9 @@ public class BeforePlace : MonoBehaviour
             placementCondition = pos => !GridManager.Instance.CheckIsPool(pos)
             && GridManager.Instance.CheckGridPlaceable(pos);
         else if (stackable)
-            placementCondition = pos => !GridManager.Instance.CheckExistStackablePlant(pos, plant.GetType());
+            placementCondition = pos => GridManager.Instance.CheckStackableGridPlaceable(pos, plant.GetType());
+        else if (baseRequired)
+            placementCondition = pos => GridManager.Instance.CheckIsTargetBase(pos, Util.GetBasePlantType(requireBaseType));
         else
             placementCondition = pos => GridManager.Instance.CheckGridPlaceable(pos);
     }
@@ -179,19 +194,43 @@ public class BeforePlace : MonoBehaviour
         gameInput.GamePlay.Enable();
         // 订阅事件
         SubscribeEvents();
-        // 如果需要提示体
-        if (NeedTipObj)
+        if (!baseRequired)
         {
-            // 从对象池中获取对应提示体
-            tip = ObjectPool.Instance.GetFromPool(name.Replace("(Clone)", "").Trim() + "Tip");
+            // 如果需要提示体
+            if (NeedTipObj)
+            {
+                // 从对象池中获取对应提示体
+                tip = ObjectPool.Instance.GetFromPool(name.Replace("(Clone)", "").Trim() + "Tip");
+            }
         }
         plant.enabled = false;
         veterancySystem.Initialized();
         veterancySystem.enabled = false;
-        // 获取所有子图像
-        sprites = transform.GetComponentsInChildren<SpriteRenderer>();
+        if (baseRequired)
+        {
+            basePlantHighlightCoroutine = StartCoroutine(BasePlantHighlight(Util.GetBasePlantType(requireBaseType)));
+        }
         if (TryGetComponent(out SortingGroup sortingGroup))
             sortingGroup.sortingLayerName = "Tip";
+    }
+
+    private IEnumerator BasePlantHighlight(Type plantType)
+    {
+        currentBasePlants = GridManager.Instance.GetAllBasePlant(plantType);
+        while (true)
+        {
+            float light = 0.6f * Mathf.Sin(Time.time * 2) + 0.6f;
+            UpdateBasePlantsLight(light);
+            yield return null;
+        }
+    }
+
+    private void UpdateBasePlantsLight(float lightness)
+    {
+        foreach (GameObject basePlant in currentBasePlants)
+        {
+            basePlant.GetComponent<BasePlant>().UpdateLight(lightness);
+        }
     }
 
     void Update()
@@ -214,9 +253,12 @@ public class BeforePlace : MonoBehaviour
 
         if (canPlace)
         {
-            GetTip();
+            targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition);
+            targetPosition.y += offset;
+            if (!baseRequired)
+                GetTip();
         }
-        else if (NeedTipObj && tip != null)
+        else if (NeedTipObj && tip != null && !baseRequired)
         {
             tip.SetActive(false);
         }
@@ -236,8 +278,6 @@ public class BeforePlace : MonoBehaviour
 
     private void GetTip()
     {
-        targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition);
-        targetPosition.y += offset;
         if (NeedTipObj)
         {
             tip.SetActive(true);
@@ -274,6 +314,10 @@ public class BeforePlace : MonoBehaviour
         {
             PlaceByPlayer();
         }
+        else
+        {
+            AudioManager.Instance.adjutant.PlaySound("unableplace");
+        }
     }
 
     private void PlaceByPlayer()
@@ -306,6 +350,22 @@ public class BeforePlace : MonoBehaviour
         UnSubscribeEvents();
         // 禁用 InputAction
         gameInput.GamePlay.Disable();
+        if (baseRequired && !directPlace)
+        {
+            if (basePlantHighlightCoroutine != null)
+            {
+                StopCoroutine(basePlantHighlightCoroutine);
+                basePlantHighlightCoroutine = null;
+                UpdateBasePlantsLight(1);
+            }
+            GameObject plant = GridManager.Instance.GetCellPlant(cellPosition).gameObject;
+            if (plant != null)
+            {
+                GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+                GridManager.Instance.RemoveBasePlantGrid(cellPosition);
+                GameEvents.OnReturnToPool(plant.name, plant);
+            }
+        }
         if (lilyPad)
         {
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
@@ -426,6 +486,10 @@ public class BeforePlace : MonoBehaviour
             plant.OriginRank = originRank;
         }
         plant.UpdateSortingLayer();
+        if (isBase)
+        {
+            GridManager.Instance.UpdateBasePlantGrid(cellPosition, plant.GetType(), plant.gameObject);
+        }
         // 将当前脚本禁用
         enabled = false;
     }
@@ -464,6 +528,13 @@ public class BeforePlace : MonoBehaviour
 
         AudioManager.Instance.adjutant.PlaySound("cancel");
 
+        if (baseRequired && basePlantHighlightCoroutine != null)
+        {
+            StopCoroutine(basePlantHighlightCoroutine);
+            basePlantHighlightCoroutine = null;
+            UpdateBasePlantsLight(1);
+        }
+
         // 禁用 InputAction
         gameInput.GamePlay.Disable();
         if (tip != null)
@@ -475,6 +546,7 @@ public class BeforePlace : MonoBehaviour
 
     public void PlacePosition(Vector3Int position)
     {
+        directPlace = true;
         // 不需要提示体
         NeedTipObj = false;
         cellPosition = position;

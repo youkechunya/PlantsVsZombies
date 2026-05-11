@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Boom : MonoBehaviour
 {
-    [SerializeField] private LayerMask enemyLayer;
+    public LayerMask enemyLayer;
 
     /// <summary>
     /// ÊÇ·ñÎª»Ò½ýÉËº¦
@@ -27,18 +27,26 @@ public class Boom : MonoBehaviour
             Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, boomRadius, enemyLayer);
             foreach (Collider2D collider in colliders)
             {
-                if (!collider.TryGetComponent<BaseZombie>(out var zombie))
-                    continue;
-                if (collider.TryGetComponent(out ZamboniZombie zamboni))
+                if (collider.TryGetComponent<BaseZombie>(out var zombie))
                 {
-                    zamboni.BeDestroyByJalapeno = isJalapeno;
+                    if (collider.TryGetComponent(out ZamboniZombie zamboni))
+                    {
+                        zamboni.BeDestroyByJalapeno = isJalapeno;
+                    }
+                    zombie.charred = isCharred;
+                    if (zombie.spawner != null)
+                        zombie.spawner.currentWaveHP -= damage;
+                    zombie.TakeDamage(gameObject, damage, transform.position, isCharred);
                 }
-                zombie.charred = isCharred;
-                if (zombie.spawner != null)
-                    zombie.spawner.currentWaveHP -= damage;
-                zombie.TakeDamage(gameObject, damage, transform.position, isCharred);
-                StartCoroutine(ReturnToPool());
+                else if (collider.TryGetComponent<BasePlant>(out var plant))
+                {
+                    if (isCharred)
+                        plant.InstantDead();
+                    else
+                        plant.TakeDamage(gameObject, damage, transform.position, isCharred);
+                }
             }
+            StartCoroutine(ReturnToPool());
         }
     }
 

@@ -57,7 +57,7 @@ public class SeedManager : MonoBehaviour
     /// <summary>
     /// 可选植物列表
     /// </summary>
-    [SerializeField] private List<GameObject> plantList;
+    public List<GameObject> plantList;
     /// <summary>
     /// 空槽列表
     /// </summary>

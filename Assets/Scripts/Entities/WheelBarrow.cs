@@ -1,6 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
-using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -95,13 +93,12 @@ public class WheelBarrow : Prop
         bool showableTip;
         if (beforePlace.stackable)
         {
-            showableTip = !GridManager.Instance.CheckExistStackablePlant(cellPosition, currentPlant.GetType());
+            showableTip = GridManager.Instance.CheckStackableGridPlaceable(cellPosition, currentPlant.GetType());
         }
         else
         {
             showableTip = GridManager.Instance.CheckGridPlaceable(cellPosition);
         }
-
         if (showableTip)
         {
             GetTip();
@@ -167,13 +164,12 @@ public class WheelBarrow : Prop
         currentPlant = currentFocusPlant;
         beforePlace = currentPlant.GetComponent<BeforePlace>();
         if (beforePlace.stackable)
-        {
             GridManager.Instance.RemoveStackableGrid(currentPlant.cellPosition, currentPlant.GetType());
-        }
         else
-        {
             GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, 1, null);
-        }
+
+        if (beforePlace.isBase)
+            GridManager.Instance.RemoveBasePlantGrid(cellPosition);
 
         currentPlant.Pause = true;
         beforeTag = currentPlant.tag;
@@ -194,6 +190,8 @@ public class WheelBarrow : Prop
         {
             currentPlant.lilyPad.RemoveFromLilyPad();
         }
+        isPick = true;
+        propMovement.Cancel();
 
         tip = ObjectPool.Instance.GetFromPool(currentPlant.name.Replace("(Clone)", "").Trim() + "Tip");
         if (tip == null)
@@ -208,8 +206,6 @@ public class WheelBarrow : Prop
             return;
         }
         tip.SetActive(false);
-        isPick = true;
-        propMovement.Cancel();
     }
 
     void Place(InputAction.CallbackContext ctx)
@@ -224,7 +220,7 @@ public class WheelBarrow : Prop
     {
         if (beforePlace.stackable)
         {
-            if (!GridManager.Instance.CheckExistStackablePlant(cellPosition, currentPlant.GetType()))
+            if (GridManager.Instance.CheckStackableGridPlaceable(cellPosition, currentPlant.GetType()))
             {
                 Place();
                 return;
@@ -236,6 +232,7 @@ public class WheelBarrow : Prop
             Place();
             return;
         }
+        AudioManager.Instance.adjutant.PlaySound("unableplace");
         AudioManager.Instance.sfxPool.PlaySFX("buzzer");
     }
 
@@ -244,7 +241,7 @@ public class WheelBarrow : Prop
         // 更新当前格子信息
         if (beforePlace.stackable)
         {
-            GridManager.Instance.UpdateStackableGrid(cellPosition, currentPlant.GetType(),currentPlant);
+            GridManager.Instance.UpdateStackableGrid(cellPosition, currentPlant.GetType(), currentPlant);
         }
         else
         {
@@ -322,6 +319,11 @@ public class WheelBarrow : Prop
         // 恢复
         currentPlant.Pause = false;
         StartCoroutine(ReTaggedPlant(currentPlant));
+
+        if (currentPlant.beforePlaceScript.isBase)
+        {
+            GridManager.Instance.UpdateBasePlantGrid(cellPosition, currentPlant.GetType(), currentPlant.gameObject);
+        }
 
         // 将提示体丢回对象池
         if (tip != null)

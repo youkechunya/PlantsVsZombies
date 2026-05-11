@@ -6,6 +6,7 @@ public class TallNut : WallNut
     {
         base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
         if (Elite)
-            attacker.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage / 4, transform.position);
+            if (attacker.TryGetComponent(out BaseCharacter character))
+                character.TakeDamage(gameObject, damage / 4, transform.position);
     }
 }

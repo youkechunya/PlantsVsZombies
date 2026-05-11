@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -30,5 +31,21 @@ public static class Util
     {
         int layerIndex = GetFirstLayerIndex(layerMask);
         return LayerMask.LayerToName(layerIndex);
+    }
+
+    public static Type GetBasePlantType(BasePlantType type)
+    {
+        return type switch
+        {
+            BasePlantType.Repeater => typeof(DoublePeaShooter),
+            BasePlantType.SunFlower => typeof(SunFlower),
+            BasePlantType.FumeShroom => typeof(FumeShroom),
+            BasePlantType.Lilipad => typeof(LilyPad),
+            BasePlantType.MelonPult => null,
+            BasePlantType.MagnetShroom => typeof(MagnetShroom),
+            BasePlantType.Caltrop => typeof(Caltrop),
+            BasePlantType.CornPult => null,
+            _ => null,
+        };
     }
 }

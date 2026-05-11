@@ -423,6 +423,10 @@ MonoBehaviour:
   lilyPad: 0
   aquatic: 0
   cannotPlaceOnLilyPad: 0
+  stackable: 0
+  isBase: 0
+  baseRequired: 0
+  requireBaseType: 0
   xRange: {x: 0, y: 0}
   yRange: {x: 0, y: 0}
 --- !u!114 &8045772430592295776
@@ -437,6 +441,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b44db2fd44b52674786911ed9c96aeae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 0.9
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -444,14 +449,17 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
   spriteList: []
   controllable: 1
+  slowable: 1
   slowed: 0
+  frozenable: 1
   iceTrap: {fileID: 0}
-  iceTrapOffset: {x: -0.4, y: 0, z: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
@@ -471,7 +479,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 0.9
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -486,6 +493,8 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  projectileAttackable: 1
+  ironArmor: []
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   beforePlaceScript: {fileID: 0}
@@ -498,6 +507,7 @@ MonoBehaviour:
   shootPoint: {fileID: 2190925353764725867}
   shootDuration: 1.4
   shootCount: 1
+  currentShootCount: 0
   baseDetectedRange: 8
   detectedRange: 0
   shootSound:
@@ -1353,6 +1363,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &5337299171981301881
 GameObject:
   m_ObjectHideFlags: 0

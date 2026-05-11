@@ -11,6 +11,15 @@ public class LevelConfig : ScriptableObject
         public Vector3Int position;
         public GameObject plant;
         public int originVeterancy;
+        public SeedData seed;
+    }
+
+    [System.Serializable]
+    public class ReforcementPlants
+    {
+        public int wave;
+        public List<OriginPlant> plants;
+        public string[] adjutantText;
     }
 
     [Header("关卡类型")]
@@ -27,6 +36,9 @@ public class LevelConfig : ScriptableObject
 
     [Header("可否选卡")]
     public bool selectable = true;
+
+    [Header("锁卡槽")]
+    public int[] originSeedID;
 
     [Header("是否生成箱子")]
     public bool spawnCrate = true;
@@ -107,6 +119,9 @@ public class LevelConfig : ScriptableObject
     public Vector2Int fogXRange;
     public Vector2Int fogYRange;
 
+    [Header("增援植物【(0，0)为左下第一格】")]
+    public List<ReforcementPlants> reinforcementPlants;
+
     public LevelConfig Clone()
     {
         LevelConfig clone = CreateInstance<LevelConfig>();
@@ -142,6 +157,7 @@ public class LevelConfig : ScriptableObject
         clone.fogSprites = this.fogSprites;
         clone.fogXRange = this.fogXRange;
         clone.fogYRange = this.fogYRange;
+        clone.reinforcementPlants = this.reinforcementPlants;
 
         return clone;
     }

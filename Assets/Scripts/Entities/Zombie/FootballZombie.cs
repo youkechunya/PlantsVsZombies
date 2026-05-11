@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class FootballZombie : BaseZombie
 {
     private int firstAttack = 0;
