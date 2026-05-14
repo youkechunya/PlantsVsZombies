@@ -3,6 +3,11 @@ using UnityEngine.InputSystem;
 
 public class Shovel : Prop
 {
+    /// <summary>
+    /// 阳光预制体
+    /// </summary>
+    [SerializeField] private GameObject sun;
+
     private void OnEnable()
     {
         gameInput.GamePlay.UsingShovel.performed += Remove;
@@ -33,7 +38,7 @@ public class Shovel : Prop
             Vector3Int cellPosition = currentFocusPlant.cellPosition;
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
             BeforePlace plantType = currentFocusPlant.GetComponent<BeforePlace>();
-            if(plantType.isBase)
+            if (plantType.isBase)
                 GridManager.Instance.RemoveBasePlantGrid(cellPosition);
             if (plantType.lilyPad)
                 GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
@@ -42,6 +47,14 @@ public class Shovel : Prop
             if (currentFocusPlant.lilyPad != null)
                 currentFocusPlant.lilyPad.RemoveFromLilyPad();
             GameEvents.OnReturnToPool(currentFocusPlant.name, currentFocusPlant.gameObject);
+
+            // 获取阳光
+            GameObject sun = ObjectPool.Instance.GetFromPool(this.sun.name);
+            sun.transform.position = transform.position;
+            // 随机偏移
+            float xOffset = Random.Range(-0.75f, 0.75f);
+            sun.GetComponent<Sun>().SunValue = currentFocusPlant.GetComponent<BasePlant>().cost / 2;
+            sun.GetComponent<Sun>().StartSpawn(transform.position, new Vector2(transform.position.x + xOffset, transform.position.y));
 
             propMovement.Cancel();
 

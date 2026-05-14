@@ -48,11 +48,11 @@ public class Starfruit : PeaShooter
 
     protected override bool DetectedCondition()
     {
-        return DetectedRay(centerPoint.position, false, (shootPointList[0].position - centerPoint.position).normalized) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[1].position - centerPoint.position).normalized) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[2].position - centerPoint.position).normalized) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[3].position - centerPoint.position).normalized) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[4].position - centerPoint.position).normalized);
+        return DetectedRay(centerPoint.position, false, (shootPointList[0].position - centerPoint.position).normalized, true) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[1].position - centerPoint.position).normalized, true) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[2].position - centerPoint.position).normalized, true) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[3].position - centerPoint.position).normalized, true) ||
+            DetectedRay(centerPoint.position, false, (shootPointList[4].position - centerPoint.position).normalized, true);
     }
 
     protected override void SpecialEffect()

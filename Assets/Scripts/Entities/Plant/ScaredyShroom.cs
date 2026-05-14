@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class ScaredyShroom : PeaShooter
@@ -5,11 +6,16 @@ public class ScaredyShroom : PeaShooter
     protected override void Update()
     {
         base.Update();
-        if (Elite)
-            return;
 
         if (Fear)
             return;
+
+        if (Elite)
+        {
+            animator.SetBool("Scared", false);
+            return;
+        }
+
 
         Collider2D hit = Physics2D.OverlapCircle(transform.position, 1.2f, enemyLayer);
         if (hit != null)
@@ -19,6 +25,38 @@ public class ScaredyShroom : PeaShooter
         else
         {
             animator.SetBool("Scared", false);
+        }
+    }
+
+    public override void Attack()
+    {
+        // ∑¢…‰Õ„∂π
+        GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+        pea.transform.DOKill();
+        pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
+        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+        if (projectile != null)
+        {
+            projectile.antiAir = false;
+            projectile.Row = row;
+            projectile.needChangeRow = false;
+            projectile.Shooter = gameObject;
+        }
+        // ≤•∑≈…˘“Ù
+        int randomSound = Random.Range(0, shootSound.Length);
+        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        currentShootCount++;
+        // À¢–¬¿‰»¥ ±º‰
+        if (currentShootCount == ShootCount)
+        {
+            if (Elite && DetectedCondition())
+                return;
+
+            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            currentShootCount = 0;
+            shootCompleted = true;
+            animator.SetLayerWeight(1, 0f);
+            ChangeState(PlantState.Idle);
         }
     }
 

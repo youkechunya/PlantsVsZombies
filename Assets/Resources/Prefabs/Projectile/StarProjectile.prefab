@@ -107,7 +107,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: ac87b50495933bd44a517f0a8a5f7805, type: 3}
   - {fileID: 8300000, guid: 6164922bb7f1ce04e8f97f0f45aa127e, type: 3}
   - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
-  hitParticle: {fileID: 3945899578784040710, guid: 30f20b15ec9ad6f459a3d200c7567ad1, type: 3}
+  hitParticle: {fileID: 4469925792208178710, guid: 1f8accdae7c37c446bdb39cf3ae20433, type: 3}
   hitParticleScale: 1
   shooter: {fileID: 0}
   row: 0

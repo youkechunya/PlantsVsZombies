@@ -122,6 +122,9 @@ public class LevelConfig : ScriptableObject
     [Header("增援植物【(0，0)为左下第一格】")]
     public List<ReforcementPlants> reinforcementPlants;
 
+    [Header("手推车无冷却模式")]
+    public bool wheelBarrowNoCooling;
+
     public LevelConfig Clone()
     {
         LevelConfig clone = CreateInstance<LevelConfig>();
@@ -158,6 +161,7 @@ public class LevelConfig : ScriptableObject
         clone.fogXRange = this.fogXRange;
         clone.fogYRange = this.fogYRange;
         clone.reinforcementPlants = this.reinforcementPlants;
+        clone.wheelBarrowNoCooling = this.wheelBarrowNoCooling;
 
         return clone;
     }

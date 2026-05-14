@@ -728,6 +728,10 @@ public class BaseCharacter : MonoBehaviour
     /// </summary>
     public bool flyable;
     /// <summary>
+    /// 是否在潜水
+    /// </summary>
+    public bool diving;
+    /// <summary>
     /// 是否可被子弹打中
     /// </summary>
     public bool projectileAttackable = true;
@@ -936,13 +940,7 @@ public class BaseCharacter : MonoBehaviour
 
     public virtual void InstantDead()
     {
-        if (isDead)
-            return;
 
-        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
-        {
-            AudioManager.Instance.adjutant.PlaySound("unitlost");
-        }
     }
 
     /// <summary>

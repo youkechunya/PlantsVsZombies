@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class ZombieSpawner : MonoBehaviour
@@ -18,6 +17,15 @@ public class ZombieSpawner : MonoBehaviour
             this.type = type;
             this.count = count;
         }
+    }
+
+    public static ZombieSpawner Instance { get; private set; }
+    private void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
     }
 
     /// <summary>
@@ -125,13 +133,13 @@ public class ZombieSpawner : MonoBehaviour
     private readonly List<ZombieType> swimmableZombies = new()
     {
         ZombieType.RegularZombie, ZombieType.FlagZombie, ZombieType.ConeHeadZombie, ZombieType.BucketHeadZombie,
-        ZombieType.SnorkleZombie, ZombieType.DolphinriderZombie,
+        ZombieType.SnorkelZombie, ZombieType.DolphinriderZombie,
         ZombieType.BalloonZombie
     };
 
     private readonly List<ZombieType> poolZombies = new()
     {
-        ZombieType.SnorkleZombie,ZombieType.DolphinriderZombie
+        ZombieType.SnorkelZombie,ZombieType.DolphinriderZombie
     };
 
     public int getMoneyTimes = 0;
@@ -184,16 +192,8 @@ public class ZombieSpawner : MonoBehaviour
             }
             float randomOffset = Random.Range(-0.5f, 0.5f);
             float randomSpeed = Random.Range(0.7f, 1.1f);
-            GameObject newZombie = ObjectPool.Instance.GetFromPool(LevelConfig.zombieList[randomZombie].type.ToString());
-            BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
-            zombie.masterSpeed = randomSpeed;
-            zombie.row = randomRow;
-            zombie.UpdateSortingLayer();
-            newZombie.GetComponent<Animator>().speed = randomSpeed;
-            newZombie.transform.position = new Vector3(6.2f + randomOffset, yStart - randomRow * yOffset) + zombie.spawnOffset;
-            zombie.WaitingStart = false;
-            newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
-            OnSpawnNewZombie(newZombie);
+            Vector3 spawnPosition = new(6.2f + randomOffset, yStart - randomRow * yOffset);
+            SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeed, randomRow, spawnPosition);
         }
     }
 
@@ -308,16 +308,8 @@ public class ZombieSpawner : MonoBehaviour
                     }
                     float randomOffset = Random.Range(-0.2f, 0.2f);
                     float randomSpeed = Random.Range(0.7f, 1.1f);
-                    GameObject newZombie = ObjectPool.Instance.GetFromPool(waveInfo[i].type.ToString());
-                    BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
-                    zombie.masterSpeed = randomSpeed;
-                    zombie.row = randomRow;
-                    zombie.UpdateSortingLayer();
-                    newZombie.GetComponent<Animator>().speed = randomSpeed;
-                    newZombie.transform.position = new Vector3(6.2f + randomOffset, yStart - randomRow * yOffset) + zombie.spawnOffset;
-                    zombie.WaitingStart = false;
-                    OnSpawnNewZombie(newZombie);
-                    newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
+                    Vector3 spawnPosition = new(6.2f + randomOffset, yStart - randomRow * yOffset);
+                    SpawnZombie(waveInfo[i].type.ToString(), randomSpeed, randomRow,spawnPosition);
                 }
             }
             if (wave == LevelConfig.totalWave)
@@ -465,6 +457,7 @@ public class ZombieSpawner : MonoBehaviour
                 switch (waveInfomation[i].type)
                 {
                     case ZombieType.RegularZombie:
+                    case ZombieType.SnorkelZombie:
                         waveHP += 270;
                         break;
                     case ZombieType.ConeHeadZombie:
@@ -474,13 +467,14 @@ public class ZombieSpawner : MonoBehaviour
                         waveHP += 270 + 1100;
                         break;
                     case ZombieType.PolevaulterZombie:
+                    case ZombieType.DancingZombie:
+                    case ZombieType.DolphinriderZombie:
+                    case ZombieType.JackboxZombie:
+                    case ZombieType.PogoZombie:
                         waveHP += 500;
                         break;
                     case ZombieType.ScreenDoorZombie:
                         waveHP += 270 + (int)(1100 * 0.2f);
-                        break;
-                    case ZombieType.DancingZombie:
-                        waveHP += 500;
                         break;
                     case ZombieType.FootballZombie:
                         waveHP += 270 + 1400;
@@ -488,14 +482,15 @@ public class ZombieSpawner : MonoBehaviour
                     case ZombieType.NewspaperZombie:
                         waveHP += 270 + (int)(150 * 0.2f);
                         break;
-                    case ZombieType.SnorkleZombie:
-                        waveHP += 270;
-                        break;
                     case ZombieType.Zamboni:
+                    case ZombieType.YetiZombie:
                         waveHP += 1350;
                         break;
-                    case ZombieType.DolphinriderZombie:
-                        waveHP += 500;
+                    case ZombieType.DiggerZombie:
+                        waveHP += 270 + 100;
+                        break;
+                    case ZombieType.BalloonZombie:
+                        waveHP += 270 + 20;
                         break;
                     default:
                         break;
@@ -525,5 +520,19 @@ public class ZombieSpawner : MonoBehaviour
         zombieList.Add(newZombie.GetInstanceID(), newZombie);
         SetZombieRemainText();
         LevelManager.Instance.SubscribeForLastWaveZombie(newZombie);
+    }
+
+    public void SpawnZombie(string zombieName,float moveSpeed,int spawnRow,Vector3 spawnPosition)
+    {
+        GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
+        BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
+        zombie.row = spawnRow;
+        zombie.UpdateSortingLayer();
+        zombie.masterSpeed = moveSpeed;
+        newZombie.GetComponent<Animator>().speed = moveSpeed;
+        newZombie.transform.position = spawnPosition + zombie.spawnOffset;
+        zombie.WaitingStart = false;
+        newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
+        OnSpawnNewZombie(newZombie);
     }
 }

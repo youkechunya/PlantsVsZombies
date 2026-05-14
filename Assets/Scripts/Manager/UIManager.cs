@@ -50,5 +50,6 @@ public class UIManager : MonoBehaviour
     public void OpenAlmanac()
     {
         almanac.SetActive(true);
+        GlobalManager.Instance.openAlmanac = true;
     }
 }

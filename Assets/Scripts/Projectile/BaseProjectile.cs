@@ -71,7 +71,7 @@ public class BaseProjectile : MonoBehaviour
     protected virtual void Awake()
     {
         rb = GetComponentInParent<Rigidbody2D>();
-        detectedBoxSize = new(detectedRange, 0.5f);
+        detectedBoxSize = new(detectedRange, 1f);
     }
 
     private void OnEnable()
@@ -93,39 +93,14 @@ public class BaseProjectile : MonoBehaviour
             if (!enemy.projectileAttackable)
                 return;
 
-            if (row == enemy.row)
-            {
-                if (antiAir)
-                {
-                    if (enemy.flyable)
-                        HitEvent(enemy);
-                }
-                else
-                {
-                    if (!enemy.flyable)
-                        HitEvent(enemy);
-                }
-            }
-            else if (row >= 10)
-            {
-                if (antiAir)
-                {
-                    if (enemy.flyable)
-                        HitEvent(enemy);
-                }
-                else
-                {
-                    if (!enemy.flyable)
-                        HitEvent(enemy);
-                }
-            }
+            Hit(enemy);
         }
         else if (hit.collider.TryGetComponent(out Bobsled bobsled))
         {
             if (row == bobsled.row)
                 HitEvent(bobsled);
             else if (row >= 10)
-                HitEvent(enemy);
+                Hit(enemy);
         }
     }
 
@@ -170,6 +145,26 @@ public class BaseProjectile : MonoBehaviour
             damage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().damageMagnification);
     }
 
+    protected void Hit(BaseCharacter beHitObject)
+    {
+        // 如果不能对空但判定者在空中就跳过
+        if (!antiAir && beHitObject.flyable)
+            return;
+
+        // 如果对空但判定者在地上也要跳过
+        if (antiAir && !beHitObject.flyable)
+            return;
+
+        // 潜水的也打不到
+        if (beHitObject.diving)
+            return;
+
+        if (beHitObject.row == row || row >= 10)
+        {
+            HitEvent(beHitObject);
+        }
+    }
+
     protected virtual void HitEvent(BaseCharacter beHitObject)
     {
         beHitObject.TakeDamage(shooter, damage, transform.position);
@@ -187,15 +182,18 @@ public class BaseProjectile : MonoBehaviour
     /// </summary>
     protected void HitSpecialEffect()
     {
-        GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
         if (hitParticle != null)
-            hitParticle.transform.position = transform.position;
-        else
         {
-            hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
-            hitParticle.transform.position = transform.position;
+            GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
+            if (hitParticle != null)
+                hitParticle.transform.position = transform.position;
+            else
+            {
+                hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
+                hitParticle.transform.position = transform.position;
+            }
+            hitParticle.transform.localScale = Vector3.one * hitParticleScale;
         }
-        hitParticle.transform.localScale = Vector3.one * hitParticleScale;
         int randomSound = UnityEngine.Random.Range(0, soundClips.Length);
         AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);

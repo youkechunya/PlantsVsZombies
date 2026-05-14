@@ -31,6 +31,13 @@ public class LilyPad : BasePlant
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
     {
+        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
+        if (pumpkin != null)
+        {
+            pumpkin.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
+            return;
+        }
+
         if (plant == null)
             base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
         else
@@ -40,7 +47,9 @@ public class LilyPad : BasePlant
     public override void InstantDead()
     {
         if (plant == null)
+        {
             base.InstantDead();
+        }
         else
             plant.InstantDead();
     }

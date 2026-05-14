@@ -238,7 +238,8 @@ public class GridManager : MonoBehaviour
         int y = position.y + 3;
 
         poolGridInfo[x, y] = status;
-    }
+        if (status == 0) RemoveLilyPadGrid(position);
+     }
 
     /// <summary>
     /// 查看该水格子是否存在睡莲 
@@ -370,12 +371,8 @@ public class GridManager : MonoBehaviour
     /// 泳池睡莲信息
     /// </summary>
     private LilyPad[,] lilyPadGridInfo;
-    /// <summary>
-    /// 只用于放置时更新，其余当睡莲被销毁时可不用更新
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="lilyPad"></param>
-    public void UpdateLilyPadGrid(Vector3Int position, LilyPad lilyPad)
+
+    public void AddLilyPadGrid(Vector3Int position, LilyPad lilyPad)
     {
         if (lilyPadGridInfo == null) return;
 
@@ -383,6 +380,16 @@ public class GridManager : MonoBehaviour
         int y = position.y + 3;
 
         lilyPadGridInfo[x, y] = lilyPad;
+    }
+
+    private void RemoveLilyPadGrid(Vector3Int position)
+    {
+        if (lilyPadGridInfo == null) return;
+
+        int x = position.x + 6;
+        int y = position.y + 3;
+
+        lilyPadGridInfo[x, y] = null;
     }
 
     public LilyPad GetLilyPad(Vector3Int position)
@@ -459,7 +466,7 @@ public class GridManager : MonoBehaviour
     /// </summary>
     /// <param name="position"></param>
     /// <param name="plantType"></param>
-    public void UpdateStackableGrid(Vector3Int position, Type plantType, BasePlant plantObj)
+    public void AddStackableGrid(Vector3Int position, Type plantType, BasePlant plantObj)
     {
         if (stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plantType))
             return;
@@ -484,12 +491,10 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public BasePlant GetStackablePlant(Vector3Int position, Type plant)
     {
-        foreach (var item in stackableGridInfo[position.x + 6, position.y + 3])
+        var dict = stackableGridInfo[position.x + 6, position.y + 3];
+        if (dict.TryGetValue(plant, out var value))
         {
-            if (item.Equals(plant))
-            {
-                return item.Value;
-            }
+            return value;
         }
         return null;
     }
@@ -523,7 +528,15 @@ public class GridManager : MonoBehaviour
         if (plantType == null || plant == null)
             return;
 
-        basePlantGridInfo[position.x + 6, position.y + 3].Add(plantType, plant);
+        var dict = basePlantGridInfo[position.x + 6, position.y + 3];
+
+        if (dict.ContainsKey(plantType))
+        {
+            Debug.LogWarning($"底座植物 {plantType.Name} 已存在于位置 {position}，跳过添加");
+            return;
+        }
+
+        dict.Add(plantType, plant);
     }
 
     /// <summary>

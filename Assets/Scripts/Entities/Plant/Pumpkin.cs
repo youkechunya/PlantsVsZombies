@@ -1,17 +1,33 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class Pumpkin : WallNut
 {
+    private SortingGroup sortingLayer;
+
     public BasePlant protectedPlant;
     protected float recoverDuration = 3f;
     protected float nextRecoverRemain = 0;
     protected int recoverPerTime = 15;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        sortingLayer = GetComponent<SortingGroup>();
+    }
 
     protected override void OnEnable()
     {
         base.OnEnable();
         recoverDuration = 3f;
         recoverPerTime = 10;
+        sortingLayer.enabled = false;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        sortingLayer.enabled = true;
     }
 
     protected override void UpdateIdle()
@@ -30,6 +46,14 @@ public class Pumpkin : WallNut
             return;
         }
         protectedPlant.Health += recoverPerTime;
+    }
+
+    public override void InstantDead()
+    {
+        if (Elite && OnSavePosition())
+            return;
+
+        base.InstantDead();
     }
 
     public override void UpdateSortingLayer()
@@ -67,4 +91,18 @@ public class Pumpkin : WallNut
         }
     }
 
+    /// <summary>
+    /// 当前格子是否安全
+    /// </summary>
+    /// <returns></returns>
+    protected bool OnSavePosition()
+    {
+        CellType currentCell = GridManager.Instance.GetCellType(cellPosition);
+        // 判断是不是在水池上
+        if (currentCell == CellType.PoolDay || currentCell == CellType.PoolNight)
+        {
+            return GridManager.Instance.ExistLilyPad(cellPosition);
+        }
+        return true;
+    }
 }

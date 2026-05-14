@@ -49,8 +49,9 @@ public class Chomper : BasePlant
                 if (zombie.Health <= zombie.deadHP)
                     return;
 
-                if (hit.collider == null)
+                if (zombie.flyable)
                     return;
+
                 target = hit.collider.gameObject;
                 animator.SetBool("Swallow", false);
                 ChangeState(PlantState.Action);

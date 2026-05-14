@@ -31,8 +31,12 @@ public class Tanglekelp : BasePlant
             if (hit.collider == null)
                 return;
         }
+        if (!hit.collider.TryGetComponent(out BaseCharacter character))
+            return;
+        if (character.row != row)
+            return;
+
         target = hit.collider.gameObject;
-        BaseCharacter character = target.GetComponent<BaseCharacter>();
         if (character.IsDead || !character.inPool || character.isGrab)
             return;
 
@@ -46,7 +50,7 @@ public class Tanglekelp : BasePlant
             Vector3 offset = new(-0.6f, 0.3f);
             switch (target.GetComponent<BaseZombie>())
             {
-                case SnorkleZombie:
+                case SnorkelZombie:
                     offset = new Vector3(-0.5f, -1f);
                     break;
                 case DolphinriderZombie:
@@ -101,7 +105,7 @@ public class Tanglekelp : BasePlant
         Vector3 offset = new(0, 0);
         switch (zombieConfig.zombieType)
         {
-            case ZombieType.SnorkleZombie:
+            case ZombieType.SnorkelZombie:
                 offset = new(0, 0.44f);
                 break;
             case ZombieType.DolphinriderZombie:

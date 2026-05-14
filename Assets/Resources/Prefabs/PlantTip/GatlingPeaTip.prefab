@@ -110,8 +110,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 4f57601fd993308499133afa026d29d9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -194,8 +194,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 7
   m_Sprite: {fileID: 21300000, guid: 86e8eed85388c8b4fa702bcc06a039e8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -278,8 +278,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 20a83b9cfe92f4e4f949f7124a5d28a5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -363,8 +363,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 17245296b10b3c04984c9f68a87c0099, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -447,8 +447,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 8d9640783705faa43bbc066b33613a4a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -531,8 +531,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 2c5744d0b47221c4ab300f857427dd02, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -615,8 +615,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 6
   m_Sprite: {fileID: 21300000, guid: 51ae06a5a24257c4fb0456d05ce09565, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -699,8 +699,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 44d0cff39a0a91d4e8abfce859a419aa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -783,8 +783,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 892cef963486bed41a21a760cea9ed61, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -867,8 +867,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 2a153d1488de9964fa159f2f11d19e21, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -951,8 +951,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 5
   m_Sprite: {fileID: 21300000, guid: 892cef963486bed41a21a760cea9ed61, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -1042,8 +1042,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 5
   m_Sprite: {fileID: 21300000, guid: 783fd0131dbe3884b8d0ea4281e1089c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -1126,8 +1126,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 892cef963486bed41a21a760cea9ed61, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -1210,8 +1210,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: 892cef963486bed41a21a760cea9ed61, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -1294,8 +1294,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 8
   m_Sprite: {fileID: 21300000, guid: 6c5c21f8afcef1247bc32845379ab702, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -1378,8 +1378,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: e03ef54fc3c961b4fabbf54278165d55, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
@@ -1462,8 +1462,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 23249b63d5c4b7c4f9365c45a998f9eb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}

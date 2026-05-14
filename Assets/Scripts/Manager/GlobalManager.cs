@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -54,19 +55,22 @@ public class GlobalManager : MonoBehaviour
     private Game gameInput;
 
     private bool openMenu;
-    
+    public bool openAlmanac;
+
     public bool[] unlockPlant = new bool[54];
     public bool[] encounteredZombie = new bool[27];
     public bool unLockWheelBarrow;
 
-    private int advantureLevelCount = 43;
+    private int advantureLevelCount = 99;
     public bool[] advantureCompleted;
-    private int miniGameCount = 3;
+    private int miniGameCount = 99;
     public bool[] miniGameCompleted;
 
     public bool showHealthBar;
 
     public AlmanacBoard almanac;
+
+    public List<int> lastSeedChoosed = new();
 
     private void OnEnable()
     {
@@ -85,13 +89,16 @@ public class GlobalManager : MonoBehaviour
     {
         if (InTheGame)
         {
-            if (openMenu)
+            if (!openAlmanac)
             {
-                GameEvents.OnGameUnPause?.Invoke();
-            }
-            else
-            {
-                GameEvents.OnGamePause?.Invoke();
+                if (openMenu && !LevelManager.Instance.gameover)
+                {
+                    GameEvents.OnGameUnPause?.Invoke();
+                }
+                else
+                {
+                    GameEvents.OnGamePause?.Invoke();
+                }
             }
             openMenu = !openMenu;
         }
@@ -101,6 +108,8 @@ public class GlobalManager : MonoBehaviour
     {
         AudioManager.Instance.sfxPool.PlaySFX("buttonclick");
         obj.SetActive(false);
+        if (obj.name == "AlmanacBoard")
+            openAlmanac = false;
     }
 
     private void OnDisable()

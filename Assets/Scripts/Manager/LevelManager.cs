@@ -119,7 +119,7 @@ public class LevelManager : MonoBehaviour
     private OptionMenu optionMenu;
     private Coroutine selectedSeedCoroutine;
 
-    private bool gameover;
+    public bool gameover;
 
     [SerializeField] private Sprite[] mapSprites;
     [SerializeField] private SpriteRenderer map;
@@ -265,8 +265,8 @@ public class LevelManager : MonoBehaviour
                 grid.transform.localPosition = new Vector2(0.35f, 0.24f);
                 grid.cellSize = new Vector2(0.8f, 1);
                 grid.cellGap = new Vector2(0, 0);
-                xRange = new Vector2(-6, 2);
-                yRange = new Vector2(-3, 1);
+                xRange = new Vector2(-6, 3);
+                yRange = new Vector2(-3, 2);
                 iceLineRenderers = new GameObject[5];
                 totalRow = 5;
                 break;
@@ -275,8 +275,8 @@ public class LevelManager : MonoBehaviour
                 grid.transform.localPosition = new Vector2(0.35f, -0.5f);
                 grid.cellSize = new Vector2(0.8f, 1);
                 grid.cellGap = new Vector2(0, -0.15f);
-                xRange = new Vector2(-6, 2);
-                yRange = new Vector2(-3, 2);
+                xRange = new Vector2(-6, 3);
+                yRange = new Vector2(-3, 3);
                 iceLineRenderers = new GameObject[6];
                 totalRow = 6;
                 poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
@@ -358,7 +358,7 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private GameObject InitialDisposableSeed(SeedData seedData, int rank, bool isRainSeed)
+    public GameObject InitialDisposableSeed(SeedData seedData, int rank, bool isRainSeed)
     {
         GameObject seed = Instantiate(defaultDisposableSeed, seedRoot.transform);
         seed.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
@@ -469,6 +469,8 @@ public class LevelManager : MonoBehaviour
                 return;
             if (collision.GetComponent<BaseCharacter>().IsDead)
                 return;
+            if (collision.GetComponent<BaseCharacter>().Bewitched)
+                return;
             gameover = true;
             gameOverBoard.SetActive(true);
             GameEvents.OnGameOver?.Invoke();
@@ -490,7 +492,7 @@ public class LevelManager : MonoBehaviour
         if (plants.Count > 0)
         {
             foreach (var plantData in plants)
-            {
+            { 
                 Vector3Int checkPoint = new(plantData.position.x - 6, plantData.position.y - 3);
                 if (plantData.plant.GetComponent<BeforePlace>().stackable)
                 {
@@ -617,6 +619,7 @@ public class LevelManager : MonoBehaviour
             }
 
             Vector3Int position = new(0, 0);
+            int row = 0;
             int retryCount = 0;
 
             // 添加重试次数限制
@@ -632,6 +635,7 @@ public class LevelManager : MonoBehaviour
                 int randomX = Random.Range((int)xRange.x, (int)xRange.y);
                 int randomY = Random.Range((int)yRange.x, (int)yRange.y);
                 position = new Vector3Int(randomX, randomY);
+                row = totalRow - randomY - 4;
                 retryCount++;
             } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
 
@@ -640,6 +644,7 @@ public class LevelManager : MonoBehaviour
             {
                 GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
                 crate.GetComponent<Crate>().CellPosition = position;
+                crate.GetComponent<Crate>().row = row;
                 crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
                 GridManager.Instance.UpdateCrateGrid(position, 0);
             }

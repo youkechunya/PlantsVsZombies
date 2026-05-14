@@ -20,6 +20,7 @@ public class SeedChoose : MonoBehaviour, IPointerClickHandler, IPointerEnterHand
 
     [SerializeField] private string titleText;
     [SerializeField] private string descriptionText;
+    public int cardID;
 
     private void Awake()
     {

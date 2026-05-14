@@ -1,7 +1,6 @@
 using DG.Tweening;
 using System;
 using System.Collections;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -521,11 +520,14 @@ public abstract class BaseZombie : BaseCharacter
 
         if (target.TryGetComponent(out BasePlant plant))
         {
-            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
-            if (pumpkin != null && !pumpkin.IsDead)
+            if (plant is not Pumpkin)
             {
-                pumpkin.TakeDamage(gameObject, damage, transform.position, false, false);
-                return;
+                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
+                if (pumpkin != null)
+                {
+                    pumpkin.TakeDamage(gameObject, damage, transform.position, false, false);
+                    return;
+                }
             }
         }
 

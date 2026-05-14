@@ -76,6 +76,7 @@ public class PauseManager : MonoBehaviour
         GameEvents.OnGamePause += Pause;
         GameEvents.OnGameUnPause += UnPause;
         GameEvents.OnGameOver += Pause;
+        GameEvents.OnReturnToMenu += ReturnToMenu;
         InputManager.gameInput.GamePlay.SpeedDeceleration.performed += SpeedDeceleration;
         initialized = false;
     }
@@ -85,6 +86,7 @@ public class PauseManager : MonoBehaviour
         GameEvents.OnGamePause -= Pause;
         GameEvents.OnGameUnPause -= UnPause;
         GameEvents.OnGameOver -= Pause;
+        GameEvents.OnReturnToMenu -= ReturnToMenu;
         InputManager.gameInput.GamePlay.SpeedDeceleration.performed -= SpeedDeceleration;
     }
 
@@ -167,4 +169,9 @@ public class PauseManager : MonoBehaviour
     }
 
     private void SpeedDeceleration(InputAction.CallbackContext ctx) => ToggleTimeDeceleration();
+
+    private void ReturnToMenu()
+    {
+        SetTimeState(lastState);
+    }
 }

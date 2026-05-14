@@ -33,6 +33,8 @@ public abstract class BasePlant : BaseCharacter
     /// </summary>
     public bool caltrop;
 
+    public bool movable;
+
     protected override void Awake()
     {
         base.Awake();
@@ -44,6 +46,7 @@ public abstract class BasePlant : BaseCharacter
         base.OnEnable();
         Elite = false;
         ChangeState(PlantState.Idle);
+        movable = true;
     }
 
     protected override void Update()
@@ -120,7 +123,17 @@ public abstract class BasePlant : BaseCharacter
 
     public override void InstantDead()
     {
-        base.InstantDead();
+        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
+        if (pumpkin != null && pumpkin.Elite)
+            return;
+
+        if (isDead)
+            return;
+
+        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+        {
+            AudioManager.Instance.adjutant.PlaySound("unitlost");
+        }
         if (lilyPad != null)
         {
             lilyPad.RemoveFromLilyPad();

@@ -20,7 +20,7 @@ public class TanglekelpGrab : MonoBehaviour
         Vector3 offset = new(0.6f, -0.3f);
         switch (Target.GetComponent<BaseZombie>())
         {
-            case SnorkleZombie:
+            case SnorkelZombie:
                 offset = new Vector3(0.4f, 0.6f);
                 break;
             case DolphinriderZombie:

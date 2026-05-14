@@ -49,10 +49,15 @@ public class SeedManager : MonoBehaviour
     /// 可选种子数量
     /// </summary>
     private readonly int bankSize = 14;
-
+    /// <summary>
+    /// 当前选中的植物数量
+    /// </summary>
     private int currentSize = 0;
 
     [SerializeField] private EventTrigger checkAlmanac;
+    [SerializeField] private EventTrigger getLastCard;
+
+    private List<int> selectedCards = new();
 
     /// <summary>
     /// 可选植物列表
@@ -76,6 +81,7 @@ public class SeedManager : MonoBehaviour
         }
 
         GetComponent<Canvas>().worldCamera = Camera.main;
+        // 为图鉴按钮注册事件
         EventTrigger.Entry entry = new()
         {
             eventID = EventTriggerType.PointerClick
@@ -85,11 +91,30 @@ public class SeedManager : MonoBehaviour
             CheckAlmanac();
         });
         checkAlmanac.triggers.Add(entry);
+
+        // 为获取上次卡片按钮注册事件
+        entry = new()
+        {
+            eventID = EventTriggerType.PointerClick
+        };
+        entry.callback.AddListener((date) =>
+        {
+            GetLastCard();
+        });
+        getLastCard.triggers.Add(entry);
     }
 
     private void CheckAlmanac()
     {
         GlobalManager.Instance.ui.OpenAlmanac();
+    }
+
+    private void GetLastCard()
+    {
+        foreach(var seed in GlobalManager.Instance.lastSeedChoosed)
+        {
+            ChooseSeed(plantList[seed].GetComponent<SeedChoose>());
+        }
     }
 
     public void ChooseSeed(SeedChoose seed)
@@ -156,6 +181,7 @@ public class SeedManager : MonoBehaviour
         // 播放声音
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX("tap" + randomSound);
+        selectedCards.Add(seed.cardID);
     }
 
     public void CancelSeed(Seed seed)
@@ -197,6 +223,7 @@ public class SeedManager : MonoBehaviour
         if (seed.gameObject.activeInHierarchy)
             // 销毁卡片
             Destroy(seed.gameObject);
+        selectedCards.Remove(seedChoose.cardID);
     }
 
     /// <summary>
@@ -209,5 +236,10 @@ public class SeedManager : MonoBehaviour
         int x = (int)pos.x / 50;
         int y = (int)pos.y / 70 + 1;
         return new Vector2(88.4f * x, 122.8f * y);
+    }
+
+    public void StoreSelectedCardList()
+    {
+        GlobalManager.Instance.lastSeedChoosed = selectedCards;
     }
 }

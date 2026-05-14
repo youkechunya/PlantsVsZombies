@@ -30,7 +30,7 @@ public class Squash : BasePlant
     protected override void UpdateIdle()
     {
         // 获取范围内的僵尸
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, 0.9f, enemyLayer);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, 1.2f, enemyLayer);
 
         if (hit.collider == null)
         {
@@ -39,11 +39,18 @@ public class Squash : BasePlant
                 return;
         }
 
-        if (!hit.collider.TryGetComponent(out BaseCharacter _))
+        if (!hit.collider.TryGetComponent(out BaseCharacter character))
+            return;
+
+        if (character.IsDead)
+            return;
+
+        if (row != character.row)
             return;
 
         if (!attack)
         {
+            movable = false;
             attack = true;
             IsInvincible = true;
             StartCoroutine(Jump(hit.collider));
@@ -63,6 +70,8 @@ public class Squash : BasePlant
             offset += 0.6f;
         else if (zombieType is FootballZombie)
             offset += 0.45f;
+        else if (zombieType is JackboxZombie)
+            offset += 0.4f;
 
             int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"squash_hmm{randomSound}");

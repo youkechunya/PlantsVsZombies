@@ -370,14 +370,14 @@ public class BeforePlace : MonoBehaviour
         {
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
             GridManager.Instance.UpdatePoolGrid(cellPosition, 1);
-            GridManager.Instance.UpdateLilyPadGrid(cellPosition, plant.GetComponent<LilyPad>());
+            GridManager.Instance.AddLilyPadGrid(cellPosition, plant.GetComponent<LilyPad>());
         }
         else
         {
             // 更新当前格子信息
             if (stackable)
             {
-                GridManager.Instance.UpdateStackableGrid(cellPosition, plant.GetType(), plant);
+                GridManager.Instance.AddStackableGrid(cellPosition, plant.GetType(), plant);
             }
             else
             {

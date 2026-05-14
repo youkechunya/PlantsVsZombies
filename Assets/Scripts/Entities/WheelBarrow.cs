@@ -159,6 +159,12 @@ public class WheelBarrow : Prop
             return;
         }
 
+        if (!currentFocusPlant.movable)
+        {
+            propMovement.Cancel();
+            return;
+        }
+
         AudioManager.Instance.sfxPool.PlaySFX("plant2");
 
         currentPlant = currentFocusPlant;
@@ -218,13 +224,15 @@ public class WheelBarrow : Prop
 
     private void PlaceEvent()
     {
-        if (beforePlace.stackable)
+        if (beforePlace.stackable && GridManager.Instance.CheckStackableGridPlaceable(cellPosition, currentPlant.GetType()))
         {
-            if (GridManager.Instance.CheckStackableGridPlaceable(cellPosition, currentPlant.GetType()))
-            {
-                Place();
-                return;
-            }
+            Place();
+            return;
+        }
+        else if (GridManager.Instance.CheckIsPool(cellPosition) && !beforePlace.cannotPlaceOnLilyPad && GridManager.Instance.CheckGridPlaceable(cellPosition))
+        {
+            Place();
+            return;
         }
         // 如果当前格子没有植物
         else if (GridManager.Instance.CheckGridPlaceable(cellPosition))
@@ -241,7 +249,7 @@ public class WheelBarrow : Prop
         // 更新当前格子信息
         if (beforePlace.stackable)
         {
-            GridManager.Instance.UpdateStackableGrid(cellPosition, currentPlant.GetType(), currentPlant);
+            GridManager.Instance.AddStackableGrid(cellPosition, currentPlant.GetType(), currentPlant);
         }
         else
         {
@@ -328,7 +336,9 @@ public class WheelBarrow : Prop
         // 将提示体丢回对象池
         if (tip != null)
             GameEvents.OnReturnToPool(tip.name, tip);
-        StartCoroutine(propMovement.Cooldown());
+        // 进入冷却
+        if (!levelConfig.wheelBarrowNoCooling)
+            StartCoroutine(propMovement.Cooldown());
         tip = null;
         currentPlant = null;
         isPick = false;

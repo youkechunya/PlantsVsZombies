@@ -58,7 +58,7 @@ public enum ZombieType
     /// <summary>
     /// Ç±Ë®½©Ê¬
     /// </summary>
-    SnorkleZombie,
+    SnorkelZombie,
 
     /// <summary>
     /// Ñ©ÇÁ³µ½©Ê¬

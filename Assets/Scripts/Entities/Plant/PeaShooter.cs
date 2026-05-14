@@ -154,11 +154,14 @@ public class PeaShooter : BasePlant
             if (hit.collider == null) continue;
             if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
             {
-                if (globalFind && character.row == row)
-                    continue;
                 var zombie = character as BaseZombie;
                 if (zombie != null)
                 {
+                    // 如果不需要全局查找则如果僵尸不在当前行就跳过
+                    if (!globalFind && row != zombie.row)
+                            continue;
+                    if (zombie.diving)
+                        continue;
                     if (antiAir || (!antiAir && !zombie.flyable))
                         zombies.Add(zombie);
                 }

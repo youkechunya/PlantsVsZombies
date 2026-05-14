@@ -127,7 +127,6 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     private void CancelSelect()
     {
         if (this == null || gameObject == null) return;
-
         if (prop != null)
         {
             prop.enabled = false;

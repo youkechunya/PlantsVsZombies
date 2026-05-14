@@ -4,7 +4,7 @@ public class LawnMover : MonoBehaviour
 {
     protected Rigidbody2D rb;
     protected bool moving;
-    protected readonly float moveSpeed = 150f;
+    protected readonly float moveSpeed = 3f;
 
     /// <summary>
     ///  ËùÊôÐÐ
@@ -12,6 +12,9 @@ public class LawnMover : MonoBehaviour
     public int belongRow;
 
     [SerializeField] private LayerMask enemyLayer;
+
+    private RaycastHit2D[] hitBuffer = new RaycastHit2D[99];
+    private Vector2 detectedSize = new(0.2f, 5f);
 
     protected void Start()
     {
@@ -26,17 +29,14 @@ public class LawnMover : MonoBehaviour
         if (transform.position.x > 10)
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
 
-        RaycastHit2D[] zombies = Physics2D.BoxCastAll(transform.position, new Vector2(0.1f, 9f), 0, -transform.right, 0.1f, enemyLayer);
-        if (zombies.Length == 0)
-            return;
+        int hitCount = Physics2D.BoxCastNonAlloc(transform.position, detectedSize, 0, Vector2.right, hitBuffer, 0.1f, enemyLayer);
 
-        foreach (var zombie in zombies)
+        for (int i = 0; i < hitCount; i++)
         {
-            if (!zombie.transform.TryGetComponent(out BaseZombie zombieConfig))
-                return;
-
-            if (zombieConfig.row == belongRow)
-                zombieConfig.InstantDead();
+            if (hitBuffer[i].transform.TryGetComponent(out BaseZombie zombie) && zombie.row == belongRow)
+            {
+                zombie.InstantDead();
+            }
         }
     }
 
@@ -60,7 +60,7 @@ public class LawnMover : MonoBehaviour
         {
             AudioManager.Instance.sfxPool.PlaySFX("lawnmower");
             moving = true;
-            rb.velocity = moveSpeed * Time.deltaTime * Vector2.right;
+            rb.velocity = moveSpeed * Vector2.right;
         }
     }
 }

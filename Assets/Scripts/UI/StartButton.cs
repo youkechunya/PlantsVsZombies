@@ -55,6 +55,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public IEnumerator StartGameIEnumerator()
     {
+        SeedManager.Instance.StoreSelectedCardList();
         // ¼ÇÂ¼ÓÎÏ·×´Ì¬
         LevelManager.Instance.IsStart = true;
         selectedBoard.DOAnchorPos(new Vector2(-304, -1130), 0.3f);

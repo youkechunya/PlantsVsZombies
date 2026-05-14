@@ -71,6 +71,8 @@ public class SaveSystem : MonoBehaviour
             GlobalManager.Instance.unLockWheelBarrow = saveData.unLockWheelBarrow;
             // 加载难度
             DifficultManager.ChangeDifficult(saveData.difficult);
+            // 加载最后一次选卡记录
+            GlobalManager.Instance.lastSeedChoosed = saveData.lastSelectedCards;
         }
     }
 
@@ -91,6 +93,7 @@ public class SaveSystem : MonoBehaviour
         saveData.advantureCompleted = GlobalManager.Instance.advantureCompleted;
         saveData.miniGameCompleted = GlobalManager.Instance.miniGameCompleted;
         saveData.difficult = DifficultManager.currentDifficult;
+        saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
 
         string data = JsonUtility.ToJson(saveData);
         File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
