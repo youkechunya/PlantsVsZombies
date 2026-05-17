@@ -113,6 +113,7 @@ public class JackboxZombie : BaseZombie
         boomConfig.isCharred = directExplosion;
         boomConfig.isJalapeno = false;
         boomConfig.damage = damage;
+        boomConfig.row = 10;
         boomConfig.BoomRadius = range;
     }
 

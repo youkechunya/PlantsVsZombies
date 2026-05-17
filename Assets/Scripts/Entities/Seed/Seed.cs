@@ -32,6 +32,14 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         set { seedChooseName = value; }
     }
 
+    [SerializeField] private string skillName;
+    public string SkillName
+    {
+        get { return skillName; }
+        set { skillName = value; }
+    }
+
+
     private bool mouseFocus;
 
     private Game gameInput;
@@ -117,32 +125,58 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             return;
         }
 
-        LevelManager.Instance.selectedSeed = true;
-        // 生成植物
-        GameObject spawnedPlant = ObjectPool.Instance.GetFromPool(seedChooseName);
-        if (spawnedPlant == null)
+        // 技能卡
+        if (skillName != "" && skillName.Trim() != "")
         {
-            Debug.LogError($"生成植物失败: {seedChooseName}");
-            return;
-        }
+            LevelManager.Instance.selectedSeed = true;
+            // 生成植物
+            GameObject spawnedSkill = ObjectPool.Instance.GetFromPool(skillName);
+            if (spawnedSkill == null)
+            {
+                Debug.LogError($"生成技能失败: {skillName}");
+                return;
+            }
 
-        if (!spawnedPlant.TryGetComponent<BeforePlace>(out var beforePlace))
+            if (!spawnedSkill.TryGetComponent(out BaseSkill baseSkill))
+            {
+                Debug.LogError($"技能没加脚本！{skillName}");
+                return;
+            }
+
+            isSelected = true;
+            baseSkill.seed = this;
+            baseSkill.cost = cost;
+            isSpawning = true;
+        }
+        else if (seedChooseName != "" && seedChooseName.Trim() != "")
         {
-            Debug.LogError($"生成的{spawnedPlant}缺少 BeforePlace 脚本！猪笔: {seedChooseName}");
-            GameEvents.OnReturnToPool(seedChooseName, spawnedPlant);
-            return;
+            LevelManager.Instance.selectedSeed = true;
+            // 生成植物
+            GameObject spawnedPlant = ObjectPool.Instance.GetFromPool(seedChooseName);
+            if (spawnedPlant == null)
+            {
+                Debug.LogError($"生成植物失败: {seedChooseName}");
+                return;
+            }
+
+            if (!spawnedPlant.TryGetComponent<BeforePlace>(out var beforePlace))
+            {
+                Debug.LogError($"生成的{spawnedPlant}缺少 BeforePlace 脚本！猪笔: {seedChooseName}");
+                GameEvents.OnReturnToPool(seedChooseName, spawnedPlant);
+                return;
+            }
+
+            isSelected = true;
+            beforePlace.NeedTipObj = true;
+            beforePlace.seed = this;
+            beforePlace.cost = cost;
+            beforePlace.originRank = originRank;
+            beforePlace.xRange = xRange;
+            beforePlace.yRange = yRange;
+
+            AudioManager.Instance.sfxPool.PlaySFX("seedlift");
+            isSpawning = true;
         }
-
-        isSelected = true;
-        beforePlace.NeedTipObj = true;
-        beforePlace.seed = this;
-        beforePlace.cost = cost;
-        beforePlace.originRank = originRank;
-        beforePlace.xRange = xRange;
-        beforePlace.yRange = yRange;
-
-        AudioManager.Instance.sfxPool.PlaySFX("seedlift");
-        isSpawning = true;
     }
 
     public void CancelPlace()

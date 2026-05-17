@@ -143,6 +143,9 @@ public class ObjectPool : MonoBehaviour
         // 在红警列表中查找
         if (gameObject == null)
             gameObject = Resources.Load<GameObject>($"Prefabs/RedAlert2/{key.Replace("(Clone)", "").Trim()}");
+        // 在红警技能列表中查找
+        if (gameObject == null)
+            gameObject = Resources.Load<GameObject>($"Prefabs/RedAlert2/Skill/{key.Replace("(Clone)", "").Trim()}");
         // 在粒子列表中查找
         if (gameObject == null)
             gameObject = Resources.Load<GameObject>($"Prefabs/Particle/{key.Replace("(Clone)", "").Trim()}");

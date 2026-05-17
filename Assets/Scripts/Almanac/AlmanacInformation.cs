@@ -8,6 +8,8 @@ public class AlmanacInformation : ScriptableObject
     public AlmanacCardType type;
     [Header("²İÆºÍ¼Æ¬")]
     public Sprite groundSprite;
+    [Header("¿¨Æ¬Í¼Æ¬")]
+    public Sprite backgroundSprite;
     [Header("¶ÔÓ¦ÎïÌåÍ¼Æ¬")]
     [FormerlySerializedAs("plantImage")]
     public Sprite image;

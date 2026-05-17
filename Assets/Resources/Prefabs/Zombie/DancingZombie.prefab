@@ -2416,6 +2416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eedf5214a8d7b0c47801d3ee1f03d6db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 0.81
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -2423,6 +2424,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -2452,7 +2454,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 0.81
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -2467,6 +2468,9 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  diving: 0
+  projectileAttackable: 1
+  ironArmor: []
   zombieType: 8
   waitingStart: 0
   detectedPoint: {fileID: 4003720050012308828}
@@ -2479,8 +2483,8 @@ MonoBehaviour:
   lossArm: 0
   lostArmPosition: {fileID: 2640959288790981167}
   arm: {fileID: 3326097819344920118, guid: 06f99890c03cda64db0522c65c4d208c, type: 3}
-  armSprite: {fileID: 21300000, guid: eedaaf2e609897c43be564fd6da7a740, type: 3}
-  armScale: 1
+  armSprite: {fileID: 21300000, guid: eed3a10f0e97a1841b720fc7f3470c4f, type: 3}
+  armScale: 0.27
   hasArmor: 0
   armor: {fileID: 0}
   belongingWave: 0
@@ -2489,7 +2493,8 @@ MonoBehaviour:
   rotate: 0
   backupDancer: {fileID: 1801624050172130063, guid: 65f5e4ceb6afb4840b1b9b8c9d161212, type: 3}
   existDancerList: []
-  deadDancerList: []
+  deadDancerList: 
+  spawnableDancerCount: 4
   needStop: 0
   cloud: {fileID: 2530451596269601810, guid: 4fcba0da3e5565b418d4171e6e09da44, type: 3}
   splotlight: {fileID: 1181313944552949550, guid: fd9ea147bac26ad4d8cbd160b12d2d37, type: 3}
@@ -3172,6 +3177,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &9066591085617428165
 GameObject:
   m_ObjectHideFlags: 0

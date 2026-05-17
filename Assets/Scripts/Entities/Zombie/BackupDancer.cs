@@ -54,7 +54,8 @@ public class BackupDancer : BaseZombie
     protected override void Initialized()
     {
         base.Initialized();
-        OnBewitched += LostControl;
+        if (OnBewitched == null)
+            OnBewitched += LostControl;
         animator.SetBool("Moving", true);
     }
 
@@ -70,7 +71,8 @@ public class BackupDancer : BaseZombie
 
     protected override void OnDisable()
     {
-        OnBewitched -= LostControl;
+        if (OnBewitched != null)
+            OnBewitched -= LostControl;
         base.OnDisable();
     }
 
@@ -94,10 +96,11 @@ public class BackupDancer : BaseZombie
 
     private void LostControl()
     {
-        if (DancingZombie != null)
-        {
-            DancingZombie.BackupDancerDead(DancerIndex);
-        }
+        if (DancingZombie == null)
+            return;
+        if (DancingZombie.Bewitched)
+            return;
+        DancingZombie.BackupDancerDead(DancerIndex);
         DancingZombie = null;
     }
 

@@ -100,6 +100,7 @@ public class Squash : BasePlant
         boomConfig.isCharred = false;
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;
+        boomConfig.row = row;
         boomConfig.BoomRadius = 0.3f;
     }
 

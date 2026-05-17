@@ -522,6 +522,13 @@ public class ZombieSpawner : MonoBehaviour
         LevelManager.Instance.SubscribeForLastWaveZombie(newZombie);
     }
 
+    /// <summary>
+    /// 生成僵尸（在行尾）
+    /// </summary>
+    /// <param name="zombieName"></param>
+    /// <param name="moveSpeed"></param>
+    /// <param name="spawnRow"></param>
+    /// <param name="spawnPosition"></param>
     public void SpawnZombie(string zombieName,float moveSpeed,int spawnRow,Vector3 spawnPosition)
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
@@ -530,6 +537,25 @@ public class ZombieSpawner : MonoBehaviour
         zombie.UpdateSortingLayer();
         zombie.masterSpeed = moveSpeed;
         newZombie.GetComponent<Animator>().speed = moveSpeed;
+        newZombie.transform.position = spawnPosition + zombie.spawnOffset;
+        zombie.WaitingStart = false;
+        newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
+        OnSpawnNewZombie(newZombie);
+    }
+
+    /// <summary>
+    /// 生成僵尸（在任意位置）
+    /// </summary>
+    /// <param name="zombieName"></param>
+    /// <param name="spawnRow"></param>
+    /// <param name="x"></param>
+    public void SpawnZombie(string zombieName, int spawnRow, float x)
+    {
+        GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
+        BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
+        zombie.row = spawnRow;
+        zombie.UpdateSortingLayer();
+        Vector3 spawnPosition = new(x, yStart - spawnRow * yOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);

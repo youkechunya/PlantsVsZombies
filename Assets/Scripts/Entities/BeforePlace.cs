@@ -27,6 +27,7 @@ public class BeforePlace : MonoBehaviour
     /// 鼠标位置
     /// </summary>
     private Vector3 mousePos;
+
     /// <summary>
     /// 种子脚本
     /// </summary>
@@ -39,6 +40,11 @@ public class BeforePlace : MonoBehaviour
     /// 传送带种子脚本
     /// </summary>
     public ConveyedbeltSeed conveyedbeltSeed;
+    /// <summary>
+    /// 空降种子脚本
+    /// </summary>
+    public ParachSeed parachSeed;
+
     /// <summary>
     /// 阴影
     /// </summary>
@@ -337,6 +343,10 @@ public class BeforePlace : MonoBehaviour
         {
             Destroy(disposableSeed.gameObject);
         }
+        if (parachSeed != null)
+        {
+            Destroy(parachSeed.gameObject);
+        }
         PlaceEvent();
         // 更新阳光
         SunManager.Instance.Sun -= cost;
@@ -525,6 +535,12 @@ public class BeforePlace : MonoBehaviour
             disposableSeed.CancelPlace();
             disposableSeed = null;
         }
+        if (parachSeed != null)
+        {
+            parachSeed.CancelPlace();
+            parachSeed = null;
+        }
+        LevelManager.Instance.selectedSeed = false;
 
         AudioManager.Instance.adjutant.PlaySound("cancel");
 

@@ -150,6 +150,7 @@ public class AlmanacBoard : MonoBehaviour
             {
                 GameObject card = Instantiate(almanacCard, cardContent);
                 card.GetComponentInChildren<AlmanacCard>().info = infos[i];
+                card.transform.Find("Background").GetComponent<Image>().sprite = infos[i].backgroundSprite;
                 card.transform.Find("Icon").GetComponent<Image>().sprite = infos[i].image;
                 card.GetComponentInChildren<TMP_Text>().text = infos[i].cost.ToString();
             }

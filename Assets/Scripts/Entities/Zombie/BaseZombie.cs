@@ -136,6 +136,8 @@ public abstract class BaseZombie : BaseCharacter
         lossArm = false;
         flyable = false;
 
+        animator.SetBool("LostArm", lossArm);
+
         if (upgradeCount != 2)
             Elite = false;
         controllable = !Elite;
@@ -150,8 +152,6 @@ public abstract class BaseZombie : BaseCharacter
 
         detectedBoxSize = new Vector3(currentDetectRange, 2f);
         currentDetectRange = baseDetectRange;
-
-        animator.SetLayerWeight(1, 0);
 
         OnFearEvent += OnFear;
         OnFearReliefEvent += OnFearRelief;
@@ -332,7 +332,7 @@ public abstract class BaseZombie : BaseCharacter
                 {
                     // ¥•∑¢∂œ ÷
                     lossArm = true;
-                    animator.SetLayerWeight(1, 1);
+                    animator.SetBool("LostArm", lossArm);
                     StartCoroutine(LossArm());
                 }
             }

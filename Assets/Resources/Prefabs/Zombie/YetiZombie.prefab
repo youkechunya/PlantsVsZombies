@@ -683,6 +683,7 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  diving: 0
   projectileAttackable: 1
   ironArmor: []
   zombieType: 19
@@ -697,8 +698,8 @@ MonoBehaviour:
   lossArm: 0
   lostArmPosition: {fileID: 645879759620063421}
   arm: {fileID: 3326097819344920118, guid: 06f99890c03cda64db0522c65c4d208c, type: 3}
-  armSprite: {fileID: 21300000, guid: 6ae37e27ae5dfdd41b5a23b890b11960, type: 3}
-  armScale: 1
+  armSprite: {fileID: 21300000, guid: 86b8ac1806da0ad4a826e06fe53a7c51, type: 3}
+  armScale: 0.28
   hasArmor: 0
   armor: {fileID: 0}
   belongingWave: 0

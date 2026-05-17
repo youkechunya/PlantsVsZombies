@@ -75,17 +75,7 @@ public class Crate : MonoBehaviour
                     return;
                 }
                 int randomZombie = Random.Range(0, zombies.Count);
-                Vector3 spawnPosition = getter.transform.position;
-                switch (zombies[randomZombie].GetComponent<BaseZombie>())
-                {
-                    case NormalZombie:
-                        spawnPosition += new Vector3(0, -0.1f);
-                        break;
-                    case BackupDancer:
-                        spawnPosition += new Vector3(0, -0.25f);
-                        break;
-                }
-                ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, 1, getter.GetComponent<BaseCharacter>().row, spawnPosition);
+                ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, getter.GetComponent<BaseCharacter>().row, getter.transform.position.x);
             }
             else
             {

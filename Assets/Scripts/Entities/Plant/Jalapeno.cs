@@ -23,14 +23,14 @@ public class Jalapeno : CharredPlant
         {
             if (Elite)
             {
-                SummonBoom(explosionPosition);
-                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0));
-                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0));
+                SummonBoom(explosionPosition, row);
+                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), row - 1);
+                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), row + 1);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
             else
             {
-                SummonBoom(explosionPosition);
+                SummonBoom(explosionPosition, row);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
         }
@@ -39,7 +39,7 @@ public class Jalapeno : CharredPlant
         {
             for (int i = 0; i < 14; i++)
             {
-                SummonBoom(explosionPosition);
+                SummonBoom(explosionPosition, 10);
                 explosionPosition += new Vector3(0, 0.9f, 0);
             }
         }
@@ -52,7 +52,7 @@ public class Jalapeno : CharredPlant
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    private void SummonBoom(Vector3 explosionPosition)
+    private void SummonBoom(Vector3 explosionPosition, int row)
     {
         GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosive.name);
         boomParticle.transform.position = explosionPosition;
@@ -63,6 +63,7 @@ public class Jalapeno : CharredPlant
         boomConfig.isCharred = true;
         boomConfig.isJalapeno = true;
         boomConfig.damage = 1800;
+        boomConfig.row = row;
         boomConfig.BoomRadius = explodeRange;
     }
 }

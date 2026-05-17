@@ -75,9 +75,9 @@ public class ThreePeater : PeaShooter
 
     protected override bool DetectedCondition()
     {
-        return DetectedRay(transform.position, false, transform.right) ||
-            DetectedRay(transform.position + new Vector3(0, yOffset, 0), false, transform.right) ||
-            DetectedRay(transform.position + new Vector3(0, -yOffset, 0), false, transform.right);
+        return DetectedRay(transform.position, false, transform.right, true) ||
+            DetectedRay(transform.position + new Vector3(0, yOffset, 0), false, transform.right, true) ||
+            DetectedRay(transform.position + new Vector3(0, -yOffset, 0), false, transform.right, true);
     }
 
     public override void Attack()

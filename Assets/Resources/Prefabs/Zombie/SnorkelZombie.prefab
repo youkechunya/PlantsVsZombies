@@ -5741,8 +5741,8 @@ MonoBehaviour:
   lossArm: 0
   lostArmPosition: {fileID: 4727942597204259919}
   arm: {fileID: 3326097819344920118, guid: 06f99890c03cda64db0522c65c4d208c, type: 3}
-  armSprite: {fileID: 21300000, guid: 6ae37e27ae5dfdd41b5a23b890b11960, type: 3}
-  armScale: 1
+  armSprite: {fileID: 21300000, guid: 37d4b9857332bda4183e317d68e6b120, type: 3}
+  armScale: 0.27
   hasArmor: 0
   armor: {fileID: 0}
   belongingWave: 0

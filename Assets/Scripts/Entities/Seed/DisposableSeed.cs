@@ -119,6 +119,8 @@ public class DisposableSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             // 植物不可点击的遮罩
             disable.SetActive(isSelected);
         }
+        if (isSelected)
+            return;
 
         currentTime += Time.deltaTime;
         if (currentTime > disappearTime && !readyDisappear)

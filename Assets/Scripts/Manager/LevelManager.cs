@@ -148,8 +148,9 @@ public class LevelManager : MonoBehaviour
     private Vector2 yRange;
     public int totalRow;
 
-    [SerializeField] private GameObject seedRoot;
+    public GameObject seedRoot;
     [SerializeField] private GameObject defaultDisposableSeed;
+    [SerializeField] private GameObject defaultParachSeed;
     [SerializeField] private SeedData rainSeed;
 
     /// <summary>
@@ -353,24 +354,14 @@ public class LevelManager : MonoBehaviour
             } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
             GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
             crate.GetComponent<Crate>().CellPosition = position;
+            crate.GetComponent<Crate>().row = totalRow - position.y - 4;
             crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
             GridManager.Instance.UpdateCrateGrid(position, 0);
         }
-    }
-
-    public GameObject InitialDisposableSeed(SeedData seedData, int rank, bool isRainSeed)
-    {
-        GameObject seed = Instantiate(defaultDisposableSeed, seedRoot.transform);
-        seed.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
-        seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
-        seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
-        DisposableSeed disposableSeed = seed.GetComponent<DisposableSeed>();
-        disposableSeed.rainSeed = isRainSeed;
-        disposableSeed.plant = seedData.plant;
-        disposableSeed.originRank = rank;
-        disposableSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
-        disposableSeed.LevelConfig = levelConfig;
-        return seed;
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            InitialParachSeed(levelConfig.originPlants[0].seed, 1);
+        }
     }
 
     private void OnDestroy()
@@ -437,7 +428,7 @@ public class LevelManager : MonoBehaviour
             seedChooser.transform.position = new(transform.position.x, 9999);
             foreach (var id in levelConfig.originSeedID)
             {
-                SeedManager.Instance.ChooseSeed(SeedManager.Instance.plantList[id].GetComponent<SeedChoose>());
+                SeedManager.Instance.ChooseOriginSeed(SeedManager.Instance.plantList[id].GetComponent<SeedChoose>());
             }
         }
         // 注意！！！这里一定要重置时间！！！
@@ -480,43 +471,6 @@ public class LevelManager : MonoBehaviour
     public void ReStart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-
-    public void ReforcementPlant(List<LevelConfig.OriginPlant> plants)
-    {
-        StartCoroutine(ReforcementPlantIEnumerator(plants));
-    }
-
-    IEnumerator ReforcementPlantIEnumerator(List<LevelConfig.OriginPlant> plants)
-    {
-        if (plants.Count > 0)
-        {
-            foreach (var plantData in plants)
-            { 
-                Vector3Int checkPoint = new(plantData.position.x - 6, plantData.position.y - 3);
-                if (plantData.plant.GetComponent<BeforePlace>().stackable)
-                {
-                    if (!GridManager.Instance.CheckStackableGridPlaceable(checkPoint,plantData.plant.GetComponent<BasePlant>().GetType()))
-                    {
-                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
-                        continue;
-                    }
-                }
-                else
-                {
-                    if (!GridManager.Instance.CheckGridPlaceable(checkPoint))
-                    {
-                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
-                        continue;
-                    }
-                }
-
-                GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
-                plant.GetComponent<BeforePlace>().PlacePosition(checkPoint);
-                plant.GetComponent<VeterancySystem>().InstantUpgrade(plantData.originVeterancy);
-            }
-        }
-        yield return null;
     }
 
     /// <summary>
@@ -694,6 +648,58 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    public void ReforcementPlant(List<LevelConfig.OriginPlant> plants)
+    {
+        StartCoroutine(ReforcementPlantIEnumerator(plants));
+    }
+
+    IEnumerator ReforcementPlantIEnumerator(List<LevelConfig.OriginPlant> plants)
+    {
+        if (plants.Count > 0)
+        {
+            foreach (var plantData in plants)
+            {
+                Vector3Int checkPoint = new(plantData.position.x - 6, plantData.position.y - 3);
+                if (plantData.plant.GetComponent<BeforePlace>().stackable)
+                {
+                    if (!GridManager.Instance.CheckStackableGridPlaceable(checkPoint, plantData.plant.GetComponent<BasePlant>().GetType()))
+                    {
+                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
+                        continue;
+                    }
+                }
+                else
+                {
+                    if (!GridManager.Instance.CheckGridPlaceable(checkPoint))
+                    {
+                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
+                        continue;
+                    }
+                }
+
+                GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
+                plant.GetComponent<BeforePlace>().PlacePosition(checkPoint);
+                plant.GetComponent<VeterancySystem>().InstantUpgrade(plantData.originVeterancy);
+            }
+        }
+        yield return null;
+    }
+
+    public GameObject InitialDisposableSeed(SeedData seedData, int rank, bool isRainSeed)
+    {
+        GameObject seed = Instantiate(defaultDisposableSeed, seedRoot.transform);
+        seed.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
+        seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
+        seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
+        DisposableSeed disposableSeed = seed.GetComponent<DisposableSeed>();
+        disposableSeed.rainSeed = isRainSeed;
+        disposableSeed.plant = seedData.plant;
+        disposableSeed.originRank = rank;
+        disposableSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        disposableSeed.LevelConfig = levelConfig;
+        return seed;
+    }
+
     public IEnumerator SpawnDisposableSeed()
     {
         if (levelConfig.disposableSeeds.Count == 0)
@@ -711,6 +717,20 @@ public class LevelManager : MonoBehaviour
             InitialDisposableSeed(GetWeightedSeedData(), randomRank, true);
             yield return new WaitForSeconds(levelConfig.disposableSeedSpawnDuration);
         }
+    }
+
+    public GameObject InitialParachSeed(SeedData seedData, int rank)
+    {
+        GameObject seed = Instantiate(defaultParachSeed, seedRoot.transform);
+        seed.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
+        seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
+        seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
+        ParachSeed disposableSeed = seed.GetComponent<ParachSeed>();
+        disposableSeed.plant = seedData.plant;
+        disposableSeed.originRank = rank;
+        disposableSeed.seedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        disposableSeed.LevelConfig = levelConfig;
+        return seed;
     }
 
     private SeedData GetWeightedSeedData()

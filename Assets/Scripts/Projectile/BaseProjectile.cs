@@ -97,10 +97,15 @@ public class BaseProjectile : MonoBehaviour
         }
         else if (hit.collider.TryGetComponent(out Bobsled bobsled))
         {
+            Debug.Log("Ñ©ÇÁ³µ");
             if (row == bobsled.row)
+            {
                 HitEvent(bobsled);
+            }
             else if (row >= 10)
+            {
                 Hit(enemy);
+            }
         }
     }
 
@@ -124,6 +129,8 @@ public class BaseProjectile : MonoBehaviour
 
             if (hit.collider != null)
             {
+                if (hit.collider.GetComponent<Bobsled>() != null)
+                    return hit;
                 if (!hit.collider.TryGetComponent(out BaseCharacter character))
                     return new RaycastHit2D();
 

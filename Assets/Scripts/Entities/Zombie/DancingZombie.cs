@@ -13,8 +13,8 @@ public class DancingZombie : BaseZombie
 
     [SerializeField] protected GameObject backupDancer;
     [SerializeField] protected List<BackupDancer> existDancerList = new();
-    [SerializeField] protected List<BackupDancer> deadDancerList = new();
-    protected int spawnableDancerCount = 4;
+    [SerializeField] protected List<int> deadDancerList = new();
+    [SerializeField] protected int spawnableDancerCount = 4;
 
     protected Vector3 currentPosition;
     [SerializeField] protected bool needStop;
@@ -40,16 +40,13 @@ public class DancingZombie : BaseZombie
         deadDancerList.Clear();
         for (int i = 0; i < spawnableDancerCount; i++)
         {
-            BackupDancer dancer = new()
-            {
-                DancingZombie = this,
-                DancerIndex = i
-            };
-            deadDancerList.Add(dancer);
+            deadDancerList.Add(i);
         }
         animator.SetBool("Moving", true);
-        OnBewitched += BewitchedEvent;
+        if (OnBewitched == null)
+            OnBewitched += BewitchedEvent;
         poolMap = LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight;
+        transform.rotation = Quaternion.Euler(0, 0, 0);
     }
 
     protected override void Update()
@@ -76,7 +73,13 @@ public class DancingZombie : BaseZombie
 
     protected override void OnDisable()
     {
-        OnBewitched -= BewitchedEvent;
+        if (OnBewitched != null)
+            OnBewitched -= BewitchedEvent;
+        if (splotlightObj != null)
+        {
+            splotlightObj.GetComponent<Splotlight>().follower = null;
+            GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
+        }
         base.OnDisable();
     }
 
@@ -101,11 +104,6 @@ public class DancingZombie : BaseZombie
         foreach (var dancer in existDancerList)
         {
             dancer.DancingZombie = null;
-        }
-        if (splotlightObj != null)
-        {
-            splotlightObj.GetComponent<Splotlight>().follower = null;
-            GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
         }
         existDancerList = new();
         base.Dead(attacker);
@@ -185,7 +183,7 @@ public class DancingZombie : BaseZombie
         {
             GameObject backup = null;
             int backupRow = 0;
-            switch (dancer.DancerIndex)
+            switch (dancer)
             {
                 case 0:
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
@@ -222,13 +220,14 @@ public class DancingZombie : BaseZombie
             boomParticle.transform.position = backup.transform.position;
             BackupDancer backupConfig = backup.GetComponent<BackupDancer>();
             backupConfig.UpdateSortingLayer();
-            backupConfig.DancingZombie = dancer.DancingZombie;
-            backupConfig.DancerIndex = dancer.DancerIndex;
+            backupConfig.DancingZombie = this;
+            backupConfig.DancerIndex = dancer;
             backupConfig.OriginRank = veterancySystem.Rank;
             backupConfig.Bewitched = Bewitched;
             backupConfig.row = backupRow;
             existDancerList.Add(backupConfig);
-            spawner.OnSpawnNewZombie(backup);
+            if (!Bewitched)
+                spawner.OnSpawnNewZombie(backup);
         }
         deadDancerList.Clear();
 
@@ -257,15 +256,10 @@ public class DancingZombie : BaseZombie
             existDancerList.Remove(targetDancer);
         }
 
-        bool alreadyExists = deadDancerList.Exists(d => d.DancerIndex == index);
+        bool alreadyExists = deadDancerList.Exists(d => d == index);
         if (!alreadyExists)
         {
-            BackupDancer dancer = new()
-            {
-                DancingZombie = this,
-                DancerIndex = index
-            };
-            deadDancerList.Add(dancer);
+            deadDancerList.Add(index);
         }
     }
 
@@ -296,14 +290,10 @@ public class DancingZombie : BaseZombie
         {
             dancer.DancingZombie = null;
         }
+        existDancerList = new();
         for (int i = 0; i < spawnableDancerCount; i++)
         {
-            BackupDancer dancer = new()
-            {
-                DancingZombie = this,
-                DancerIndex = i
-            };
-            deadDancerList.Add(dancer);
+            deadDancerList.Add(i);
         }
         StartSpawn();
     }

@@ -1,3 +1,5 @@
+using UnityEngine.Rendering;
+
 public class BobsledZombie : BaseZombie
 {
     private int pushingCount = 0;
@@ -28,7 +30,7 @@ public class BobsledZombie : BaseZombie
         {
             animator.SetTrigger("Jump");
             bobsled.bePushing = false;
-            UpdateSortingLayer();
+            GetComponent<SortingGroup>().sortingOrder = row * 9 + 6;
         }
         pushingCount++;
     }

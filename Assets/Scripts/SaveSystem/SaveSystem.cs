@@ -95,7 +95,7 @@ public class SaveSystem : MonoBehaviour
         saveData.difficult = DifficultManager.currentDifficult;
         saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
 
-        string data = JsonUtility.ToJson(saveData);
+        string data = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
     }
 }

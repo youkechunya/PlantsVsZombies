@@ -51,6 +51,7 @@ public class CharredPlant : BasePlant
         boomConfig.isCharred = true;
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;
+        boomConfig.row = 10;
         boomConfig.BoomRadius = explodeRange;
         AudioManager.Instance.sfxPool.PlaySFX(sound.name);
         GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);

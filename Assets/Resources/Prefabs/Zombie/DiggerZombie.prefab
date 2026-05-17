@@ -577,6 +577,7 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  diving: 0
   projectileAttackable: 1
   ironArmor:
   - {fileID: 1334300904393916313}
@@ -696,7 +697,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.05696404, y: -0.11442396}
+  m_Offset: {x: 0.05696404, y: -0.055750147}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -707,7 +708,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.55607665, y: 1.1168625}
+  m_Size: {x: 0.55607665, y: 0.9995148}
   m_EdgeRadius: 0
 --- !u!50 &5775223945081833398
 Rigidbody2D:

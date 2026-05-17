@@ -22,12 +22,22 @@ public class SeedManager : MonoBehaviour
     /// <summary>
     /// 当前卡槽的最后一格位置
     /// </summary>
-    private Vector3 currentChoosePos = new(396.5f, -69f);
+    private Vector3 currentChoosePos = new(426.45f, -69.15f);
+
+    /// <summary>
+    /// 卡片间隔
+    /// </summary>
+    private readonly float seedOffset = (1531 - 426) / (14 - 1);
 
     /// <summary>
     /// 选卡槽第一格
     /// </summary>
-    private readonly Vector3 chooserVertex = new(301.6f, -276, 0);
+    private readonly Vector3 firstSeedChooseCard = new(331.55f, -292.825f);
+
+    /// <summary>
+    /// 卡槽偏移量
+    /// </summary>
+    private readonly Vector3 seedChooseOffset = new(419.95f - 331.55f, -(-415.225f - -292.825f));
 
     [Header("卡槽")]
     public GameObject seedBank;
@@ -43,7 +53,7 @@ public class SeedManager : MonoBehaviour
     /// </summary>
     public GameObject defaultSeed;
 
-    public List<GameObject> seedList;
+    public List<Seed> seedList;
 
     /// <summary>
     /// 可选种子数量
@@ -57,7 +67,7 @@ public class SeedManager : MonoBehaviour
     [SerializeField] private EventTrigger checkAlmanac;
     [SerializeField] private EventTrigger getLastCard;
 
-    private List<int> selectedCards = new();
+    private readonly List<int> selectedCards = new();
 
     /// <summary>
     /// 可选植物列表
@@ -111,7 +121,12 @@ public class SeedManager : MonoBehaviour
 
     private void GetLastCard()
     {
-        foreach(var seed in GlobalManager.Instance.lastSeedChoosed)
+        List<Seed> selected = new(seedList);
+        foreach (var originSeed in selected)
+        {
+            CancelSeed(originSeed);
+        }
+        foreach (var seed in GlobalManager.Instance.lastSeedChoosed)
         {
             ChooseSeed(plantList[seed].GetComponent<SeedChoose>());
         }
@@ -126,6 +141,17 @@ public class SeedManager : MonoBehaviour
         {
             if (!seed.Disable)
                 StartCoroutine(ChooseSeedAnimation(seed));
+        }
+    }
+
+    public void ChooseOriginSeed(SeedChoose seed)
+    {
+        if (seed == null)
+            return;
+
+        if (currentSize < bankSize)
+        {
+            StartCoroutine(ChooseSeedAnimation(seed));
         }
     }
 
@@ -153,12 +179,15 @@ public class SeedManager : MonoBehaviour
         objSeed.disable.SetActive(false);
         objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
         objSeed.cooldown = seed.seedData.cooldown;
-        objSeed.SeedChooseName = seed.seedData.plant.name.Replace("(Clone)", "");
+        if (!objSeed.plant.TryGetComponent(out BaseSkill _))
+            objSeed.SeedChooseName = seed.seedData.plant.name.Replace("(Clone)", "");
+        else
+            objSeed.SkillName = seed.seedData.plant.name.Replace("(Clone)", "");
         objSeed.originRank = config.originPlantRank;
         objSeed.LevelConfig = config;
         objSeed.titleText = seed.seedData.plantName;
 
-        seedList.Add(obj);
+        seedList.Add(objSeed);
         // 获取卡片的 RectTransform
         RectTransform objTransform = obj.GetComponent<RectTransform>();
         // 设置卡片定点
@@ -169,7 +198,7 @@ public class SeedManager : MonoBehaviour
         objTransform.localScale = new Vector3(1.7f, 1.7f, 1.7f);
         objTransform.DOAnchorPos(currentChoosePos, 0.1f);
         // 将下一张卡片的位置后移
-        currentChoosePos.x += 86;
+        currentChoosePos.x += seedOffset;
         yield return new WaitForSeconds(0.1f);
         // 将卡片放入卡槽
         obj.transform.SetParent(seedBank.transform);
@@ -186,7 +215,7 @@ public class SeedManager : MonoBehaviour
 
     public void CancelSeed(Seed seed)
     {
-        if (seed == null || !seedList.Contains(seed.gameObject))
+        if (seed == null || !seedList.Contains(seed))
             return;
 
         StartCoroutine(CancelSeedAnimation(seed));
@@ -196,7 +225,14 @@ public class SeedManager : MonoBehaviour
     {
         if (seed == null)
             yield break;
-        Transform seedCard = seedChooser.transform.Find(seed.SeedChooseName);
+
+        string seedCardName = seed.SeedChooseName;
+        if (seedCardName == "" || seedCardName.Trim() == "")
+            seedCardName = seed.SkillName;
+        if (seedCardName == "" || seedCardName.Trim() == "")
+            yield break;
+
+        Transform seedCard = seedChooser.transform.Find(seedCardName);
         if (seedCard == null)
             yield break;
 
@@ -206,16 +242,15 @@ public class SeedManager : MonoBehaviour
         Vector3 returnPos = seedChoose.GetComponent<RectTransform>().anchoredPosition;
         // 转换卡片的相对坐标
         returnPos = AnchoredSwitcher(returnPos);
-        returnPos += chooserVertex;
         // 将卡片从卡槽中抽出
         seed.transform.SetParent(transform);
-        seedList.Remove(seed.gameObject);
+        seedList.Remove(seed);
         seed.GetComponent<RectTransform>().DOAnchorPos(returnPos, 0.1f);
         // 生成一个空槽
         GameObject blank = Instantiate(this.blank, seedBank.transform);
         blank.transform.localScale = new Vector3(1, 1, 1);
         currentSize--;
-        currentChoosePos.x -= 86;
+        currentChoosePos.x -= seedOffset;
         yield return new WaitForSeconds(0.1f);
         // 使选卡槽的对应卡片可被选中
         seedChoose.Disable = false;
@@ -233,9 +268,11 @@ public class SeedManager : MonoBehaviour
     /// <returns></returns>
     private Vector2 AnchoredSwitcher(Vector2 pos)
     {
-        int x = (int)pos.x / 50;
-        int y = (int)pos.y / 70 + 1;
-        return new Vector2(88.4f * x, 122.8f * y);
+        // 第一张卡在卡槽中的相对位置
+        Vector2Int firstAnchoredPos = new(45, -80);
+        int x = ((int)pos.x - firstAnchoredPos.x) / 52;
+        int y = ((int)pos.y - firstAnchoredPos.y) / 72;
+        return firstSeedChooseCard + new Vector3(seedChooseOffset.x * x, seedChooseOffset.y * y);
     }
 
     public void StoreSelectedCardList()
