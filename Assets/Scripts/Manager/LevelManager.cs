@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -197,6 +198,27 @@ public class LevelManager : MonoBehaviour
     }
     private int reforcementCount = 0;
 
+    private readonly HashSet<Type> onlyOneUnit = new();
+    public void AddOnlyOneUnit(Type unit)
+    {
+        if (unit == null)
+            return;
+        onlyOneUnit.Add(unit);
+    }
+    public void RemoveOnlyOneUnit(Type unit)
+    {
+        if (unit == null)
+            return;
+        if (ExistOnlyOneUnit(unit))
+            onlyOneUnit.Remove(unit);
+    }
+    public bool ExistOnlyOneUnit(Type unit)
+    {
+        if (unit == null)
+            return false;
+        return onlyOneUnit.Contains(unit);
+    }
+
     private IEnumerator ShowText(string[] texts, Color color)
     {
         foreach (var text in texts)
@@ -230,7 +252,7 @@ public class LevelManager : MonoBehaviour
         isStart = false;
 
         // 随机副官
-        adjutantIndex = Random.Range(1, 3);
+        adjutantIndex = UnityEngine.Random.Range(1, 3);
         AudioManager.Instance.adjutant.adjutantIndex = adjutantIndex;
         if (adjutantIndex == 1)
             adjutantColor = Color.blue;
@@ -289,17 +311,17 @@ public class LevelManager : MonoBehaviour
 
         // 生成僵尸预览
         int zombieTypeCount = levelConfig.zombieList.Count;
-        float y = Random.Range(-2.46f, 1.64f);
+        float y = UnityEngine.Random.Range(-2.46f, 1.64f);
         int sortLayer = zombieTypeCount;
         for (int i = 0; i < zombieTypeCount; i++)
         {
-            float x = Random.Range(6.4f, 7.7f);
+            float x = UnityEngine.Random.Range(6.4f, 7.7f);
             GameObject waitingZombie = ObjectPool.Instance.GetFromPool(levelConfig.zombieList[i].name);
             waitingZombie.GetComponent<BaseZombie>().WaitingStart = true;
             waitingZombie.transform.position = new Vector3(x, y);
             waitingZombie.GetComponent<SortingGroup>().sortingOrder = sortLayer;
             sortLayer--;
-            y = Random.Range(-2.46f, 1.64f);
+            y = UnityEngine.Random.Range(-2.46f, 1.64f);
         }
 
         // 生成墓碑
@@ -337,7 +359,7 @@ public class LevelManager : MonoBehaviour
             GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
             trophy.transform.position = new Vector3(0, 0);
             // 随机偏移
-            float xOffset = Random.Range(-0.75f, 0.75f);
+            float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
             Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
             trophy.GetComponent<Trophy>().StartSpawn(trophy.transform.position, targetPosition);
             trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
@@ -348,8 +370,8 @@ public class LevelManager : MonoBehaviour
             Vector3Int position;
             do
             {
-                int randomX = Random.Range((int)xRange.x, (int)xRange.y);
-                int randomY = Random.Range((int)yRange.x, (int)yRange.y);
+                int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
+                int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
                 position = new(randomX, randomY);
             } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
             GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
@@ -360,7 +382,10 @@ public class LevelManager : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.P))
         {
-            InitialParachSeed(levelConfig.originPlants[0].seed, 1);
+            foreach(var item in onlyOneUnit)
+            {
+                Debug.Log(item);
+            }
         }
     }
 
@@ -428,7 +453,7 @@ public class LevelManager : MonoBehaviour
             seedChooser.transform.position = new(transform.position.x, 9999);
             foreach (var id in levelConfig.originSeedID)
             {
-                SeedManager.Instance.ChooseOriginSeed(SeedManager.Instance.plantList[id].GetComponent<SeedChoose>());
+                SeedManager.Instance.ChooseOriginSeed(SeedManager.Instance.seedChooses[id]);
             }
         }
         // 注意！！！这里一定要重置时间！！！
@@ -487,7 +512,7 @@ public class LevelManager : MonoBehaviour
             GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
             trophy.transform.position = obj.transform.position;
             // 随机偏移
-            float xOffset = Random.Range(-0.75f, 0.75f);
+            float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
             Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
             if (targetPosition.x > 4.5f)
                 targetPosition.x = 4.5f;
@@ -586,8 +611,8 @@ public class LevelManager : MonoBehaviour
                     break;
                 }
 
-                int randomX = Random.Range((int)xRange.x, (int)xRange.y);
-                int randomY = Random.Range((int)yRange.x, (int)yRange.y);
+                int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
+                int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
                 position = new Vector3Int(randomX, randomY);
                 row = totalRow - randomY - 4;
                 retryCount++;
@@ -706,7 +731,7 @@ public class LevelManager : MonoBehaviour
             yield break;
         while (true)
         {
-            float random = Random.Range(0.0f, 100.0f);
+            float random = UnityEngine.Random.Range(0.0f, 100.0f);
             int randomRank;
             if (random < 60f)
                 randomRank = 1;
@@ -741,7 +766,7 @@ public class LevelManager : MonoBehaviour
         // 获取权重合
         int sumWeight = weights.Sum();
         // 随机抽取一个数然后根据这个数落在哪个权重区来选取植物
-        int random = Random.Range(0, sumWeight);
+        int random = UnityEngine.Random.Range(0, sumWeight);
         // 当前权重区
         int current = 0;
         for (int i = 0; i < seeds.Count; i++)

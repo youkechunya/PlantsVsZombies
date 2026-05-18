@@ -18,8 +18,8 @@ public class SeedChoose : MonoBehaviour, IPointerClickHandler, IPointerEnterHand
 
     [SerializeField] private GameObject description;
 
-    [SerializeField] private string titleText;
-    [SerializeField] private string descriptionText;
+    public string titleText;
+    public string descriptionText;
     public int cardID;
 
     private void Awake()

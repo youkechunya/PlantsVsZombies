@@ -138,7 +138,7 @@ public class BeforePlace : MonoBehaviour
 
     private List<GameObject> currentBasePlants = new();
 
-    private bool directPlace = false;
+    public bool directPlace = false;
 
     private void Awake()
     {
@@ -212,8 +212,10 @@ public class BeforePlace : MonoBehaviour
         plant.enabled = false;
         veterancySystem.Initialized();
         veterancySystem.enabled = false;
-        if (baseRequired)
+        if (baseRequired && !directPlace)
         {
+            if (basePlantHighlightCoroutine != null)
+                StopCoroutine(basePlantHighlightCoroutine);
             basePlantHighlightCoroutine = StartCoroutine(BasePlantHighlight(Util.GetBasePlantType(requireBaseType)));
         }
         if (TryGetComponent(out SortingGroup sortingGroup))
@@ -225,7 +227,7 @@ public class BeforePlace : MonoBehaviour
         currentBasePlants = GridManager.Instance.GetAllBasePlant(plantType);
         while (true)
         {
-            float light = 0.6f * Mathf.Sin(Time.time * 2) + 0.6f;
+            float light = 0.3f * Mathf.Sin(Time.time * 4) + 0.3f;
             UpdateBasePlantsLight(light);
             yield return null;
         }
@@ -371,10 +373,11 @@ public class BeforePlace : MonoBehaviour
             GameObject plant = GridManager.Instance.GetCellPlant(cellPosition).gameObject;
             if (plant != null)
             {
+                GridManager.Instance.RemoveBasePlantGrid(cellPosition, plant.GetComponent<BasePlant>().GetType());
                 GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
-                GridManager.Instance.RemoveBasePlantGrid(cellPosition);
                 GameEvents.OnReturnToPool(plant.name, plant);
             }
+            LevelManager.Instance.AddOnlyOneUnit(this.plant.GetType());
         }
         if (lilyPad)
         {
@@ -496,6 +499,7 @@ public class BeforePlace : MonoBehaviour
             plant.OriginRank = originRank;
         }
         plant.UpdateSortingLayer();
+        SeedFinishSelected();
         if (isBase)
         {
             GridManager.Instance.UpdateBasePlantGrid(cellPosition, plant.GetType(), plant.gameObject);
@@ -519,28 +523,8 @@ public class BeforePlace : MonoBehaviour
         // 恢复子图像层级
         if (TryGetComponent(out SortingGroup sortingGroup))
             sortingGroup.sortingLayerName = "Character";
-        if (seed != null)
-        {
-            // 更新种子脚本
-            seed.CancelPlace();
-            seed = null;
-        }
-        if (conveyedbeltSeed != null)
-        {
-            conveyedbeltSeed.CancelPlace();
-            conveyedbeltSeed = null;
-        }
-        if (disposableSeed != null)
-        {
-            disposableSeed.CancelPlace();
-            disposableSeed = null;
-        }
-        if (parachSeed != null)
-        {
-            parachSeed.CancelPlace();
-            parachSeed = null;
-        }
-        LevelManager.Instance.selectedSeed = false;
+
+        SeedFinishSelected();
 
         AudioManager.Instance.adjutant.PlaySound("cancel");
 
@@ -556,6 +540,32 @@ public class BeforePlace : MonoBehaviour
         if (tip != null)
             GameEvents.OnReturnToPool(tip.name, tip);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    private void SeedFinishSelected()
+    {
+        if (seed != null)
+        {
+            // 更新种子脚本
+            seed.FinishSelected();
+            seed = null;
+        }
+        if (conveyedbeltSeed != null)
+        {
+            conveyedbeltSeed.FinishSelected();
+            conveyedbeltSeed = null;
+        }
+        if (disposableSeed != null)
+        {
+            disposableSeed.FinishSelected();
+            disposableSeed = null;
+        }
+        if (parachSeed != null)
+        {
+            parachSeed.FinishSelected();
+            parachSeed = null;
+        }
+        LevelManager.Instance.selectedSeed = false;
     }
 
     public void Cancel(InputAction.CallbackContext ctx) => Cancel();

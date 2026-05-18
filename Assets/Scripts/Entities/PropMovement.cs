@@ -163,7 +163,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
                 Seed activeSeed = FindObjectOfType<Seed>();
                 if (activeSeed != null && activeSeed.isSpawning)
                 {
-                    activeSeed.CancelPlace();
+                    activeSeed.FinishSelected();
                 }
             }
             if (gameObject != null && gameObject.activeInHierarchy)

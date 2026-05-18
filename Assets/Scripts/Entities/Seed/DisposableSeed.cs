@@ -204,7 +204,7 @@ public class DisposableSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         isSpawning = true;
     }
 
-    public void CancelPlace()
+    public void FinishSelected()
     {
         isSelected = false;
         isSpawning = false;

@@ -39,13 +39,17 @@ public class Shovel : Prop
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
             BeforePlace plantType = currentFocusPlant.GetComponent<BeforePlace>();
             if (plantType.isBase)
-                GridManager.Instance.RemoveBasePlantGrid(cellPosition);
+                GridManager.Instance.RemoveBasePlantGrid(cellPosition, currentFocusPlant.GetType());
             if (plantType.lilyPad)
                 GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
             if (plantType.stackable)
                 GridManager.Instance.RemoveStackableGrid(cellPosition, currentFocusPlant.GetType());
             if (currentFocusPlant.lilyPad != null)
                 currentFocusPlant.lilyPad.RemoveFromLilyPad();
+            if (currentFocusPlant.beforePlaceScript.baseRequired)
+            {
+                LevelManager.Instance.RemoveOnlyOneUnit(currentFocusPlant.GetType());
+            }
             GameEvents.OnReturnToPool(currentFocusPlant.name, currentFocusPlant.gameObject);
 
             // ªÒ»°—Ùπ‚

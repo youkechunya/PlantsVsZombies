@@ -43,7 +43,7 @@ public class SeedManager : MonoBehaviour
     public GameObject seedBank;
 
     [Header("选卡槽")]
-    public GameObject seedChooser;
+    public GameObject seedChooserBoard;
 
     [Header("空槽")]
     public GameObject blank;
@@ -53,7 +53,15 @@ public class SeedManager : MonoBehaviour
     /// </summary>
     public GameObject defaultSeed;
 
-    public List<Seed> seedList;
+    /// <summary>
+    /// 选卡预制体
+    /// </summary>
+    public GameObject defaultSeedChooser;
+
+    /// <summary>
+    /// 已选列表
+    /// </summary>
+    public List<Seed> selectedSeedList;
 
     /// <summary>
     /// 可选种子数量
@@ -72,22 +80,40 @@ public class SeedManager : MonoBehaviour
     /// <summary>
     /// 可选植物列表
     /// </summary>
-    public List<GameObject> plantList;
+    public List<SeedData> plantList;
+    /// <summary>
+    /// 卡槽
+    /// </summary>
+    public List<SeedChoose> seedChooses = new();
     /// <summary>
     /// 空槽列表
     /// </summary>
     [SerializeField] private List<GameObject> blankList;
 
-    private bool[] unlock;
-
     private void Start()
     {
-        unlock = GlobalManager.Instance.unlockPlant;
-        for (int i = 0; i < unlock.Length; i++)
+        for (int i = 0; i < 54; i++)
         {
-            if (i < plantList.Count)
-                plantList[i].SetActive(unlock[i]);
-            blankList[i].SetActive(!unlock[i]);
+            // 如果当前卡片已解锁
+            if (GlobalManager.Instance.unlockPlant[i])
+            {
+                GameObject seedChooser = Instantiate(defaultSeedChooser, seedChooserBoard.transform);
+                seedChooser.name = plantList[i].name;
+                seedChooser.transform.Find("Background").GetComponent<Image>().sprite = plantList[i].background;
+                seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = plantList[i].icon;
+                seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = plantList[i].cost.ToString();
+                SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
+                seedChooserConfig.titleText = plantList[i].plantName;
+                seedChooserConfig.descriptionText = plantList[i].description;
+                seedChooserConfig.cardID = plantList[i].id;
+                seedChooserConfig.seedData = plantList[i];
+                seedChooses.Add(seedChooserConfig);
+            }
+            else
+            {
+                Instantiate(blank,seedChooserBoard.transform);
+                seedChooses.Add(null);
+            }
         }
 
         GetComponent<Canvas>().worldCamera = Camera.main;
@@ -121,14 +147,9 @@ public class SeedManager : MonoBehaviour
 
     private void GetLastCard()
     {
-        List<Seed> selected = new(seedList);
-        foreach (var originSeed in selected)
-        {
-            CancelSeed(originSeed);
-        }
         foreach (var seed in GlobalManager.Instance.lastSeedChoosed)
         {
-            ChooseSeed(plantList[seed].GetComponent<SeedChoose>());
+            ChooseSeed(seedChooses[seed]);
         }
     }
 
@@ -187,7 +208,7 @@ public class SeedManager : MonoBehaviour
         objSeed.LevelConfig = config;
         objSeed.titleText = seed.seedData.plantName;
 
-        seedList.Add(objSeed);
+        selectedSeedList.Add(objSeed);
         // 获取卡片的 RectTransform
         RectTransform objTransform = obj.GetComponent<RectTransform>();
         // 设置卡片定点
@@ -215,7 +236,7 @@ public class SeedManager : MonoBehaviour
 
     public void CancelSeed(Seed seed)
     {
-        if (seed == null || !seedList.Contains(seed))
+        if (seed == null || !selectedSeedList.Contains(seed))
             return;
 
         StartCoroutine(CancelSeedAnimation(seed));
@@ -232,7 +253,7 @@ public class SeedManager : MonoBehaviour
         if (seedCardName == "" || seedCardName.Trim() == "")
             yield break;
 
-        Transform seedCard = seedChooser.transform.Find(seedCardName);
+        Transform seedCard = seedChooserBoard.transform.Find(seedCardName);
         if (seedCard == null)
             yield break;
 
@@ -244,7 +265,7 @@ public class SeedManager : MonoBehaviour
         returnPos = AnchoredSwitcher(returnPos);
         // 将卡片从卡槽中抽出
         seed.transform.SetParent(transform);
-        seedList.Remove(seed);
+        selectedSeedList.Remove(seed);
         seed.GetComponent<RectTransform>().DOAnchorPos(returnPos, 0.1f);
         // 生成一个空槽
         GameObject blank = Instantiate(this.blank, seedBank.transform);

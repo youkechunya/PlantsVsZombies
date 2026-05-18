@@ -70,8 +70,8 @@ public class VeterancySystem : MonoBehaviour
 
     public void Initialized()
     {
-        Experiment = 0;
-        Rank = 1;
+        experiment = 0;
+        rank = 1;
         veterancySpriteRenderer.sprite = null;
     }
 

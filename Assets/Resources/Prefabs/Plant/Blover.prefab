@@ -52,7 +52,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -211,7 +211,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -295,7 +295,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -379,7 +379,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -499,6 +499,7 @@ MonoBehaviour:
   seed: {fileID: 0}
   disposableSeed: {fileID: 0}
   conveyedbeltSeed: {fileID: 0}
+  parachSeed: {fileID: 0}
   shadow: {fileID: 35772599369712218}
   tip: {fileID: 0}
   cost: 0
@@ -510,6 +511,10 @@ MonoBehaviour:
   lilyPad: 0
   aquatic: 0
   cannotPlaceOnLilyPad: 0
+  stackable: 0
+  isBase: 0
+  baseRequired: 0
+  requireBaseType: 0
   xRange: {x: 0, y: 0}
   yRange: {x: 0, y: 0}
 --- !u!114 &7780508548595495128
@@ -524,6 +529,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f189909c5f3d55840a49412e57dc759c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 0.8
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -531,14 +537,17 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
   spriteList: []
   controllable: 1
+  slowable: 1
   slowed: 0
+  frozenable: 1
   iceTrap: {fileID: 0}
-  iceTrapOffset: {x: -0.4, y: 0, z: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
@@ -558,7 +567,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 0.8
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -573,12 +581,16 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  diving: 0
+  projectileAttackable: 1
+  ironArmor: []
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   beforePlaceScript: {fileID: 0}
   floatObj: {fileID: 0}
   lilyPad: {fileID: 0}
   caltrop: 0
+  movable: 0
 --- !u!114 &3121260515007093199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -746,7 +758,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -905,7 +917,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1148,7 +1160,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1388,6 +1400,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &8350193395469251055
 GameObject:
   m_ObjectHideFlags: 0
@@ -1440,7 +1453,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1524,7 +1537,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

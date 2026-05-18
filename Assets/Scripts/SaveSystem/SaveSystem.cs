@@ -7,7 +7,7 @@ public class SaveSystem : MonoBehaviour
 {
     private readonly string savePath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
-    private const string saveFolder = "YouKeChunYa\\PlantsVsZombies";
+    private static readonly string saveFolder = Path.Combine("YouKeChunYa", "PlantsVsZombies");
 
     private const string saveFileName = "playerData";
 
@@ -20,10 +20,51 @@ public class SaveSystem : MonoBehaviour
         directoryInfo = new DirectoryInfo(Path.Combine(savePath, saveFolder));
     }
 
-    private void OnEnable()
+    private void Start()
+    {
+        LoadData();
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveData();
+    }
+
+    private void OnDestroy()
+    {
+        SaveData();
+    }
+
+    private void SaveData()
+    {
+        if (!directoryInfo.Exists)
+        {
+            directoryInfo.Create();
+        }
+
+        saveData.advantureLevel = AdvantageBoard.AdventureLevel;
+        saveData.bgmVolume = AudioManager.Instance.BGMVolume;
+        saveData.sfxVolume = AudioManager.Instance.SFXVolume;
+        saveData.timeState = PauseManager.Instance.lastState;
+        saveData.unlockPlant = GlobalManager.Instance.unlockPlant;
+        saveData.encounteredZombie = GlobalManager.Instance.encounteredZombie;
+        saveData.unLockWheelBarrow = GlobalManager.Instance.unLockWheelBarrow;
+        saveData.advantureCompleted = GlobalManager.Instance.advantureCompleted;
+        saveData.miniGameCompleted = GlobalManager.Instance.miniGameCompleted;
+        saveData.difficult = DifficultManager.currentDifficult;
+        saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
+
+        string data = JsonUtility.ToJson(saveData, true);
+        File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
+    }
+
+    private void LoadData()
     {
         string info = Path.Combine(directoryInfo.FullName, saveFileName + ".json");
-        if (File.Exists(info))
+        if (!File.Exists(info))
+            return;
+
+        try
         {
             string data = File.ReadAllText(info);
             saveData = JsonUtility.FromJson<SaveData>(data);
@@ -50,6 +91,12 @@ public class SaveSystem : MonoBehaviour
                 {
                     GlobalManager.Instance.unlockPlant[i] = saveData.unlockPlant[i];
                 }
+                // 十六关补丁，如果通过十六关直接解锁睡莲
+                if (GlobalManager.Instance.advantureCompleted[15])
+                    GlobalManager.Instance.unlockPlant[18] = true;
+                // 二十五关补丁，如果通过二十五关直接解锁海蘑菇
+                if (GlobalManager.Instance.advantureCompleted[24])
+                    GlobalManager.Instance.unlockPlant[27] = true;
             }
             if (saveData.encounteredZombie != null)
             {
@@ -74,28 +121,9 @@ public class SaveSystem : MonoBehaviour
             // 加载最后一次选卡记录
             GlobalManager.Instance.lastSeedChoosed = saveData.lastSelectedCards;
         }
-    }
-
-    private void OnDisable()
-    {
-        if (!directoryInfo.Exists)
+        catch(Exception ex)
         {
-            directoryInfo.Create();
+            Debug.LogError($"加载存档失败：{ex}");
         }
-
-        saveData.advantureLevel = AdvantageBoard.AdventureLevel;
-        saveData.bgmVolume = AudioManager.Instance.BGMVolume;
-        saveData.sfxVolume = AudioManager.Instance.SFXVolume;
-        saveData.timeState = PauseManager.Instance.lastState;
-        saveData.unlockPlant = GlobalManager.Instance.unlockPlant;
-        saveData.encounteredZombie = GlobalManager.Instance.encounteredZombie;
-        saveData.unLockWheelBarrow = GlobalManager.Instance.unLockWheelBarrow;
-        saveData.advantureCompleted = GlobalManager.Instance.advantureCompleted;
-        saveData.miniGameCompleted = GlobalManager.Instance.miniGameCompleted;
-        saveData.difficult = DifficultManager.currentDifficult;
-        saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
-
-        string data = JsonUtility.ToJson(saveData, true);
-        File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
     }
 }

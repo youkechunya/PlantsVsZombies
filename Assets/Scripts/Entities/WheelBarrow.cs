@@ -157,11 +157,7 @@ public class WheelBarrow : Prop
             && GridManager.Instance.CheckGridPlaceable(pos);
         else if (currentPlant.beforePlaceScript.stackable)
         {
-            Debug.Log(currentPlant);
-            Debug.Log(currentPlant.GetType());
-            Debug.Log(placementCondition);
             placementCondition = pos => GridManager.Instance.CheckStackableGridPlaceable(pos, currentPlant.GetType());
-            Debug.Log(placementCondition);
         }
         else
             placementCondition = pos => GridManager.Instance.CheckGridPlaceable(pos);
@@ -224,7 +220,7 @@ public class WheelBarrow : Prop
 
         if (beforePlace.isBase)
         {
-            GridManager.Instance.RemoveBasePlantGrid(cellPosition);
+            GridManager.Instance.RemoveBasePlantGrid(cellPosition, currentPlant.GetType());
         }
     }
 

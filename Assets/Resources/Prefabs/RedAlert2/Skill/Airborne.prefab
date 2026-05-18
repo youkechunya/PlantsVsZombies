@@ -72,8 +72,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
+  m_SortingLayerID: -1829208493
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -332957386, guid: ff11fe0e279d4a943b92a707ec61bc36, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -121,6 +121,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   seed: {fileID: 0}
   cost: 0
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 512
   defaultParachSeed: {fileID: 5273220971683004075, guid: 396acc59dbe279e4bb53591cfa89214d, type: 3}
   seedDatas:
   - {fileID: 11400000, guid: ee925a160d31b3a45bed3c576e0391c5, type: 2}

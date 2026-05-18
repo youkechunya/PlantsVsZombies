@@ -176,7 +176,7 @@ public class ParachSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         isSpawning = true;
     }
 
-    public void CancelPlace()
+    public void FinishSelected()
     {
         isSelected = false;
         isSpawning = false;

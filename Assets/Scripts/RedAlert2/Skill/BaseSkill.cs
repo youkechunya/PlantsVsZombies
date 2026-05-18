@@ -4,14 +4,16 @@ using UnityEngine.Rendering;
 
 public class BaseSkill : MonoBehaviour
 {
-    public Seed seed;
-    public int cost;
+    [HideInInspector] public Seed seed;
+    [HideInInspector] public int cost;
 
     private Game gameInput;
 
     protected bool place;
     protected Vector3 mousePos;
     protected Camera mainCamera;
+
+    public LayerMask playerLayer;
 
     protected virtual void Awake()
     {
@@ -74,6 +76,7 @@ public class BaseSkill : MonoBehaviour
         gameInput.GamePlay.Disable();
         LevelManager.Instance.selectedSeed = false;
         SkillAction();
+        seed.FinishSelected();
         SunManager.Instance.Sun -= cost;
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
@@ -83,7 +86,7 @@ public class BaseSkill : MonoBehaviour
 
     }
 
-    private void Cancel()
+    protected virtual void Cancel()
     {
         // 恢复子图像层级
         if (TryGetComponent(out SortingGroup sortingGroup))
@@ -91,7 +94,7 @@ public class BaseSkill : MonoBehaviour
         if (seed != null)
         {
             // 更新种子脚本
-            seed.CancelPlace();
+            seed.FinishSelected();
             seed = null;
         }
 

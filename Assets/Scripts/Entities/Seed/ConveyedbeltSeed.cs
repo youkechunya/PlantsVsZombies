@@ -162,7 +162,7 @@ public class ConveyedbeltSeed : MonoBehaviour, IPointerEnterHandler, IPointerExi
         isSpawning = true;
     }
 
-    public void CancelPlace()
+    public void FinishSelected()
     {
         isSelected = false;
         isSpawning = false;

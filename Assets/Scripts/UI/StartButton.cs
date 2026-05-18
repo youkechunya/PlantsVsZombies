@@ -46,9 +46,9 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public void OnPointerClick(PointerEventData eventData)
     {
         // 将所有选中植物的不可选中遮罩启用
-        for (int i = 0; i < SeedManager.Instance.seedList.Count; i++)
+        for (int i = 0; i < SeedManager.Instance.selectedSeedList.Count; i++)
         {
-            SeedManager.Instance.seedList[i].GetComponent<Seed>().disable.SetActive(true);
+            SeedManager.Instance.selectedSeedList[i].GetComponent<Seed>().disable.SetActive(true);
         }
         StartCoroutine(StartGameIEnumerator());
     }

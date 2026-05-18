@@ -149,7 +149,7 @@ public abstract class BasePlant : BaseCharacter
         {
             if (beforePlaceScript.isBase)
             {
-                GridManager.Instance.RemoveBasePlantGrid(cellPosition);
+                GridManager.Instance.RemoveBasePlantGrid(cellPosition, GetType());
             }
             if (beforePlaceScript.stackable)
             {
@@ -167,6 +167,11 @@ public abstract class BasePlant : BaseCharacter
             return;
         }
 
+        if (beforePlaceScript.baseRequired)
+        {
+            LevelManager.Instance.RemoveOnlyOneUnit(GetType());
+        }
+
         // 重新启用预放置脚本
         beforePlaceScript.enabled = true;
     }
@@ -174,6 +179,10 @@ public abstract class BasePlant : BaseCharacter
     protected override void Dead(GameObject attacker)
     {
         base.Dead(attacker);
+        if (beforePlaceScript.baseRequired)
+        {
+            LevelManager.Instance.RemoveOnlyOneUnit(GetType());
+        }
         DeadEvent(attacker);
         OnPlantDeadOnWheelBarrow?.Invoke();
     }
@@ -194,7 +203,7 @@ public abstract class BasePlant : BaseCharacter
         {
             if (beforePlaceScript.isBase)
             {
-                GridManager.Instance.RemoveBasePlantGrid(cellPosition);
+                GridManager.Instance.RemoveBasePlantGrid(cellPosition, GetType());
             }
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         }

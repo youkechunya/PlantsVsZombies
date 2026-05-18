@@ -17,4 +17,10 @@ public class SeedData : ScriptableObject
     public int cost;
     [Header("Ö²ÎïÀäÈ´Ê±³¤")]
     public float cooldown;
+
+    [Space(10)]
+    [Header("¿¨Æ¬ID")]
+    public int id;
+    [Header("¿¨Æ¬ÃèÊö")]
+    public string description;
 }

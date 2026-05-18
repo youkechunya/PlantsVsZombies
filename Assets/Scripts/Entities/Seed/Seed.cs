@@ -1,4 +1,3 @@
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,6 +8,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("对应植物")]
     public GameObject plant;
+    private BaseCharacter plantConfig;
+    private BeforePlace plantBeforePlace;
     [Header("价格")]
     public int cost;
 
@@ -16,7 +17,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private bool isSelected;
     public bool isSpawning;
     private bool isCoolingDown;
-    private Coroutine coolingDownCoroutine;
     public Image coolDownImage;
     public float cooldown;
     /// <summary>
@@ -88,6 +88,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         gameInput = new Game();
         gameInput.Enable();
         gameInput.GamePlay.SelectingSeed.performed += Selected;
+        plantConfig = plant.GetComponent<BasePlant>();
+        plantBeforePlace = plant.GetComponent<BeforePlace>();
         cooldown *= LevelManager.Instance.levelConfig.cooldownMagnification;
     }
 
@@ -97,15 +99,30 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             return;
 
         // 植物不可点击的遮罩
-        disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected);
-    }
+        disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown);
 
-    private void OnDisable()
-    {
-        if (coolingDownCoroutine != null)
+        if (plantBeforePlace != null && plantBeforePlace.baseRequired && LevelManager.Instance.ExistOnlyOneUnit(plantConfig.GetType()))
         {
-            StopCoroutine(coolingDownCoroutine);
+            currentCooldown = cooldown;
+            coolDownImage.fillAmount = currentCooldown / cooldown;
+            cooldownRemain.text = $"{(int)((1 - currentCooldown / cooldown) * 100)}%";
+            cooldownRemain.gameObject.SetActive(true);
+            return;
         }
+
+        if (currentCooldown > 0)
+        {
+            currentCooldown -= Time.deltaTime;
+            // 更新冷却图片
+            coolDownImage.fillAmount = currentCooldown / cooldown;
+            cooldownRemain.text = $"{(int)((1 - currentCooldown / cooldown) * 100)}%";
+            return;
+        }
+
+        cooldownRemain.gameObject.SetActive(false);
+        currentCooldown = 0;
+        coolDownImage.fillAmount = 0;
+        isCoolingDown = false;
     }
 
     public void Selected(InputAction.CallbackContext ctx)
@@ -167,6 +184,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             }
 
             isSelected = true;
+            beforePlace.directPlace = false;
             beforePlace.NeedTipObj = true;
             beforePlace.seed = this;
             beforePlace.cost = cost;
@@ -179,7 +197,10 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         }
     }
 
-    public void CancelPlace()
+    /// <summary>
+    /// 不选中
+    /// </summary>
+    public void FinishSelected()
     {
         isSelected = false;
         isSpawning = false;
@@ -191,30 +212,9 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         if (isCoolingDown)
             return;
 
-        StartCoroutine(Cooling());
-    }
-
-    IEnumerator Cooling()
-    {
         isCoolingDown = true;
-        isSelected = true;
         currentCooldown = cooldown;
         cooldownRemain.gameObject.SetActive(true);
-
-        while (currentCooldown > 0)
-        {
-            currentCooldown -= Time.deltaTime;
-            // 更新冷却图片
-            coolDownImage.fillAmount = currentCooldown / cooldown;
-            cooldownRemain.text = $"{(int)((1 - currentCooldown / cooldown) * 100)}%";
-            yield return null;
-        }
-        cooldownRemain.gameObject.SetActive(false);
-        currentCooldown = 0;
-        coolDownImage.fillAmount = 0;
-        isCoolingDown = false;
-        isSelected = false;
-        coolingDownCoroutine = null;
     }
 
     public void OnPointerEnter(PointerEventData eventData)

@@ -46,7 +46,7 @@ public class GridManager : MonoBehaviour
                     stackableGridInfo = new Dictionary<Type, BasePlant>[9, 5];
                     InitializedStackableGrid(9, 5);
                     basePlantGridInfo = new Dictionary<Type, GameObject>[9, 5];
-                    InitializedBasePlabtGrid(9, 5);
+                    InitializedBasePlantGrid(9, 5);
                     hasPool = false;
                     InitializedPool(9, 5);
                     break;
@@ -63,7 +63,7 @@ public class GridManager : MonoBehaviour
                     stackableGridInfo = new Dictionary<Type, BasePlant>[9, 6];
                     InitializedStackableGrid(9, 6);
                     basePlantGridInfo = new Dictionary<Type, GameObject>[9, 6];
-                    InitializedBasePlabtGrid(9, 6);
+                    InitializedBasePlantGrid(9, 6);
                     hasPool = true;
                     InitializedPool(9, 6);
                     break;
@@ -239,7 +239,7 @@ public class GridManager : MonoBehaviour
 
         poolGridInfo[x, y] = status;
         if (status == 0) RemoveLilyPadGrid(position);
-     }
+    }
 
     /// <summary>
     /// 查看该水格子是否存在睡莲 
@@ -543,9 +543,14 @@ public class GridManager : MonoBehaviour
     /// 移除底座网格信息
     /// </summary>
     /// <param name="position"></param>
-    public void RemoveBasePlantGrid(Vector3Int position)
+    public void RemoveBasePlantGrid(Vector3Int position, Type plantType)
     {
-        basePlantGridInfo[position.x + 6, position.y + 3].Clear();
+        if (plantType == null) return;
+        if (!CheckLegalGrid(position)) return;
+
+        var dict = basePlantGridInfo[position.x + 6, position.y + 3];
+        if (dict.ContainsKey(plantType))
+            dict.Remove(plantType);
     }
 
     /// <summary>
@@ -585,7 +590,7 @@ public class GridManager : MonoBehaviour
         return result;
     }
 
-    private void InitializedBasePlabtGrid(int width, int height)
+    private void InitializedBasePlantGrid(int width, int height)
     {
         for (int i = 0; i < width; i++)
         {
@@ -627,12 +632,10 @@ public class GridManager : MonoBehaviour
         }
     }
 
-#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         if (!Application.isPlaying) return;
-        if (plantGridInfo == null) return;
-        if (grid == null) return;
+        if (plantGridInfo == null || grid == null) return;
 
         int cols = plantGridInfo.GetLength(0);
         int rows = plantGridInfo.GetLength(1);
@@ -641,47 +644,73 @@ public class GridManager : MonoBehaviour
         {
             for (int y = 0; y < rows; y++)
             {
-                Vector3Int worldPos = new Vector3Int(x - 6, y - 3, 0);
+                Vector3Int worldPos = new(x - 6, y - 3, 0);
                 Vector3 center = grid.GetCellCenterWorld(worldPos);
 
-                int poolType = poolGridInfo[x, y];
+                bool isPool = poolGridInfo != null && poolGridInfo[x, y] != 2;
                 bool hasPlant = plantGridInfo[x, y];
-                bool hasTombstone = tombstoneGridInfo[x, y] != null;
-                bool hasLilyPad = poolType == 1;
-                bool hasIce = iceGridInfo != null && iceGridInfo[x, y]; // 添加冰道检查
+                bool hasTombstone = tombstoneGridInfo != null && tombstoneGridInfo[x, y] != null;
+                bool hasIce = iceGridInfo != null && iceGridInfo[x, y];
+                int stackableCount = stackableGridInfo?[x, y]?.Count ?? 0;
+                int basePlantCount = basePlantGridInfo?[x, y]?.Count ?? 0;
 
-                // 优先显示冰道
+                // 判断是否可种植
+                bool canPlant = false;
+                if (!hasPlant && !hasTombstone && !hasIce)
+                {
+                    if (isPool)
+                        canPlant = (poolGridInfo[x, y] == 1);
+                    else
+                        canPlant = true;
+                }
+
+                // 设置边框颜色
                 if (hasIce)
                 {
-                    Gizmos.color = Color.cyan;
-                    Gizmos.DrawCube(center, Vector3.one * 0.7f);
-                    Gizmos.color = Color.white;
-                    Gizmos.DrawWireCube(center, Vector3.one * 0.8f);
-                    UnityEditor.Handles.Label(center, "ice");
-                    continue;
+                    Gizmos.color = Color.blue;
+                }
+                else if (hasTombstone)
+                {
+                    Gizmos.color = new Color(0.55f, 0.27f, 0.07f); // 棕色
+                }
+                else if (isPool)
+                {
+                    Gizmos.color = new Color(0.53f, 0.81f, 0.98f); // 天蓝色
+                }
+                else if (canPlant)
+                {
+                    Gizmos.color = Color.green;
+                }
+                else
+                {
+                    Gizmos.color = Color.red;
                 }
 
-                // 原有逻辑...
-                if (poolType == 2)  // 陆地
+                // 绘制边框
+                Gizmos.DrawWireCube(center, Vector3.one * 0.9f);
+
+                // 显示叠种数（左下角）
+                if (stackableCount > 0)
                 {
-                    if (hasPlant)
-                        Gizmos.color = Color.red;
-                    else if (hasTombstone)
-                        Gizmos.color = new Color(0.5f, 0.25f, 0f);
-                    else
-                        Gizmos.color = Color.green;
-                }
-                else  // 水池
-                {
-                    if (hasLilyPad)
-                        Gizmos.color = Color.green;
-                    else
-                        Gizmos.color = Color.blue;
+                    GUIStyle style = new GUIStyle();
+                    style.normal.textColor = Color.white;
+                    style.fontSize = 10;
+                    style.fontStyle = FontStyle.Bold;
+                    Vector3 labelPos = center + new Vector3(-0.4f, -0.4f, 0);
+                    UnityEditor.Handles.Label(labelPos, stackableCount.ToString(), style);
                 }
 
-                Gizmos.DrawWireCube(center, Vector3.one * 0.8f);
+                // 显示底座植物数量（右下角）
+                if (basePlantCount > 0)
+                {
+                    GUIStyle style = new GUIStyle();
+                    style.normal.textColor = Color.yellow;
+                    style.fontSize = 10;
+                    style.fontStyle = FontStyle.Bold;
+                    Vector3 labelPos = center + new Vector3(0.4f, -0.4f, 0);
+                    UnityEditor.Handles.Label(labelPos, basePlantCount.ToString(), style);
+                }
             }
         }
     }
-#endif
 }
