@@ -52,14 +52,7 @@ public class Shovel : Prop
             }
             GameEvents.OnReturnToPool(currentFocusPlant.name, currentFocusPlant.gameObject);
 
-            // 获取阳光
-            GameObject sun = ObjectPool.Instance.GetFromPool(this.sun.name);
-            sun.transform.position = transform.position;
-            // 随机偏移
-            float xOffset = Random.Range(-0.75f, 0.75f);
-            sun.GetComponent<Sun>().SunValue = currentFocusPlant.GetComponent<BasePlant>().cost / 2;
-            sun.GetComponent<Sun>().StartSpawn(transform.position, new Vector2(transform.position.x + xOffset, transform.position.y));
-
+            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, currentFocusPlant.GetComponent<BasePlant>().cost / 2);
             propMovement.Cancel();
 
             focus = false;

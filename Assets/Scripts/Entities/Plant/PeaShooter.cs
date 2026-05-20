@@ -93,6 +93,7 @@ public class PeaShooter : BasePlant
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
+            projectile.radiance = Radiance;
             projectile.antiAir = false;
             projectile.Row = row;
             projectile.needChangeRow = false;

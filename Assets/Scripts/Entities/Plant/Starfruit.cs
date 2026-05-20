@@ -25,6 +25,7 @@ public class Starfruit : PeaShooter
                     int randomType = Random.Range(0, 7);
                     projectile.StarType = (StarType)randomType;
                 }
+                projectile.radiance = Radiance;
                 projectile.antiAir = false;
                 projectile.Row = 10;
                 projectile.needChangeRow = false;

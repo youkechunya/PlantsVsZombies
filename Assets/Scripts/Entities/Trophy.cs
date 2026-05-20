@@ -43,21 +43,4 @@ public class Trophy : MonoBehaviour
         CameraEvents.OnResetCameraPosition?.Invoke();
         GameEvents.OnReturnToMenu?.Invoke();
     }
-
-    public void StartSpawn(Vector3 summonPosition, Vector3 targetPosition)
-    {
-        transform.position = summonPosition;
-
-        // 计算抛物线中点（上方偏移）
-        Vector3 midPoint = (summonPosition + targetPosition) / 2;
-        float yOffset = UnityEngine.Random.Range(0.2f, 0.5f);
-        midPoint.y += yOffset;
-
-        // 创建曲线路径
-        Vector3[] path = new Vector3[] { summonPosition, midPoint, targetPosition };
-
-        // 抛物线飞出
-        transform.DOPath(path, 0.75f, PathType.CatmullRom)
-            .SetEase(Ease.OutQuad);
-    }
 }

@@ -6,7 +6,7 @@ public class FireSun : SpecialSun
     [SerializeField] private GameObject firePea;
     [SerializeField] private Vector2 xRange = new(-6f, 2f);
     [SerializeField] private Vector2 rotationRange = new(-60f, -30f);
-    private float spawnInterval = 0.2f;
+    private readonly float spawnInterval = 0.2f;
 
     protected override void OnEnable()
     {
@@ -17,7 +17,6 @@ public class FireSun : SpecialSun
     protected override IEnumerator Effect()
     {
         float timer = 0;
-
         while (timer < effectTime)
         {
             // Éú³É»ðÑæÍã¶¹
@@ -30,7 +29,7 @@ public class FireSun : SpecialSun
             if (firePeaObj != null)
             {
                 firePeaObj.transform.SetPositionAndRotation(
-                    new Vector3(ranX, 5f),
+                    new Vector3(ranX, 4f),
                     Quaternion.Euler(0, 0, ranRotate)
                 );
             }

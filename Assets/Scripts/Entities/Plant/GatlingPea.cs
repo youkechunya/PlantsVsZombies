@@ -37,6 +37,7 @@ public class GatlingPea : PeaShooter
                 BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
                 if (projectile != null)
                 {
+                    projectile.radiance = Radiance;
                     projectile.antiAir = false;
                     projectile.Row = 10;
                     projectile.needChangeRow = false;

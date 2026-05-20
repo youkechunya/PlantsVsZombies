@@ -533,6 +533,22 @@ public class BaseCharacter : MonoBehaviour
     }
     #endregion
 
+    #region 光辉相关
+    [SerializeField] protected bool radiance;
+    /// <summary>
+    /// 光辉效果
+    /// </summary>
+    public bool Radiance
+    {
+        get { return radiance; }
+        set
+        {
+            radiance = value;
+            UpdateBuffStatus();
+        }
+    }
+    #endregion
+
     #region 视觉效果
     [Header("视觉效果")]
     [SerializeField] private float flashBrightness = 3f;
@@ -543,6 +559,7 @@ public class BaseCharacter : MonoBehaviour
     private Color slowedAndPoisoningColor = new(0f, 1f, 0.87f, 1f);
     private Color bewitchedColor = new(1, 0.35f, 1, 1);
     private Color fearColor = new(0.5f, 0.5f, 0.5f, 1);
+    private Color radianceColor = Color.yellow;
     #endregion
 
     #region 等级
@@ -628,6 +645,7 @@ public class BaseCharacter : MonoBehaviour
     public void UpdateBuffStatus()
     {
         if (animator == null) return;
+        if (pause) return;
         if (frozen) return;
 
         if (bewitched)
@@ -657,6 +675,8 @@ public class BaseCharacter : MonoBehaviour
                 UpdateColor(Color.white);
             }
         }
+        if (radiance)
+            UpdateColor(radianceColor);
         if (fear)
             UpdateColor(fearColor);
         currentSpeed = animator.speed;

@@ -221,6 +221,7 @@ public class PotatoMine : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
+        boomConfig.radiance = radiation;
         boomConfig.isCharred = false;
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;

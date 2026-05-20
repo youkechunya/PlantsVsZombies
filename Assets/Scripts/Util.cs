@@ -1,5 +1,5 @@
+using DG.Tweening;
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -47,5 +47,41 @@ public static class Util
             BasePlantType.CornPult => null,
             _ => null,
         };
+    }
+
+    /// <summary>
+    /// 抛物线运动
+    /// </summary>
+    /// <param name="transform"></param>
+    /// <param name="plantPosition"></param>
+    /// <param name="targetPosition"></param>
+    public static void StartSpawn(Transform transform, Vector3 plantPosition, Vector3 targetPosition)
+    {
+        transform.position = plantPosition;
+
+        // 计算抛物线中点（上方偏移）
+        Vector3 midPoint = (plantPosition + targetPosition) / 2;
+        float yOffset = UnityEngine.Random.Range(0.2f, 0.5f);
+        midPoint.y += yOffset;
+
+        // 创建曲线路径
+        Vector3[] path = new Vector3[] { plantPosition, midPoint, targetPosition };
+
+        // 抛物线飞出
+        transform.DOPath(path, 0.75f, PathType.CatmullRom)
+            .SetEase(Ease.OutQuad);
+    }
+
+    public static GameObject SpawnSun(GameObject sun, Vector3 spawnPoint, int sunValue)
+    {
+        // 获取阳光
+        GameObject sunObj = ObjectPool.Instance.GetFromPool(sun.name);
+        sunObj.transform.position = spawnPoint;
+        // 随机偏移
+        float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
+        if (sunObj.TryGetComponent(out Sun sunScript))
+            sunScript.SunValue = sunValue;
+        StartSpawn(sunObj.transform, spawnPoint, new Vector2(spawnPoint.x + xOffset, spawnPoint.y));
+        return sunObj;
     }
 }

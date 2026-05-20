@@ -10,6 +10,7 @@ public class StartMenu : MonoBehaviour
     [SerializeField] private GameObject startMenu;
     [SerializeField] private GameObject advantageBoard;
     [SerializeField] private GameObject miniGameBoard;
+    [SerializeField] private GameObject challengeBoard;
 
     [SerializeField] private GameObject extraSetting;
     private GameObject almanacBoard;
@@ -52,11 +53,6 @@ public class StartMenu : MonoBehaviour
         woodSign3.DOAnchorPos(new Vector2(-96.8f, -83.7f), 1f);
     }
 
-    public void SelectedGame()
-    {
-        StartCoroutine(OpenBoard(advantageBoard));
-    }
-
     private IEnumerator OpenBoard(GameObject board, bool hideMenu = true)
     {
         board.SetActive(true);
@@ -65,7 +61,11 @@ public class StartMenu : MonoBehaviour
             startMenu.SetActive(false);
     }
 
+    public void SelectedGame() => StartCoroutine(OpenBoard(advantageBoard));
+
     public void MiniGame() => StartCoroutine(OpenBoard(miniGameBoard));
+
+    public void Challenge() => StartCoroutine(OpenBoard(challengeBoard));
 
     public void OpenAlmanac() => StartCoroutine(OpenBoard(almanacBoard,false));
 

@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     public RectTransform conveyorBelt;
-    public RectTransform selectedBoard;
+    public RectTransform seedChooseBoard;
 
     public GameObject startLight;
 
@@ -58,12 +58,11 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         SeedManager.Instance.StoreSelectedCardList();
         // 记录游戏状态
         LevelManager.Instance.IsStart = true;
-        selectedBoard.DOAnchorPos(new Vector2(-304, -1130), 0.3f);
+        seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f);
         yield return new WaitForSeconds(0.5f);
         // 移动相机
         CameraEvents.OnReturnToOriginPosition?.Invoke();
         yield return new WaitForSeconds(1.5f);
-
         // 生成小推车
         SpawnCleaner();
 

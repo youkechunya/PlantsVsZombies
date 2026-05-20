@@ -67,6 +67,8 @@ public class FumeShroom : PeaShooter
                 zombie.OnDebuffGetter = null;
             }
             zombie.TakeDamage(gameObject, damage, transform.position, false, true);
+            if (Radiance)
+                Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
         }
 
         // ≤•∑≈…˘“Ù

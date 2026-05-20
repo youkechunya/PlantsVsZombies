@@ -59,24 +59,20 @@ public class StarProjectile : BaseProjectile
         {
             case StarType.Normal:
                 beHitObject.TakeDamage(shooter, damage, transform.position);
-                HitSpecialEffect();
                 break;
             case StarType.Snow:
                 beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
                 beHitObject.OnDebuffGetter?.Invoke(true);
                 beHitObject.TakeDamage(shooter, damage, transform.position);
-                HitSpecialEffect();
                 break;
             case StarType.Fire:
                 beHitObject.Slowed = false;
                 beHitObject.TakeDamage(shooter, damage * 2, transform.position);
-                HitSpecialEffect();
                 break;
             case StarType.Poison:
                 beHitObject.OnDebuffGetter += beHitObject.TryPoisoning;
                 beHitObject.OnDebuffGetter?.Invoke(true);
                 beHitObject.TakeDamage(shooter, damage, transform.position);
-                HitSpecialEffect();
                 break;
             case StarType.PinkFire:
                 if (attackList.Contains(beHitObject))
@@ -102,14 +98,15 @@ public class StarProjectile : BaseProjectile
             case StarType.Fragile:
                 beHitObject.TakeDamage(shooter, damage, transform.position);
                 beHitObject.Fragile = true;
-                HitSpecialEffect();
                 break;
             case StarType.Fear:
                 beHitObject.fearDuration = 6.0f;
                 beHitObject.Fear = true;
                 beHitObject.TakeDamage(shooter, damage, transform.position);
-                HitSpecialEffect();
                 break;
         }
+        HitSpecialEffect();
+        if (starType != StarType.PinkFire)
+            GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 }

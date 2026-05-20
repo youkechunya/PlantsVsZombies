@@ -39,8 +39,8 @@ public class SplitPea : PeaShooter
 
     protected override void UpdateIdle()
     {
-        bool left = DetectedRay(transform.position, false, -transform.right);
-        bool right = DetectedRay(transform.position, false, transform.right);
+        bool left = DetectedRay(transform.position + new Vector3(0, -0.1f), false, -transform.right);
+        bool right = DetectedRay(transform.position + new Vector3(0, -0.1f), false, transform.right);
 
         animator.SetBool("Left", left);
         animator.SetBool("Right", right);
@@ -68,6 +68,7 @@ public class SplitPea : PeaShooter
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
+            projectile.radiance = Radiance;
             projectile.antiAir = false;
             projectile.Row = row;
             projectile.needChangeRow = false;

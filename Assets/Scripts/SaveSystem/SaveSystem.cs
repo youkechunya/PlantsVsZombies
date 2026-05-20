@@ -42,17 +42,17 @@ public class SaveSystem : MonoBehaviour
             directoryInfo.Create();
         }
 
-        saveData.advantureLevel = AdvantageBoard.AdventureLevel;
         saveData.bgmVolume = AudioManager.Instance.BGMVolume;
         saveData.sfxVolume = AudioManager.Instance.SFXVolume;
         saveData.timeState = PauseManager.Instance.lastState;
         saveData.unlockPlant = GlobalManager.Instance.unlockPlant;
         saveData.encounteredZombie = GlobalManager.Instance.encounteredZombie;
+        saveData.unlockAdvantageLevel = GlobalManager.Instance.unlockAdvantageLevel;
         saveData.unLockWheelBarrow = GlobalManager.Instance.unLockWheelBarrow;
         saveData.advantureCompleted = GlobalManager.Instance.advantureCompleted;
         saveData.miniGameCompleted = GlobalManager.Instance.miniGameCompleted;
-        saveData.difficult = DifficultManager.currentDifficult;
         saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
+        saveData.difficult = DifficultManager.currentDifficult;
 
         string data = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
@@ -106,8 +106,14 @@ public class SaveSystem : MonoBehaviour
                     GlobalManager.Instance.encounteredZombie[i] = saveData.encounteredZombie[i];
                 }
             }
-            // 加载当前最后冒险关卡进度
-            AdvantageBoard.AdventureLevel = saveData.advantureLevel;
+            // 加载冒险关卡解锁进度
+            foreach(var completed in GlobalManager.Instance.advantureCompleted)
+            {
+                if (completed)
+                {
+                    GlobalManager.Instance.unlockAdvantageLevel++;
+                }
+            }
             // 加载音乐音量
             AudioManager.Instance.BGMVolume = saveData.bgmVolume;
             // 加载音效音量

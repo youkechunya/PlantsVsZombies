@@ -251,6 +251,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6535074393233f64d8ba6520ddc7a32a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  zombieLayer:
+    serializedVersion: 2
+    m_Bits: 256
   firePea: {fileID: 3472207003960239339, guid: 3bd91a724db624e4e9d592a2f793a82f, type: 3}
   xRange: {x: -6, y: 2}
   rotationRange: {x: -60, y: -30}

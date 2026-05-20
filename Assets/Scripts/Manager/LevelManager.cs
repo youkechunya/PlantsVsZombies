@@ -352,41 +352,34 @@ public class LevelManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            AudioManager.Instance.sfxPool.PlaySFX("ucheer");
-            spawnTrophy = true;
-            GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
-            trophy.transform.position = new Vector3(0, 0);
-            // 随机偏移
-            float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-            Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-            trophy.GetComponent<Trophy>().StartSpawn(trophy.transform.position, targetPosition);
-            trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
-        }
+        //if (Input.GetKeyDown(KeyCode.H))
+        //{
+        //    AudioManager.Instance.sfxPool.PlaySFX("ucheer");
+        //    spawnTrophy = true;
+        //    GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
+        //    trophy.transform.position = new Vector3(0, 0);
+        //    // 随机偏移
+        //    float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
+        //    Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
+        //    Util.StartSpawn(trophy.transform, trophy.transform.position, targetPosition);
+        //    trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
+        //}
 
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            Vector3Int position;
-            do
-            {
-                int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
-                int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
-                position = new(randomX, randomY);
-            } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
-            GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
-            crate.GetComponent<Crate>().CellPosition = position;
-            crate.GetComponent<Crate>().row = totalRow - position.y - 4;
-            crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
-            GridManager.Instance.UpdateCrateGrid(position, 0);
-        }
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            foreach(var item in onlyOneUnit)
-            {
-                Debug.Log(item);
-            }
-        }
+        //if (Input.GetKeyDown(KeyCode.L))
+        //{
+        //    Vector3Int position;
+        //    do
+        //    {
+        //        int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
+        //        int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
+        //        position = new(randomX, randomY);
+        //    } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
+        //    GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
+        //    crate.GetComponent<Crate>().CellPosition = position;
+        //    crate.GetComponent<Crate>().row = totalRow - position.y - 4;
+        //    crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
+        //    GridManager.Instance.UpdateCrateGrid(position, 0);
+        //}
     }
 
     private void OnDestroy()
@@ -451,10 +444,7 @@ public class LevelManager : MonoBehaviour
         if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
         {
             seedChooser.transform.position = new(transform.position.x, 9999);
-            foreach (var id in levelConfig.originSeedID)
-            {
-                SeedManager.Instance.ChooseOriginSeed(SeedManager.Instance.seedChooses[id]);
-            }
+            SeedManager.Instance.ChooseOriginSeed(levelConfig.originSeedID);
         }
         // 注意！！！这里一定要重置时间！！！
         Time.timeScale = PauseManager.Instance.GameSpeed;
@@ -518,7 +508,7 @@ public class LevelManager : MonoBehaviour
                 targetPosition.x = 4.5f;
             if (targetPosition.y < -2.7f)
                 targetPosition.y = -2.7f;
-            trophy.GetComponent<Trophy>().StartSpawn(trophy.transform.position, targetPosition);
+            Util.StartSpawn(trophy.transform, trophy.transform.position, targetPosition);
             trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
         }
         obj.GetComponent<BaseZombie>().LastZombieDieEvent -= WhenZombieDieInLastWave;
@@ -545,14 +535,14 @@ public class LevelManager : MonoBehaviour
         {
             // 设置通关信息
             GlobalManager.Instance.advantureCompleted[levelConfig.levelID - 1] = true;
-            // 如果通过的关卡等于当前关卡数，说明要解锁下一关了
-            if (AdvantageBoard.AdventureLevel == levelConfig.levelID)
+            // 如果下一关未解锁
+            if (levelConfig.levelID == GlobalManager.Instance.unlockAdvantageLevel - 1)
             {
-                // 第三关结束获得手推车
-                if (AdvantageBoard.AdventureLevel == 3)
-                    GlobalManager.Instance.unLockWheelBarrow = true;
-                AdvantageBoard.AdventureLevel++;
+                GlobalManager.Instance.unlockAdvantageLevel++;
             }
+            // 第三关结束获得手推车
+            if (levelConfig.levelID == 3)
+                GlobalManager.Instance.unLockWheelBarrow = true;
         }
         // 如果是迷你游戏
         else if (levelConfig.type == LevelType.MiniGame)

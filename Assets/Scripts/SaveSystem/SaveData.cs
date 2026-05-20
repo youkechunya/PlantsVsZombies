@@ -2,7 +2,6 @@ using System.Collections.Generic;
 
 public class SaveData
 {
-    public int advantureLevel = 1;
     public bool[] advantureCompleted;
     public bool[] miniGameCompleted;
 
@@ -15,6 +14,7 @@ public class SaveData
 
     public int difficult = 1;
 
+    public int unlockAdvantageLevel = 1;
     public bool unLockWheelBarrow;
 
     public List<int> lastSelectedCards;

@@ -111,7 +111,7 @@ public class SeedManager : MonoBehaviour
             }
             else
             {
-                Instantiate(blank,seedChooserBoard.transform);
+                Instantiate(blank, seedChooserBoard.transform);
                 seedChooses.Add(null);
             }
         }
@@ -234,6 +234,39 @@ public class SeedManager : MonoBehaviour
         selectedCards.Add(seed.cardID);
     }
 
+    private void ChooseOriginSeed(SeedData seedData)
+    {
+        int position = currentSize++;
+        GameObject obj = Instantiate(defaultSeed, seedBank.transform);
+        obj.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
+        obj.transform.Find("Background").GetComponent<Image>().color = seedData.color;
+        obj.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
+        obj.transform.Find("Cost").GetComponent<TMP_Text>().text = seedData.cost.ToString();
+        Seed objSeed = obj.GetComponent<Seed>();
+        objSeed.plant = seedData.plant;
+        objSeed.cost = seedData.cost;
+        objSeed.disable = obj.transform.Find("Disable").gameObject;
+        objSeed.disable.SetActive(false);
+        objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
+        objSeed.cooldown = seedData.cooldown;
+        if (!objSeed.plant.TryGetComponent(out BaseSkill _))
+            objSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        else
+            objSeed.SkillName = seedData.plant.name.Replace("(Clone)", "");
+        objSeed.originRank = config.originPlantRank;
+        objSeed.LevelConfig = config;
+        objSeed.titleText = seedData.plantName;
+        // 获取卡片的 RectTransform
+        RectTransform objTransform = obj.GetComponent<RectTransform>();
+        // 设置卡片定点
+        objTransform.anchorMin = new Vector3(0, 1);
+        objTransform.anchorMax = new Vector3(0, 1);
+        // 将下一张卡片的位置后移
+        currentChoosePos.x += seedOffset;
+        Destroy(seedBank.transform.GetChild(bankSize - 1).gameObject);
+        obj.transform.SetSiblingIndex(position);
+    }
+
     public void CancelSeed(Seed seed)
     {
         if (seed == null || !selectedSeedList.Contains(seed))
@@ -299,5 +332,13 @@ public class SeedManager : MonoBehaviour
     public void StoreSelectedCardList()
     {
         GlobalManager.Instance.lastSeedChoosed = selectedCards;
+    }
+
+    public void ChooseOriginSeed(int[] originList)
+    {
+        foreach (var id in originList)
+        {
+            ChooseOriginSeed(plantList[id]);
+        }
     }
 }

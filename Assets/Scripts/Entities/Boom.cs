@@ -15,6 +15,7 @@ public class Boom : MonoBehaviour
     public bool isJalapeno = false;
     public int damage = 1800;
     public int row;
+    public bool radiance;
     private float boomRadius;
     /// <summary>
     /// 伤害范围（请在最后修改这个值）
@@ -40,6 +41,8 @@ public class Boom : MonoBehaviour
                     zombie.charred = isCharred;
                     if (zombie.spawner != null)
                         zombie.spawner.currentWaveHP -= damage;
+                    if (radiance)
+                        Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
                     zombie.TakeDamage(gameObject, damage, transform.position, isCharred);
                 }
                 else if (collider.TryGetComponent<BasePlant>(out var plant))
@@ -48,6 +51,9 @@ public class Boom : MonoBehaviour
                         plant.InstantDead();
                     else
                         plant.TakeDamage(gameObject, damage, transform.position, isCharred);
+
+                    if (radiance)
+                        Util.SpawnSun(ObjectManager.Instance.sun, plant.transform.position, 5);
                 }
             }
             StartCoroutine(ReturnToPool());

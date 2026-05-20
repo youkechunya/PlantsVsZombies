@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class CherryBomb : CharredPlant
 {
-
     /// <summary>
     /// 附属物（爆炸后产物）
     /// </summary>

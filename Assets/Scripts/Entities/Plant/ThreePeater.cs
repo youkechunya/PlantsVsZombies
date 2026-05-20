@@ -140,7 +140,7 @@ public class ThreePeater : PeaShooter
                     projectile.needChangeRow = true;
                     break;
             }
-
+            projectile.radiance = Radiance;
             projectile.Shooter = gameObject;
         }
         // ≤•∑≈…˘“Ù

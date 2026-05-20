@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BaseProjectile : MonoBehaviour
@@ -68,6 +69,11 @@ public class BaseProjectile : MonoBehaviour
 
     public bool unchangeable;
 
+    /// <summary>
+    /// 光辉效果
+    /// </summary>
+    public bool radiance;
+
     protected virtual void Awake()
     {
         rb = GetComponentInParent<Rigidbody2D>();
@@ -81,7 +87,7 @@ public class BaseProjectile : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (transform.position.x > 6f || transform.position.x < -6f || transform.position.y > 4f || transform.position.y < -4f)
+        if (transform.position.x > 6f || transform.position.x < -6f || transform.position.y > 4.5f || transform.position.y < -4f)
             GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
 
         RaycastHit2D hit = DetectedEnemy(detectedRange, enemyMask);
@@ -97,7 +103,6 @@ public class BaseProjectile : MonoBehaviour
         }
         else if (hit.collider.TryGetComponent(out Bobsled bobsled))
         {
-            Debug.Log("雪橇车");
             if (row == bobsled.row)
             {
                 HitEvent(bobsled);
@@ -176,12 +181,14 @@ public class BaseProjectile : MonoBehaviour
     {
         beHitObject.TakeDamage(shooter, damage, transform.position);
         HitSpecialEffect();
+        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 
     protected virtual void HitEvent(Bobsled bobsled)
     {
         bobsled.TakeDamage(damage);
         HitSpecialEffect();
+        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 
     /// <summary>
@@ -189,6 +196,10 @@ public class BaseProjectile : MonoBehaviour
     /// </summary>
     protected void HitSpecialEffect()
     {
+        if (radiance)
+        {
+            Util.SpawnSun(ObjectManager.Instance.sun,transform.position, 5);
+        }
         if (hitParticle != null)
         {
             GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
@@ -203,6 +214,5 @@ public class BaseProjectile : MonoBehaviour
         }
         int randomSound = UnityEngine.Random.Range(0, soundClips.Length);
         AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
-        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 }

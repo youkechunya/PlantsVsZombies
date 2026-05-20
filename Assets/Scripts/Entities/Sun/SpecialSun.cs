@@ -31,7 +31,7 @@ public class SpecialSun : MonoBehaviour
     }
 
     float rotation = 0;
-    [SerializeField] private LayerMask zombieLayer;
+    public LayerMask enemyLayer;
 
     protected virtual void OnEnable()
     {

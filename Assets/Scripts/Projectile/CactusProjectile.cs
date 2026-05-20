@@ -20,20 +20,7 @@ public class CactusProjectile : BaseProjectile
             return;
 
         attackList.Add(beHitObject);
-        if (hitParticle != null)
-        {
-            GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
-            if (hitParticle != null)
-                hitParticle.transform.position = transform.position;
-            else
-            {
-                hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
-                hitParticle.transform.position = transform.position;
-            }
-            hitParticle.transform.localScale = Vector3.one * hitParticleScale;
-        }
-        int randomSound = Random.Range(0, soundClips.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
+        HitSpecialEffect();
         beHitObject.TakeDamage(shooter, damage, transform.position);
         attackCount++;
         if (attackCount < attackableCount)
