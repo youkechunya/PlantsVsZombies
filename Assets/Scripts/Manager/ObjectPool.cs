@@ -27,6 +27,11 @@ public class ObjectPool : MonoBehaviour
     private readonly List<GameObject> activeObject = new();
 
     /// <summary>
+    /// 预制体缓存
+    /// </summary>
+    private readonly Dictionary<string, GameObject> prefabCache = new();
+
+    /// <summary>
     /// 从对象池里获取指定 key 对象
     /// </summary>
     /// <param name="key"></param>
@@ -60,7 +65,6 @@ public class ObjectPool : MonoBehaviour
         }
         else
         {
-            var tempObjects = new List<GameObject>();
             // 新建一个对象池
             Queue<GameObject> newPool = new();
             // 默认新建 5 个进池
@@ -69,15 +73,11 @@ public class ObjectPool : MonoBehaviour
                 // 新建对象
                 GameObject obj = Instantiate(GetPrefabByKey(key), transform);
                 obj.transform.position = new Vector3(999, 999);
-                tempObjects.Add(obj);
+                obj.SetActive(false);
                 newPool.Enqueue(obj);
             }
             // 将该对象池存入字典
             poolDict[key] = newPool;
-            foreach (var obj in tempObjects)
-            {
-                obj.SetActive(false);
-            }
             GameObject returnObj = newPool.Dequeue();
             returnObj.SetActive(true);
             activeObject.Add(returnObj);
@@ -128,30 +128,33 @@ public class ObjectPool : MonoBehaviour
     /// <returns></returns>
     private GameObject GetPrefabByKey(string key)
     {
-        GameObject gameObject;
-        // 在提示列表中查找
-        gameObject = Resources.Load<GameObject>($"Prefabs/PlantTip/{key.Replace("(Clone)", "").Trim()}");
-        // 在植物列表中查找
+        string normalizedKey = key.Replace("(Clone)", "").Trim();
+        if (prefabCache.TryGetValue(normalizedKey, out GameObject gameObject))
+            return gameObject;
+
+        string[] paths = new string[]
+        {
+            $"Prefabs/PlantTip/{normalizedKey}",
+            $"Prefabs/Plant/{normalizedKey}",
+            $"Prefabs/Zombie/{normalizedKey}",
+            $"Prefabs/Projectile/{normalizedKey}",
+            $"Prefabs/RedAlert2/{normalizedKey}",
+            $"Prefabs/RedAlert2/Skill/{normalizedKey}",
+            $"Prefabs/Particle/{normalizedKey}",
+            $"Prefabs/{normalizedKey}"
+        };
+
+        foreach (string path in paths)
+        {
+            gameObject = Resources.Load<GameObject>(path);
+            if (gameObject != null)
+                break;
+        }
+
+        prefabCache[normalizedKey] = gameObject;
+
         if (gameObject == null)
-            gameObject = Resources.Load<GameObject>($"Prefabs/Plant/{key.Replace("(Clone)", "").Trim()}");
-        // 在僵尸提示列表中查找
-        if (gameObject == null)
-            gameObject = Resources.Load<GameObject>($"Prefabs/Zombie/{key.Replace("(Clone)", "").Trim()}");
-        // 在子弹列表中查找
-        if (gameObject == null)
-            gameObject = Resources.Load<GameObject>($"Prefabs/Projectile/{key.Replace("(Clone)", "").Trim()}");
-        // 在红警列表中查找
-        if (gameObject == null)
-            gameObject = Resources.Load<GameObject>($"Prefabs/RedAlert2/{key.Replace("(Clone)", "").Trim()}");
-        // 在红警技能列表中查找
-        if (gameObject == null)
-            gameObject = Resources.Load<GameObject>($"Prefabs/RedAlert2/Skill/{key.Replace("(Clone)", "").Trim()}");
-        // 在粒子列表中查找
-        if (gameObject == null)
-            gameObject = Resources.Load<GameObject>($"Prefabs/Particle/{key.Replace("(Clone)", "").Trim()}");
-        // 在根列表中查找
-        if (gameObject == null)
-            gameObject = Resources.Load<GameObject>($"Prefabs/{key.Replace("(Clone)", "").Trim()}");
+            Debug.LogError($"未找到预制体: {normalizedKey}");
         return gameObject;
     }
 
