@@ -4,6 +4,7 @@ public class SaveData
 {
     public bool[] advantureCompleted;
     public bool[] miniGameCompleted;
+    public bool[] challengeCompleted;
 
     public bool[] unlockPlant;
     public bool[] encounteredZombie;

@@ -1,5 +1,6 @@
 public enum LevelType
 {
     Advantage,
-    MiniGame
+    MiniGame,
+    Challenge
 }

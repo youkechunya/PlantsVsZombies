@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class Tombstone : MonoBehaviour
 {
@@ -16,7 +15,10 @@ public class Tombstone : MonoBehaviour
     public ZombieSpawner spawner;
     public int row;
 
-    public Action OnSpawnZombie;
+    /// <summary>
+    /// 生成僵尸（是否为魅惑僵尸）
+    /// </summary>
+    public Action<bool> OnSpawnZombie;
 
     private void OnEnable()
     {
@@ -29,12 +31,12 @@ public class Tombstone : MonoBehaviour
         OnSpawnZombie -= SpawnZombie;
     }
 
-    private void SpawnZombie()
+    private void SpawnZombie(bool bewitched)
     {
-        StartCoroutine(SpawnAnimation());
+        StartCoroutine(SpawnAnimation(bewitched));
     }
 
-    private IEnumerator SpawnAnimation()
+    private IEnumerator SpawnAnimation(bool bewitched)
     {
         // 出土粒子
         dirtRise.Play();
@@ -58,8 +60,8 @@ public class Tombstone : MonoBehaviour
         zombieConfig.UpdateSortingLayer();
         zombieConfig.row = row;
         zombieConfig.OriginRank = randomRank;
-        zombieConfig.Bewitched = false;
         zombieConfig.WaitingStart = false;
-        zombie.transform.SetPositionAndRotation(spawnPoint, rotation);
+        zombieConfig.Bewitched = bewitched;
+        zombie.transform.position = spawnPoint;
     }
 }

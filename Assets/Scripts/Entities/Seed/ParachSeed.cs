@@ -4,51 +4,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class ParachSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ParachSeed : Seed, IPointerEnterHandler, IPointerExitHandler
 {
-    [Header("对应植物")]
-    public GameObject plant;
-
-    public GameObject disable;
     public GameObject blackMask;
-    private bool isSelected;
-    public bool isSpawning;
-
-    public string seedChooseName;
-    [SerializeField] private bool mouseFocus;
-
-    private Game gameInput;
-
-    public int originRank = 1;
-
-    private LevelConfig levelConfig;
-    public LevelConfig LevelConfig
-    {
-        get { return levelConfig; }
-        set
-        {
-            levelConfig = value;
-
-            switch (levelConfig.mapType)
-            {
-                case MapType.FrontyardDay:
-                case MapType.FrontyardNight:
-                    xRange = new Vector2(-6, 2);
-                    yRange = new Vector2(-3, 1);
-                    break;
-                case MapType.BackyardDay:
-                case MapType.BackyardNight:
-                    xRange = new Vector2(-6, 2);
-                    yRange = new Vector2(-3, 2);
-                    break;
-                case MapType.Roof:
-                    break;
-            }
-        }
-    }
-
-    private Vector2 xRange;
-    private Vector2 yRange;
 
     [SerializeField] private Animator parachAnimator;
     private bool enable;
@@ -57,15 +15,10 @@ public class ParachSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private float currentTime = 0;
     private bool readyDisappear;
     
-    private void Start()
+    protected override void Start()
     {
         enable = false;
-        if (gameInput == null)
-        {
-            gameInput = new Game();
-            gameInput.Enable();
-        }
-        gameInput.GamePlay.SelectingSeed.performed += Selected;
+        base.Start();
         float randomSummonX = Random.Range(-2.3f, 3.7f);
         transform.position = new Vector3(randomSummonX, 4, 0);
         float randomSummonY = Random.Range(-2.25f, -1.35f);
@@ -77,7 +30,7 @@ public class ParachSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         readyDisappear = false;
     }
 
-    private void Update()
+    protected override void Update()
     {
         if (LevelManager.Instance == null)
             return;
@@ -99,6 +52,13 @@ public class ParachSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             readyDisappear = true;
             StartCoroutine(ReadyDissappear());
         }
+    }
+
+    public override void Selected(InputAction.CallbackContext ctx)
+    {
+        if (!enable)
+            return;
+        base.Selected(ctx);
     }
 
     private IEnumerator ReadyDissappear()
@@ -144,51 +104,12 @@ public class ParachSeed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         }
     }
 
-    public void Selected(InputAction.CallbackContext ctx)
-    {
-        if (!mouseFocus || !enable || isSpawning || LevelManager.Instance.selectedSeed || LevelManager.Instance.selectedProp)
-            return;
-
-        LevelManager.Instance.selectedSeed = true;
-        // 生成植物
-        GameObject spawnedPlant = ObjectPool.Instance.GetFromPool(seedChooseName);
-        if (spawnedPlant == null)
-        {
-            Debug.LogError($"生成植物失败: {seedChooseName}");
-            return;
-        }
-
-        if (!spawnedPlant.TryGetComponent<BeforePlace>(out var beforePlace))
-        {
-            Debug.LogError($"生成的植物缺少 BeforePlace 脚本！猪笔: {seedChooseName}");
-            GameEvents.OnReturnToPool(seedChooseName, spawnedPlant);
-            return;
-        }
-
-        isSelected = true;
-        beforePlace.NeedTipObj = true;
-        beforePlace.parachSeed = this;
-        beforePlace.originRank = originRank;
-        beforePlace.xRange = xRange;
-        beforePlace.yRange = yRange;
-
-        AudioManager.Instance.sfxPool.PlaySFX("seedlift");
-        isSpawning = true;
-    }
-
-    public void FinishSelected()
-    {
-        isSelected = false;
-        isSpawning = false;
-        LevelManager.Instance.selectedSeed = false;
-    }
-
-    public void OnPointerEnter(PointerEventData eventData)
+    public override void OnPointerEnter(PointerEventData eventData)
     {
         mouseFocus = true;
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    public override void OnPointerExit(PointerEventData eventData)
     {
         mouseFocus = false;
     }

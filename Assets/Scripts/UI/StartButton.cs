@@ -58,7 +58,8 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         SeedManager.Instance.StoreSelectedCardList();
         // 记录游戏状态
         LevelManager.Instance.IsStart = true;
-        seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f);
+        if (levelConfig.originSeedID.Length == 0)
+            seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f);
         yield return new WaitForSeconds(0.5f);
         // 移动相机
         CameraEvents.OnReturnToOriginPosition?.Invoke();

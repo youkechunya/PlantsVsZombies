@@ -49,20 +49,12 @@ public class Blover : BasePlant
         }
         // 停止当前所有协程
         StopAllCoroutines();
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
 
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         }
-        if (beforePlaceScript == null)
-        {
-            Debug.Log("警告！预放置脚本丢失！！！");
-            return;
-        }
-
-        // 重新启用预放置脚本
-        beforePlaceScript.enabled = true;
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

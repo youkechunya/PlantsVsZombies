@@ -49,8 +49,11 @@ public class SaveSystem : MonoBehaviour
         saveData.encounteredZombie = GlobalManager.Instance.encounteredZombie;
         saveData.unlockAdvantageLevel = GlobalManager.Instance.unlockAdvantageLevel;
         saveData.unLockWheelBarrow = GlobalManager.Instance.unLockWheelBarrow;
+
         saveData.advantureCompleted = GlobalManager.Instance.advantureCompleted;
         saveData.miniGameCompleted = GlobalManager.Instance.miniGameCompleted;
+        saveData.challengeCompleted = GlobalManager.Instance.challengeCompleted;
+
         saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
         saveData.difficult = DifficultManager.currentDifficult;
 
@@ -64,72 +67,73 @@ public class SaveSystem : MonoBehaviour
         if (!File.Exists(info))
             return;
 
-        try
+        string data = File.ReadAllText(info);
+        saveData = JsonUtility.FromJson<SaveData>(data);
+        if (saveData.advantureCompleted != null)
         {
-            string data = File.ReadAllText(info);
-            saveData = JsonUtility.FromJson<SaveData>(data);
-            if (saveData.advantureCompleted != null)
+            // 加载冒险进度
+            for (int i = 0; i < saveData.advantureCompleted.Length; i++)
             {
-                // 加载冒险进度
-                for (int i = 0; i < saveData.advantureCompleted.Length; i++)
-                {
-                    GlobalManager.Instance.advantureCompleted[i] = saveData.advantureCompleted[i];
-                }
+                GlobalManager.Instance.advantureCompleted[i] = saveData.advantureCompleted[i];
             }
-            if (saveData.miniGameCompleted != null)
-            {
-                // 加载迷你游戏进度
-                for (int i = 0; i < saveData.miniGameCompleted.Length; i++)
-                {
-                    GlobalManager.Instance.miniGameCompleted[i] = saveData.miniGameCompleted[i];
-                }
-            }
-            if (saveData.unlockPlant != null)
-            {
-                // 加载解锁植物进度
-                for (int i = 0; i < saveData.unlockPlant.Length; i++)
-                {
-                    GlobalManager.Instance.unlockPlant[i] = saveData.unlockPlant[i];
-                }
-                // 十六关补丁，如果通过十六关直接解锁睡莲
-                if (GlobalManager.Instance.advantureCompleted[15])
-                    GlobalManager.Instance.unlockPlant[18] = true;
-                // 二十五关补丁，如果通过二十五关直接解锁海蘑菇
-                if (GlobalManager.Instance.advantureCompleted[24])
-                    GlobalManager.Instance.unlockPlant[27] = true;
-            }
-            if (saveData.encounteredZombie != null)
-            {
-                // 加载遇见的僵尸进度
-                for (int i = 0; i < saveData.encounteredZombie.Length; i++)
-                {
-                    GlobalManager.Instance.encounteredZombie[i] = saveData.encounteredZombie[i];
-                }
-            }
-            // 加载冒险关卡解锁进度
-            foreach(var completed in GlobalManager.Instance.advantureCompleted)
-            {
-                if (completed)
-                {
-                    GlobalManager.Instance.unlockAdvantageLevel++;
-                }
-            }
-            // 加载音乐音量
-            AudioManager.Instance.BGMVolume = saveData.bgmVolume;
-            // 加载音效音量
-            AudioManager.Instance.SFXVolume = saveData.sfxVolume;
-            // 加载游戏速度
-            PauseManager.Instance.CurrentState = saveData.timeState;
-            // 加载手推车解锁进度
-            GlobalManager.Instance.unLockWheelBarrow = saveData.unLockWheelBarrow;
-            // 加载难度
-            DifficultManager.ChangeDifficult(saveData.difficult);
-            // 加载最后一次选卡记录
-            GlobalManager.Instance.lastSeedChoosed = saveData.lastSelectedCards;
         }
-        catch(Exception ex)
+        if (saveData.miniGameCompleted != null)
         {
-            Debug.LogError($"加载存档失败：{ex}");
+            // 加载迷你游戏进度
+            for (int i = 0; i < saveData.miniGameCompleted.Length; i++)
+            {
+                GlobalManager.Instance.miniGameCompleted[i] = saveData.miniGameCompleted[i];
+            }
         }
+        if (saveData.challengeCompleted != null)
+        {
+            // 加载挑战模式进度
+            for (int i = 0; i < saveData.challengeCompleted.Length; i++)
+            {
+                GlobalManager.Instance.challengeCompleted[i] = saveData.challengeCompleted[i];
+            }
+        }
+        if (saveData.unlockPlant != null)
+        {
+            // 加载解锁植物进度
+            for (int i = 0; i < saveData.unlockPlant.Length; i++)
+            {
+                GlobalManager.Instance.unlockPlant[i] = saveData.unlockPlant[i];
+            }
+            // 十六关补丁，如果通过十六关直接解锁睡莲
+            if (GlobalManager.Instance.advantureCompleted[15])
+                GlobalManager.Instance.unlockPlant[18] = true;
+            // 二十五关补丁，如果通过二十五关直接解锁海蘑菇
+            if (GlobalManager.Instance.advantureCompleted[24])
+                GlobalManager.Instance.unlockPlant[27] = true;
+        }
+        if (saveData.encounteredZombie != null)
+        {
+            // 加载遇见的僵尸进度
+            for (int i = 0; i < saveData.encounteredZombie.Length; i++)
+            {
+                GlobalManager.Instance.encounteredZombie[i] = saveData.encounteredZombie[i];
+            }
+        }
+        // 加载冒险关卡解锁进度
+        foreach (var completed in GlobalManager.Instance.advantureCompleted)
+        {
+            if (completed)
+            {
+                GlobalManager.Instance.unlockAdvantageLevel++;
+            }
+        }
+        // 加载音乐音量
+        AudioManager.Instance.BGMVolume = saveData.bgmVolume;
+        // 加载音效音量
+        AudioManager.Instance.SFXVolume = saveData.sfxVolume;
+        // 加载游戏速度
+        PauseManager.Instance.CurrentState = saveData.timeState;
+        // 加载手推车解锁进度
+        GlobalManager.Instance.unLockWheelBarrow = saveData.unLockWheelBarrow;
+        // 加载难度
+        DifficultManager.ChangeDifficult(saveData.difficult);
+        // 加载最后一次选卡记录
+        GlobalManager.Instance.lastSeedChoosed = saveData.lastSelectedCards;
     }
 }

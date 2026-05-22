@@ -90,16 +90,21 @@ public class BackupDancer : BaseZombie
 
     protected override void Dead(GameObject attacker)
     {
-        LostControl();
         base.Dead(attacker);
+        LostControl();
     }
 
     private void LostControl()
     {
         if (DancingZombie == null)
             return;
-        if (DancingZombie.Bewitched)
-            return;
+        if (!IsDead)
+        {
+            if (!DancingZombie.Bewitched && !Bewitched)
+                return;
+            if (DancingZombie.Bewitched && Bewitched)
+                return;
+        }
         DancingZombie.BackupDancerDead(DancerIndex);
         DancingZombie = null;
     }

@@ -24,7 +24,7 @@ public class BaseCharacter : MonoBehaviour
     protected const float ANIMATOR_SLOWED_SPEED = 0.5f;
     protected const float ANIMATOR_POISONING_SPEED = 0.8f;
 
-    [Header("僵尸生成的y轴偏移量")]
+    [Header("生成时的偏移量")]
     public Vector3 spawnOffset;
 
     #region 生命
@@ -1098,4 +1098,5 @@ public class BaseCharacter : MonoBehaviour
     /// 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
     /// </summary>
     public virtual void UpdateSortingLayer() { }
+
 }

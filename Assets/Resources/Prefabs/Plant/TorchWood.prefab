@@ -745,6 +745,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &5677341021557282267
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,10 +992,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7019414059701495771}
   - component: {fileID: 7922303168336655082}
-  - component: {fileID: 5318864571782761723}
   - component: {fileID: 2446201915620048472}
   - component: {fileID: 5713388558988195801}
-  - component: {fileID: 1602925126228990985}
   - component: {fileID: 4718850654977140002}
   - component: {fileID: 3245466886316735052}
   - component: {fileID: 4442494406943636099}
@@ -1047,35 +1046,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5318864571782761723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7683714184446978197}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1700f718d00628d4b9905b2d2332da6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  place: 0
-  seed: {fileID: 0}
-  disposableSeed: {fileID: 0}
-  conveyedbeltSeed: {fileID: 0}
-  shadow: {fileID: 2011743562351671890}
-  tip: {fileID: 0}
-  cost: 0
-  originRank: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  offset: -0.07
-  backyardOffset: 0.1
-  gravebuster: 0
-  lilyPad: 0
-  aquatic: 0
-  cannotPlaceOnLilyPad: 0
-  xRange: {x: 0, y: 0}
-  yRange: {x: 0, y: 0}
 --- !u!114 &2446201915620048472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1088,6 +1058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 519d82d632455c94b9eb54056fc5f5b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 0.7
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -1095,14 +1066,17 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
   spriteList: []
   controllable: 1
+  slowable: 1
   slowed: 0
+  frozenable: 1
   iceTrap: {fileID: 0}
-  iceTrapOffset: {x: -0.4, y: 0, z: 0}
+  iceTrapPosition: {fileID: 0}
   frozen: 0
   poisoningRemain: 0
   radiation: 0
@@ -1111,6 +1085,7 @@ MonoBehaviour:
   fearDuration: 12
   fear: 0
   fragile: 0
+  radiance: 0
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
@@ -1122,7 +1097,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 0.7
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -1136,12 +1110,16 @@ MonoBehaviour:
   pause: 0
   inPool: 0
   isGrab: 0
+  flyable: 0
+  diving: 0
+  projectileAttackable: 1
+  ironArmor: []
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
-  beforePlaceScript: {fileID: 0}
   floatObj: {fileID: 0}
   lilyPad: {fileID: 0}
-  caltrop: 0
+  plantType: 0
+  movable: 0
   fogLayer:
     serializedVersion: 2
     m_Bits: 2048
@@ -1167,18 +1145,6 @@ MonoBehaviour:
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
   rank: 0
---- !u!114 &1602925126228990985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7683714184446978197}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e90085e98b389814c85839d86944e197, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &4718850654977140002
 BoxCollider2D:
   m_ObjectHideFlags: 0

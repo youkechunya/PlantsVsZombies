@@ -8,31 +8,30 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("对应植物")]
     public GameObject plant;
-    private BaseCharacter plantConfig;
-    private BeforePlace plantBeforePlace;
+    protected BasePlant plantConfig;
     [Header("价格")]
     public int cost;
 
     public GameObject disable;
-    private bool isSelected;
+    protected bool isSelected;
     public bool isSpawning;
-    private bool isCoolingDown;
+    protected bool isCoolingDown;
     public Image coolDownImage;
     public float cooldown;
     /// <summary>
     /// 当前冷却剩余时间
     /// </summary>
-    [SerializeField] private float currentCooldown = 0;
-    [SerializeField] private TMP_Text cooldownRemain;
+    [SerializeField] protected float currentCooldown = 0;
+    [SerializeField] protected TMP_Text cooldownRemain;
 
-    [SerializeField] private string seedChooseName;
+    [SerializeField] protected string seedChooseName;
     public string SeedChooseName
     {
         get { return seedChooseName; }
         set { seedChooseName = value; }
     }
 
-    [SerializeField] private string skillName;
+    [SerializeField] protected string skillName;
     public string SkillName
     {
         get { return skillName; }
@@ -40,13 +39,13 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     }
 
 
-    private bool mouseFocus;
+    protected bool mouseFocus;
 
-    private Game gameInput;
+    protected Game gameInput;
 
     public int originRank = 1;
 
-    private LevelConfig levelConfig;
+    protected LevelConfig levelConfig;
     public LevelConfig LevelConfig
     {
         get { return levelConfig; }
@@ -72,28 +71,30 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         }
     }
 
-    private Vector2 xRange;
-    private Vector2 yRange;
+    protected Vector2 xRange;
+    protected Vector2 yRange;
 
-    [SerializeField] private GameObject description;
+    [SerializeField] protected GameObject description;
     public string titleText;
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         description = GameObject.Find("SeedDescription");
     }
 
-    private void Start()
+    protected virtual void Start()
     {
-        gameInput = new Game();
-        gameInput.Enable();
+        if (gameInput == null)
+        {
+            gameInput = new Game();
+            gameInput.Enable();
+        }
         gameInput.GamePlay.SelectingSeed.performed += Selected;
         plantConfig = plant.GetComponent<BasePlant>();
-        plantBeforePlace = plant.GetComponent<BeforePlace>();
         cooldown *= LevelManager.Instance.levelConfig.cooldownMagnification;
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         if (!LevelManager.Instance.IsStart)
             return;
@@ -101,7 +102,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         // 植物不可点击的遮罩
         disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown);
 
-        if (plantBeforePlace != null && plantBeforePlace.baseRequired && LevelManager.Instance.ExistOnlyOneUnit(plantConfig.GetType()))
+        if (plantConfig != null && plantConfig.plantType.HasFlag(PlantType.BaseRequired) && LevelManager.Instance.ExistOnlyOneUnit(plantConfig.GetType()))
         {
             currentCooldown = cooldown;
             coolDownImage.fillAmount = currentCooldown / cooldown;
@@ -125,7 +126,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         isCoolingDown = false;
     }
 
-    public void Selected(InputAction.CallbackContext ctx)
+    public virtual void Selected(InputAction.CallbackContext ctx)
     {
         if (!mouseFocus || isSpawning || isCoolingDown || LevelManager.Instance.selectedSeed || LevelManager.Instance.selectedProp)
             return;
@@ -169,7 +170,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         {
             LevelManager.Instance.selectedSeed = true;
             // 生成植物
-            GameObject spawnedPlant = ObjectPool.Instance.GetFromPool(seedChooseName);
+            GameObject spawnedPlant = ObjectPool.Instance.GetFromPool($"{seedChooseName}Tip");
             if (spawnedPlant == null)
             {
                 Debug.LogError($"生成植物失败: {seedChooseName}");
@@ -182,10 +183,9 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
                 GameEvents.OnReturnToPool(seedChooseName, spawnedPlant);
                 return;
             }
+            beforePlace.Initialized();
 
             isSelected = true;
-            beforePlace.directPlace = false;
-            beforePlace.NeedTipObj = true;
             beforePlace.seed = this;
             beforePlace.cost = cost;
             beforePlace.originRank = originRank;
@@ -200,14 +200,14 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     /// <summary>
     /// 不选中
     /// </summary>
-    public void FinishSelected()
+    public virtual void FinishSelected()
     {
         isSelected = false;
         isSpawning = false;
         LevelManager.Instance.selectedSeed = false;
     }
 
-    public void StartCooldown()
+    public virtual void StartCooldown()
     {
         if (isCoolingDown)
             return;
@@ -217,7 +217,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         cooldownRemain.gameObject.SetActive(true);
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
+    public virtual void OnPointerEnter(PointerEventData eventData)
     {
         mouseFocus = true;
         RectTransform textRectTransform = description.GetComponent<RectTransform>();
@@ -231,7 +231,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         textRectTransform.sizeDelta = new Vector2(text.preferredWidth + 10, 12);
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    public virtual void OnPointerExit(PointerEventData eventData)
     {
         mouseFocus = false;
         description.transform.position = new Vector3(9999, 9999);

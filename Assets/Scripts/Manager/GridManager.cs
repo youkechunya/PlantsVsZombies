@@ -523,7 +523,7 @@ public class GridManager : MonoBehaviour
     /// <param name="position"></param>
     /// <param name="plantType"></param>
     /// <param name="plant"></param>
-    public void UpdateBasePlantGrid(Vector3Int position, Type plantType, GameObject plant)
+    public void AddBasePlantGrid(Vector3Int position, Type plantType, GameObject plant)
     {
         if (plantType == null || plant == null)
             return;

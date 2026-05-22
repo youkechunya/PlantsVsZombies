@@ -6,40 +6,25 @@ public abstract class BasePlant : BaseCharacter
 {
     public Action OnPlantDeadOnWheelBarrow;
 
-    /// <summary>
-    /// 死亡事件
-    /// </summary>
-    public Action onDeadEvent;
     [Header("所占格子")]
     public Vector3Int cellPosition;
     /// <summary>
     /// 当前状态
     /// </summary>
     [SerializeField] protected PlantState currentState;
-    /// <summary>
-    /// 放置前的预览脚本
-    /// </summary>
-    public BeforePlace beforePlaceScript;
 
     /// <summary>
     /// 水上漂浮父物体
     /// </summary>
     public GameObject floatObj;
-
+    /// <summary>
+    /// 脚下的睡莲
+    /// </summary>
     public LilyPad lilyPad;
 
-    /// <summary>
-    /// 地刺标签
-    /// </summary>
-    public bool caltrop;
+    public PlantType plantType;
 
     public bool movable;
-
-    protected override void Awake()
-    {
-        base.Awake();
-        beforePlaceScript = GetComponent<BeforePlace>();
-    }
 
     protected override void OnEnable()
     {
@@ -140,51 +125,46 @@ public abstract class BasePlant : BaseCharacter
         }
         // 停止当前所有协程
         StopAllCoroutines();
-        // 丢回对象池
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
-        onDeadEvent = null;
-
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            if (beforePlaceScript.isBase)
+            if (plantType.HasFlag(PlantType.IsBase))
             {
                 GridManager.Instance.RemoveBasePlantGrid(cellPosition, GetType());
             }
-            if (beforePlaceScript.stackable)
+            if (plantType.HasFlag(PlantType.Stackable))
             {
                 GridManager.Instance.RemoveStackableGrid(cellPosition, GetType());
             }
-            if (beforePlaceScript.lilyPad)
+            if (plantType.HasFlag(PlantType.LilyPad))
             {
                 GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
             }
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         }
-        if (beforePlaceScript == null)
-        {
-            Debug.Log("警告！预放置脚本丢失！！！");
-            return;
-        }
-
-        if (beforePlaceScript.baseRequired)
+        if (plantType.HasFlag(PlantType.BaseRequired))
         {
             LevelManager.Instance.RemoveOnlyOneUnit(GetType());
         }
 
-        // 重新启用预放置脚本
-        beforePlaceScript.enabled = true;
+        // 丢回对象池
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+
     }
 
     protected override void Dead(GameObject attacker)
     {
         base.Dead(attacker);
-        if (beforePlaceScript.baseRequired)
+        if (plantType.HasFlag(PlantType.BaseRequired))
         {
             LevelManager.Instance.RemoveOnlyOneUnit(GetType());
         }
         DeadEvent(attacker);
         OnPlantDeadOnWheelBarrow?.Invoke();
+        // 播放被吃掉的音效
+        AudioManager.Instance.sfxPool.PlaySFX("gulp");
+        // 丢回对象池
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     protected virtual void DeadEvent(GameObject attacker)
@@ -195,31 +175,21 @@ public abstract class BasePlant : BaseCharacter
         }
         // 停止当前所有协程
         StopAllCoroutines();
-        onDeadEvent?.Invoke();
-        onDeadEvent = null;
 
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            if (beforePlaceScript.isBase)
+            if (plantType.HasFlag(PlantType.IsBase))
             {
                 GridManager.Instance.RemoveBasePlantGrid(cellPosition, GetType());
             }
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
         }
-        if (beforePlaceScript == null)
-        {
-            Debug.Log("警告！预放置脚本丢失！！！");
-            return;
-        }
-
-        // 重新启用预放置脚本
-        beforePlaceScript.enabled = true;
     }
 
     public override void UpdateSortingLayer()
     {
-        if (beforePlaceScript.lilyPad)
+        if (plantType.HasFlag(PlantType.LilyPad))
             GetComponent<SortingGroup>().sortingOrder = row * 9;
         else
             GetComponent<SortingGroup>().sortingOrder = row * 9 + 2;

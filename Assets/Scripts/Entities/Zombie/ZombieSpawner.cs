@@ -273,7 +273,7 @@ public class ZombieSpawner : MonoBehaviour
                 foreach (var tombstone in tombstones)
                 {
                     tombstone.spawner = this;
-                    tombstone.OnSpawnZombie?.Invoke();
+                    tombstone.OnSpawnZombie?.Invoke(false);
                 }
             }
             // 如果是最后一波

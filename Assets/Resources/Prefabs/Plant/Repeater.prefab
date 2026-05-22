@@ -714,13 +714,11 @@ GameObject:
   m_Component:
   - component: {fileID: 5927564056857163401}
   - component: {fileID: 7671509086823418470}
-  - component: {fileID: 6746677809497308813}
   - component: {fileID: 9122742421696701156}
   - component: {fileID: 3215290397439461104}
   - component: {fileID: 1185538689895340349}
   - component: {fileID: 1853808566344662522}
   - component: {fileID: -6382371745910918521}
-  - component: {fileID: -2051395289918578450}
   m_Layer: 9
   m_Name: Repeater
   m_TagString: Plant
@@ -777,41 +775,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6746677809497308813
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3848357314932390890}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1700f718d00628d4b9905b2d2332da6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  place: 0
-  seed: {fileID: 0}
-  disposableSeed: {fileID: 0}
-  conveyedbeltSeed: {fileID: 0}
-  parachSeed: {fileID: 0}
-  shadow: {fileID: 9184939826158070378}
-  tip: {fileID: 0}
-  cost: 0
-  originRank: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  offset: 0
-  backyardOffset: 0.1
-  gravebuster: 0
-  lilyPad: 0
-  aquatic: 0
-  cannotPlaceOnLilyPad: 0
-  stackable: 0
-  isBase: 1
-  baseRequired: 0
-  requireBaseType: 0
-  xRange: {x: 0, y: 0}
-  yRange: {x: 0, y: 0}
-  directPlace: 0
 --- !u!114 &9122742421696701156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -827,7 +790,7 @@ MonoBehaviour:
   originSize: 0.64
   masterSpeed: 1
   currentSpeed: 0
-  spawnOffset: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: 0, y: 0.175, z: 0}
   baseMaxHealth: 300
   maxHealth: 0
   health: 0
@@ -882,10 +845,9 @@ MonoBehaviour:
   ironArmor: []
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
-  beforePlaceScript: {fileID: 0}
   floatObj: {fileID: 0}
   lilyPad: {fileID: 0}
-  caltrop: 0
+  plantType: 0
   movable: 0
   projectile:
   - {fileID: 6421076655213661521, guid: 244c6c83f6209244380c7a16780397ae, type: 3}
@@ -1004,18 +966,6 @@ SortingGroup:
   m_SortingLayer: 1
   m_SortingOrder: 1
   m_SortAtRoot: 0
---- !u!114 &-2051395289918578450
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3848357314932390890}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e90085e98b389814c85839d86944e197, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &4091958706023565094
 GameObject:
   m_ObjectHideFlags: 0

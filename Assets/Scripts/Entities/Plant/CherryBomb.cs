@@ -37,19 +37,19 @@ public class CherryBomb : CharredPlant
             if (GridManager.Instance.CheckGridPlaceable(position))
             {
                 GameObject plant = ObjectPool.Instance.GetFromPool(name);
-                plant.GetComponent<BeforePlace>().PlacePosition(position);
+                Util.DirectPlacement(plant, position);
             }
             position.x += 1;
             if (GridManager.Instance.CheckGridPlaceable(position))
             {
                 GameObject plant1 = ObjectPool.Instance.GetFromPool(name);
-                plant1.GetComponent<BeforePlace>().PlacePosition(position);
+                Util.DirectPlacement(plant1, position);
             }
             position.x += 1;
             if (GridManager.Instance.CheckGridPlaceable(position))
             {
                 GameObject plant2 = ObjectPool.Instance.GetFromPool(name);
-                plant2.GetComponent<BeforePlace>().PlacePosition(position);
+                Util.DirectPlacement(plant2, position);
             }
             position.y -= 1;
         }

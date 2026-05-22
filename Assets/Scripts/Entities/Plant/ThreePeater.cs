@@ -9,7 +9,7 @@ public class ThreePeater : PeaShooter
     [SerializeField] protected Transform[] shootPointList;
 
     protected LevelConfig levelConfig;
-    protected float yOffset;
+    protected float detectedYOffset;
 
     protected int currentPeaIndex = 0;
 
@@ -26,12 +26,12 @@ public class ThreePeater : PeaShooter
         {
             case MapType.FrontyardDay:
             case MapType.FrontyardNight:
-                yOffset = 1f;
+                detectedYOffset = 1f;
                 edgeRowIndex = 4;
                 break;
             case MapType.BackyardDay:
             case MapType.BackyardNight:
-                yOffset = 0.8f;
+                detectedYOffset = 0.8f;
                 edgeRowIndex = 5;
                 break;
             case MapType.Roof:
@@ -76,8 +76,8 @@ public class ThreePeater : PeaShooter
     protected override bool DetectedCondition()
     {
         return DetectedRay(transform.position, false, transform.right, true) ||
-            DetectedRay(transform.position + new Vector3(0, yOffset, 0), false, transform.right, true) ||
-            DetectedRay(transform.position + new Vector3(0, -yOffset, 0), false, transform.right, true);
+            DetectedRay(transform.position + new Vector3(0, detectedYOffset, 0), false, transform.right, true) ||
+            DetectedRay(transform.position + new Vector3(0, -detectedYOffset, 0), false, transform.right, true);
     }
 
     public override void Attack()

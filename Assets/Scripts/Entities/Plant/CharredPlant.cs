@@ -33,12 +33,6 @@ public class CharredPlant : BasePlant
         IsInvincible = true;
     }
 
-    protected override void OnDisable()
-    {
-        base.OnDisable();
-        GetComponent<BeforePlace>().enabled = true;
-    }
-
     protected virtual void Boom()
     {
         ScreenShake.Instance.Shake(0.15f, 0.2f);

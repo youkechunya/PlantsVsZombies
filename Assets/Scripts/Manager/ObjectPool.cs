@@ -95,14 +95,14 @@ public class ObjectPool : MonoBehaviour
     {
         if (obj == null)
         {
-            //Debug.LogWarning("警告：调用返回对象池方法时传入的对象为空！");
+            Debug.LogWarning("警告：调用返回对象池方法时传入的对象为空！");
             return;
         }
 
         key = key.Replace("(Clone)", "").Trim();
         if (!poolDict.TryGetValue(key, out Queue<GameObject> pool))
         {
-            //Debug.LogWarning($"警告：对象池字典中不存在对象 {key}");
+            Debug.LogWarning($"警告：对象池字典中不存在对象 {key}");
             return;
         }
 
@@ -111,10 +111,14 @@ public class ObjectPool : MonoBehaviour
         {
             if (ReferenceEquals(item, obj))
             {
-                //Debug.LogWarning($"[Pool] 实例 {obj.name} {obj.GetInstanceID()} 已在池中，拒绝重复入池");
+                Debug.LogWarning($"[Pool] 实例 {obj.name} {obj.GetInstanceID()} 已在池中，拒绝重复入池");
                 return;
             }
         }
+
+        var returnInterface = obj.GetComponent<IReturnable>();
+        returnInterface?.ReturnToPool();
+
         obj.transform.SetParent(transform);
         obj.SetActive(false);
         pool.Enqueue(obj);

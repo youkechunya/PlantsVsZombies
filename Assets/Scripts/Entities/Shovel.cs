@@ -37,16 +37,15 @@ public class Shovel : Prop
             AudioManager.Instance.sfxPool.PlaySFX("plant2");
             Vector3Int cellPosition = currentFocusPlant.cellPosition;
             GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
-            BeforePlace plantType = currentFocusPlant.GetComponent<BeforePlace>();
-            if (plantType.isBase)
+            if (currentFocusPlant.plantType.HasFlag(PlantType.IsBase))
                 GridManager.Instance.RemoveBasePlantGrid(cellPosition, currentFocusPlant.GetType());
-            if (plantType.lilyPad)
+            if (currentFocusPlant.plantType.HasFlag(PlantType.LilyPad))
                 GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
-            if (plantType.stackable)
+            if (currentFocusPlant.plantType.HasFlag(PlantType.Stackable))
                 GridManager.Instance.RemoveStackableGrid(cellPosition, currentFocusPlant.GetType());
             if (currentFocusPlant.lilyPad != null)
                 currentFocusPlant.lilyPad.RemoveFromLilyPad();
-            if (currentFocusPlant.beforePlaceScript.baseRequired)
+            if (currentFocusPlant.plantType.HasFlag(PlantType.BaseRequired))
             {
                 LevelManager.Instance.RemoveOnlyOneUnit(currentFocusPlant.GetType());
             }

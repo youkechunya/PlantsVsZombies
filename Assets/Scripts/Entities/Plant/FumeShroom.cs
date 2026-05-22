@@ -38,6 +38,8 @@ public class FumeShroom : PeaShooter
         damage = baseDamage;
         var mainModule = particle.main;
         mainModule.startColor = normalColor;
+        particle.Stop();
+        particle.gameObject.SetActive(false);
     }
 
     public override void Attack()

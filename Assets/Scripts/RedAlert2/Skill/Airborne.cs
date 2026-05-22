@@ -38,7 +38,7 @@ public class Airborne : BaseSkill
         ParachSeed parachSeed = seed.GetComponent<ParachSeed>();
         parachSeed.plant = seedData.plant;
         parachSeed.originRank = rank;
-        parachSeed.seedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        parachSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
         parachSeed.LevelConfig = LevelManager.Instance.levelConfig;
         return seed;
     }

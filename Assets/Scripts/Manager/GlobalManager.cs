@@ -24,6 +24,7 @@ public class GlobalManager : MonoBehaviour
         }
         advantureCompleted = new bool[advantureLevelCount];
         miniGameCompleted = new bool[miniGameCount];
+        challengeCompleted = new bool[challengeCount];
         Physics2D.queriesHitTriggers = true;
         gameInput = new Game();
         gameInput.Enable();
@@ -61,16 +62,18 @@ public class GlobalManager : MonoBehaviour
     public bool[] encounteredZombie = new bool[27];
     public bool unLockWheelBarrow;
 
-    private readonly int advantureLevelCount = 99;
+    private readonly int advantureLevelCount = 34;
     public bool[] advantureCompleted;
-    private readonly int miniGameCount = 99;
+    private readonly int miniGameCount = 3;
     public bool[] miniGameCompleted;
+    private readonly int challengeCount = 4;
+    public bool[] challengeCompleted;
 
     public bool showHealthBar;
 
     public AlmanacBoard almanac;
 
-    public int unlockAdvantageLevel = 0;
+    public int unlockAdvantageLevel = 1;
 
     public List<int> lastSeedChoosed = new();
 

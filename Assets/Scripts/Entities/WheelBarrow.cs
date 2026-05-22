@@ -8,13 +8,12 @@ public class WheelBarrow : Prop
 {
     private Func<Vector3Int, bool> placementCondition;
 
-    private BeforePlace beforePlace;
     /// <summary>
     /// 当前拾取的植物
     /// </summary>
     [SerializeField] private BasePlant currentPlant;
     private Vector3 originScale;
-    GameObject tip;
+    [SerializeField] private GameObject tip;
 
     private Vector3 mousePos;
     [SerializeField] private Vector3Int cellPosition;
@@ -83,6 +82,7 @@ public class WheelBarrow : Prop
 
         if (CanPlacePlant())
         {
+            tip.GetComponent<BeforePlace>().enabled = false;
             UpdateTipPosition();
         }
         else if (tip != null)
@@ -111,7 +111,7 @@ public class WheelBarrow : Prop
             return;
 
         targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition);
-        targetPosition.y += beforePlace.offset;
+        targetPosition.y += currentPlant.spawnOffset.y;
         tip.SetActive(true);
         tip.transform.position = targetPosition;
     }
@@ -146,16 +146,18 @@ public class WheelBarrow : Prop
     /// </summary>
     private void UpdatePlaceCondition()
     {
-        if (currentPlant == null || currentPlant.beforePlaceScript == null)
+        if (currentPlant == null)
         {
             placementCondition = null;
             return;
         }
 
-        if (currentPlant.beforePlaceScript.cannotPlaceOnLilyPad)
+        if (currentPlant.plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
+        {
             placementCondition = pos => !GridManager.Instance.CheckIsPool(pos)
             && GridManager.Instance.CheckGridPlaceable(pos);
-        else if (currentPlant.beforePlaceScript.stackable)
+        }
+        else if (currentPlant.plantType.HasFlag(PlantType.Stackable))
         {
             placementCondition = pos => GridManager.Instance.CheckStackableGridPlaceable(pos, currentPlant.GetType());
         }
@@ -170,15 +172,14 @@ public class WheelBarrow : Prop
     {
         // 基础条件检查
         if (!focus || isPick || currentFocusPlant == null ||
-            currentFocusPlant.beforePlaceScript == null ||
             !currentFocusPlant.gameObject.activeInHierarchy)
         {
             return false;
         }
 
-        // 特殊植物类型检查
-        var beforePlaceScript = currentFocusPlant.beforePlaceScript;
-        if (beforePlaceScript.gravebuster || beforePlaceScript.lilyPad || beforePlaceScript.aquatic)
+        if (currentFocusPlant.plantType.HasFlag(PlantType.Gravebuster) ||
+            currentFocusPlant.plantType.HasFlag(PlantType.LilyPad) ||
+            currentFocusPlant.plantType.HasFlag(PlantType.Aquatic))
         {
             return false;
         }
@@ -198,7 +199,6 @@ public class WheelBarrow : Prop
     private void CapturePlant()
     {
         currentPlant = currentFocusPlant;
-        beforePlace = currentPlant.GetComponent<BeforePlace>();
 
         RemovePlantFromGrid();
         SetupPlantForCarry();
@@ -209,7 +209,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void RemovePlantFromGrid()
     {
-        if (beforePlace.stackable)
+        if (currentPlant.plantType.HasFlag(PlantType.Stackable))
         {
             GridManager.Instance.RemoveStackableGrid(currentPlant.cellPosition, currentPlant.GetType());
         }
@@ -218,7 +218,7 @@ public class WheelBarrow : Prop
             GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, 1, null);
         }
 
-        if (beforePlace.isBase)
+        if (currentPlant.plantType.HasFlag(PlantType.IsBase))
         {
             GridManager.Instance.RemoveBasePlantGrid(cellPosition, currentPlant.GetType());
         }
@@ -265,6 +265,7 @@ public class WheelBarrow : Prop
     {
         string tipName = currentPlant.name.Replace("(Clone)", "").Trim() + "Tip";
         tip = ObjectPool.Instance.GetFromPool(tipName);
+        tip.GetComponent<BeforePlace>().enabled = false;
 
         if (tip == null)
         {
@@ -336,7 +337,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void UpdateGridAfterPlace()
     {
-        if (beforePlace.stackable)
+        if (currentPlant.plantType.HasFlag(PlantType.Stackable))
         {
             GridManager.Instance.AddStackableGrid(cellPosition, currentPlant.GetType(), currentPlant);
         }
@@ -382,7 +383,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void HandleWaterPlacement()
     {
-        targetPosition.y += beforePlace.backyardOffset;
+        targetPosition.y += 0.1f;
 
         // 水池特效
         GameObject water = ParticlePool.Instance.GetFromPool("Water");
@@ -403,7 +404,7 @@ public class WheelBarrow : Prop
         }
 
         // 处理睡莲关系
-        if (!beforePlace.lilyPad)
+        if (!currentPlant.plantType.HasFlag(PlantType.LilyPad))
         {
             AttachToLilyPad();
         }
@@ -462,11 +463,11 @@ public class WheelBarrow : Prop
     /// </summary>
     private void SetPlantFinalPosition()
     {
-        Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + new Vector3(0, beforePlace.offset);
+        Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + new Vector3(0, currentPlant.spawnOffset.y);
 
         if (GridManager.Instance.CheckIsPool(cellPosition))
         {
-            placePos += new Vector3(0, beforePlace.backyardOffset);
+            placePos += new Vector3(0, 0.1f);
         }
 
         currentPlant.transform.position = placePos == targetPosition ? targetPosition :
@@ -486,9 +487,9 @@ public class WheelBarrow : Prop
         StartCoroutine(ReTaggedPlant(currentPlant));
 
         // 处理基础植物
-        if (currentPlant.beforePlaceScript.isBase)
+        if (currentPlant.plantType.HasFlag(PlantType.IsBase))
         {
-            GridManager.Instance.UpdateBasePlantGrid(cellPosition, currentPlant.GetType(), currentPlant.gameObject);
+            GridManager.Instance.AddBasePlantGrid(cellPosition, currentPlant.GetType(), currentPlant.gameObject);
         }
     }
 
@@ -498,7 +499,7 @@ public class WheelBarrow : Prop
     private void CleanupAfterPlacement()
     {
         // 将提示体丢回对象池
-        if (tip != null)
+        if (tip != null && tip.activeInHierarchy)
         {
             GameEvents.OnReturnToPool(tip.name, tip);
         }

@@ -99,6 +99,7 @@ public class PotatoMine : BasePlant
     {
         ready = false;
         isFlickering = false;
+        IsInvincible = false;
         currentFlickerInterval = MAX_FLICKER_INTERVAL;
         hasExploded = false;
         growTime = baseGrowTime;
@@ -236,12 +237,9 @@ public class PotatoMine : BasePlant
         if (veterancySystem.Rank == 3)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            plant.GetComponent<BeforePlace>().PlacePosition(cellPosition);
+            Util.DirectPlacement(plant, cellPosition);
         }
 
-
-        beforePlaceScript.enabled = true;
-        enabled = false;
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

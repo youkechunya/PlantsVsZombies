@@ -126,7 +126,9 @@ public class Armor : MonoBehaviour
             character.TakeDamage(attacker, overflow, hitPoint, true);
 
         if (activeArmor.currentHP <= 0)
+        {
             BreakArmor(activeArmor);
+        }
     }
 
     /// <summary>
@@ -198,15 +200,15 @@ public class Armor : MonoBehaviour
     {
         character.OnArmorBreak?.Invoke();
 
-        Sprite sprite = armor.armor.GetComponent<SpriteRenderer>().sprite;
-        if (sprite == null)
+        SpriteRenderer spriteRenderer = armor.armor.GetComponent<SpriteRenderer>();
+
+        if (spriteRenderer.sprite == null)
             return;
 
-        armor.armor.GetComponent<SpriteRenderer>().sprite = null;
+        spriteRenderer.sprite = null;
 
         if (armor.drop != null)
             armor.drop.Play();
-
     }
 
     public void BeCharred()

@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class SelectLevel : MonoBehaviour
 {
-    [SerializeField] private LevelType levelType;
+    private LevelType levelType;
 
     [SerializeField] private LevelConfig levelConfig;
     [SerializeField] private GameObject trophy;
@@ -27,6 +27,7 @@ public class SelectLevel : MonoBehaviour
 
     private void OnEnable()
     {
+        levelType = levelConfig.type;
         switch (levelType)
         {
             case LevelType.Advantage:
@@ -34,6 +35,9 @@ public class SelectLevel : MonoBehaviour
                 break;
             case LevelType.MiniGame:
                 trophy.SetActive(GlobalManager.Instance.miniGameCompleted[levelConfig.levelID - 1]);
+                break;
+            case LevelType.Challenge:
+                trophy.SetActive(GlobalManager.Instance.challengeCompleted[levelConfig.levelID - 1]);
                 break;
         }
     }

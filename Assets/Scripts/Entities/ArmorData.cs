@@ -66,14 +66,12 @@ public class ArmorData
     /// <returns></returns>
     public Sprite GetCurrentAppearance()
     {
-        if (currentHP <= 0 || appearances == null) return null;
-
         // 从受损最严重的外观往回检查
         for (int i = criticalHps.Length - 1; i >= 0; i--)
         {
             if (currentHP < criticalHps[i])
-                return appearances[i + 1];  // 受损外观索引比临界值索引+1
+                return appearances[i + 1];
         }
-        return appearances[0];  // 满血外观
+        return appearances[0];
     }
 }

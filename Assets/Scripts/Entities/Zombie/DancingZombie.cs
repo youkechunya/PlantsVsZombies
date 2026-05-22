@@ -220,10 +220,10 @@ public class DancingZombie : BaseZombie
             boomParticle.transform.position = backup.transform.position;
             BackupDancer backupConfig = backup.GetComponent<BackupDancer>();
             backupConfig.UpdateSortingLayer();
-            backupConfig.DancingZombie = this;
             backupConfig.DancerIndex = dancer;
             backupConfig.OriginRank = veterancySystem.Rank;
             backupConfig.Bewitched = Bewitched;
+            backupConfig.DancingZombie = this;
             backupConfig.row = backupRow;
             existDancerList.Add(backupConfig);
             if (!Bewitched)
@@ -237,7 +237,7 @@ public class DancingZombie : BaseZombie
             foreach (var tombstone in tombstones)
             {
                 tombstone.spawner = spawner;
-                tombstone.OnSpawnZombie?.Invoke();
+                tombstone.OnSpawnZombie?.Invoke(Bewitched);
             }
         }
 

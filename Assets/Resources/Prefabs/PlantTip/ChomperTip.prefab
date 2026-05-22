@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1762230548120845575}
   - component: {fileID: 1973437632436433258}
+  - component: {fileID: 7379859848449657555}
   m_Layer: 0
   m_Name: ChomperTip
   m_TagString: Untagged
@@ -72,9 +73,9 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1829208493
   m_SortingLayer: 3
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 0be5ba3f3e3bcab418603bf586da4eea, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.65882355}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -84,3 +85,26 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7379859848449657555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754521181630151912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1700f718d00628d4b9905b2d2332da6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  place: 0
+  seed: {fileID: 0}
+  plant: {fileID: 0}
+  cost: 0
+  originRank: 0
+  targetPosition: {x: 0, y: 0, z: 0}
+  backyardOffset: 0.1
+  plantType: 1
+  requireBaseType: 0
+  xRange: {x: 0, y: 0}
+  yRange: {x: 0, y: 0}

@@ -392,7 +392,8 @@ public abstract class BaseZombie : BaseCharacter
         yield return new WaitForSeconds(1f);
         // ∂œ ÷œ˚ ß
         armSprite.DOColor(Color.clear, 1f).WaitForCompletion();
-        GameEvents.OnReturnToPool(lossArmObj.name, lossArmObj);
+        if (lossArmObj != null && lossArmObj.activeInHierarchy)
+            GameEvents.OnReturnToPool(lossArmObj.name, lossArmObj);
     }
 
     /// <summary>

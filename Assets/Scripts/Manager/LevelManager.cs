@@ -455,11 +455,7 @@ public class LevelManager : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         StartCoroutine(startButton.StartGameIEnumerator());
-        if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
-        {
-            seedChooser.transform.position = new(transform.position.x, 9999);
-            seedBank.DOAnchorPosY(-70, 0.4f);
-        }
+        seedBank.DOAnchorPosY(-70, 0.4f);
     }
 
     public void ZombieSpawner()
@@ -536,7 +532,7 @@ public class LevelManager : MonoBehaviour
             // 设置通关信息
             GlobalManager.Instance.advantureCompleted[levelConfig.levelID - 1] = true;
             // 如果下一关未解锁
-            if (levelConfig.levelID == GlobalManager.Instance.unlockAdvantageLevel - 1)
+            if (levelConfig.levelID == GlobalManager.Instance.unlockAdvantageLevel)
             {
                 GlobalManager.Instance.unlockAdvantageLevel++;
             }
@@ -549,6 +545,12 @@ public class LevelManager : MonoBehaviour
         {
             // 设置通关信息
             GlobalManager.Instance.miniGameCompleted[levelConfig.levelID - 1] = true;
+        }
+        // 如果是挑战模式
+        else if (levelConfig.type == LevelType.Challenge)
+        {
+            // 设置通关信息
+            GlobalManager.Instance.challengeCompleted[levelConfig.levelID - 1] = true;
         }
 
         if (levelConfig.unLockPlantsID.Length > 0)
@@ -675,9 +677,10 @@ public class LevelManager : MonoBehaviour
             foreach (var plantData in plants)
             {
                 Vector3Int checkPoint = new(plantData.position.x - 6, plantData.position.y - 3);
-                if (plantData.plant.GetComponent<BeforePlace>().stackable)
+                BasePlant basePlant = plantData.plant.GetComponent<BasePlant>();
+                if (basePlant.plantType.HasFlag(PlantType.Gravebuster))
                 {
-                    if (!GridManager.Instance.CheckStackableGridPlaceable(checkPoint, plantData.plant.GetComponent<BasePlant>().GetType()))
+                    if (!GridManager.Instance.CheckStackableGridPlaceable(checkPoint, basePlant.GetType()))
                     {
                         InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
                         continue;
@@ -693,8 +696,7 @@ public class LevelManager : MonoBehaviour
                 }
 
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
-                plant.GetComponent<BeforePlace>().PlacePosition(checkPoint);
-                plant.GetComponent<VeterancySystem>().InstantUpgrade(plantData.originVeterancy);
+                Util.DirectPlacement(plant, checkPoint, plantData.originVeterancy);
             }
         }
         yield return null;
@@ -743,7 +745,7 @@ public class LevelManager : MonoBehaviour
         ParachSeed disposableSeed = seed.GetComponent<ParachSeed>();
         disposableSeed.plant = seedData.plant;
         disposableSeed.originRank = rank;
-        disposableSeed.seedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        disposableSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
         disposableSeed.LevelConfig = levelConfig;
         return seed;
     }

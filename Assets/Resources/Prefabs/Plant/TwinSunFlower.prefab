@@ -4251,10 +4251,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8606360087012635756}
-  - component: {fileID: 8476773147498089104}
   - component: {fileID: 189518348051682882}
   - component: {fileID: 2279495872062494981}
-  - component: {fileID: 1227206701537117594}
   - component: {fileID: 4259551131681970296}
   - component: {fileID: 315846603441880140}
   - component: {fileID: 2689644968336442003}
@@ -4298,41 +4296,6 @@ Transform:
   - {fileID: 5196444355416848040}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8476773147498089104
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7611632114362076549}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1700f718d00628d4b9905b2d2332da6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  place: 0
-  seed: {fileID: 0}
-  disposableSeed: {fileID: 0}
-  conveyedbeltSeed: {fileID: 0}
-  parachSeed: {fileID: 0}
-  shadow: {fileID: 5050674965969801380}
-  tip: {fileID: 0}
-  cost: 0
-  originRank: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  offset: 0
-  backyardOffset: 0.1
-  gravebuster: 0
-  lilyPad: 0
-  aquatic: 0
-  cannotPlaceOnLilyPad: 0
-  stackable: 0
-  isBase: 0
-  baseRequired: 1
-  requireBaseType: 2
-  xRange: {x: 0, y: 0}
-  yRange: {x: 0, y: 0}
-  directPlace: 0
 --- !u!114 &189518348051682882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4403,10 +4366,9 @@ MonoBehaviour:
   ironArmor: []
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
-  beforePlaceScript: {fileID: 0}
   floatObj: {fileID: 0}
   lilyPad: {fileID: 0}
-  caltrop: 0
+  plantType: 128
   movable: 0
   cooldown: 24
   sun: {fileID: 3059534656983569702, guid: 03ef500fd8d463c41a7832859f2f3c45, type: 3}
@@ -4430,18 +4392,6 @@ MonoBehaviour:
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
   rank: 0
---- !u!114 &1227206701537117594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7611632114362076549}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e90085e98b389814c85839d86944e197, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &4259551131681970296
 BoxCollider2D:
   m_ObjectHideFlags: 0
