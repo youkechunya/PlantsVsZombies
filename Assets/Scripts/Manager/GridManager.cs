@@ -366,7 +366,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region 睡莲信息
+    #region 睡莲信息（存储的是睡莲的物体脚本，用于获取当前格子的睡莲）
     /// <summary>
     /// 泳池睡莲信息
     /// </summary>
@@ -632,4 +632,90 @@ public class GridManager : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (grid == null) return;
+        if (plantGridInfo == null) return;
+
+        Gizmos.color = Color.white;
+        Vector3 cellSize = grid.cellSize;
+
+        int width = plantGridInfo.GetLength(0);
+        int height = plantGridInfo.GetLength(1);
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Vector3Int cellPosition = new Vector3Int(x - 6, y - 3);
+                Vector3 worldPos = grid.CellToWorld(cellPosition) + grid.cellSize / 2;
+
+                // 根据格子类型设置颜色
+                if (poolGridInfo != null && poolGridInfo[x, y] == 2)
+                {
+                    // 陆地
+                    if (CheckGridPlaceable(cellPosition))
+                        Gizmos.color = new Color(0, 1, 0, 0.3f);  // 可种植绿色
+                    else if (ExistPlant(cellPosition))
+                        Gizmos.color = new Color(1, 0, 0, 0.3f);  // 有植物红色
+                    else if (ExistTombstone(cellPosition))
+                        Gizmos.color = new Color(0.5f, 0.5f, 0.5f, 0.3f);  // 墓碑灰色
+                    else
+                        Gizmos.color = new Color(1, 1, 0, 0.2f);  // 不可种植黄色
+                }
+                else if (poolGridInfo != null)
+                {
+                    // 水池
+                    if (ExistLilyPad(cellPosition))
+                        Gizmos.color = new Color(0, 1, 1, 0.3f);  // 有睡莲青色
+                    else
+                        Gizmos.color = new Color(0, 0, 1, 0.2f);  // 水池蓝色
+                }
+                else
+                {
+                    continue;
+                }
+
+                // 绘制格子
+                Gizmos.DrawCube(worldPos, cellSize * 0.9f);
+
+                // 绘制边框
+                Gizmos.color = Color.white;
+                Gizmos.DrawWireCube(worldPos, cellSize * 0.9f);
+
+                // 如果有冰道，绘制冰道标记
+                if (iceGridInfo != null && iceGridInfo[x, y])
+                {
+                    Gizmos.color = new Color(0.5f, 0.8f, 1f, 0.5f);
+                    Gizmos.DrawCube(worldPos, cellSize * 0.7f);
+                }
+            }
+        }
+
+        // 绘制坐标文字（可选，在Scene视图中显示格子坐标）
+        if (UnityEditor.Selection.activeGameObject == gameObject)
+        {
+            GUIStyle style = new GUIStyle();
+            style.normal.textColor = Color.white;
+            style.fontSize = 12;
+
+            for (int x = 0; x < width; x++)
+            {
+                for (int y = 0; y < height; y++)
+                {
+                    Vector3Int cellPosition = new Vector3Int(x - 6, y - 3);
+                    Vector3 worldPos = grid.CellToWorld(cellPosition) + grid.cellSize / 2;
+                    worldPos.y -= grid.cellSize.y / 3;
+
+                    UnityEditor.Handles.BeginGUI();
+                    Vector3 screenPos = UnityEditor.HandleUtility.WorldToGUIPoint(worldPos);
+                    UnityEngine.GUI.Label(new Rect(screenPos.x - 20, screenPos.y - 10, 40, 20),
+                        $"{cellPosition.x},{cellPosition.y}", style);
+                    UnityEditor.Handles.EndGUI();
+                }
+            }
+        }
+    }
+#endif
 }

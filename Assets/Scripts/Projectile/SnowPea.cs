@@ -26,6 +26,5 @@ public class SnowPea : BaseProjectile
             beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
         }
         base.HitEvent(beHitObject);
-        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 }

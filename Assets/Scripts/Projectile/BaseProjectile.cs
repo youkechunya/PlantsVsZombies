@@ -159,6 +159,9 @@ public class BaseProjectile : MonoBehaviour
 
     protected void Hit(BaseCharacter beHitObject)
     {
+        if (beHitObject == null)
+            return;
+
         // 如果不能对空但判定者在空中就跳过
         if (!antiAir && beHitObject.flyable)
             return;

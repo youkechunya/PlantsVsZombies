@@ -93,6 +93,7 @@ public class ObjectPool : MonoBehaviour
     /// <param name="obj"></param>
     private void ReturnToPool(string key, GameObject obj)
     {
+        //Debug.Log($"{obj.name} {obj.GetInstanceID()} 准备返回对象池");
         if (obj == null)
         {
             Debug.LogWarning("警告：调用返回对象池方法时传入的对象为空！");
@@ -122,7 +123,9 @@ public class ObjectPool : MonoBehaviour
         obj.transform.SetParent(transform);
         obj.SetActive(false);
         pool.Enqueue(obj);
-        activeObject.Remove(obj);
+        if (activeObject.Contains(obj))
+            activeObject.Remove(obj);
+        //Debug.Log($"{obj.name} {obj.GetInstanceID()} 返回对象池成功");
     }
 
     /// <summary>
@@ -185,7 +188,7 @@ public class ObjectPool : MonoBehaviour
         var tempList = new List<GameObject>(activeObject);
         tempList.ForEach(i =>
         {
-            if (i.name.Replace("(Clone)","").Trim() != withouts)
+            if (i.name.Replace("(Clone)", "").Trim() != withouts)
                 ReturnToPool(i.name, i);
         });
     }

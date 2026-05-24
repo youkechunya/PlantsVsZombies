@@ -611,7 +611,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -7.256, y: -1.7, z: 0}
-  m_LocalScale: {x: 0.72, y: 0.72, z: 0.72}
+  m_LocalScale: {x: 0.64, y: 0.64, z: 0.64}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1725891845865228481}
@@ -769,10 +769,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8692b27b7f9b10e4db3ca4f840a00057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  originSize: 0.72
+  originSize: 0.64
   masterSpeed: 1
   currentSpeed: 0
-  spawnOffset: {x: 0, y: 0.225, z: 0}
+  spawnOffset: {x: 0, y: 0.125, z: 0}
   baseMaxHealth: 300
   maxHealth: 0
   health: 0

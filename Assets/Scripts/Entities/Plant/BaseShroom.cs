@@ -8,9 +8,12 @@ public class BaseShroom : MonoBehaviour
     [SerializeField] private SpriteRenderer eyes;
     [SerializeField] private bool isSleeping;
 
+    BasePlant basePlant;
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        basePlant = GetComponent<BasePlant>();
     }
 
     private void OnEnable()
@@ -29,6 +32,7 @@ public class BaseShroom : MonoBehaviour
                 eyes.gameObject.SetActive(true);
                 isSleeping = true;
             }
+            basePlant.IsInvincible = false;
         }
     }
 
@@ -44,5 +48,7 @@ public class BaseShroom : MonoBehaviour
     {
         isSleeping = false;
         eyes.gameObject.SetActive(false);
+        if (basePlant != null && basePlant is CharredPlant)
+            basePlant.IsInvincible = true;
     }
 }

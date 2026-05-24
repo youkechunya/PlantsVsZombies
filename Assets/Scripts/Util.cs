@@ -173,28 +173,26 @@ public static class Util
             AudioManager.Instance.sfxPool.PlaySFX("plant1");
         }
         // 确认放置位置
-        Vector3 placePos = GridManager.grid.GetCellCenterWorld(position) + new Vector3(0, basePlant.spawnOffset.y);
+        Vector3 placePos = GridManager.grid.GetCellCenterWorld(position) + basePlant.spawnOffset;
         // 如果是普通植物
         if (!basePlant.plantType.HasFlag(PlantType.LilyPad))
         {
             if (GridManager.Instance.CheckIsPool(position))
+                placePos += new Vector3(0, 0.05f);
+            if (LevelManager.Instance.totalRow == 6)
                 placePos += new Vector3(0, 0.1f);
-            // 再次确认当前位置
             if (placePos == targetPosition)
-                // 更新当前位置
                 plantObj.transform.position = targetPosition;
             else
-                plantObj.transform.position = GridManager.grid.GetCellCenterWorld(position);
+                plantObj.transform.position = placePos;
         }
         // 如果是睡莲
         else
         {
-            // 再次确认当前位置
             if (placePos == targetPosition)
-                // 更新当前位置
                 plantObj.transform.position = targetPosition;
             else
-                plantObj.transform.position = GridManager.grid.GetCellCenterWorld(position);
+                plantObj.transform.position = placePos;
         }
         if (basePlant.plantType.HasFlag(PlantType.IsBase))
         {

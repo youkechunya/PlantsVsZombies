@@ -21,7 +21,7 @@ public class FootballZombie : BaseZombie
         if (Elite && firstAttack == 0)
         {
             firstAttack++;
-            target.GetComponent<BaseCharacter>().TakeDamage(gameObject, 99999, transform.position);
+            target.GetComponent<BaseCharacter>().TakeDamage(gameObject, 999999999, transform.position);
         }
         else
             target.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position);

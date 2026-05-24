@@ -455,7 +455,8 @@ public class LevelManager : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         StartCoroutine(startButton.StartGameIEnumerator());
-        seedBank.DOAnchorPosY(-70, 0.4f);
+        if (levelConfig.selectable || (!levelConfig.selectable && levelConfig.originSeedID != null && levelConfig.originSeedID.Length != 0))
+            seedBank.DOAnchorPosY(-70, 0.4f);
     }
 
     public void ZombieSpawner()

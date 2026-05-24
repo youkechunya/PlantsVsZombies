@@ -13,10 +13,15 @@ public class PolevaulterZombie : BaseZombie
 
     protected string jumpSoundName = "polevault";
 
+    protected override void Awake()
+    {
+        base.Awake();
+        coll = GetComponent<Collider2D>();
+    }
+
     protected override void Initialized()
     {
         base.Initialized();
-        coll = GetComponent<Collider2D>();
         isJump = false;
         do
         {

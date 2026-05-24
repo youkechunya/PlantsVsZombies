@@ -847,7 +847,7 @@ MonoBehaviour:
   currentState: 0
   floatObj: {fileID: 0}
   lilyPad: {fileID: 0}
-  plantType: 0
+  plantType: 64
   movable: 0
   projectile:
   - {fileID: 6421076655213661521, guid: 244c6c83f6209244380c7a16780397ae, type: 3}

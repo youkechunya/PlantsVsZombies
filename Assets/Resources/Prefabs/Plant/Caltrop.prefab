@@ -709,7 +709,7 @@ MonoBehaviour:
   currentState: 0
   floatObj: {fileID: 0}
   lilyPad: {fileID: 0}
-  plantType: 16
+  plantType: 336
   movable: 0
 --- !u!114 &6459572509631443986
 MonoBehaviour:

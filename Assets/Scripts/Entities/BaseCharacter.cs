@@ -829,6 +829,8 @@ public class BaseCharacter : MonoBehaviour
 
         // 重置血量
         MaxHealth = baseMaxHealth;
+        Health = MaxHealth;
+        OnHealthBarUpdate?.Invoke();
 
         // 启用资历脚本
         veterancySystem.enabled = true;

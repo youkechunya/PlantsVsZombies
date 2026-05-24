@@ -522,13 +522,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eb9ad6ec68b0b948ae0353ef106e217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 0.83
   masterSpeed: 1
   currentSpeed: 0
-  spawnOffset: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: 0, y: 0.05, z: 0}
   baseMaxHealth: 500
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -547,6 +549,7 @@ MonoBehaviour:
   fearDuration: 12
   fear: 0
   fragile: 0
+  radiance: 0
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
@@ -558,7 +561,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 0.83
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -573,6 +575,9 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  diving: 0
+  projectileAttackable: 1
+  ironArmor: []
   zombieType: 4
   waitingStart: 0
   detectedPoint: {fileID: 4361106312532859746}
@@ -1663,6 +1668,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &5484861909956490178
 GameObject:
   m_ObjectHideFlags: 0

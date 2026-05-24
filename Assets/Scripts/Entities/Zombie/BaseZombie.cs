@@ -197,7 +197,10 @@ public abstract class BaseZombie : BaseCharacter
     protected virtual void UpdateWalking()
     {
         if (transform.position.x > 12f)
+        {
+            DeadInWaveInfluence();
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        }
 
         // 检查前方是否有敌人
         RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
@@ -302,6 +305,7 @@ public abstract class BaseZombie : BaseCharacter
         if (armor != null && !ignoreArmor)
         {
             bool block = armor.TakeDamage(attacker, damage, hitPoint, penetrate);
+            Debug.Log("二类防具格挡：" + block);
             // 优先对防具计算伤害
             OnDebuffGetter?.Invoke(!block);
             OnDebuffGetter = null;
@@ -333,7 +337,7 @@ public abstract class BaseZombie : BaseCharacter
                     // 触发断手
                     lossArm = true;
                     animator.SetBool("LostArm", lossArm);
-                    StartCoroutine(LossArm());
+                    LossArm();
                 }
             }
             // 如果血量小于死亡血量
@@ -372,7 +376,7 @@ public abstract class BaseZombie : BaseCharacter
         LastZombieDieEvent?.Invoke(gameObject);
     }
 
-    public IEnumerator LossArm()
+    public void LossArm()
     {
         // 播放音效
         AudioManager.Instance.sfxPool.PlaySFX("loadingbar_flower");
@@ -389,11 +393,6 @@ public abstract class BaseZombie : BaseCharacter
         // 掉落手臂
         lossArmObj.transform.DOMoveY(lossArmObj.transform.position.y - 0.3f, 1f);
         lossArmObj.transform.DORotate(new Vector3(0, 0, lossArmObj.transform.rotation.z + 90), 1f);
-        yield return new WaitForSeconds(1f);
-        // 断手消失
-        armSprite.DOColor(Color.clear, 1f).WaitForCompletion();
-        if (lossArmObj != null && lossArmObj.activeInHierarchy)
-            GameEvents.OnReturnToPool(lossArmObj.name, lossArmObj);
     }
 
     /// <summary>

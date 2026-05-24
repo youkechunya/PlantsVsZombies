@@ -522,7 +522,7 @@ MonoBehaviour:
   originSize: 0.85
   masterSpeed: 1
   currentSpeed: 0
-  spawnOffset: {x: 0, y: 0.1, z: 0}
+  spawnOffset: {x: 0, y: 0.2, z: 0}
   baseMaxHealth: 8000
   maxHealth: 0
   health: 0

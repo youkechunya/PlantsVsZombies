@@ -17,12 +17,20 @@ public class GameBoard : MonoBehaviour
             if (value < 0 || value > Mathf.FloorToInt((levelList.Count - 1) / 18))
                 return;
 
+            if (boardType == BoardType.Advantage)
+            {
+                if (value > Mathf.FloorToInt((GlobalManager.Instance.unlockAdvantageLevel - 1) / 18))
+                    return;
+            }
+
             currentPage = value;
 
             for (int i = 0; i < levelList.Count; i++)
             {
                 if (levelList[i] != null)
+                {
                     levelList[i].SetActive(false);
+                }
             }
 
             for (int i = 0; i < 18; i++)
@@ -36,7 +44,7 @@ public class GameBoard : MonoBehaviour
 
                 if (boardType == BoardType.Advantage)
                 {
-                    if (i < GlobalManager.Instance.unlockAdvantageLevel)
+                    if (index < GlobalManager.Instance.unlockAdvantageLevel)
                         levelList[index].SetActive(true);
                 }
                 else

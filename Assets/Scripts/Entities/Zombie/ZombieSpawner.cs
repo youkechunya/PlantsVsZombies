@@ -309,7 +309,7 @@ public class ZombieSpawner : MonoBehaviour
                     float randomOffset = Random.Range(-0.2f, 0.2f);
                     float randomSpeed = Random.Range(0.7f, 1.1f);
                     Vector3 spawnPosition = new(6.2f + randomOffset, yStart - randomRow * yOffset);
-                    SpawnZombie(waveInfo[i].type.ToString(), randomSpeed, randomRow,spawnPosition);
+                    SpawnZombie(waveInfo[i].type.ToString(), randomSpeed, randomRow, spawnPosition);
                 }
             }
             if (wave == LevelConfig.totalWave)
@@ -320,6 +320,22 @@ public class ZombieSpawner : MonoBehaviour
                     GameObject boss = ObjectPool.Instance.GetFromPool(level.levelConfig.bossList[0].name.Replace("(Clone)", ""));
                     boss.transform.position = new Vector2(4.43f, -0.46f);
                 }
+            }
+            float yetiSpawn = Random.Range(0.0f, 100.0f);
+            if (yetiSpawn <= 1f)
+            {
+                int randomRow = Random.Range(0, totalRow);
+                if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
+                {
+                    do
+                    {
+                        randomRow = Random.Range(0, totalRow);
+                    } while (randomRow == 2 || randomRow == 3);
+                }
+                float randomOffset = Random.Range(-0.2f, 0.2f);
+                float randomSpeed = Random.Range(0.7f, 1.1f);
+                Vector3 spawnPosition = new(6.2f + randomOffset, yStart - randomRow * yOffset);
+                SpawnZombie("YetiZombie", randomSpeed, randomRow, spawnPosition);
             }
             StartCoroutine(OnWaveMoving());
         }
@@ -529,7 +545,7 @@ public class ZombieSpawner : MonoBehaviour
     /// <param name="moveSpeed"></param>
     /// <param name="spawnRow"></param>
     /// <param name="spawnPosition"></param>
-    public void SpawnZombie(string zombieName,float moveSpeed,int spawnRow,Vector3 spawnPosition)
+    public void SpawnZombie(string zombieName, float moveSpeed, int spawnRow, Vector3 spawnPosition)
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();

@@ -6703,6 +6703,7 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  border: {fileID: 0}
 --- !u!1 &3178167810323932718
 GameObject:
   m_ObjectHideFlags: 0
@@ -7546,7 +7547,7 @@ Transform:
   m_GameObject: {fileID: 7350618618131524668}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.305, y: 0.366, z: 0}
+  m_LocalPosition: {x: 0.3, y: 0.535, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12596,6 +12597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d80560f9c5d9cb24288d2ee8d8a2bee2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originSize: 0.81
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -12603,6 +12605,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -12621,6 +12624,7 @@ MonoBehaviour:
   fearDuration: 12
   fear: 0
   fragile: 0
+  radiance: 0
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
@@ -12632,7 +12636,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  originSize: 0.81
   plantLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -12647,6 +12650,9 @@ MonoBehaviour:
   inPool: 0
   isGrab: 0
   flyable: 0
+  diving: 0
+  projectileAttackable: 1
+  ironArmor: []
   zombieType: 6
   waitingStart: 0
   detectedPoint: {fileID: 5210680802132074310}
@@ -12686,7 +12692,7 @@ MonoBehaviour:
     appearances: []
     hitSounds: []
     centerPoint: {fileID: 0}
-    defenseAngleRange: {x: 180, y: 225}
+    defenseAngleRange: {x: 180, y: 270}
     type: 0
     criticalHps: 
     currentHP: 0

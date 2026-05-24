@@ -33866,7 +33866,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 2.1
+  - time: 1.9
     functionName: JumpCompleted
     data: 
     objectReferenceParameter: {fileID: 0}

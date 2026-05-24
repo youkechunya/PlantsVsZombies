@@ -69,7 +69,9 @@ public class Tanglekelp : BasePlant
 
     public void ReturnToPool()
     {
-        DeadEvent(null);
+        StopAllCoroutines();
+        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     protected override void SpecialEffect()

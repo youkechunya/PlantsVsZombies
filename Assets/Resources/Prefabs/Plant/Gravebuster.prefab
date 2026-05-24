@@ -1355,7 +1355,7 @@ MonoBehaviour:
   currentState: 0
   floatObj: {fileID: 0}
   lilyPad: {fileID: 0}
-  plantType: 0
+  plantType: 2
   movable: 0
   zombies:
   - {fileID: 4359377191940448949, guid: 67608c97c8c50184680623a0e3f9afa7, type: 3}

@@ -29,9 +29,4 @@ public class ReturnToPoolByAnimator : MonoBehaviour
     {
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
-
-    private void OnDisable()
-    {
-        Return();
-    }
 }

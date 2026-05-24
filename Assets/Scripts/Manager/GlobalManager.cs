@@ -62,7 +62,7 @@ public class GlobalManager : MonoBehaviour
     public bool[] encounteredZombie = new bool[27];
     public bool unLockWheelBarrow;
 
-    private readonly int advantureLevelCount = 34;
+    private readonly int advantureLevelCount = 35;
     public bool[] advantureCompleted;
     private readonly int miniGameCount = 3;
     public bool[] miniGameCompleted;

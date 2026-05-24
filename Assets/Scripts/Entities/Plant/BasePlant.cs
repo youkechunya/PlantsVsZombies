@@ -161,10 +161,15 @@ public abstract class BasePlant : BaseCharacter
         }
         DeadEvent(attacker);
         OnPlantDeadOnWheelBarrow?.Invoke();
-        // 播放被吃掉的音效
-        AudioManager.Instance.sfxPool.PlaySFX("gulp");
-        // 丢回对象池
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+
+        // 对精英坚果的特殊判断
+        bool isEliteWallNut = (this is WallNut wallNut && wallNut.Elite && this is not TallNut && this is not Pumpkin);
+
+        if (!isEliteWallNut)
+        {
+            AudioManager.Instance.sfxPool.PlaySFX("gulp");
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        }
     }
 
     protected virtual void DeadEvent(GameObject attacker)

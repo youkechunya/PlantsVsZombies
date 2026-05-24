@@ -110,10 +110,17 @@ public class WheelBarrow : Prop
         if (tip == null)
             return;
 
-        targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition);
-        targetPosition.y += currentPlant.spawnOffset.y;
-        tip.SetActive(true);
+        targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
+        // 如果是普通植物
+        if (!currentPlant.plantType.HasFlag(PlantType.LilyPad))
+        {
+            if (GridManager.Instance.CheckIsPool(cellPosition))
+                targetPosition += new Vector3(0, 0.05f);
+            if (LevelManager.Instance.totalRow == 6)
+                targetPosition += new Vector3(0, 0.1f);
+        }
         tip.transform.position = targetPosition;
+        tip.SetActive(true);
     }
 
     private void OnDisable()
@@ -265,6 +272,7 @@ public class WheelBarrow : Prop
     {
         string tipName = currentPlant.name.Replace("(Clone)", "").Trim() + "Tip";
         tip = ObjectPool.Instance.GetFromPool(tipName);
+        tip.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
         tip.GetComponent<BeforePlace>().enabled = false;
 
         if (tip == null)
@@ -463,15 +471,17 @@ public class WheelBarrow : Prop
     /// </summary>
     private void SetPlantFinalPosition()
     {
-        Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + new Vector3(0, currentPlant.spawnOffset.y);
-
+        // 确认放置位置
+        Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
         if (GridManager.Instance.CheckIsPool(cellPosition))
-        {
+            placePos += new Vector3(0, -0.05f);
+        if (LevelManager.Instance.totalRow == 6)
             placePos += new Vector3(0, 0.1f);
-        }
 
-        currentPlant.transform.position = placePos == targetPosition ? targetPosition :
-                                          GridManager.grid.GetCellCenterWorld(cellPosition);
+        if (placePos == targetPosition)
+            currentPlant.transform.position = targetPosition;
+        else
+            currentPlant.transform.position = placePos;
     }
 
     /// <summary>

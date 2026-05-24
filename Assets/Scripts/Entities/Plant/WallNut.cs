@@ -1,10 +1,11 @@
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class WallNut : BasePlant
 {
-    [Header("ÈıÖÖÍâ¹Û")]
+    [Header("ä¸‰ç§å¤–è§‚")]
     [SerializeField] protected Sprite originAppearance;
     [SerializeField] protected Sprite criticalAppearance1;
     [SerializeField] protected Sprite criticalAppearance2;
@@ -12,7 +13,7 @@ public class WallNut : BasePlant
     protected int criticalHP2;
 
     /// <summary>
-    /// Ã¿´Î»ñµÃ¾­ÑéµÄÊ±¼ä
+    /// æ¯æ¬¡è·å¾—ç»éªŒçš„æ—¶é—´
     /// </summary>
     protected float getExpDuration = 1f;
     protected int expGetPerTime = 1;
@@ -31,7 +32,7 @@ public class WallNut : BasePlant
         base.OnEnable();
         if (spriteList.Count == 0)
         {
-            Debug.LogError("Í¼Æ¬Î´¼ÓÔØ£¡£¡£¡");
+            Debug.LogError("å›¾ç‰‡æœªåŠ è½½ï¼ï¼ï¼");
             return;
         }
         spriteList[0].sprite = originAppearance;
@@ -69,7 +70,7 @@ public class WallNut : BasePlant
     {
         if (spriteList.Count == 0)
         {
-            Debug.LogError("Í¼Æ¬Î´¼ÓÔØ£¡£¡£¡");
+            Debug.LogError("å›¾ç‰‡æœªåŠ è½½ï¼ï¼ï¼");
             return;
         }
         if (Health <= criticalHP2)
@@ -87,7 +88,7 @@ public class WallNut : BasePlant
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÆÕÍ¨±ä»¯
+    /// èµ„å†æå‡çš„æ™®é€šå˜åŒ–
     /// </summary>
     protected override void ProperityUpgrade()
     {
@@ -117,58 +118,78 @@ public class WallNut : BasePlant
 
     IEnumerator DeadIEnumerator(GameObject attacker)
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.25f);
+        // è·å–èŒƒå›´å†…çš„åƒµå°¸
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, 1.2f, enemyLayer);
 
-        // »ñÈ¡·¶Î§ÄÚµÄ½©Ê¬
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, 0.32f, enemyLayer);
+        if (hit.collider == null)
+        {
+            hit = Physics2D.Raycast(transform.position, -transform.right, 0.5f, enemyLayer);
+            if (hit.collider == null)
+            {
+                base.DeadEvent(attacker);
+                yield break;
+            }
+        }
 
-        if (colliders == null || colliders.Length == 0)
+        if (!hit.collider.TryGetComponent(out BaseCharacter character))
         {
             base.DeadEvent(attacker);
+            yield break;
         }
-        else
+
+        if (character.IsDead)
         {
-            // ÕÒµ½×î½üµÄ½©Ê¬
-            GameObject nearestZombie = GetNearestZombie(colliders);
-
-            if (nearestZombie != null)
-            {
-                // ÌøÔ¾µ½×î½üµÄ½©Ê¬
-                Vector2 jumpPos = nearestZombie.transform.position;
-                jumpPos.y += 1.5f;
-                transform.DOMove(jumpPos, 0.4f);
-                yield return new WaitForSeconds(0.6f);
-                jumpPos.y -= 1.5f;
-                transform.DOMove(jumpPos, 0.2f);
-                AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
-
-                foreach (Collider2D collider in colliders)
-                {
-                    collider.GetComponent<BaseZombie>().InstantDead();
-                }
-                yield return new WaitForSeconds(0.8f);
-                base.DeadEvent(attacker);
-            }
+            base.DeadEvent(attacker);
+            yield break;
         }
+
+        if (row != character.row)
+        {
+            base.DeadEvent(attacker);
+            yield break;
+        }
+
+        movable = false;
+        IsInvincible = true;
+
+        float offset = hit.collider.transform.position.x - transform.position.x + 0.1f;
+
+        BaseZombie zombieType = hit.collider.GetComponent<BaseZombie>();
+        if (zombieType is DolphinriderZombie)
+            offset += -1.7f;
+        else if (zombieType is BobsledZombie)
+            offset += 0.6f;
+        else if (zombieType is FootballZombie)
+            offset += 0.45f;
+        else if (zombieType is JackboxZombie)
+            offset += 0.4f;
+
+        yield return new WaitForSeconds(1.26f / masterSpeed);
+        Vector2 jumpPos = transform.position;
+        jumpPos.x += offset - 0.7f;
+        jumpPos.y += 1f;
+        transform.DOMove(jumpPos, 0.1f);
+        yield return new WaitForSeconds(0.4f / masterSpeed);
+        jumpPos.y -= 1.2f;
+        transform.DOMove(jumpPos, 0.1f).OnComplete(() =>
+        {
+            Attack();
+            AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
+            base.DeadEvent(attacker);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        });
     }
 
-    private GameObject GetNearestZombie(Collider2D[] colliders)
+    public void Attack()
     {
-        float minDistance = Mathf.Infinity;
-        GameObject nearest = null;
-
-        foreach (var coll in colliders)
-        {
-            if (coll == null) continue;
-
-            float distance = Vector2.Distance(transform.position, coll.transform.position);
-            if (distance < minDistance)
-            {
-                minDistance = distance;
-                nearest = coll.gameObject;
-            }
-        }
-
-        return nearest;
+        GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
+        boom.transform.position = transform.position;
+        Boom boomConfig = boom.GetComponent<Boom>();
+        boomConfig.isCharred = false;
+        boomConfig.isJalapeno = false;
+        boomConfig.damage = 1800;
+        boomConfig.row = row;
+        boomConfig.BoomRadius = 0.3f;
     }
 }
