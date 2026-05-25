@@ -70,7 +70,7 @@ public class Tanglekelp : BasePlant
     public void ReturnToPool()
     {
         StopAllCoroutines();
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

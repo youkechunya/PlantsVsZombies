@@ -642,7 +642,7 @@ public class BaseCharacter : MonoBehaviour
 
     protected virtual void FirepowerUpgrade() { }
     protected virtual void UnitSpeedUpgrade() { }
-    public void UpdateBuffStatus()
+    public virtual void UpdateBuffStatus()
     {
         if (animator == null) return;
         if (pause) return;
@@ -949,9 +949,9 @@ public class BaseCharacter : MonoBehaviour
         {
             if (attacker.TryGetComponent<BasePlant>(out var plant))
             {
-                if (plant.lilyPad != null)
+                if (plant.baseGroundPlant != null && plant.baseGroundPlant is LilyPad)
                 {
-                    plant.lilyPad.veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 0.6f);
+                    plant.baseGroundPlant.veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 0.6f);
                     return;
                 }
             }

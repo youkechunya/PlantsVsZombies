@@ -305,6 +305,13 @@ public class LevelManager : MonoBehaviour
                 poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
                 break;
             case MapType.Roof:
+                grid.transform.localPosition = new Vector2(0.42f, 0.37f);
+                grid.cellSize = new Vector2(0.8f, 0.84f);
+                grid.cellGap = new Vector2(0, 0);
+                xRange = new Vector2(-6, 3);
+                yRange = new Vector2(-3, 2);
+                iceLineRenderers = new GameObject[5];
+                totalRow = 5;
                 break;
         }
         pool.SetActive(levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight);
@@ -352,34 +359,34 @@ public class LevelManager : MonoBehaviour
 
     private void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.H))
-        //{
-        //    AudioManager.Instance.sfxPool.PlaySFX("ucheer");
-        //    spawnTrophy = true;
-        //    GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
-        //    trophy.transform.position = new Vector3(0, 0);
-        //    // 随机偏移
-        //    float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-        //    Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-        //    Util.StartSpawn(trophy.transform, trophy.transform.position, targetPosition);
-        //    trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
-        //}
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            AudioManager.Instance.sfxPool.PlaySFX("ucheer");
+            spawnTrophy = true;
+            GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
+            trophy.transform.position = new Vector3(0, 0);
+            // 随机偏移
+            float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
+            Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
+            Util.StartSpawn(trophy.transform, trophy.transform.position, targetPosition);
+            trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
+        }
 
-        //if (Input.GetKeyDown(KeyCode.L))
-        //{
-        //    Vector3Int position;
-        //    do
-        //    {
-        //        int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
-        //        int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
-        //        position = new(randomX, randomY);
-        //    } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
-        //    GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
-        //    crate.GetComponent<Crate>().CellPosition = position;
-        //    crate.GetComponent<Crate>().row = totalRow - position.y - 4;
-        //    crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
-        //    GridManager.Instance.UpdateCrateGrid(position, 0);
-        //}
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            Vector3Int position;
+            do
+            {
+                int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
+                int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
+                position = new(randomX, randomY);
+            } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
+            GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
+            crate.GetComponent<Crate>().CellPosition = position;
+            crate.GetComponent<Crate>().row = totalRow - position.y - 4;
+            crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
+            GridManager.Instance.UpdateCrateGrid(position, 0);
+        }
     }
 
     private void OnDestroy()
@@ -679,9 +686,21 @@ public class LevelManager : MonoBehaviour
             {
                 Vector3Int checkPoint = new(plantData.position.x - 6, plantData.position.y - 3);
                 BasePlant basePlant = plantData.plant.GetComponent<BasePlant>();
-                if (basePlant.plantType.HasFlag(PlantType.Gravebuster))
+                // 如果当前植物可叠种
+                if (basePlant.plantType.HasFlag(PlantType.Stackable))
                 {
-                    if (!GridManager.Instance.CheckStackableGridPlaceable(checkPoint, basePlant.GetType()))
+                    // 如果当前格子存在该叠种植物 就转为卡片
+                    if (GridManager.Instance.CheckStackableGridPlaceable(checkPoint, basePlant.GetType()))
+                    {
+                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
+                        continue;
+                    }
+                }
+                // 如果当前植物为花盆
+                else if (basePlant.plantType.HasFlag(PlantType.Pot))
+                {
+                    // 如果当前格子存在花盆或植物 就转为卡片
+                    if (GridManager.Instance.GetBaseGroundPlant(checkPoint, typeof(Pot)) != null || GridManager.Instance.ExistPlant(checkPoint))
                     {
                         InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
                         continue;
@@ -689,6 +708,7 @@ public class LevelManager : MonoBehaviour
                 }
                 else
                 {
+                    // 如果当前格子不可种植 就转为卡片
                     if (!GridManager.Instance.CheckGridPlaceable(checkPoint))
                     {
                         InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
@@ -697,7 +717,7 @@ public class LevelManager : MonoBehaviour
                 }
 
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
-                Util.DirectPlacement(plant, checkPoint, plantData.originVeterancy);
+                Util.DirectPlacement(plant, checkPoint, levelConfig.mapType == MapType.Roof, plantData.originVeterancy);
             }
         }
         yield return null;

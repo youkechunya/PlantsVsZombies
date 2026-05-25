@@ -12,5 +12,6 @@ public enum PlantType
     Stackable = 1 << 5,                 // 32
     IsBase = 1 << 6,                    // 64
     BaseRequired = 1 << 7,              // 128
-    Caltrop = 1 << 8                    // 256
+    Caltrop = 1 << 8,                   // 256
+    Pot = 1 << 9,                       // 512
 }

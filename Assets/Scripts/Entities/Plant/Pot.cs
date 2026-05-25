@@ -1,13 +1,10 @@
-public class Pot : BasePlant
+using UnityEngine;
+
+public class Pot : BaseGroundPlant
 {
-    protected override void UpdateAction()
+    protected override void DeadEvent(GameObject attacker)
     {
-
+        base.DeadEvent(attacker);
+        GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(Pot));
     }
-
-    protected override void UpdateIdle()
-    {
-
-    }
-
 }

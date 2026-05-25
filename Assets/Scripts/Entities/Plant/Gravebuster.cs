@@ -43,7 +43,7 @@ public class Gravebuster : BasePlant
         GameObject tombstone = GridManager.Instance.GetGridStone(cellPosition);
         GameEvents.OnReturnToPool(tombstone.name, tombstone);
         GridManager.Instance.UpdateTombstoneGrid(cellPosition, null);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

@@ -39,6 +39,7 @@ public class WheelBarrow : Prop
             {
                 case MapType.FrontyardDay:
                 case MapType.FrontyardNight:
+                case MapType.Roof:
                     xRange = new Vector2(-6, 2);
                     yRange = new Vector2(-3, 1);
                     totalRow = 5;
@@ -48,8 +49,6 @@ public class WheelBarrow : Prop
                     xRange = new Vector2(-6, 2);
                     yRange = new Vector2(-3, 2);
                     totalRow = 6;
-                    break;
-                case MapType.Roof:
                     break;
             }
         }
@@ -114,11 +113,20 @@ public class WheelBarrow : Prop
         // 如果是普通植物
         if (!currentPlant.plantType.HasFlag(PlantType.LilyPad))
         {
-            if (GridManager.Instance.CheckIsPool(cellPosition))
-                targetPosition += new Vector3(0, 0.05f);
+            if (GridManager.Instance.CheckGrid(cellPosition) == 1)
+                targetPosition += new Vector3(0, Util.onLilyPadOffset);
             if (LevelManager.Instance.totalRow == 6)
                 targetPosition += new Vector3(0, 0.1f);
+            if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
+                targetPosition += new Vector3(0, Util.onPotOffset);
         }
+        if (!currentPlant.plantType.HasFlag(PlantType.Pot))
+            if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
+                targetPosition += new Vector3(0, Util.onPotOffset);
+
+        if (levelConfig.mapType == MapType.Roof)
+            targetPosition.y = Util.CalculateRoofYOffset(targetPosition.y, cellPosition.x + 6);
+
         tip.transform.position = targetPosition;
         tip.SetActive(true);
     }
@@ -161,12 +169,18 @@ public class WheelBarrow : Prop
 
         if (currentPlant.plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
         {
-            placementCondition = pos => !GridManager.Instance.CheckIsPool(pos)
+            placementCondition = pos => !(GridManager.Instance.CheckGrid(cellPosition) == 1)
             && GridManager.Instance.CheckGridPlaceable(pos);
         }
         else if (currentPlant.plantType.HasFlag(PlantType.Stackable))
         {
             placementCondition = pos => GridManager.Instance.CheckStackableGridPlaceable(pos, currentPlant.GetType());
+        }
+        else if (currentPlant.plantType.HasFlag(PlantType.Pot))
+        {
+            placementCondition = pos => !(GridManager.Instance.CheckGrid(cellPosition) == 1)
+            && GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) == null
+            && !GridManager.Instance.ExistPlant(pos);
         }
         else
             placementCondition = pos => GridManager.Instance.CheckGridPlaceable(pos);
@@ -222,12 +236,16 @@ public class WheelBarrow : Prop
         }
         else
         {
-            GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, 1, null);
+            GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, false, null);
         }
 
         if (currentPlant.plantType.HasFlag(PlantType.IsBase))
         {
             GridManager.Instance.RemoveBasePlantGrid(cellPosition, currentPlant.GetType());
+        }
+        if (currentPlant.plantType.HasFlag(PlantType.Pot))
+        {
+            GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, currentPlant.GetType());
         }
     }
 
@@ -258,10 +276,9 @@ public class WheelBarrow : Prop
         // 订阅死亡事件
         currentPlant.OnPlantDeadOnWheelBarrow += PlantDeadOnWheelBarrow;
 
-        // 处理睡莲关系
-        if (currentPlant.lilyPad != null)
+        if (currentPlant.baseGroundPlant != null)
         {
-            currentPlant.lilyPad.RemoveFromLilyPad();
+            currentPlant.baseGroundPlant.RemoveFromBaseGroundPlant();
         }
     }
 
@@ -334,7 +351,12 @@ public class WheelBarrow : Prop
     private void ExecutePlacePlant()
     {
         UpdateGridAfterPlace();
-        HandlePoolPlacement();
+        HandlePlaceSpecialEffect();
+        // 处理睡莲关系
+        if (!(currentPlant.plantType.HasFlag(PlantType.LilyPad) || currentPlant.plantType.HasFlag(PlantType.Pot)))
+        {
+            AttachToBaseGroundPlant();
+        }
         RestorePlantVisuals();
         FinalizePlantPlacement();
         CleanupAfterPlacement();
@@ -351,18 +373,25 @@ public class WheelBarrow : Prop
         }
         else
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 0, currentPlant);
+            if (currentPlant.plantType.HasFlag(PlantType.Pot))
+                GridManager.Instance.AddGroundPlantGrid(cellPosition, (BaseGroundPlant)currentPlant);
+            else
+                GridManager.Instance.UpdatePlantGrid(cellPosition, true, currentPlant);
         }
-
+        // 处理基础植物
+        if (currentPlant.plantType.HasFlag(PlantType.IsBase))
+        {
+            GridManager.Instance.AddBasePlantGrid(cellPosition, currentPlant.GetType(), currentPlant.gameObject);
+        }
         currentPlant.cellPosition = cellPosition;
     }
 
     /// <summary>
-    /// 处理水池种植逻辑
+    /// 处理种植特效
     /// </summary>
-    private void HandlePoolPlacement()
+    private void HandlePlaceSpecialEffect()
     {
-        if (!GridManager.Instance.CheckIsPool(cellPosition))
+        if (!(GridManager.Instance.CheckGrid(cellPosition) == 1))
         {
             HandleLandPlacement();
             return;
@@ -391,8 +420,6 @@ public class WheelBarrow : Prop
     /// </summary>
     private void HandleWaterPlacement()
     {
-        targetPosition.y += 0.1f;
-
         // 水池特效
         GameObject water = ParticlePool.Instance.GetFromPool("Water");
         Vector3 ground = targetPosition;
@@ -410,12 +437,6 @@ public class WheelBarrow : Prop
         {
             CreateFloatObject();
         }
-
-        // 处理睡莲关系
-        if (!currentPlant.plantType.HasFlag(PlantType.LilyPad))
-        {
-            AttachToLilyPad();
-        }
     }
 
     /// <summary>
@@ -431,15 +452,17 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// 附着到睡莲
+    /// 附着到底盘植物上
     /// </summary>
-    private void AttachToLilyPad()
+    private void AttachToBaseGroundPlant()
     {
-        LilyPad pad = GridManager.Instance.GetLilyPad(cellPosition);
-        if (pad != null)
+        BaseGroundPlant baseGroundPlant = GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot));
+        if (baseGroundPlant == null)
+            baseGroundPlant = GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(LilyPad));
+        if (baseGroundPlant != null)
         {
-            pad.plant = currentPlant;
-            currentPlant.lilyPad = pad;
+            baseGroundPlant.Plant = currentPlant;
+            currentPlant.baseGroundPlant = baseGroundPlant;
         }
     }
 
@@ -473,10 +496,16 @@ public class WheelBarrow : Prop
     {
         // 确认放置位置
         Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
-        if (GridManager.Instance.CheckIsPool(cellPosition))
-            placePos += new Vector3(0, -0.05f);
+        if (GridManager.Instance.CheckGrid(cellPosition) == 1)
+            placePos += new Vector3(0, Util.onLilyPadOffset);
         if (LevelManager.Instance.totalRow == 6)
             placePos += new Vector3(0, 0.1f);
+        if (!currentPlant.plantType.HasFlag(PlantType.Pot))
+            if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
+                placePos += new Vector3(0, Util.onPotOffset);
+
+        if (levelConfig.mapType == MapType.Roof)
+            placePos.y = Util.CalculateRoofYOffset(placePos.y, cellPosition.x + 6);
 
         if (placePos == targetPosition)
             currentPlant.transform.position = targetPosition;
@@ -495,12 +524,6 @@ public class WheelBarrow : Prop
         // 恢复植物逻辑
         currentPlant.Pause = false;
         StartCoroutine(ReTaggedPlant(currentPlant));
-
-        // 处理基础植物
-        if (currentPlant.plantType.HasFlag(PlantType.IsBase))
-        {
-            GridManager.Instance.AddBasePlantGrid(cellPosition, currentPlant.GetType(), currentPlant.gameObject);
-        }
     }
 
     /// <summary>

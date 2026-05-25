@@ -124,6 +124,10 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 mapSize = new Vector2Int(13, 10);
                 break;
             case MapType.Roof:
+                lines = 5;
+                eachCarInterval = 0.85f;
+                // 地图外还得再算两圈
+                mapSize = new Vector2Int(13, 9);
                 break;
         }
         for (int i = 0; i < lines; i++)

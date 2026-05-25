@@ -232,14 +232,16 @@ public class PotatoMine : BasePlant
             boomConfig.row = 10;
         boomConfig.BoomRadius = explodeRange;
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
 
         if (veterancySystem.Rank == 3)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, cellPosition);
+            Util.DirectPlacement(plant, cellPosition, LevelManager.Instance.levelConfig.mapType == MapType.Roof);
         }
 
+        if (baseGroundPlant != null)
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

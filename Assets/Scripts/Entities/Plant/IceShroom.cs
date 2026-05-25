@@ -57,9 +57,11 @@ public class IceShroom : BasePlant
             }
         }
 
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
 
         affectedZombies.Clear();
+        if (baseGroundPlant != null)
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

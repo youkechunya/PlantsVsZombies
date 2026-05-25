@@ -49,7 +49,9 @@ public class CharredPlant : BasePlant
         boomConfig.row = 10;
         boomConfig.BoomRadius = explodeRange;
         AudioManager.Instance.sfxPool.PlaySFX(sound.name);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+        if (baseGroundPlant != null)
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

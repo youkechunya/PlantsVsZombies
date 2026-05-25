@@ -34,44 +34,45 @@ public class GridManager : MonoBehaviour
             {
                 case MapType.FrontyardDay:
                 case MapType.FrontyardNight:
-                case MapType.Roof:
-                    plantGridInfo = new bool[9, 5];
-                    plantObjGridInfo = new BasePlant[9, 5];
-                    crateGridInfo = new bool[9, 5];
-                    poolGridInfo = new int[9, 5];
-                    tombstoneGridInfo = new GameObject[9, 5];
-                    floatGridInfo = new GameObject[9, 5];
-                    lilyPadGridInfo = new LilyPad[9, 5];
-                    iceGridInfo = new bool[9, 5];
-                    stackableGridInfo = new Dictionary<Type, BasePlant>[9, 5];
-                    InitializedStackableGrid(9, 5);
-                    basePlantGridInfo = new Dictionary<Type, GameObject>[9, 5];
-                    InitializedBasePlantGrid(9, 5);
                     hasPool = false;
-                    InitializedPool(9, 5);
+                    onRoof = false;
+                    InitializedAllGrid(9, 5);
                     break;
                 case MapType.BackyardDay:
                 case MapType.BackyardNight:
-                    plantGridInfo = new bool[9, 6];
-                    plantObjGridInfo = new BasePlant[9, 6];
-                    crateGridInfo = new bool[9, 6];
-                    poolGridInfo = new int[9, 6];
-                    tombstoneGridInfo = new GameObject[9, 6];
-                    floatGridInfo = new GameObject[9, 6];
-                    lilyPadGridInfo = new LilyPad[9, 6];
-                    iceGridInfo = new bool[9, 6];
-                    stackableGridInfo = new Dictionary<Type, BasePlant>[9, 6];
-                    InitializedStackableGrid(9, 6);
-                    basePlantGridInfo = new Dictionary<Type, GameObject>[9, 6];
-                    InitializedBasePlantGrid(9, 6);
                     hasPool = true;
-                    InitializedPool(9, 6);
+                    onRoof = false;
+                    InitializedAllGrid(9, 6);
+                    break;
+                case MapType.Roof:
+                    hasPool = false;
+                    onRoof = true;
+                    InitializedAllGrid(9, 5);
                     break;
             }
         }
     }
 
+    private void InitializedAllGrid(int width, int height)
+    {
+        plantGridInfo = new bool[width, height];
+        plantObjGridInfo = new BasePlant[width, height];
+        crateGridInfo = new bool[width, height];
+        groundGridInfo = new int[width, height];
+        tombstoneGridInfo = new GameObject[width, height];
+        floatGridInfo = new GameObject[width, height];
+        baseGroundPlantGridInfo = new Dictionary<Type, BaseGroundPlant>[width, height];
+        InitializedGroundPlantGrid(width, height);
+        iceGridInfo = new bool[width, height];
+        stackableGridInfo = new Dictionary<Type, BasePlant>[width, height];
+        InitializedStackableGrid(width, height);
+        basePlantGridInfo = new Dictionary<Type, GameObject>[width, height];
+        InitializedBasePlantGrid(width, height);
+        InitializedPool(width, height);
+    }
+
     private bool hasPool;
+    private bool onRoof;
 
     /// <summary>
     /// 种植网格
@@ -94,31 +95,36 @@ public class GridManager : MonoBehaviour
         if (!CheckLegalGrid(cellPosition)) return false;
 
         // 如果在陆地上
-        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
+        if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 0)
         {
             //       不存在植物                    不存在墓碑                       不存在冰道
             return !ExistPlant(cellPosition) && !ExistTombstone(cellPosition) && !ExistIce(cellPosition);
         }
         // 如果在水池上
+        else if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 1)
+        {
+            //      不存在植物（不包括睡莲）               存在睡莲
+            return !ExistPlant(cellPosition) && GetBaseGroundPlant(cellPosition, typeof(LilyPad)) != null;
+        }
+        // 如果在屋顶上
         else
         {
-            //      不存在植物                   存在睡莲
-            return !ExistPlant(cellPosition) && ExistLilyPad(cellPosition);
+            //      不存在植物（不包括花盆）            存在花盆
+            return !ExistPlant(cellPosition) && GetBaseGroundPlant(cellPosition,typeof(Pot)) != null;
         }
-
     }
 
     /// <summary>
-    /// 更新网格状态，status = 0时为放置，= 1时为销毁
+    /// 更新网格状态
     /// </summary>
     /// <param name="position"></param>
     /// <param name="status"></param>
-    public void UpdatePlantGrid(Vector3Int position, int status, BasePlant plant)
+    public void UpdatePlantGrid(Vector3Int position, bool hasPlant, BasePlant plant)
     {
         int x = position.x + 6;
         int y = position.y + 3;
 
-        plantGridInfo[x, y] = status == 0;
+        plantGridInfo[x, y] = hasPlant;
         plantObjGridInfo[x, y] = plant;
     }
 
@@ -167,7 +173,10 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool CheckGridCanPlaceCrate(Vector3Int cellPosition)
     {
-        return !ExistPlant(cellPosition) && !ExistCrate(cellPosition) && !ExistLilyPad(cellPosition);
+        return !ExistPlant(cellPosition)
+            && !ExistCrate(cellPosition)
+            && GetBaseGroundPlant(cellPosition, typeof(LilyPad)) == null
+            && GetBaseGroundPlant(cellPosition, typeof(Pot)) == null;
     }
 
     /// <summary>
@@ -214,63 +223,58 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region 泳池信息
+    #region 地板信息
     /// <summary>
-    /// 泳池网格信息  为 2 即陆地，否则为泳池：0为无睡莲   1为有睡莲
+    /// 地板网格信息  为 0 即陆地，1 为水池，2 为屋顶
     /// </summary>
-    private int[,] poolGridInfo;
-    public bool CheckGridCanPlaceLilyPad(Vector3Int cellPosition)
-    {
-        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
-            return false;
+    private int[,] groundGridInfo;
 
-        return !ExistLilyPad(cellPosition);
+    /// <summary>
+    /// 检查当前格子  0：陆地    1：水池    2：屋顶
+    /// </summary>
+    /// <param name="cellPosition"></param>
+    /// <returns></returns>
+    public int CheckGrid(Vector3Int cellPosition)
+    {
+        return groundGridInfo[cellPosition.x + 6, cellPosition.y + 3];
     }
 
     /// <summary>
-    /// 更新水池网格状态，status = 0时为销毁睡莲，= 1时为放置睡莲， = 2时为陆地标记
+    /// 更新地板网格状态  0：陆地    1：水池    2：屋顶
     /// </summary>
     /// <param name="position"></param>
     /// <param name="status"></param>
-    public void UpdatePoolGrid(Vector3Int position, int status)
+    public void UpdateGroundGrid(Vector3Int position, int status)
     {
         int x = position.x + 6;
         int y = position.y + 3;
 
-        poolGridInfo[x, y] = status;
-        if (status == 0) RemoveLilyPadGrid(position);
+        groundGridInfo[x, y] = status;
     }
 
     /// <summary>
-    /// 查看该水格子是否存在睡莲 
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool ExistLilyPad(Vector3Int position)
-    {
-        return poolGridInfo[position.x + 6, position.y + 3] == 1;
-    }
-
-    /// <summary>
-    /// 判断当前格子是否为水池  True:水池    False:陆地
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool CheckIsPool(Vector3Int position)
-    {
-        return poolGridInfo[position.x + 6, position.y + 3] != 2;
-    }
-
-    /// <summary>
-    /// 初始化水池
+    /// 初始化地板
     /// </summary>
     private void InitializedPool(int width, int height)
     {
-        for (int x = -6; x < width - 6; x++)
+        if (onRoof)
         {
-            for (int y = -3; y <= height - 4; y++)
+            for (int x = -6; x < width - 6; x++)
             {
-                UpdatePoolGrid(new Vector3Int(x, y), 2);
+                for (int y = -3; y <= height - 4; y++)
+                {
+                    UpdateGroundGrid(new Vector3Int(x, y), 2);
+                }
+            }
+        }
+        else
+        {
+            for (int x = -6; x < width - 6; x++)
+            {
+                for (int y = -3; y <= height - 4; y++)
+                {
+                    UpdateGroundGrid(new Vector3Int(x, y), 0);
+                }
             }
         }
         if (hasPool)
@@ -279,7 +283,7 @@ public class GridManager : MonoBehaviour
             {
                 for (int y = -1; y < 1; y++)
                 {
-                    UpdatePoolGrid(new Vector3Int(x, y), 0);
+                    UpdateGroundGrid(new Vector3Int(x, y), 1);
                 }
             }
         }
@@ -366,35 +370,52 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region 睡莲信息（存储的是睡莲的物体脚本，用于获取当前格子的睡莲）
+    #region 底盘植物信息（存储的是睡莲或花盆等底盘植物的物体脚本，用于获取当前格子的睡莲）
     /// <summary>
-    /// 泳池睡莲信息
+    /// 底盘植物信息
     /// </summary>
-    private LilyPad[,] lilyPadGridInfo;
+    private Dictionary<Type, BaseGroundPlant>[,] baseGroundPlantGridInfo;
 
-    public void AddLilyPadGrid(Vector3Int position, LilyPad lilyPad)
+    public void AddGroundPlantGrid(Vector3Int position, BaseGroundPlant baseGroundPlant)
     {
-        if (lilyPadGridInfo == null) return;
+        if (baseGroundPlantGridInfo == null) return;
 
         int x = position.x + 6;
         int y = position.y + 3;
 
-        lilyPadGridInfo[x, y] = lilyPad;
+        baseGroundPlantGridInfo[x, y].Add(baseGroundPlant.GetType(), baseGroundPlant);
     }
 
-    private void RemoveLilyPadGrid(Vector3Int position)
+    public void RemoveBaseGroundPlantGrid(Vector3Int position, Type groundPlantType)
     {
-        if (lilyPadGridInfo == null) return;
+        if (baseGroundPlantGridInfo == null) return;
 
         int x = position.x + 6;
         int y = position.y + 3;
 
-        lilyPadGridInfo[x, y] = null;
+        baseGroundPlantGridInfo[x, y].Remove(groundPlantType);
     }
 
-    public LilyPad GetLilyPad(Vector3Int position)
+    public BaseGroundPlant GetBaseGroundPlant(Vector3Int position, Type groundPlantType)
     {
-        return lilyPadGridInfo[position.x + 6, position.y + 3];
+        var dict = baseGroundPlantGridInfo[position.x + 6, position.y + 3];
+        if (dict.TryGetValue(groundPlantType, out var value))
+        {
+            return value;
+        }
+        return null;
+    }
+
+
+    private void InitializedGroundPlantGrid(int width, int height)
+    {
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                baseGroundPlantGridInfo[i, j] = new Dictionary<Type, BaseGroundPlant>();
+            }
+        }
     }
     #endregion
 
@@ -437,18 +458,22 @@ public class GridManager : MonoBehaviour
         if (!CheckLegalGrid(cellPosition)) return false;
 
         // 如果在陆地上
-        if (poolGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 2)
+        if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 0)
         {
             //       不存在该种植物                                不存在墓碑                       不存在冰道
             return !ExistStackablePlant(cellPosition, plant) && !ExistTombstone(cellPosition) && !ExistIce(cellPosition);
         }
         // 如果在水池上
-        else
+        else if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 1)
         {
             //      不存在该种植物                                  存在睡莲
-            return !ExistStackablePlant(cellPosition, plant) && ExistLilyPad(cellPosition);
+            return !ExistStackablePlant(cellPosition, plant) && GetBaseGroundPlant(cellPosition, typeof(LilyPad)) != null;
         }
-
+        else
+        {
+            //      不存在该种植物                                  存在花盆
+            return !ExistStackablePlant(cellPosition, plant) && GetBaseGroundPlant(cellPosition, typeof(Pot)) != null;
+        }
     }
 
     /// <summary>
@@ -529,10 +554,9 @@ public class GridManager : MonoBehaviour
             return;
 
         var dict = basePlantGridInfo[position.x + 6, position.y + 3];
-
         if (dict.ContainsKey(plantType))
         {
-            Debug.LogWarning($"底座植物 {plantType.Name} 已存在于位置 {position}，跳过添加");
+            Debug.LogWarning("当前格子存在该种植物，取消更新网格");
             return;
         }
 
@@ -609,7 +633,7 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public CellType GetCellType(Vector3Int position)
     {
-        if (CheckIsPool(position))
+        if (CheckGrid(position) == 1)
         {
             if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay)
                 return CellType.PoolDay;
@@ -638,7 +662,6 @@ public class GridManager : MonoBehaviour
         if (grid == null) return;
         if (plantGridInfo == null) return;
 
-        Gizmos.color = Color.white;
         Vector3 cellSize = grid.cellSize;
 
         int width = plantGridInfo.GetLength(0);
@@ -651,54 +674,64 @@ public class GridManager : MonoBehaviour
                 Vector3Int cellPosition = new Vector3Int(x - 6, y - 3);
                 Vector3 worldPos = grid.CellToWorld(cellPosition) + grid.cellSize / 2;
 
-                // 根据格子类型设置颜色
-                if (poolGridInfo != null && poolGridInfo[x, y] == 2)
+                // 根据格子类型设置边框颜色
+                if (groundGridInfo != null && groundGridInfo[x, y] == 0)
                 {
                     // 陆地
                     if (CheckGridPlaceable(cellPosition))
-                        Gizmos.color = new Color(0, 1, 0, 0.3f);  // 可种植绿色
+                        Gizmos.color = Color.green;  // 可种植绿色边框
                     else if (ExistPlant(cellPosition))
-                        Gizmos.color = new Color(1, 0, 0, 0.3f);  // 有植物红色
+                        Gizmos.color = Color.red;  // 有植物红色边框
                     else if (ExistTombstone(cellPosition))
-                        Gizmos.color = new Color(0.5f, 0.5f, 0.5f, 0.3f);  // 墓碑灰色
+                        Gizmos.color = Color.gray;  // 墓碑灰色边框
                     else
-                        Gizmos.color = new Color(1, 1, 0, 0.2f);  // 不可种植黄色
+                        Gizmos.color = Color.yellow;  // 不可种植黄色边框
                 }
-                else if (poolGridInfo != null)
+                else if (groundGridInfo != null && groundGridInfo[x, y] == 1)
                 {
                     // 水池
-                    if (ExistLilyPad(cellPosition))
-                        Gizmos.color = new Color(0, 1, 1, 0.3f);  // 有睡莲青色
+                    if (GetBaseGroundPlant(cellPosition, typeof(LilyPad)) != null)
+                        Gizmos.color = Color.cyan;  // 有睡莲青色边框
                     else
-                        Gizmos.color = new Color(0, 0, 1, 0.2f);  // 水池蓝色
+                        Gizmos.color = Color.blue;  // 水池蓝色边框
+                }
+                else if (groundGridInfo != null && groundGridInfo[x, y] == 2)
+                {
+                    // 屋顶
+                    if (CheckGridPlaceable(cellPosition))
+                        Gizmos.color = Color.green;  // 可种植绿色边框
+                    else if (ExistPlant(cellPosition))
+                        Gizmos.color = Color.red;  // 有植物红色边框
+                    else
+                        Gizmos.color = Color.yellow;  // 不可种植黄色边框
                 }
                 else
                 {
                     continue;
                 }
 
-                // 绘制格子
-                Gizmos.DrawCube(worldPos, cellSize * 0.9f);
-
-                // 绘制边框
-                Gizmos.color = Color.white;
+                // 绘制边框（纯色，不填充内部）
                 Gizmos.DrawWireCube(worldPos, cellSize * 0.9f);
 
-                // 如果有冰道，绘制冰道标记
+                // 如果有冰道，绘制冰道边框
                 if (iceGridInfo != null && iceGridInfo[x, y])
                 {
-                    Gizmos.color = new Color(0.5f, 0.8f, 1f, 0.5f);
-                    Gizmos.DrawCube(worldPos, cellSize * 0.7f);
+                    Gizmos.color = new Color(0.2f, 0.6f, 1f);  // 亮蓝色
+                    Gizmos.DrawWireCube(worldPos, cellSize * 0.9f);
+                    // 冰道额外绘制内层边框
+                    Gizmos.DrawWireCube(worldPos, cellSize * 0.7f);
                 }
             }
         }
 
-        // 绘制坐标文字（可选，在Scene视图中显示格子坐标）
+        // 绘制坐标文字
         if (UnityEditor.Selection.activeGameObject == gameObject)
         {
             GUIStyle style = new GUIStyle();
             style.normal.textColor = Color.white;
             style.fontSize = 12;
+            style.fontStyle = FontStyle.Bold;
+            style.alignment = TextAnchor.MiddleCenter;
 
             for (int x = 0; x < width; x++)
             {
@@ -710,7 +743,17 @@ public class GridManager : MonoBehaviour
 
                     UnityEditor.Handles.BeginGUI();
                     Vector3 screenPos = UnityEditor.HandleUtility.WorldToGUIPoint(worldPos);
-                    UnityEngine.GUI.Label(new Rect(screenPos.x - 20, screenPos.y - 10, 40, 20),
+
+                    // 黑色背景框
+                    GUIStyle boxStyle = new GUIStyle(GUI.skin.box);
+                    GUIContent content = new GUIContent($"{cellPosition.x},{cellPosition.y}");
+                    Vector2 contentSize = boxStyle.CalcSize(content);
+
+                    GUI.color = new Color(0, 0, 0, 0.7f);
+                    GUI.Box(new Rect(screenPos.x - contentSize.x / 2, screenPos.y - contentSize.y / 2, contentSize.x, contentSize.y), "");
+
+                    GUI.color = Color.white;
+                    UnityEngine.GUI.Label(new Rect(screenPos.x - contentSize.x / 2, screenPos.y - contentSize.y / 2, contentSize.x, contentSize.y),
                         $"{cellPosition.x},{cellPosition.y}", style);
                     UnityEditor.Handles.EndGUI();
                 }

@@ -102,6 +102,9 @@ public class ZombieSpawner : MonoBehaviour
                     yStart = 1.5f;
                     break;
                 case MapType.Roof:
+                    totalRow = 5;
+                    yOffset = 0.85f;
+                    yStart = 1.5f;
                     break;
             }
 
@@ -322,7 +325,7 @@ public class ZombieSpawner : MonoBehaviour
                 }
             }
             float yetiSpawn = Random.Range(0.0f, 100.0f);
-            if (yetiSpawn <= 1f)
+            if (yetiSpawn <= 0.1f)
             {
                 int randomRow = Random.Range(0, totalRow);
                 if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)

@@ -101,7 +101,7 @@ public class Pumpkin : WallNut
         // 判断是不是在水池上
         if (currentCell == CellType.PoolDay || currentCell == CellType.PoolNight)
         {
-            return GridManager.Instance.ExistLilyPad(cellPosition);
+            return GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(LilyPad)) != null;
         }
         return true;
     }

@@ -305,7 +305,6 @@ public abstract class BaseZombie : BaseCharacter
         if (armor != null && !ignoreArmor)
         {
             bool block = armor.TakeDamage(attacker, damage, hitPoint, penetrate);
-            Debug.Log("二类防具格挡：" + block);
             // 优先对防具计算伤害
             OnDebuffGetter?.Invoke(!block);
             OnDebuffGetter = null;

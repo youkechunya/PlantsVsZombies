@@ -18,9 +18,9 @@ public abstract class BasePlant : BaseCharacter
     /// </summary>
     public GameObject floatObj;
     /// <summary>
-    /// 脚下的睡莲
+    /// 脚下的底盘植物
     /// </summary>
-    public LilyPad lilyPad;
+    public BaseGroundPlant baseGroundPlant;
 
     public PlantType plantType;
 
@@ -119,9 +119,9 @@ public abstract class BasePlant : BaseCharacter
         {
             AudioManager.Instance.adjutant.PlaySound("unitlost");
         }
-        if (lilyPad != null)
+        if (baseGroundPlant != null)
         {
-            lilyPad.RemoveFromLilyPad();
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         }
         // 停止当前所有协程
         StopAllCoroutines();
@@ -138,9 +138,13 @@ public abstract class BasePlant : BaseCharacter
             }
             if (plantType.HasFlag(PlantType.LilyPad))
             {
-                GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
+                GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(LilyPad));
             }
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+            if (plantType.HasFlag(PlantType.Pot))
+            {
+                GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(Pot));
+            }
+            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         }
         if (plantType.HasFlag(PlantType.BaseRequired))
         {
@@ -174,9 +178,9 @@ public abstract class BasePlant : BaseCharacter
 
     protected virtual void DeadEvent(GameObject attacker)
     {
-        if (lilyPad != null)
+        if (baseGroundPlant != null)
         {
-            lilyPad.RemoveFromLilyPad();
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         }
         // 停止当前所有协程
         StopAllCoroutines();
@@ -188,7 +192,7 @@ public abstract class BasePlant : BaseCharacter
             {
                 GridManager.Instance.RemoveBasePlantGrid(cellPosition, GetType());
             }
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         }
     }
 
@@ -196,6 +200,8 @@ public abstract class BasePlant : BaseCharacter
     {
         if (plantType.HasFlag(PlantType.LilyPad))
             GetComponent<SortingGroup>().sortingOrder = row * 9;
+        else if (plantType.HasFlag(PlantType.Pot))
+            GetComponent<SortingGroup>().sortingOrder = row * 9 + 1;
         else
             GetComponent<SortingGroup>().sortingOrder = row * 9 + 2;
     }

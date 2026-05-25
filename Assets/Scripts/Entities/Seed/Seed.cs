@@ -57,6 +57,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             {
                 case MapType.FrontyardDay:
                 case MapType.FrontyardNight:
+                case MapType.Roof:
                     xRange = new Vector2(-6, 2);
                     yRange = new Vector2(-3, 1);
                     break;
@@ -64,8 +65,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
                 case MapType.BackyardNight:
                     xRange = new Vector2(-6, 2);
                     yRange = new Vector2(-3, 2);
-                    break;
-                case MapType.Roof:
                     break;
             }
         }

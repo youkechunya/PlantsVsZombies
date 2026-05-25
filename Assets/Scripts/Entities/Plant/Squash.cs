@@ -106,9 +106,9 @@ public class Squash : BasePlant
 
     public void ReturnPool()
     {
-        if (lilyPad != null)
+        if (baseGroundPlant != null)
         {
-            lilyPad.RemoveFromLilyPad();
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         }
         // 停止当前所有协程
         StopAllCoroutines();
@@ -116,15 +116,17 @@ public class Squash : BasePlant
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         }
 
         float percent = Random.Range(0.0f, 100.0f);
         if (percent < resurrectPercent)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, cellPosition);
+            Util.DirectPlacement(plant, cellPosition, LevelManager.Instance.levelConfig.mapType == MapType.Roof);
         }
+        if (baseGroundPlant != null)
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

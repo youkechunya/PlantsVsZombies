@@ -48,7 +48,7 @@ public class Jalapeno : CharredPlant
             GridManager.Instance.UpdateIceGrid(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4), 0);
         }
         AudioManager.Instance.sfxPool.PlaySFX(sound.name);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

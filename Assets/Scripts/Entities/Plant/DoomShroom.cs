@@ -36,7 +36,7 @@ public class DoomShroom : CharredPlant
             radiation.transform.position = transform.position;
         }
 
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 0, this);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, true, this);
     }
 
     /// <summary>

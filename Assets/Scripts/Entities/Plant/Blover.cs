@@ -43,9 +43,9 @@ public class Blover : BasePlant
 
     public void BlowFinish()
     {
-        if (lilyPad != null)
+        if (baseGroundPlant != null)
         {
-            lilyPad.RemoveFromLilyPad();
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         }
         // 停止当前所有协程
         StopAllCoroutines();
@@ -53,7 +53,7 @@ public class Blover : BasePlant
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

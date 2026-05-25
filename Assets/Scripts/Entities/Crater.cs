@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// 毁灭菇爆炸后留下的弹坑
+/// </summary>
 public class Crater : MonoBehaviour
 {
     [SerializeField] private LayerMask plantLayer;
@@ -13,7 +16,7 @@ public class Crater : MonoBehaviour
         {
             originSprite = value;
             spriteRenderer.sprite = OriginSprite;
-            if (GridManager.Instance.CheckIsPool(cellPosition))
+            if (GridManager.Instance.CheckGrid(cellPosition) == 1)
             {
                 // 如果当前格存在漂浮物
                 if (GridManager.Instance.CheckFloatExist(cellPosition))
@@ -33,8 +36,6 @@ public class Crater : MonoBehaviour
             Collider2D[] plant = Physics2D.OverlapCircleAll(transform.position, 0.1f, plantLayer);
             foreach (var p in plant)
             {
-                if (p.TryGetComponent(out LilyPad pad))
-                    GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
                 GameEvents.OnReturnToPool(p.name, p.gameObject);
             }
         }
@@ -60,7 +61,7 @@ public class Crater : MonoBehaviour
         yield return new WaitForSeconds(45f);
         spriteRenderer.sprite = fadingSprite;
         yield return new WaitForSeconds(45f);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, 1, null);
+        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

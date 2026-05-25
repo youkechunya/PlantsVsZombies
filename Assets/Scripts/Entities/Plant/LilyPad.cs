@@ -1,32 +1,23 @@
 using UnityEngine;
 
-public class LilyPad : BasePlant
+public class LilyPad : BaseGroundPlant
 {
-    public BasePlant plant;
-
-    protected override void UpdateAction()
-    {
-
-    }
-
     protected override void UpdateIdle()
     {
-        if (plant == null || !Elite || plant.GetRank() == 3)
+        if (Plant == null || !Elite || Plant.GetRank() == 3)
             return;
 
-        plant.Elite = Elite;
+        Plant.Elite = Elite;
     }
 
-    public void RemoveFromLilyPad()
+    public override void RemoveFromBaseGroundPlant()
     {
-        if (plant == null)
+        if (Plant == null)
             return;
 
-        if (plant.GetRank() != 3)
-            plant.Elite = false;
-
-        plant.lilyPad = null;
-        plant = null;
+        if (Plant.GetRank() != 3)
+            Plant.Elite = false;
+        base.RemoveFromBaseGroundPlant();
     }
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
@@ -38,25 +29,25 @@ public class LilyPad : BasePlant
             return;
         }
 
-        if (plant == null)
+        if (Plant == null)
             base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
         else
-            plant.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
+            Plant.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
     }
 
     public override void InstantDead()
     {
-        if (plant == null)
+        if (Plant == null)
         {
             base.InstantDead();
         }
         else
-            plant.InstantDead();
+            Plant.InstantDead();
     }
 
     protected override void DeadEvent(GameObject attacker)
     {
         base.DeadEvent(attacker);
-        GridManager.Instance.UpdatePoolGrid(cellPosition, 0);
+        GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(LilyPad));
     }
 }
