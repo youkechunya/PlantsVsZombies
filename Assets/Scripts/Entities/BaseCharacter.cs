@@ -549,6 +549,85 @@ public class BaseCharacter : MonoBehaviour
     }
     #endregion
 
+    #region 炎热相关
+    private Coroutine hotCoroutine;
+    private int hotLayers;
+    public int HotLayers
+    {
+        get { return hotLayers; }
+        set
+        {
+            hotLayers = value;
+            UpdateBuffStatus();
+            if (hotLayers > 5)
+            {
+                if (hotCoroutine != null)
+                    StopCoroutine(hotCoroutine);
+                hotCoroutine = StartCoroutine(HotEvent());
+            }
+        }
+    }
+
+    private IEnumerator HotEvent()
+    {
+        float duration;
+        if (hotLayers > 5 && hotLayers <= 10)
+        {
+            duration = 0.25f;
+        }
+        else if (hotLayers > 10 && hotLayers <= 20)
+        {
+            duration = 0.1f;
+        }
+        else
+        {
+            duration = Time.deltaTime;
+        }
+        while (health > 0)
+        {
+            TakeDamage(null, 1, transform.position, true, true);
+            yield return new WaitForSeconds(duration);
+        }
+    }
+    #endregion
+
+    private Coroutine butteringCoroutine;
+    [SerializeField] private GameObject butter;
+    [SerializeField] protected bool butteringable = true;
+    private bool buttering;
+    public bool Buttering
+    {
+        get { return buttering; }
+        set
+        {
+            if (IsDead)
+                return;
+            buttering = value;
+            if (!butteringable)
+                return;
+
+            if (butter != null)
+                butter.SetActive(buttering);
+            if (buttering)
+            {
+                animator.speed = 0;
+            }
+            else
+            {
+                UpdateBuffStatus();
+            }
+            if (butteringCoroutine != null)
+                StopCoroutine(butteringCoroutine);
+            butteringCoroutine = StartCoroutine(ButteringIEnumerator());
+        }
+    }
+
+    private IEnumerator ButteringIEnumerator()
+    {
+        yield return new WaitForSeconds(4f);
+        Buttering = false;
+    }
+
     #region 视觉效果
     [Header("视觉效果")]
     [SerializeField] private float flashBrightness = 3f;
@@ -560,6 +639,7 @@ public class BaseCharacter : MonoBehaviour
     private Color bewitchedColor = new(1, 0.35f, 1, 1);
     private Color fearColor = new(0.5f, 0.5f, 0.5f, 1);
     private Color radianceColor = Color.yellow;
+    private Color hotColor = new(1f, 0.5f, 0f, 1);
     #endregion
 
     #region 等级
@@ -570,7 +650,7 @@ public class BaseCharacter : MonoBehaviour
     /// 升级次数
     /// </summary>
     public int upgradeCount = 0;
-    [SerializeField] private bool elite;
+    [SerializeField] protected bool elite;
     public bool Elite
     {
         get => elite;
@@ -591,6 +671,8 @@ public class BaseCharacter : MonoBehaviour
         set
         {
             originRank = value;
+            if (veterancySystem == null)
+                veterancySystem = GetComponent<VeterancySystem>();
             veterancySystem.OriginRank(originRank);
         }
     }
@@ -647,6 +729,7 @@ public class BaseCharacter : MonoBehaviour
         if (animator == null) return;
         if (pause) return;
         if (frozen) return;
+        if (buttering) return;
 
         if (bewitched)
         {
@@ -677,6 +760,8 @@ public class BaseCharacter : MonoBehaviour
         }
         if (radiance)
             UpdateColor(radianceColor);
+        if (hotLayers > 5)
+            UpdateColor(hotColor);
         if (fear)
             UpdateColor(fearColor);
         currentSpeed = animator.speed;
@@ -802,6 +887,7 @@ public class BaseCharacter : MonoBehaviour
 
     private void Initialized()
     {
+        animator.Rebind();
         transform.localScale = originSize * Vector3.one;
         CacheRenderers();
         // 重置 buff 状态
@@ -817,6 +903,9 @@ public class BaseCharacter : MonoBehaviour
         fragile = false;
         fear = false;
         bewitched = false;
+        hotLayers = 0;
+        Buttering = false;
+
         flyable = false;
         projectileAttackable = true;
         IgnoreNextDamage = false;
@@ -847,6 +936,9 @@ public class BaseCharacter : MonoBehaviour
         {
             veterancySystem.OnVeterancyUp += VeterancyUp;
         }
+
+        animator.SetTrigger("Idle");
+
         initial = true;
     }
 

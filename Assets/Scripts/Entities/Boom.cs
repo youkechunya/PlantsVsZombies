@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Boom : MonoBehaviour
@@ -14,8 +15,10 @@ public class Boom : MonoBehaviour
     /// </summary>
     public bool isJalapeno = false;
     public int damage = 1800;
-    public int row;
     public bool radiance;
+
+    public HashSet<int> effectRows = new();
+
     private float boomRadius;
     /// <summary>
     /// 伤害范围（请在最后修改这个值）
@@ -31,7 +34,7 @@ public class Boom : MonoBehaviour
             {
                 if (collider.TryGetComponent<BaseZombie>(out var zombie))
                 {
-                    if (zombie.row != row && row < 10)
+                    if (!InExplosionRange(zombie))
                         continue;
 
                     if (collider.TryGetComponent(out ZamboniZombie zamboni))
@@ -64,5 +67,10 @@ public class Boom : MonoBehaviour
     {
         yield return null;
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    protected bool InExplosionRange(BaseCharacter character)
+    {
+        return effectRows.Contains(character.row);
     }
 }

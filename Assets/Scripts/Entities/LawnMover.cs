@@ -1,8 +1,10 @@
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 public class LawnMover : MonoBehaviour
 {
     protected Rigidbody2D rb;
+    protected Animator animator;
     protected bool moving;
     protected readonly float moveSpeed = 3f;
 
@@ -13,18 +15,30 @@ public class LawnMover : MonoBehaviour
 
     [SerializeField] private LayerMask enemyLayer;
 
-    private RaycastHit2D[] hitBuffer = new RaycastHit2D[99];
+    private readonly RaycastHit2D[] hitBuffer = new RaycastHit2D[99];
     private Vector2 detectedSize = new(0.2f, 5f);
 
     protected void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        {
+            float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
+            transform.position = new(transform.position.x, y);
+        }
     }
 
     protected virtual void Update()
     {
         if (!moving)
             return;
+
+        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        {
+            float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
+            transform.position = new(transform.position.x, y);
+        }
 
         if (transform.position.x > 10)
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
@@ -56,10 +70,14 @@ public class LawnMover : MonoBehaviour
         if (zombie.rotate)
             return;
 
+        if (zombie is BungiZombie)
+            return;
+
         if (!moving)
         {
             AudioManager.Instance.sfxPool.PlaySFX("lawnmower");
             moving = true;
+            animator.SetTrigger("Moving");
             rb.velocity = moveSpeed * Vector2.right;
         }
     }

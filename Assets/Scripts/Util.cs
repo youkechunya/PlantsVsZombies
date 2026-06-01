@@ -53,25 +53,28 @@ public static class Util
     }
 
     /// <summary>
-    /// 抛物线运动
+    /// 抛物线运动（第一个传入要运动的物体 Transform ，第二个为起点，第三个为终点，第四个可选 Y 轴偏移量）
     /// </summary>
     /// <param name="transform"></param>
-    /// <param name="plantPosition"></param>
-    /// <param name="targetPosition"></param>
-    public static void StartSpawn(Transform transform, Vector3 plantPosition, Vector3 targetPosition)
+    /// <param name="startPosition"></param>
+    /// <param name="endPosition"></param>
+    public static void ParabolicMotion(Transform transform, Vector3 startPosition, Vector3 endPosition, float yOffset = 0f, float duration = 0.75f)
     {
-        transform.position = plantPosition;
+        transform.position = startPosition;
 
         // 计算抛物线中点（上方偏移）
-        Vector3 midPoint = (plantPosition + targetPosition) / 2;
-        float yOffset = UnityEngine.Random.Range(0.2f, 0.5f);
+        Vector3 midPoint = (startPosition + endPosition) / 2;
+        if (yOffset == 0f)
+        {
+            yOffset = UnityEngine.Random.Range(0.2f, 0.5f);
+        }
         midPoint.y += yOffset;
 
         // 创建曲线路径
-        Vector3[] path = new Vector3[] { plantPosition, midPoint, targetPosition };
+        Vector3[] path = new Vector3[] { startPosition, midPoint, endPosition };
 
         // 抛物线飞出
-        transform.DOPath(path, 0.75f, PathType.CatmullRom)
+        transform.DOPath(path, duration, PathType.CatmullRom)
             .SetEase(Ease.OutQuad);
     }
 
@@ -84,7 +87,7 @@ public static class Util
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
         if (sunObj.TryGetComponent(out Sun sunScript))
             sunScript.SunValue = sunValue;
-        StartSpawn(sunObj.transform, spawnPoint, new Vector2(spawnPoint.x + xOffset, spawnPoint.y));
+        ParabolicMotion(sunObj.transform, spawnPoint, new Vector2(spawnPoint.x + xOffset, spawnPoint.y));
         return sunObj;
     }
 
@@ -96,11 +99,28 @@ public static class Util
     /// <param name="originRank"></param>
     public static void DirectPlacement(GameObject plant, Vector3Int cellPosition, bool onRoof, int originRank = 1)
     {
-        BasePlant basePlant = plant.GetComponent<BasePlant>();
-        Vector3 targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition);
-        targetPosition.y += basePlant.spawnOffset.y;
         if (onRoof)
-            targetPosition.y = CalculateRoofYOffset(targetPosition.y, cellPosition.x + 6);
+        {
+            if (cellPosition.x + 6 > 4)
+                GridManager.RoofRightGrid();
+            else
+                GridManager.RoofLeftGrid();
+        }
+
+        BasePlant basePlant = plant.GetComponent<BasePlant>();
+        Vector3 targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + basePlant.spawnOffset;
+
+        if (!basePlant.plantType.HasFlag(PlantType.LilyPad))
+        {
+            if (GridManager.Instance.CheckGrid(cellPosition) == 1)
+                targetPosition += new Vector3(0, onLilyPadOffset);
+            if (LevelManager.Instance.totalRow == 6)
+                targetPosition += new Vector3(0, 0.1f);
+        }
+        if (!basePlant.plantType.HasFlag(PlantType.Pot))
+            if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
+                targetPosition += new Vector3(0, onPotOffset);
+
         if (basePlant.plantType.HasFlag(PlantType.LilyPad))
         {
             GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
@@ -136,8 +156,6 @@ public static class Util
 
         if (GridManager.Instance.CheckGrid(cellPosition) == 1)
         {
-            if (!basePlant.plantType.HasFlag(PlantType.LilyPad))
-                targetPosition.y += onLilyPadOffset;
             GameObject water = ParticlePool.Instance.GetFromPool("Water");
             Vector3 ground = targetPosition;
             ground.y -= 0.3f;
@@ -180,9 +198,6 @@ public static class Util
             // 播放种植声音
             AudioManager.Instance.sfxPool.PlaySFX("plant1");
         }
-        if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
-            targetPosition += new Vector3(0, onPotOffset);
-
         plant.transform.position = targetPosition;
 
         plant.GetComponent<VeterancySystem>().InstantUpgrade(originRank);
@@ -194,10 +209,29 @@ public static class Util
     /// <param name="originPosition"></param>
     /// <param name="row"></param>
     /// <returns></returns>
-    public static float CalculateRoofYOffset(float originPosition, float x)
+    public static float CalculateRoofYOffset(float x, int row, float extraOffset)
     {
-        float offset = 0;
-        offset = ((2.68f - 1.88f) / 4) * (x > 5 ? 5 : x) - 2.68f + 1.88f;
-        return originPosition + offset;
+        float rowY = 1.42f - 0.8f * row;
+        float offset = 0.225f * (x > 1.36f ? 1.36f : x) - 2.73f + 2.36f;
+        return rowY + offset + extraOffset;
+    }
+
+    /// <summary>
+    /// 查看动画机中是否有某个变量
+    /// </summary>
+    /// <param name="animator"></param>
+    /// <param name="paramName"></param>
+    /// <returns></returns>
+    public static bool HasParameter(Animator animator, string paramName)
+    {
+        if (animator == null) return false;
+
+        // 遍历所有参数
+        foreach (AnimatorControllerParameter param in animator.parameters)
+        {
+            if (param.name == paramName)
+                return true;
+        }
+        return false;
     }
 }

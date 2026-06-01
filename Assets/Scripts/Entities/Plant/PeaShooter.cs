@@ -81,7 +81,6 @@ public class PeaShooter : BasePlant
         shootSpeed = 1.0f;
         pea = projectile[0];
         detectedRange = baseDetectedRange;
-        animator.SetInteger("ShootCount", ShootCount);
     }
 
     public virtual void Attack()
@@ -93,6 +92,7 @@ public class PeaShooter : BasePlant
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
+            projectile.throwable = false;
             projectile.radiance = Radiance;
             projectile.antiAir = false;
             projectile.Row = row;
@@ -109,7 +109,8 @@ public class PeaShooter : BasePlant
             shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
             currentShootCount = 0;
             shootCompleted = true;
-            animator.SetLayerWeight(1, 0f);
+            int attackLayer = animator.GetLayerIndex("Attack");
+            animator.SetLayerWeight(attackLayer, 0);
             ChangeState(PlantState.Idle);
         }
     }
@@ -120,13 +121,14 @@ public class PeaShooter : BasePlant
             return;
 
         shootCompleted = true;
-        animator.SetLayerWeight(1, 0f);
+        int attackLayer = animator.GetLayerIndex("Attack");
+        animator.SetLayerWeight(attackLayer, 0);
         ChangeState(PlantState.Idle);
     }
 
     protected virtual bool DetectedCondition()
     {
-        return DetectedRay(transform.position, false, transform.right);
+        return DetectedBox(transform.position, false);
     }
 
     protected override void UpdateIdle()
@@ -135,7 +137,8 @@ public class PeaShooter : BasePlant
             return;
 
         shootCompleted = false;
-        animator.SetLayerWeight(1, 1f);
+        int attackLayer = animator.GetLayerIndex("Attack");
+        animator.SetLayerWeight(attackLayer, 1);
         ChangeState(PlantState.Action);
     }
 
@@ -160,11 +163,46 @@ public class PeaShooter : BasePlant
                 {
                     // 如果不需要全局查找则如果僵尸不在当前行就跳过
                     if (!globalFind && row != zombie.row)
-                            continue;
+                        continue;
                     if (zombie.diving)
                         continue;
                     if (antiAir || (!antiAir && !zombie.flyable))
                         zombies.Add(zombie);
+                }
+            }
+        }
+        if (zombies.Count == 0)
+            return false;
+
+        return true;
+    }
+
+    protected virtual bool DetectedBox(Vector2 detectedPoint, bool antiAir, bool globalFind = false)
+    {
+        if (shootDuration > 0)
+            return false;
+
+        // 检测前方是否有僵尸
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(detectedPoint, new Vector2(1f, 4f), 0f, transform.right, detectedRange, enemyLayer);
+        if (hits.Length == 0)
+            return false;
+
+        zombies.Clear();
+        foreach (var hit in hits)
+        {
+            if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
+            {
+                var zombie = character as BaseZombie;
+                if (zombie != null)
+                {
+                    if (zombie.flyable)
+                        continue;
+
+                    // 如果不需要全局查找则如果僵尸不在当前行就跳过
+                    if (!globalFind && row != zombie.row)
+                        continue;
+
+                    zombies.Add(zombie);
                 }
             }
         }

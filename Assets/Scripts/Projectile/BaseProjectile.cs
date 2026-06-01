@@ -1,9 +1,9 @@
 using DG.Tweening;
 using System;
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
-public class BaseProjectile : MonoBehaviour
+public class BaseProjectile : MonoBehaviour, IReturnable
 {
     public Action<BaseProjectile> OnReturnToPool;
 
@@ -20,12 +20,18 @@ public class BaseProjectile : MonoBehaviour
     /// <summary>
     /// 敌人层级
     /// </summary>
-    public LayerMask enemyMask;
+    public LayerMask enemyLayer;
 
     [SerializeField] protected AudioClip[] soundClips;
 
     [SerializeField] protected GameObject hitParticle;
     public float hitParticleScale = 1f;
+
+    public bool throwable;
+    public Vector3 startPosition;
+    public Vector3 targetPosition;
+
+    public bool penetrate;
 
     [SerializeField] protected GameObject shooter;
     public GameObject Shooter
@@ -37,10 +43,20 @@ public class BaseProjectile : MonoBehaviour
             if (value == null) return;
 
             lastPosition = Shooter.transform.position;
-            enemyMask = shooter.GetComponent<BaseCharacter>().enemyLayer;
+            enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;
             DamageCalculator();
 
-            rb.velocity = moveSpeed * transform.parent.right;
+            if (throwable)
+            {
+                float distance = targetPosition.x - shooter.transform.position.x;
+                // 解释：地图总长度为 8 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.45 是自己写的距离限制，-0.6 为贴脸修正
+                float fixedOffset = distance / 7f * 0.4f - 0.4f;
+                StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(fixedOffset, 0), 2.5f));
+            }
+            else
+            {
+                rb.velocity = moveSpeed * transform.parent.right;
+            }
             if (hitParticle != null)
                 hitParticle.SetActive(true);
         }
@@ -87,10 +103,10 @@ public class BaseProjectile : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (transform.position.x > 6f || transform.position.x < -6f || transform.position.y > 4.5f || transform.position.y < -4f)
+        if (transform.position.x > 6f || transform.position.x < -6f || transform.position.y > 8.5f || transform.position.y < -4f)
             GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
 
-        RaycastHit2D hit = DetectedEnemy(detectedRange, enemyMask);
+        RaycastHit2D hit = DetectedEnemy(detectedRange, enemyLayer);
         if (hit.collider == null)
             return;
 
@@ -182,7 +198,7 @@ public class BaseProjectile : MonoBehaviour
 
     protected virtual void HitEvent(BaseCharacter beHitObject)
     {
-        beHitObject.TakeDamage(shooter, damage, transform.position);
+        beHitObject.TakeDamage(shooter, damage, transform.position,penetrate:penetrate);
         HitSpecialEffect();
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
@@ -197,11 +213,11 @@ public class BaseProjectile : MonoBehaviour
     /// <summary>
     /// 攻击特效
     /// </summary>
-    protected void HitSpecialEffect()
+    protected virtual void HitSpecialEffect()
     {
         if (radiance)
         {
-            Util.SpawnSun(ObjectManager.Instance.sun,transform.position, 5);
+            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, 5);
         }
         if (hitParticle != null)
         {
@@ -217,5 +233,51 @@ public class BaseProjectile : MonoBehaviour
         }
         int randomSound = UnityEngine.Random.Range(0, soundClips.Length);
         AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
+    }
+
+    protected IEnumerator ParabolicMotion(Vector3 startPosition, Vector3 endPosition, float height)
+    {
+        float distance = Vector3.Distance(startPosition, endPosition);
+
+        // 固定的垂直速度（米/秒）
+        float verticalSpeed = 5f; // 可调整这个值来控制上升/下降快慢
+        float timeToPeak = height / verticalSpeed;
+        float totalDuration = timeToPeak * 2;
+
+        // 水平速度 = 距离 / 总时间（保持恒定水平速度）
+        float horizontalSpeed = distance / totalDuration;
+
+        float elapsedTime = 0f;
+
+        while (elapsedTime < totalDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            float t = elapsedTime / totalDuration;
+
+            // 水平移动
+            Vector3 horizontalPos = Vector3.Lerp(startPosition, endPosition, t);
+
+            // 使用正弦波实现平滑抛物线（上升下降速度对称）
+            // sin(π * t) 从 0->1->0，乘以height得到高度
+            float parabolaY = Mathf.Sin(Mathf.PI * t) * height;
+
+            Vector3 newPos = horizontalPos;
+            newPos.y = startPosition.y + parabolaY;
+
+            transform.position = newPos;
+
+            yield return null;
+        }
+
+        transform.position = endPosition;
+        HitSpecialEffect();
+        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+    }
+
+    public void ReturnToPool()
+    {
+        penetrate = false;
+        transform.DOKill();
+        StopAllCoroutines();
     }
 }

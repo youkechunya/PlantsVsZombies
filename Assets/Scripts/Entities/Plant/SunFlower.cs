@@ -10,11 +10,11 @@ public class SunFlower : BasePlant
     /// <summary>
     /// 最快冷却时间
     /// </summary>
-    private readonly float cooldownMin = 23.5f;
+    protected float cooldownMin = 23.5f;
     /// <summary>
     /// 最慢冷却时间
     /// </summary>
-    private readonly float cooldownMax = 25f;
+    protected float cooldownMax = 25f;
     /// <summary>
     /// 生产时的亮度
     /// </summary>

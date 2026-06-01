@@ -737,6 +737,8 @@ MonoBehaviour:
   fear: 0
   fragile: 0
   radiance: 0
+  butter: {fileID: 0}
+  butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
@@ -768,7 +770,7 @@ MonoBehaviour:
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
-  lilyPad: {fileID: 0}
+  baseGroundPlant: {fileID: 0}
   plantType: 64
   movable: 0
   projectile: []
@@ -798,8 +800,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e17708f745964e641879814944b44b02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  closeEyes: {fileID: 21300000, guid: 8e3b61a940911714f9404a42c27c7cc8, type: 3}
-  eyes: {fileID: 634743209219183575}
   isSleeping: 0
 --- !u!210 &2589189193823964845
 SortingGroup:
@@ -886,7 +886,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300000, guid: eaef72bf9f13631438996b81ee3bc06f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8e3b61a940911714f9404a42c27c7cc8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

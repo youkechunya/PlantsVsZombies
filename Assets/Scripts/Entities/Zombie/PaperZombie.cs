@@ -8,6 +8,7 @@ public class PaperZombie : BaseZombie
     {
         base.Initialized();
         animator.SetBool("Moving", true);
+        animator.SetBool("Angry", false);
         paperExist = true;
         OnArmorBreak += BreakPaper;
     }
@@ -31,7 +32,7 @@ public class PaperZombie : BaseZombie
 
     public void Angry()
     {
-        animator.SetLayerWeight(2, 1f);
+        animator.SetBool("Angry", true);
         masterSpeed *= 3f;
         UpdateBuffStatus();
 

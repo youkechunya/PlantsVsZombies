@@ -14,22 +14,22 @@ public class FootballZombie : BaseZombie
     {
         AudioManager.Instance.sfxPool.PlaySFX("chomp" + randomEatingSound);
 
-        if (target == null)
+        if (targetEnemy == null)
             return;
 
         // 造成伤害
         if (Elite && firstAttack == 0)
         {
             firstAttack++;
-            target.GetComponent<BaseCharacter>().TakeDamage(gameObject, 999999999, transform.position);
+            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, 999999999, transform.position);
         }
         else
-            target.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position);
+            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position);
 
         // 攻击后立即检查植物是否被摧毁
-        if (!target.activeInHierarchy)
+        if (!targetEnemy.activeInHierarchy)
         {
-            target = null;
+            targetEnemy = null;
             ChangeState(ZombieState.Walking);
         }
     }

@@ -26,9 +26,9 @@ public class DisposableSeed : Seed, IPointerEnterHandler, IPointerExitHandler
         }
         else
         {
-            float randomSummonX = Random.Range(transform.position.x - 2.3f, transform.position.x + 3.7f);
+            float randomSummonX = Random.Range(transform.position.x - 1.3f, transform.position.x + 1.7f);
             float randomSummonY = Random.Range(transform.position.y - 0.3f, transform.position.y + 0.2f);
-            Util.StartSpawn(transform, transform.position, new Vector3(randomSummonX, randomSummonY));
+            Util.ParabolicMotion(transform, transform.position, new Vector3(randomSummonX, randomSummonY));
         }
         readyDisappear = false;
         isCoolingDown = false;

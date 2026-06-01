@@ -42,7 +42,6 @@ public class Starfruit : PeaShooter
             shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
             currentShootCount = 0;
             shootCompleted = true;
-            animator.SetLayerWeight(1, 0f);
             ChangeState(PlantState.Idle);
         }
     }

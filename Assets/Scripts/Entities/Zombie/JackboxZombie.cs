@@ -10,7 +10,7 @@ public class JackboxZombie : BaseZombie
     /// ±¬Õ¨Ê±¼ä
     /// </summary>
     [SerializeField] protected float explosionTime;
-    private float adjustedValue = 4f;
+    private readonly float adjustedValue = 4f;
 
     [SerializeField] protected float baseExplodeRange = 1.18f;
     /// <summary>
@@ -44,7 +44,8 @@ public class JackboxZombie : BaseZombie
         explodeRange = baseExplodeRange;
         animator.SetBool("Moving", true);
         hasBox = true;
-        animator.SetLayerWeight(2, 0);
+        int lostBoxLayer = animator.GetLayerIndex("LostBox");
+        animator.SetLayerWeight(lostBoxLayer, 0);
         OnIronItemLost += OnBoxLost;
         float randomExplosioonIndex = Random.Range(0.0f, 100.0f);
         if (randomExplosioonIndex <= 75.0f)
@@ -113,7 +114,7 @@ public class JackboxZombie : BaseZombie
         boomConfig.isCharred = directExplosion;
         boomConfig.isJalapeno = false;
         boomConfig.damage = damage;
-        boomConfig.row = 10;
+        boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
         boomConfig.BoomRadius = range;
     }
 
@@ -132,6 +133,7 @@ public class JackboxZombie : BaseZombie
     private void OnBoxLost()
     {
         hasBox = false;
-        animator.SetLayerWeight(2, 1);
+        int lostBoxLayer = animator.GetLayerIndex("LostBox");
+        animator.SetLayerWeight(lostBoxLayer, 1);
     }
 }

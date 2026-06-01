@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PotatoMine : BasePlant
 {
@@ -227,9 +226,9 @@ public class PotatoMine : BasePlant
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;
         if (upgradeCount == 0)
-            boomConfig.row = row;
+            boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { row };
         else
-            boomConfig.row = 10;
+            boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
         boomConfig.BoomRadius = explodeRange;
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
         GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);

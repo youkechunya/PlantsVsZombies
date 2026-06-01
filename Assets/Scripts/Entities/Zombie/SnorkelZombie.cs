@@ -38,7 +38,7 @@ public class SnorkelZombie : BaseZombie
             if (hit.collider != null && hit.collider.GetComponent<BaseCharacter>().row == row && !hit.collider.CompareTag("ZombieIgnore"))
             {
                 diving = false;
-                target = hit.collider.gameObject;
+                targetEnemy = hit.collider.gameObject;
                 ChangeState(ZombieState.Attacking);
             }
             else

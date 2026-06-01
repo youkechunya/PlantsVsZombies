@@ -47,8 +47,10 @@ public class Jalapeno : CharredPlant
         {
             GridManager.Instance.UpdateIceGrid(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4), 0);
         }
-        AudioManager.Instance.sfxPool.PlaySFX(sound.name);
+        AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+        if (baseGroundPlant != null)
+            baseGroundPlant.RemoveFromBaseGroundPlant();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -57,14 +59,14 @@ public class Jalapeno : CharredPlant
         GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosive.name);
         boomParticle.transform.position = explosionPosition;
         boomParticle.transform.localScale = Vector3.one * fireScale;
-        GameObject boom = ObjectPool.Instance.GetFromPool(explosion.name);
+        GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = boomParticle.transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
         boomConfig.radiance = radiance;
         boomConfig.isCharred = true;
         boomConfig.isJalapeno = true;
         boomConfig.damage = 1800;
-        boomConfig.row = row;
+        boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { row };
         boomConfig.BoomRadius = explodeRange;
     }
 }

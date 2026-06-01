@@ -35,7 +35,8 @@ public class DiggerZombie : BaseZombie
         frozenable = false;
         projectileAttackable = false;
         hasPickaxe = true;
-        animator.SetLayerWeight(2, 0);
+        int lostPickaxeLayer = animator.GetLayerIndex("LostPickaxe");
+        animator.SetLayerWeight(lostPickaxeLayer, 0);
         OnIronItemLost += OnPickaxeLost;
     }
 
@@ -102,7 +103,7 @@ public class DiggerZombie : BaseZombie
             {
                 if (hit.collider == null)
                     return;
-                target = hit.collider.gameObject;
+                targetEnemy = hit.collider.gameObject;
                 ChangeState(ZombieState.Attacking);
             }
         }
@@ -140,6 +141,7 @@ public class DiggerZombie : BaseZombie
     private void OnPickaxeLost()
     {
         hasPickaxe = false;
-        animator.SetLayerWeight(2, 1);
+        int lostPickaxeLayer = animator.GetLayerIndex("LostPickaxe");
+        animator.SetLayerWeight(lostPickaxeLayer, 1);
     }
 }

@@ -72,6 +72,8 @@ public class Squash : BasePlant
             offset += 0.45f;
         else if (zombieType is JackboxZombie)
             offset += 0.4f;
+        else if (zombieType is PaperZombie)
+            offset += 0.35f;
 
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"squash_hmm{randomSound}");
@@ -100,7 +102,7 @@ public class Squash : BasePlant
         boomConfig.isCharred = false;
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;
-        boomConfig.row = row;
+        boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { row };
         boomConfig.BoomRadius = 0.3f;
     }
 

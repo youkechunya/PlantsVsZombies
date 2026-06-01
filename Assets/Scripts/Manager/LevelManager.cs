@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -286,30 +285,36 @@ public class LevelManager : MonoBehaviour
             case MapType.FrontyardDay:
             case MapType.FrontyardNight:
                 grid.transform.localPosition = new Vector2(0.35f, 0.24f);
+                grid.transform.rotation = Quaternion.identity;
+                grid.cellLayout = GridLayout.CellLayout.Rectangle;
                 grid.cellSize = new Vector2(0.8f, 1);
                 grid.cellGap = new Vector2(0, 0);
-                xRange = new Vector2(-6, 3);
-                yRange = new Vector2(-3, 2);
+                xRange = new Vector2(-6, 2);
+                yRange = new Vector2(-3, 1);
                 iceLineRenderers = new GameObject[5];
                 totalRow = 5;
                 break;
             case MapType.BackyardDay:
             case MapType.BackyardNight:
                 grid.transform.localPosition = new Vector2(0.35f, -0.5f);
+                grid.transform.rotation = Quaternion.identity;
+                grid.cellLayout = GridLayout.CellLayout.Rectangle;
                 grid.cellSize = new Vector2(0.8f, 1);
                 grid.cellGap = new Vector2(0, -0.15f);
-                xRange = new Vector2(-6, 3);
-                yRange = new Vector2(-3, 3);
+                xRange = new Vector2(-6, 2);
+                yRange = new Vector2(-3, 2);
                 iceLineRenderers = new GameObject[6];
                 totalRow = 6;
                 poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
                 break;
             case MapType.Roof:
                 grid.transform.localPosition = new Vector2(0.42f, 0.37f);
+                grid.transform.rotation = Quaternion.identity;
+                grid.cellLayout = GridLayout.CellLayout.Rectangle;
                 grid.cellSize = new Vector2(0.8f, 0.84f);
                 grid.cellGap = new Vector2(0, 0);
-                xRange = new Vector2(-6, 3);
-                yRange = new Vector2(-3, 2);
+                xRange = new Vector2(-6, 2);
+                yRange = new Vector2(-3, 1);
                 iceLineRenderers = new GameObject[5];
                 totalRow = 5;
                 break;
@@ -368,24 +373,61 @@ public class LevelManager : MonoBehaviour
             // 随机偏移
             float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
             Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-            Util.StartSpawn(trophy.transform, trophy.transform.position, targetPosition);
+            Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
             trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
         }
 
         if (Input.GetKeyDown(KeyCode.L))
         {
-            Vector3Int position;
+            int MAX_RETRY_COUNT = 100;
+            // 如果没有合法位置，等待后跳过本次生成
+            if (!GridManager.Instance.ExistLegalGridToPlaceCrate())
+            {
+                return;
+            }
+
+            Vector3 position = new(0, 0);
+            int row = 0;
+            int retryCount = 0;
+            Vector3Int cellPosition = new(0, 0);
+
+            // 添加重试次数限制
             do
             {
-                int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
-                int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
-                position = new(randomX, randomY);
-            } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
-            GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
-            crate.GetComponent<Crate>().CellPosition = position;
-            crate.GetComponent<Crate>().row = totalRow - position.y - 4;
-            crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
-            GridManager.Instance.UpdateCrateGrid(position, 0);
+                // 如果重试次数过多，直接跳出循环
+                if (retryCount >= MAX_RETRY_COUNT)
+                {
+                    Debug.LogWarning("无法找到合法位置生成箱子，跳过本次生成");
+                    break;
+                }
+
+                float randomX = UnityEngine.Random.Range(-3f, 4.5f);
+                float randomY = UnityEngine.Random.Range(-3f, 2f);
+                position = new Vector3(randomX, randomY);
+                cellPosition = GridManager.grid.WorldToCell(position);
+                cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
+                cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
+                Debug.Log(cellPosition);
+                retryCount++;
+            } while (!GridManager.Instance.CheckGridCanPlaceCrate(cellPosition));
+
+            // 如果找到了合法位置才生成
+            if (retryCount < MAX_RETRY_COUNT)
+            {
+                if (levelConfig.mapType == MapType.Roof)
+                {
+                    if (cellPosition.x + 6 > 4)
+                        GridManager.RoofRightGrid();
+                    else
+                        GridManager.RoofLeftGrid();
+                }
+                row = totalRow - cellPosition.y - 4;
+                GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
+                crate.GetComponent<Crate>().CellPosition = cellPosition;
+                crate.GetComponent<Crate>().row = row;
+                crate.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
+                GridManager.Instance.UpdateCrateGrid(cellPosition, 0);
+            }
         }
     }
 
@@ -512,7 +554,7 @@ public class LevelManager : MonoBehaviour
                 targetPosition.x = 4.5f;
             if (targetPosition.y < -2.7f)
                 targetPosition.y = -2.7f;
-            Util.StartSpawn(trophy.transform, trophy.transform.position, targetPosition);
+            Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
             trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
         }
         obj.GetComponent<BaseZombie>().LastZombieDieEvent -= WhenZombieDieInLastWave;
@@ -597,9 +639,10 @@ public class LevelManager : MonoBehaviour
                 continue;
             }
 
-            Vector3Int position = new(0, 0);
-            int row = 0;
+            Vector3 position;
+            int row;
             int retryCount = 0;
+            Vector3Int cellPosition = new(0, 0);
 
             // 添加重试次数限制
             do
@@ -611,21 +654,31 @@ public class LevelManager : MonoBehaviour
                     break;
                 }
 
-                int randomX = UnityEngine.Random.Range((int)xRange.x, (int)xRange.y);
-                int randomY = UnityEngine.Random.Range((int)yRange.x, (int)yRange.y);
-                position = new Vector3Int(randomX, randomY);
-                row = totalRow - randomY - 4;
+                float randomX = UnityEngine.Random.Range(-3f, 4.5f);
+                float randomY = UnityEngine.Random.Range(-2.85f, -2f);
+                position = new Vector3(randomX, randomY);
+                cellPosition = GridManager.grid.WorldToCell(position);
+                cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
+                cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
                 retryCount++;
-            } while (!GridManager.Instance.CheckGridCanPlaceCrate(position));
+            } while (!GridManager.Instance.CheckGridCanPlaceCrate(cellPosition));
 
             // 如果找到了合法位置才生成
             if (retryCount < MAX_RETRY_COUNT)
             {
+                if (levelConfig.mapType == MapType.Roof)
+                {
+                    if (cellPosition.x + 6 > 4)
+                        GridManager.RoofRightGrid();
+                    else
+                        GridManager.RoofLeftGrid();
+                }
+                row = totalRow - cellPosition.y - 4;
                 GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
-                crate.GetComponent<Crate>().CellPosition = position;
+                crate.GetComponent<Crate>().CellPosition = cellPosition;
                 crate.GetComponent<Crate>().row = row;
-                crate.transform.position = GridManager.grid.GetCellCenterWorld(position);
-                GridManager.Instance.UpdateCrateGrid(position, 0);
+                crate.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
+                GridManager.Instance.UpdateCrateGrid(cellPosition, 0);
             }
 
             yield return new WaitForSeconds(levelConfig.spawnCrateDuration);

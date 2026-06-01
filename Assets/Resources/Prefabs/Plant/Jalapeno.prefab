@@ -1024,6 +1024,8 @@ MonoBehaviour:
   fear: 0
   fragile: 0
   radiance: 0
+  butter: {fileID: 0}
+  butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
@@ -1055,14 +1057,14 @@ MonoBehaviour:
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
-  lilyPad: {fileID: 0}
+  baseGroundPlant: {fileID: 0}
   plantType: 0
   movable: 0
   baseExplodeRange: 0.3
   explodeRange: 0
   explosive: {fileID: 8090247963942340352, guid: 5f846315a524b5344818d50b1385d328, type: 3}
-  explosion: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  sound: {fileID: 8300000, guid: 380d6b651571d0648b5652782fe05151, type: 3}
+  explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
+  explosionSound: {fileID: 8300000, guid: 380d6b651571d0648b5652782fe05151, type: 3}
 --- !u!114 &3374260352364122709
 MonoBehaviour:
   m_ObjectHideFlags: 0

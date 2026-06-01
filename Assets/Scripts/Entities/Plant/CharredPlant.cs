@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class CharredPlant : BasePlant
 {
@@ -7,6 +9,7 @@ public class CharredPlant : BasePlant
     /// ±¬Õ¨·¶Î§
     /// </summary>
     [SerializeField] protected float explodeRange;
+    protected HashSet<int> effectRows = new();
 
     /// <summary>
     /// ±¬Õ¨Îï
@@ -15,11 +18,13 @@ public class CharredPlant : BasePlant
     /// <summary>
     /// ±¬Õ¨´¥·¢Æ÷
     /// </summary>
-    [SerializeField] protected GameObject explosion;
+    [FormerlySerializedAs("explosion")]
+    [SerializeField] protected GameObject explosionTrigger;
     /// <summary>
     /// ±¬Õ¨ÉùÒô
     /// </summary>
-    [SerializeField] protected AudioClip sound;
+    [FormerlySerializedAs("sound")]
+    [SerializeField] protected AudioClip explosionSound;
 
     protected override void Awake()
     {
@@ -38,7 +43,7 @@ public class CharredPlant : BasePlant
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosive.name);
         boomParticle.transform.position = transform.position;
-        GameObject boom = ObjectPool.Instance.GetFromPool(explosion.name);
+        GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
         boomConfig.radiance = radiance;
@@ -46,9 +51,9 @@ public class CharredPlant : BasePlant
         boomConfig.isCharred = true;
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;
-        boomConfig.row = 10;
+        boomConfig.effectRows = effectRows;
         boomConfig.BoomRadius = explodeRange;
-        AudioManager.Instance.sfxPool.PlaySFX(sound.name);
+        AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();

@@ -8,8 +8,14 @@ public class CherryBomb : CharredPlant
     [SerializeField] private GameObject potatoMine;
     [SerializeField] private GameObject cherryBomb;
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
+
     protected override void Boom()
     {
+        effectRows = new System.Collections.Generic.HashSet<int> { row - 1, row, row + 1, };
         if (Elite)
         {
             float random = Random.Range(0.0f, 100.0f);

@@ -14,6 +14,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public GameObject lawnMower;
     public GameObject poolCleaner;
+    public GameObject roofCleaner;
 
     public GameObject buttons;
     public GameObject zombieRemainText;
@@ -133,10 +134,17 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         for (int i = 0; i < lines; i++)
         {
             GameObject cleaner;
-            if (lines == 6 && (i == 2 || i == 3))
-                cleaner = Instantiate(poolCleaner, new Vector2(-3.7f, y), Quaternion.identity);
+            if (levelConfig.mapType == MapType.Roof)
+            {
+                cleaner = Instantiate(roofCleaner, new Vector2(-3.7f, y), Quaternion.identity);
+            }
             else
-                cleaner = Instantiate(lawnMower, new Vector2(-3.7f, y), Quaternion.identity);
+            {
+                if (lines == 6 && (i == 2 || i == 3))
+                    cleaner = Instantiate(poolCleaner, new Vector2(-3.7f, y), Quaternion.identity);
+                else
+                    cleaner = Instantiate(lawnMower, new Vector2(-3.7f, y), Quaternion.identity);
+            }
             y -= eachCarInterval;
             cleaner.GetComponent<LawnMover>().belongRow = i;
             cleaner.transform.DOMoveX(-3.18f, 0.5f);

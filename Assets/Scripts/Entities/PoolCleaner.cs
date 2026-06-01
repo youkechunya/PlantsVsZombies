@@ -4,7 +4,6 @@ using UnityEngine;
 public class PoolCleaner : LawnMover
 {
     Collider2D coll;
-    Animator animator;
 
     [HideInInspector] public Vector3 detectOffset;
     [SerializeField] protected LayerMask poolLayer;

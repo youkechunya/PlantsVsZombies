@@ -43,7 +43,7 @@ public class PolevaulterZombie : BaseZombie
         {
             if (isJump)
             {
-                target = hit.collider.gameObject;
+                targetEnemy = hit.collider.gameObject;
                 ChangeState(ZombieState.Attacking);
             }
             else if (hit.collider.GetComponent<BasePlant>() is not TallNut)

@@ -154,6 +154,12 @@ public class ZamboniZombie : BaseZombie
         if (WaitingStart || IsDead)
             return;
 
+        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof && !needTurnRowAnimation)
+        {
+            float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
+            transform.position = new(transform.position.x, y);
+        }
+
         if (transform.position.x > 2)
             CurrentMoveSpeed = baseMoveSpeed;
         else if (transform.position.x > 0.35f)

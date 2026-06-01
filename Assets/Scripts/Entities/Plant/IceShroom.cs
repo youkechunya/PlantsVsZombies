@@ -51,6 +51,7 @@ public class IceShroom : BasePlant
                 {
                     zombie.OnDebuffGetter += zombie.TrySlowed;
                 }
+                zombie.HotLayers = 0;
 
                 if (radiance)
                     Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);

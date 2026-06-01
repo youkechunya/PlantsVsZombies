@@ -99,6 +99,14 @@ public class WheelBarrow : Prop
         cellPosition = GridManager.grid.WorldToCell(mousePos);
         cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
         cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
+
+        if (levelConfig.mapType == MapType.Roof)
+        {
+            if (cellPosition.x + 6 > 4)
+                GridManager.RoofRightGrid();
+            else
+                GridManager.RoofLeftGrid();
+        }
     }
 
     /// <summary>
@@ -110,6 +118,7 @@ public class WheelBarrow : Prop
             return;
 
         targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
+
         // 如果是普通植物
         if (!currentPlant.plantType.HasFlag(PlantType.LilyPad))
         {
@@ -117,15 +126,10 @@ public class WheelBarrow : Prop
                 targetPosition += new Vector3(0, Util.onLilyPadOffset);
             if (LevelManager.Instance.totalRow == 6)
                 targetPosition += new Vector3(0, 0.1f);
-            if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
-                targetPosition += new Vector3(0, Util.onPotOffset);
         }
         if (!currentPlant.plantType.HasFlag(PlantType.Pot))
             if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
                 targetPosition += new Vector3(0, Util.onPotOffset);
-
-        if (levelConfig.mapType == MapType.Roof)
-            targetPosition.y = Util.CalculateRoofYOffset(targetPosition.y, cellPosition.x + 6);
 
         tip.transform.position = targetPosition;
         tip.SetActive(true);
@@ -496,6 +500,7 @@ public class WheelBarrow : Prop
     {
         // 确认放置位置
         Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
+
         if (GridManager.Instance.CheckGrid(cellPosition) == 1)
             placePos += new Vector3(0, Util.onLilyPadOffset);
         if (LevelManager.Instance.totalRow == 6)
@@ -503,9 +508,6 @@ public class WheelBarrow : Prop
         if (!currentPlant.plantType.HasFlag(PlantType.Pot))
             if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
                 placePos += new Vector3(0, Util.onPotOffset);
-
-        if (levelConfig.mapType == MapType.Roof)
-            placePos.y = Util.CalculateRoofYOffset(placePos.y, cellPosition.x + 6);
 
         if (placePos == targetPosition)
             currentPlant.transform.position = targetPosition;

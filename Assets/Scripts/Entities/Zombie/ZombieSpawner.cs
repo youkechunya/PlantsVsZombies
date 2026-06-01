@@ -554,7 +554,7 @@ public class ZombieSpawner : MonoBehaviour
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
         zombie.row = spawnRow;
         zombie.UpdateSortingLayer();
-        zombie.masterSpeed = moveSpeed;
+        zombie.masterSpeed = moveSpeed * LevelConfig.zombieSpeedMagnification;
         newZombie.GetComponent<Animator>().speed = moveSpeed;
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;

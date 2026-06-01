@@ -47,7 +47,7 @@ public class FumeShroom : PeaShooter
         particle.gameObject.SetActive(true);
         particle.Play();
 
-        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, transform.right, detectedRange, enemyLayer);
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position, new Vector2(1f, 4f), 0f, transform.right, detectedRange, enemyLayer);
 
         bool frozen = false;
         float random = Random.Range(0.0f, 100.0f);
@@ -57,7 +57,10 @@ public class FumeShroom : PeaShooter
         {
             BaseZombie zombie = hit.collider.GetComponent<BaseZombie>();
             if (zombie.flyable)
-                return;
+                continue;
+            if (zombie.row != row)
+                continue;
+
             if (Elite)
             {
                 if (frozen)

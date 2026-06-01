@@ -978,8 +978,8 @@ MonoBehaviour:
   spawnOffset: {x: 0, y: -0.125, z: 0}
   baseMaxHealth: 4000
   maxHealth: 0
-  health: 0
-  isDead: 0
+  health: -55
+  isDead: 1
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -1000,6 +1000,8 @@ MonoBehaviour:
   fear: 0
   fragile: 0
   radiance: 0
+  butter: {fileID: 0}
+  butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
@@ -1031,7 +1033,7 @@ MonoBehaviour:
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
-  lilyPad: {fileID: 0}
+  baseGroundPlant: {fileID: 0}
   plantType: 32
   movable: 0
   originAppearance: {fileID: 21300000, guid: 3720d795b42099949af80200957f9b89, type: 3}

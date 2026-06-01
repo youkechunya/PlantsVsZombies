@@ -103,7 +103,6 @@ MonoBehaviour:
   cost: 0
   originRank: 0
   targetPosition: {x: 0, y: 0, z: 0}
-  backyardOffset: 0.1
   plantType: 2
   requireBaseType: 0
   xRange: {x: 0, y: 0}

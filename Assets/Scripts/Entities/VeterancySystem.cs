@@ -114,11 +114,15 @@ public class VeterancySystem : MonoBehaviour
     public void OriginRank(int rank)
     {
         this.rank = rank;
+        if (character == null)
+            character = GetComponent<BaseCharacter>();
         experiment = character.cost * (rank - 1) * 3;
         for (int i = 1; i < rank; i++)
         {
             character.VeterancyUpEvent();
         }
+        if(veterancySpriteRenderer == null)
+            veterancySpriteRenderer = transform.Find("pips_1").GetComponent<SpriteRenderer>();
         if (rank == 2)
             veterancySpriteRenderer.sprite = veteranSprite;
         else if (rank == 3)

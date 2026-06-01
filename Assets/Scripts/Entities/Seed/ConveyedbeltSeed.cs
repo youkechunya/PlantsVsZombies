@@ -23,26 +23,59 @@ public class ConveyedbeltSeed : Seed, IPointerEnterHandler, IPointerExitHandler
 
         if (disable != null)
         {
-            // 植物不可点击的遮罩
             disable.SetActive(isSelected);
         }
 
-        // 获取左边最近的种子
         float distanceToLeftSeed = GetDistanceToLeftSeed();
 
-        // 如果距离小于设定值，停止移动
         if (distanceToLeftSeed < 50f)
         {
-            // 如果靠得太近，稍微推回去
+            // 如果靠得太近，直接设置到正确位置（而不是累加位移）
             if (distanceToLeftSeed < 40f && distanceToLeftSeed > 0)
             {
-                rectTransform.anchoredPosition += (45f - distanceToLeftSeed) * Time.deltaTime * Vector2.right;
+                // 获取左边最近的种子的实际位置
+                GameObject leftSeed = GetLeftNearestSeed();
+                if (leftSeed != null)
+                {
+                    RectTransform leftRect = leftSeed.GetComponent<RectTransform>();
+                    float targetX = leftRect.anchoredPosition.x + 45f;
+                    rectTransform.anchoredPosition = new Vector2(targetX, rectTransform.anchoredPosition.y);
+                }
             }
             return;
         }
 
-        // 正常向左移动
         rectTransform.anchoredPosition += speed * Time.deltaTime * Vector2.left;
+    }
+
+    // 新增辅助方法：获取左边最近的种子
+    private GameObject GetLeftNearestSeed()
+    {
+        GameObject[] allSeeds = GameObject.FindGameObjectsWithTag("Seed");
+        Vector2 myPos = rectTransform.anchoredPosition;
+        GameObject nearest = null;
+        float nearestDistance = float.MaxValue;
+
+        foreach (GameObject seed in allSeeds)
+        {
+            if (seed == null || seed == gameObject) continue;
+
+            RectTransform otherRect = seed.GetComponent<RectTransform>();
+            if (otherRect == null) continue;
+
+            Vector2 otherPos = otherRect.anchoredPosition;
+
+            if (otherPos.x < myPos.x)
+            {
+                float distance = myPos.x - otherPos.x;
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearest = seed;
+                }
+            }
+        }
+        return nearest;
     }
 
     private void OnDisable()

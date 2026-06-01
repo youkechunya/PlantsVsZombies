@@ -54,9 +54,15 @@ public class SplitPea : PeaShooter
         splitShootCompleted = false;
         ChangeState(PlantState.Action);
         if (left)
-            animator.SetLayerWeight(1, 1f);
+        {
+            int attackLayer = animator.GetLayerIndex("LeftAttack");
+            animator.SetLayerWeight(attackLayer, 1);
+        }
         if (right)
-            animator.SetLayerWeight(2, 1f);
+        {
+            int attackLayer = animator.GetLayerIndex("RightAttack");
+            animator.SetLayerWeight(attackLayer, 1);
+        }
     }
 
     public override void Attack()
@@ -84,7 +90,8 @@ public class SplitPea : PeaShooter
             shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
             currentShootCount = 0;
             shootCompleted = true;
-            animator.SetLayerWeight(2, 0f);
+            int attackLayer = animator.GetLayerIndex("RightAttack");
+            animator.SetLayerWeight(attackLayer, 0);
             ChangeState(PlantState.Idle);
         }
     }
@@ -113,7 +120,8 @@ public class SplitPea : PeaShooter
             splitShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
             currentSplitShootCount = 0;
             splitShootCompleted = true;
-            animator.SetLayerWeight(1, 0f);
+            int attackLayer = animator.GetLayerIndex("LeftAttack");
+            animator.SetLayerWeight(attackLayer, 0);
             ChangeState(PlantState.Idle);
         }
     }

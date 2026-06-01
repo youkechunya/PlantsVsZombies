@@ -103,7 +103,7 @@ public enum ZombieType
     /// <summary>
     /// ·ÉÔô½©Ê¬
     /// </summary>
-    BungeeZombie,
+    BungiZombie,
 
     /// <summary>
     /// Ìİ×Ó½©Ê¬

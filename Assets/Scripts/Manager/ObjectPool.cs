@@ -58,6 +58,7 @@ public class ObjectPool : MonoBehaviour
                 {
                     GameObject newObj = Instantiate(prefab, transform);
                     newObj.transform.position = new Vector3(999, 999);
+                    newObj.SetActive(true);
                     activeObject.Add(newObj);
                     return newObj;
                 }

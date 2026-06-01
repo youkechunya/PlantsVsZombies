@@ -32,8 +32,7 @@ public class WallNut : BasePlant
         base.OnEnable();
         if (spriteList.Count == 0)
         {
-            Debug.LogError("图片未加载！！！");
-            return;
+            CacheRenderers();
         }
         spriteList[0].sprite = originAppearance;
         Health = MaxHealth;
@@ -70,8 +69,7 @@ public class WallNut : BasePlant
     {
         if (spriteList.Count == 0)
         {
-            Debug.LogError("图片未加载！！！");
-            return;
+            CacheRenderers();
         }
         if (Health <= criticalHP2)
         {
@@ -98,7 +96,7 @@ public class WallNut : BasePlant
 
     protected override void DeadEvent(GameObject attacker)
     {
-        if (this is not TallNut && this is not Pumpkin)
+        if (this is not TallNut && this is not Pumpkin && this is not Garlic)
         {
             if (Elite)
             {
@@ -189,7 +187,7 @@ public class WallNut : BasePlant
         boomConfig.isCharred = false;
         boomConfig.isJalapeno = false;
         boomConfig.damage = 1800;
-        boomConfig.row = row;
+        boomConfig.effectRows = new HashSet<int> { row };
         boomConfig.BoomRadius = 0.3f;
     }
 }

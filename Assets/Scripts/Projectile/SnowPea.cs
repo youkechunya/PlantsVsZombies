@@ -25,6 +25,7 @@ public class SnowPea : BaseProjectile
         {
             beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
         }
+        beHitObject.HotLayers = 0;
         base.HitEvent(beHitObject);
     }
 }

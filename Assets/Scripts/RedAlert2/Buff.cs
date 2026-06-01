@@ -147,7 +147,7 @@ public class Buff : MonoBehaviour
         foreach (var coll in colls)
         {
             if (coll == null)
-                return;
+                continue;
             coll.GetComponent<VeterancySystem>().InstantUpgrade(1);
         }
     }

@@ -767,6 +767,8 @@ MonoBehaviour:
   fear: 0
   fragile: 0
   radiance: 0
+  butter: {fileID: 0}
+  butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
@@ -798,7 +800,7 @@ MonoBehaviour:
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
-  lilyPad: {fileID: 0}
+  baseGroundPlant: {fileID: 0}
   plantType: 0
   movable: 0
   cooldown: 24
@@ -913,8 +915,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e17708f745964e641879814944b44b02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  closeEyes: {fileID: 21300000, guid: e7fa6a3dd5916f64ba7bb4cf07ade227, type: 3}
-  eyes: {fileID: 7625838970813749993}
   isSleeping: 0
 --- !u!210 &2682505958728729750
 SortingGroup:

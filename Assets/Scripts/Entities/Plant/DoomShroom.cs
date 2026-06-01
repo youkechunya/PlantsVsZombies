@@ -10,6 +10,12 @@ public class DoomShroom : CharredPlant
     [SerializeField] private Sprite[] craterSprites;
     [SerializeField] private Sprite[] craterFadingSprites;
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
+    }
+
     public void PlaySound()
     {
         AudioManager.Instance.sfxPool.PlaySFX("reverse_explosion");

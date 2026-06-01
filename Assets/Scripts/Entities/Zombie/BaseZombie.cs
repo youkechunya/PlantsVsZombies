@@ -29,9 +29,14 @@ public abstract class BaseZombie : BaseCharacter
             {
                 WaitingEvent();
             }
+            else
+            {
+                StartEvent();
+            }
         }
     }
     protected abstract void WaitingEvent();
+    protected virtual void StartEvent() { }
 
     [Header("检测设置")]
     [SerializeField] protected Transform detectedPoint;
@@ -47,7 +52,7 @@ public abstract class BaseZombie : BaseCharacter
     /// <summary>
     /// 当前攻击目标
     /// </summary>
-    protected GameObject target;
+    protected GameObject targetEnemy;
     /// <summary>
     /// 攻击伤害
     /// </summary>
@@ -113,12 +118,20 @@ public abstract class BaseZombie : BaseCharacter
     protected int randomEatingSound;
 
     public bool rotate;
+    public bool needTurnRowAnimation;
+    protected float roofExtraOffset = 0f;
 
     protected override void Awake()
     {
         base.Awake();
         animator = GetComponent<Animator>();
         hasArmor = (armor != null);
+        roofExtraOffset = zombieType switch
+        {
+            ZombieType.JackboxZombie or ZombieType.Zamboni => 0.4f,
+            ZombieType.BungiZombie => 0.8f,
+            _ => 0f,
+        };
     }
 
     protected override void OnEnable()
@@ -136,7 +149,8 @@ public abstract class BaseZombie : BaseCharacter
         lossArm = false;
         flyable = false;
 
-        animator.SetBool("LostArm", lossArm);
+        if (Util.HasParameter(animator, "LostArm"))
+            animator.SetBool("LostArm", false);
 
         if (upgradeCount != 2)
             Elite = false;
@@ -167,6 +181,18 @@ public abstract class BaseZombie : BaseCharacter
         if (WaitingStart || IsDead)
             return;
 
+        if (needTurnRowAnimation)
+        {
+            ChangeState(ZombieState.Walking);
+            return;
+        }
+
+        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        {
+            float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
+            transform.position = new(transform.position.x, y);
+        }
+
         switch (currentState)
         {
             case ZombieState.Walking:
@@ -190,7 +216,8 @@ public abstract class BaseZombie : BaseCharacter
     public void ChangeState(ZombieState state)
     {
         currentState = state;
-        animator.SetBool("Attacking", currentState == ZombieState.Attacking);
+        if (Util.HasParameter(animator, "Attacking"))
+            animator.SetBool("Attacking", currentState == ZombieState.Attacking);
     }
 
     // 各状态更新方法（子类可重写）
@@ -208,16 +235,16 @@ public abstract class BaseZombie : BaseCharacter
         {
             if (hit.collider == null)
                 return;
-            target = hit.collider.gameObject;
+            targetEnemy = hit.collider.gameObject;
             ChangeState(ZombieState.Attacking);
         }
     }
 
     protected virtual void UpdateAttacking()
     {
-        if (target == null || !target.activeInHierarchy)
+        if (targetEnemy == null || !targetEnemy.activeInHierarchy)
         {
-            target = null;
+            targetEnemy = null;
             ChangeState(ZombieState.Walking);
             return;
         }
@@ -226,14 +253,14 @@ public abstract class BaseZombie : BaseCharacter
         RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
         if (hit.collider != null)
         {
-            if (target != hit.collider)
+            if (targetEnemy != hit.collider)
             {
-                target = hit.collider.gameObject;
+                targetEnemy = hit.collider.gameObject;
             }
         }
         if (!detectedTarget)
         {
-            target = null;
+            targetEnemy = null;
             ChangeState(ZombieState.Walking);
             return;
         }
@@ -419,11 +446,15 @@ public abstract class BaseZombie : BaseCharacter
 
     private IEnumerator DeadIEnumerator()
     {
+        if (Util.HasParameter(animator, "Nauseous"))
+        {
+            int nauseousLayer = animator.GetLayerIndex("Nauseous");
+            animator.SetLayerWeight(nauseousLayer, 0);
+        }
         animator.speed = 1;
         // 如果不是被灰烬植物秒杀
         if (!charred)
         {
-            //headSpriteRenderer.sprite = null;
             // 播放掉头音效
             AudioManager.Instance.sfxPool.PlaySFX("limbs_pop");
             headDrop.Play();
@@ -509,15 +540,15 @@ public abstract class BaseZombie : BaseCharacter
     {
         AudioManager.Instance.sfxPool.PlaySFX("chomp" + randomEatingSound);
 
-        if (target == null)
+        if (targetEnemy == null)
             return;
 
-        if (target != null && target.GetComponent<BaseCharacter>().Pause)
+        if (targetEnemy != null && targetEnemy.GetComponent<BaseCharacter>().Pause)
         {
             return;
         }
 
-        if (target.TryGetComponent(out BasePlant plant))
+        if (targetEnemy.TryGetComponent(out BasePlant plant))
         {
             if (plant is not Pumpkin)
             {
@@ -531,12 +562,12 @@ public abstract class BaseZombie : BaseCharacter
         }
 
         // 造成伤害
-        target.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position, false, false);
+        targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position, false, false);
 
         // 攻击后立即检查植物是否被摧毁
-        if (!target.activeInHierarchy)
+        if (!targetEnemy.activeInHierarchy)
         {
-            target = null;
+            targetEnemy = null;
             ChangeState(ZombieState.Walking);
         }
     }
@@ -554,6 +585,49 @@ public abstract class BaseZombie : BaseCharacter
     public override void UpdateSortingLayer()
     {
         GetComponent<SortingGroup>().sortingOrder = row * 9 + 4;
+    }
+
+    public void GarlicChangeRow()
+    {
+        if (row == 0)
+        {
+            row += 1;
+        }
+        else if (row == LevelManager.Instance.totalRow - 1)
+        {
+            row -= 1;
+        }
+        else
+        {
+            float randomMove = UnityEngine.Random.Range(0.0f, 100.0f);
+            if (randomMove < 50.0f)
+            {
+                row += 1;
+            }
+            else
+            {
+                row -= 1;
+            }
+        }
+        needTurnRowAnimation = true;
+        int randomSound = UnityEngine.Random.Range(1, 3);
+        if (Util.HasParameter(animator, "Nauseous"))
+        {
+            int nauseousLayer = animator.GetLayerIndex("Nauseous");
+            animator.SetLayerWeight(nauseousLayer, 1);
+            animator.SetBool("Nauseous", true);
+        }
+        AudioManager.Instance.sfxPool.PlaySFX("yuck" + randomSound);
+        float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
+        transform.DOMoveY(y, 2f).OnComplete(() =>
+        {
+            needTurnRowAnimation = false;
+
+            if (Util.HasParameter(animator, "Nauseous"))
+            {
+                animator.SetBool("Nauseous", false);
+            }
+        });
     }
 
     private void OnDrawGizmos()

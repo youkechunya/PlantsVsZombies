@@ -79,6 +79,23 @@ public class GridManager : MonoBehaviour
     /// </summary>
     public static Grid grid;
 
+    public static void RoofRightGrid()
+    {
+        grid.transform.localPosition = new Vector2(0.42f, 0.5f);
+        grid.transform.rotation = Quaternion.identity;
+        grid.cellLayout = GridLayout.CellLayout.Rectangle;
+        grid.cellSize = new Vector2(0.8f, 0.84f);
+        grid.cellGap = new Vector2(0, 0);
+    }
+    public static void RoofLeftGrid()
+    {
+        grid.transform.localPosition = new Vector2(0.48f, 0.72f);
+        grid.transform.rotation = Quaternion.Euler(18, -8, -39);
+        grid.cellLayout = GridLayout.CellLayout.Isometric;
+        grid.cellSize = new Vector2(1f, 1.4f);
+        grid.cellGap = new Vector2(0, 0);
+    }
+
     #region 种植信息
     /// <summary>
     /// 种植网格信息
@@ -110,7 +127,7 @@ public class GridManager : MonoBehaviour
         else
         {
             //      不存在植物（不包括花盆）            存在花盆
-            return !ExistPlant(cellPosition) && GetBaseGroundPlant(cellPosition,typeof(Pot)) != null;
+            return !ExistPlant(cellPosition) && GetBaseGroundPlant(cellPosition, typeof(Pot)) != null;
         }
     }
 
@@ -154,7 +171,6 @@ public class GridManager : MonoBehaviour
         return x >= 0 && x < cols && y >= 0 && y < rows;
     }
 
-    ///
     public BasePlant GetCellPlant(Vector3Int position)
     {
         return plantObjGridInfo[position.x + 6, position.y + 3];
@@ -556,7 +572,7 @@ public class GridManager : MonoBehaviour
         var dict = basePlantGridInfo[position.x + 6, position.y + 3];
         if (dict.ContainsKey(plantType))
         {
-            Debug.LogWarning("当前格子存在该种植物，取消更新网格");
+            Debug.LogWarning("当前格子存在该种底座，取消放置");
             return;
         }
 
@@ -656,109 +672,4 @@ public class GridManager : MonoBehaviour
         }
     }
 
-#if UNITY_EDITOR
-    private void OnDrawGizmos()
-    {
-        if (grid == null) return;
-        if (plantGridInfo == null) return;
-
-        Vector3 cellSize = grid.cellSize;
-
-        int width = plantGridInfo.GetLength(0);
-        int height = plantGridInfo.GetLength(1);
-
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = 0; y < height; y++)
-            {
-                Vector3Int cellPosition = new Vector3Int(x - 6, y - 3);
-                Vector3 worldPos = grid.CellToWorld(cellPosition) + grid.cellSize / 2;
-
-                // 根据格子类型设置边框颜色
-                if (groundGridInfo != null && groundGridInfo[x, y] == 0)
-                {
-                    // 陆地
-                    if (CheckGridPlaceable(cellPosition))
-                        Gizmos.color = Color.green;  // 可种植绿色边框
-                    else if (ExistPlant(cellPosition))
-                        Gizmos.color = Color.red;  // 有植物红色边框
-                    else if (ExistTombstone(cellPosition))
-                        Gizmos.color = Color.gray;  // 墓碑灰色边框
-                    else
-                        Gizmos.color = Color.yellow;  // 不可种植黄色边框
-                }
-                else if (groundGridInfo != null && groundGridInfo[x, y] == 1)
-                {
-                    // 水池
-                    if (GetBaseGroundPlant(cellPosition, typeof(LilyPad)) != null)
-                        Gizmos.color = Color.cyan;  // 有睡莲青色边框
-                    else
-                        Gizmos.color = Color.blue;  // 水池蓝色边框
-                }
-                else if (groundGridInfo != null && groundGridInfo[x, y] == 2)
-                {
-                    // 屋顶
-                    if (CheckGridPlaceable(cellPosition))
-                        Gizmos.color = Color.green;  // 可种植绿色边框
-                    else if (ExistPlant(cellPosition))
-                        Gizmos.color = Color.red;  // 有植物红色边框
-                    else
-                        Gizmos.color = Color.yellow;  // 不可种植黄色边框
-                }
-                else
-                {
-                    continue;
-                }
-
-                // 绘制边框（纯色，不填充内部）
-                Gizmos.DrawWireCube(worldPos, cellSize * 0.9f);
-
-                // 如果有冰道，绘制冰道边框
-                if (iceGridInfo != null && iceGridInfo[x, y])
-                {
-                    Gizmos.color = new Color(0.2f, 0.6f, 1f);  // 亮蓝色
-                    Gizmos.DrawWireCube(worldPos, cellSize * 0.9f);
-                    // 冰道额外绘制内层边框
-                    Gizmos.DrawWireCube(worldPos, cellSize * 0.7f);
-                }
-            }
-        }
-
-        // 绘制坐标文字
-        if (UnityEditor.Selection.activeGameObject == gameObject)
-        {
-            GUIStyle style = new GUIStyle();
-            style.normal.textColor = Color.white;
-            style.fontSize = 12;
-            style.fontStyle = FontStyle.Bold;
-            style.alignment = TextAnchor.MiddleCenter;
-
-            for (int x = 0; x < width; x++)
-            {
-                for (int y = 0; y < height; y++)
-                {
-                    Vector3Int cellPosition = new Vector3Int(x - 6, y - 3);
-                    Vector3 worldPos = grid.CellToWorld(cellPosition) + grid.cellSize / 2;
-                    worldPos.y -= grid.cellSize.y / 3;
-
-                    UnityEditor.Handles.BeginGUI();
-                    Vector3 screenPos = UnityEditor.HandleUtility.WorldToGUIPoint(worldPos);
-
-                    // 黑色背景框
-                    GUIStyle boxStyle = new GUIStyle(GUI.skin.box);
-                    GUIContent content = new GUIContent($"{cellPosition.x},{cellPosition.y}");
-                    Vector2 contentSize = boxStyle.CalcSize(content);
-
-                    GUI.color = new Color(0, 0, 0, 0.7f);
-                    GUI.Box(new Rect(screenPos.x - contentSize.x / 2, screenPos.y - contentSize.y / 2, contentSize.x, contentSize.y), "");
-
-                    GUI.color = Color.white;
-                    UnityEngine.GUI.Label(new Rect(screenPos.x - contentSize.x / 2, screenPos.y - contentSize.y / 2, contentSize.x, contentSize.y),
-                        $"{cellPosition.x},{cellPosition.y}", style);
-                    UnityEditor.Handles.EndGUI();
-                }
-            }
-        }
-    }
-#endif
 }

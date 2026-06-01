@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 4696728380396978267}
   - component: {fileID: 8115983361264000371}
   - component: {fileID: 6020637854069654536}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Airborne
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
