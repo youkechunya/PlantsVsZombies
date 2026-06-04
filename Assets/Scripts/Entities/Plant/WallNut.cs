@@ -43,13 +43,15 @@ public class WallNut : BasePlant
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.GetComponent<BaseZombie>() != null)
+            if (Util.HasParameter(animator, "BeAttacking"))
             animator.SetBool("BeAttacking", true);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.GetComponent<BaseZombie>() != null)
-            animator.SetBool("BeAttacking", false);
+            if (Util.HasParameter(animator, "BeAttacking"))
+                animator.SetBool("BeAttacking", false);
     }
 
     protected override void UpdateAction() { }

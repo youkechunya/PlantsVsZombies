@@ -129,6 +129,6 @@ public class NormalZombie : BaseZombie
     {
         animator.SetFloat("Moving", -3);
         int randomIdle = Random.Range(0, 2);
-        animator.SetFloat("Idle", randomIdle);
+        animator.SetFloat("IdleState", randomIdle);
     }
 }

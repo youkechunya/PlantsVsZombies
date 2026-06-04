@@ -1,8 +1,10 @@
+using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class BaseCharacter : MonoBehaviour
 {
@@ -591,6 +593,7 @@ public class BaseCharacter : MonoBehaviour
     }
     #endregion
 
+    #region 黄油相关
     private Coroutine butteringCoroutine;
     [SerializeField] private GameObject butter;
     [SerializeField] protected bool butteringable = true;
@@ -627,6 +630,7 @@ public class BaseCharacter : MonoBehaviour
         yield return new WaitForSeconds(4f);
         Buttering = false;
     }
+    #endregion
 
     #region 视觉效果
     [Header("视觉效果")]
@@ -840,9 +844,18 @@ public class BaseCharacter : MonoBehaviour
     /// </summary>
     public bool projectileAttackable = true;
     /// <summary>
+    /// 是否可被叶子保护伞弹走
+    /// </summary>
+    public bool bungi;
+
+
+    /// <summary>
     /// 铁质防具
     /// </summary>
     public GameObject[] ironArmor;
+
+    [SerializeField] protected float launchHeight = 9f;
+    [SerializeField] protected float launchDuration = 1f;
 
     protected virtual void Awake()
     {
@@ -911,6 +924,7 @@ public class BaseCharacter : MonoBehaviour
         IgnoreNextDamage = false;
         inPool = false;
         isGrab = false;
+        bungi = false;
 
         // 重置速度
         masterSpeed = 1f;
@@ -937,7 +951,8 @@ public class BaseCharacter : MonoBehaviour
             veterancySystem.OnVeterancyUp += VeterancyUp;
         }
 
-        animator.SetTrigger("Idle");
+        if (Util.HasParameter(animator, "Idle"))
+            animator.SetTrigger("Idle");
 
         initial = true;
     }
@@ -1054,6 +1069,16 @@ public class BaseCharacter : MonoBehaviour
     public virtual void InstantDead()
     {
 
+    }
+
+    public virtual void BounceOff()
+    {
+        bungi = false;
+        transform.DOKill();
+        StopAllCoroutines();
+        transform.DOMoveY(launchHeight, launchDuration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() => InstantDead());
     }
 
     /// <summary>
@@ -1185,6 +1210,8 @@ public class BaseCharacter : MonoBehaviour
 
     public int GetRank()
     {
+        if (veterancySystem == null)
+            veterancySystem = GetComponent<VeterancySystem>();
         return veterancySystem.Rank;
     }
 

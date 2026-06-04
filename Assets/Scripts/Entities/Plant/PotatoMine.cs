@@ -216,8 +216,10 @@ public class PotatoMine : BasePlant
             return;
 
         hasExploded = true;
-        GameObject boomParticle = ObjectPool.Instance.GetFromPool("PotatoBoom");
+        GameObject boomParticle = ParticlePool.Instance.GetFromPool("PotatoMineParticle");
         boomParticle.transform.position = transform.position;
+        GameObject potatoBoom = ObjectPool.Instance.GetFromPool("PotatoBoom");
+        potatoBoom.transform.position = transform.position;
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();

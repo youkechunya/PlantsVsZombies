@@ -88,6 +88,16 @@ public abstract class BasePlant : BaseCharacter
             return;
         }
 
+        if (this is not Pumpkin && !penetrate)
+        {
+            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
+            if (pumpkin != null && pumpkin.Elite)
+            {
+                pumpkin.TakeDamage(null, damage, transform.position);
+                return;
+            }
+        }
+
         base.TakeDamage(attacker, damage, hitPoint, ignoreArmor);
         if (getArmor)
             damage = (int)(damage / 1.5f);
@@ -109,8 +119,11 @@ public abstract class BasePlant : BaseCharacter
     public override void InstantDead()
     {
         BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
-        if (pumpkin != null && pumpkin.Elite)
+        if (this is not Pumpkin && pumpkin != null && pumpkin.veterancySystem.Rank > 1)
+        {
+            pumpkin.TakeDamage(null, 500, transform.position);
             return;
+        }
 
         if (isDead)
             return;

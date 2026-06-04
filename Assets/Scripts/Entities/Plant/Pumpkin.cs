@@ -21,7 +21,7 @@ public class Pumpkin : WallNut
         base.OnEnable();
         recoverDuration = 3f;
         recoverPerTime = 10;
-        sortingLayer.enabled = false;
+        sortingLayer.enabled = false; 
     }
 
     protected override void OnDisable()
@@ -39,7 +39,7 @@ public class Pumpkin : WallNut
             return;
         }
         nextRecoverRemain = recoverDuration;
-        protectedPlant = GridManager.Instance.GetCellPlant(cellPosition);
+        protectedPlant = GridManager.Instance.GetCellNormalPlant(cellPosition);
         if (protectedPlant == null)
         {
             nextRecoverRemain = recoverDuration;

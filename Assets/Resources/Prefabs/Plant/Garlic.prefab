@@ -83,7 +83,7 @@ MonoBehaviour:
   masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: -0.1, z: 0}
-  baseMaxHealth: 300
+  baseMaxHealth: 400
   maxHealth: 0
   health: 0
   isDead: 0
@@ -136,7 +136,10 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
@@ -164,7 +167,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &3318377351212124067
 BoxCollider2D:
   m_ObjectHideFlags: 0

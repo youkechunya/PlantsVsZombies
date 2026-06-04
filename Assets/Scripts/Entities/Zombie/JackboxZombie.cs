@@ -9,7 +9,7 @@ public class JackboxZombie : BaseZombie
     /// <summary>
     /// ±¬Õ¨Ê±¼ä
     /// </summary>
-    [SerializeField] protected float explosionTime;
+    public float explosionTime;
     private readonly float adjustedValue = 4f;
 
     [SerializeField] protected float baseExplodeRange = 1.18f;
@@ -115,6 +115,7 @@ public class JackboxZombie : BaseZombie
         boomConfig.isJalapeno = false;
         boomConfig.damage = damage;
         boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
+        boomConfig.blockable = true;
         boomConfig.BoomRadius = range;
     }
 

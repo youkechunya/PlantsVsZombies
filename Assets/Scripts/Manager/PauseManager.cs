@@ -172,6 +172,7 @@ public class PauseManager : MonoBehaviour
 
     private void ReturnToMenu()
     {
-        SetTimeState(lastState);
+        if (CurrentState == TimeState.Decelerated)
+            SetTimeState(lastState);
     }
 }

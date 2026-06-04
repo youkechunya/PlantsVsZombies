@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -171,7 +172,7 @@ public class GridManager : MonoBehaviour
         return x >= 0 && x < cols && y >= 0 && y < rows;
     }
 
-    public BasePlant GetCellPlant(Vector3Int position)
+    public BasePlant GetCellNormalPlant(Vector3Int position)
     {
         return plantObjGridInfo[position.x + 6, position.y + 3];
     }
@@ -641,6 +642,23 @@ public class GridManager : MonoBehaviour
         }
     }
     #endregion
+
+    /// <summary>
+    /// 检查当前格子是否存在植物
+    /// </summary>
+    /// <param name="cellPosition"></param>
+    /// <returns></returns>
+    public BasePlant GetCellAnyPlant(Vector3Int cellPosition)
+    {
+        BasePlant plant = GetCellNormalPlant(cellPosition);
+        if (plant == null)
+            plant = GetStackablePlant(cellPosition, typeof(Pumpkin));
+        if (plant == null)
+            plant = GetBaseGroundPlant(cellPosition, typeof(LilyPad));
+        if (plant == null)
+            plant = GetBaseGroundPlant(cellPosition, typeof(Pot));
+        return plant;
+    }
 
     /// <summary>
     /// 获取当前格子的类型

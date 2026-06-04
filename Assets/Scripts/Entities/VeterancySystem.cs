@@ -27,7 +27,7 @@ public class VeterancySystem : MonoBehaviour
     public float veterancyUpBrightnessI = 1.5f;
     public float veterancyUpBrightnessII = 4f;
 
-    [SerializeField] private int rank;
+    private int rank = 1;
     /// <summary>
     /// 当前等级
     /// </summary>

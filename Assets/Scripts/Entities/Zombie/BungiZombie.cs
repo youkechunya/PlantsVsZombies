@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BungiZombie : BaseZombie
@@ -13,6 +14,13 @@ public class BungiZombie : BaseZombie
     protected Coroutine grabCoroutine;
     protected Vector3Int cellPosition;
 
+    [SerializeField] private List<ZombieData> spawnableNormalZombies;
+    [SerializeField] private List<ZombieData> spawnableEliteZombies;
+
+    public BaseZombie spawnZombie;
+
+    private Coroutine startActionCoroutine;
+
     protected override void WaitingEvent()
     {
         animator.SetTrigger("Idle");
@@ -20,8 +28,90 @@ public class BungiZombie : BaseZombie
 
     protected override void StartEvent()
     {
+        bungi = true;
+        if (startActionCoroutine != null)
+            StopCoroutine(startActionCoroutine);
+        startActionCoroutine = StartCoroutine(StartAction());
+    }
+
+    private IEnumerator StartAction()
+    {
+        yield return null;
+        transform.DOKill();
         animator.Rebind();
-        float randomX = Random.Range(-3f, 4.5f);
+        int randomAction = Random.Range(0, upgradeCount + 2);
+        switch (randomAction)
+        {
+            case 0:
+                GrabPlant();
+                break;
+            case 1:
+                SpawnZombie(spawnableNormalZombies, false);
+                break;
+            case 2:
+                SpawnZombie(spawnableEliteZombies, false);
+                break;
+            case 3:
+                SpawnZombie(spawnableNormalZombies, true);
+                break;
+        }
+    }
+
+    private void GrabPlant()
+    {
+        List<Vector3Int> plants = new();
+        Vector3Int cell;
+        for (int i = -6; i <= 2; i++)
+        {
+            for (int j = -3; j <= 1; j++)
+            {
+                cell = new Vector3Int(i, j);
+                if (GridManager.Instance.GetCellAnyPlant(cell))
+                    plants.Add(cell);
+            }
+        }
+        if (plants.Count > 0)
+        {
+            int randomX = Random.Range(0, plants.Count);
+            cellPosition = plants[randomX];
+            row = LevelManager.Instance.totalRow - cellPosition.y - 4;
+        }
+        else
+        {
+            float randomX = Random.Range(-3f, 4.5f);
+            Vector2 position = new Vector3(randomX, transform.position.y);
+            cellPosition = GridManager.grid.WorldToCell(position);
+            cellPosition.x = Mathf.Clamp(cellPosition.x, -6, 2);
+            cellPosition.y = Mathf.Clamp(cellPosition.y, -3, 1);
+        }
+        Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
+        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        {
+            float y = Util.CalculateRoofYOffset(moveToPosition.x, row, roofExtraOffset);
+            moveToPosition.y = y;
+        }
+        Vector3 targetPosition = moveToPosition + new Vector3(0, 9);
+        targetObj = ObjectPool.Instance.GetFromPool(target.name);
+        targetObj.transform.position = targetPosition;
+        transform.position = targetPosition;
+        // 标靶下落
+        targetObj.transform.DOMove(moveToPosition + new Vector3(0, -0.7f), 0.5f).OnComplete(() =>
+        {
+            int random = Random.Range(1, 4);
+            AudioManager.Instance.sfxPool.PlaySFX($"bungee_scream{random}");
+            // 蹦极下落
+            transform.DOMove(moveToPosition, 2f).OnComplete(() =>
+            {
+                animator.SetTrigger("Idle");
+                if (gameObject.activeInHierarchy)
+                    grabCoroutine = StartCoroutine(Grab());
+            });
+        });
+    }
+
+    private void SpawnZombie(List<ZombieData> zombieDatas, bool explosion)
+    {
+        float randomX = Random.Range(2f, 4.5f);
         Vector2 position = new Vector3(randomX, transform.position.y);
         cellPosition = GridManager.grid.WorldToCell(position);
         cellPosition.x = Mathf.Clamp(cellPosition.x, -6, 2);
@@ -36,31 +126,94 @@ public class BungiZombie : BaseZombie
         targetObj = ObjectPool.Instance.GetFromPool(target.name);
         targetObj.transform.position = targetPosition;
         transform.position = targetPosition;
+        int randomZombie = Random.Range(0, zombieDatas.Count);
+        string zombieName = zombieDatas[randomZombie].name;
+        if (explosion) zombieName = ZombieType.JackboxZombie.ToString();
+        GameObject zombie = ObjectPool.Instance.GetFromPool(zombieName);
+        spawner.OnSpawnNewZombie(zombie);
+        zombie.transform.position = transform.position;
+        spawnZombie = zombie.GetComponent<BaseZombie>();
+        spawnZombie.bungi = true;
+        spawnZombie.WaitingStart = true;
+        spawnZombie.OriginRank = veterancySystem.Rank;
+        spawnZombie.row = row;
+        spawnZombie.UpdateSortingLayer();
+        if (explosion)
+        {
+            JackboxZombie jackbox = (JackboxZombie)spawnZombie;
+            jackbox.explosionTime = 0;
+        }
+        // 标靶下落
         targetObj.transform.DOMove(moveToPosition + new Vector3(0, -0.7f), 0.5f).OnComplete(() =>
         {
-            transform.DOMove(moveToPosition, 2f).OnComplete(() =>
+            int random = Random.Range(1, 4);
+            AudioManager.Instance.sfxPool.PlaySFX($"bungee_scream{random}");
+            // 携带的僵尸下落
+            if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
             {
-                animator.SetTrigger("Idle");
-                grabCoroutine = StartCoroutine(Grab());
-            });
+                zombie.transform.DOMove(moveToPosition + new Vector3(0.4f, -0.5f), 2f);
+            }
+            else
+            {
+                var offset = spawnZombie.zombieType switch
+                {
+                    ZombieType.JackboxZombie => new Vector3(-0.1f, -0.3f),
+                    ZombieType.YetiZombie => new Vector3(-0.1f, 0.4f),
+                    _ => new Vector3(0.3f, -0.8f),
+                };
+                zombie.transform.DOMove(moveToPosition + offset, 2f);
+            }
+            // 蹦极下落
+            transform.DOMove(moveToPosition, 2f).OnComplete(() =>
+                {
+                    spawnZombie.WaitingStart = false;
+                    // 蹦极回去
+                    transform.DOMoveY(9, 0.5f).OnComplete(() =>
+                    {
+                        GameEvents.OnReturnToPool(targetObj.name, targetObj);
+                        InstantDead();
+                    });
+                });
         });
+    }
+
+    public override void BounceOff()
+    {
+        if (spawnZombie != null)
+        {
+            spawnZombie.transform.DOKill();
+            spawnZombie.StopAllCoroutines();
+
+            if (!spawnZombie.IsDead)
+            {
+                spawnZombie.InstantDead();
+            }
+            spawnZombie = null;
+        }
+
+        if (targetObj != null && targetObj.activeInHierarchy)
+        {
+            InstantDead();
+            targetObj = null;
+        }
+        base.BounceOff();
     }
 
     public void Move()
     {
-        BasePlant plant = GridManager.Instance.GetCellPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetCellAnyPlant(cellPosition);
         if (plant != null)
         {
             plant.Buttering = true;
             plant.transform.DOMoveY(9, 1f).OnComplete(() =>
             {
                 plant.InstantDead();
-                GameEvents.OnReturnToPool(targetObj.name, targetObj);
             });
         }
         transform.DOMoveY(9, 1f).OnComplete(() =>
         {
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            GameEvents.OnReturnToPool(targetObj.name, targetObj);
+            InstantDead();
         });
     }
 
@@ -84,5 +237,31 @@ public class BungiZombie : BaseZombie
         }
         Health += eliteRecoverPerTime;
         currentRecoverTime = eliteRecoverDuration;
+    }
+
+    protected override void DeadEvent()
+    {
+        if (spawnZombie != null)
+        {
+            spawnZombie.WaitingStart = false;
+            spawnZombie.bungi = false;
+        }
+        LastZombieDieEvent?.Invoke(gameObject);
+        if (targetObj.activeInHierarchy)
+            GameEvents.OnReturnToPool(targetObj.name, targetObj);
+        if (gameObject.activeInHierarchy)
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    public override void InstantDead()
+    {
+        if (spawnZombie != null)
+        {
+            spawnZombie.WaitingStart = false;
+            spawnZombie.bungi = false;
+        }
+        if (targetObj.activeInHierarchy)
+            GameEvents.OnReturnToPool(targetObj.name, targetObj);
+        base.InstantDead();
     }
 }

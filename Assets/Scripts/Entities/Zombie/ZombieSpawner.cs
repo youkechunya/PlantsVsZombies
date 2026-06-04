@@ -176,22 +176,24 @@ public class ZombieSpawner : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.M))
         {
             int randomZombie = Random.Range(0, levelConfig.zombieList.Count);
-            int randomRow = Random.Range(0, totalRow);
-            // 如果当前生成的僵尸只在水池生成但生成的行不为 2 或 3（水池）
-            if (poolZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow != 2 && randomRow != 3))
+            int randomRow = Random.Range(0, totalRow); if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
             {
-                do
+                // 如果当前生成的僵尸只在水池生成但生成的行不为 2 或 3（水池）
+                if (poolZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow != 2 && randomRow != 3))
                 {
-                    randomRow = Random.Range(0, totalRow);
-                } while (randomRow != 2 && randomRow != 3);
-            }
-            // 如果当前生成的僵尸不可游泳但生成的行为 2 或 3（水池）
-            if (!swimmableZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow == 2 || randomRow == 3))
-            {
-                do
+                    do
+                    {
+                        randomRow = Random.Range(0, totalRow);
+                    } while (randomRow != 2 && randomRow != 3);
+                }
+                // 如果当前生成的僵尸不可游泳但生成的行为 2 或 3（水池）
+                if (!swimmableZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow == 2 || randomRow == 3))
                 {
-                    randomRow = Random.Range(0, totalRow);
-                } while (randomRow == 2 || randomRow == 3);
+                    do
+                    {
+                        randomRow = Random.Range(0, totalRow);
+                    } while (randomRow == 2 || randomRow == 3);
+                }
             }
             float randomOffset = Random.Range(-0.5f, 0.5f);
             float randomSpeed = Random.Range(0.7f, 1.1f);
@@ -528,6 +530,10 @@ public class ZombieSpawner : MonoBehaviour
         zombieCountText.text = "剩余僵尸数：" + zombieList.Count;
     }
 
+    /// <summary>
+    /// 将当前僵尸添加至当前波
+    /// </summary>
+    /// <param name="newZombie"></param>
     public void OnSpawnNewZombie(GameObject newZombie)
     {
         if (zombieList.ContainsKey(newZombie.GetInstanceID()))

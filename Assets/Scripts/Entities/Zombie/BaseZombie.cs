@@ -36,7 +36,10 @@ public abstract class BaseZombie : BaseCharacter
         }
     }
     protected abstract void WaitingEvent();
-    protected virtual void StartEvent() { }
+    protected virtual void StartEvent()
+    {
+        bungi = false;
+    }
 
     [Header("检测设置")]
     [SerializeField] protected Transform detectedPoint;
@@ -145,7 +148,6 @@ public abstract class BaseZombie : BaseCharacter
         armor = GetComponent<Armor>();
         // 重置标记
         charred = false;
-        IsDead = false;
         lossArm = false;
         flyable = false;
 
@@ -295,6 +297,9 @@ public abstract class BaseZombie : BaseCharacter
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
     {
+        if (waitingStart)
+            return;
+
         if (IsDead)
             return;
 
@@ -362,8 +367,11 @@ public abstract class BaseZombie : BaseCharacter
                 {
                     // 触发断手
                     lossArm = true;
-                    animator.SetBool("LostArm", lossArm);
-                    LossArm();
+                    if (arm != null)
+                    {
+                        animator.SetBool("LostArm", lossArm);
+                        LossArm();
+                    }
                 }
             }
             // 如果血量小于死亡血量
@@ -628,6 +636,15 @@ public abstract class BaseZombie : BaseCharacter
                 animator.SetBool("Nauseous", false);
             }
         });
+    }
+    public override void BounceOff()
+    {
+        bungi = false;
+        transform.DOKill();
+        StopAllCoroutines();
+        transform.DOMoveY(launchHeight, launchDuration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() => InstantDead());
     }
 
     private void OnDrawGizmos()

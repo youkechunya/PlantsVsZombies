@@ -288,13 +288,14 @@ public class BeforePlace : MonoBehaviour, IReturnable
         place = true;
         GameObject plantObj = ObjectPool.Instance.GetFromPool(plant.name);
         BasePlant basePlant = plantObj.GetComponent<BasePlant>();
-        UpdateGridAfterPlace(basePlant);
         LevelManager.Instance.selectedSeed = false;
 
         // 将当前信息赋给 cellPosition 脚本
         basePlant.cellPosition = cellPosition;
         basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 4;
         basePlant.UpdateSortingLayer();
+        basePlant.OriginRank = originRank;
+        UpdateGridAfterPlace(basePlant);
 
         SetPlantFinalPosition(plantObj);
 
@@ -307,8 +308,6 @@ public class BeforePlace : MonoBehaviour, IReturnable
         {
             AttachToBaseGroundPlant(basePlant);
         }
-
-        basePlant.OriginRank = originRank;
 
         // 如果有提示体则将提示体丢回对象池
         if (tip != null)
@@ -324,7 +323,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (plantType.HasFlag(PlantType.BaseRequired))
         {
             UpdateBasePlantsLight(1);
-            BasePlant basePlant = GridManager.Instance.GetCellPlant(cellPosition);
+            BasePlant basePlant = GridManager.Instance.GetCellNormalPlant(cellPosition);
             if (basePlant != null)
             {
                 GridManager.Instance.RemoveBasePlantGrid(cellPosition, basePlant.GetType());
@@ -348,7 +347,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
             // 更新当前格子信息
             if (plantType.HasFlag(PlantType.Stackable))
             {
-                GridManager.Instance.AddStackableGrid(cellPosition, basePlant.GetType(), basePlant);
+                GridManager.Instance.AddStackableGrid(cellPosition, basePlant.GetType(), plant);
             }
             else
             {

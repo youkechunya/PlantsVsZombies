@@ -23,7 +23,8 @@ public class IceShroom : BasePlant
     {
         if (shroom.IsSleeping)
             return;
-
+        GameObject boomParticle = ParticlePool.Instance.GetFromPool("SnowParticle");
+        boomParticle.transform.position = transform.position;
         CameraEvents.Instance.ColorScreen(iceColor);
 
         // 初始获取所有僵尸

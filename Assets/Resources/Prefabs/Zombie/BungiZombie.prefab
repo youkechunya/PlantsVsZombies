@@ -2342,6 +2342,17 @@ MonoBehaviour:
   needTurnRowAnimation: 0
   cord: {fileID: 2479654334708502516}
   target: {fileID: 1743737077944238312, guid: 87cd9ea7500f68a42a291f6e62e2ad35, type: 3}
+  spawnableNormalZombies:
+  - {fileID: 11400000, guid: 07279c01b6261ae48877b8bb8848081e, type: 2}
+  - {fileID: 11400000, guid: 73a802307144a1e4082fc08066f98428, type: 2}
+  - {fileID: 11400000, guid: 109221d78e3725341905f9ea3f273054, type: 2}
+  spawnableEliteZombies:
+  - {fileID: 11400000, guid: 6ae0f379441d4d340b60ec0e26a027d9, type: 2}
+  - {fileID: 11400000, guid: edab08a35822d6c41b9f408faa21eeda, type: 2}
+  - {fileID: 11400000, guid: 762650c818b124941a5cacce4cf7a507, type: 2}
+  - {fileID: 11400000, guid: 7184f1d19831fe44b84a30f2a3a070d8, type: 2}
+  - {fileID: 11400000, guid: 3c990f74a06354846b4c8fa1997a673e, type: 2}
+  - {fileID: 11400000, guid: 2e396dc148834254f827846cb83f268f, type: 2}
 --- !u!114 &837903561470242621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2360,7 +2371,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &5762987229771103798
 BoxCollider2D:
   m_ObjectHideFlags: 0
