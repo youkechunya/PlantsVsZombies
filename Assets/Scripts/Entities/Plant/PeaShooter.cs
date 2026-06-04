@@ -97,6 +97,7 @@ public class PeaShooter : BasePlant
             projectile.antiAir = false;
             projectile.Row = row;
             projectile.needChangeRow = false;
+            projectile.enemyLayer = enemyLayer;
             projectile.Shooter = gameObject;
         }
         // ≤•∑≈…˘“Ù

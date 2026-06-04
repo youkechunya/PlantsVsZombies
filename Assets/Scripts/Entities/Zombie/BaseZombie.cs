@@ -46,7 +46,7 @@ public abstract class BaseZombie : BaseCharacter
     /// <summary>
     /// ¹¥»÷¾àÀë
     /// </summary>
-    protected float baseDetectRange = 0.05f;
+    [SerializeField] protected float baseDetectRange = 0.05f;
     [SerializeField] protected float currentDetectRange;
     protected Vector3 detectedBoxSize;
     protected bool detectedTarget;
