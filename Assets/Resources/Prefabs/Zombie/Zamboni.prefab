@@ -397,6 +397,7 @@ Transform:
   - {fileID: 1675753016117344327}
   - {fileID: 919292680427165940}
   - {fileID: 1396005979425987612}
+  - {fileID: 3592852214967915773}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1576954068473763169
@@ -440,6 +441,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -473,12 +475,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -489,10 +485,14 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
   zombieType: 12
   waitingStart: 0
   detectedPoint: {fileID: 1675753016117344327}
+  baseDetectRange: 0.05
   currentDetectRange: 0
   currentState: 0
   charred: 0
@@ -510,6 +510,7 @@ MonoBehaviour:
   spawner: {fileID: 0}
   headDrop: {fileID: 0}
   rotate: 0
+  needTurnRowAnimation: 0
   zamboniUpRenderer: {fileID: 1139423062561893352}
   zamboniDownRenderer: {fileID: 9188894018885620431}
   zamboniUp:
@@ -550,7 +551,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &1901983112924077736
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -635,6 +635,37 @@ SortingGroup:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_SortAtRoot: 0
+--- !u!1 &1841918754000678267
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3592852214967915773}
+  m_Layer: 8
+  m_Name: GroundDetectedPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3592852214967915773
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841918754000678267}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.646, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7197071283797664040}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1898490439848039626
 GameObject:
   m_ObjectHideFlags: 0

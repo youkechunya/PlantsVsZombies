@@ -123,13 +123,13 @@ public class WheelBarrow : Prop
         if (!currentPlant.plantType.HasFlag(PlantType.LilyPad))
         {
             if (GridManager.Instance.CheckGrid(cellPosition) == 1)
-                targetPosition += new Vector3(0, Util.onLilyPadOffset);
+                targetPosition += new Vector3(0, Util.ON_LILYPAD_OFFSET);
             if (LevelManager.Instance.totalRow == 6)
                 targetPosition += new Vector3(0, 0.1f);
         }
         if (!currentPlant.plantType.HasFlag(PlantType.Pot))
             if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
-                targetPosition += new Vector3(0, Util.onPotOffset);
+                targetPosition += new Vector3(0, Util.ON_POT_OFFSET);
 
         tip.transform.position = targetPosition;
         tip.SetActive(true);
@@ -448,7 +448,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void CreateFloatObject()
     {
-        GameObject floatObj = new GameObject();
+        GameObject floatObj = new();
         floatObj.transform.position = cellPosition;
         floatObj.AddComponent<FloatOnPool>();
         currentPlant.transform.SetParent(floatObj.transform);
@@ -502,12 +502,12 @@ public class WheelBarrow : Prop
         Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
 
         if (GridManager.Instance.CheckGrid(cellPosition) == 1)
-            placePos += new Vector3(0, Util.onLilyPadOffset);
+            placePos += new Vector3(0, Util.ON_LILYPAD_OFFSET);
         if (LevelManager.Instance.totalRow == 6)
             placePos += new Vector3(0, 0.1f);
         if (!currentPlant.plantType.HasFlag(PlantType.Pot))
             if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
-                placePos += new Vector3(0, Util.onPotOffset);
+                placePos += new Vector3(0, Util.ON_POT_OFFSET);
 
         if (placePos == targetPosition)
             currentPlant.transform.position = targetPosition;

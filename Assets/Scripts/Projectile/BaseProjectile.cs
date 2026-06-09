@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BaseProjectile : MonoBehaviour, IReturnable
@@ -14,10 +15,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     protected int damage;
 
     /// <summary>
-    /// 上一帧的位置
-    /// </summary>
-    protected Vector2 lastPosition;
-    /// <summary>
     /// 敌人层级
     /// </summary>
     public LayerMask enemyLayer;
@@ -30,6 +27,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public bool throwable;
     public Vector3 startPosition;
     public Vector3 targetPosition;
+    public GameObject targetObj;
 
     public bool penetrate;
 
@@ -42,14 +40,16 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             shooter = value;
             if (value == null) return;
 
-            lastPosition = Shooter.transform.position;
             enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;
             DamageCalculator();
+
+            if (hitParticle != null)
+                hitParticle.SetActive(true);
 
             if (throwable)
             {
                 float distance = targetPosition.x - shooter.transform.position.x;
-                // 解释：地图总长度为 8 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.45 是自己写的距离限制，-0.6 为贴脸修正
+                // 解释：地图总长度为 7 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.4 是自己写的距离限制，-0.4 为贴脸修正
                 float fixedOffset = distance / 7f * 0.4f - 0.4f;
                 StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(fixedOffset, 0), 2.5f));
             }
@@ -57,8 +57,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             {
                 rb.velocity = moveSpeed * transform.parent.right;
             }
-            if (hitParticle != null)
-                hitParticle.SetActive(true);
         }
     }
 
@@ -76,8 +74,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// </summary>
     public Tween startMovingTween;
 
-    protected float detectedRange = 0.02f;
-    protected Vector3 detectedBoxSize;
+    [SerializeField] protected float detectRadius = 0.3f;
     public bool needChangeRow;
     public float changeRowY;
 
@@ -90,79 +87,169 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// </summary>
     public bool radiance;
 
+    /// <summary>
+    /// 追踪效果
+    /// </summary>
+    public bool track;
+    // 每秒最多转多少度
+    public float turnSpeed = 360f;
+    /// <summary>
+    /// 追踪直接攻击
+    /// </summary>
+    protected bool directedAttack;
+
     protected virtual void Awake()
     {
         rb = GetComponentInParent<Rigidbody2D>();
-        detectedBoxSize = new(detectedRange, 1f);
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         needChangeRow = false;
     }
 
     protected virtual void Update()
     {
-        if (transform.position.x > 6f || transform.position.x < -6f || transform.position.y > 8.5f || transform.position.y < -4f)
+        // 边界检测
+        if (transform.position.x > 6f || transform.position.x < -6f ||
+            transform.position.y > 8.5f || transform.position.y < -4f)
+        {
             GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
-
-        RaycastHit2D hit = DetectedEnemy(detectedRange, enemyLayer);
-        if (hit.collider == null)
             return;
-
-        if (hit.collider.TryGetComponent(out BaseCharacter enemy))
-        {
-            if (!enemy.projectileAttackable)
-                return;
-
-            Hit(enemy);
         }
-        else if (hit.collider.TryGetComponent(out Bobsled bobsled))
+
+        if (track)
         {
-            if (row == bobsled.row)
+            rb.velocity = moveSpeed * transform.parent.right;
+            if (targetObj == null || !targetObj.activeInHierarchy || targetObj.GetComponent<BaseCharacter>().IsDead)
+                targetObj = DetectedEnemy();
+            if (targetObj != null)
             {
-                HitEvent(bobsled);
+                // 获取目标物体与自身的距离
+                Vector2 direction = targetObj.transform.position - transform.parent.position;
+                // 获取目标物体与自身的方向
+                float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                // 获取当前角度
+                float currentAngle = transform.parent.eulerAngles.z;
+                // 获取每帧最大旋转速度
+                float maxRotate = turnSpeed * Time.deltaTime;
+                // 旋转角度
+                float newAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, maxRotate);
+                transform.parent.rotation = Quaternion.Euler(0, 0, newAngle);
             }
-            else if (row >= 10)
-            {
-                Hit(enemy);
-            }
+        }
+        BaseCharacter target = CheckEnemyBeHitInRange();
+        if (target != null)
+        {
+            Hit(target);
         }
     }
 
-    protected virtual void OnDisable()
+    /// <summary>
+    /// 检测圆形范围内的敌人
+    /// </summary>
+    protected virtual BaseCharacter CheckEnemyBeHitInRange()
     {
-        OnReturnToPool?.Invoke(this);
-        startMovingTween.Kill();
-        // 回收时清零速度，避免下次启用时残留
-        if (rb != null)
-            rb.velocity = Vector2.zero;
-        shooter = null;
-    }
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, enemyLayer);
 
-    protected RaycastHit2D DetectedEnemy(float detectRange, LayerMask enemyLayer)
-    {
-        RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position, detectedBoxSize, 0, -transform.right, detectRange, enemyLayer);
-        foreach (var hit in hits)
+        foreach (Collider2D collider in colliders)
         {
-            if (hit.collider == null)
-                continue;
+            if (collider == null) continue;
 
-            if (hit.collider != null)
+            // 跳过发射者自己
+            if (collider.gameObject == shooter) continue;
+
+            if (track && targetObj != null && targetObj.activeInHierarchy && !directedAttack)
             {
-                if (hit.collider.GetComponent<Bobsled>() != null)
-                    return hit;
-                if (!hit.collider.TryGetComponent(out BaseCharacter character))
-                    return new RaycastHit2D();
+                if (collider.gameObject != targetObj)
+                    continue;
+            }
 
+            // 检查是否是雪橇
+            if (collider.TryGetComponent(out Bobsled bobsled))
+            {
+                if (row == bobsled.row || row >= 10)
+                {
+                    HitEvent(bobsled);
+                    return null; // 已经处理了雪橇，返回null避免重复处理
+                }
+                else
+                {
+                    continue;
+                }
+            }
+
+            // 角色判定
+            if (collider.TryGetComponent(out BaseCharacter character))
+            {
+                // 行数判定
                 if (character.row != row && row < 10)
-                    return new RaycastHit2D();
-                if (hit.collider.CompareTag("AbsoluteImmunity"))
-                    return new RaycastHit2D();
-                return hit;
+                    continue;
+
+                // 绝对免疫判定
+                if (collider.CompareTag("AbsoluteImmunity"))
+                    continue;
+
+                // 可攻击性判定
+                if (!character.projectileAttackable)
+                    continue;
+
+                return character;
             }
         }
-        return new RaycastHit2D();
+
+        return null;
+    }
+
+    protected virtual GameObject DetectedEnemy()
+    {
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, 99f, enemyLayer);
+        List<GameObject> list = new();
+        foreach (Collider2D collider in colliders)
+        {
+            if (collider.TryGetComponent(out BaseCharacter character))
+            {
+                // 绝对免疫判定
+                if (collider.CompareTag("AbsoluteImmunity"))
+                    continue;
+
+                // 可攻击性判定
+                if (!character.projectileAttackable)
+                    continue;
+
+                list.Add(character.gameObject);
+            }
+        }
+        float minDistance = Mathf.Infinity, minDoorDistance = Mathf.Infinity;
+        GameObject nearDoorTarget = null, nearTransfromTarget = null;
+        foreach (var obj in list)
+        {
+            if (obj.transform.position.x < 1.28f)
+            {
+                // 离家门的距离
+                float doorDistance = obj.transform.position.x + 3.5f;
+                if (doorDistance < minDoorDistance)
+                {
+                    nearDoorTarget = obj;
+                    minDoorDistance = doorDistance;
+                }
+            }
+            else
+            {
+                float distance = Vector2.Distance(obj.transform.position, transform.position);
+                if (distance < minDistance)
+                {
+                    nearTransfromTarget = obj;
+                    minDistance = distance;
+                }
+            }
+        }
+        if (minDoorDistance != Mathf.Infinity && nearDoorTarget != null)
+            return nearDoorTarget;
+        else if (nearTransfromTarget != null)
+            return nearTransfromTarget;
+        else
+            return null;
     }
 
     protected virtual void DamageCalculator()
@@ -198,7 +285,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual void HitEvent(BaseCharacter beHitObject)
     {
-        beHitObject.TakeDamage(shooter, damage, transform.position,penetrate:penetrate);
+        beHitObject.TakeDamage(shooter, damage, transform.position, penetrate: penetrate);
         HitSpecialEffect();
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
@@ -237,15 +324,12 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected IEnumerator ParabolicMotion(Vector3 startPosition, Vector3 endPosition, float height)
     {
-        float distance = Vector3.Distance(startPosition, endPosition);
+        float horizontalDistance = Vector2.Distance(startPosition, endPosition);
+        float verticalOffset = endPosition.y - startPosition.y;
 
-        // 固定的垂直速度（米/秒）
-        float verticalSpeed = 5f; // 可调整这个值来控制上升/下降快慢
-        float timeToPeak = height / verticalSpeed;
-        float totalDuration = timeToPeak * 2;
-
-        // 水平速度 = 距离 / 总时间（保持恒定水平速度）
-        float horizontalSpeed = distance / totalDuration;
+        // 总时长基于水平距离（保持速度感）
+        float baseSpeed = 5f; // 可调整
+        float totalDuration = horizontalDistance / baseSpeed;
 
         float elapsedTime = 0f;
 
@@ -254,23 +338,26 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             elapsedTime += Time.deltaTime;
             float t = elapsedTime / totalDuration;
 
-            // 水平移动
-            Vector3 horizontalPos = Vector3.Lerp(startPosition, endPosition, t);
+            // 水平线性插值
+            float x = Mathf.Lerp(startPosition.x, endPosition.x, t);
 
-            // 使用正弦波实现平滑抛物线（上升下降速度对称）
-            // sin(π * t) 从 0->1->0，乘以height得到高度
-            float parabolaY = Mathf.Sin(Mathf.PI * t) * height;
+            // 抛物线：使用二次贝塞尔曲线的公式
+            // 控制点在峰值处，使用正弦函数实现平滑的上升和下降
+            // 考虑起点和终点的高度差
+            float y = Mathf.Lerp(startPosition.y, endPosition.y, t)
+                      + height * 4 * t * (1 - t);
 
-            Vector3 newPos = horizontalPos;
-            newPos.y = startPosition.y + parabolaY;
-
-            transform.position = newPos;
+            transform.parent.position = new Vector3(x, y, 0);
 
             yield return null;
         }
 
-        transform.position = endPosition;
+        transform.parent.position = endPosition;
         HitSpecialEffect();
+        if (targetObj != null)
+        {
+            targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, penetrate: penetrate);
+        }
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 
@@ -278,6 +365,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     {
         penetrate = false;
         transform.DOKill();
+        OnReturnToPool?.Invoke(this);
         StopAllCoroutines();
     }
 }

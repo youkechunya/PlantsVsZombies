@@ -7,6 +7,9 @@ public class ExplosionProjectile : Cabbage
     [SerializeField] private AudioClip explosionSound;
     [SerializeField] private float explosionRange;
     [SerializeField] private int explosionDamage;
+    /// <summary>
+    /// …À∫¶À•ºı
+    /// </summary>
     [SerializeField] private bool attenuation;
 
     protected override void HitSpecialEffect()

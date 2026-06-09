@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 665124406166842300}
   - component: {fileID: 6611897261148608325}
   - component: {fileID: 5240167526060198841}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Basketball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 46493184901638176}
   - component: {fileID: 7998550990219453730}
   - component: {fileID: 8072627621469000389}
+  - component: {fileID: 3806919385731756482}
   m_Layer: 0
   m_Name: Basketball
   m_TagString: Untagged
@@ -207,14 +208,51 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
   penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 0
   radiance: 0
+--- !u!58 &3806919385731756482
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4089178716399671309}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.0038399696, y: 0.0025404692}
+  serializedVersion: 2
+  m_Radius: 0.13432944
 --- !u!1 &9132344260239321208
 GameObject:
   m_ObjectHideFlags: 0

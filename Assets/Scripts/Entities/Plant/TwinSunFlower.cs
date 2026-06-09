@@ -24,7 +24,7 @@ public class TwinSunFlower : SunFlower
 
         if (upgradeCount >= 1)
         {
-            newUnits = Physics2D.OverlapCircleAll(transform.position, effectRange, plantLayer).ToList();
+            newUnits = Physics2D.OverlapCircleAll(transform.position, effectRange, Util.PLANT_LAYER).ToList();
 
             // 添加新加入的物体
             foreach (var coll in newUnits)

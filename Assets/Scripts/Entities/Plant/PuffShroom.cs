@@ -8,7 +8,7 @@ public class PuffShroom : PeaShooter
     {
         base.OnEnable();
         shootSpeed = 1.0f;
-        pea = projectile[0];
+        currentProjectile = projectile[0];
         detectedRange = baseDetectedRange;
 
         shroom = GetComponent<BaseShroom>();

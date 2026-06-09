@@ -5625,6 +5625,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1734789639079273823
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5006654597433984358}
+  m_Layer: 8
+  m_Name: GroundDetectedPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5006654597433984358
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734789639079273823}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.15, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3176345264188359220}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1810724536435154867
 GameObject:
   m_ObjectHideFlags: 0
@@ -11073,6 +11104,7 @@ Transform:
   - {fileID: 2054881518656949775}
   - {fileID: 1461028452363821808}
   - {fileID: 903455736090012714}
+  - {fileID: 5006654597433984358}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &7736603826958368316
@@ -11116,6 +11148,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -11149,12 +11182,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -11165,11 +11192,15 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor:
   - {fileID: 3827248240850842091}
+  launchHeight: 9
+  launchDuration: 1
   zombieType: 7
   waitingStart: 0
   detectedPoint: {fileID: 751398852219306796}
+  baseDetectRange: 0.05
   currentDetectRange: 0
   currentState: 0
   charred: 0
@@ -11187,6 +11218,7 @@ MonoBehaviour:
   spawner: {fileID: 0}
   headDrop: {fileID: 1108408578854170634}
   rotate: 0
+  needTurnRowAnimation: 0
 --- !u!114 &8038930421861331312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11243,7 +11275,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &568582912269031704
 BoxCollider2D:
   m_ObjectHideFlags: 0

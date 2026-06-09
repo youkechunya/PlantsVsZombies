@@ -652,11 +652,11 @@ public class GridManager : MonoBehaviour
     {
         BasePlant plant = GetCellNormalPlant(cellPosition);
         if (plant == null)
-            plant = GetStackablePlant(cellPosition, typeof(Pumpkin));
-        if (plant == null)
             plant = GetBaseGroundPlant(cellPosition, typeof(LilyPad));
         if (plant == null)
             plant = GetBaseGroundPlant(cellPosition, typeof(Pot));
+        if (plant == null)
+            plant = GetStackablePlant(cellPosition, typeof(Pumpkin));
         return plant;
     }
 

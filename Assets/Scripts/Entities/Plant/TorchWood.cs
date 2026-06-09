@@ -35,10 +35,7 @@ public class TorchWood : BasePlant
         ClearAffectedFog();
     }
 
-    protected override void UpdateAction()
-    {
-
-    }
+    protected override void UpdateAction() { }
 
     protected override void UpdateIdle()
     {
@@ -89,7 +86,7 @@ public class TorchWood : BasePlant
         affectedFog.Clear();
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
         // 获取子弹组件
         BaseProjectile projectile = collision.GetComponentInChildren<BaseProjectile>();
@@ -101,8 +98,12 @@ public class TorchWood : BasePlant
 
         // 检查是否已处理过
         if (peas.Contains(projectile))
+        {
+            Debug.Log($"{GetInstanceID()} 已处理该子弹");
             return;
+        }
 
+        Debug.Log($"{GetInstanceID()} 接触可变换未处理子弹");
         // 根据子弹类型决定转换目标
         GameObject targetPrefab = null;
 
@@ -112,7 +113,7 @@ public class TorchWood : BasePlant
             targetPrefab = level2Enhancement;
         }
         // 如果是普通豌豆
-        else if (projectile is not FirePea && projectile is not SnowPea)
+        else if (projectile is Pea)
         {
             if (Elite)
                 targetPrefab = level2Enhancement;
@@ -132,8 +133,7 @@ public class TorchWood : BasePlant
     private void ConvertProjectile(BaseProjectile original, GameObject originalObj, GameObject targetPrefab)
     {
         veterancySystem.Experiment += 20;
-        Vector3 spawnPoint = originalObj.transform.position;
-        Quaternion spawnRotate = originalObj.transform.rotation;
+        originalObj.transform.GetPositionAndRotation(out Vector3 spawnPoint, out Quaternion spawnRotate);
         float originMovingY = original.changeRowY;
         GameObject newProjectile = ObjectPool.Instance.GetFromPool(targetPrefab.name);
         newProjectile.transform.SetPositionAndRotation(spawnPoint, spawnRotate);
@@ -162,5 +162,6 @@ public class TorchWood : BasePlant
     private void ProjectileReturnToPool(BaseProjectile obj)
     {
         peas.Remove(obj);
+        obj.OnReturnToPool -= ProjectileReturnToPool;
     }
 }

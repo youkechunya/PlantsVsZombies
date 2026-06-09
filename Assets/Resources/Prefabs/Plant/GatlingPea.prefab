@@ -1868,6 +1868,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 1
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -1917,7 +1918,10 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
@@ -1937,7 +1941,7 @@ MonoBehaviour:
   - {fileID: 4029378390062614632, guid: caa8d955d5971ca43a00010a7272e4b9, type: 3}
   - {fileID: 3930298345931453090, guid: 0ca0d71c383b38c4d80655e59e9143bd, type: 3}
   - {fileID: 6362734554193020647, guid: a2d5ccdf373ca9d458a01e8432e19510, type: 3}
-  pea: {fileID: 0}
+  currentProjectile: {fileID: 0}
   shootPoint: {fileID: 7925742878866249493}
   shootDuration: 1.4
   shootCount: 4
@@ -1966,7 +1970,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &1024973522139048724
 BoxCollider2D:
   m_ObjectHideFlags: 0

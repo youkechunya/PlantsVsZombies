@@ -158,8 +158,8 @@ SpriteRenderer:
   m_SortingLayerID: -439117075
   m_SortingLayer: 1
   m_SortingOrder: 99
-  m_Sprite: {fileID: 21300000, guid: 8b2f5a49250d2b442b3c877ed9d4f1ba, type: 3}
-  m_Color: {r: 1, g: 0.24313726, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 709fe35a5a4e986449fb35c9ee34fc1d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -182,19 +182,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 60
-  enemyMask:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
   - {fileID: 8300000, guid: 8326e8d8449f0484c90c2a3803f71cf7, type: 3}
-  hitParticle: {fileID: 8090247963942340352, guid: 5f846315a524b5344818d50b1385d328, type: 3}
+  hitParticle: {fileID: 7372478275970024095, guid: 02851aed6f69c864ea7d42ea3b3da277, type: 3}
   hitParticleScale: 0.5
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 1
+  radiance: 0
 --- !u!1 &6362734554193020647
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,7 +213,7 @@ GameObject:
   - component: {fileID: 772269098825848090}
   - component: {fileID: 7331588641800821544}
   - component: {fileID: 5685381300562098856}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: PinkFirePea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -303,9 +310,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1990203678716072099}
   - component: {fileID: 6634681111662154410}
-  - component: {fileID: 5012967411909704276}
+  - component: {fileID: 4389669298256338011}
   m_Layer: 0
-  m_Name: FirePea_flame1
+  m_Name: PinkFirePea_flame1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -367,8 +374,8 @@ SpriteRenderer:
   m_SortingLayerID: -439117075
   m_SortingLayer: 1
   m_SortingOrder: 8
-  m_Sprite: {fileID: 21300000, guid: 03c8e79b75f077643ae0d7009f79ed48, type: 3}
-  m_Color: {r: 0.8869209, g: 0, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: f0405429281d11d449990e95e927a85c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -378,7 +385,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &5012967411909704276
+--- !u!95 &4389669298256338011
 Animator:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -388,7 +395,7 @@ Animator:
   m_GameObject: {fileID: 7802064397543573191}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: cd89a9327b5b9344ab1a20827293fddb, type: 2}
+  m_Controller: {fileID: 9100000, guid: 85707df07ca0cfe4e91148e897a9095c, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

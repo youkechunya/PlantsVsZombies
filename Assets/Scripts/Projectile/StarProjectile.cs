@@ -47,8 +47,9 @@ public class StarProjectile : BaseProjectile
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    private void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         attackCount = 0;
         attackList.Clear();
     }

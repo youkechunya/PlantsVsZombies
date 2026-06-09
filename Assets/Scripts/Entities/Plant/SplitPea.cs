@@ -68,7 +68,7 @@ public class SplitPea : PeaShooter
     public override void Attack()
     {
         // ∑¢…‰Õ„∂π
-        GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+        GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
@@ -130,18 +130,18 @@ public class SplitPea : PeaShooter
     {
         if (Elite)
         {
-            pea = projectile[1];
+            currentProjectile = projectile[1];
             splitPea = projectile[2];
             return;
         }
         if (upgradeCount == 0)
         {
-            pea = projectile[0];
+            currentProjectile = projectile[0];
             splitPea = projectile[0];
         }
         else if (upgradeCount == 1)
         {
-            pea = projectile[1];
+            currentProjectile = projectile[1];
         }
     }
 }

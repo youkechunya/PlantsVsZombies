@@ -86,7 +86,7 @@ public class ThreePeater : PeaShooter
         {
             float x = shootPoint.position.x;
             // ∑¢…‰Õ„∂π
-            GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+            GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
             pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
             BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
             switch (j)
@@ -168,7 +168,7 @@ public class ThreePeater : PeaShooter
             else
                 currentPeaIndex = 1;
 
-            pea = projectile[currentPeaIndex];
+            currentProjectile = projectile[currentPeaIndex];
         }
     }
 
@@ -176,17 +176,17 @@ public class ThreePeater : PeaShooter
     {
         if (Elite)
         {
-            pea = projectile[3];
+            currentProjectile = projectile[3];
             return;
         }
         if (upgradeCount == 0)
         {
-            pea = projectile[0];
+            currentProjectile = projectile[0];
         }
         else if (upgradeCount == 1)
         {
             currentPeaIndex = 1;
-            pea = projectile[currentPeaIndex];
+            currentProjectile = projectile[currentPeaIndex];
         }
     }
 }

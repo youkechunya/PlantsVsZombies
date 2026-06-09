@@ -74,8 +74,8 @@ SpriteRenderer:
   m_SortingLayerID: -439117075
   m_SortingLayer: 1
   m_SortingOrder: 99
-  m_Sprite: {fileID: 21300000, guid: a1e1a438e5e99a54994e934521e84b5f, type: 3}
-  m_Color: {r: 0.4566037, g: 0, b: 0.37191322, a: 1}
+  m_Sprite: {fileID: 21300000, guid: a2fa7a5d07b855142bb1ab03f2b881c7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -109,20 +109,21 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
   penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 0
   radiance: 0
-  explosive: {fileID: 574607658649662640, guid: fbdc67b1680e7b7478f329d430989d0a, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 8300000, guid: ab51a7020295d9a4ca2b1404ebb3afd9, type: 3}
   explosionRange: 1
-  explosionTypeIsObject: 0
   explosionDamage: 500
+  attenuation: 0
 --- !u!1 &4793755602486548564
 GameObject:
   m_ObjectHideFlags: 0
@@ -134,7 +135,7 @@ GameObject:
   - component: {fileID: 5491740616866154259}
   - component: {fileID: 7938772310538692531}
   - component: {fileID: 1924249124191887096}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Doommelon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

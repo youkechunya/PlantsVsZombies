@@ -127,9 +127,9 @@ public class ZamboniZombie : BaseZombie
         caltrop = false;
         controllable = false;
         startMoving = false;
-        gameObject.layer = Util.GetFirstLayerIndex(zombieLayer);
-        tag = ZOMBIE_TAG;
-        enemyLayer = plantLayer;
+        gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
+        tag = Util.ZOMBIE_TAG;
+        enemyLayer = Util.PLANT_LAYER;
         transform.rotation = Quaternion.Euler(0, 0, 0);
         UpdateColor(new Color(1, 1, 1, 1));
         CurrentMoveSpeed = baseMoveSpeed;

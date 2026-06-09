@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 754130409192189053}
   - component: {fileID: 4560907542753659865}
-  - component: {fileID: 6940996965997579268}
+  - component: {fileID: 8723895977465603589}
   m_Layer: 0
-  m_Name: FirePea_flame1
+  m_Name: PoisonPea_flame1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1393812671212974407}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.118, y: 0, z: 0.007720815}
+  m_LocalPosition: {x: -0.139, y: 0, z: 0.007720815}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -74,8 +74,8 @@ SpriteRenderer:
   m_SortingLayerID: -439117075
   m_SortingLayer: 1
   m_SortingOrder: 8
-  m_Sprite: {fileID: 21300000, guid: 03c8e79b75f077643ae0d7009f79ed48, type: 3}
-  m_Color: {r: 0, g: 1, b: 0.0657568, a: 1}
+  m_Sprite: {fileID: 21300000, guid: fde10ccb894ec6a488d695c2219f094e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &6940996965997579268
+--- !u!95 &8723895977465603589
 Animator:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -95,7 +95,7 @@ Animator:
   m_GameObject: {fileID: 1393812671212974407}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: cd89a9327b5b9344ab1a20827293fddb, type: 2}
+  m_Controller: {fileID: 9100000, guid: 84009d4849426074696e2e7ba4bbc70b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -264,8 +264,8 @@ SpriteRenderer:
   m_SortingLayerID: -439117075
   m_SortingLayer: 1
   m_SortingOrder: 99
-  m_Sprite: {fileID: 21300000, guid: 8b2f5a49250d2b442b3c877ed9d4f1ba, type: 3}
-  m_Color: {r: 0, g: 0.6117647, b: 0, a: 1}
+  m_Sprite: {fileID: 21300000, guid: bf604a5e544d41c4e953dad1e8858c8d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -288,19 +288,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 30
-  enemyMask:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
   - {fileID: 8300000, guid: 19e9069466449db4e8324c4d1ddc1d63, type: 3}
   hitParticle: {fileID: 3945899578784040710, guid: 30f20b15ec9ad6f459a3d200c7567ad1, type: 3}
   hitParticleScale: 1
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 1
+  radiance: 0
 --- !u!1 &5960621276389477749
 GameObject:
   m_ObjectHideFlags: 0
@@ -5212,7 +5219,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3260624190768726491}
   - component: {fileID: 6289898491943314987}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: PoisonPea
   m_TagString: Untagged
   m_Icon: {fileID: 0}

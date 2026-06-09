@@ -50,7 +50,7 @@ public class PogoZombie : BaseZombie
 
         jumping = true;
         float targetPos;
-        RaycastHit2D hit = DetectedEnemy(0.1f, plantLayer, false);
+        RaycastHit2D hit = DetectedEnemy(0.1f, Util.PLANT_LAYER, false);
         if (hit.collider == null)
         {
             targetPos = (transform.position - transform.right * distancePerMove).x;

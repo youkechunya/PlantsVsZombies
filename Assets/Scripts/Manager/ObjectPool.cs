@@ -71,8 +71,11 @@ public class ObjectPool : MonoBehaviour
             // 默认新建 5 个进池
             for (int i = 0; i < 5; i++)
             {
+                GameObject prefab = GetPrefabByKey(key);
+                if (prefab == null)
+                    return null;
                 // 新建对象
-                GameObject obj = Instantiate(GetPrefabByKey(key), transform);
+                GameObject obj = Instantiate(prefab, transform);
                 obj.transform.position = new Vector3(999, 999);
                 obj.SetActive(false);
                 newPool.Enqueue(obj);
@@ -118,7 +121,8 @@ public class ObjectPool : MonoBehaviour
             }
         }
 
-        var returnInterface = obj.GetComponent<IReturnable>();
+        if (!obj.TryGetComponent<IReturnable>(out var returnInterface))
+            returnInterface = obj.GetComponentInChildren<IReturnable>();
         returnInterface?.ReturnToPool();
 
         obj.transform.SetParent(transform);

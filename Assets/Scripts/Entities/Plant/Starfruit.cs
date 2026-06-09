@@ -11,7 +11,7 @@ public class Starfruit : PeaShooter
     {
         for (int i = 0; i < 5; i++)
         {
-            GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+            GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
             pea.transform.DOKill();
             Vector3 dir = (shootPointList[i].position - centerPoint.position).normalized;
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;

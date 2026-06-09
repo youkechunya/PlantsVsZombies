@@ -4316,6 +4316,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 1
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -4365,7 +4366,10 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
@@ -4393,7 +4397,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &4259551131681970296
 BoxCollider2D:
   m_ObjectHideFlags: 0

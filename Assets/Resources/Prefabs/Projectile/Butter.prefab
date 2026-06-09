@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2372976216011625043}
   - component: {fileID: 6890863379310296414}
   - component: {fileID: 4303643804563443795}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Butter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,8 +291,11 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0

@@ -574,6 +574,7 @@ Transform:
   - {fileID: 7164930467012126901}
   - {fileID: 4704800549845835067}
   - {fileID: 1965627502391676986}
+  - {fileID: 6545089124465481664}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &3457193931109940040
@@ -612,11 +613,12 @@ MonoBehaviour:
   originSize: 0.88
   masterSpeed: 1
   currentSpeed: 0
-  spawnOffset: {x: 0, y: 0.4, z: 0}
+  spawnOffset: {x: 0, y: 0.9, z: 0}
   baseMaxHealth: 270
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -650,12 +652,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -666,11 +662,15 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor:
   - {fileID: 1334300904393916313}
+  launchHeight: 9
+  launchDuration: 1
   zombieType: 17
   waitingStart: 0
   detectedPoint: {fileID: 1965627502391676986}
+  baseDetectRange: 0.05
   currentDetectRange: 0
   currentState: 0
   charred: 0
@@ -688,6 +688,7 @@ MonoBehaviour:
   spawner: {fileID: 0}
   headDrop: {fileID: 4621782673103093194}
   rotate: 0
+  needTurnRowAnimation: 0
   spawnable: 0
   spawnZombies:
   - {fileID: 4359377191940448949, guid: 67608c97c8c50184680623a0e3f9afa7, type: 3}
@@ -751,7 +752,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &7295834088029823857
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1278,6 +1278,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2854183518272948326
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6545089124465481664}
+  m_Layer: 8
+  m_Name: GroundDetectedPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6545089124465481664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2854183518272948326}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.659, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2232405571556247419}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2916963900014784084
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3736884206580390209}
   - component: {fileID: 5086985708991692883}
   - component: {fileID: 3664855883736080329}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: HotCabbage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -207,16 +207,16 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 0
   radiance: 0
-  explosive: {fileID: 7176221975022981163, guid: f348648cc050a2949b1d8a0e5bccd659, type: 3}
-  explosion: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  sound: {fileID: 8300000, guid: 0d9e7dc09b0c6654fa18c86e4a25da33, type: 3}
 --- !u!1 &5618881386326552576
 GameObject:
   m_ObjectHideFlags: 0

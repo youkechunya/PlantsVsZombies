@@ -103,14 +103,16 @@ MonoBehaviour:
     m_Bits: 0
   soundClips:
   - {fileID: 8300000, guid: d68c075e96693534cbe394b3f5dedc92, type: 3}
-  hitParticle: {fileID: 561111355062083358, guid: 509fae14e324bf54cab8b95b8bb31a48, type: 3}
+  hitParticle: {fileID: 7014459422483044656, guid: 0a2fafcce494d494998300186c30efb4, type: 3}
   hitParticleScale: 1
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
   penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
@@ -119,7 +121,7 @@ MonoBehaviour:
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 8300000, guid: 26ed93b5357fb0a48af222bbc6ced040, type: 3}
   explosionRange: 0.73
-  explosionDamage: 0
+  explosionDamage: 1800
   attenuation: 0
 --- !u!1 &4182124504209071018
 GameObject:
@@ -132,7 +134,7 @@ GameObject:
   - component: {fileID: 5026085283939241176}
   - component: {fileID: 5573264498204143426}
   - component: {fileID: 1921786004966171441}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: CobProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}

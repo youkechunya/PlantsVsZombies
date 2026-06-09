@@ -26,12 +26,15 @@ public abstract class BasePlant : BaseCharacter
 
     public bool movable;
 
+    public bool bePlaceLadder;
+
     protected override void OnEnable()
     {
         base.OnEnable();
         Elite = false;
         ChangeState(PlantState.Idle);
         movable = true;
+        bePlaceLadder = false;
     }
 
     protected override void Update()

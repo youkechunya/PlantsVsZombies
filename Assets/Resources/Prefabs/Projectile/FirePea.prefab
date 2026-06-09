@@ -72,7 +72,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -439117075
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 99
   m_Sprite: {fileID: 21300000, guid: 8b2f5a49250d2b442b3c877ed9d4f1ba, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -98,15 +98,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 40
-  zombieMask:
+  enemyLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   soundClips:
   - {fileID: 8300000, guid: 8326e8d8449f0484c90c2a3803f71cf7, type: 3}
   hitParticle: {fileID: 8090247963942340352, guid: 5f846315a524b5344818d50b1385d328, type: 3}
   hitParticleScale: 1
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
-  StartRow: 0
+  row: 0
+  detectRadius: 0.3
+  needChangeRow: 0
+  changeRowY: 0
+  antiAir: 0
+  unchangeable: 0
+  radiance: 0
 --- !u!1 &2435041479206047973
 GameObject:
   m_ObjectHideFlags: 0
@@ -178,7 +189,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -439117075
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 9
   m_Sprite: {fileID: 1718941387, guid: 878382ccab8578a47b7780d9b10b3968, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -202,7 +213,7 @@ GameObject:
   - component: {fileID: 1265485419874126228}
   - component: {fileID: 2129179968332320244}
   - component: {fileID: 1856175276200420841}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: FirePea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -361,7 +372,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -439117075
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 8
   m_Sprite: {fileID: 21300000, guid: 03c8e79b75f077643ae0d7009f79ed48, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 20
-  enemyMask:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
@@ -109,12 +109,19 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
   hitParticle: {fileID: 4469925792208178710, guid: 1f8accdae7c37c446bdb39cf3ae20433, type: 3}
   hitParticleScale: 1
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 1
+  radiance: 0
   starType: 0
 --- !u!1 &6517898498811037162
 GameObject:
@@ -127,7 +134,7 @@ GameObject:
   - component: {fileID: 7861790586969797864}
   - component: {fileID: 6451001431980855568}
   - component: {fileID: 2766476305107542234}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: StarProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}

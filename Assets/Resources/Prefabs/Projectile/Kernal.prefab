@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 732128858487944785}
   - component: {fileID: 2965268357223735449}
   - component: {fileID: 8842562005366847666}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Kernal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -283,18 +283,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
-  - {fileID: 8300000, guid: d68c075e96693534cbe394b3f5dedc92, type: 3}
-  - {fileID: 8300000, guid: 97cc3f0023dbce4468819e85a416e3b3, type: 3}
-  - {fileID: 8300000, guid: ac87b50495933bd44a517f0a8a5f7805, type: 3}
+  - {fileID: 8300000, guid: 6164922bb7f1ce04e8f97f0f45aa127e, type: 3}
+  - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
   hitParticle: {fileID: 3945899578784040710, guid: 30f20b15ec9ad6f459a3d200c7567ad1, type: 3}
   hitParticleScale: 1
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 0
   radiance: 0
+  track: 0
+  turnSpeed: 360

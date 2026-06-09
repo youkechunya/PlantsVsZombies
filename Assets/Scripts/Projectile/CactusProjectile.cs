@@ -8,8 +8,9 @@ public class CactusProjectile : BaseProjectile
 
     private readonly HashSet<BaseCharacter> attackList = new();
 
-    private void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         attackCount = 0;
         attackList.Clear();
     }

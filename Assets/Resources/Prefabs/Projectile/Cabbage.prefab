@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7516120131347444794}
   - component: {fileID: 8416951790952591516}
   - component: {fileID: 862545976950015007}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Cabbage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 40
-  enemyMask:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
@@ -205,9 +205,13 @@ MonoBehaviour:
   hitParticle: {fileID: 3945899578784040710, guid: 30f20b15ec9ad6f459a3d200c7567ad1, type: 3}
   hitParticleScale: 1
   throwable: 0
-  target: {fileID: 0}
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0

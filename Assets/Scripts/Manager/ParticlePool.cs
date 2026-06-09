@@ -59,8 +59,11 @@ public class ParticlePool : MonoBehaviour
             // 默认新建 5 个进池
             for (int i = 0; i < 5; i++)
             {
+                GameObject prefab = GetPrefabByKey(key);
+                if (prefab == null)
+                    return null;
                 // 新建对象
-                GameObject obj = Instantiate(GetPrefabByKey(key), transform);
+                GameObject obj = Instantiate(prefab, transform);
                 tempParticles.Add(obj);
                 newPool.Enqueue(obj);
             }

@@ -15,7 +15,7 @@ public class PeaShooter : BasePlant
     /// <summary>
     /// 子弹
     /// </summary>
-    [SerializeField] protected GameObject pea;
+    [SerializeField] protected GameObject currentProjectile;
     /// <summary>
     /// 发射点
     /// </summary>
@@ -39,7 +39,8 @@ public class PeaShooter : BasePlant
         set
         {
             shootCount = value;
-            animator.SetInteger("ShootCount", shootCount);
+            if (Util.HasParameter(animator, "ShootCount"))
+                animator.SetInteger("ShootCount", shootCount);
         }
     }
     [SerializeField] protected int currentShootCount = 0;
@@ -79,14 +80,14 @@ public class PeaShooter : BasePlant
     protected virtual void Initial()
     {
         shootSpeed = 1.0f;
-        pea = projectile[0];
+        currentProjectile = projectile[0];
         detectedRange = baseDetectedRange;
     }
 
     public virtual void Attack()
     {
         // 发射豌豆
-        GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+        GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
@@ -123,7 +124,8 @@ public class PeaShooter : BasePlant
 
         shootCompleted = true;
         int attackLayer = animator.GetLayerIndex("Attack");
-        animator.SetLayerWeight(attackLayer, 0);
+        if (attackLayer != -1)
+            animator.SetLayerWeight(attackLayer, 0);
         ChangeState(PlantState.Idle);
     }
 
@@ -139,7 +141,8 @@ public class PeaShooter : BasePlant
 
         shootCompleted = false;
         int attackLayer = animator.GetLayerIndex("Attack");
-        animator.SetLayerWeight(attackLayer, 1);
+        if (attackLayer != -1)
+            animator.SetLayerWeight(attackLayer, 1);
         ChangeState(PlantState.Action);
     }
 
@@ -218,12 +221,12 @@ public class PeaShooter : BasePlant
         if (Elite)
         {
             ShootCount = 2;
-            pea = projectile[1];
+            currentProjectile = projectile[1];
             return;
         }
         if (upgradeCount == 0)
         {
-            pea = projectile[0];
+            currentProjectile = projectile[0];
             ShootCount = 1;
         }
         else if (upgradeCount == 1)

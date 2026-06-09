@@ -4995,7 +4995,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3769472567734415403}
   - component: {fileID: 4705104321037291610}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: PuffShroomSnowPuff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5145,7 +5145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 20
-  enemyMask:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
@@ -5156,10 +5156,17 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
   hitParticle: {fileID: 3398900750256026369, guid: 3eb15ef8a10c37840a97ae159ef22991, type: 3}
   hitParticleScale: 1
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 1
+  radiance: 0
   canFrozen: 0

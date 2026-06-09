@@ -124,6 +124,8 @@ public abstract class BaseZombie : BaseCharacter
     public bool needTurnRowAnimation;
     protected float roofExtraOffset = 0f;
 
+    private Transform groundDetectedPosition;
+
     protected override void Awake()
     {
         base.Awake();
@@ -133,8 +135,10 @@ public abstract class BaseZombie : BaseCharacter
         {
             ZombieType.JackboxZombie or ZombieType.Zamboni => 0.4f,
             ZombieType.BungiZombie => 0.8f,
+            ZombieType.CatapultZombie => 0.5f,
             _ => 0f,
         };
+        groundDetectedPosition = transform.Find("GroundDetectedPosition");
     }
 
     protected override void OnEnable()
@@ -158,9 +162,9 @@ public abstract class BaseZombie : BaseCharacter
             Elite = false;
         controllable = !Elite;
 
-        gameObject.layer = Util.GetFirstLayerIndex(zombieLayer);
-        tag = ZOMBIE_TAG;
-        enemyLayer = plantLayer;
+        gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
+        tag = Util.ZOMBIE_TAG;
+        enemyLayer = Util.PLANT_LAYER;
 
         transform.rotation = Quaternion.Euler(0, 0, 0);
 
@@ -189,10 +193,19 @@ public abstract class BaseZombie : BaseCharacter
             return;
         }
 
-        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        if (groundDetectedPosition != null)
         {
-            float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
-            transform.position = new(transform.position.x, y);
+            RaycastHit2D hitDown = Physics2D.Raycast(groundDetectedPosition.position, -transform.up, 0.02f, Util.GROUND_LAYER);
+            RaycastHit2D hitDownCheck = Physics2D.Raycast(groundDetectedPosition.position, -transform.up, 3f, Util.GROUND_LAYER);
+            if (hitDown.collider == null && hitDownCheck.collider != null && hitDownCheck.transform.localScale.z == row)
+            {
+                transform.position += new Vector3(0, -Time.deltaTime);
+            }
+            RaycastHit2D hitUp = Physics2D.Raycast(groundDetectedPosition.position, transform.up, 3f, Util.GROUND_LAYER);
+            if (hitUp.collider != null && hitUp.transform.localScale.z == row)
+            {
+                transform.position += new Vector3(0, Time.deltaTime);
+            }
         }
 
         switch (currentState)
@@ -237,6 +250,11 @@ public abstract class BaseZombie : BaseCharacter
         {
             if (hit.collider == null)
                 return;
+            if (hit.collider.TryGetComponent(out BasePlant plant))
+            {
+                if (plant.bePlaceLadder)
+                    return;
+            }
             targetEnemy = hit.collider.gameObject;
             ChangeState(ZombieState.Attacking);
         }
@@ -255,6 +273,15 @@ public abstract class BaseZombie : BaseCharacter
         RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
         if (hit.collider != null)
         {
+            if (hit.collider.TryGetComponent(out BasePlant plant))
+            {
+                if (plant.bePlaceLadder)
+                {
+                    targetEnemy = null;
+                    ChangeState(ZombieState.Walking);
+                    return;
+                }
+            }
             if (targetEnemy != hit.collider)
             {
                 targetEnemy = hit.collider.gameObject;
@@ -505,9 +532,9 @@ public abstract class BaseZombie : BaseCharacter
         OnDebuffGetter = null;
         Bewitched = false;
         UpdateBuffStatus();
-        gameObject.layer = Util.GetFirstLayerIndex(zombieLayer);
-        tag = ZOMBIE_TAG;
-        enemyLayer = plantLayer;
+        gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
+        tag = Util.ZOMBIE_TAG;
+        enemyLayer = Util.PLANT_LAYER;
 
         float a = 1;
         Color color = propertyBlocks.GetColor(ColorID);
@@ -666,7 +693,7 @@ public abstract class BaseZombie : BaseCharacter
 
         // 计算整个扫描区域
         Vector3 scanBoxCenter = detectedPoint.position + (-transform.right) * (currentDetectRange * 0.5f);
-        Vector3 scanBoxSize = new Vector3(currentBoxSize.x + currentDetectRange, currentBoxSize.y, 0.01f);
+        Vector3 scanBoxSize = new(currentBoxSize.x + currentDetectRange, currentBoxSize.y, 0.01f);
 
         // 在编辑模式下，detectedTarget没有实际值，所以根据是否有碰撞体来检测
         bool hasTarget = false;
@@ -702,7 +729,7 @@ public abstract class BaseZombie : BaseCharacter
         }
 
         // 绘制起点标记
-        Vector3 boxSize3D = new Vector3(currentBoxSize.x, currentBoxSize.y, 0.01f);
+        Vector3 boxSize3D = new(currentBoxSize.x, currentBoxSize.y, 0.01f);
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireCube(detectedPoint.position, boxSize3D);
 

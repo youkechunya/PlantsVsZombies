@@ -6005,6 +6005,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -6054,11 +6055,15 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor:
   - {fileID: 2957950287756197230}
+  launchHeight: 9
+  launchDuration: 1
   zombieType: 18
   waitingStart: 0
   detectedPoint: {fileID: 3544495419737608661}
+  baseDetectRange: 0.05
   currentDetectRange: 0
   currentState: 0
   charred: 0
@@ -6076,6 +6081,7 @@ MonoBehaviour:
   spawner: {fileID: 0}
   headDrop: {fileID: 3867645389083715434}
   rotate: 0
+  needTurnRowAnimation: 0
   jumpClip: {fileID: 7400000, guid: bb8d065216050b94a878f70865051258, type: 2}
   pogoSpriteRenderer: {fileID: 8818709262786283766}
   pogo: {fileID: 822397120, guid: 2517bdd40845efd48871a8b7a0f7ab61, type: 3}
@@ -6097,7 +6103,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &8349363080286526639
 BoxCollider2D:
   m_ObjectHideFlags: 0

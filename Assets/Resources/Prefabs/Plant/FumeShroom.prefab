@@ -696,7 +696,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!114 &1134433196049424271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -766,7 +765,10 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
@@ -774,7 +776,7 @@ MonoBehaviour:
   plantType: 64
   movable: 0
   projectile: []
-  pea: {fileID: 0}
+  currentProjectile: {fileID: 0}
   shootPoint: {fileID: 0}
   shootDuration: 1.4
   shootCount: 1
@@ -784,7 +786,8 @@ MonoBehaviour:
   shootSound:
   - {fileID: 8300000, guid: 3a80a218aabd28044a919aa4d3db9fec, type: 3}
   attackCount: 0
-  particle: {fileID: 4924965127780921239}
+  particles:
+  - {fileID: 4924965127780921239}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   snowColor: {r: 0, g: 1, b: 1, a: 1}
   baseDamage: 20

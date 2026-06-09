@@ -71,7 +71,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -439117075
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 9
   m_Sprite: {fileID: 1718941387, guid: 878382ccab8578a47b7780d9b10b3968, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1495283979853454942}
   - component: {fileID: 5075821564902188657}
-  - component: {fileID: 8708473986507107963}
+  - component: {fileID: 7499300760214589786}
   m_Layer: 0
   m_Name: ProjectilePea
   m_TagString: Untagged
@@ -156,7 +156,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -439117075
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 99
   m_Sprite: {fileID: 21300000, guid: 821e34a5139639040aee69f90e188fee, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -169,7 +169,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &8708473986507107963
+--- !u!114 &7499300760214589786
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,23 +178,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 6034121678396634193}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 324fcad64f512c44d87de6a2d07b12d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 61e21c14f340fcb4abd63713417bbdba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 20
-  zombieMask:
+  enemyLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   soundClips:
   - {fileID: 8300000, guid: d68c075e96693534cbe394b3f5dedc92, type: 3}
   - {fileID: 8300000, guid: 97cc3f0023dbce4468819e85a416e3b3, type: 3}
   - {fileID: 8300000, guid: ac87b50495933bd44a517f0a8a5f7805, type: 3}
-  - {fileID: 8300000, guid: 6164922bb7f1ce04e8f97f0f45aa127e, type: 3}
-  - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
   hitParticle: {fileID: 3945899578784040710, guid: 30f20b15ec9ad6f459a3d200c7567ad1, type: 3}
   hitParticleScale: 1
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
-  StartRow: 0
+  row: 0
+  detectRadius: 0.3
+  needChangeRow: 0
+  changeRowY: 0
+  antiAir: 0
+  unchangeable: 0
+  radiance: 0
+  track: 0
+  turnSpeed: 360
 --- !u!1 &6421076655213661521
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,7 +217,7 @@ GameObject:
   - component: {fileID: 9089896465981036115}
   - component: {fileID: -5697579823750871812}
   - component: {fileID: 4086061372989592200}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Pea
   m_TagString: Untagged
   m_Icon: {fileID: 0}

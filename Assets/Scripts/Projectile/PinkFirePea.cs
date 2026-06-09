@@ -7,8 +7,9 @@ public class PinkFirePea : FirePea
 
     private HashSet<BaseCharacter> attackList = new();
 
-    private void OnEnable()
+    protected override  void OnEnable()
     {
+        base.OnEnable();
         attackCount = 0;
         attackList.Clear();
     }

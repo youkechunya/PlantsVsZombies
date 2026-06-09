@@ -2269,6 +2269,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -2318,10 +2319,14 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
   zombieType: 20
   waitingStart: 0
   detectedPoint: {fileID: 0}
+  baseDetectRange: 0.05
   currentDetectRange: 0
   currentState: 0
   charred: 0
@@ -2353,6 +2358,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7184f1d19831fe44b84a30f2a3a070d8, type: 2}
   - {fileID: 11400000, guid: 3c990f74a06354846b4c8fa1997a673e, type: 2}
   - {fileID: 11400000, guid: 2e396dc148834254f827846cb83f268f, type: 2}
+  spawnZombie: {fileID: 0}
 --- !u!114 &837903561470242621
 MonoBehaviour:
   m_ObjectHideFlags: 0

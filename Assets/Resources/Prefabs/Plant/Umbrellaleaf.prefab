@@ -1402,7 +1402,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!210 &6063271285553814064
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -1484,13 +1483,20 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   movable: 0
+  detectedRange: 1.4
+  projectileLayer:
+    serializedVersion: 2
+    m_Bits: 4096
 --- !u!1 &6974929955733319105
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class FumeShroom : PeaShooter
 {
-    private BaseShroom shroom;
+    protected BaseShroom shroom;
 
-    [SerializeField] private ParticleSystem particle;
-    [SerializeField] private Color normalColor;
-    [SerializeField] private Color snowColor;
+    [SerializeField] protected ParticleSystem[] particles;
+    [SerializeField] protected Color normalColor;
+    [SerializeField] protected Color snowColor;
 
-    [SerializeField] private int baseDamage = 20;
-    private int damage;
+    [SerializeField] protected int baseDamage = 20;
+    protected int damage;
 
     protected override void Update()
     {
@@ -21,9 +21,43 @@ public class FumeShroom : PeaShooter
 
     protected override void OnDisable()
     {
-        particle.Stop();
-        particle.gameObject.SetActive(false);
+        ParticleManage(false);
         base.OnDisable();
+    }
+
+    protected void ParticleManage(bool open)
+    {
+        foreach (var particle in particles)
+        {
+            if (open)
+            {
+                particle.gameObject.SetActive(true);
+                particle.Play();
+            }
+            else
+            {
+                particle.Stop();
+                particle.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    protected void ParticleColorChanger(Color color)
+    {
+        foreach (var particle in particles)
+        {
+            var mainModule = particle.main;
+            mainModule.startColor = color;
+        }
+    }
+
+    protected void ParticleSpeedChanger(float speed)
+    {
+        foreach (var particle in particles)
+        {
+            var mainModule = particle.main;
+            mainModule.startSpeed = speed;
+        }
     }
 
     protected override void Initial()
@@ -36,16 +70,13 @@ public class FumeShroom : PeaShooter
         }
         detectedRange = baseDetectedRange;
         damage = baseDamage;
-        var mainModule = particle.main;
-        mainModule.startColor = normalColor;
-        particle.Stop();
-        particle.gameObject.SetActive(false);
+        ParticleColorChanger(normalColor);
+        ParticleManage(false);
     }
 
     public override void Attack()
     {
-        particle.gameObject.SetActive(true);
-        particle.Play();
+        ParticleManage(true);
 
         RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position, new Vector2(1f, 4f), 0f, transform.right, detectedRange, enemyLayer);
 
@@ -83,8 +114,7 @@ public class FumeShroom : PeaShooter
 
     public void AttackCompleted()
     {
-        particle.Stop();
-        particle.gameObject.SetActive(false);
+        ParticleManage(false);
         // À¢–¬¿‰»¥ ±º‰
         shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
         shootCompleted = true;
@@ -97,25 +127,23 @@ public class FumeShroom : PeaShooter
     /// </summary>
     protected override void SpecialEffect()
     {
-        var mainModule = particle.main;
         if (Elite)
         {
             detectedRange = 8f;
-            mainModule.startSpeed = detectedRange * 2;
-            mainModule.startColor = snowColor;
+            ParticleSpeedChanger(detectedRange * 2);
+            ParticleColorChanger(snowColor);
             return;
         }
         if (upgradeCount == 0)
         {
             detectedRange = baseDetectedRange;
-            mainModule.startSpeed = detectedRange * 2;
-            mainModule.startColor = normalColor;
+            ParticleColorChanger(normalColor);
         }
         else if (upgradeCount == 1)
         {
             detectedRange = 8f;
-            mainModule.startSpeed = detectedRange * 2;
         }
+        ParticleSpeedChanger(detectedRange * 2);
     }
 
     protected override void FirepowerUpgrade()

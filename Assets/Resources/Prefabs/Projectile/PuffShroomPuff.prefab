@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 20
-  enemyMask:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
@@ -109,12 +109,19 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
   hitParticle: {fileID: 1766782998761257662, guid: bbe4b9f7b5e41b04c89abbfbe62e1c7f, type: 3}
   hitParticleScale: 1
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
   unchangeable: 1
+  radiance: 0
 --- !u!1 &3770223902975021957
 GameObject:
   m_ObjectHideFlags: 0
@@ -5026,7 +5033,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7094201300505322083}
   - component: {fileID: 8028934358056404687}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: PuffShroomPuff
   m_TagString: Untagged
   m_Icon: {fileID: 0}

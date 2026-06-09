@@ -5085,7 +5085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 20
-  enemyMask:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
@@ -5096,12 +5096,19 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
   hitParticle: {fileID: 3398900750256026369, guid: 3eb15ef8a10c37840a97ae159ef22991, type: 3}
   hitParticleScale: 1
+  throwable: 0
+  startPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
+  penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
-  changeable: 1
+  unchangeable: 0
+  radiance: 0
   canFrozen: 0
 --- !u!1 &8298989358322131962
 GameObject:
@@ -5114,7 +5121,7 @@ GameObject:
   - component: {fileID: 3692052903585757178}
   - component: {fileID: 9197464331446836641}
   - component: {fileID: 6815812718938397516}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: SnowPea
   m_TagString: Untagged
   m_Icon: {fileID: 0}

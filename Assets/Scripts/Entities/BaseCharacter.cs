@@ -4,7 +4,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class BaseCharacter : MonoBehaviour
 {
@@ -35,7 +34,7 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 基础最大血量
     /// </summary>
-    [SerializeField] protected int baseMaxHealth;
+    [SerializeField] protected int baseMaxHealth = 300;
     /// <summary>
     /// 当前最大血量
     /// </summary>
@@ -85,6 +84,10 @@ public class BaseCharacter : MonoBehaviour
         }
     }
 
+    [Header("史诗单位标记")]
+    [SerializeField] private bool epicUnit;
+    protected float getInvulnerateDuration = 30f;
+    protected float nextInvulnerateTime = 30f;
     [SerializeField] private bool ignoreNextDamage;
     public bool IgnoreNextDamage
     {
@@ -430,20 +433,20 @@ public class BaseCharacter : MonoBehaviour
             bewitched = value;
             if (bewitched)
             {
-                if (LayerMask.LayerToName(gameObject.layer) == Util.GetLayerMaskName(zombieLayer))
+                if (LayerMask.LayerToName(gameObject.layer) == Util.GetLayerMaskName(Util.ZOMBIE_LAYER))
                 {
-                    gameObject.layer = Util.GetFirstLayerIndex(plantLayer);
-                    tag = PLANT_TAG;
-                    enemyLayer = zombieLayer;
+                    gameObject.layer = Util.GetFirstLayerIndex(Util.PLANT_LAYER);
+                    tag = Util.PLANT_TAG;
+                    enemyLayer = Util.ZOMBIE_LAYER;
                     transform.rotation = Quaternion.Euler(0, 180, 0);
                     controllable = false;
                     OnBewitched?.Invoke();
                 }
                 else
                 {
-                    gameObject.layer = Util.GetFirstLayerIndex(zombieLayer);
-                    tag = ZOMBIE_TAG;
-                    enemyLayer = plantLayer;
+                    gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
+                    tag = Util.ZOMBIE_TAG;
+                    enemyLayer = Util.PLANT_LAYER;
                     transform.rotation = Quaternion.Euler(0, 0, 0);
                 }
                 UpdateBuffStatus();
@@ -772,11 +775,6 @@ public class BaseCharacter : MonoBehaviour
     }
     #endregion
 
-    [Header("两种阵营")]
-    public LayerMask plantLayer;
-    protected const string PLANT_TAG = "Plant";
-    public LayerMask zombieLayer;
-    protected const string ZOMBIE_TAG = "Zombie";
     [Header("敌人阵营")]
     public LayerMask enemyLayer;
 
@@ -877,6 +875,8 @@ public class BaseCharacter : MonoBehaviour
         if (!elite)
             return;
 
+        if (epicUnit) EpicGetInvulnerate();
+
         if (currentRecoverTime > 0f)
         {
             currentRecoverTime -= Time.deltaTime;
@@ -884,6 +884,21 @@ public class BaseCharacter : MonoBehaviour
         }
         Health += eliteRecoverPerTime;
         currentRecoverTime = eliteRecoverDuration;
+
+       
+    }
+
+    protected void EpicGetInvulnerate()
+    {
+        if (nextInvulnerateTime > 0)
+        {
+            nextInvulnerateTime -= Time.deltaTime;
+            return;
+        }
+        if (IgnoreNextDamage)
+            return;
+        nextInvulnerateTime = getInvulnerateDuration;
+        IgnoreNextDamage = true;
     }
 
     protected virtual void OnDisable()

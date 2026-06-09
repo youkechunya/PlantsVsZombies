@@ -211,13 +211,13 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (!plantType.HasFlag(PlantType.LilyPad))
         {
             if (GridManager.Instance.CheckGrid(cellPosition) == 1)
-                targetPosition += new Vector3(0, Util.onLilyPadOffset);
+                targetPosition += new Vector3(0, Util.ON_LILYPAD_OFFSET);
             if (LevelManager.Instance.totalRow == 6)
                 targetPosition += new Vector3(0, 0.1f);
         }
         if (!plantType.HasFlag(PlantType.Pot))
             if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
-                targetPosition += new Vector3(0, Util.onPotOffset);
+                targetPosition += new Vector3(0, Util.ON_POT_OFFSET);
 
         tip.transform.position = targetPosition;
         tip.SetActive(true);
@@ -323,9 +323,14 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (plantType.HasFlag(PlantType.BaseRequired))
         {
             UpdateBasePlantsLight(1);
-            BasePlant basePlant = GridManager.Instance.GetCellNormalPlant(cellPosition);
+            BasePlant basePlant = GridManager.Instance.GetCellAnyPlant(cellPosition);
             if (basePlant != null)
             {
+                if (basePlant is LilyPad lilyPad)
+                {
+                    lilyPad.RemoveFromBaseGroundPlant();
+                    GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, lilyPad.GetType());
+                }
                 GridManager.Instance.RemoveBasePlantGrid(cellPosition, basePlant.GetType());
                 GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
                 GameEvents.OnReturnToPool(basePlant.name, basePlant.gameObject);
@@ -453,13 +458,13 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (!plantType.HasFlag(PlantType.LilyPad))
         {
             if (GridManager.Instance.CheckGrid(cellPosition) == 1)
-                placePos += new Vector3(0, Util.onLilyPadOffset);
+                placePos += new Vector3(0, Util.ON_LILYPAD_OFFSET);
             if (LevelManager.Instance.totalRow == 6)
                 placePos += new Vector3(0, 0.1f);
         }
         if (!plantType.HasFlag(PlantType.Pot))
             if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
-                placePos += new Vector3(0, Util.onPotOffset);
+                placePos += new Vector3(0, Util.ON_POT_OFFSET);
 
         if (placePos == targetPosition)
             plant.transform.position = targetPosition;

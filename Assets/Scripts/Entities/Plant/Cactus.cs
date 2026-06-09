@@ -9,7 +9,7 @@ public class Cactus : PeaShooter
 
     public override void Attack()
     {
-        GameObject pea = ObjectPool.Instance.GetFromPool(this.pea.name);
+        GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
         CactusProjectile projectile = pea.GetComponentInChildren<CactusProjectile>(true);

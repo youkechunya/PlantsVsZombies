@@ -104,8 +104,29 @@ public class ZombieSpawner : MonoBehaviour
                 case MapType.Roof:
                     totalRow = 5;
                     yOffset = 0.85f;
-                    yStart = 1.5f;
+                    yStart = 1.3f;
                     break;
+            }
+
+            float rowOffset = yStart;
+            for (int i = 0; i < totalRow; i++)
+            {
+                GameObject row = new()
+                {
+                    layer = LayerMask.NameToLayer("Ground")
+                };
+                row.transform.SetParent(backgroundTransform);
+                row.transform.localPosition = Vector3.zero;
+                row.transform.localScale = new Vector3(1, 1, i);
+                EdgeCollider2D edge = row.AddComponent<EdgeCollider2D>();
+                edge.isTrigger = true;
+                Vector2[] collRange;
+                if (levelConfig.mapType == MapType.Roof)
+                    collRange = new Vector2[] { new(7, rowOffset), new(-0.3f, rowOffset), new(-7, rowOffset - 1.7f) };
+                else
+                    collRange = new Vector2[] { new(-9, rowOffset), new(9, rowOffset) };
+                edge.points = collRange;
+                rowOffset -= yOffset;
             }
 
             originRank = levelConfig.originZombieRank;
@@ -162,6 +183,7 @@ public class ZombieSpawner : MonoBehaviour
     /// y ÷·◊Ó…œ√Ê
     /// </summary>
     private float yStart;
+    [SerializeField] private Transform backgroundTransform;
 
     private void Start()
     {

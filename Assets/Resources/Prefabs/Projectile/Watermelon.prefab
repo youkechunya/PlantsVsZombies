@@ -109,9 +109,11 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
+  targetObj: {fileID: 0}
   penetrate: 0
   shooter: {fileID: 0}
   row: 0
+  detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
   antiAir: 0
@@ -133,7 +135,7 @@ GameObject:
   - component: {fileID: 5491740616866154259}
   - component: {fileID: 7938772310538692531}
   - component: {fileID: 1924249124191887096}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Watermelon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

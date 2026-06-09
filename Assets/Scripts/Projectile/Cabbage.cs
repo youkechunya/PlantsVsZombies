@@ -4,8 +4,9 @@ public class Cabbage : BaseProjectile
 {
     float rotation = 0;
 
-    private void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         rotation = 0;
         transform.rotation = Quaternion.Euler(0, 0, rotation);
     }

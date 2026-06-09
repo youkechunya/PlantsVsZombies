@@ -519,9 +519,11 @@ public class LevelManager : MonoBehaviour
         {
             if (collision == null)
                 return;
-            if (collision.GetComponent<BaseCharacter>().IsDead)
+            if (!collision.TryGetComponent(out BaseCharacter character))
                 return;
-            if (collision.GetComponent<BaseCharacter>().Bewitched)
+            if (character.IsDead)
+                return;
+            if (character.Bewitched)
                 return;
             gameover = true;
             gameOverBoard.SetActive(true);
