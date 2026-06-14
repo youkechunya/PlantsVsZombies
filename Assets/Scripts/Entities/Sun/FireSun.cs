@@ -24,8 +24,7 @@ public class FireSun : SpecialSun
             float ranRotate = Random.Range(rotationRange.x, rotationRange.y);
 
             GameObject firePeaObj = ObjectPool.Instance.GetFromPool(firePea.name);
-            firePeaObj.GetComponentInChildren<BaseProjectile>(true).Row = 10;
-            firePeaObj.GetComponentInChildren<BaseProjectile>(true).Shooter = Spawner;
+            firePeaObj.GetComponentInChildren<BaseProjectile>(true).InitializedProjectile(10, Spawner);
             if (firePeaObj != null)
             {
                 firePeaObj.transform.SetPositionAndRotation(

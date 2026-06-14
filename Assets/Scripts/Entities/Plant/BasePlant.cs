@@ -72,7 +72,8 @@ public abstract class BasePlant : BaseCharacter
     {
         currentState = state;
         ChangeStateEvent();
-        animator.SetBool("Action", currentState == PlantState.Action);
+        if (Util.HasParameter(animator, "Action"))
+            animator.SetBool("Action", currentState == PlantState.Action);
     }
 
     protected virtual void ChangeStateEvent() { }
@@ -102,14 +103,8 @@ public abstract class BasePlant : BaseCharacter
         }
 
         base.TakeDamage(attacker, damage, hitPoint, ignoreArmor);
-        if (getArmor)
-            damage = (int)(damage / 1.5f);
-        damage = (int)(damage / defence);
-        if (Fragile)
-            damage *= 2;
-        damage = damage == 0 ? 1 : damage;
-
-        Health -= damage;
+        
+        Health -= DamageCalculate(damage);
         OnHealthBarUpdate?.Invoke();
         if (Health <= 0)
         {

@@ -16,6 +16,7 @@ public static class Util
     public static int PLANT_LAYER = 1 << LayerMask.NameToLayer("Plant");
     public static int ZOMBIE_LAYER = 1 << LayerMask.NameToLayer("Zombie");
     public static int GROUND_LAYER = 1 << LayerMask.NameToLayer("Ground");
+    public static int LADDER_LAYER = 1 << LayerMask.NameToLayer("Ladder");
 
     /// <summary>
     /// 通过 LayerMask 获取对应掩码

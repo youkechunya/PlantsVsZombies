@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1880591883686547071}
   - component: {fileID: 6407852477648309950}
-  - component: {fileID: 3576829580697460871}
+  - component: {fileID: 7746708270171045964}
   m_Layer: 0
   m_Name: Melonpult_melon
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3576829580697460871
+--- !u!114 &7746708270171045964
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -94,7 +94,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3281421015491979578}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ac1178b17d827245810754b1c2dc0e2, type: 3}
+  m_Script: {fileID: 11500000, guid: c56f1d67666b00940a435438b1e22fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   baseDamage: 80
@@ -104,7 +104,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 8300000, guid: 42e6634206008d94a9c1947fe2108651, type: 3}
   - {fileID: 8300000, guid: 3aa5cf789ba6c3f4888e945959032ff6, type: 3}
-  hitParticle: {fileID: 8205653792219174833, guid: 1f4e0e0f56c87fd4c954958c5387bae8, type: 3}
+  hitParticle: {fileID: 3430552561986036028, guid: b58d3cd0e5e905944b1c99b12957b62b, type: 3}
   hitParticleScale: 1
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
@@ -116,9 +116,8 @@ MonoBehaviour:
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
   unchangeable: 0
-  radiance: 0
+  turnSpeed: 360
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 0}
   explosionRange: 0.75

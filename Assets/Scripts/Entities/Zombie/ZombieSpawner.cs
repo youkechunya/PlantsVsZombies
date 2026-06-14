@@ -117,7 +117,7 @@ public class ZombieSpawner : MonoBehaviour
                 };
                 row.transform.SetParent(backgroundTransform);
                 row.transform.localPosition = Vector3.zero;
-                row.transform.localScale = new Vector3(1, 1, i);
+                row.AddComponent<GroundRow>().row = i;
                 EdgeCollider2D edge = row.AddComponent<EdgeCollider2D>();
                 edge.isTrigger = true;
                 Vector2[] collRange;

@@ -3,7 +3,13 @@ using UnityEngine;
 
 public class Ladder : MonoBehaviour
 {
-    private static readonly List<Vector2> tempPoints = new();
+    private List<Vector2> groundPoints = new();
+    private readonly List<Vector2> placePoints = new();
+    private List<Vector2> tempPoints = new();
+
+    public bool active;
+    public BasePlant placePlant;
+    private EdgeCollider2D affectedGround;
 
     public void PlaceLadder()
     {
@@ -11,24 +17,50 @@ public class Ladder : MonoBehaviour
         if (hit.collider == null)
             return;
 
-        EdgeCollider2D ground = hit.collider.GetComponent<EdgeCollider2D>();
-        if (ground == null)
+        affectedGround = hit.collider.GetComponent<EdgeCollider2D>();
+        if (affectedGround == null)
             return;
 
-        Vector2[] originPoints = ground.points;
+        Vector2[] originPoints = affectedGround.points;
         if (originPoints == null || originPoints.Length == 0)
             return;
 
-        tempPoints.Clear();
-        tempPoints.AddRange(originPoints);
+        groundPoints.Clear();
+        placePoints.Clear();
+        groundPoints.AddRange(originPoints);
 
         Vector3 pos = transform.position + new Vector3(-1.7f, 0);
-        tempPoints.Add(new Vector2(pos.x - 0.2f, originPoints[0].y));
-        tempPoints.Add(new Vector2(pos.x, originPoints[0].y + 0.8f));
-        tempPoints.Add(new Vector2(pos.x + 0.2f, originPoints[0].y));
+        Vector2 leftPos = new(pos.x - 0.2f, originPoints[0].y);
+        Vector2 centerPos = new(pos.x, originPoints[0].y + 0.9f);
+        Vector2 rightPos = new(pos.x + 0.4f, originPoints[0].y);
+        groundPoints.Add(leftPos);
+        groundPoints.Add(centerPos);
+        groundPoints.Add(rightPos);
+        placePoints.Add(leftPos);
+        placePoints.Add(centerPos);
+        placePoints.Add(rightPos);
 
-        tempPoints.Sort((a, b) => a.x.CompareTo(b.x));
+        groundPoints.Sort((a, b) => a.x.CompareTo(b.x));
 
-        ground.points = tempPoints.ToArray();
+        affectedGround.points = groundPoints.ToArray();
+        placePlant.bePlaceLadder = true;
+        active = true;
+    }
+
+    public void RemoveLadder()
+    {
+        tempPoints.Clear();
+        tempPoints.AddRange(groundPoints);
+        foreach(var point in placePoints)
+        {
+            if (tempPoints.Contains(point))
+                tempPoints.Remove(point);
+        }
+        groundPoints = tempPoints;
+        affectedGround.points = groundPoints.ToArray();
+        placePlant.bePlaceLadder = false;
+        placePlant = null;
+        affectedGround = null;
+        active = false;
     }
 }

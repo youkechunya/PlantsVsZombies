@@ -3,14 +3,14 @@ using UnityEngine;
 
 public class ExplosionProjectile : Cabbage
 {
-    [SerializeField] private GameObject explosionTrigger;
-    [SerializeField] private AudioClip explosionSound;
-    [SerializeField] private float explosionRange;
-    [SerializeField] private int explosionDamage;
+    [SerializeField] protected GameObject explosionTrigger;
+    [SerializeField] protected AudioClip explosionSound;
+    [SerializeField] protected float explosionRange;
+    [SerializeField] protected int explosionDamage;
     /// <summary>
     /// …À∫¶À•ºı
     /// </summary>
-    [SerializeField] private bool attenuation;
+    [SerializeField] protected bool attenuation;
 
     protected override void HitSpecialEffect()
     {
@@ -24,7 +24,7 @@ public class ExplosionProjectile : Cabbage
         boomConfig.isJalapeno = false;
         if (attenuation)
         {
-            Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, explosionRange);
+            Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position + new Vector3(0.1f, -0.8f), explosionRange);
             int afterAttenuateDamage = 574 / (colls.Length > 0 ? colls.Length : 1);
             afterAttenuateDamage = Mathf.Clamp(afterAttenuateDamage, 1, 26);
             boomConfig.damage = afterAttenuateDamage;

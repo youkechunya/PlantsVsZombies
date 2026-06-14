@@ -221,8 +221,8 @@ Transform:
   - {fileID: 6217274109887001906}
   - {fileID: 1640929912264953009}
   - {fileID: 1884809819794121077}
-  - {fileID: 6122390328555441793}
   - {fileID: 9208911624972469071}
+  - {fileID: 6122390328555441793}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &2986465082207115211
@@ -2345,8 +2345,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6538226377830565795}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.889, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.1858294, y: -0.8757502, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

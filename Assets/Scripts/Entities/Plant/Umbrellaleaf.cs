@@ -125,25 +125,20 @@ public class Umbrellaleaf : BasePlant
             BaseProjectile newProjectile = bullet.GetComponentInChildren<BaseProjectile>(true);
             if (newProjectile != null)
             {
-                newProjectile.penetrate = projectile.penetrate;
-                newProjectile.throwable = projectile.throwable;
-                newProjectile.startPosition = transform.position;
+                Vector3 throwPosition;
+                GameObject targetObj;
                 if (projectile.Shooter != null)
                 {
-                    newProjectile.targetPosition = projectile.Shooter.transform.position + new Vector3(0.5f, -0.2f);
-                    newProjectile.targetObj = projectile.Shooter;
+                    throwPosition = projectile.Shooter.transform.position + new Vector3(0.5f, -0.2f);
+                    targetObj = projectile.Shooter;
                 }
                 else
                 {
-                    newProjectile.targetPosition = transform.position;
-                    newProjectile.targetObj = null;
+                    throwPosition = transform.position;
+                    targetObj = null;
                 }
-                newProjectile.radiance = projectile.radiance;
-                newProjectile.antiAir = projectile.antiAir;
-                newProjectile.Row = row;
-                newProjectile.needChangeRow = false;
-                newProjectile.enemyLayer = enemyLayer;
-                newProjectile.Shooter = gameObject;
+                newProjectile.InitializedProjectile(row, gameObject, throwable: projectile.throwable, radiance: Radiance, penetrate: projectile.penetrate,
+                    startPosition: transform.position, targetPosition: throwPosition, targetObj: targetObj);
             }
         }
         GameEvents.OnReturnToPool(projectile.transform.parent.name, projectile.transform.parent.gameObject);

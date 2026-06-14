@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class SnowPea : BaseProjectile
 {
@@ -26,6 +27,7 @@ public class SnowPea : BaseProjectile
             beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
         }
         beHitObject.HotLayers = 0;
+        beHitObject.OnDebuffGetter?.Invoke(true);
         base.HitEvent(beHitObject);
     }
 }

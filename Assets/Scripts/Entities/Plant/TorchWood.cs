@@ -99,11 +99,9 @@ public class TorchWood : BasePlant
         // 检查是否已处理过
         if (peas.Contains(projectile))
         {
-            Debug.Log($"{GetInstanceID()} 已处理该子弹");
             return;
         }
 
-        Debug.Log($"{GetInstanceID()} 接触可变换未处理子弹");
         // 根据子弹类型决定转换目标
         GameObject targetPrefab = null;
 
@@ -139,21 +137,10 @@ public class TorchWood : BasePlant
         newProjectile.transform.SetPositionAndRotation(spawnPoint, spawnRotate);
         BaseProjectile newConfig = newProjectile.GetComponentInChildren<BaseProjectile>(true);
 
-        newConfig.Shooter = original.Shooter;
-        newConfig.Row = original.Row;
+        newConfig.InitializedProjectile(original.Row, original.Shooter,
+            needChangeRow: original.needChangeRow,changeRowY:original.changeRowY,startMovingTween: newProjectile.transform.DOMoveY(newConfig.changeRowY, 0.3f));
+
         newConfig.OnReturnToPool += ProjectileReturnToPool;
-
-        if (original.needChangeRow)
-        {
-            newConfig.needChangeRow = true;
-            newConfig.changeRowY = original.changeRowY;
-
-            newConfig.startMovingTween = newProjectile.transform.DOMoveY(newConfig.changeRowY, 0.3f);
-        }
-        else
-        {
-            newConfig.needChangeRow = false;
-        }
 
         GameEvents.OnReturnToPool(originalObj.name, originalObj);
         peas.Add(newConfig);

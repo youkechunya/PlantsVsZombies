@@ -57,7 +57,7 @@ public class FogManager : MonoBehaviour
 
     protected void OnDestroy()
     {
-        transform.DOKill(); // Í£Ö¹ËùÓÐ¶¯»­
+        transform.DOKill();
     }
 
     public void GenerateFog(Sprite[] fogSprites, int mapX, int mapY, Vector2Int xRange, Vector2Int yRange)
@@ -112,10 +112,5 @@ public class FogManager : MonoBehaviour
             fogLightCount.Remove(fog);
             fog.DOColor(Color.white, 0.75f);
         }
-    }
-
-    public bool IsLit(SpriteRenderer fog)
-    {
-        return fogLightCount.ContainsKey(fog);
     }
 }

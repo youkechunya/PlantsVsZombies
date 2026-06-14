@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class Caltrop : BasePlant
 {
-    private Vector2 boxSize = new(0.6f, 0.3f);
-    private Vector3 offset = new(0, 0.2f, 0);
-    private readonly float upDistance = 0.2f;
-    protected int baseDamage = 20;
+    protected Vector2 boxSize = new(0.6f, 0.3f);
+    protected Vector3 offset = new(0, 0.2f, 0);
+    protected readonly float upDistance = 0.2f;
+    [SerializeField] protected int baseDamage = 20;
     protected int damage;
 
     protected override void OnEnable()
@@ -35,7 +35,7 @@ public class Caltrop : BasePlant
         ChangeState(PlantState.Action);
     }
 
-    public void Attack()
+    public virtual void Attack()
     {
         RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position + offset, boxSize, 0, transform.up, upDistance, enemyLayer);
         foreach (var hit in hits)

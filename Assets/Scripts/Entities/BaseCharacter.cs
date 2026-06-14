@@ -606,7 +606,7 @@ public class BaseCharacter : MonoBehaviour
         get { return buttering; }
         set
         {
-            if (IsDead)
+            if (IsDead && value)
                 return;
             buttering = value;
             if (!butteringable)
@@ -1036,7 +1036,7 @@ public class BaseCharacter : MonoBehaviour
         }
 
         OnHealthChanged(attacker);
-        if (Health - damage > 0)
+        if (Health - DamageCalculate(damage) > 0)
         {
             if (flashCoroutine != null)
             {
@@ -1049,6 +1049,21 @@ public class BaseCharacter : MonoBehaviour
         //{
         //    AudioManager.Instance.adjutant.PlaySound("underattack");
         //}
+    }
+
+    protected virtual int DamageCalculate(int damage)
+    {
+        // 护甲计算
+        if (getArmor)
+            damage = (int)(damage / 1.5f);
+        // 防御值计算
+        damage = (int)(damage / defence);
+        // 脆弱计算
+        if (Fragile)
+            damage *= 2;
+        // 保底 1 点伤害
+        damage = damage == 0 ? 1 : damage;
+        return damage;
     }
 
     /// <summary>

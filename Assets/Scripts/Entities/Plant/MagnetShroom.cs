@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class MagnetShroom : BasePlant
 {
@@ -39,7 +40,7 @@ public class MagnetShroom : BasePlant
         base.OnEnable();
         cooldown = baseCooldown;
         detectedRadius = baseDetectedRadius;
-        foreach(var item in currentIrons)
+        foreach (var item in currentIrons)
         {
             item.sprite = null;
         }
@@ -87,16 +88,35 @@ public class MagnetShroom : BasePlant
 
     protected override void UpdateIdle()
     {
+        HandleEnemy();
+        HandleLadder();
+    }
+
+    private void HandleEnemy()
+    {
         // 检测范围内是否存在敌人
         GameObject enemy = FindClostestEnemy();
         if (enemy == null)
             return;
-        
+
         if (!enemy.TryGetComponent(out BaseCharacter character))
             return;
         if (character.ironArmor.Length == 0)
             return;
         if (!CheckExistIron(character))
+            return;
+
+        // 更新检测标记
+        detected = true;
+        // 刷新冷却
+        currentTime = cooldown;
+        ChangeState(PlantState.Action);
+    }
+
+    private void HandleLadder()
+    {
+        Ladder[] ladders = FindClostestLadder();
+        if (ladders[0] == null)
             return;
 
         // 更新检测标记
@@ -112,32 +132,61 @@ public class MagnetShroom : BasePlant
         {
             // 获取最近的敌人
             GameObject enemy = FindClostestEnemy();
-            if (enemy == null)
+            Ladder[] ladders = FindClostestLadder();
+            if (enemy == null && ladders[0] == null)
                 return;
-            if (!enemy.TryGetComponent(out BaseCharacter character))
-                return;
-            if (character.ironArmor.Length == 0)
-                return;
-
-            if (!CheckExistIron(character))
-                return;
-            var (ironSprite, _, scale, position) = FindAndRemoveIron(character);
-
-            if (ironSprite == null)
-                return;
-
-            for (int j = 0; j < currentIrons.Length; j++)
+            if (enemy != null)
             {
-                if (currentIrons[j].sprite != null)
-                    continue;
+                if (!enemy.TryGetComponent(out BaseCharacter character))
+                    return;
+                if (character.ironArmor.Length == 0)
+                    return;
 
-                // 播放吸收动画
-                currentIrons[j].sprite = ironSprite;
-                currentIrons[j].transform.localScale = scale;
-                currentIrons[j].transform.position = position;
-                Vector3 offset = new(Random.Range(-0.2f, 0.5f), 0);
-                currentIrons[j].transform.DOMove(transform.position + offset, 1f);
-                break;
+                if (!CheckExistIron(character))
+                    return;
+                var (ironSprite, scale, position) = FindAndRemoveIron(character);
+
+                if (ironSprite == null)
+                    return;
+
+                for (int j = 0; j < currentIrons.Length; j++)
+                {
+                    if (currentIrons[j].sprite != null)
+                        continue;
+
+                    // 播放吸收动画
+                    currentIrons[j].sprite = ironSprite;
+                    currentIrons[j].transform.localScale = scale;
+                    currentIrons[j].transform.position = position;
+                    Vector3 offset = new(Random.Range(-0.2f, 0.5f), 0);
+                    currentIrons[j].transform.DOMove(transform.position + offset, 1f);
+                    break;
+                }
+            }
+            else if (ladders[0] != null)
+            {
+                int ladderIndex = 0;
+                for (int j = 0; j < currentIrons.Length && ladderIndex < ladders.Length; j++)
+                {
+                    if (ladders[ladderIndex] == null || currentIrons[j].sprite != null)
+                    {
+                        if (ladders[ladderIndex] == null) ladderIndex++;
+                        continue;
+                    }
+
+                    var (ironSprite, scale, position) = HandleLadderParameter(ladders[ladderIndex].gameObject);
+
+                    ladders[ladderIndex].RemoveLadder();
+                    currentIrons[j].sprite = ironSprite;
+                    currentIrons[j].transform.localScale = scale;
+                    currentIrons[j].transform.position = position;
+                    Vector3 offset = new(Random.Range(-0.2f, 0.5f), 0);
+                    currentIrons[j].transform.DOMove(transform.position + offset, 1f);
+
+                    // 销毁或禁用梯子
+                    GameEvents.OnReturnToPool(ladders[ladderIndex].name, ladders[ladderIndex].gameObject);
+                    ladderIndex++;
+                }
             }
         }
         AudioManager.Instance.sfxPool.PlaySFX("magnetshroom");
@@ -206,7 +255,7 @@ public class MagnetShroom : BasePlant
     /// </summary>
     /// <param name="character"></param>
     /// <returns></returns>
-    private (Sprite sprite, GameObject iron, Vector3 scale, Vector3 position) FindAndRemoveIron(BaseCharacter character)
+    private (Sprite sprite, Vector3 scale, Vector3 position) FindAndRemoveIron(BaseCharacter character)
     {
         float baseScale = character.originSize / transform.localScale.x;
 
@@ -225,7 +274,7 @@ public class MagnetShroom : BasePlant
                     float size = scale.x;
                     size = Mathf.Max(size, 1f);
                     scale = new Vector3(size, size, size);
-                    return (ironSprite, ironPiece, scale, ironPiece.transform.position);
+                    return (ironSprite, scale, ironPiece.transform.position);
                 }
             }
         }
@@ -236,7 +285,7 @@ public class MagnetShroom : BasePlant
             if (character.ironArmor[i] == null) continue;
 
             SpriteRenderer renderer = character.ironArmor[i].GetComponent<SpriteRenderer>();
-            if (renderer != null && renderer.sprite != null)
+            if (renderer != null && renderer.sprite != null && renderer.gameObject.activeInHierarchy)
             {
                 Sprite ironSprite = renderer.sprite;
                 GameObject ironPiece = character.ironArmor[i];
@@ -249,11 +298,59 @@ public class MagnetShroom : BasePlant
                 character.OnIronItemLost?.Invoke();
                 renderer.sprite = null;
 
-                return (ironSprite, ironPiece, scale, ironPiece.transform.position);
+                return (ironSprite, scale, ironPiece.transform.position);
             }
         }
 
-        return (null, null, Vector3.zero, Vector3.zero);
+        return (null, Vector3.zero, Vector3.zero);
+    }
+
+    private (Sprite sprite, Vector3 scale, Vector3 position) HandleLadderParameter(GameObject obj)
+    {
+        float scale = obj.transform.localScale.x / transform.localScale.x;
+
+        Vector3 size = new(scale, scale, scale);
+
+        Sprite ironSprite = obj.GetComponent<SpriteRenderer>().sprite;
+        return (ironSprite, size, obj.transform.position);
+    }
+
+    private Ladder[] FindClostestLadder()
+    {
+        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, detectedRadius, Util.LADDER_LAYER);
+        List<Ladder> detectedLadder = new();
+        Ladder[] result = new Ladder[absortCount];
+        int index = 0;
+        foreach (Collider2D coll in colls)
+        {
+            if (coll == null) continue;
+            if (!coll.TryGetComponent(out Ladder ladder))
+                continue;
+            if (ladder.active)
+                detectedLadder.Add(ladder);
+        }
+
+        if (detectedLadder.Count == 0)
+            return result;
+
+        for (int i = 0; i < absortCount; i++)
+        {
+            Ladder minDistanceLadder = detectedLadder[0];
+            float minDistance = Vector2.Distance(transform.position, minDistanceLadder.transform.position);
+
+            for (int j = 1; j < detectedLadder.Count; j++)
+            {
+                float distance = Vector2.Distance(transform.position, detectedLadder[j].transform.position);
+                if (distance < minDistance)
+                {
+                    minDistance = distance;
+                    minDistanceLadder = detectedLadder[j];
+                }
+            }
+            result[index++] = minDistanceLadder;
+            detectedLadder.Remove(minDistanceLadder);
+        }
+        return result;
     }
 
     protected override void SpecialEffect()

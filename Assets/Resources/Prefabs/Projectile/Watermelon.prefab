@@ -104,7 +104,7 @@ MonoBehaviour:
   soundClips:
   - {fileID: 8300000, guid: 42e6634206008d94a9c1947fe2108651, type: 3}
   - {fileID: 8300000, guid: 3aa5cf789ba6c3f4888e945959032ff6, type: 3}
-  hitParticle: {fileID: 8205653792219174833, guid: 1f4e0e0f56c87fd4c954958c5387bae8, type: 3}
+  hitParticle: {fileID: 2493916158110925353, guid: 1f4e0e0f56c87fd4c954958c5387bae8, type: 3}
   hitParticleScale: 1
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
@@ -116,9 +116,8 @@ MonoBehaviour:
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
   unchangeable: 0
-  radiance: 0
+  turnSpeed: 360
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 0}
   explosionRange: 0.75

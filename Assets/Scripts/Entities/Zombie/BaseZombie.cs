@@ -126,6 +126,8 @@ public abstract class BaseZombie : BaseCharacter
 
     private Transform groundDetectedPosition;
 
+    protected string attackSound;
+
     protected override void Awake()
     {
         base.Awake();
@@ -179,6 +181,8 @@ public abstract class BaseZombie : BaseCharacter
         UpdateColor(new Color(1, 1, 1, 1));
 
         ChangeState(ZombieState.Walking);
+
+        attackSound = "chomp" + randomEatingSound;
     }
 
     protected override void Update()
@@ -195,17 +199,7 @@ public abstract class BaseZombie : BaseCharacter
 
         if (groundDetectedPosition != null)
         {
-            RaycastHit2D hitDown = Physics2D.Raycast(groundDetectedPosition.position, -transform.up, 0.02f, Util.GROUND_LAYER);
-            RaycastHit2D hitDownCheck = Physics2D.Raycast(groundDetectedPosition.position, -transform.up, 3f, Util.GROUND_LAYER);
-            if (hitDown.collider == null && hitDownCheck.collider != null && hitDownCheck.transform.localScale.z == row)
-            {
-                transform.position += new Vector3(0, -Time.deltaTime);
-            }
-            RaycastHit2D hitUp = Physics2D.Raycast(groundDetectedPosition.position, transform.up, 3f, Util.GROUND_LAYER);
-            if (hitUp.collider != null && hitUp.transform.localScale.z == row)
-            {
-                transform.position += new Vector3(0, Time.deltaTime);
-            }
+            GroundUpdater();
         }
 
         switch (currentState)
@@ -219,6 +213,33 @@ public abstract class BaseZombie : BaseCharacter
                 UpdateAttacking();
                 break;
         }
+    }
+
+    protected void GroundUpdater()
+    {
+        RaycastHit2D hitDown = Physics2D.Raycast(groundDetectedPosition.position, -transform.up, 0.02f, Util.GROUND_LAYER);
+        RaycastHit2D hitDownCheck = GetRowGround(-transform.up);
+        if (hitDown.collider == null && hitDownCheck.collider != null)
+        {
+            transform.position += new Vector3(0, -Time.deltaTime);
+        }
+        RaycastHit2D hitUp = GetRowGround(transform.up);
+        if (hitUp.collider != null)
+        {
+            transform.position += new Vector3(0, Time.deltaTime);
+        }
+    }
+
+    protected RaycastHit2D GetRowGround(Vector3 direction)
+    {
+        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, 99f, Util.GROUND_LAYER);
+        foreach(RaycastHit2D hit in hits)
+        {
+            GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
+            if (groundRow != null && groundRow.row == row)
+                return hit;
+        }
+        return new RaycastHit2D();
     }
 
     protected override void OnDisable()
@@ -245,7 +266,7 @@ public abstract class BaseZombie : BaseCharacter
         }
 
         // 检查前方是否有敌人
-        RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
+        RaycastHit2D hit = DetectedCondition();
         if (detectedTarget)
         {
             if (hit.collider == null)
@@ -260,6 +281,11 @@ public abstract class BaseZombie : BaseCharacter
         }
     }
 
+    protected virtual RaycastHit2D DetectedCondition()
+    {
+        return DetectedEnemy(currentDetectRange, enemyLayer, true);
+    }
+
     protected virtual void UpdateAttacking()
     {
         if (targetEnemy == null || !targetEnemy.activeInHierarchy)
@@ -270,7 +296,7 @@ public abstract class BaseZombie : BaseCharacter
         }
 
         // 检查植物是否还在前方攻击范围内
-        RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
+        RaycastHit2D hit = DetectedCondition();
         if (hit.collider != null)
         {
             if (hit.collider.TryGetComponent(out BasePlant plant))
@@ -354,12 +380,7 @@ public abstract class BaseZombie : BaseCharacter
     /// <param name="penetrate"></param>
     protected virtual void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
     {
-        if (getArmor)
-            damage = (int)(damage / 1.5f);
-        damage = (int)(damage / defence);
-        if (Fragile)
-            damage *= 2;
-        damage = damage == 0 ? 1 : damage;
+        damage = DamageCalculate(damage);
         // 如果有防具且伤害无法无视防具
         if (armor != null && !ignoreArmor)
         {
@@ -506,8 +527,8 @@ public abstract class BaseZombie : BaseCharacter
             else
             {
                 animator.SetTrigger("BeCharred");
-                yield return new WaitForSeconds(3f);
                 LastZombieDieEvent?.Invoke(gameObject);
+                yield return new WaitForSeconds(3f);
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
                 yield break;
             }
@@ -573,7 +594,7 @@ public abstract class BaseZombie : BaseCharacter
     // 在动画器上调用
     public virtual void Attack()
     {
-        AudioManager.Instance.sfxPool.PlaySFX("chomp" + randomEatingSound);
+        AudioManager.Instance.sfxPool.PlaySFX(attackSound);
 
         if (targetEnemy == null)
             return;

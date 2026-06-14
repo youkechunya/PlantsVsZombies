@@ -138,25 +138,19 @@ public class CatapultZombie : BaseZombie
         BaseProjectile projectile = bullet.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.penetrate = true;
-            projectile.throwable = true;
-            projectile.startPosition = shootPoint.position;
-            if (targetObj != null)
+            Vector3 throwPosition;
+            GameObject targetObj;
+            if (this.targetObj != null)
             {
-                projectile.targetPosition = targetObj.transform.position + new Vector3(0.5f, -0.2f);
-                projectile.targetObj = targetObj.gameObject;
+                throwPosition = this.targetObj.transform.position + new Vector3(0.5f, -0.2f);
+                targetObj = this.targetObj.gameObject;
             }
             else
             {
-                projectile.targetPosition = shootPoint.position;
-                projectile.targetObj = null;
+                throwPosition = shootPoint.position;
+                targetObj = null;
             }
-            projectile.radiance = Radiance;
-            projectile.antiAir = false;
-            projectile.Row = row;
-            projectile.needChangeRow = false;
-            projectile.enemyLayer = enemyLayer;
-            projectile.Shooter = gameObject;
+            projectile.InitializedProjectile(row, gameObject, radiance: Radiance, penetrate: true, throwable: true, startPosition: shootPoint.position, targetObj: targetObj, targetPosition: throwPosition);
         }
         basketballRemain--;
         AudioManager.Instance.sfxPool.PlaySFX("basketball");

@@ -3,7 +3,8 @@ using UnityEngine;
 public class LadderZombie : BaseZombie
 {
     private bool place;
-    [SerializeField] private GameObject ladder;
+    [SerializeField] private GameObject ladderPrefab;
+    [SerializeField] private SpriteRenderer ladderSpriteRenderer;
 
     protected override void WaitingEvent()
     {
@@ -15,6 +16,13 @@ public class LadderZombie : BaseZombie
     {
         base.Initialized();
         animator.SetBool("Moving", true);
+        animator.SetBool("HasLadder", true);
+        OnArmorBreak += BreakLadder;
+    }
+
+    protected override void OnDisable()
+    {
+        OnArmorBreak -= BreakLadder;
     }
 
     protected override void UpdateWalking()
@@ -43,7 +51,8 @@ public class LadderZombie : BaseZombie
                 }
                 else
                 {
-                    animator.SetTrigger("Place");
+                    animator.SetBool("Place", true);
+                    animator.SetBool("HasLadder", false);
                 }
             }
             else
@@ -56,11 +65,24 @@ public class LadderZombie : BaseZombie
         if (targetEnemy == null) return;
         if (targetEnemy.TryGetComponent(out BasePlant plant))
         {
+            if (plant.bePlaceLadder)
+            {
+                animator.SetBool("Place", false);
+                return;
+            }
             place = true;
-            plant.bePlaceLadder = true;
-            GameObject ladder = ObjectPool.Instance.GetFromPool(this.ladder.name);
+            GameObject ladder = ObjectPool.Instance.GetFromPool(this.ladderPrefab.name);
             ladder.transform.position = plant.transform.position + new Vector3(0.2f, -0.1f);
-            ladder.GetComponent<Ladder>().PlaceLadder();
+            Ladder ladderAction = ladder.GetComponent<Ladder>();
+            ladderAction.placePlant = plant;
+            ladderAction.PlaceLadder();
+            ladderSpriteRenderer.sprite = null;
         }
+    }
+
+    private void BreakLadder()
+    {
+        animator.SetBool("HasLadder", false);
+        place = true;
     }
 }

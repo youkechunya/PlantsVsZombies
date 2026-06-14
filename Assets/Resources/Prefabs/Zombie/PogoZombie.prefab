@@ -5912,6 +5912,7 @@ GameObject:
   - component: {fileID: 5354681124298569472}
   - component: {fileID: 8349363080286526639}
   - component: {fileID: 7798070009520963159}
+  - component: {fileID: -2307126393572782904}
   m_Layer: 8
   m_Name: PogoZombie
   m_TagString: Zombie
@@ -5949,8 +5950,10 @@ Transform:
   - {fileID: 6049731282163022068}
   - {fileID: 8493242529174165893}
   - {fileID: 6944479535725525995}
-  - {fileID: 2532893585220140301}
   - {fileID: 1298409476722552138}
+  - {fileID: 674313620164803528}
+  - {fileID: 2532893585220140301}
+  - {fileID: 9165119763104252021}
   - {fileID: 2289075201429863948}
   - {fileID: 8091771601227624480}
   - {fileID: 3544495419737608661}
@@ -5961,7 +5964,6 @@ Transform:
   - {fileID: 7332779772059842245}
   - {fileID: 6781317904256293353}
   - {fileID: 4074114041814762769}
-  - {fileID: 674313620164803528}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &7951567557594546237
@@ -6039,12 +6041,6 @@ MonoBehaviour:
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -6160,6 +6156,33 @@ SortingGroup:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_SortAtRoot: 0
+--- !u!50 &-2307126393572782904
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700397351392785140}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &2785281067243668783
 GameObject:
   m_ObjectHideFlags: 0
@@ -6664,6 +6687,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &4042857440142366819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9165119763104252021}
+  m_Layer: 8
+  m_Name: GroundDetectedPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9165119763104252021
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4042857440142366819}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.21099985, y: -0.783389, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2357207861091643476}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4315895632236248148
 GameObject:
   m_ObjectHideFlags: 0
@@ -6846,7 +6900,7 @@ Transform:
   m_GameObject: {fileID: 4725542525343785929}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.73761654, y: -0.5271176, z: 0}
+  m_LocalPosition: {x: 0.7376165, y: -0.5271176, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -93,13 +93,7 @@ public class PeaShooter : BasePlant
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.throwable = false;
-            projectile.radiance = Radiance;
-            projectile.antiAir = false;
-            projectile.Row = row;
-            projectile.needChangeRow = false;
-            projectile.enemyLayer = enemyLayer;
-            projectile.Shooter = gameObject;
+            projectile.InitializedProjectile(row, gameObject, radiance: Radiance);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);

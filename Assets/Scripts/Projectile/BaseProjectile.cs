@@ -38,25 +38,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         set
         {
             shooter = value;
-            if (value == null) return;
-
-            enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;
-            DamageCalculator();
-
-            if (hitParticle != null)
-                hitParticle.SetActive(true);
-
-            if (throwable)
-            {
-                float distance = targetPosition.x - shooter.transform.position.x;
-                // 解释：地图总长度为 7 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.4 是自己写的距离限制，-0.4 为贴脸修正
-                float fixedOffset = distance / 7f * 0.4f - 0.4f;
-                StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(fixedOffset, 0), 2.5f));
-            }
-            else
-            {
-                rb.velocity = moveSpeed * transform.parent.right;
-            }
         }
     }
 
@@ -78,25 +59,31 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public bool needChangeRow;
     public float changeRowY;
 
-    public bool antiAir;
+    protected bool antiAir;
 
     public bool unchangeable;
 
     /// <summary>
     /// 光辉效果
     /// </summary>
-    public bool radiance;
+    protected bool radiance;
 
     /// <summary>
     /// 追踪效果
     /// </summary>
-    public bool track;
+    protected bool track;
     // 每秒最多转多少度
     public float turnSpeed = 360f;
     /// <summary>
     /// 追踪直接攻击
     /// </summary>
     protected bool directedAttack;
+
+    protected bool needRotate;
+
+    protected bool spike;
+
+    protected bool initialized;
 
     protected virtual void Awake()
     {
@@ -106,10 +93,14 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     protected virtual void OnEnable()
     {
         needChangeRow = false;
+        initialized = false;
     }
 
     protected virtual void Update()
     {
+        if (!initialized)
+            return;
+
         // 边界检测
         if (transform.position.x > 6f || transform.position.x < -6f ||
             transform.position.y > 8.5f || transform.position.y < -4f)
@@ -324,12 +315,44 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected IEnumerator ParabolicMotion(Vector3 startPosition, Vector3 endPosition, float height)
     {
-        float horizontalDistance = Vector2.Distance(startPosition, endPosition);
-        float verticalOffset = endPosition.y - startPosition.y;
+        // 计算控制点（抛物线顶点）
+        Vector3 peakPoint = new(
+            (startPosition.x + endPosition.x) / 2,
+            Mathf.Max(startPosition.y, endPosition.y) + height,
+            0
+        );
 
-        // 总时长基于水平距离（保持速度感）
-        float baseSpeed = 5f; // 可调整
-        float totalDuration = horizontalDistance / baseSpeed;
+        // 计算总弧长（近似）
+        float arcLength = 0f;
+        Vector3 prevPoint = startPosition;
+
+        // 采样计算弧长
+        for (int i = 1; i <= 100; i++)
+        {
+            float t = i / 100f;
+            float x = Mathf.Lerp(Mathf.Lerp(startPosition.x, peakPoint.x, t), Mathf.Lerp(peakPoint.x, endPosition.x, t), t);
+            float y = Mathf.Lerp(Mathf.Lerp(startPosition.y, peakPoint.y, t), Mathf.Lerp(peakPoint.y, endPosition.y, t), t);
+            Vector3 currentPoint = new(x, y, 0);
+            arcLength += Vector3.Distance(prevPoint, currentPoint);
+            prevPoint = currentPoint;
+        }
+
+        // 恒定速度决定总时长
+        float constantSpeed = moveSpeed * 1.5f;
+        float totalDuration = arcLength / constantSpeed;
+
+        if (arcLength < 0.01f)
+        {
+            // 直接命中
+            transform.parent.position = endPosition;
+            HitSpecialEffect();
+            if (targetObj != null)
+            {
+                targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, penetrate: penetrate);
+            }
+            GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+            yield break;
+        }
 
         float elapsedTime = 0f;
 
@@ -337,15 +360,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             elapsedTime += Time.deltaTime;
             float t = elapsedTime / totalDuration;
+            t = Mathf.Clamp01(t);
 
-            // 水平线性插值
-            float x = Mathf.Lerp(startPosition.x, endPosition.x, t);
-
-            // 抛物线：使用二次贝塞尔曲线的公式
-            // 控制点在峰值处，使用正弦函数实现平滑的上升和下降
-            // 考虑起点和终点的高度差
-            float y = Mathf.Lerp(startPosition.y, endPosition.y, t)
-                      + height * 4 * t * (1 - t);
+            // 二次贝塞尔曲线
+            float x = Mathf.Lerp(Mathf.Lerp(startPosition.x, peakPoint.x, t), Mathf.Lerp(peakPoint.x, endPosition.x, t), t);
+            float y = Mathf.Lerp(Mathf.Lerp(startPosition.y, peakPoint.y, t), Mathf.Lerp(peakPoint.y, endPosition.y, t), t);
 
             transform.parent.position = new Vector3(x, y, 0);
 
@@ -367,5 +386,57 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         transform.DOKill();
         OnReturnToPool?.Invoke(this);
         StopAllCoroutines();
+    }
+
+    public virtual void InitializedProjectile(int row, GameObject shooter,
+        bool throwable = false, bool radiance = false, bool antiAir = false, bool penetrate = false, bool needRotate = false, float rotation = 0, bool spike = false,
+        Vector3 startPosition = new(), GameObject targetObj = null, Vector3 targetPosition = new(), bool track = false,
+        bool needChangeRow = false, float changeRowY = 0, Tween startMovingTween = null)
+    {
+        initialized = false;
+        this.row = row;
+        this.shooter = shooter;
+        this.throwable = throwable;
+        this.radiance = radiance;
+        this.antiAir = antiAir;
+        this.needChangeRow = needChangeRow;
+        this.penetrate = penetrate;
+        this.needRotate = needRotate;
+        this.spike = spike;
+        this.startPosition = startPosition;
+        this.targetObj = targetObj;
+        this.targetPosition = targetPosition;
+        this.track = track;
+        if (needChangeRow)
+        {
+            this.changeRowY = changeRowY;
+            this.startMovingTween = startMovingTween;
+        }
+
+        enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;
+        DamageCalculator();
+
+        if (hitParticle != null)
+            hitParticle.SetActive(true);
+
+        if (throwable)
+        {
+            float distance = targetPosition.x - shooter.transform.position.x;
+            // 解释：地图总长度为 7 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.4 是自己写的距离限制，-0.4 为贴脸修正
+            float fixedOffset = distance / 7f * 0.4f - 0.4f;
+            StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(fixedOffset, 0), 3f));
+        }
+        else
+        {
+            if (needRotate)
+            {
+                transform.parent.DORotate(new Vector3(0, 0, 360 + rotation), 0.5f, RotateMode.LocalAxisAdd).OnComplete(() => rb.velocity = moveSpeed * transform.parent.right);
+            }
+            else
+            {
+                rb.velocity = moveSpeed * transform.parent.right;
+            }
+        }
+        initialized = true;
     }
 }

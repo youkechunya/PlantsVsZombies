@@ -172,6 +172,11 @@ public class GridManager : MonoBehaviour
         return x >= 0 && x < cols && y >= 0 && y < rows;
     }
 
+    /// <summary>
+    /// 检测当前格子是否存在除睡莲等植物的所有植物
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
     public BasePlant GetCellNormalPlant(Vector3Int position)
     {
         return plantObjGridInfo[position.x + 6, position.y + 3];

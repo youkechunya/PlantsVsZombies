@@ -61,7 +61,7 @@ public class PogoZombie : BaseZombie
             {
                 float center = hit.transform.position.x;
                 float size = hit.collider.GetComponent<BoxCollider2D>().size.x;
-                targetPos = center - size / 2;
+                targetPos = center - size / 2 - 0.1f;
             }
             else
             {

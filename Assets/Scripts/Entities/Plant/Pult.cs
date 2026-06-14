@@ -62,19 +62,12 @@ public class Pult : BasePlant
         BaseProjectile projectile = bullet.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.penetrate = true;
-            projectile.throwable = true;
-            projectile.startPosition = shootPoint.position;
+            Vector3 throwPosition;
             if (targetObj != null)
-                projectile.targetPosition = targetObj.transform.position;
+                throwPosition = targetObj.transform.position;
             else
-                projectile.targetPosition = shootPoint.position;
-            projectile.radiance = Radiance;
-            projectile.antiAir = false;
-            projectile.Row = row;
-            projectile.needChangeRow = false;
-            projectile.enemyLayer = enemyLayer;
-            projectile.Shooter = gameObject;
+                throwPosition = shootPoint.position;
+            projectile.InitializedProjectile(row, gameObject, throwable: true, radiance: Radiance, penetrate: true, startPosition: shootPoint.position, targetPosition: throwPosition);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);

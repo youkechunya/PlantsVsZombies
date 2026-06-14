@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEngine;
 
 public class CactusProjectile : BaseProjectile
 {
@@ -22,7 +21,10 @@ public class CactusProjectile : BaseProjectile
 
         attackList.Add(beHitObject);
         HitSpecialEffect();
-        beHitObject.TakeDamage(shooter, damage, transform.position);
+        if (spike && beHitObject is ZamboniZombie)
+            beHitObject.TakeDamage(shooter, beHitObject.Health, transform.position);
+        else
+            beHitObject.TakeDamage(shooter, damage, transform.position);
         attackCount++;
         if (attackCount < attackableCount)
             return;
