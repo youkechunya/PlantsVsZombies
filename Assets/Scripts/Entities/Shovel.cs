@@ -51,6 +51,8 @@ public class Shovel : Prop
             {
                 LevelManager.Instance.RemoveOnlyOneUnit(currentFocusPlant.GetType());
             }
+            if (currentFocusPlant is CobCannon)
+                GridManager.Instance.UpdatePlantGrid(cellPosition + new Vector3Int(1, 0), false, null);
             GameEvents.OnReturnToPool(currentFocusPlant.name, currentFocusPlant.gameObject);
 
             Util.SpawnSun(ObjectManager.Instance.sun, transform.position, currentFocusPlant.GetComponent<BasePlant>().cost / 2);

@@ -87,18 +87,26 @@ public class ThreePeater : PeaShooter
             float x = shootPoint.position.x;
             // 发射豌豆
             GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
+            // 设置初始坐标和旋转角
             pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
+            // 获取子弹脚本
             BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+            // 子弹所属行
             int projectileRow = 0;
+            // 子弹需要被移动到的 y 坐标
             float projectileChangeRowY = 0;
+            // 是否需要改变行
             bool needChangeRow = false;
             switch (j)
             {
+                // 上一行
                 case 0:
+                    // 如果当前为第 0 行（最上面一行）
                     if (row == 0)
                     {
                         projectileRow = 0;
                         pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
+                        needChangeRow = false;
                     }
                     else
                     {
@@ -112,19 +120,23 @@ public class ThreePeater : PeaShooter
                         }
                         else
                             projectileChangeRowY = 1.8f - projectileRow;
+                        needChangeRow = true;
                     }
-                    needChangeRow = true;
                     break;
+                // 自身所属行
                 case 1:
                     projectileRow = row;
-                    needChangeRow = false;
                     projectileChangeRowY = transform.position.y;
+                    needChangeRow = false;
                     break;
+                // 下一行
                 case 2:
+                    // 如果在最后一行（最下面一行）
                     if (row == edgeRowIndex)
                     {
                         projectileRow = edgeRowIndex;
                         pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
+                        needChangeRow = false;
                     }
                     else
                     {
@@ -138,12 +150,12 @@ public class ThreePeater : PeaShooter
                         }
                         else
                             projectileChangeRowY = 1.8f - projectileRow;
+                        needChangeRow = true;
                     }
-                    needChangeRow = true;
                     break;
             }
             projectile.InitializedProjectile(projectileRow, gameObject, radiance: Radiance,
-                needChangeRow: needChangeRow, changeRowY: projectileChangeRowY,startMovingTween: projectile.transform.parent.DOMoveY(projectileChangeRowY, 0.3f));
+                needChangeRow: needChangeRow, changeRowY: projectileChangeRowY,changeRowPosition:projectileChangeRowY);
         }
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);

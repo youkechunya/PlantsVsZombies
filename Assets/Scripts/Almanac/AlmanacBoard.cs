@@ -257,6 +257,21 @@ public class AlmanacBoard : MonoBehaviour
                     case "小丑僵尸":
                         newObj.transform.localPosition = new Vector3(2, 0, 0);
                         break;
+                    case "雪人僵尸":
+                        newObj.transform.localPosition = new Vector3(-5, 22, 0);
+                        break;
+                    case "蹦极僵尸":
+                        newObj.transform.localPosition = new Vector3(-3, 33, 0);
+                        break;
+                    case "投篮车僵尸":
+                        newObj.transform.localPosition = new Vector3(21, 11, 0);
+                        break;
+                    case "伽刚特尔":
+                        newObj.transform.localPosition = new Vector3(-5, 18, 0);
+                        break;
+                    case "小鬼僵尸":
+                        newObj.transform.localPosition = new Vector3(3, -15, 0);
+                        break;
                 }
             }
             // 加入对象池

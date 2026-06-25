@@ -543,6 +543,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -571,17 +572,10 @@ MonoBehaviour:
   cost: 25
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -592,13 +586,21 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
+  giant: 0
+  tallWall: 0
+  charredPlants: []
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
+  seedData: {fileID: 11400000, guid: 96c82ab4d8f3e234893467a8771dc910, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 8
   movable: 0
+  bePlaceLadder: 0
   tanglekelpGrab: {fileID: 4576340997848107216, guid: 7c391ad6233763d4a97a10f0dee70880, type: 3}
   alivePercent: 0
 --- !u!114 &8641961186058822476
@@ -619,7 +621,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!61 &8488719735242979163
 BoxCollider2D:
   m_ObjectHideFlags: 0

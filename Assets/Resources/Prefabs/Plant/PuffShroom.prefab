@@ -497,7 +497,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!114 &2523728124189943207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518,6 +517,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -546,17 +546,10 @@ MonoBehaviour:
   cost: 25
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 0.5
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -567,16 +560,25 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
+  giant: 0
+  tallWall: 0
+  regularUnit: 1
+  charredPlants: []
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
+  seedData: {fileID: 11400000, guid: b9a3c19090cab4f44aa471465801fdb9, type: 2}
   cellPosition: {x: 999, y: 999, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   movable: 0
+  bePlaceLadder: 0
   projectile:
   - {fileID: 4029378390062614632, guid: caa8d955d5971ca43a00010a7272e4b9, type: 3}
-  pea: {fileID: 0}
+  currentProjectile: {fileID: 0}
   shootPoint: {fileID: 222364387656536474}
   shootDuration: 1.4
   shootCount: 1

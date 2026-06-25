@@ -50,14 +50,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             row = value;
         }
     }
-    /// <summary>
-    /// 开始时的位移（用于三线等）
-    /// </summary>
-    public Tween startMovingTween;
 
     [SerializeField] protected float detectRadius = 0.3f;
     public bool needChangeRow;
     public float changeRowY;
+    public float changeRowPosition;
 
     protected bool antiAir;
 
@@ -94,6 +91,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     {
         needChangeRow = false;
         initialized = false;
+        transform.parent.DOKill();
     }
 
     protected virtual void Update()
@@ -391,7 +389,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public virtual void InitializedProjectile(int row, GameObject shooter,
         bool throwable = false, bool radiance = false, bool antiAir = false, bool penetrate = false, bool needRotate = false, float rotation = 0, bool spike = false,
         Vector3 startPosition = new(), GameObject targetObj = null, Vector3 targetPosition = new(), bool track = false,
-        bool needChangeRow = false, float changeRowY = 0, Tween startMovingTween = null)
+        bool needChangeRow = false, float changeRowY = 0, float changeRowPosition = 0)
     {
         initialized = false;
         this.row = row;
@@ -410,7 +408,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (needChangeRow)
         {
             this.changeRowY = changeRowY;
-            this.startMovingTween = startMovingTween;
+            this.changeRowPosition = changeRowPosition;
+            transform.parent.DOMoveY(changeRowPosition, 0.3f);
         }
 
         enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;

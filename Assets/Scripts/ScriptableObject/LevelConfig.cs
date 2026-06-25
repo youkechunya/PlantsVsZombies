@@ -125,6 +125,9 @@ public class LevelConfig : ScriptableObject
     [Header("手推车无冷却模式")]
     public bool wheelBarrowNoCooling;
 
+    [Header("是否生成小推车")]
+    public bool hasLawnMover = true;
+
     public LevelConfig Clone()
     {
         LevelConfig clone = CreateInstance<LevelConfig>();
@@ -162,6 +165,7 @@ public class LevelConfig : ScriptableObject
         clone.fogYRange = this.fogYRange;
         clone.reinforcementPlants = this.reinforcementPlants;
         clone.wheelBarrowNoCooling = this.wheelBarrowNoCooling;
+        clone.hasLawnMover = this.hasLawnMover;
 
         return clone;
     }

@@ -40,7 +40,7 @@ public class LadderZombie : BaseZombie
             if (hit.collider == null)
                 return;
             targetEnemy = hit.collider.gameObject;
-            if (targetEnemy.TryGetComponent(out BasePlant plant) && plant is WallNut)
+            if (targetEnemy.TryGetComponent(out BasePlant plant) && plant is WallNut && plant is not Garlic)
             {
                 if (plant.bePlaceLadder)
                     return;
@@ -71,7 +71,7 @@ public class LadderZombie : BaseZombie
                 return;
             }
             place = true;
-            GameObject ladder = ObjectPool.Instance.GetFromPool(this.ladderPrefab.name);
+            GameObject ladder = ObjectPool.Instance.GetFromPool(ladderPrefab.name);
             ladder.transform.position = plant.transform.position + new Vector3(0.2f, -0.1f);
             Ladder ladderAction = ladder.GetComponent<Ladder>();
             ladderAction.placePlant = plant;

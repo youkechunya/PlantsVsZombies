@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class JackboxZombie : BaseZombie
@@ -110,13 +111,7 @@ public class JackboxZombie : BaseZombie
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.enemyLayer = enemyLayer;
-        boomConfig.isCharred = directExplosion;
-        boomConfig.isJalapeno = false;
-        boomConfig.damage = damage;
-        boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
-        boomConfig.blockable = true;
-        boomConfig.BoomRadius = range;
+        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: directExplosion, radiance: Radiance, blockable: true);
     }
 
     protected void Surprise()

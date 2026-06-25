@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Jalapeno : CharredPlant
@@ -11,6 +12,7 @@ public class Jalapeno : CharredPlant
 
     protected override void Boom()
     {
+        readyExplosion = true;
         if (LevelManager.Instance.iceLineRenderers[row] != null)
         {
             Destroy(LevelManager.Instance.iceLineRenderers[row]);
@@ -62,11 +64,6 @@ public class Jalapeno : CharredPlant
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = boomParticle.transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.radiance = radiance;
-        boomConfig.isCharred = true;
-        boomConfig.isJalapeno = true;
-        boomConfig.damage = 1800;
-        boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { row };
-        boomConfig.BoomRadius = explodeRange;
+        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, new HashSet<int> { row }, isJalapeno: true, radiance: Radiance);
     }
 }

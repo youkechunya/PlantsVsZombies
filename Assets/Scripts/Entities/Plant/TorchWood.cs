@@ -130,19 +130,24 @@ public class TorchWood : BasePlant
 
     private void ConvertProjectile(BaseProjectile original, GameObject originalObj, GameObject targetPrefab)
     {
+        // 获取经验
         veterancySystem.Experiment += 20;
+        // 获取初始坐标和旋转角
         originalObj.transform.GetPositionAndRotation(out Vector3 spawnPoint, out Quaternion spawnRotate);
-        float originMovingY = original.changeRowY;
+        // 生成新子弹
         GameObject newProjectile = ObjectPool.Instance.GetFromPool(targetPrefab.name);
+        // 设置新子弹的坐标和旋转角
         newProjectile.transform.SetPositionAndRotation(spawnPoint, spawnRotate);
+        // 获取新子弹的子弹脚本
         BaseProjectile newConfig = newProjectile.GetComponentInChildren<BaseProjectile>(true);
-
+        // 配置子弹
         newConfig.InitializedProjectile(original.Row, original.Shooter,
-            needChangeRow: original.needChangeRow,changeRowY:original.changeRowY,startMovingTween: newProjectile.transform.DOMoveY(newConfig.changeRowY, 0.3f));
-
+            needChangeRow: original.needChangeRow, changeRowY: original.changeRowY, changeRowPosition: original.changeRowPosition);
+        // 注册事件
         newConfig.OnReturnToPool += ProjectileReturnToPool;
-
+        // 将原子弹返回对象池
         GameEvents.OnReturnToPool(originalObj.name, originalObj);
+        // 添加过火标记
         peas.Add(newConfig);
     }
 

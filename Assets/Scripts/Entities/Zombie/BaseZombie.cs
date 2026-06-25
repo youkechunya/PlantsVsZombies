@@ -128,6 +128,8 @@ public abstract class BaseZombie : BaseCharacter
 
     protected string attackSound;
 
+    [SerializeField] protected ZombieData zombieData;
+
     protected override void Awake()
     {
         base.Awake();
@@ -217,22 +219,38 @@ public abstract class BaseZombie : BaseCharacter
 
     protected void GroundUpdater()
     {
-        RaycastHit2D hitDown = Physics2D.Raycast(groundDetectedPosition.position, -transform.up, 0.02f, Util.GROUND_LAYER);
-        RaycastHit2D hitDownCheck = GetRowGround(-transform.up);
-        if (hitDown.collider == null && hitDownCheck.collider != null)
+        float moveSpeed = 5f;
+
+        // 向下检测
+        RaycastHit2D checkDown = GetRowGround(-transform.up);
+        if (checkDown.collider != null)
         {
-            transform.position += new Vector3(0, -Time.deltaTime);
+            float distanceToGround = checkDown.distance;
+            if (distanceToGround > 0.01f)
+            {
+                float moveDistance = Mathf.Min(moveSpeed * Time.deltaTime, distanceToGround);
+                transform.position += Vector3.down * moveDistance;
+            }
+            return;
         }
-        RaycastHit2D hitUp = GetRowGround(transform.up);
-        if (hitUp.collider != null)
+
+        // 向下没检测到，向上检测（在地板下面）
+        RaycastHit2D checkUp = GetRowGround(transform.up);
+        if (checkUp.collider != null)
         {
-            transform.position += new Vector3(0, Time.deltaTime);
+            float distanceToGround = checkUp.distance;
+            if (distanceToGround > 0.01f)
+            {
+                float moveDistance = Mathf.Min(moveSpeed * Time.deltaTime, distanceToGround);
+                transform.position += Vector3.up * moveDistance;
+            }
+            return;
         }
     }
 
     protected RaycastHit2D GetRowGround(Vector3 direction)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, 99f, Util.GROUND_LAYER);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, Mathf.Infinity, Util.GROUND_LAYER);
         foreach(RaycastHit2D hit in hits)
         {
             GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
@@ -354,6 +372,9 @@ public abstract class BaseZombie : BaseCharacter
             return;
 
         if (IsDead)
+            return;
+
+        if (ForceProtecting)
             return;
 
         if (IsInvincible)
@@ -645,6 +666,9 @@ public abstract class BaseZombie : BaseCharacter
 
     public void GarlicChangeRow()
     {
+        if (this is GargantuarZombie)
+            return;
+
         if (row == 0)
         {
             row += 1;

@@ -26,7 +26,10 @@ public class BaseGroundPlant : BasePlant
     public override void UpdateBuffStatus()
     {
         if (plant != null)
+        {
+            UpdateColor(Color.white);
             return;
+        }
 
         base.UpdateBuffStatus();
     }

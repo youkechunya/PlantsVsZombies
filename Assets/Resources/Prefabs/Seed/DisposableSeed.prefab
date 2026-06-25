@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 3793573019169751567}
   - component: {fileID: 8465711059410480184}
   - component: {fileID: 6853071066889184854}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: DisposableSeed
   m_TagString: Seed
   m_Icon: {fileID: 0}
@@ -287,12 +287,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   plant: {fileID: 0}
+  cost: 0
   disable: {fileID: 555671550196850199}
-  blackMask: {fileID: 6211165237957352677}
   isSpawning: 0
+  coolDownImage: {fileID: 0}
+  cooldown: 0
+  currentCooldown: 0
+  cooldownRemain: {fileID: 0}
   seedChooseName: 
-  mouseFocus: 0
+  skillName: 
   originRank: 1
+  description: {fileID: 0}
+  titleText: 
+  blackMask: {fileID: 6211165237957352677}
   rainSeed: 0
 --- !u!1 &6211165237957352677
 GameObject:

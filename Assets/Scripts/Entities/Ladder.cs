@@ -9,7 +9,7 @@ public class Ladder : MonoBehaviour
 
     public bool active;
     public BasePlant placePlant;
-    private EdgeCollider2D affectedGround;
+    public EdgeCollider2D affectedGround;
 
     public void PlaceLadder()
     {
@@ -49,6 +49,7 @@ public class Ladder : MonoBehaviour
 
     public void RemoveLadder()
     {
+        if (groundPoints.Count == 0) return;
         tempPoints.Clear();
         tempPoints.AddRange(groundPoints);
         foreach(var point in placePoints)
@@ -59,6 +60,14 @@ public class Ladder : MonoBehaviour
         groundPoints = tempPoints;
         affectedGround.points = groundPoints.ToArray();
         placePlant.bePlaceLadder = false;
+        placePlant = null;
+        affectedGround = null;
+        active = false;
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    private void OnDestroy()
+    {
         placePlant = null;
         affectedGround = null;
         active = false;

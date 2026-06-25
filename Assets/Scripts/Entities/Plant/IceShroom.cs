@@ -8,11 +8,19 @@ public class IceShroom : BasePlant
 
     private BaseShroom shroom;
 
+    private bool readyEffect;
+
     protected override void Awake()
     {
         base.Awake();
         shroom = GetComponent<BaseShroom>();
         IsInvincible = true;
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        readyEffect = false;
     }
 
     protected override void UpdateAction() { }
@@ -23,6 +31,11 @@ public class IceShroom : BasePlant
     {
         if (shroom.IsSleeping)
             return;
+        if (readyEffect)
+        {
+            return;
+        }
+        readyEffect = true;
         GameObject boomParticle = ParticlePool.Instance.GetFromPool("SnowParticle");
         boomParticle.transform.position = transform.position;
         CameraEvents.Instance.ColorScreen(iceColor);
@@ -43,15 +56,16 @@ public class IceShroom : BasePlant
                 {
                     zombie.OnDebuffGetter += zombie.TryPoisoning;
                 }
-                if (!zombie.flyable)
+                if (zombie.flyable)
+                {
+                    zombie.OnDebuffGetter += zombie.TrySlowed;
+                }
+                else
                 {
                     zombie.OnDebuffGetter += zombie.TryFrozen;
                     zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0));
                 }
-                else
-                {
-                    zombie.OnDebuffGetter += zombie.TrySlowed;
-                }
+                OnDebuffGetter?.Invoke(true);
                 zombie.HotLayers = 0;
 
                 if (radiance)
@@ -65,5 +79,18 @@ public class IceShroom : BasePlant
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    public override void InstantDead()
+    {
+        if (shroom.IsSleeping)
+        {
+            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+            if (baseGroundPlant != null)
+                baseGroundPlant.RemoveFromBaseGroundPlant();
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        }
+        else
+            FrozenZombie();
     }
 }

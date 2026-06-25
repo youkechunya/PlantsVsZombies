@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GargantuarZombie : BaseZombie
@@ -24,6 +25,11 @@ public class GargantuarZombie : BaseZombie
     [SerializeField] protected GameObject impPrefab;
     protected bool throwedImp;
 
+    protected List<BasePlant> onceAttack = new();
+
+    [SerializeField] protected SpriteRenderer telephonepole;
+    [SerializeField] protected Sprite[] telephonepoleSprite;
+
     protected override void WaitingEvent()
     {
         animator.SetBool("Moving", false);
@@ -35,13 +41,17 @@ public class GargantuarZombie : BaseZombie
         animator.SetBool("Moving", true);
         attackSound = "gargantuar_thump";
         throwedImp = false;
+        int nauseousLayer = animator.GetLayerIndex("Imp");
+        animator.SetLayerWeight(nauseousLayer, 1);
+        int randomTelephonepole = Random.Range(0,telephonepoleSprite.Length);
+        telephonepole.sprite = telephonepoleSprite[randomTelephonepole];
     }
 
     protected override void Update()
     {
         base.Update();
 
-        if (transform.position.x <= 1.75f)
+        if (transform.position.x <= 1.5f)
             return;
         if (throwedImp)
             return;
@@ -55,23 +65,25 @@ public class GargantuarZombie : BaseZombie
     protected override void DeadEvent()
     {
         animator.speed = 1;
-        // 如果不是被灰烬植物秒杀
-        if (!charred)
+        // 如果是被灰烬植物秒杀
+        if (charred)
         {
-            animator.SetTrigger("Dead");
-            AudioManager.Instance.sfxPool.PlaySFX("gargantudeath");
+            int nauseousLayer = animator.GetLayerIndex("Imp");
+            animator.SetLayerWeight(nauseousLayer, 0);
+            animator.SetTrigger("BeCharred");
+            LastZombieDieEvent?.Invoke(gameObject);
         }
         else
         {
-            animator.SetTrigger("BeCharred");
-            LastZombieDieEvent?.Invoke(gameObject);
+            animator.SetTrigger("Dead");
+            AudioManager.Instance.sfxPool.PlaySFX("gargantudeath");
         }
     }
 
     public override void Attack()
     {
         AudioManager.Instance.sfxPool.PlaySFX(attackSound);
-
+        onceAttack.Clear();
         if (targetEnemy == null)
             return;
 
@@ -82,31 +94,34 @@ public class GargantuarZombie : BaseZombie
 
         if (targetEnemy.TryGetComponent(out BasePlant plant))
         {
-            // 先检测南瓜
-            if (plant is not Pumpkin)
-            {
-                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
-                if (pumpkin != null)
-                {
-                    pumpkin.TakeDamage(gameObject, pumpkin.Health, transform.position, false, false);
-                    return;
-                }
-            }
-            // 对地刺的伤害判定
-            if (plant is SpikeRock)
-                plant.TakeDamage(gameObject, plant.Health, transform.position, false, false);
-
             // 对格子所有植物的伤害判定
             BasePlant plants = GridManager.Instance.GetCellAnyPlant(plant.cellPosition);
+            int checkCount = 0;
             do
             {
-                if (plants != null && plants is not SpikeRock)
+                checkCount++;
+
+                // 如果检查次数太多，报错并退出
+                if (checkCount > 50)
                 {
-                    // 造成伤害
-                    plants.TakeDamage(gameObject, plant.Health, transform.position, false, false);
+                    Debug.LogError($"死循环检测！检查了 {checkCount} 次，强制退出！");
+                    break;  // 强制退出循环
+                }
+                if (plants != null && !plants.IsDead)
+                {
+                    if (plants is CharredPlant || plants is IceShroom)
+                    {
+                        plants.InstantDead();
+                    }
+                    else
+                    {
+                        // 造成伤害
+                        plants.TakeDamage(gameObject, plant.Health, transform.position, false, false);
+                    }
+                    onceAttack.Add(plants);
                     plants = GridManager.Instance.GetCellAnyPlant(plant.cellPosition);
                 }
-            } while (plants != null && plants is not SpikeRock);
+            } while (plants != null && !plants.IsDead && !onceAttack.Contains(plants));
 
             if (Elite)
             {
@@ -137,16 +152,10 @@ public class GargantuarZombie : BaseZombie
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = explosionPosition.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.enemyLayer = enemyLayer;
-        boomConfig.isCharred = directExplosion;
-        boomConfig.isJalapeno = false;
-        boomConfig.damage = damage;
-        boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
-        boomConfig.blockable = true;
-        boomConfig.BoomRadius = range;
+        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: directExplosion, radiance: radiance, blockable: true);
     }
 
-    public void SpawnImp()
+    public virtual void SpawnImp()
     {
         GameObject zombie = ObjectPool.Instance.GetFromPool(impPrefab.name);
         Vector3 spawnPoint = transform.position + new Vector3(-2.2f, 0.35f);
@@ -160,8 +169,8 @@ public class GargantuarZombie : BaseZombie
         if (upgradeCount >= 1)
             zombieConfig.gargantuar = this;
         zombie.transform.position = spawnPoint;
-        float offset = Random.Range(-0.25f, 0.25f);
-        zombie.transform.DOMoveX(transform.position.x - 3.75f + offset, 1f);
+        float offset = Random.Range(-0.25f, 0.1f);
+        zombie.transform.DOMoveX(transform.position.x - 3.75f + offset, 0.5f);
         animator.SetBool("ThrowedImp", throwedImp);
     }
 

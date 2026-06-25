@@ -710,7 +710,6 @@ MonoBehaviour:
   eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
   veterancyUpBrightnessI: 1.5
   veterancyUpBrightnessII: 4
-  rank: 0
 --- !u!210 &5066221350751467623
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -743,6 +742,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -771,17 +771,10 @@ MonoBehaviour:
   cost: 200
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -792,13 +785,21 @@ MonoBehaviour:
   flyable: 0
   diving: 0
   projectileAttackable: 1
+  bungi: 0
+  giant: 0
+  tallWall: 0
+  charredPlants: []
   ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
+  seedData: {fileID: 11400000, guid: 0d3cb63b719e7f144b163f7b56946b46, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   movable: 0
+  bePlaceLadder: 0
   cooldown: 24
   sun: {fileID: 0}
   eachSunCost: 25
@@ -814,7 +815,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 74b2ae813143f724289a2e036c906649, type: 2}
   - {fileID: 11400000, guid: d03f6039a548fe74b83bffdae09f5932, type: 2}
   - {fileID: 11400000, guid: 45ab0be3ff2517244b3c75bac809b9d4, type: 2}
-  - {fileID: 11400000, guid: 46895eae27c0d2f4aa0f3f6fc2f72db5, type: 2}
   - {fileID: 11400000, guid: 831f47293b6e8364eb55cc6be43dddbe, type: 2}
   - {fileID: 11400000, guid: f4bd37f7784017947a30aafd506dad42, type: 2}
   - {fileID: 11400000, guid: edb512595461a8b40aa11f655f662730, type: 2}
@@ -842,7 +842,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 96c82ab4d8f3e234893467a8771dc910, type: 2}
   - {fileID: 11400000, guid: 13967c6e04d08634e83b8865e9246c8c, type: 2}
   - {fileID: 11400000, guid: 3823d609f8d8786409374d623535e436, type: 2}
-  - {fileID: 11400000, guid: 923d37643428de1489a96f591f486cf5, type: 2}
   - {fileID: 11400000, guid: 32d740be7bb6635479565a2b536d7d52, type: 2}
   - {fileID: 11400000, guid: 59b395d7034dd084e9be4455cf4c61fd, type: 2}
 --- !u!1 &2953885808559454189

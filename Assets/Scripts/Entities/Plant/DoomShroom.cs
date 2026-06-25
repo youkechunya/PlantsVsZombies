@@ -10,6 +10,14 @@ public class DoomShroom : CharredPlant
     [SerializeField] private Sprite[] craterSprites;
     [SerializeField] private Sprite[] craterFadingSprites;
 
+    protected BaseShroom shroom;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        shroom = GetComponent<BaseShroom>();
+    }
+
     protected override void OnEnable()
     {
         base.OnEnable();
@@ -63,5 +71,18 @@ public class DoomShroom : CharredPlant
         {
             explodeRange = 99f;
         }
+    }
+
+    public override void InstantDead()
+    {
+        if (shroom.IsSleeping)
+        {
+            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+            if (baseGroundPlant != null)
+                baseGroundPlant.RemoveFromBaseGroundPlant();
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        }
+        else
+            base.InstantDead();
     }
 }

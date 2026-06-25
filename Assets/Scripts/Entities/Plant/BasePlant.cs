@@ -6,6 +6,9 @@ public abstract class BasePlant : BaseCharacter
 {
     public Action OnPlantDeadOnWheelBarrow;
 
+    [Header("卡片信息")]
+    public SeedData seedData;
+
     [Header("所占格子")]
     public Vector3Int cellPosition;
     /// <summary>
@@ -86,6 +89,9 @@ public abstract class BasePlant : BaseCharacter
         if (IsInvincible)
             return;
 
+        if (ForceProtecting)
+            return;
+
         if (IgnoreNextDamage)
         {
             IgnoreNextDamage = false;
@@ -116,6 +122,9 @@ public abstract class BasePlant : BaseCharacter
 
     public override void InstantDead()
     {
+        if (ForceProtecting)
+            return;
+
         BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
         if (this is not Pumpkin && pumpkin != null && pumpkin.veterancySystem.Rank > 1)
         {

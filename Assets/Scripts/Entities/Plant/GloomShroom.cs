@@ -105,13 +105,7 @@ public class GloomShroom : FumeShroom
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.radiance = radiance;
-        boomConfig.enemyLayer = enemyLayer;
-        boomConfig.isCharred = true;
-        boomConfig.isJalapeno = false;
-        boomConfig.damage = 1800;
-        boomConfig.effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
-        boomConfig.BoomRadius = radius;
+        boomConfig.InitializedBoom(radius, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, radiance: Radiance);
         AudioManager.Instance.sfxPool.PlaySFX(soundName);
     }
 

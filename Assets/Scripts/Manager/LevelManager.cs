@@ -197,6 +197,8 @@ public class LevelManager : MonoBehaviour
     }
     private int reforcementCount = 0;
 
+    public bool eliteReverseTeamEffect;
+
     private readonly HashSet<Type> onlyOneUnit = new();
     public void AddOnlyOneUnit(Type unit)
     {

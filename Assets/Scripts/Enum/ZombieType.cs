@@ -163,5 +163,15 @@ public enum ZombieType
     /// <summary>
     /// ºìÑÛ¾ŞÈË½©Ê¬
     /// </summary>
-    GigaGargantuar
+    GigaGargantuar,
+
+    /// <summary>
+    /// ºÚéÏé­½©Ê¬
+    /// </summary>
+    BlackFootballZombie,
+
+    /// <summary>
+    /// Îä×°¾ŞÈË
+    /// </summary>
+    ArmoredGargantuar
 }

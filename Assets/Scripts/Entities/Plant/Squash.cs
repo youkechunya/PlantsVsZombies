@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Squash : BasePlant
@@ -74,6 +75,8 @@ public class Squash : BasePlant
             offset += 0.4f;
         else if (zombieType is PaperZombie)
             offset += 0.35f;
+        else if (zombieType is GargantuarZombie)
+            offset += 0.5f;
 
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"squash_hmm{randomSound}");
@@ -99,11 +102,7 @@ public class Squash : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.isCharred = false;
-        boomConfig.isJalapeno = false;
-        boomConfig.damage = 1800;
-        boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { row };
-        boomConfig.BoomRadius = 0.3f;
+        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, isCharred: false, radiance: Radiance);
     }
 
     public void ReturnPool()

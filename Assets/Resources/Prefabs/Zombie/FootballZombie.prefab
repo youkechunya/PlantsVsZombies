@@ -11177,7 +11177,6 @@ MonoBehaviour:
   cost: 175
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
@@ -11193,6 +11192,10 @@ MonoBehaviour:
   diving: 0
   projectileAttackable: 1
   bungi: 0
+  giant: 0
+  tallWall: 0
+  regularUnit: 0
+  charredPlants: []
   ironArmor:
   - {fileID: 3827248240850842091}
   launchHeight: 9
@@ -11219,6 +11222,8 @@ MonoBehaviour:
   headDrop: {fileID: 1108408578854170634}
   rotate: 0
   needTurnRowAnimation: 0
+  zombieData: {fileID: 0}
+  blackFootball: {fileID: 11400000, guid: 17fa92eb5cadf544d9574d28dac2c457, type: 2}
 --- !u!114 &8038930421861331312
 MonoBehaviour:
   m_ObjectHideFlags: 0

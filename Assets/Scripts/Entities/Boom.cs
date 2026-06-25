@@ -4,75 +4,123 @@ using UnityEngine;
 
 public class Boom : MonoBehaviour
 {
-    public LayerMask enemyLayer;
+    public LayerMask EnemyLayer { get; private set; }
 
     /// <summary>
     /// 是否为灰烬伤害
     /// </summary>
-    public bool isCharred = true;
+    public bool IsCharred { get; private set; }
     /// <summary>
     /// 是否为辣椒
     /// </summary>
-    public bool isJalapeno = false;
-    public int damage = 1800;
-    public bool radiance;
+    public bool IsJalapeno { get; private set; }
+    public int Damage { get; private set; }
+    public bool Radiance { get; private set; }
 
-    public HashSet<int> effectRows = new();
+    private HashSet<int> effectRows = new();
+
+    public GameObject Owner { get; private set; }
 
     /// <summary>
     /// 是否可被南瓜壳吸收
     /// </summary>
-    public bool blockable;
+    public bool Blockable { get; private set; }
 
-    private float boomRadius;
     /// <summary>
-    /// 伤害范围（请在最后修改这个值）
+    /// 伤害范围
     /// </summary>
-    public float BoomRadius
+    public float BoomRadius { get; private set; }
+
+    private readonly List<BaseCharacter> effectCharacter = new();
+
+    public void InitializedBoom(float boomRadius, GameObject owner, LayerMask enemyLayer, HashSet<int> effectRows, int damage = 1800, bool isCharred = true, bool isJalapeno = false, bool radiance = false, bool blockable = false)
     {
-        get => boomRadius;
-        set
+        this.BoomRadius = boomRadius;
+        this.Owner = owner;
+        this.EnemyLayer = enemyLayer;
+        this.effectRows = effectRows;
+        this.Damage = damage;
+        this.IsCharred = isCharred;
+        this.IsJalapeno = isJalapeno;
+        this.Radiance = radiance;
+        this.Blockable = blockable;
+
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, boomRadius, enemyLayer);
+        foreach (Collider2D collider in colliders)
         {
-            boomRadius = value;
-            Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, boomRadius, enemyLayer);
-            foreach (Collider2D collider in colliders)
+            if (collider.TryGetComponent<BaseZombie>(out var zombie))
             {
-                if (collider.TryGetComponent<BaseZombie>(out var zombie))
-                {
-                    if (!InExplosionRange(zombie))
-                        continue;
+                if (!InExplosionRange(zombie))
+                    continue;
 
-                    if (collider.TryGetComponent(out ZamboniZombie zamboni))
-                    {
-                        zamboni.BeDestroyByJalapeno = isJalapeno;
-                    }
-                    zombie.charred = isCharred;
-                    if (zombie.spawner != null)
-                        zombie.spawner.currentWaveHP -= damage;
-                    if (radiance)
-                        Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
-                    zombie.TakeDamage(gameObject, damage, transform.position, isCharred);
+                if (zombie.charredPlants.Contains(owner))
+                    continue;
+
+                if (collider.TryGetComponent(out ZamboniZombie zamboni))
+                {
+                    zamboni.BeDestroyByJalapeno = isJalapeno;
                 }
-                else if (collider.TryGetComponent<BasePlant>(out var plant))
-                {
-                    if (plant == null)
-                        return;
-                    if (isCharred)
-                        plant.InstantDead();
-                    else
-                        plant.TakeDamage(gameObject, damage, transform.position, isCharred, !blockable);
+                if (zombie.epicUnit)
+                    IsCharred = false;
+                else
+                    this.IsCharred = isCharred;
+                zombie.charred = IsCharred;
+                if (zombie.spawner != null)
+                    zombie.spawner.currentWaveHP -= damage;
+                if (radiance)
+                    Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
+                zombie.TakeDamage(gameObject, damage, transform.position, IsCharred);
+                zombie.charredPlants.Add(owner);
+                effectCharacter.Add(zombie);
+            }
+            else if (collider.TryGetComponent<BasePlant>(out var plant))
+            {
+                if (plant == null)
+                    continue;
+                if (plant.charredPlants.Contains(owner))
+                    continue;
+                if (isCharred)
+                    plant.InstantDead();
+                else
+                    plant.TakeDamage(gameObject, damage, transform.position, isCharred, !blockable);
+                plant.charredPlants.Add(owner);
+                effectCharacter.Add(plant);
 
-                    if (radiance)
-                        Util.SpawnSun(ObjectManager.Instance.sun, plant.transform.position, 5);
+                if (radiance)
+                    Util.SpawnSun(ObjectManager.Instance.sun, plant.transform.position, 5);
+            }
+        }
+        Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, boomRadius, Util.LADDER_LAYER);
+        foreach (Collider2D col in ladders)
+        {
+            if (col == null || col.gameObject == null)
+                continue;
+
+            if (!col.TryGetComponent<Ladder>(out var ladder))
+                continue;
+
+            if (ladder.active && ladder.affectedGround != null)
+            {
+                ladder.RemoveLadder();
+            }
+            else
+            {
+                if (!ladder.active)
+                {
+                    Destroy(col.gameObject);
                 }
             }
-            StartCoroutine(ReturnToPool());
         }
+        StartCoroutine(ReturnToPool());
     }
 
     IEnumerator ReturnToPool()
     {
         yield return null;
+        foreach (var character in effectCharacter)
+        {
+            character.charredPlants.Remove(Owner);
+        }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

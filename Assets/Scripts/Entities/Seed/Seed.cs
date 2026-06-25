@@ -76,6 +76,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     [SerializeField] protected GameObject description;
     public string titleText;
 
+    public BeforePlace currentPlantTip;
+
     protected virtual void OnEnable()
     {
         description = GameObject.Find("SeedDescription");
@@ -161,8 +163,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             }
 
             isSelected = true;
-            baseSkill.seed = this;
-            baseSkill.cost = cost;
+            baseSkill.Initialized(this, cost);
             isSpawning = true;
         }
         else if (seedChooseName != "" && seedChooseName.Trim() != "")
@@ -190,6 +191,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             beforePlace.originRank = originRank;
             beforePlace.xRange = xRange;
             beforePlace.yRange = yRange;
+            currentPlantTip = beforePlace;
 
             AudioManager.Instance.sfxPool.PlaySFX("seedlift");
             isSpawning = true;
@@ -203,6 +205,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         isSelected = false;
         isSpawning = false;
+        currentPlantTip = null;
         LevelManager.Instance.selectedSeed = false;
     }
 

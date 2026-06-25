@@ -114,7 +114,14 @@ public class BeforePlace : MonoBehaviour, IReturnable
         else if (plantType.HasFlag(PlantType.Stackable))
             placementCondition = pos => GridManager.Instance.CheckStackableGridPlaceable(pos, basePlant.GetType());
         else if (plantType.HasFlag(PlantType.BaseRequired))
-            placementCondition = pos => GridManager.Instance.CheckIsTargetBase(pos, Util.GetBasePlantType(requireBaseType));
+        {
+            // 玉米加农炮特殊处理
+            if (basePlant is CobCannon)
+                placementCondition = pos => GridManager.Instance.CheckIsTargetBase(pos, Util.GetBasePlantType(requireBaseType))
+                && GridManager.Instance.CheckIsTargetBase(pos + new Vector3Int(1, 0), Util.GetBasePlantType(requireBaseType));
+            else
+                placementCondition = pos => GridManager.Instance.CheckIsTargetBase(pos, Util.GetBasePlantType(requireBaseType));
+        }
         else if (plantType.HasFlag(PlantType.Pot))
             placementCondition = pos => !(GridManager.Instance.CheckGrid(cellPosition) == 1)
             && GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) == null
@@ -295,6 +302,8 @@ public class BeforePlace : MonoBehaviour, IReturnable
         basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 4;
         basePlant.UpdateSortingLayer();
         basePlant.OriginRank = originRank;
+        if (basePlant.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
+            basePlant.OriginRank = 3;
         UpdateGridAfterPlace(basePlant);
 
         SetPlantFinalPosition(plantObj);
@@ -336,6 +345,17 @@ public class BeforePlace : MonoBehaviour, IReturnable
                 GameEvents.OnReturnToPool(basePlant.name, basePlant.gameObject);
             }
             LevelManager.Instance.AddOnlyOneUnit(this.basePlant.GetType());
+
+            // 对玉米加农炮的特殊处理
+            if (plant is CobCannon)
+            {
+                Vector3Int cellFrontPosition = cellPosition;
+                cellFrontPosition.x += 1;
+                basePlant = GridManager.Instance.GetCellAnyPlant(cellFrontPosition);
+                GridManager.Instance.RemoveBasePlantGrid(cellFrontPosition, basePlant.GetType());
+                GridManager.Instance.UpdatePlantGrid(cellFrontPosition, false, null);
+                GameEvents.OnReturnToPool(basePlant.name, basePlant.gameObject);
+            }
         }
         if (plantType.HasFlag(PlantType.LilyPad))
         {
@@ -357,6 +377,14 @@ public class BeforePlace : MonoBehaviour, IReturnable
             else
             {
                 GridManager.Instance.UpdatePlantGrid(cellPosition, true, plant.GetComponent<BasePlant>());
+
+                // 对玉米加农炮的特殊处理
+                if (plant is CobCannon)
+                {
+                    Vector3Int cellFrontPosition = cellPosition;
+                    cellFrontPosition.x += 1;
+                    GridManager.Instance.UpdatePlantGrid(cellFrontPosition, true, plant.GetComponent<BasePlant>());
+                }
             }
         }
         if (plantType.HasFlag(PlantType.IsBase))
@@ -472,7 +500,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
             plant.transform.position = placePos;
     }
 
-    private void Cancel()
+    public void Cancel()
     {
         if (!enabled)
             return;

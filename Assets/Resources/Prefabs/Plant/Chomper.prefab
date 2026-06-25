@@ -588,11 +588,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7872152219413071590}
-  - component: {fileID: 613926726546084647}
-  - component: {fileID: 6304762432122924350}
-  - component: {fileID: 1711699187630069195}
   - component: {fileID: 8899461239897842397}
   - component: {fileID: 3661555026256757397}
+  - component: {fileID: 1711699187630069195}
+  - component: {fileID: 613926726546084647}
+  - component: {fileID: 6304762432122924350}
   - component: {fileID: 6199943804234484290}
   m_Layer: 9
   m_Name: Chomper
@@ -645,6 +645,125 @@ Transform:
   - {fileID: 5984988946897286907}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &8899461239897842397
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2829607557189492463}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a2aed3c5bdd5a08458051a315ccccd44, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3661555026256757397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2829607557189492463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8692b27b7f9b10e4db3ca4f840a00057, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  originSize: 0.64
+  masterSpeed: 1
+  currentSpeed: 0
+  spawnOffset: {x: 0, y: 0.125, z: 0}
+  baseMaxHealth: 300
+  maxHealth: 0
+  health: 0
+  isDead: 0
+  epicUnit: 0
+  ignoreNextDamage: 0
+  defence: 1
+  damageMagnification: 1
+  brightness: 1
+  spriteList: []
+  controllable: 1
+  slowable: 1
+  slowed: 0
+  frozenable: 1
+  iceTrap: {fileID: 0}
+  iceTrapPosition: {fileID: 0}
+  frozen: 0
+  poisoningRemain: 0
+  radiation: 0
+  poisoning: 0
+  bewitched: 0
+  fearDuration: 12
+  fear: 0
+  fragile: 0
+  radiance: 0
+  butter: {fileID: 0}
+  butteringable: 1
+  flashBrightness: 3
+  flashSpeed: 2
+  currentColor: {r: 0, g: 0, b: 0, a: 0}
+  cost: 150
+  upgradeCount: 0
+  elite: 0
+  isInvincible: 0
+  getArmor: 0
+  getFirepower: 0
+  getSpeed: 0
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  row: 0
+  pause: 0
+  inPool: 0
+  isGrab: 0
+  flyable: 0
+  diving: 0
+  projectileAttackable: 1
+  bungi: 0
+  giant: 0
+  tallWall: 0
+  charredPlants: []
+  ironArmor: []
+  launchHeight: 9
+  launchDuration: 1
+  seedData: {fileID: 11400000, guid: f1463767030d4a4468a0fb87e3b45c15, type: 2}
+  cellPosition: {x: 999, y: 999, z: 0}
+  currentState: 0
+  floatObj: {fileID: 0}
+  baseGroundPlant: {fileID: 0}
+  plantType: 0
+  movable: 0
+  bePlaceLadder: 0
+  eatingRemain: 0
+  target: {fileID: 0}
+--- !u!114 &1711699187630069195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2829607557189492463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4197fdefd849ee144a8f3ea41f7b6ccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  experiment: 0
+  character: {fileID: 0}
+  veteranSprite: {fileID: -1352046665, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
+  eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
+  veterancyUpBrightnessI: 1.5
+  veterancyUpBrightnessII: 4
 --- !u!61 &613926726546084647
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -717,124 +836,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &1711699187630069195
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2829607557189492463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4197fdefd849ee144a8f3ea41f7b6ccd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  experiment: 0
-  character: {fileID: 0}
-  veteranSprite: {fileID: -1352046665, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
-  eliteSprite: {fileID: 391709527, guid: 58507665cccca8b46a8a21aa80ff22b5, type: 3}
-  veterancyUpBrightnessI: 1.5
-  veterancyUpBrightnessII: 4
-  rank: 0
---- !u!95 &8899461239897842397
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2829607557189492463}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a2aed3c5bdd5a08458051a315ccccd44, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &3661555026256757397
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2829607557189492463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8692b27b7f9b10e4db3ca4f840a00057, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  originSize: 0.64
-  masterSpeed: 1
-  currentSpeed: 0
-  spawnOffset: {x: 0, y: 0.125, z: 0}
-  baseMaxHealth: 300
-  maxHealth: 0
-  health: 0
-  isDead: 0
-  ignoreNextDamage: 0
-  defence: 1
-  damageMagnification: 1
-  brightness: 1
-  spriteList: []
-  controllable: 1
-  slowable: 1
-  slowed: 0
-  frozenable: 1
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 0}
-  frozen: 0
-  poisoningRemain: 0
-  radiation: 0
-  poisoning: 0
-  bewitched: 0
-  fearDuration: 12
-  fear: 0
-  fragile: 0
-  radiance: 0
-  butter: {fileID: 0}
-  butteringable: 1
-  flashBrightness: 3
-  flashSpeed: 2
-  currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 150
-  upgradeCount: 0
-  elite: 0
-  experienceGainRate: 1
-  isInvincible: 0
-  getArmor: 0
-  getFirepower: 0
-  getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  row: 0
-  pause: 0
-  inPool: 0
-  isGrab: 0
-  flyable: 0
-  diving: 0
-  projectileAttackable: 1
-  ironArmor: []
-  cellPosition: {x: 999, y: 999, z: 0}
-  currentState: 0
-  floatObj: {fileID: 0}
-  baseGroundPlant: {fileID: 0}
-  plantType: 0
-  movable: 0
-  eatingRemain: 0
-  target: {fileID: 0}
 --- !u!210 &6199943804234484290
 SortingGroup:
   m_ObjectHideFlags: 0

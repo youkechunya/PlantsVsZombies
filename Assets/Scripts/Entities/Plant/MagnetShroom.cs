@@ -335,6 +335,8 @@ public class MagnetShroom : BasePlant
 
         for (int i = 0; i < absortCount; i++)
         {
+            if (detectedLadder.Count == 0)
+                break;
             Ladder minDistanceLadder = detectedLadder[0];
             float minDistance = Vector2.Distance(transform.position, minDistanceLadder.transform.position);
 

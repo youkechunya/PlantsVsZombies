@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ImpZombie : BaseZombie
@@ -11,14 +9,18 @@ public class ImpZombie : BaseZombie
         animator.SetBool("Moving", false);
     }
 
+    protected override void Initialized()
+    {
+        base.Initialized();
+        animator.SetBool("Moving", true);
+    }
+
     protected override void DeadEvent()
     {
         base.DeadEvent();
         if (gargantuar != null && gargantuar.gameObject.activeInHierarchy)
             gargantuar.Frenzied();
     }
-
-    public void Moving() => animator.SetBool("Moving", true);
 
     public void Laugh()
     {

@@ -26,7 +26,7 @@ public class Pult : BasePlant
 
     [SerializeField] protected AudioClip[] shootSound;
 
-    private GameObject targetObj;
+    protected GameObject targetObj;
 
     protected override void OnEnable()
     {

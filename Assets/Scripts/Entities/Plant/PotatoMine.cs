@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PotatoMine : BasePlant
@@ -215,6 +216,9 @@ public class PotatoMine : BasePlant
         if (zombie.flyable)
             return;
 
+        if (zombie.row != row)
+            return;
+
         hasExploded = true;
         GameObject boomParticle = ParticlePool.Instance.GetFromPool("PotatoMineParticle");
         boomParticle.transform.position = transform.position;
@@ -223,15 +227,12 @@ public class PotatoMine : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.radiance = radiation;
-        boomConfig.isCharred = false;
-        boomConfig.isJalapeno = false;
-        boomConfig.damage = 1800;
+        HashSet<int> effectRows;
         if (upgradeCount == 0)
-            boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { row };
+            effectRows = new HashSet<int> { row };
         else
-            boomConfig.effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
-        boomConfig.BoomRadius = explodeRange;
+            effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
+        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, isCharred: false, radiance: Radiance);
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
         GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
 

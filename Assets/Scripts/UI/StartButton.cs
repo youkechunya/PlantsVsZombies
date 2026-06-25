@@ -64,8 +64,9 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         // 移动相机
         CameraEvents.OnReturnToOriginPosition?.Invoke();
         yield return new WaitForSeconds(1.5f);
-        // 生成小推车
-        SpawnCleaner();
+        if (levelConfig.hasLawnMover)
+            // 生成小推车
+            SpawnCleaner();
 
         yield return new WaitForSeconds(0.5f);
         startText.SetActive(true);

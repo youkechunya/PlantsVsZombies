@@ -187,7 +187,15 @@ public class WheelBarrow : Prop
             && !GridManager.Instance.ExistPlant(pos);
         }
         else
-            placementCondition = pos => GridManager.Instance.CheckGridPlaceable(pos);
+        {
+            if (currentPlant is CobCannon)
+                placementCondition = pos => GridManager.Instance.CheckGridPlaceable(pos)
+                && GridManager.Instance.CheckGridPlaceable(pos + new Vector3Int(1, 0));
+            else if (currentPlant.plantType.HasFlag(PlantType.CoffeeBean))
+                placementCondition = pos => true;
+            else
+                placementCondition = pos => GridManager.Instance.CheckGridPlaceable(pos);
+        }
     }
 
     /// <summary>
@@ -215,6 +223,18 @@ public class WheelBarrow : Prop
             return false;
         }
 
+        // 被搭梯子的不可移动
+        if (currentFocusPlant.bePlaceLadder)
+        {
+            return false;
+        }
+
+        // 受力场护盾保护的不可移动
+        if (currentFocusPlant.ForceProtecting)
+        {
+            return false;
+        }    
+
         return true;
     }
 
@@ -241,6 +261,10 @@ public class WheelBarrow : Prop
         else
         {
             GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition, false, null);
+            if (currentPlant is CobCannon)
+            {
+                GridManager.Instance.UpdatePlantGrid(currentPlant.cellPosition + new Vector3Int(1, 0), false, null);
+            }
         }
 
         if (currentPlant.plantType.HasFlag(PlantType.IsBase))
@@ -380,9 +404,14 @@ public class WheelBarrow : Prop
             if (currentPlant.plantType.HasFlag(PlantType.Pot))
                 GridManager.Instance.AddGroundPlantGrid(cellPosition, (BaseGroundPlant)currentPlant);
             else
-                GridManager.Instance.UpdatePlantGrid(cellPosition, true, currentPlant);
+            {
+                if (!currentPlant.plantType.HasFlag(PlantType.CoffeeBean))
+                    GridManager.Instance.UpdatePlantGrid(cellPosition, true, currentPlant);
+                if (currentPlant is CobCannon)
+                    GridManager.Instance.UpdatePlantGrid(cellPosition + new Vector3Int(1, 0), true, currentPlant);
+            }
         }
-        // 处理基础植物
+        // 处理基底植物
         if (currentPlant.plantType.HasFlag(PlantType.IsBase))
         {
             GridManager.Instance.AddBasePlantGrid(cellPosition, currentPlant.GetType(), currentPlant.gameObject);

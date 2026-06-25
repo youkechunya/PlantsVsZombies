@@ -86,23 +86,33 @@ public class Chomper : BasePlant
     /// </summary>
     public void Attack()
     {
-        if (target == null || target.GetComponent<BaseCharacter>().IsDead)
+        if (target == null || (target.TryGetComponent(out BaseCharacter character) && character.IsDead) )
         {
             ChangeState(PlantState.Idle);
             return;
         }
 
         AudioManager.Instance.sfxPool.PlaySFX("bigchomp");
-        eatingRemain = eatingDuration;
-        if (Elite)
+        if (character.giant)
         {
-            float random = Random.Range(0.0f, 100.0f);
-            if (random <= 20.0f)
-                eatingRemain = 1f;
+            character.TakeDamage(gameObject, 20, transform.position, false, false);
+            animator.SetBool("Chomping", false);
+            ChangeState(PlantState.Idle);
         }
-        chomping = true;
-        target.GetComponent<BaseZombie>().InstantDead();
-        animator.SetBool("Swallow", false);
+        else
+        {
+            eatingRemain = eatingDuration;
+            if (Elite)
+            {
+                float random = Random.Range(0.0f, 100.0f);
+                if (random <= 20.0f)
+                    eatingRemain = 1f;
+            }
+            chomping = true;
+            target.GetComponent<BaseZombie>().InstantDead();
+            animator.SetBool("Chomping", true);
+            animator.SetBool("Swallow", false);
+        }
     }
 
     /// <summary>

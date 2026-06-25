@@ -2,6 +2,7 @@ using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [DefaultExecutionOrder(-100)]
 public class GridManager : MonoBehaviour
@@ -139,6 +140,9 @@ public class GridManager : MonoBehaviour
     /// <param name="status"></param>
     public void UpdatePlantGrid(Vector3Int position, bool hasPlant, BasePlant plant)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         int x = position.x + 6;
         int y = position.y + 3;
 
@@ -153,6 +157,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool ExistPlant(Vector3Int position)
     {
+        if (!CheckLegalGrid(position))
+            return true;
+
         return plantGridInfo[position.x + 6, position.y + 3];
     }
 
@@ -179,6 +186,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public BasePlant GetCellNormalPlant(Vector3Int position)
     {
+        if (!CheckLegalGrid(position))
+            return null;
+
         return plantObjGridInfo[position.x + 6, position.y + 3];
     }
     #endregion
@@ -195,6 +205,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool CheckGridCanPlaceCrate(Vector3Int cellPosition)
     {
+        if (!CheckLegalGrid(cellPosition))
+            return false;
+
         return !ExistPlant(cellPosition)
             && !ExistCrate(cellPosition)
             && GetBaseGroundPlant(cellPosition, typeof(LilyPad)) == null
@@ -208,6 +221,9 @@ public class GridManager : MonoBehaviour
     /// <param name="status"></param>
     public void UpdateCrateGrid(Vector3Int position, int status)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         int x = position.x + 6;
         int y = position.y + 3;
 
@@ -221,6 +237,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool ExistCrate(Vector3Int position)
     {
+        if (!CheckLegalGrid(position))
+            return true;
+
         return crateGridInfo[position.x + 6, position.y + 3];
     }
 
@@ -241,7 +260,7 @@ public class GridManager : MonoBehaviour
                     return true;
             }
         }
-        return false;
+        return true;
     }
     #endregion
 
@@ -258,6 +277,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public int CheckGrid(Vector3Int cellPosition)
     {
+        if (!CheckLegalGrid(cellPosition))
+            return -1;
+
         return groundGridInfo[cellPosition.x + 6, cellPosition.y + 3];
     }
 
@@ -268,6 +290,9 @@ public class GridManager : MonoBehaviour
     /// <param name="status"></param>
     public void UpdateGroundGrid(Vector3Int position, int status)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         int x = position.x + 6;
         int y = position.y + 3;
 
@@ -324,6 +349,9 @@ public class GridManager : MonoBehaviour
     /// <param name="status"></param>
     public void UpdateTombstoneGrid(Vector3Int position, GameObject obj)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         int x = position.x + 6;
         int y = position.y + 3;
 
@@ -337,6 +365,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool ExistTombstone(Vector3Int position)
     {
+        if (!CheckLegalGrid(position))
+            return true;
+
         return tombstoneGridInfo[position.x + 6, position.y + 3] != null && !ExistPlant(position);
     }
 
@@ -347,6 +378,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public GameObject GetGridStone(Vector3Int cellPosition)
     {
+        if (!CheckLegalGrid(cellPosition))
+            return null;
+
         return tombstoneGridInfo[cellPosition.x + 6, cellPosition.y + 3];
     }
     #endregion
@@ -363,6 +397,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool CheckFloatExist(Vector3Int position)
     {
+        if (!CheckLegalGrid(position))
+            return true;
+
         return floatGridInfo[position.x + 6, position.y + 3] != null;
     }
 
@@ -373,6 +410,9 @@ public class GridManager : MonoBehaviour
     /// <param name="floatObj"></param>
     public void UpdateFloatGrid(Vector3Int position, GameObject floatObj)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         if (floatGridInfo == null) return;
 
         int x = position.x + 6;
@@ -388,6 +428,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public GameObject GetFloatObj(Vector3Int position)
     {
+        if (!CheckLegalGrid(position))
+            return null;
+
         return floatGridInfo[position.x + 6, position.y + 3];
     }
     #endregion
@@ -400,6 +443,9 @@ public class GridManager : MonoBehaviour
 
     public void AddGroundPlantGrid(Vector3Int position, BaseGroundPlant baseGroundPlant)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         if (baseGroundPlantGridInfo == null) return;
 
         int x = position.x + 6;
@@ -410,6 +456,9 @@ public class GridManager : MonoBehaviour
 
     public void RemoveBaseGroundPlantGrid(Vector3Int position, Type groundPlantType)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         if (baseGroundPlantGridInfo == null) return;
 
         int x = position.x + 6;
@@ -420,6 +469,9 @@ public class GridManager : MonoBehaviour
 
     public BaseGroundPlant GetBaseGroundPlant(Vector3Int position, Type groundPlantType)
     {
+        if (!CheckLegalGrid(position))
+            return null;
+
         var dict = baseGroundPlantGridInfo[position.x + 6, position.y + 3];
         if (dict.TryGetValue(groundPlantType, out var value))
         {
@@ -466,7 +518,14 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool ExistIce(Vector3Int position)
     {
-        return iceGridInfo[position.x + 6, position.y + 3];
+        try
+        {
+            return iceGridInfo[position.x + 6, position.y + 3];
+        }
+        catch (IndexOutOfRangeException)
+        {
+            return true;
+        }
     }
     #endregion
 
@@ -477,7 +536,8 @@ public class GridManager : MonoBehaviour
     private Dictionary<Type, BasePlant>[,] stackableGridInfo;
     public bool CheckStackableGridPlaceable(Vector3Int cellPosition, Type plant)
     {
-        if (!CheckLegalGrid(cellPosition)) return false;
+        if (!CheckLegalGrid(cellPosition))
+            return false;
 
         // 如果在陆地上
         if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 0)
@@ -505,6 +565,9 @@ public class GridManager : MonoBehaviour
     /// <param name="plant"></param>
     public bool ExistStackablePlant(Vector3Int position, Type plant)
     {
+        if (!CheckLegalGrid(position))
+            return true;
+
         return stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plant);
     }
 
@@ -515,6 +578,9 @@ public class GridManager : MonoBehaviour
     /// <param name="plantType"></param>
     public void AddStackableGrid(Vector3Int position, Type plantType, BasePlant plantObj)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         if (stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plantType))
             return;
         stackableGridInfo[position.x + 6, position.y + 3].Add(plantType, plantObj);
@@ -527,6 +593,9 @@ public class GridManager : MonoBehaviour
     /// <param name="plant"></param>
     public void RemoveStackableGrid(Vector3Int position, Type plant)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         stackableGridInfo[position.x + 6, position.y + 3].Remove(plant);
     }
 
@@ -538,6 +607,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public BasePlant GetStackablePlant(Vector3Int position, Type plant)
     {
+        if (!CheckLegalGrid(position))
+            return null;
+
         var dict = stackableGridInfo[position.x + 6, position.y + 3];
         if (dict.TryGetValue(plant, out var value))
         {
@@ -572,6 +644,9 @@ public class GridManager : MonoBehaviour
     /// <param name="plant"></param>
     public void AddBasePlantGrid(Vector3Int position, Type plantType, GameObject plant)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         if (plantType == null || plant == null)
             return;
 
@@ -591,6 +666,9 @@ public class GridManager : MonoBehaviour
     /// <param name="position"></param>
     public void RemoveBasePlantGrid(Vector3Int position, Type plantType)
     {
+        if (!CheckLegalGrid(position))
+            return;
+
         if (plantType == null) return;
         if (!CheckLegalGrid(position)) return;
 
@@ -607,6 +685,8 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool CheckIsTargetBase(Vector3Int position, Type plantType)
     {
+        if (!CheckLegalGrid(position))
+            return false;
         return basePlantGridInfo[position.x + 6, position.y + 3].ContainsKey(plantType);
     }
 
@@ -649,12 +729,15 @@ public class GridManager : MonoBehaviour
     #endregion
 
     /// <summary>
-    /// 检查当前格子是否存在植物
+    /// 获取当前格子的植物
     /// </summary>
     /// <param name="cellPosition"></param>
     /// <returns></returns>
     public BasePlant GetCellAnyPlant(Vector3Int cellPosition)
     {
+        if (!CheckLegalGrid(cellPosition))
+            return null;
+
         BasePlant plant = GetCellNormalPlant(cellPosition);
         if (plant == null)
             plant = GetBaseGroundPlant(cellPosition, typeof(LilyPad));

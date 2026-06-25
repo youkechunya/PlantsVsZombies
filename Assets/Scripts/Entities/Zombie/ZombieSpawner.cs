@@ -99,7 +99,7 @@ public class ZombieSpawner : MonoBehaviour
                 case MapType.BackyardNight:
                     totalRow = 6;
                     yOffset = 0.85f;
-                    yStart = 1.5f;
+                    yStart = 1.3f;
                     break;
                 case MapType.Roof:
                     totalRow = 5;
@@ -178,11 +178,11 @@ public class ZombieSpawner : MonoBehaviour
     /// <summary>
     /// 每行的偏移量
     /// </summary>
-    private float yOffset;
+    public float yOffset;
     /// <summary>
     /// y 轴最上面
     /// </summary>
-    private float yStart;
+    public float yStart;
     [SerializeField] private Transform backgroundTransform;
 
     private void Start()
@@ -217,10 +217,8 @@ public class ZombieSpawner : MonoBehaviour
                     } while (randomRow == 2 || randomRow == 3);
                 }
             }
-            float randomOffset = Random.Range(-0.5f, 0.5f);
             float randomSpeed = Random.Range(0.7f, 1.1f);
-            Vector3 spawnPosition = new(6.2f + randomOffset, yStart - randomRow * yOffset);
-            SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeed, randomRow, spawnPosition);
+            SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeed, randomRow);
         }
     }
 
@@ -333,10 +331,8 @@ public class ZombieSpawner : MonoBehaviour
                             } while (randomRow == 2 || randomRow == 3);
                         }
                     }
-                    float randomOffset = Random.Range(-0.2f, 0.2f);
                     float randomSpeed = Random.Range(0.7f, 1.1f);
-                    Vector3 spawnPosition = new(6.2f + randomOffset, yStart - randomRow * yOffset);
-                    SpawnZombie(waveInfo[i].type.ToString(), randomSpeed, randomRow, spawnPosition);
+                    SpawnZombie(waveInfo[i].type.ToString(), randomSpeed, randomRow);
                 }
             }
             if (wave == LevelConfig.totalWave)
@@ -359,10 +355,8 @@ public class ZombieSpawner : MonoBehaviour
                         randomRow = Random.Range(0, totalRow);
                     } while (randomRow == 2 || randomRow == 3);
                 }
-                float randomOffset = Random.Range(-0.2f, 0.2f);
                 float randomSpeed = Random.Range(0.7f, 1.1f);
-                Vector3 spawnPosition = new(6.2f + randomOffset, yStart - randomRow * yOffset);
-                SpawnZombie("YetiZombie", randomSpeed, randomRow, spawnPosition);
+                SpawnZombie("YetiZombie", randomSpeed, randomRow);
             }
             StartCoroutine(OnWaveMoving());
         }
@@ -394,6 +388,15 @@ public class ZombieSpawner : MonoBehaviour
             }
             // 根据权重抽取僵尸
             var select = GetWeightedZombieData(option, wave);
+            if (select.type == ZombieType.ArmoredGargantuar)
+                Debug.Log(select.ToString());
+            if (select.type == ZombieType.BlackFootballZombie || select.type == ZombieType.ArmoredGargantuar)
+            {
+                if (ExistEpicZombie(select))
+                    continue;
+                else
+                    existEpicZombieList.Add(select);
+            }
             // 将抽取到的僵尸添加至结果
             AddOrIncrement(result, select.type);
             remainCap -= select.powerValue;
@@ -412,7 +415,7 @@ public class ZombieSpawner : MonoBehaviour
     {
         // 获取当前可选取僵尸的权重
         List<int> weights = available.Select(z => z.GetWeight(currentWave)).ToList();
-        // 获取权重合
+        // 获取权重和
         int sumWeight = weights.Sum();
         // 随机抽取一个数然后根据这个数落在哪个权重区来选取僵尸
         int random = Random.Range(0, sumWeight);
@@ -428,6 +431,17 @@ public class ZombieSpawner : MonoBehaviour
         }
         // 保底（一般不会执行到这）
         return available.Last();
+    }
+
+    private readonly HashSet<ZombieData> existEpicZombieList = new();
+    public bool ExistEpicZombie(ZombieData zombie)
+    {
+        return existEpicZombieList.Contains(zombie);
+    }
+    public void RemoveExistEpicZombie(ZombieData zombie)
+    {
+        existEpicZombieList.Remove(zombie);
+        Debug.Log("Remove" + zombie.ToString());
     }
 
     private void AddOrIncrement(List<SummonZombieInfo> list, ZombieType type)
@@ -535,6 +549,15 @@ public class ZombieSpawner : MonoBehaviour
                     case ZombieType.BalloonZombie:
                         waveHP += 270 + 20;
                         break;
+                    case ZombieType.CatapultZombie:
+                        waveHP += 500;
+                        break;
+                    case ZombieType.Gargantuar:
+                        waveHP += 3000;
+                        break;
+                    case ZombieType.LadderZombie:
+                        waveHP += 500;
+                        break;
                     default:
                         break;
                 }
@@ -576,7 +599,7 @@ public class ZombieSpawner : MonoBehaviour
     /// <param name="moveSpeed"></param>
     /// <param name="spawnRow"></param>
     /// <param name="spawnPosition"></param>
-    public void SpawnZombie(string zombieName, float moveSpeed, int spawnRow, Vector3 spawnPosition)
+    public void SpawnZombie(string zombieName, float moveSpeed, int spawnRow)
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
@@ -584,6 +607,8 @@ public class ZombieSpawner : MonoBehaviour
         zombie.UpdateSortingLayer();
         zombie.masterSpeed = moveSpeed * LevelConfig.zombieSpeedMagnification;
         newZombie.GetComponent<Animator>().speed = moveSpeed;
+        float randomOffset = Random.Range(-0.5f, 0.5f);
+        Vector3 spawnPosition = new(6.2f + randomOffset, yStart - spawnRow * yOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);

@@ -46,24 +46,44 @@ public class PolevaulterZombie : BaseZombie
                 targetEnemy = hit.collider.gameObject;
                 ChangeState(ZombieState.Attacking);
             }
-            else if (hit.collider.GetComponent<BasePlant>() is not TallNut)
-            {
-                animator.SetBool("Jump", true);
-                coll.enabled = false;
-                if (!jumpSound)
-                {
-                    jumpSound = true;
-                    AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
-                }
-            }
             else
             {
-                animator.SetBool("JumpBlock", true);
-                coll.enabled = false;
-                if (!jumpSound)
+                if (!hit.collider.TryGetComponent(out BaseCharacter character))
+                    return;
+                bool jumpable = true;
+                if (character is BasePlant plant)
                 {
-                    jumpSound = true;
-                    AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
+                    if (plant != null)
+                        jumpable = !GridManager.Instance.GetCellAnyPlant(plant.cellPosition).tallWall;
+                }
+                else if (character is BaseZombie zombie)
+                {
+                    if (zombie != null)
+                        jumpable = !zombie.tallWall;
+                }
+                else
+                {
+                    jumpable = false;
+                }
+                if (jumpable)
+                {
+                    animator.SetBool("Jump", true);
+                    coll.enabled = false;
+                    if (!jumpSound)
+                    {
+                        jumpSound = true;
+                        AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
+                    }
+                }
+                else
+                {
+                    animator.SetBool("JumpBlock", true);
+                    coll.enabled = false;
+                    if (!jumpSound)
+                    {
+                        jumpSound = true;
+                        AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
+                    }
                 }
             }
         }

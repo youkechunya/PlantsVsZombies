@@ -1,6 +1,10 @@
+using UnityEngine;
+
 public class FootballZombie : BaseZombie
 {
     private int firstAttack = 0;
+
+    [SerializeField] private ZombieData blackFootball;
 
     protected override void Initialized()
     {
@@ -24,7 +28,12 @@ public class FootballZombie : BaseZombie
             targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, 999999999, transform.position);
         }
         else
-            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position);
+        {
+            int actualDamage = damage;
+            if (spawner.ExistEpicZombie(blackFootball))
+                actualDamage = damage * 2;
+            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, actualDamage, transform.position);
+        }
 
         // 攻击后立即检查植物是否被摧毁
         if (!targetEnemy.activeInHierarchy)

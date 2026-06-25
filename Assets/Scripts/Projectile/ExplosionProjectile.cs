@@ -16,23 +16,19 @@ public class ExplosionProjectile : Cabbage
     {
         base.HitSpecialEffect();
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
-        boom.transform.position = transform.position;
+        boom.transform.position = transform.position + new Vector3(0.1f, -0.8f);
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.radiance = radiance;
-        boomConfig.enemyLayer = enemyLayer;
-        boomConfig.isCharred = false;
-        boomConfig.isJalapeno = false;
+        int damage;
         if (attenuation)
         {
-            Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position + new Vector3(0.1f, -0.8f), explosionRange);
+            Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position + new Vector3(0.1f, -0.8f), explosionRange, enemyLayer);
             int afterAttenuateDamage = 574 / (colls.Length > 0 ? colls.Length : 1);
             afterAttenuateDamage = Mathf.Clamp(afterAttenuateDamage, 1, 26);
-            boomConfig.damage = afterAttenuateDamage;
+            damage = afterAttenuateDamage;
         }
         else
-            boomConfig.damage = explosionDamage;
-        boomConfig.effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
-        boomConfig.BoomRadius = explosionRange;
+            damage = explosionDamage;
+        boomConfig.InitializedBoom(explosionRange, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: false, radiance: radiance);
         if (explosionSound != null)
             AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
     }

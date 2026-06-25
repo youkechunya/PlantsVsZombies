@@ -87,6 +87,7 @@ MonoBehaviour:
   maxHealth: 0
   health: 0
   isDead: 0
+  epicUnit: 0
   ignoreNextDamage: 0
   defence: 1
   damageMagnification: 1
@@ -115,17 +116,10 @@ MonoBehaviour:
   cost: 50
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -137,15 +131,20 @@ MonoBehaviour:
   diving: 0
   projectileAttackable: 1
   bungi: 0
+  giant: 0
+  tallWall: 0
+  charredPlants: []
   ironArmor: []
   launchHeight: 9
   launchDuration: 1
+  seedData: {fileID: 11400000, guid: 45ab0be3ff2517244b3c75bac809b9d4, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   movable: 0
+  bePlaceLadder: 0
   originAppearance: {fileID: 21300000, guid: 97496394096dc4840a29d38d534a93b8, type: 3}
   criticalAppearance1: {fileID: 21300000, guid: bcd771530d912d14a80b2478ac2ecba6, type: 3}
   criticalAppearance2: {fileID: 21300000, guid: e69df48d8b51b9e43932a804b359f3f8, type: 3}

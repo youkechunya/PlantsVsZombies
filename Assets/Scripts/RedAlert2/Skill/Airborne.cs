@@ -14,9 +14,8 @@ public class Airborne : BaseSkill
         seedRoot = LevelManager.Instance.seedRoot;
     }
 
-    protected override void OnEnable()
+    protected virtual void OnEnable()
     {
-        base.OnEnable();
         AudioManager.Instance.adjutant.PlaySound("selecttarget");
     }
 

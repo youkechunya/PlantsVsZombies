@@ -686,7 +686,6 @@ MonoBehaviour:
   cost: 100
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
@@ -702,9 +701,13 @@ MonoBehaviour:
   diving: 0
   projectileAttackable: 1
   bungi: 0
+  giant: 0
+  tallWall: 0
+  charredPlants: []
   ironArmor: []
   launchHeight: 9
   launchDuration: 1
+  seedData: {fileID: 11400000, guid: 32b798120e0314a47b6a7e9220b7ebbc, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
@@ -712,6 +715,7 @@ MonoBehaviour:
   plantType: 336
   movable: 0
   bePlaceLadder: 0
+  baseDamage: 20
 --- !u!114 &6459572509631443986
 MonoBehaviour:
   m_ObjectHideFlags: 0

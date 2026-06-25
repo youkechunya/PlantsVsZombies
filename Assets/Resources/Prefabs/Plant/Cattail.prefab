@@ -1891,17 +1891,10 @@ MonoBehaviour:
   cost: 400
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
   getSpeed: 0
-  plantLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  zombieLayer:
-    serializedVersion: 2
-    m_Bits: 256
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -1913,15 +1906,20 @@ MonoBehaviour:
   diving: 0
   projectileAttackable: 1
   bungi: 0
+  giant: 0
+  tallWall: 0
+  charredPlants: []
   ironArmor: []
   launchHeight: 9
   launchDuration: 1
+  seedData: {fileID: 11400000, guid: b097db535a0a98349976f7e023e13ba1, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 136
   movable: 0
+  bePlaceLadder: 0
   projectile:
   - {fileID: 6421076655213661521, guid: d9483910281388546a948e0967c56873, type: 3}
   - {fileID: 1438072483706209659, guid: 7087828795467584799e9aa222b9935f, type: 3}

@@ -7,7 +7,7 @@ public class Cabbage : BaseProjectile
     protected override void OnEnable()
     {
         base.OnEnable();
-        rotation = 0;
+        rotation = Random.Range(0.0f, 360.0f);
         transform.rotation = Quaternion.Euler(0, 0, rotation);
     }
 

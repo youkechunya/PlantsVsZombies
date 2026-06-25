@@ -20,6 +20,8 @@ public class AlmanacAnimation : MonoBehaviour
                 anim.SetTrigger("Idle");
             else
             {
+                if (Util.HasParameter(anim, "Idle"))
+                    anim.SetTrigger("Idle");
                 anim.SetBool("Moving", false);
             }
         }

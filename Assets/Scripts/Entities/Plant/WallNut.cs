@@ -186,10 +186,6 @@ public class WallNut : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.isCharred = false;
-        boomConfig.isJalapeno = false;
-        boomConfig.damage = 1800;
-        boomConfig.effectRows = new HashSet<int> { row };
-        boomConfig.BoomRadius = 0.3f;
+        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, isCharred: false, radiance: Radiance);
     }
 }

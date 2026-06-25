@@ -4,8 +4,8 @@ using UnityEngine.Rendering;
 
 public class BaseSkill : MonoBehaviour
 {
-    [HideInInspector] public Seed seed;
-    [HideInInspector] public int cost;
+    protected Seed seed;
+    protected int cost;
 
     private Game gameInput;
 
@@ -14,15 +14,11 @@ public class BaseSkill : MonoBehaviour
     protected Camera mainCamera;
 
     public LayerMask playerLayer;
+    public LayerMask enemyLayer;
 
     protected virtual void Awake()
     {
         mainCamera = Camera.main;
-    }
-
-    protected virtual void OnEnable()
-    {
-        Initialized();
     }
 
     protected virtual void Update()
@@ -49,7 +45,14 @@ public class BaseSkill : MonoBehaviour
         InputManager.gameInput.GamePlay.WheelBarrow.performed -= Cancel;
     }
 
-    void Initialized()
+    public virtual void Initialized(Seed seed,int cost)
+    {
+        this.seed = seed;
+        this.cost = cost;
+        Initialized();
+    }
+
+    protected virtual void Initialized()
     {
         place = false;
         // 创建新的 InputAction
@@ -60,7 +63,7 @@ public class BaseSkill : MonoBehaviour
         SubscribeEvents();
     }
 
-    public void Place(InputAction.CallbackContext ctx)
+    public virtual void Place(InputAction.CallbackContext ctx)
     {
         if (seed != null)
         {
@@ -68,6 +71,7 @@ public class BaseSkill : MonoBehaviour
             seed.isSpawning = false;
             // 使种子开始冷却
             seed.StartCooldown();
+            seed.FinishSelected();
         }
         place = true;
         // 取消订阅事件
@@ -76,7 +80,6 @@ public class BaseSkill : MonoBehaviour
         gameInput.GamePlay.Disable();
         LevelManager.Instance.selectedSeed = false;
         SkillAction();
-        seed.FinishSelected();
         SunManager.Instance.Sun -= cost;
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

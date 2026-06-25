@@ -185,15 +185,6 @@ public static class Util
                 plant.transform.SetParent(floatObj.transform);
                 GridManager.Instance.UpdateFloatGrid(cellPosition, floatObj);
             }
-            if (!basePlant.plantType.HasFlag(PlantType.LilyPad))
-            {
-                BaseGroundPlant pad = GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(LilyPad));
-                if (pad != null)
-                {
-                    pad.Plant = basePlant;
-                    basePlant.baseGroundPlant = pad;
-                }
-            }
         }
         else
         {
@@ -205,6 +196,17 @@ public static class Util
             dirt.transform.position = ground;
             // ≤•∑≈÷÷÷≤…˘“Ù
             AudioManager.Instance.sfxPool.PlaySFX("plant1");
+        }
+        if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot)))
+        {
+            BaseGroundPlant baseGroundPlant = GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot));
+            if (baseGroundPlant == null)
+                baseGroundPlant = GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(LilyPad));
+            if (baseGroundPlant != null)
+            {
+                baseGroundPlant.Plant = basePlant;
+                basePlant.baseGroundPlant = baseGroundPlant;
+            }
         }
         plant.transform.position = targetPosition;
 

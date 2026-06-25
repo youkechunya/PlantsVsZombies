@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class BaseCharacter : MonoBehaviour
 {
@@ -85,7 +86,7 @@ public class BaseCharacter : MonoBehaviour
     }
 
     [Header("史诗单位标记")]
-    [SerializeField] private bool epicUnit;
+    public bool epicUnit;
     protected float getInvulnerateDuration = 30f;
     protected float nextInvulnerateTime = 30f;
     [SerializeField] private bool ignoreNextDamage;
@@ -295,6 +296,7 @@ public class BaseCharacter : MonoBehaviour
 
         GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
         newIceTrap.transform.position = iceTrapPosition.position;
+        newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = GetComponent<SortingGroup>().sortingOrder;
         iceTrap = newIceTrap;
 
         yield return new WaitForSeconds(frozenDuration);
@@ -635,6 +637,32 @@ public class BaseCharacter : MonoBehaviour
     }
     #endregion
 
+    private Coroutine forceProtectingCoroutine;
+    public bool ForceProtecting { get; private set; }
+
+    public void ForceShield(float duration)
+    {
+        ForceProtecting = true;
+        if (forceProtectingCoroutine != null)
+            StopCoroutine(forceProtectingCoroutine);
+        forceProtectingCoroutine = StartCoroutine(ForceProtectingIEnumerator(duration));
+    }
+
+    private IEnumerator ForceProtectingIEnumerator(float duration)
+    {
+        float timer = 0;
+        float a;
+        while(timer < duration)
+        {
+            a = Mathf.Abs(Mathf.Cos(timer)) / 2 + 0.5f;
+            UpdateColor(new Color(0, a, 1, 1));
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        ForceProtecting = false;
+        UpdateBuffStatus();
+    }
+
     #region 视觉效果
     [Header("视觉效果")]
     [SerializeField] private float flashBrightness = 3f;
@@ -683,8 +711,6 @@ public class BaseCharacter : MonoBehaviour
             veterancySystem.OriginRank(originRank);
         }
     }
-    [SerializeField] protected float experienceGainRate = 1f;
-
     [SerializeField] private bool isInvincible = false;
     public bool IsInvincible
     {
@@ -735,6 +761,7 @@ public class BaseCharacter : MonoBehaviour
     {
         if (animator == null) return;
         if (pause) return;
+        if (ForceProtecting) return;
         if (frozen) return;
         if (buttering) return;
 
@@ -845,7 +872,23 @@ public class BaseCharacter : MonoBehaviour
     /// 是否可被叶子保护伞弹走
     /// </summary>
     public bool bungi;
+    /// <summary>
+    /// 是否为大型实体（无法被大嘴花秒杀）
+    /// </summary>
+    public bool giant;
+    /// <summary>
+    /// 是否为高墙类（无法被跳跃跳过）
+    /// </summary>
+    public bool tallWall;
+    /// <summary>
+    /// 常规基础单位（可被精英预备队影响）
+    /// </summary>
+    public bool regularUnit;
 
+    /// <summary>
+    /// 当前是否受到灰烬伤害（每个灰烬只结算一次）
+    /// </summary>
+    public List<GameObject> charredPlants = new();
 
     /// <summary>
     /// 铁质防具
@@ -933,6 +976,7 @@ public class BaseCharacter : MonoBehaviour
         bewitched = false;
         hotLayers = 0;
         Buttering = false;
+        ForceProtecting = false;
 
         flyable = false;
         projectileAttackable = true;
@@ -1029,6 +1073,9 @@ public class BaseCharacter : MonoBehaviour
         if (IsInvincible)
             return;
 
+        if (ForceProtecting)
+            return;
+
         if (IgnoreNextDamage)
         {
             IgnoreNextDamage = false;
@@ -1086,13 +1133,21 @@ public class BaseCharacter : MonoBehaviour
         {
             if (attacker.TryGetComponent<BasePlant>(out var plant))
             {
-                if (plant.baseGroundPlant != null && plant.baseGroundPlant is LilyPad)
+                if (plant.baseGroundPlant != null)
                 {
-                    plant.baseGroundPlant.veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 0.6f);
-                    return;
+                    if (plant.baseGroundPlant is LilyPad)
+                    {
+                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 0.6f);
+                        return;
+                    }
+                    else if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
+                    {
+                        veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 2f);
+                        return;
+                    }
                 }
             }
-            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * experienceGainRate);
+            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
         }
     }
 

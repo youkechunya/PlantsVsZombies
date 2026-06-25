@@ -4087,7 +4087,6 @@ MonoBehaviour:
   cost: 300
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
@@ -4103,6 +4102,10 @@ MonoBehaviour:
   diving: 0
   projectileAttackable: 1
   bungi: 0
+  giant: 1
+  tallWall: 0
+  regularUnit: 0
+  charredPlants: []
   ironArmor: []
   launchHeight: 9
   launchDuration: 1
@@ -4128,12 +4131,18 @@ MonoBehaviour:
   headDrop: {fileID: 0}
   rotate: 0
   needTurnRowAnimation: 0
+  zombieData: {fileID: 0}
   explosion: {fileID: 7176221975022981163, guid: f348648cc050a2949b1d8a0e5bccd659, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 8300000, guid: 0d9e7dc09b0c6654fa18c86e4a25da33, type: 3}
   explodeRange: 1
   explosionPosition: {fileID: 1858554918188535765}
   impPrefab: {fileID: 554667039267460841, guid: 7dc88b45ca19691409fab514f4e5cb7e, type: 3}
+  telephonepole: {fileID: 8339833557020096372}
+  telephonepoleSprite:
+  - {fileID: 21300000, guid: 7e14d37d711095a458a1b0f30a667e82, type: 3}
+  - {fileID: 21300000, guid: 1801fedc258208f418a59f0cd1e84f52, type: 3}
+  - {fileID: 21300000, guid: a7edd4e972c2999478d085caab8a8948, type: 3}
 --- !u!114 &9097952923051057437
 MonoBehaviour:
   m_ObjectHideFlags: 0
