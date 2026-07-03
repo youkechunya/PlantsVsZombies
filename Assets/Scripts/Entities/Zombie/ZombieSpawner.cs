@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 public class ZombieSpawner : MonoBehaviour
 {
@@ -185,6 +187,8 @@ public class ZombieSpawner : MonoBehaviour
     public float yStart;
     [SerializeField] private Transform backgroundTransform;
 
+    [SerializeField] private ZombieData boss;
+
     private void Start()
     {
         slider.gameObject.SetActive(false);
@@ -219,6 +223,19 @@ public class ZombieSpawner : MonoBehaviour
             }
             float randomSpeed = Random.Range(0.7f, 1.1f);
             SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeed, randomRow);
+        }
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            GameObject newZombie = ObjectPool.Instance.GetFromPool(boss.type.ToString());
+            BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
+            zombie.GetComponent<SortingGroup>().sortingOrder = 9999;
+            zombie.masterSpeed = 1f;
+            newZombie.GetComponent<Animator>().speed = 1f;
+            Vector3 spawnPosition = new(7,3.2f);
+            newZombie.transform.position = spawnPosition;
+            zombie.WaitingStart = false;
+            newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
+            OnSpawnNewZombie(newZombie);
         }
     }
 

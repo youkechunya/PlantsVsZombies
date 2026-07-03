@@ -190,6 +190,11 @@ public abstract class BaseZombie : BaseCharacter
     protected override void Update()
     {
         base.Update();
+        UpdateEvent();
+    }
+
+    protected virtual void UpdateEvent()
+    {
         if (WaitingStart || IsDead)
             return;
 

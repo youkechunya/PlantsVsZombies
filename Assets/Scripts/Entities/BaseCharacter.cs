@@ -927,8 +927,6 @@ public class BaseCharacter : MonoBehaviour
         }
         Health += eliteRecoverPerTime;
         currentRecoverTime = eliteRecoverDuration;
-
-       
     }
 
     protected void EpicGetInvulnerate()
