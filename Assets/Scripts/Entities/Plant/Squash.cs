@@ -46,9 +46,19 @@ public class Squash : BasePlant
         if (character.IsDead)
             return;
 
+        if (character.row == -1)
+        {
+            Jump(hit);
+        }
+
         if (row != character.row)
             return;
 
+        Jump(hit);
+    }
+
+    protected void Jump(RaycastHit2D hit)
+    {
         if (!attack)
         {
             movable = false;
@@ -75,6 +85,10 @@ public class Squash : BasePlant
             offset += 0.4f;
         else if (zombieType is PaperZombie)
             offset += 0.35f;
+        else if (zombieType is DiggerZombie)
+            offset += 0.92f;
+        else if (zombieType is BackupDancer)
+            offset += 0.63f;
         else if (zombieType is GargantuarZombie)
             offset += 0.5f;
 
@@ -124,7 +138,8 @@ public class Squash : BasePlant
         if (percent < resurrectPercent)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, cellPosition, LevelManager.Instance.levelConfig.mapType == MapType.Roof);
+            Util.DirectPlacement(plant, cellPosition,
+                LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
         }
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();

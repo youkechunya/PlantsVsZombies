@@ -12,16 +12,6 @@ public class SelectLevel : MonoBehaviour
 
     private void Awake()
     {
-        EventTrigger trigger = GetComponent<EventTrigger>();
-        EventTrigger.Entry entry = new()
-        {
-            eventID = EventTriggerType.Drag
-        };
-        entry.callback.AddListener((data) =>
-        {
-            GenerateLevelConfig();
-        });
-        trigger.triggers.Add(entry);
         transform.Find("Title").GetComponent<TMP_Text>().text = levelConfig.levelName;
     }
 
@@ -44,32 +34,7 @@ public class SelectLevel : MonoBehaviour
 
     public void SelectedGame()
     {
-        if (LevelEditor.Instance == null)
-        {
-            GlobalManager.Instance.currentLevel = levelConfig;
-            SceneManager.LoadSceneAsync(LoadingManager.GAME);
-        }
-        else
-        {
-            if (LevelEditor.Instance.ExistFile(levelConfig.levelID))
-            {
-                LevelConfig config = LevelEditor.Instance.GetLevelConfig(levelConfig.levelID);
-                GlobalManager.Instance.currentLevel = config;
-                SceneManager.LoadSceneAsync(LoadingManager.GAME);
-            }
-            else
-            {
-                GlobalManager.Instance.currentLevel = levelConfig;
-                SceneManager.LoadSceneAsync(LoadingManager.GAME);
-            }
-        }
-    }
-
-    public void GenerateLevelConfig()
-    {
-        if (LevelEditor.Instance == null)
-            return;
-
-        LevelEditor.Instance.GenerateConfigFromLevel(levelConfig);
+        GlobalManager.Instance.currentLevel = levelConfig;
+        SceneManager.LoadSceneAsync(LoadingManager.GAME);
     }
 }

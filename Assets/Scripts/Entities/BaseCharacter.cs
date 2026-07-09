@@ -77,7 +77,9 @@ public class BaseCharacter : MonoBehaviour
         {
             isDead = value;
 
-            frozen = false;
+            Frozen = false;
+            Slowed = false;
+            controllable = false;
 
             CancelFrozen();
 
@@ -108,6 +110,11 @@ public class BaseCharacter : MonoBehaviour
     /// 精英自回血量
     /// </summary>
     protected int eliteRecoverPerTime = 1;
+
+    /// <summary>
+    /// 本体位置
+    /// </summary>
+    public Transform mainPoint;
     #endregion
 
     /// <summary>
@@ -247,7 +254,10 @@ public class BaseCharacter : MonoBehaviour
             if (!frozen)
             {
                 if (frozenCoroutine != null)
+                {
                     StopCoroutine(frozenCoroutine);
+                    CancelFrozen();
+                }
                 frozenCoroutine = null;
                 TrySlowed(true);
                 UpdateBuffStatus();
@@ -260,13 +270,14 @@ public class BaseCharacter : MonoBehaviour
         if (IsDead)
             return;
 
+        if (!controllable)
+            return;
+
         if (!frozenable)
             return;
 
         if (!ignoreArmor)
             return;
-
-        if (frozen) return;
 
         Frozen = true;
 
@@ -280,6 +291,23 @@ public class BaseCharacter : MonoBehaviour
 
         if (!gameObject.activeInHierarchy)
             return;
+
+        if (frozen)
+        {
+            if (iceTrap != null)
+            {
+                GameEvents.OnReturnToPool(iceTrap.name, iceTrap);
+                iceTrap = null;
+            }
+            if (frozenCoroutine != null)
+            {
+                StopCoroutine(frozenCoroutine);
+                frozenCoroutine = null;
+            }
+            frozenCoroutine = StartCoroutine(FrozenIEnumerator(frozenDuration));
+            return;
+        }
+
         CancelFrozen();
         if (!(currentColor == slowedColor || currentColor == slowedAndPoisoningColor))
         {
@@ -294,10 +322,13 @@ public class BaseCharacter : MonoBehaviour
         currentSpeed = animator.speed;
         UpdateColor(slowedColor);
 
-        GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
-        newIceTrap.transform.position = iceTrapPosition.position;
-        newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = GetComponent<SortingGroup>().sortingOrder;
-        iceTrap = newIceTrap;
+        if (iceTrapPosition != null)
+        {
+            GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
+            newIceTrap.transform.position = iceTrapPosition.position;
+            newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = GetComponent<SortingGroup>().sortingOrder;
+            iceTrap = newIceTrap;
+        }
 
         yield return new WaitForSeconds(frozenDuration);
 
@@ -325,10 +356,19 @@ public class BaseCharacter : MonoBehaviour
             GameEvents.OnReturnToPool(iceTrap.name, iceTrap);
             iceTrap = null;
         }
+        UpdateBuffStatus();
+    }
+
+    public void CancelFrozenAndSlowed()
+    {
+        CancelFrozen();
+        frozen = false;
+        Slowed = false;
     }
     #endregion
 
     #region 中毒相关
+    [SerializeField] protected bool poisonable = true;
     /// <summary>
     /// 中毒协程
     /// </summary>
@@ -363,6 +403,9 @@ public class BaseCharacter : MonoBehaviour
     public void TryPoisoning(bool ignoreArmor = false)
     {
         if (!ignoreArmor)
+            return;
+
+        if (!poisonable)
             return;
 
         if (poisoning)
@@ -610,12 +653,15 @@ public class BaseCharacter : MonoBehaviour
         {
             if (IsDead && value)
                 return;
-            buttering = value;
+
             if (!butteringable)
                 return;
 
-            if (butter != null)
-                butter.SetActive(buttering);
+            if (butter == null)
+                return;
+
+            buttering = value;
+            butter.SetActive(buttering);
             if (buttering)
             {
                 animator.speed = 0;
@@ -652,7 +698,7 @@ public class BaseCharacter : MonoBehaviour
     {
         float timer = 0;
         float a;
-        while(timer < duration)
+        while (timer < duration)
         {
             a = Mathf.Abs(Mathf.Cos(timer)) / 2 + 0.5f;
             UpdateColor(new Color(0, a, 1, 1));

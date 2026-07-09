@@ -63,13 +63,17 @@ public class Boom : MonoBehaviour
                 if (zombie.epicUnit)
                     IsCharred = false;
                 else
-                    this.IsCharred = isCharred;
+                    IsCharred = isCharred;
                 zombie.charred = IsCharred;
+                if (IsJalapeno)
+                {
+                    zombie.CancelFrozenAndSlowed();
+                }
                 if (zombie.spawner != null)
                     zombie.spawner.currentWaveHP -= damage;
                 if (radiance)
                     Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
-                zombie.TakeDamage(gameObject, damage, transform.position, IsCharred);
+                zombie.TakeDamage(Owner, damage, transform.position, IsCharred);
                 zombie.charredPlants.Add(owner);
                 effectCharacter.Add(zombie);
             }
@@ -82,12 +86,19 @@ public class Boom : MonoBehaviour
                 if (isCharred)
                     plant.InstantDead();
                 else
-                    plant.TakeDamage(gameObject, damage, transform.position, isCharred, !blockable);
+                    plant.TakeDamage(Owner, damage, transform.position, isCharred, !blockable);
                 plant.charredPlants.Add(owner);
                 effectCharacter.Add(plant);
 
                 if (radiance)
                     Util.SpawnSun(ObjectManager.Instance.sun, plant.transform.position, 5);
+            }
+            else if (collider.TryGetComponent(out BossBall ball))
+            {
+                if (isJalapeno && !ball.isFireBall)
+                {
+                    ball.Eliminate();
+                }
             }
         }
         Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, boomRadius, Util.LADDER_LAYER);
@@ -126,6 +137,12 @@ public class Boom : MonoBehaviour
 
     protected bool InExplosionRange(BaseCharacter character)
     {
+        if (character.row == -1)
+            return true;
+
+        if (effectRows.Contains(10))
+            return true;
+
         return effectRows.Contains(character.row);
     }
 }

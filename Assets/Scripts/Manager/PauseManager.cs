@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -71,6 +72,8 @@ public class PauseManager : MonoBehaviour
 
     private bool initialized;
 
+    public TMP_Text timeDecelerationText;
+
     private void OnEnable()
     {
         GameEvents.OnGamePause += Pause;
@@ -126,11 +129,15 @@ public class PauseManager : MonoBehaviour
         {
             // 直接设置速度而不需要更新 UI
             Time.timeScale = newSpeed;
+            if (timeDecelerationText != null)
+                timeDecelerationText.color = Color.blue;
         }
         else
         {
             // 设置速度且更新 UI
             GameSpeed = newSpeed;
+            if (timeDecelerationText != null)
+                timeDecelerationText.color = Color.green;
             UpdateSpeedUI();
         }
     }

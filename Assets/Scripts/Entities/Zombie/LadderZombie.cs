@@ -27,10 +27,9 @@ public class LadderZombie : BaseZombie
 
     protected override void UpdateWalking()
     {
-        if (transform.position.x > 12f)
+        if (transform.position.x > 10f)
         {
-            DeadInWaveInfluence();
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            Dead(null);
         }
 
         // 检查前方是否有敌人

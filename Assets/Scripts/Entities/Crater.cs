@@ -33,11 +33,6 @@ public class Crater : MonoBehaviour
                     GridManager.Instance.UpdateFloatGrid(cellPosition, floatObj);
                 }
             }
-            Collider2D[] plant = Physics2D.OverlapCircleAll(transform.position, 0.1f, plantLayer);
-            foreach (var p in plant)
-            {
-                GameEvents.OnReturnToPool(p.name, p.gameObject);
-            }
         }
     }
     public Sprite fadingSprite;

@@ -73,18 +73,22 @@ public class ZombieSpawner : MonoBehaviour
         {
             levelConfig = value;
 
-            flagBar = slider.GetComponent<FlagBar>();
-            // 动态生成本关旗帜数
-            for (int i = 0; i < LevelConfig.flagWave; i++)
+            if (levelConfig.totalWave != 0)
             {
-                float flagPos = -63 + (63 + 72) / LevelConfig.flagWave * i;
-                GameObject f = Instantiate(flag);
-                f.transform.SetParent(slider.gameObject.transform);
-                f.transform.localScale = new Vector3(1, 1, 1);
-                f.GetComponent<RectTransform>().anchoredPosition = new Vector3(flagPos, 7, 0);
-                flagBar.flags.Add(f);
+                flagBar = slider.GetComponent<FlagBar>();
+                // 动态生成本关旗帜数
+                for (int i = 0; i < LevelConfig.flagWave; i++)
+                {
+                    float flagPos = -63 + (63 + 72) / LevelConfig.flagWave * i;
+                    GameObject f = Instantiate(flag);
+                    f.transform.SetParent(slider.gameObject.transform);
+                    f.transform.localScale = new Vector3(1, 1, 1);
+                    f.GetComponent<RectTransform>().anchoredPosition = new Vector3(flagPos, 7, 0);
+                    flagBar.flags.Add(f);
+                }
+                flagBar.flagPart.SetSiblingIndex(slider.transform.childCount - 1);
             }
-            flagBar.flagPart.SetSiblingIndex(slider.transform.childCount - 1);
+
             levelName.text = levelConfig.levelName;
             difficultName.text = DifficultManager.DifficultName;
             difficultName.color = DifficultManager.Color;
@@ -94,23 +98,21 @@ public class ZombieSpawner : MonoBehaviour
                 case MapType.FrontyardDay:
                 case MapType.FrontyardNight:
                     totalRow = 5;
-                    yOffset = 1f;
                     yStart = 1.4f;
                     break;
                 case MapType.BackyardDay:
                 case MapType.BackyardNight:
                     totalRow = 6;
-                    yOffset = 0.85f;
                     yStart = 1.3f;
                     break;
-                case MapType.Roof:
+                case MapType.RoofDay:
+                case MapType.RoofNight:
                     totalRow = 5;
-                    yOffset = 0.85f;
                     yStart = 1.3f;
                     break;
             }
 
-            float rowOffset = yStart;
+            float rowY = yStart;
             for (int i = 0; i < totalRow; i++)
             {
                 GameObject row = new()
@@ -118,20 +120,21 @@ public class ZombieSpawner : MonoBehaviour
                     layer = LayerMask.NameToLayer("Ground")
                 };
                 row.transform.SetParent(backgroundTransform);
-                row.transform.localPosition = Vector3.zero;
+                row.transform.localPosition = new Vector3(0, rowY);
                 row.AddComponent<GroundRow>().row = i;
                 EdgeCollider2D edge = row.AddComponent<EdgeCollider2D>();
                 edge.isTrigger = true;
                 Vector2[] collRange;
-                if (levelConfig.mapType == MapType.Roof)
-                    collRange = new Vector2[] { new(7, rowOffset), new(-0.3f, rowOffset), new(-7, rowOffset - 1.7f) };
+                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
+                    collRange = new Vector2[] { new(7, 0), new(-0.3f, 0), new(-7, -1.5f) };
                 else
-                    collRange = new Vector2[] { new(-9, rowOffset), new(9, rowOffset) };
+                    collRange = new Vector2[] { new(-9, 0), new(9, 0) };
                 edge.points = collRange;
-                rowOffset -= yOffset;
+                rowY -= LevelManager.Instance.rowOffset;
             }
 
             originRank = levelConfig.originZombieRank;
+
         }
     }
 
@@ -176,11 +179,7 @@ public class ZombieSpawner : MonoBehaviour
     /// <summary>
     /// 生成行数
     /// </summary>
-    private int totalRow;
-    /// <summary>
-    /// 每行的偏移量
-    /// </summary>
-    public float yOffset;
+    public int totalRow;
     /// <summary>
     /// y 轴最上面
     /// </summary>
@@ -224,23 +223,29 @@ public class ZombieSpawner : MonoBehaviour
             float randomSpeed = Random.Range(0.7f, 1.1f);
             SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeed, randomRow);
         }
-        if (Input.GetKeyDown(KeyCode.L))
+    }
+
+    public void SummonZombie()
+    {
+        StartCoroutine(Delay());
+    }
+
+    IEnumerator Delay()
+    {
+        if (level.levelConfig.bossList.Count != 0)
         {
             GameObject newZombie = ObjectPool.Instance.GetFromPool(boss.type.ToString());
             BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
             zombie.GetComponent<SortingGroup>().sortingOrder = 9999;
             zombie.masterSpeed = 1f;
             newZombie.GetComponent<Animator>().speed = 1f;
-            Vector3 spawnPosition = new(7,3.2f);
+            Vector3 spawnPosition = new(7, 3.61f);
             newZombie.transform.position = spawnPosition;
             zombie.WaitingStart = false;
             newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
             OnSpawnNewZombie(newZombie);
         }
-    }
-
-    public void SummonZombie()
-    {
+        yield return new WaitForSeconds(18f);
         slider.gameObject.SetActive(true);
         // 首波僵尸出现音效
         AudioManager.Instance.sfxPool.PlaySFX("awooga");
@@ -350,15 +355,6 @@ public class ZombieSpawner : MonoBehaviour
                     }
                     float randomSpeed = Random.Range(0.7f, 1.1f);
                     SpawnZombie(waveInfo[i].type.ToString(), randomSpeed, randomRow);
-                }
-            }
-            if (wave == LevelConfig.totalWave)
-            {
-                level.LastWaveSpawn = true;
-                if (level.levelConfig.bossList.Count != 0)
-                {
-                    GameObject boss = ObjectPool.Instance.GetFromPool(level.levelConfig.bossList[0].name.Replace("(Clone)", ""));
-                    boss.transform.position = new Vector2(4.43f, -0.46f);
                 }
             }
             float yetiSpawn = Random.Range(0.0f, 100.0f);
@@ -625,7 +621,7 @@ public class ZombieSpawner : MonoBehaviour
         zombie.masterSpeed = moveSpeed * LevelConfig.zombieSpeedMagnification;
         newZombie.GetComponent<Animator>().speed = moveSpeed;
         float randomOffset = Random.Range(-0.5f, 0.5f);
-        Vector3 spawnPosition = new(6.2f + randomOffset, yStart - spawnRow * yOffset);
+        Vector3 spawnPosition = new(6.2f + randomOffset, yStart - spawnRow * LevelManager.Instance.rowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
@@ -633,18 +629,18 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// 生成僵尸（在任意位置）
+    /// 在任意位置生成僵尸，只传 x 坐标即可
     /// </summary>
     /// <param name="zombieName"></param>
     /// <param name="spawnRow"></param>
-    /// <param name="x"></param>
-    public void SpawnZombie(string zombieName, int spawnRow, float x)
+    /// <param name="position"></param>
+    public void SpawnZombie(string zombieName, int spawnRow, Vector3 position)
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
         zombie.row = spawnRow;
         zombie.UpdateSortingLayer();
-        Vector3 spawnPosition = new(x, yStart - spawnRow * yOffset);
+        Vector3 spawnPosition = new(position.x, yStart - spawnRow * LevelManager.Instance.rowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);

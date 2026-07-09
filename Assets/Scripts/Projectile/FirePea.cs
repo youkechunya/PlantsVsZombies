@@ -27,6 +27,6 @@ public class FirePea : BaseProjectile
 
     protected virtual void SpecialCase(BaseCharacter beHitObject)
     {
-        beHitObject.Slowed = false;
+        beHitObject.CancelFrozenAndSlowed();
     }
 }

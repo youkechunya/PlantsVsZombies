@@ -22,7 +22,7 @@ public class LawnMover : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
             transform.position = new(transform.position.x, y);
@@ -34,7 +34,7 @@ public class LawnMover : MonoBehaviour
         if (!moving)
             return;
 
-        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
             transform.position = new(transform.position.x, y);

@@ -106,6 +106,9 @@ public class SaveSystem : MonoBehaviour
             // 二十五关补丁，如果通过二十五关直接解锁海蘑菇
             if (GlobalManager.Instance.advantureCompleted[24])
                 GlobalManager.Instance.unlockPlant[27] = true;
+            // 三十四关补丁，如果通过三十四关直接解锁卷心菜投手
+            if (GlobalManager.Instance.advantureCompleted[34])
+                GlobalManager.Instance.unlockPlant[36] = true;
         }
         if (saveData.encounteredZombie != null)
         {
@@ -114,6 +117,7 @@ public class SaveSystem : MonoBehaviour
             {
                 GlobalManager.Instance.encounteredZombie[i] = saveData.encounteredZombie[i];
             }
+            GlobalManager.Instance.encounteredZombie[1] = true;
         }
         // 加载冒险关卡解锁进度
         foreach (var completed in GlobalManager.Instance.advantureCompleted)

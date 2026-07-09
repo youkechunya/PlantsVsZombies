@@ -34,7 +34,10 @@ public class ThreePeater : PeaShooter
                 detectedYOffset = 0.8f;
                 edgeRowIndex = 5;
                 break;
-            case MapType.Roof:
+            case MapType.RoofDay:
+            case MapType.RoofNight:
+                detectedYOffset = 1f;
+                edgeRowIndex = 4;
                 break;
         }
     }

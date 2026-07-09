@@ -47,8 +47,10 @@ public class DiggerZombie : BaseZombie
 
     protected override void UpdateWalking()
     {
-        if (transform.position.x > 12f)
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        if (transform.position.x > 10f)
+        {
+            Dead(null);
+        }
 
         if (digging)
         {
@@ -86,6 +88,7 @@ public class DiggerZombie : BaseZombie
                 zombieConfig.rotate = rotate;
                 zombieConfig.WaitingStart = false;
                 zombieConfig.OriginRank = veterancySystem.Rank;
+                zombieConfig.spawner = spawner;
                 zombieConfig.row = row;
                 zombie.transform.position = spawnPoint;
                 if (rotate)
@@ -136,6 +139,17 @@ public class DiggerZombie : BaseZombie
             spawnIndex = 0;
             Spawnable = true;
         }
+    }
+
+    protected override void DeadEvent()
+    {
+        if (digging)
+        {
+            LastZombieDieEvent?.Invoke(gameObject);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        }
+        else
+            base.DeadEvent();
     }
 
     private void OnPickaxeLost()

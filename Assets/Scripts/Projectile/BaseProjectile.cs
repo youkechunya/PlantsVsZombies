@@ -132,6 +132,15 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             Hit(target);
         }
+        else
+        {
+            GroundRow row = CheckGroundBeHitInRange();
+            if (row != null)
+            {
+                HitSpecialEffect();
+                GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+            }
+        }
     }
 
     /// <summary>
@@ -171,6 +180,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             // 角色判定
             if (collider.TryGetComponent(out BaseCharacter character))
             {
+                if (character.row == -1)
+                {
+                    return character;
+                }
+
                 // 行数判定
                 if (character.row != row && row < 10)
                     continue;
@@ -184,6 +198,31 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                     continue;
 
                 return character;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// 检测地板
+    /// </summary>
+    protected virtual GroundRow CheckGroundBeHitInRange()
+    {
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, Util.GROUND_LAYER);
+
+        foreach (Collider2D collider in colliders)
+        {
+            if (collider == null) continue;
+
+            // 角色判定
+            if (collider.TryGetComponent(out GroundRow groundRow))
+            {
+                // 行数判定
+                if (groundRow.row != row)
+                    continue;
+
+                return groundRow;
             }
         }
 
@@ -253,6 +292,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     {
         if (beHitObject == null)
             return;
+
+        if (beHitObject.row == -1)
+        {
+            HitEvent(beHitObject);
+        }
 
         // 如果不能对空但判定者在空中就跳过
         if (!antiAir && beHitObject.flyable)

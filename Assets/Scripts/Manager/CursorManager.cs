@@ -47,17 +47,18 @@ public class CursorManager : MonoBehaviour
 
         bool foundButton = false;
 
-        foreach (var result in results)
-        {
-            // 跳过自己
-            if (result.gameObject == gameObject) continue;
+        results.RemoveAll(result => result.gameObject == gameObject);
 
-            // 检测是否是按钮
-            if (result.gameObject.CompareTag("Button") ||
-                result.gameObject.GetComponent<Button>() != null)
+        if (results.Count > 0)
+        {
+            // 获取最上层的UI元素（第一个结果）
+            var topmostResult = results[0];
+
+            // 检测最上层元素是否是按钮
+            if (topmostResult.gameObject.CompareTag("Button") ||
+                topmostResult.gameObject.GetComponent<Button>() != null)
             {
                 foundButton = true;
-                break;
             }
         }
 

@@ -237,6 +237,7 @@ public class AlmanacBoard : MonoBehaviour
                         newObj.transform.localPosition = new Vector3(16, -48, 0);
                         break;
                     case "éÏé­Çò½©Ê¬":
+                    case "ºÚéÏé­¾«Ó¢½©Ê¬":
                         newObj.transform.localPosition = new Vector3(5, -48, 0);
                         break;
                     case "°éÎè½©Ê¬":
@@ -267,6 +268,8 @@ public class AlmanacBoard : MonoBehaviour
                         newObj.transform.localPosition = new Vector3(21, 11, 0);
                         break;
                     case "Ù¤¸ÕÌØ¶û":
+                    case "ºìÑÛÙ¤¸ÕÌØ¶û":
+                    case "Îä×°¾«Ó¢¾ÞÈË":
                         newObj.transform.localPosition = new Vector3(-5, 18, 0);
                         break;
                     case "Ð¡¹í½©Ê¬":

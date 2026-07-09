@@ -10,6 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4348603627334883484}
   - component: {fileID: 4946738276398898266}
+  - component: {fileID: 3765357977028610232}
+  - component: {fileID: 2725670156810540361}
+  - component: {fileID: 5663403441751736710}
+  - component: {fileID: 6336710287941964972}
   m_Layer: 0
   m_Name: FireBall
   m_TagString: Untagged
@@ -38,6 +42,7 @@ Transform:
   - {fileID: 3862552993750759122}
   - {fileID: 4506863657633220262}
   - {fileID: 5736468137911776413}
+  - {fileID: 9147719729342114914}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4946738276398898266
@@ -53,7 +58,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: d04d61766a50b4c4faa72312e2797c67, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 0
+  m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -61,6 +66,102 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!50 &3765357977028610232
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754434776613583572}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
+--- !u!58 &2725670156810540361
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754434776613583572}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: -0.52}
+  serializedVersion: 2
+  m_Radius: 0.3
+--- !u!114 &5663403441751736710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754434776613583572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d1b8cda03990da42b7e104fd23baab7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundDetectedPosition: {fileID: 9147719729342114914}
+  isFireBall: 1
+  disappearParticle: {fileID: 6072454894527138844, guid: 41d3286705db45b44aee02937e565227, type: 3}
+  tailingSpawner: {fileID: 9147719729342114914}
+  tailingObject: {fileID: 3874313312377930715, guid: 14de9d013baa35f45a82fada7727f6a7, type: 3}
+  tailingSprites:
+  - {fileID: -2028176907, guid: df381df537dda574d83779b82388c560, type: 3}
+  - {fileID: 1241944628, guid: df381df537dda574d83779b82388c560, type: 3}
+  - {fileID: -352678685, guid: df381df537dda574d83779b82388c560, type: 3}
+  - {fileID: -53678428, guid: df381df537dda574d83779b82388c560, type: 3}
+--- !u!210 &6336710287941964972
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754434776613583572}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 32767
+  m_SortAtRoot: 0
 --- !u!1 &1694929483940930230
 GameObject:
   m_ObjectHideFlags: 0
@@ -733,3 +834,34 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &9163160293756584995
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9147719729342114914}
+  m_Layer: 0
+  m_Name: GroundDetectedPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9147719729342114914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9163160293756584995}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.828, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4348603627334883484}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

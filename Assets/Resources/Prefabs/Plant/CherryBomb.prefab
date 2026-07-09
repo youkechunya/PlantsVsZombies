@@ -749,7 +749,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4256823008648199485}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -901,6 +901,7 @@ MonoBehaviour:
   bungi: 0
   giant: 0
   tallWall: 0
+  regularUnit: 0
   charredPlants: []
   ironArmor: []
   launchHeight: 9

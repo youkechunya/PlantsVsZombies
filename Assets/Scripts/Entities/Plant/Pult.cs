@@ -64,7 +64,13 @@ public class Pult : BasePlant
         {
             Vector3 throwPosition;
             if (targetObj != null)
-                throwPosition = targetObj.transform.position;
+            {
+                Transform mainPoint = targetObj.GetComponent<BaseCharacter>().mainPoint;
+                if (mainPoint != null)
+                    throwPosition = mainPoint.position;
+                else
+                    throwPosition = targetObj.transform.position;
+            }
             else
                 throwPosition = shootPoint.position;
             projectile.InitializedProjectile(row, gameObject, throwable: true, radiance: Radiance, penetrate: true, startPosition: shootPoint.position, targetPosition: throwPosition);
@@ -117,6 +123,12 @@ public class Pult : BasePlant
                 var zombie = character as BaseZombie;
                 if (zombie != null)
                 {
+                    if (zombie.row == -1)
+                    {
+                        list.Add(zombie.gameObject);
+                        continue;
+                    }
+
                     if (zombie.flyable)
                         continue;
 
@@ -128,17 +140,25 @@ public class Pult : BasePlant
                 }
             }
         }
-        return GetClostestEnemy(list);
+        return GetClosestEnemy(list);
     }
 
-    protected GameObject GetClostestEnemy(List<GameObject> objs)
+    protected GameObject GetClosestEnemy(List<GameObject> objs)
     {
+        if (objs == null || objs.Count == 0) return null;
+
         GameObject result = null;
         float minDistance = Mathf.Infinity;
+        Vector2 myPos = transform.position;
+
         for (int i = 0; i < objs.Count; i++)
         {
-            float distance = objs[i].transform.position.x - transform.position.x;
-            if (distance < minDistance)
+            if (objs[i] == null) continue;
+
+            Vector2 enemyPos = objs[i].transform.position;
+            float distance = Vector2.Distance(enemyPos, myPos);
+
+            if (enemyPos.x > myPos.x && distance < minDistance)
             {
                 minDistance = distance;
                 result = objs[i];

@@ -173,5 +173,10 @@ public enum ZombieType
     /// <summary>
     /// 武装巨人
     /// </summary>
-    ArmoredGargantuar
+    ArmoredGargantuar,
+
+    /// <summary>
+    /// 僵王手上的蹦极
+    /// </summary>
+    PickedBungiZombie
 }

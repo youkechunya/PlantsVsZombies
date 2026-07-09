@@ -46,7 +46,8 @@ public class GridManager : MonoBehaviour
                     onRoof = false;
                     InitializedAllGrid(9, 6);
                     break;
-                case MapType.Roof:
+                case MapType.RoofDay:
+                case MapType.RoofNight:
                     hasPool = false;
                     onRoof = true;
                     InitializedAllGrid(9, 5);
@@ -83,19 +84,17 @@ public class GridManager : MonoBehaviour
 
     public static void RoofRightGrid()
     {
-        grid.transform.localPosition = new Vector2(0.42f, 0.5f);
-        grid.transform.rotation = Quaternion.identity;
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
         grid.cellSize = new Vector2(0.8f, 0.84f);
-        grid.cellGap = new Vector2(0, 0);
+        grid.transform.localPosition = new Vector2(0.42f, 0.5f);
+        grid.transform.rotation = Quaternion.identity;
     }
     public static void RoofLeftGrid()
     {
-        grid.transform.localPosition = new Vector2(0.48f, 0.72f);
-        grid.transform.rotation = Quaternion.Euler(18, -8, -39);
         grid.cellLayout = GridLayout.CellLayout.Isometric;
-        grid.cellSize = new Vector2(1f, 1.4f);
-        grid.cellGap = new Vector2(0, 0);
+        grid.cellSize = new Vector2(1.06f, 1.4f);
+        grid.transform.localPosition = new Vector2(0.55f, 0.58f);
+        grid.transform.rotation = Quaternion.Euler(18, -8, -39);
     }
 
     #region ÷÷÷≤–≈œ¢
@@ -740,11 +739,11 @@ public class GridManager : MonoBehaviour
 
         BasePlant plant = GetCellNormalPlant(cellPosition);
         if (plant == null)
+            plant = GetStackablePlant(cellPosition, typeof(Pumpkin));
+        if (plant == null)
             plant = GetBaseGroundPlant(cellPosition, typeof(LilyPad));
         if (plant == null)
             plant = GetBaseGroundPlant(cellPosition, typeof(Pot));
-        if (plant == null)
-            plant = GetStackablePlant(cellPosition, typeof(Pumpkin));
         return plant;
     }
 
@@ -764,7 +763,7 @@ public class GridManager : MonoBehaviour
         }
         else
         {
-            if (config.mapType == MapType.Roof)
+            if (config.mapType == MapType.RoofDay || config.mapType == MapType.RoofNight)
             {
                 if (position.x + 6 <= 5)
                     return CellType.RoofLeft;

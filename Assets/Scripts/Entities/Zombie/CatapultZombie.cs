@@ -38,10 +38,9 @@ public class CatapultZombie : BaseZombie
         if (transform.position.x > 5f)
             return;
 
-        if (transform.position.x > 12f)
+        if (transform.position.x > 10f)
         {
-            DeadInWaveInfluence();
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            Dead(null);
         }
 
         // ½üÕ½¼ì²â

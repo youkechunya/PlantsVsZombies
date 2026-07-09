@@ -239,7 +239,8 @@ public class PotatoMine : BasePlant
         if (veterancySystem.Rank == 3)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, cellPosition, LevelManager.Instance.levelConfig.mapType == MapType.Roof);
+            Util.DirectPlacement(plant, cellPosition, 
+                LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
         }
 
         if (baseGroundPlant != null)

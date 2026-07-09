@@ -85,7 +85,7 @@ public class BungiZombie : BaseZombie
             cellPosition.y = Mathf.Clamp(cellPosition.y, -3, 1);
         }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, row, roofExtraOffset);
             moveToPosition.y = y;
@@ -117,7 +117,7 @@ public class BungiZombie : BaseZombie
         cellPosition.x = Mathf.Clamp(cellPosition.x, -6, 2);
         cellPosition.y = Mathf.Clamp(cellPosition.y, -3, 1);
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, row, roofExtraOffset);
             moveToPosition.y = y;
@@ -149,7 +149,7 @@ public class BungiZombie : BaseZombie
             int random = Random.Range(1, 4);
             AudioManager.Instance.sfxPool.PlaySFX($"bungee_scream{random}");
             // Ð¯´øµÄ½©Ê¬ÏÂÂä
-            if (LevelManager.Instance.levelConfig.mapType == MapType.Roof)
+            if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
             {
                 zombie.transform.DOMove(moveToPosition + new Vector3(0.4f, -0.5f), 2f);
             }
@@ -260,7 +260,7 @@ public class BungiZombie : BaseZombie
             spawnZombie.WaitingStart = false;
             spawnZombie.bungi = false;
         }
-        if (targetObj.activeInHierarchy)
+        if (targetObj != null && targetObj.activeInHierarchy)
             GameEvents.OnReturnToPool(targetObj.name, targetObj);
         base.InstantDead();
     }

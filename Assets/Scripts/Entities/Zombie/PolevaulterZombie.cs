@@ -34,57 +34,65 @@ public class PolevaulterZombie : BaseZombie
 
     protected override void UpdateWalking()
     {
-        if (transform.position.x > 12f)
-            GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
-
-        // 检查前方是否有敌人
-        RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
-        if (hit.collider != null)
+        // 边界检测
+        if (transform.position.x > 10f)
         {
-            if (isJump)
+            Dead(null);
+            return;
+        }
+
+        // 检测前方敌人
+        RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
+        if (hit.collider == null || hit.collider.gameObject == null)
+            return;
+
+        // 已跳跃，直接攻击
+        if (isJump)
+        {
+            targetEnemy = hit.collider.gameObject;
+            ChangeState(ZombieState.Attacking);
+            return;
+        }
+
+        // 获取角色组件
+        if (!hit.collider.TryGetComponent(out BaseCharacter character))
+            return;
+
+        // 判断是否可跳越
+        bool jumpable;
+
+        if (character is BasePlant plant && plant != null)
+        {
+            var cell = GridManager.Instance?.GetCellAnyPlant(plant.cellPosition);
+            jumpable = cell != null && !cell.tallWall;
+        }
+        else if (character is BaseZombie zombie && zombie != null)
+        {
+            jumpable = !zombie.tallWall;
+        }
+        else
+        {
+            jumpable = false;
+        }
+
+        if (jumpable)
+        {
+            animator.SetBool("Jump", true);
+            coll.enabled = false;
+            if (!jumpSound)
             {
-                targetEnemy = hit.collider.gameObject;
-                ChangeState(ZombieState.Attacking);
+                jumpSound = true;
+                AudioManager.Instance?.sfxPool?.PlaySFX(jumpSoundName);
             }
-            else
+        }
+        else
+        {
+            animator.SetBool("JumpBlock", true);
+            coll.enabled = false;
+            if (!jumpSound)
             {
-                if (!hit.collider.TryGetComponent(out BaseCharacter character))
-                    return;
-                bool jumpable = true;
-                if (character is BasePlant plant)
-                {
-                    if (plant != null)
-                        jumpable = !GridManager.Instance.GetCellAnyPlant(plant.cellPosition).tallWall;
-                }
-                else if (character is BaseZombie zombie)
-                {
-                    if (zombie != null)
-                        jumpable = !zombie.tallWall;
-                }
-                else
-                {
-                    jumpable = false;
-                }
-                if (jumpable)
-                {
-                    animator.SetBool("Jump", true);
-                    coll.enabled = false;
-                    if (!jumpSound)
-                    {
-                        jumpSound = true;
-                        AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
-                    }
-                }
-                else
-                {
-                    animator.SetBool("JumpBlock", true);
-                    coll.enabled = false;
-                    if (!jumpSound)
-                    {
-                        jumpSound = true;
-                        AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
-                    }
-                }
+                jumpSound = true;
+                AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
             }
         }
     }

@@ -75,7 +75,7 @@ public class Crate : MonoBehaviour
                     return;
                 }
                 int randomZombie = Random.Range(0, zombies.Count);
-                ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, getter.GetComponent<BaseCharacter>().row, getter.transform.position.x);
+                ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, getter.GetComponent<BaseCharacter>().row, getter.transform.position);
             }
             else
             {

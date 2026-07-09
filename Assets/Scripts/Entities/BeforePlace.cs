@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 /// <summary>
 /// 放置植物前的脚本
@@ -38,9 +37,15 @@ public class BeforePlace : MonoBehaviour, IReturnable
     private GameObject tip;
 
     /// <summary>
-    /// 格子坐标
+    /// 格子坐标（整数，用于逻辑判定）
     /// </summary>
-    Vector3Int cellPosition;
+    private Vector3Int cellPosition;
+
+    /// <summary>
+    /// 格子中心的世界坐标（浮点数，用于显示）
+    /// </summary>
+    private Vector3 cellCenterWorldPos;
+
     /// <summary>
     /// 植物预制体
     /// </summary>
@@ -91,7 +96,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
         plant = Resources.Load<GameObject>($"Prefabs/Plant/{name.Replace("Tip(Clone)", "").Trim()}");
         basePlant = plant.GetComponent<BasePlant>();
 
-        onRoof = LevelManager.Instance.levelConfig.mapType == MapType.Roof;
+        onRoof = LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight;
 
         InitializedPlacementCondition();
     }
@@ -109,7 +114,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
             && GridManager.Instance.GetBaseGroundPlant(pos, typeof(Pot)) == null
             && !GridManager.Instance.ExistPlant(pos);
         else if (plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
-            placementCondition = pos => !(GridManager.Instance.CheckGrid(cellPosition) == 1)
+            placementCondition = pos => !(GridManager.Instance.CheckGrid(pos) == 1)
             && GridManager.Instance.CheckGridPlaceable(pos);
         else if (plantType.HasFlag(PlantType.Stackable))
             placementCondition = pos => GridManager.Instance.CheckStackableGridPlaceable(pos, basePlant.GetType());
@@ -123,8 +128,8 @@ public class BeforePlace : MonoBehaviour, IReturnable
                 placementCondition = pos => GridManager.Instance.CheckIsTargetBase(pos, Util.GetBasePlantType(requireBaseType));
         }
         else if (plantType.HasFlag(PlantType.Pot))
-            placementCondition = pos => !(GridManager.Instance.CheckGrid(cellPosition) == 1)
-            && GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) == null
+            placementCondition = pos => !(GridManager.Instance.CheckGrid(pos) == 1)
+            && GridManager.Instance.GetBaseGroundPlant(pos, typeof(Pot)) == null
             && !GridManager.Instance.ExistPlant(pos);
         else if (plantType.HasFlag(PlantType.CoffeeBean))
             placementCondition = pos => true;
@@ -177,20 +182,24 @@ public class BeforePlace : MonoBehaviour, IReturnable
         // 获取鼠标的世界坐标
         mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
+        if (onRoof)
+        {
+            if (mousePos.x < 1.33f)
+                GridManager.RoofLeftGrid();
+            else
+                GridManager.RoofRightGrid();
+        }
+
         // 更新当前位置
         transform.position = mousePos;
-        // 获取当前位置的格子坐标
-        cellPosition = GridManager.grid.WorldToCell(transform.position);
+
+        // 获取精确的格子坐标（基于距离检测）
+        cellPosition = GetPreciseCellPosition(mousePos);
         cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
         cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
 
-        if (onRoof)
-        {
-            if (cellPosition.x + 6 > 4)
-                GridManager.RoofRightGrid();
-            else
-                GridManager.RoofLeftGrid();
-        }
+        // 获取格子中心的精确世界坐标（浮点数，用于显示）
+        cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
 
         bool canPlace = placementCondition?.Invoke(cellPosition) ?? false;
         if (canPlace)
@@ -205,6 +214,41 @@ public class BeforePlace : MonoBehaviour, IReturnable
     }
 
     /// <summary>
+    /// 精确获取等距网格的格子坐标（基于距离检测）
+    /// </summary>
+    private Vector3Int GetPreciseCellPosition(Vector3 worldPos)
+    {
+        // 先用 WorldToCell 获取基础格子坐标
+        Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
+
+        // 检查周围 3x3 范围的格子，找到距离鼠标最近的格子中心
+        Vector3Int nearestCell = baseCell;
+        float minDistance = float.MaxValue;
+
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                Vector3Int testCell = new(baseCell.x + dx, baseCell.y + dy, 0);
+
+                // 获取格子中心的世界坐标
+                Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
+
+                // 计算鼠标到格子中心的距离（只考虑 X 和 Y）
+                float distance = Vector2.Distance(worldPos, cellCenter);
+
+                if (distance < minDistance)
+                {
+                    minDistance = distance;
+                    nearestCell = testCell;
+                }
+            }
+        }
+
+        return nearestCell;
+    }
+
+    /// <summary>
     /// 更新当前 Tip 的位置
     /// </summary>
     private void UpdateTipPosition()
@@ -212,7 +256,8 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (tip == null)
             return;
 
-        targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + basePlant.spawnOffset;
+        // 使用精确的浮点数中心位置
+        targetPosition = cellCenterWorldPos + basePlant.spawnOffset;
 
         // 如果是普通植物
         if (!plantType.HasFlag(PlantType.LilyPad))
@@ -248,9 +293,10 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (cellPosition == Vector3Int.zero && transform.position != Vector3.zero)
         {
             Debug.LogWarning("格子坐标未更新，重新计算");
-            cellPosition = GridManager.grid.WorldToCell(transform.position);
+            cellPosition = GetPreciseCellPosition(transform.position);
             cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
             cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
+            cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
         }
 
         bool canPlace = placementCondition?.Invoke(cellPosition) ?? false;
@@ -479,8 +525,8 @@ public class BeforePlace : MonoBehaviour, IReturnable
     /// </summary>
     private void SetPlantFinalPosition(GameObject plant)
     {
-        // 确认放置位置
-        Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + basePlant.spawnOffset;
+        // 使用精确的浮点数中心位置
+        Vector3 placePos = cellCenterWorldPos + basePlant.spawnOffset;
 
         // 如果是普通植物
         if (!plantType.HasFlag(PlantType.LilyPad))

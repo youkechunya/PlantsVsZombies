@@ -193,6 +193,12 @@ public class PeaShooter : BasePlant
                 var zombie = character as BaseZombie;
                 if (zombie != null)
                 {
+                    if (zombie.row == -1)
+                    {
+                        zombies.Add(zombie);
+                        continue;
+                    }
+
                     if (zombie.flyable)
                         continue;
 

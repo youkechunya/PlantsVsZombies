@@ -10700,6 +10700,7 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 7002115860167875149}
   frozen: 0
+  poisonable: 1
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
@@ -10713,7 +10714,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 500
+  cost: 800
   upgradeCount: 0
   elite: 0
   isInvincible: 0
@@ -10760,6 +10761,7 @@ MonoBehaviour:
   headDrop: {fileID: 8796330858583215654}
   rotate: 0
   needTurnRowAnimation: 0
+  roofExtraOffset: 0
   zombieData: {fileID: 11400000, guid: 17fa92eb5cadf544d9574d28dac2c457, type: 2}
   blackFootball: {fileID: 0}
 --- !u!114 &4978444098565661953

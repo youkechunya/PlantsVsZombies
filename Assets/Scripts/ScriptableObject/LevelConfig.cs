@@ -80,7 +80,7 @@ public class LevelConfig : ScriptableObject
     public int[] tombstoneData = new int[9];
 
     [Header("本关Boss")]
-    public List<GameObject> bossList;
+    public List<ZombieData> bossList;
 
     [Header("初始植物【(0，0)为左下第一格】")]
     public List<OriginPlant> originPlants;
@@ -122,51 +122,12 @@ public class LevelConfig : ScriptableObject
     [Header("增援植物【(0，0)为左下第一格】")]
     public List<ReforcementPlants> reinforcementPlants;
 
+    [Header("手推车是否可用")]
+    public bool wheelBarrowUseable = true;
+
     [Header("手推车无冷却模式")]
     public bool wheelBarrowNoCooling;
 
     [Header("是否生成小推车")]
     public bool hasLawnMover = true;
-
-    public LevelConfig Clone()
-    {
-        LevelConfig clone = CreateInstance<LevelConfig>();
-
-        clone.type = this.type;
-        clone.levelID = this.levelID;
-        clone.levelName = this.levelName;
-        clone.mapType = this.mapType;
-        clone.selectable = this.selectable;
-        clone.spawnCrate = this.spawnCrate;
-        clone.spawnCrateDuration = this.spawnCrateDuration;
-        clone.unLockPlantsID = this.unLockPlantsID;
-        clone.encounteredZombiesId = this.encounteredZombiesId;
-        clone.bgm = this.bgm;
-        clone.totalWave = this.totalWave;
-        clone.flagWave = this.flagWave;
-        clone.zombieSpeedMagnification = this.zombieSpeedMagnification;
-        clone.cooldownMagnification = this.cooldownMagnification;
-        clone.spawnMagnification = this.spawnMagnification;
-        clone.protectWaveNumber = this.protectWaveNumber;
-        clone.zombieList = new List<ZombieData>(this.zombieList);
-        clone.tombstoneData = (int[])this.tombstoneData.Clone();
-        clone.bossList = new List<GameObject>(this.bossList);
-        clone.originPlants = new List<OriginPlant>(this.originPlants);
-        clone.conveyorBeltPlants = new List<DisposableSeedWithWeight>(this.conveyorBeltPlants);
-        clone.disposableSeeds = new List<DisposableSeedWithWeight>(this.disposableSeeds);
-        clone.disposableSeedSpawnDuration = this.disposableSeedSpawnDuration;
-        clone.lightColor = this.lightColor;
-        clone.originSun = this.originSun;
-        clone.originPlantRank = this.originPlantRank;
-        clone.originZombieRank = this.originZombieRank;
-        clone.generateFog = this.generateFog;
-        clone.fogSprites = this.fogSprites;
-        clone.fogXRange = this.fogXRange;
-        clone.fogYRange = this.fogYRange;
-        clone.reinforcementPlants = this.reinforcementPlants;
-        clone.wheelBarrowNoCooling = this.wheelBarrowNoCooling;
-        clone.hasLawnMover = this.hasLawnMover;
-
-        return clone;
-    }
 }

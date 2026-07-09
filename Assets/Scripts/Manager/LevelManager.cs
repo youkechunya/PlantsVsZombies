@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -147,6 +148,7 @@ public class LevelManager : MonoBehaviour
     private Vector2 xRange;
     private Vector2 yRange;
     public int totalRow;
+    public float rowOffset;
 
     public GameObject seedRoot;
     [SerializeField] private GameObject defaultDisposableSeed;
@@ -243,7 +245,7 @@ public class LevelManager : MonoBehaviour
             PauseManager.Instance.ToggleTimeDeceleration();
         });
         trigger.triggers.Add(entry);
-
+        PauseManager.Instance.timeDecelerationText = timeDecelerationButton.GetComponent<TMP_Text>();
 
         // 重置标志变量
         gameover = false;
@@ -273,14 +275,6 @@ public class LevelManager : MonoBehaviour
         // 从全局管理中获取当前关卡配置
         levelConfig = GlobalManager.Instance.currentLevel;
         map.sprite = mapSprites[(int)levelConfig.mapType];
-        GridManager.Instance.Config = levelConfig;
-        ambientLighting.color = levelConfig.lightColor;
-        zombieSpawner.LevelConfig = levelConfig;
-        SunManager.Instance.Config = levelConfig;
-        SeedManager.Instance.config = levelConfig;
-        startButton.levelConfig = levelConfig;
-        FindAnyObjectByType<WheelBarrow>().LevelConfig = levelConfig;
-        reforcementCount = 0;
 
         switch (levelConfig.mapType)
         {
@@ -295,6 +289,7 @@ public class LevelManager : MonoBehaviour
                 yRange = new Vector2(-3, 1);
                 iceLineRenderers = new GameObject[5];
                 totalRow = 5;
+                rowOffset = 1f;
                 break;
             case MapType.BackyardDay:
             case MapType.BackyardNight:
@@ -308,8 +303,10 @@ public class LevelManager : MonoBehaviour
                 iceLineRenderers = new GameObject[6];
                 totalRow = 6;
                 poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
+                rowOffset = 0.85f;
                 break;
-            case MapType.Roof:
+            case MapType.RoofDay:
+            case MapType.RoofNight:
                 grid.transform.localPosition = new Vector2(0.42f, 0.37f);
                 grid.transform.rotation = Quaternion.identity;
                 grid.cellLayout = GridLayout.CellLayout.Rectangle;
@@ -319,8 +316,19 @@ public class LevelManager : MonoBehaviour
                 yRange = new Vector2(-3, 1);
                 iceLineRenderers = new GameObject[5];
                 totalRow = 5;
+                rowOffset = 0.85f;
                 break;
         }
+
+        GridManager.Instance.Config = levelConfig;
+        ambientLighting.color = levelConfig.lightColor;
+        zombieSpawner.LevelConfig = levelConfig;
+        SunManager.Instance.Config = levelConfig;
+        SeedManager.Instance.config = levelConfig;
+        startButton.levelConfig = levelConfig;
+        FindAnyObjectByType<WheelBarrow>().LevelConfig = levelConfig;
+        reforcementCount = 0;
+
         pool.SetActive(levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight);
 
         // 生成僵尸预览
@@ -416,7 +424,7 @@ public class LevelManager : MonoBehaviour
             // 如果找到了合法位置才生成
             if (retryCount < MAX_RETRY_COUNT)
             {
-                if (levelConfig.mapType == MapType.Roof)
+                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
                 {
                     if (cellPosition.x + 6 > 4)
                         GridManager.RoofRightGrid();
@@ -547,27 +555,34 @@ public class LevelManager : MonoBehaviour
         // 如果场上没有僵尸且未生成奖杯
         if (zombieSpawner.zombieList.Count == 0 && !spawnTrophy)
         {
-            AudioManager.Instance.sfxPool.PlaySFX("ucheer");
-            spawnTrophy = true;
-            GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
-            trophy.transform.position = obj.transform.position;
-            // 随机偏移
-            float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-            Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-            if (targetPosition.x > 4.5f)
-                targetPosition.x = 4.5f;
-            if (targetPosition.y < -2.7f)
-                targetPosition.y = -2.7f;
-            Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
-            trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
+            CompletedGameDirect(obj);
         }
         obj.GetComponent<BaseZombie>().LastZombieDieEvent -= WhenZombieDieInLastWave;
+    }
+
+    public void CompletedGameDirect(GameObject obj)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("ucheer");
+        spawnTrophy = true;
+        GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
+        trophy.transform.position = obj.transform.position;
+        // 随机偏移
+        float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
+        Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
+        if (targetPosition.x > 4.5f)
+            targetPosition.x = 4.5f;
+        if (targetPosition.y < -2.7f)
+            targetPosition.y = -2.7f;
+        Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
+        trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
     }
 
     public void ReturnToMenu()
     {
         if (IsStart)
         {
+            if (gameover)
+                return;
             GameEvents.OnGamePause?.Invoke();
         }
         else
@@ -670,7 +685,7 @@ public class LevelManager : MonoBehaviour
             // 如果找到了合法位置才生成
             if (retryCount < MAX_RETRY_COUNT)
             {
-                if (levelConfig.mapType == MapType.Roof)
+                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
                 {
                     if (cellPosition.x + 6 > 4)
                         GridManager.RoofRightGrid();
@@ -693,7 +708,8 @@ public class LevelManager : MonoBehaviour
     {
         // 根据地图类型设置环境索引
         if (levelConfig.mapType == MapType.FrontyardNight ||
-            levelConfig.mapType == MapType.BackyardNight)
+            levelConfig.mapType == MapType.BackyardNight ||
+            levelConfig.mapType == MapType.RoofNight)
         {
             environmentIndex = 1;  // 黑夜
         }
@@ -713,7 +729,7 @@ public class LevelManager : MonoBehaviour
         // 启用铲子
         shovelBank.SetActive(true);
         // 判断是否有手推车
-        if (GlobalManager.Instance.unLockWheelBarrow)
+        if (GlobalManager.Instance.unLockWheelBarrow && levelConfig.wheelBarrowUseable)
             wheelBarrowBank.SetActive(true);
         // 判断是否生成箱子
         if (levelConfig.spawnCrate)
@@ -774,7 +790,9 @@ public class LevelManager : MonoBehaviour
                 }
 
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
-                Util.DirectPlacement(plant, checkPoint, levelConfig.mapType == MapType.Roof, plantData.originVeterancy);
+                Util.DirectPlacement(plant, checkPoint,
+                    levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight,
+                    plantData.originVeterancy);
             }
         }
         yield return null;

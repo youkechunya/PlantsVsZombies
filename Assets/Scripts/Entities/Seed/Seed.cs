@@ -57,7 +57,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             {
                 case MapType.FrontyardDay:
                 case MapType.FrontyardNight:
-                case MapType.Roof:
+                case MapType.RoofDay:
+                case MapType.RoofNight:
                     xRange = new Vector2(-6, 2);
                     yRange = new Vector2(-3, 1);
                     break;

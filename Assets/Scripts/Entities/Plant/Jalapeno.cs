@@ -5,11 +5,6 @@ public class Jalapeno : CharredPlant
 {
     private readonly float fireScale = 0.75f;
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-    }
-
     protected override void Boom()
     {
         readyExplosion = true;
@@ -20,7 +15,7 @@ public class Jalapeno : CharredPlant
         }
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         Vector3 explosionPosition = transform.position + new Vector3(-10, 0, 0);
-        explosionPosition.y = 1.66f - row * 0.9f;
+        explosionPosition.y = 1.66f - row * LevelManager.Instance.rowOffset;
         for (int i = 0; i < 23; i++)
         {
             if (Elite)
@@ -58,8 +53,14 @@ public class Jalapeno : CharredPlant
 
     private void SummonBoom(Vector3 explosionPosition, int row)
     {
+        Vector3 targetPosition = explosionPosition;
+        if (row != 10)
+        {
+            float y = Util.CalculateRoofYOffset(explosionPosition.x, row, 0f);
+            targetPosition.y = y;
+        }
         GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosive.name);
-        boomParticle.transform.position = explosionPosition;
+        boomParticle.transform.position = targetPosition;
         boomParticle.transform.localScale = Vector3.one * fireScale;
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = boomParticle.transform.position;

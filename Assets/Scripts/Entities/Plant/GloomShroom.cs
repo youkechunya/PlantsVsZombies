@@ -46,7 +46,8 @@ public class GloomShroom : FumeShroom
 
         foreach (var hit in hits)
         {
-            BaseZombie zombie = hit.collider.GetComponent<BaseZombie>();
+            if (!hit.collider.TryGetComponent<BaseZombie>(out var zombie))
+                continue;
             if (zombie.flyable)
                 continue;
 

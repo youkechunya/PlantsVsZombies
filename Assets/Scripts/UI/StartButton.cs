@@ -91,7 +91,6 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (levelConfig.generateFog)
             FogManager.Instance.GenerateFog(levelConfig.fogSprites, mapSize.x, mapSize.y, levelConfig.fogXRange, levelConfig.fogYRange);
 
-        yield return new WaitForSeconds(18f);
         LevelManager.Instance.ZombieSpawner();
     }
 
@@ -125,7 +124,8 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 eachCarInterval = 0.85f;
                 mapSize = new Vector2Int(13, 10);
                 break;
-            case MapType.Roof:
+            case MapType.RoofDay:
+            case MapType.RoofNight:
                 lines = 5;
                 eachCarInterval = 0.85f;
                 // 地图外还得再算两圈
@@ -135,7 +135,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         for (int i = 0; i < lines; i++)
         {
             GameObject cleaner;
-            if (levelConfig.mapType == MapType.Roof)
+            if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
             {
                 cleaner = Instantiate(roofCleaner, new Vector2(-3.7f, y), Quaternion.identity);
             }

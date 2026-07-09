@@ -4,6 +4,7 @@ using UnityEngine;
 public class IceShroom : BasePlant
 {
     private readonly List<BaseZombie> affectedZombies = new();
+    private readonly List<BossBall> bossBalls = new();
     [SerializeField] private Color iceColor;
 
     private BaseShroom shroom;
@@ -29,47 +30,56 @@ public class IceShroom : BasePlant
 
     public void FrozenZombie()
     {
-        if (shroom.IsSleeping)
+        if (shroom.IsSleeping || readyEffect)
             return;
-        if (readyEffect)
-        {
-            return;
-        }
+
         readyEffect = true;
         GameObject boomParticle = ParticlePool.Instance.GetFromPool("SnowParticle");
         boomParticle.transform.position = transform.position;
         CameraEvents.Instance.ColorScreen(iceColor);
 
-        // 初始获取所有僵尸
         affectedZombies.Clear();
         affectedZombies.AddRange(FindObjectsOfType<BaseZombie>());
 
-        // 应用减速效果
         foreach (var zombie in affectedZombies)
         {
-            if (LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")
+            if (zombie == null || LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")
                 continue;
 
-            if (zombie != null)
-            {
-                if (Elite)
-                {
-                    zombie.OnDebuffGetter += zombie.TryPoisoning;
-                }
-                if (zombie.flyable)
-                {
-                    zombie.OnDebuffGetter += zombie.TrySlowed;
-                }
-                else
-                {
-                    zombie.OnDebuffGetter += zombie.TryFrozen;
-                    zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0));
-                }
-                OnDebuffGetter?.Invoke(true);
-                zombie.HotLayers = 0;
+            if (!zombie.GetComponent<Collider2D>().enabled)
+                continue;
 
-                if (radiance)
-                    Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
+            zombie.OnDebuffGetter = null; 
+
+            if (Elite)
+                zombie.OnDebuffGetter += zombie.TryPoisoning;
+
+            if (zombie.flyable)
+                zombie.OnDebuffGetter += zombie.TrySlowed;
+            else
+            {
+                zombie.OnDebuffGetter += zombie.TryFrozen;
+                if (zombie is not BossDriver)
+                    zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0));
+            }
+
+            // 触发事件
+            zombie.OnDebuffGetter?.Invoke(true);
+            zombie.HotLayers = 0;
+
+            zombie.OnDebuffGetter = null;
+
+            if (radiance)
+                Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
+        }
+
+        bossBalls.Clear();
+        bossBalls.AddRange(FindObjectsOfType<BossBall>());
+        foreach (var ball in bossBalls)
+        {
+            if (ball.isFireBall)
+            {
+                ball.Eliminate();
             }
         }
 

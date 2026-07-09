@@ -11,6 +11,7 @@ public class StartMenu : MonoBehaviour
     [SerializeField] private GameObject advantageBoard;
     [SerializeField] private GameObject miniGameBoard;
     [SerializeField] private GameObject challengeBoard;
+    [SerializeField] private GameObject survivalBoard;
 
     [SerializeField] private GameObject extraSetting;
     private GameObject almanacBoard;
@@ -66,6 +67,8 @@ public class StartMenu : MonoBehaviour
     public void MiniGame() => StartCoroutine(OpenBoard(miniGameBoard));
 
     public void Challenge() => StartCoroutine(OpenBoard(challengeBoard));
+
+    public void Survival() => StartCoroutine(OpenBoard(survivalBoard));
 
     public void OpenAlmanac() => StartCoroutine(OpenBoard(almanacBoard,false));
 

@@ -55,6 +55,28 @@ public class Shovel : Prop
                 GridManager.Instance.UpdatePlantGrid(cellPosition + new Vector3Int(1, 0), false, null);
             GameEvents.OnReturnToPool(currentFocusPlant.name, currentFocusPlant.gameObject);
 
+            Collider2D[] ladders = Physics2D.OverlapCircleAll(currentFocusPlant.transform.position, 0.1f, Util.LADDER_LAYER);
+            foreach (Collider2D col in ladders)
+            {
+                if (col == null || col.gameObject == null)
+                    continue;
+
+                if (!col.TryGetComponent<Ladder>(out var ladder))
+                    continue;
+
+                if (ladder.active && ladder.affectedGround != null)
+                {
+                    ladder.RemoveLadder();
+                }
+                else
+                {
+                    if (!ladder.active)
+                    {
+                        Destroy(col.gameObject);
+                    }
+                }
+            }
+
             Util.SpawnSun(ObjectManager.Instance.sun, transform.position, currentFocusPlant.GetComponent<BasePlant>().cost / 2);
             propMovement.Cancel();
 

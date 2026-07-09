@@ -122,7 +122,7 @@ public abstract class BaseZombie : BaseCharacter
 
     public bool rotate;
     public bool needTurnRowAnimation;
-    protected float roofExtraOffset = 0f;
+    public float roofExtraOffset = 0f;
 
     private Transform groundDetectedPosition;
 
@@ -282,10 +282,9 @@ public abstract class BaseZombie : BaseCharacter
     // 各状态更新方法（子类可重写）
     protected virtual void UpdateWalking()
     {
-        if (transform.position.x > 12f)
+        if (transform.position.x > 10f)
         {
-            DeadInWaveInfluence();
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            Dead(null);
         }
 
         // 检查前方是否有敌人

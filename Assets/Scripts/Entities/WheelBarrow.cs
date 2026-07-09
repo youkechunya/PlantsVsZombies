@@ -17,6 +17,7 @@ public class WheelBarrow : Prop
 
     private Vector3 mousePos;
     [SerializeField] private Vector3Int cellPosition;
+    private Vector3 cellCenterWorldPos; // 新增：格子中心的浮点数世界坐标
     Vector3 targetPosition;
 
     /// <summary>
@@ -39,7 +40,8 @@ public class WheelBarrow : Prop
             {
                 case MapType.FrontyardDay:
                 case MapType.FrontyardNight:
-                case MapType.Roof:
+                case MapType.RoofDay:
+                case MapType.RoofNight:
                     xRange = new Vector2(-6, 2);
                     yRange = new Vector2(-3, 1);
                     totalRow = 5;
@@ -95,18 +97,58 @@ public class WheelBarrow : Prop
         // 获取鼠标的世界坐标
         mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
-        // 获取当前位置的格子坐标
-        cellPosition = GridManager.grid.WorldToCell(mousePos);
+
+        // 获取精确的格子坐标（基于距离检测）
+        cellPosition = GetPreciseCellPosition(mousePos);
         cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
         cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
 
-        if (levelConfig.mapType == MapType.Roof)
+        // 获取格子中心的精确世界坐标（浮点数，用于显示）
+        cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+
+        if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
         {
             if (cellPosition.x + 6 > 4)
                 GridManager.RoofRightGrid();
             else
                 GridManager.RoofLeftGrid();
         }
+    }
+
+    /// <summary>
+    /// 精确获取等距网格的格子坐标（基于距离检测）
+    /// </summary>
+    private Vector3Int GetPreciseCellPosition(Vector3 worldPos)
+    {
+        // 先用 WorldToCell 获取基础格子坐标
+        Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
+
+        // 检查周围 3x3 范围的格子，找到距离鼠标最近的格子中心
+        Vector3Int nearestCell = baseCell;
+        float minDistance = float.MaxValue;
+
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                Vector3Int testCell = new Vector3Int(baseCell.x + dx, baseCell.y + dy, 0);
+
+                // 获取格子中心的世界坐标
+                Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
+
+                // 计算鼠标到格子中心的距离（只考虑 X 和 Y）
+                float distance = Vector2.Distance(new Vector2(worldPos.x, worldPos.y),
+                                                   new Vector2(cellCenter.x, cellCenter.y));
+
+                if (distance < minDistance)
+                {
+                    minDistance = distance;
+                    nearestCell = testCell;
+                }
+            }
+        }
+
+        return nearestCell;
     }
 
     /// <summary>
@@ -117,7 +159,7 @@ public class WheelBarrow : Prop
         if (tip == null)
             return;
 
-        targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
+        targetPosition = cellCenterWorldPos + currentPlant.spawnOffset;
 
         // 如果是普通植物
         if (!currentPlant.plantType.HasFlag(PlantType.LilyPad))
@@ -173,7 +215,7 @@ public class WheelBarrow : Prop
 
         if (currentPlant.plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
         {
-            placementCondition = pos => !(GridManager.Instance.CheckGrid(cellPosition) == 1)
+            placementCondition = pos => !(GridManager.Instance.CheckGrid(pos) == 1)
             && GridManager.Instance.CheckGridPlaceable(pos);
         }
         else if (currentPlant.plantType.HasFlag(PlantType.Stackable))
@@ -182,8 +224,8 @@ public class WheelBarrow : Prop
         }
         else if (currentPlant.plantType.HasFlag(PlantType.Pot))
         {
-            placementCondition = pos => !(GridManager.Instance.CheckGrid(cellPosition) == 1)
-            && GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) == null
+            placementCondition = pos => !(GridManager.Instance.CheckGrid(pos) == 1)
+            && GridManager.Instance.GetBaseGroundPlant(pos, typeof(Pot)) == null
             && !GridManager.Instance.ExistPlant(pos);
         }
         else
@@ -233,7 +275,7 @@ public class WheelBarrow : Prop
         if (currentFocusPlant.ForceProtecting)
         {
             return false;
-        }    
+        }
 
         return true;
     }
@@ -527,8 +569,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void SetPlantFinalPosition()
     {
-        // 确认放置位置
-        Vector3 placePos = GridManager.grid.GetCellCenterWorld(cellPosition) + currentPlant.spawnOffset;
+        Vector3 placePos = cellCenterWorldPos + currentPlant.spawnOffset;
 
         if (GridManager.Instance.CheckGrid(cellPosition) == 1)
             placePos += new Vector3(0, Util.ON_LILYPAD_OFFSET);

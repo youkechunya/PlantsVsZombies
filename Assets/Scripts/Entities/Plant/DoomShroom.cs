@@ -79,7 +79,11 @@ public class DoomShroom : CharredPlant
         {
             GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
             if (baseGroundPlant != null)
+            {
                 baseGroundPlant.RemoveFromBaseGroundPlant();
+                GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition,baseGroundPlant.GetType());
+                GameEvents.OnReturnToPool(baseGroundPlant.name, baseGroundPlant.gameObject);
+            }
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         else

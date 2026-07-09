@@ -40,7 +40,10 @@ public class ZamboniZombie : BaseZombie
                         xRange = new Vector2(-6, 2);
                         yRange = new Vector2(-3, 2);
                         break;
-                    case MapType.Roof:
+                    case MapType.RoofDay:
+                    case MapType.RoofNight:
+                        xRange = new Vector2(-6, 2);
+                        yRange = new Vector2(-3, 1);
                         break;
                 }
             }
@@ -154,7 +157,7 @@ public class ZamboniZombie : BaseZombie
         if (WaitingStart || IsDead)
             return;
 
-        if (LevelManager.Instance.levelConfig.mapType == MapType.Roof && !needTurnRowAnimation)
+        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay && !needTurnRowAnimation)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
             transform.position = new(transform.position.x, y);

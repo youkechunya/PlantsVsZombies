@@ -64,7 +64,7 @@ public class GlobalManager : MonoBehaviour
 
     private readonly int advantureLevelCount = 43;
     public bool[] advantureCompleted;
-    private readonly int miniGameCount = 3;
+    private readonly int miniGameCount = 6;
     public bool[] miniGameCompleted;
     private readonly int challengeCount = 14;
     public bool[] challengeCompleted;
@@ -92,6 +92,9 @@ public class GlobalManager : MonoBehaviour
 
     void OpenOptionMenu(InputAction.CallbackContext ctx)
     {
+        if (LevelManager.Instance != null && LevelManager.Instance.gameover)
+            return;
+
         if (InTheGame)
         {
             if (!openAlmanac)
