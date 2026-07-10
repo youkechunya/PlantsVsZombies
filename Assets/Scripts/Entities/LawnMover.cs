@@ -70,7 +70,7 @@ public class LawnMover : MonoBehaviour
         if (zombie.rotate)
             return;
 
-        if (zombie is BungiZombie)
+        if (zombie.bungi)
             return;
 
         if (!moving)

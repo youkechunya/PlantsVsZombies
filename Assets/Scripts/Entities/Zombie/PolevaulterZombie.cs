@@ -46,7 +46,10 @@ public class PolevaulterZombie : BaseZombie
         if (hit.collider == null || hit.collider.gameObject == null)
             return;
 
-        // 已跳跃，直接攻击
+        // 获取角色组件
+        if (!hit.collider.TryGetComponent(out BaseCharacter character))
+            return;
+
         if (isJump)
         {
             targetEnemy = hit.collider.gameObject;
@@ -54,16 +57,15 @@ public class PolevaulterZombie : BaseZombie
             return;
         }
 
-        // 获取角色组件
-        if (!hit.collider.TryGetComponent(out BaseCharacter character))
-            return;
-
         // 判断是否可跳越
         bool jumpable;
 
         if (character is BasePlant plant && plant != null)
         {
-            var cell = GridManager.Instance?.GetCellAnyPlant(plant.cellPosition);
+            if (plant.bePlaceLadder)
+                return;
+
+            var cell = GridManager.Instance.GetCellAnyPlant(plant.cellPosition);
             jumpable = cell != null && !cell.tallWall;
         }
         else if (character is BaseZombie zombie && zombie != null)
@@ -82,7 +84,7 @@ public class PolevaulterZombie : BaseZombie
             if (!jumpSound)
             {
                 jumpSound = true;
-                AudioManager.Instance?.sfxPool?.PlaySFX(jumpSoundName);
+                AudioManager.Instance.sfxPool.PlaySFX(jumpSoundName);
             }
         }
         else

@@ -6577,6 +6577,7 @@ MonoBehaviour:
   isDead: 0
   epicUnit: 0
   ignoreNextDamage: 0
+  mainPoint: {fileID: 0}
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -6588,6 +6589,7 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   frozen: 0
+  poisonable: 1
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
@@ -6604,7 +6606,6 @@ MonoBehaviour:
   cost: 50
   upgradeCount: 0
   elite: 0
-  experienceGainRate: 1
   isInvincible: 0
   getArmor: 0
   getFirepower: 0
@@ -6620,6 +6621,10 @@ MonoBehaviour:
   diving: 0
   projectileAttackable: 1
   bungi: 0
+  giant: 0
+  tallWall: 0
+  regularUnit: 0
+  charredPlants: []
   ironArmor: []
   launchHeight: 9
   launchDuration: 1
@@ -6645,6 +6650,8 @@ MonoBehaviour:
   headDrop: {fileID: 5281091330727607040}
   rotate: 0
   needTurnRowAnimation: 0
+  roofExtraOffset: 0
+  zombieData: {fileID: 0}
   hasScreenDoor: 0
   currentDoorExist: 0
   poolLayer:
@@ -8003,7 +8010,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1816670009
   m_SortingLayer: 0
-  m_SortingOrder: 7
+  m_SortingOrder: 8
   m_Sprite: {fileID: 21300000, guid: f8e3ce3cccc5d074dbd3418b40248df2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

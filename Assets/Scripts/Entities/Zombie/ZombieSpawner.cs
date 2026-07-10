@@ -504,6 +504,10 @@ public class ZombieSpawner : MonoBehaviour
     /// <returns></returns>
     IEnumerator OnWaveMoving()
     {
+        if (wave == LevelConfig.totalWave)
+        {
+            LevelManager.Instance.LastWaveSpawn = true;
+        }
         while (slider.value < (float)wave / (float)LevelConfig.totalWave)
         {
             slider.value += Time.deltaTime / 10;

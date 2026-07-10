@@ -886,8 +886,10 @@ public class LevelManager : MonoBehaviour
         if (!LastWaveSpawn)
             return;
 
-        if (zombie.GetComponent<BaseZombie>() != null)
-            zombie.GetComponent<BaseZombie>().LastZombieDieEvent += WhenZombieDieInLastWave;
+        if (zombie.TryGetComponent(out BaseZombie zombieConfig))
+        {
+            zombieConfig.LastZombieDieEvent += WhenZombieDieInLastWave;
+        }
     }
 
     private void OnGameCanvasChanged(InputAction.CallbackContext ctx)

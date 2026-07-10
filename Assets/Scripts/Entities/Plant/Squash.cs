@@ -116,7 +116,7 @@ public class Squash : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, isCharred: false, radiance: Radiance);
+        boomConfig.InitializedBoom(0.3f, null, enemyLayer, new HashSet<int> { row }, isCharred: false, radiance: Radiance);
     }
 
     public void ReturnPool()

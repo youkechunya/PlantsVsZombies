@@ -1,7 +1,6 @@
 using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 public class MagnetShroom : BasePlant
 {
@@ -22,9 +21,12 @@ public class MagnetShroom : BasePlant
 
     protected int absortCount = 1;
 
+    protected BaseShroom shroom;
+
     protected override void Awake()
     {
         base.Awake();
+        shroom = GetComponent<BaseShroom>();
         for (int i = 0; i < currentIrons.Length; i++)
         {
             // 初始化铁器外观（可循环利用）
@@ -56,6 +58,14 @@ public class MagnetShroom : BasePlant
                 Destroy(currentIrons[i].gameObject);
             }
         }
+    }
+
+    protected override void Update()
+    {
+        if (shroom.IsSleeping)
+            return;
+
+        base.Update();
     }
 
     protected override void UpdateAction()

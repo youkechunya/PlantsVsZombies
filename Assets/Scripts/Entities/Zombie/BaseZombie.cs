@@ -323,7 +323,8 @@ public abstract class BaseZombie : BaseCharacter
         {
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                if (plant.bePlaceLadder)
+                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
+                if (plant.bePlaceLadder || (pumpkin != null && pumpkin.bePlaceLadder))
                 {
                     targetEnemy = null;
                     ChangeState(ZombieState.Walking);
@@ -721,74 +722,5 @@ public abstract class BaseZombie : BaseCharacter
         transform.DOMoveY(launchHeight, launchDuration)
             .SetEase(Ease.OutQuad)
             .OnComplete(() => InstantDead());
-    }
-
-    private void OnDrawGizmos()
-    {
-        if (detectedPoint == null) return;
-
-        // 移除 Application.isPlaying 限制，让编辑模式下也能显示
-        // 注意：在编辑模式下需要使用序列化的值，而不是运行时动态变化的值
-
-        // 使用序列化的字段值（这些在Inspector中可见）
-        float currentDetectRange = this.currentDetectRange;
-        Vector3 currentBoxSize = detectedBoxSize;
-
-        // 如果detectedBoxSize还未初始化（比如值为零向量），设置一个默认值
-        if (currentBoxSize == Vector3.zero)
-        {
-            currentBoxSize = new Vector3(0.1f, 1f, 0.01f);
-        }
-
-        // 计算整个扫描区域
-        Vector3 scanBoxCenter = detectedPoint.position + (-transform.right) * (currentDetectRange * 0.5f);
-        Vector3 scanBoxSize = new(currentBoxSize.x + currentDetectRange, currentBoxSize.y, 0.01f);
-
-        // 在编辑模式下，detectedTarget没有实际值，所以根据是否有碰撞体来检测
-        bool hasTarget = false;
-        if (!Application.isPlaying)
-        {
-            // 编辑模式下实时检测（用于调试）
-            RaycastHit2D[] hits = Physics2D.BoxCastAll(detectedPoint.position, currentBoxSize, 0, -transform.right, currentDetectRange, enemyLayer);
-            foreach (var hit in hits)
-            {
-                if (hit.collider != null && hit.collider.GetComponent<BaseCharacter>() != null)
-                {
-                    hasTarget = true;
-                    break;
-                }
-            }
-        }
-        else
-        {
-            hasTarget = detectedTarget;
-        }
-
-        // 设置颜色
-        Gizmos.color = hasTarget ? Color.red : Color.green;
-
-        // 绘制完整扫描区域的边框
-        Gizmos.DrawWireCube(scanBoxCenter, scanBoxSize);
-
-        // 绘制半透明填充（只在运行时显示，避免编辑器卡顿）
-        if (Application.isPlaying)
-        {
-            Gizmos.color = hasTarget ? new Color(1, 0, 0, 0.15f) : new Color(0, 1, 0, 0.15f);
-            Gizmos.DrawCube(scanBoxCenter, scanBoxSize);
-        }
-
-        // 绘制起点标记
-        Vector3 boxSize3D = new(currentBoxSize.x, currentBoxSize.y, 0.01f);
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireCube(detectedPoint.position, boxSize3D);
-
-        // 绘制终点标记
-        Vector3 endPoint = detectedPoint.position + (-transform.right) * currentDetectRange;
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireCube(endPoint, boxSize3D);
-
-        // 绘制连接线
-        Gizmos.color = Color.blue;
-        Gizmos.DrawLine(detectedPoint.position, endPoint);
     }
 }

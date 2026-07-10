@@ -198,7 +198,7 @@ public class BaseCharacter : MonoBehaviour
             return;
 
         Slowed = true;
-
+        HotLayers = 0;
         SlowedEvent(10f);
     }
 
@@ -280,7 +280,7 @@ public class BaseCharacter : MonoBehaviour
             return;
 
         Frozen = true;
-
+        HotLayers = 0;
         FrozenEvent(5f);
     }
 
@@ -609,12 +609,10 @@ public class BaseCharacter : MonoBehaviour
         {
             hotLayers = value;
             UpdateBuffStatus();
+            if (hotCoroutine != null)
+                StopCoroutine(hotCoroutine);
             if (hotLayers > 5)
-            {
-                if (hotCoroutine != null)
-                    StopCoroutine(hotCoroutine);
                 hotCoroutine = StartCoroutine(HotEvent());
-            }
         }
     }
 

@@ -27,7 +27,6 @@ public class IceSun : SpecialSun
             if (zombie != null)
             {
                 zombie.OnDebuffGetter += zombie.TryFrozen;
-                zombie.HotLayers = 0;
                 zombie.OnDebuffGetter?.Invoke(true);
             }
         }

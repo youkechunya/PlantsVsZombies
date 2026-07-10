@@ -186,6 +186,28 @@ public abstract class BasePlant : BaseCharacter
         DeadEvent(attacker);
         OnPlantDeadOnWheelBarrow?.Invoke();
 
+        Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, 0.1f, Util.LADDER_LAYER);
+        foreach (Collider2D col in ladders)
+        {
+            if (col == null || col.gameObject == null)
+                continue;
+
+            if (!col.TryGetComponent<Ladder>(out var ladder))
+                continue;
+
+            if (ladder.active && ladder.affectedGround != null)
+            {
+                ladder.RemoveLadder();
+            }
+            else
+            {
+                if (!ladder.active)
+                {
+                    Destroy(col.gameObject);
+                }
+            }
+        }
+
         // 对精英坚果的特殊判断
         bool isEliteWallNut = (this is WallNut wallNut && wallNut.Elite && this is not TallNut && this is not Pumpkin);
 

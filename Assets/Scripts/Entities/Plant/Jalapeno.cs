@@ -65,6 +65,6 @@ public class Jalapeno : CharredPlant
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = boomParticle.transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, new HashSet<int> { row }, isJalapeno: true, radiance: Radiance);
+        boomConfig.InitializedBoom(explodeRange, null, enemyLayer, new HashSet<int> { row }, isJalapeno: true, radiance: Radiance);
     }
 }

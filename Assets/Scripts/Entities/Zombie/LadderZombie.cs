@@ -41,6 +41,11 @@ public class LadderZombie : BaseZombie
             targetEnemy = hit.collider.gameObject;
             if (targetEnemy.TryGetComponent(out BasePlant plant) && plant is WallNut && plant is not Garlic)
             {
+                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
+                if (pumpkin != null)
+                {
+                    plant = pumpkin;
+                }
                 if (plant.bePlaceLadder)
                     return;
                 if (place)

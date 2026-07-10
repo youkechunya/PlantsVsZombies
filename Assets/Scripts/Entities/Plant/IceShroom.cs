@@ -65,7 +65,6 @@ public class IceShroom : BasePlant
 
             // ´¥·¢ÊÂ¼þ
             zombie.OnDebuffGetter?.Invoke(true);
-            zombie.HotLayers = 0;
 
             zombie.OnDebuffGetter = null;
 

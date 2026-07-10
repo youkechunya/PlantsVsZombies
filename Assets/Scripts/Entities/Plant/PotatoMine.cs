@@ -232,7 +232,7 @@ public class PotatoMine : BasePlant
             effectRows = new HashSet<int> { row };
         else
             effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
-        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, isCharred: false, radiance: Radiance);
+        boomConfig.InitializedBoom(explodeRange, null, enemyLayer, effectRows, isCharred: false, radiance: Radiance);
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
         GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
 
