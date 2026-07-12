@@ -40,24 +40,24 @@ public class CherryBomb : CharredPlant
         for (int i = 0; i < 3; i++)
         {
             position.x = x;
-            if (GridManager.Instance.CheckGridPlaceable(position))
+            if (GridManager.Instance.PlantPlaceable(this, position, true))
             {
                 GameObject plant = ObjectPool.Instance.GetFromPool(name);
                 Util.DirectPlacement(plant, position,
                     LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
             }
             position.x += 1;
-            if (GridManager.Instance.CheckGridPlaceable(position))
+            if (GridManager.Instance.PlantPlaceable(this, position, true))
             {
                 GameObject plant1 = ObjectPool.Instance.GetFromPool(name);
                 Util.DirectPlacement(plant1, position,
                     LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
             }
             position.x += 1;
-            if (GridManager.Instance.CheckGridPlaceable(position))
+            if (GridManager.Instance.PlantPlaceable(this, position, true))
             {
                 GameObject plant2 = ObjectPool.Instance.GetFromPool(name);
-                Util.DirectPlacement(plant2, position, 
+                Util.DirectPlacement(plant2, position,
                     LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
             }
             position.y -= 1;

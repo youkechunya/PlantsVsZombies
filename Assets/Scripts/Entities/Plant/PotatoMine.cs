@@ -234,17 +234,17 @@ public class PotatoMine : BasePlant
             effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
         boomConfig.InitializedBoom(explodeRange, null, enemyLayer, effectRows, isCharred: false, radiance: Radiance);
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
-        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
 
         if (veterancySystem.Rank == 3)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, cellPosition, 
+            Util.DirectPlacement(plant, cellPosition,
                 LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
         }
 
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

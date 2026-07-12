@@ -118,43 +118,24 @@ public static class Util
         BasePlant basePlant = plant.GetComponent<BasePlant>();
         Vector3 targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + basePlant.spawnOffset;
 
-        if (!basePlant.plantType.HasFlag(PlantType.LilyPad))
+        if (!basePlant.plantType.HasFlag(PlantType.LilyPad) && !basePlant.plantType.HasFlag(PlantType.Pot))
         {
-            if (GridManager.Instance.CheckGrid(cellPosition) == 1)
+            BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
+            if (baseGroundPlant is LilyPad)
+            {
                 targetPosition += new Vector3(0, ON_LILYPAD_OFFSET);
+            }
+            else if (baseGroundPlant is Pot)
+            {
+                targetPosition += new Vector3(0, ON_POT_OFFSET);
+            }
+
             if (LevelManager.Instance.totalRow == 6)
                 targetPosition += new Vector3(0, 0.1f);
         }
-        if (!basePlant.plantType.HasFlag(PlantType.Pot))
-            if (GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot)) != null)
-                targetPosition += new Vector3(0, ON_POT_OFFSET);
 
-        if (basePlant.plantType.HasFlag(PlantType.LilyPad))
-        {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
-            GridManager.Instance.AddGroundPlantGrid(cellPosition, plant.GetComponent<LilyPad>());
-        }
-        else if (basePlant.plantType.HasFlag(PlantType.Pot))
-        {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
-            GridManager.Instance.AddGroundPlantGrid(cellPosition, plant.GetComponent<Pot>());
-        }
-        else
-        {
-            // 更新当前格子信息
-            if (basePlant.plantType.HasFlag(PlantType.Stackable))
-            {
-                GridManager.Instance.AddStackableGrid(cellPosition, basePlant.GetType(), basePlant);
-            }
-            else
-            {
-                GridManager.Instance.UpdatePlantGrid(cellPosition, true, basePlant);
-            }
-        }
-        if (basePlant.plantType.HasFlag(PlantType.IsBase))
-        {
-            GridManager.Instance.AddBasePlantGrid(cellPosition, basePlant.GetType(), plant);
-        }
+        GridManager.Instance.UpdateGridAfterPlace(basePlant, cellPosition, true);
+
         LevelManager.Instance.selectedSeed = false;
 
         // 将当前信息赋给 cellPosition 脚本
@@ -172,19 +153,9 @@ public static class Util
             AudioManager.Instance.sfxPool.PlaySFX("plant_water");
 
             // 如果当前格存在漂浮物
-            if (GridManager.Instance.CheckFloatExist(cellPosition))
-            {
-                // 设置为父物体
-                basePlant.transform.SetParent(GridManager.Instance.GetFloatObj(cellPosition).transform);
-            }
-            else
-            {
-                GameObject floatObj = new();
-                floatObj.transform.position = cellPosition;
-                floatObj.AddComponent<FloatOnPool>();
-                plant.transform.SetParent(floatObj.transform);
-                GridManager.Instance.UpdateFloatGrid(cellPosition, floatObj);
-            }
+            GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
+            // 设置为父物体
+            basePlant.transform.SetParent(floatObj.transform);
         }
         else
         {
@@ -199,9 +170,7 @@ public static class Util
         }
         if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot)))
         {
-            BaseGroundPlant baseGroundPlant = GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(Pot));
-            if (baseGroundPlant == null)
-                baseGroundPlant = GridManager.Instance.GetBaseGroundPlant(cellPosition, typeof(LilyPad));
+            BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant != null)
             {
                 baseGroundPlant.Plant = basePlant;

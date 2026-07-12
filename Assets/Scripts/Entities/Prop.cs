@@ -49,15 +49,6 @@ public class Prop : MonoBehaviour
             {
                 if (groundPlant.Plant != null)
                     currentFocusPlant = groundPlant.Plant;
-                else
-                {
-                    if (plant is LilyPad)
-                    {
-                        BaseGroundPlant pot = GridManager.Instance.GetBaseGroundPlant(currentFocusPlant.cellPosition, typeof(Pot));
-                        if (pot != null)
-                            currentFocusPlant = pot;
-                    }
-                }
             }
 
             currentFocusPlant.UpdateLight(4f);

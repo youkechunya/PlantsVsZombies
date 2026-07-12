@@ -42,19 +42,19 @@ public class Jalapeno : CharredPlant
         }
         for (int i = 0; i < 9; i++)
         {
-            GridManager.Instance.UpdateIceGrid(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4), 0);
+            GridManager.Instance.RemoveIce(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4));
         }
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     private void SummonBoom(Vector3 explosionPosition, int row)
     {
         Vector3 targetPosition = explosionPosition;
-        if (row != 10)
+        if (row != 10 && LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
         {
             float y = Util.CalculateRoofYOffset(explosionPosition.x, row, 0f);
             targetPosition.y = y;

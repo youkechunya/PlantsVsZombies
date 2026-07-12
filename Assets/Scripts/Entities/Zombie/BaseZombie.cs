@@ -256,7 +256,7 @@ public abstract class BaseZombie : BaseCharacter
     protected RaycastHit2D GetRowGround(Vector3 direction)
     {
         RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, Mathf.Infinity, Util.GROUND_LAYER);
-        foreach(RaycastHit2D hit in hits)
+        foreach (RaycastHit2D hit in hits)
         {
             GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
             if (groundRow != null && groundRow.row == row)
@@ -295,7 +295,7 @@ public abstract class BaseZombie : BaseCharacter
                 return;
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                if (plant.bePlaceLadder)
+                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
                     return;
             }
             targetEnemy = hit.collider.gameObject;
@@ -312,22 +312,20 @@ public abstract class BaseZombie : BaseCharacter
     {
         if (targetEnemy == null || !targetEnemy.activeInHierarchy)
         {
-            targetEnemy = null;
-            ChangeState(ZombieState.Walking);
+            ResetToWalking();
             return;
         }
 
-        // 检查植物是否还在前方攻击范围内
+        // 检查敌人是否还在前方攻击范围内
         RaycastHit2D hit = DetectedCondition();
         if (hit.collider != null)
         {
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
-                if (plant.bePlaceLadder || (pumpkin != null && pumpkin.bePlaceLadder))
+                // 如果存在梯子就跳过
+                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
                 {
-                    targetEnemy = null;
-                    ChangeState(ZombieState.Walking);
+                    ResetToWalking();
                     return;
                 }
             }
@@ -338,10 +336,15 @@ public abstract class BaseZombie : BaseCharacter
         }
         if (!detectedTarget)
         {
-            targetEnemy = null;
-            ChangeState(ZombieState.Walking);
+            ResetToWalking();
             return;
         }
+    }
+
+    protected void ResetToWalking()
+    {
+        targetEnemy = null;
+        ChangeState(ZombieState.Walking);
     }
 
     /// <summary>
@@ -634,7 +637,7 @@ public abstract class BaseZombie : BaseCharacter
         {
             if (plant is not Pumpkin)
             {
-                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
+                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), plant.cellPosition);
                 if (pumpkin != null)
                 {
                     pumpkin.TakeDamage(gameObject, damage, transform.position, false, false);

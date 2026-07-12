@@ -1,8 +1,7 @@
-using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 [DefaultExecutionOrder(-100)]
 public class GridManager : MonoBehaviour
@@ -58,19 +57,7 @@ public class GridManager : MonoBehaviour
 
     private void InitializedAllGrid(int width, int height)
     {
-        plantGridInfo = new bool[width, height];
-        plantObjGridInfo = new BasePlant[width, height];
-        crateGridInfo = new bool[width, height];
-        groundGridInfo = new int[width, height];
-        tombstoneGridInfo = new GameObject[width, height];
-        floatGridInfo = new GameObject[width, height];
-        baseGroundPlantGridInfo = new Dictionary<Type, BaseGroundPlant>[width, height];
-        InitializedGroundPlantGrid(width, height);
-        iceGridInfo = new bool[width, height];
-        stackableGridInfo = new Dictionary<Type, BasePlant>[width, height];
-        InitializedStackableGrid(width, height);
-        basePlantGridInfo = new Dictionary<Type, GameObject>[width, height];
-        InitializedBasePlantGrid(width, height);
+        InitializeBoxInfos(width, height);
         InitializedPool(width, height);
     }
 
@@ -97,171 +84,21 @@ public class GridManager : MonoBehaviour
         grid.transform.rotation = Quaternion.Euler(18, -8, -39);
     }
 
-    #region 种植信息
-    /// <summary>
-    /// 种植网格信息
-    /// </summary>
-    private bool[,] plantGridInfo;
-    private BasePlant[,] plantObjGridInfo;
-    /// <summary>
-    /// 查看当前格子是否可以种植   True：可种植     False：不可种植
-    /// </summary>
-    /// <param name="cellPosition"></param>
-    /// <returns></returns>
-    public bool CheckGridPlaceable(Vector3Int cellPosition)
-    {
-        if (!CheckLegalGrid(cellPosition)) return false;
-
-        // 如果在陆地上
-        if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 0)
-        {
-            //       不存在植物                    不存在墓碑                       不存在冰道
-            return !ExistPlant(cellPosition) && !ExistTombstone(cellPosition) && !ExistIce(cellPosition);
-        }
-        // 如果在水池上
-        else if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 1)
-        {
-            //      不存在植物（不包括睡莲）               存在睡莲
-            return !ExistPlant(cellPosition) && GetBaseGroundPlant(cellPosition, typeof(LilyPad)) != null;
-        }
-        // 如果在屋顶上
-        else
-        {
-            //      不存在植物（不包括花盆）            存在花盆
-            return !ExistPlant(cellPosition) && GetBaseGroundPlant(cellPosition, typeof(Pot)) != null;
-        }
-    }
-
-    /// <summary>
-    /// 更新网格状态
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="status"></param>
-    public void UpdatePlantGrid(Vector3Int position, bool hasPlant, BasePlant plant)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        plantGridInfo[x, y] = hasPlant;
-        plantObjGridInfo[x, y] = plant;
-    }
-
-    /// <summary>
-    /// 查看该格子是否被占用，True 为存在， False 为不存在
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool ExistPlant(Vector3Int position)
-    {
-        if (!CheckLegalGrid(position))
-            return true;
-
-        return plantGridInfo[position.x + 6, position.y + 3];
-    }
-
     /// <summary>
     /// 检查格子是否合法
     /// </summary>
     public bool CheckLegalGrid(Vector3Int cellPosition)
     {
         // 检查 plantGridInfo 是否已初始化
-        if (plantGridInfo == null) return false;
+        if (boxInfos == null) return false;
 
-        int cols = plantGridInfo.GetLength(0);
-        int rows = plantGridInfo.GetLength(1);
+        int cols = boxInfos.GetLength(0);
+        int rows = boxInfos.GetLength(1);
 
         int x = cellPosition.x + 6;
         int y = cellPosition.y + 3;
         return x >= 0 && x < cols && y >= 0 && y < rows;
     }
-
-    /// <summary>
-    /// 检测当前格子是否存在除睡莲等植物的所有植物
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public BasePlant GetCellNormalPlant(Vector3Int position)
-    {
-        if (!CheckLegalGrid(position))
-            return null;
-
-        return plantObjGridInfo[position.x + 6, position.y + 3];
-    }
-    #endregion
-
-    #region 箱子信息
-    /// <summary>
-    /// 箱子网格信息
-    /// </summary>
-    private bool[,] crateGridInfo;
-    /// <summary>
-    /// 查看当前格子是否可以生成箱子
-    /// </summary>
-    /// <param name="cellPosition"></param>
-    /// <returns></returns>
-    public bool CheckGridCanPlaceCrate(Vector3Int cellPosition)
-    {
-        if (!CheckLegalGrid(cellPosition))
-            return false;
-
-        return !ExistPlant(cellPosition)
-            && !ExistCrate(cellPosition)
-            && GetBaseGroundPlant(cellPosition, typeof(LilyPad)) == null
-            && GetBaseGroundPlant(cellPosition, typeof(Pot)) == null;
-    }
-
-    /// <summary>
-    /// 更新网格状态，status = 0时为放置，= 1时为销毁
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="status"></param>
-    public void UpdateCrateGrid(Vector3Int position, int status)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        crateGridInfo[x, y] = status == 0;
-    }
-
-    /// <summary>
-    /// 查看该格子是否存在箱子
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool ExistCrate(Vector3Int position)
-    {
-        if (!CheckLegalGrid(position))
-            return true;
-
-        return crateGridInfo[position.x + 6, position.y + 3];
-    }
-
-    /// <summary>
-    /// 查看当前是否存在合法格子用来放置箱子
-    /// </summary>
-    /// <returns></returns>
-    public bool ExistLegalGridToPlaceCrate()
-    {
-        int cols = plantGridInfo.GetLength(0);
-        int rows = plantGridInfo.GetLength(1);
-        for (int i = 0; i < cols; i++)
-        {
-            for (int j = 0; j < rows; j++)
-            {
-                // 没有被植物占用且没有被箱子占用的格子
-                if (!plantGridInfo[i, j] && !crateGridInfo[i, j])
-                    return true;
-            }
-        }
-        return true;
-    }
-    #endregion
 
     #region 地板信息
     /// <summary>
@@ -303,6 +140,7 @@ public class GridManager : MonoBehaviour
     /// </summary>
     private void InitializedPool(int width, int height)
     {
+        groundGridInfo = new int[width, height];
         if (onRoof)
         {
             for (int x = -6; x < width - 6; x++)
@@ -336,417 +174,6 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region 墓碑信息
-    /// <summary>
-    /// 墓碑网格信息
-    /// </summary>
-    private GameObject[,] tombstoneGridInfo;
-    /// <summary>
-    /// 更新墓碑网格状态，status = 0时为放置，= 1时为销毁
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="status"></param>
-    public void UpdateTombstoneGrid(Vector3Int position, GameObject obj)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        tombstoneGridInfo[x, y] = obj;
-    }
-
-    /// <summary>
-    /// 查看该格子是否存在墓碑
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool ExistTombstone(Vector3Int position)
-    {
-        if (!CheckLegalGrid(position))
-            return true;
-
-        return tombstoneGridInfo[position.x + 6, position.y + 3] != null && !ExistPlant(position);
-    }
-
-    /// <summary>
-    /// 获取当前格子的墓碑
-    /// </summary>
-    /// <param name="cellPosition"></param>
-    /// <returns></returns>
-    public GameObject GetGridStone(Vector3Int cellPosition)
-    {
-        if (!CheckLegalGrid(cellPosition))
-            return null;
-
-        return tombstoneGridInfo[cellPosition.x + 6, cellPosition.y + 3];
-    }
-    #endregion
-
-    #region 漂浮物信息
-    /// <summary>
-    /// 泳池漂浮父物体信息
-    /// </summary>
-    private GameObject[,] floatGridInfo;
-    /// <summary>
-    /// 查看当前格是否存在漂浮物
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool CheckFloatExist(Vector3Int position)
-    {
-        if (!CheckLegalGrid(position))
-            return true;
-
-        return floatGridInfo[position.x + 6, position.y + 3] != null;
-    }
-
-    /// <summary>
-    /// 设置漂浮物
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="floatObj"></param>
-    public void UpdateFloatGrid(Vector3Int position, GameObject floatObj)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        if (floatGridInfo == null) return;
-
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        floatGridInfo[x, y] = floatObj;
-    }
-
-    /// <summary>
-    /// 获取当前格的漂浮物
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public GameObject GetFloatObj(Vector3Int position)
-    {
-        if (!CheckLegalGrid(position))
-            return null;
-
-        return floatGridInfo[position.x + 6, position.y + 3];
-    }
-    #endregion
-
-    #region 底盘植物信息（存储的是睡莲或花盆等底盘植物的物体脚本，用于获取当前格子的睡莲）
-    /// <summary>
-    /// 底盘植物信息
-    /// </summary>
-    private Dictionary<Type, BaseGroundPlant>[,] baseGroundPlantGridInfo;
-
-    public void AddGroundPlantGrid(Vector3Int position, BaseGroundPlant baseGroundPlant)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        if (baseGroundPlantGridInfo == null) return;
-
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        baseGroundPlantGridInfo[x, y].Add(baseGroundPlant.GetType(), baseGroundPlant);
-    }
-
-    public void RemoveBaseGroundPlantGrid(Vector3Int position, Type groundPlantType)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        if (baseGroundPlantGridInfo == null) return;
-
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        baseGroundPlantGridInfo[x, y].Remove(groundPlantType);
-    }
-
-    public BaseGroundPlant GetBaseGroundPlant(Vector3Int position, Type groundPlantType)
-    {
-        if (!CheckLegalGrid(position))
-            return null;
-
-        var dict = baseGroundPlantGridInfo[position.x + 6, position.y + 3];
-        if (dict.TryGetValue(groundPlantType, out var value))
-        {
-            return value;
-        }
-        return null;
-    }
-
-
-    private void InitializedGroundPlantGrid(int width, int height)
-    {
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                baseGroundPlantGridInfo[i, j] = new Dictionary<Type, BaseGroundPlant>();
-            }
-        }
-    }
-    #endregion
-
-    #region 冰道信息
-    /// <summary>
-    /// 冰道信息
-    /// </summary>
-    private bool[,] iceGridInfo;
-    /// <summary>
-    /// 更新网格状态，status = 0时为消除，= 1时为铺冰
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="status"></param>
-    public void UpdateIceGrid(Vector3Int position, int status)
-    {
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        iceGridInfo[x, y] = status == 1;
-    }
-
-    /// <summary>
-    /// 查看该格子是否被占用，True 为存在， False 为不存在
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool ExistIce(Vector3Int position)
-    {
-        try
-        {
-            return iceGridInfo[position.x + 6, position.y + 3];
-        }
-        catch (IndexOutOfRangeException)
-        {
-            return true;
-        }
-    }
-    #endregion
-
-    #region 可叠种信息
-    /// <summary>
-    /// 可叠种信息
-    /// </summary>
-    private Dictionary<Type, BasePlant>[,] stackableGridInfo;
-    public bool CheckStackableGridPlaceable(Vector3Int cellPosition, Type plant)
-    {
-        if (!CheckLegalGrid(cellPosition))
-            return false;
-
-        // 如果在陆地上
-        if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 0)
-        {
-            //       不存在该种植物                                不存在墓碑                       不存在冰道
-            return !ExistStackablePlant(cellPosition, plant) && !ExistTombstone(cellPosition) && !ExistIce(cellPosition);
-        }
-        // 如果在水池上
-        else if (groundGridInfo[cellPosition.x + 6, cellPosition.y + 3] == 1)
-        {
-            //      不存在该种植物                                  存在睡莲
-            return !ExistStackablePlant(cellPosition, plant) && GetBaseGroundPlant(cellPosition, typeof(LilyPad)) != null;
-        }
-        else
-        {
-            //      不存在该种植物                                  存在花盆
-            return !ExistStackablePlant(cellPosition, plant) && GetBaseGroundPlant(cellPosition, typeof(Pot)) != null;
-        }
-    }
-
-    /// <summary>
-    /// 查看该格子是否存在该叠种植物
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="plant"></param>
-    public bool ExistStackablePlant(Vector3Int position, Type plant)
-    {
-        if (!CheckLegalGrid(position))
-            return true;
-
-        return stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plant);
-    }
-
-    /// <summary>
-    /// 添加格子的叠种信息
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="plantType"></param>
-    public void AddStackableGrid(Vector3Int position, Type plantType, BasePlant plantObj)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        if (stackableGridInfo[position.x + 6, position.y + 3].ContainsKey(plantType))
-            return;
-        stackableGridInfo[position.x + 6, position.y + 3].Add(plantType, plantObj);
-    }
-
-    /// <summary>
-    /// 移除该格子对于该植物的信息
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="plant"></param>
-    public void RemoveStackableGrid(Vector3Int position, Type plant)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        stackableGridInfo[position.x + 6, position.y + 3].Remove(plant);
-    }
-
-    /// <summary>
-    /// 查找当前格子是否存在该种植物，存在返回该植物，否则返回 null
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="plant"></param>
-    /// <returns></returns>
-    public BasePlant GetStackablePlant(Vector3Int position, Type plant)
-    {
-        if (!CheckLegalGrid(position))
-            return null;
-
-        var dict = stackableGridInfo[position.x + 6, position.y + 3];
-        if (dict.TryGetValue(plant, out var value))
-        {
-            return value;
-        }
-        return null;
-    }
-
-    private void InitializedStackableGrid(int width, int height)
-    {
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                stackableGridInfo[i, j] = new Dictionary<Type, BasePlant>();
-            }
-        }
-    }
-    #endregion
-
-    #region 底座植物信息
-    /// <summary>
-    /// 底座植物信息
-    /// </summary>
-    private Dictionary<Type, GameObject>[,] basePlantGridInfo;
-
-    /// <summary>
-    /// 更新底座网格信息
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="plantType"></param>
-    /// <param name="plant"></param>
-    public void AddBasePlantGrid(Vector3Int position, Type plantType, GameObject plant)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        if (plantType == null || plant == null)
-            return;
-
-        var dict = basePlantGridInfo[position.x + 6, position.y + 3];
-        if (dict.ContainsKey(plantType))
-        {
-            Debug.LogWarning("当前格子存在该种底座，取消放置");
-            return;
-        }
-
-        dict.Add(plantType, plant);
-    }
-
-    /// <summary>
-    /// 移除底座网格信息
-    /// </summary>
-    /// <param name="position"></param>
-    public void RemoveBasePlantGrid(Vector3Int position, Type plantType)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        if (plantType == null) return;
-        if (!CheckLegalGrid(position)) return;
-
-        var dict = basePlantGridInfo[position.x + 6, position.y + 3];
-        if (dict.ContainsKey(plantType))
-            dict.Remove(plantType);
-    }
-
-    /// <summary>
-    /// 查看当前格子是否为目标底座
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="plantType"></param>
-    /// <returns></returns>
-    public bool CheckIsTargetBase(Vector3Int position, Type plantType)
-    {
-        if (!CheckLegalGrid(position))
-            return false;
-        return basePlantGridInfo[position.x + 6, position.y + 3].ContainsKey(plantType);
-    }
-
-    /// <summary>
-    /// 获取场上所有底座类植物
-    /// </summary>
-    /// <param name="plantType"></param>
-    /// <returns></returns>
-    public List<GameObject> GetAllBasePlant(Type plantType)
-    {
-        List<GameObject> result = new();
-
-        int width = basePlantGridInfo.GetLength(0);
-        int height = basePlantGridInfo.GetLength(1);
-
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                var dict = basePlantGridInfo[i, j];
-                if (dict != null && dict.ContainsKey(plantType))
-                {
-                    result.Add(dict[plantType]);
-                }
-            }
-        }
-        return result;
-    }
-
-    private void InitializedBasePlantGrid(int width, int height)
-    {
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                basePlantGridInfo[i, j] = new Dictionary<Type, GameObject>();
-            }
-        }
-    }
-    #endregion
-
-    /// <summary>
-    /// 获取当前格子的植物
-    /// </summary>
-    /// <param name="cellPosition"></param>
-    /// <returns></returns>
-    public BasePlant GetCellAnyPlant(Vector3Int cellPosition)
-    {
-        if (!CheckLegalGrid(cellPosition))
-            return null;
-
-        BasePlant plant = GetCellNormalPlant(cellPosition);
-        if (plant == null)
-            plant = GetStackablePlant(cellPosition, typeof(Pumpkin));
-        if (plant == null)
-            plant = GetBaseGroundPlant(cellPosition, typeof(LilyPad));
-        if (plant == null)
-            plant = GetBaseGroundPlant(cellPosition, typeof(Pot));
-        return plant;
-    }
-
     /// <summary>
     /// 获取当前格子的类型
     /// </summary>
@@ -777,4 +204,743 @@ public class GridManager : MonoBehaviour
         }
     }
 
+    public GridBoxInfo[,] boxInfos;
+    private void InitializeBoxInfos(int width, int height)
+    {
+        boxInfos = new GridBoxInfo[width, height];
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                boxInfos[i, j] = new GridBoxInfo();
+            }
+        }
+    }
+
+    /// <summary>
+    /// 判断该格子是否可种植植物，标记：是否为首次种植
+    /// </summary>
+    /// <param name="plantBeforePlace"></param>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool PlantPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
+    {
+        if (HasCrater(position))
+            return false;
+
+        bool result = true;
+        // 先判断互斥的
+        if (plant.plantType.HasFlag(PlantType.Gravebuster))
+        {
+            return HasTombstone(position);
+        }
+        else if (plant.plantType.HasFlag(PlantType.Aquatic))
+        {
+            result = result && (GetCellType(position) == CellType.PoolDay || GetCellType(position) == CellType.PoolNight)
+               && !HasMainPlant(position);
+        }
+        else if (plant.plantType.HasFlag(PlantType.CoffeeBean))
+        {
+            return true;
+        }
+        CellType cellType = GetCellType(position);
+        switch (cellType)
+        {
+            case CellType.GroundDay:
+            case CellType.GroundNight:
+                result = result && IsGroundPlaceable(plant, position, firstPlace);
+                break;
+            case CellType.PoolDay:
+            case CellType.PoolNight:
+                result = result && IsPoolPlaceable(plant, position, firstPlace);
+                break;
+            case CellType.RoofLeft:
+            case CellType.RoofCenter:
+                result = result && IsRoofPlaceable(plant, position, firstPlace);
+                break;
+            default:
+                return false;
+        }
+        return result;
+    }
+
+    private bool IsGroundPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
+    {
+        PlantType plantType = plant.plantType;
+
+        if (plantType.HasFlag(PlantType.LilyPad))
+            return false;
+
+        if (plantType.HasFlag(PlantType.Pot))
+            return !HasGroundPlant(position) && !HasMainPlant(position) && !HasTombstone(position);
+
+        if (plantType.HasFlag(PlantType.Stackable))
+        {
+            return !ContainStackablePlant(plant.GetType(), position)
+                   && !HasTombstone(position);
+        }
+
+        if (firstPlace)
+        {
+            if (plantType.HasFlag(PlantType.BaseRequired))
+            {
+                if (plant is CobCannon)
+                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position)
+                        && HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                else
+                {
+                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position);
+                }
+            }
+        }
+        else
+        {
+            if (plant is CobCannon)
+            {
+                return !HasMainPlant(position) && !HasTombstone(position)
+                    && !HasMainPlant(position + new Vector3Int(1, 0)) && !HasTombstone(position + new Vector3Int(1, 0));
+            }
+        }
+
+        return !HasMainPlant(position) && !HasTombstone(position);
+    }
+
+    private bool IsPoolPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
+    {
+        PlantType plantType = plant.plantType;
+
+        if (plantType.HasFlag(PlantType.LilyPad))
+            return !HasGroundPlant(position);
+
+        if (plantType.HasFlag(PlantType.Pot))
+            return false;
+
+        if (plantType.HasFlag(PlantType.Stackable))
+        {
+            return !ContainStackablePlant(plant.GetType(), position)
+                   && HasGroundPlant(position);
+        }
+
+        if (firstPlace)
+        {
+            if (plantType.HasFlag(PlantType.BaseRequired))
+            {
+                if (plant is CobCannon)
+                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position)
+                        && HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                else
+                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position);
+            }
+        }
+        else
+        {
+            if (plant is CobCannon)
+                return !HasMainPlant(position) && HasGroundPlant(position)
+                    && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
+        }
+        return !HasMainPlant(position) && HasGroundPlant(position);
+    }
+
+    private bool IsRoofPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
+    {
+        PlantType plantType = plant.plantType;
+
+        if (plantType.HasFlag(PlantType.LilyPad))
+            return false;
+
+        if (plantType.HasFlag(PlantType.Pot))
+            return !HasGroundPlant(position) && !HasTombstone(position);
+
+        if (plantType.HasFlag(PlantType.Stackable))
+        {
+            return !ContainStackablePlant(plant.GetType(), position)
+                   && HasGroundPlant(position);
+        }
+
+        if (firstPlace)
+        {
+            if (plantType.HasFlag(PlantType.BaseRequired))
+            {
+                if (plant is CobCannon)
+                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position)
+                        && HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                else
+                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position);
+            }
+        }
+        else
+        {
+            if (plant is CobCannon)
+                return !HasMainPlant(position) && HasGroundPlant(position)
+                    && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
+        }
+
+        return !HasMainPlant(position) && HasGroundPlant(position);
+    }
+
+    private GridBoxInfo GetBoxInfo(Vector3Int position)
+    {
+        if (!CheckLegalGrid(position))
+            return null;
+        int x = position.x + 6;
+        int y = position.y + 3;
+        return boxInfos[x, y];
+    }
+
+    /// <summary>
+    /// 查看该格子是否存在主植物
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool HasMainPlant(Vector3Int position)
+    {
+        var info = GetBoxMainPlant(position);
+        return info != null;
+    }
+
+    /// <summary>
+    /// 查看该格子是否存在指定主植物
+    /// </summary>
+    /// <param name="plantType"></param>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool HasSpecificMainPlant(Type plantType, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return false;
+        if (info.mainPlant == null)
+            return false;
+        return info.mainPlant.GetType() == plantType;
+    }
+
+    public BasePlant GetBoxMainPlant(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        return info.mainPlant;
+    }
+
+    public void AddMainPlant(BasePlant plant, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.mainPlant = plant;
+    }
+
+    public void RemoveMainPlant(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.mainPlant = null;
+    }
+
+    /// <summary>
+    /// 查看该格子是否存在指定可叠种植物
+    /// </summary>
+    /// <param name="stackablePlant"></param>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool ContainStackablePlant(Type stackablePlant, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return true;
+        foreach (var plant in info.stackablePlants)
+        {
+            if (plant.GetType() == stackablePlant)
+                return true;
+        }
+        return false;
+    }
+
+    public BasePlant GetStackablePlant(Type plantType, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        foreach (var plant in info.stackablePlants)
+        {
+            if (plant.GetType() == plantType)
+                return plant;
+        }
+        return null;
+    }
+
+    public List<BasePlant> GetAllStackablePlant(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        List<BasePlant> result = new();
+        foreach (var plant in info.stackablePlants)
+        {
+            result.Add(plant);
+        }
+        return result;
+    }
+
+    public void AddStackablePlant(BasePlant plant, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.stackablePlants.Add(plant);
+    }
+
+    public void RemoveStackablePlant(BasePlant plant, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        BasePlant stackablePlant = null;
+        foreach (var item in info.stackablePlants)
+        {
+            if (item == plant)
+            {
+                stackablePlant = item;
+                break;
+            }
+        }
+        if (stackablePlant == null)
+            return;
+        info.stackablePlants.Remove(stackablePlant);
+    }
+
+    /// <summary>
+    /// 查看该格子是否存在垫子
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool HasGroundPlant(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return false;
+        return info.baseGroundPlant != null;
+    }
+
+    public void AddGroundPlant(BaseGroundPlant plant, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.baseGroundPlant = plant;
+    }
+
+    public void RemoveGroundPlant(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.baseGroundPlant = null;
+    }
+
+    public BaseGroundPlant GetGroundPlant(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        return info.baseGroundPlant;
+    }
+
+    public BasePlant GetAnyPlant(Vector3Int position)
+    {
+        BasePlant mainPlant = GetBoxMainPlant(position);
+        if (mainPlant != null && !mainPlant.IsDead)
+        {
+            return mainPlant;
+        }
+        List<BasePlant> plants = GetAllStackablePlant(position);
+        foreach (var stackablePlant in plants)
+        {
+            return stackablePlant;
+        }
+        BaseGroundPlant groundPlant = GetGroundPlant(position);
+        if (groundPlant != null && !groundPlant.IsDead)
+        {
+            return groundPlant;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 判断该格子是否有墓碑
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool HasTombstone(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return true;
+        return !(info.tombstone == null);
+    }
+
+    public Tombstone GetTombstone(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        return info.tombstone;
+    }
+
+    public void AddTombstone(Tombstone tombstone, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.tombstone = tombstone;
+    }
+
+    public void RemoveTombstone(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.tombstone = null;
+    }
+
+    public bool CheckCratePlaceable(Vector3Int position)
+    {
+        bool result = true;
+        result = result && GetAnyPlant(position) == null;
+        result = result && !HasCrate(position);
+        return result;
+    }
+
+    public bool HasCrate(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return true;
+        return info.hasCrate;
+    }
+
+    public void AddCrate(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.hasCrate = true;
+    }
+
+    public void RemoveCrate(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.hasCrate = false;
+    }
+
+    /// <summary>
+    /// 查看当前是否存在合法格子用来放置箱子
+    /// </summary>
+    /// <returns></returns>
+    public bool ExistLegalGridToPlaceCrate()
+    {
+        int cols = boxInfos.GetLength(0);
+        int rows = boxInfos.GetLength(1);
+        for (int i = 0; i < cols; i++)
+        {
+            for (int j = 0; j < rows; j++)
+            {
+                if (!boxInfos[i, j].hasCrate)
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    public GameObject GetFloatObj(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+
+        if (info.floatObj == null)
+        {
+            GameObject floatObj = new();
+            floatObj.transform.position = position;
+            floatObj.AddComponent<FloatOnPool>();
+            info.floatObj = floatObj;
+            return floatObj;
+        }
+        else
+        {
+            return info.floatObj;
+        }
+    }
+
+    /// <summary>
+    /// 判断该格子是否存在弹坑
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool HasCrater(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return true;
+        return info.hasCrater;
+    }
+
+    public void AddCrater(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.hasCrater = true;
+    }
+
+    public void RemoveCrater(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.hasCrater = false;
+    }
+
+    public List<GameObject> GetAllBasePlant(BasePlantType plantType)
+    {
+        var result = new List<GameObject>();
+        if (plantType == BasePlantType.Lilipad)
+        {
+            for (int i = 0; i < boxInfos.GetLength(0); i++)
+            {
+                for (int j = 0; j < boxInfos.GetLength(1); j++)
+                {
+                    if (boxInfos[i, j] != null && boxInfos[i, j].mainPlant != null && boxInfos[i, j].baseGroundPlant.GetType() == Util.GetBasePlantType(plantType))
+                    {
+                        result.Add(boxInfos[i, j].baseGroundPlant.gameObject);
+                    }
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < boxInfos.GetLength(0); i++)
+            {
+                for (int j = 0; j < boxInfos.GetLength(1); j++)
+                {
+                    if (boxInfos[i, j] != null && boxInfos[i, j].mainPlant != null && boxInfos[i, j].mainPlant.GetType() == Util.GetBasePlantType(plantType))
+                    {
+                        result.Add(boxInfos[i, j].mainPlant.gameObject);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    public void AddIce(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.hasIce = true;
+    }
+
+    public void RemoveIce(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.hasIce = false;
+    }
+
+    public Ladder GetLadder(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+
+        return info.ladder;
+    }
+
+    public void AddLadder(Ladder ladder, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+
+        info.ladder = ladder;
+    }
+
+    public void RemoveLadder(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+
+        info.ladder = null;
+    }
+
+    /// <summary>
+    /// 更新种植后的网格，标记为 是否为移动植物
+    /// </summary>
+    /// <param name="plant"></param>
+    /// <param name="position"></param>
+    /// <param name="isMove"></param>
+    public void UpdateGridAfterPlace(BasePlant plant, Vector3Int position, bool isMove)
+    {
+        if (plant.plantType.HasFlag(PlantType.BaseRequired))
+        {
+            if (plant is Cattail cattail)
+            {
+                if (!isMove)
+                {
+                    BasePlant needRemovePlant = GetGroundPlant(position);
+                    GameEvents.OnReturnToPool(needRemovePlant.name, needRemovePlant.gameObject);
+                    RemoveGroundPlant(position);
+                }
+                AddMainPlant(plant, position);
+            }
+            else if (plant is CobCannon)
+            {
+                Vector3Int cellFrontPosition = position;
+                cellFrontPosition.x += 1;
+                if (!isMove)
+                {
+                    BasePlant needRemovePlant1 = GetBoxMainPlant(position);
+                    GameEvents.OnReturnToPool(needRemovePlant1.name, needRemovePlant1.gameObject);
+                    RemoveMainPlant(position);
+                    BasePlant needRemovePlant2 = GetBoxMainPlant(cellFrontPosition);
+                    GameEvents.OnReturnToPool(needRemovePlant2.name, needRemovePlant2.gameObject);
+                    RemoveMainPlant(cellFrontPosition);
+                }
+                AddMainPlant(plant, position);
+                AddMainPlant(plant, cellFrontPosition);
+            }
+            else
+            {
+                if (!isMove)
+                {
+                    BasePlant needRemovePlant = GetBoxMainPlant(position);
+                    GameEvents.OnReturnToPool(needRemovePlant.name, needRemovePlant.gameObject);
+                    RemoveMainPlant(position);
+                }
+                AddMainPlant(plant, position);
+            }
+            LevelManager.Instance.AddOnlyOneUnit(plant.GetType());
+        }
+        if (plant.plantType.HasFlag(PlantType.LilyPad))
+        {
+            AddGroundPlant(plant.GetComponent<LilyPad>(), position);
+        }
+        else if (plant.plantType.HasFlag(PlantType.Pot))
+        {
+            AddGroundPlant(plant.GetComponent<Pot>(), position);
+        }
+        else if (plant.plantType.HasFlag(PlantType.Stackable))
+        {
+            AddStackablePlant(plant, position);
+        }
+        else if (plant.plantType.HasFlag(PlantType.CoffeeBean))
+        {
+            // 空置，无需操作
+        }
+        else
+        {
+            AddMainPlant(plant, position);
+        }
+        plant.cellPosition = position;
+    }
+
+    public void UpdateGridAfterRemove(BasePlant plant, Vector3Int position)
+    {
+        if (plant.plantType.HasFlag(PlantType.BaseRequired))
+        {
+            if (plant is CobCannon)
+            {
+                Vector3Int cellFrontPosition = position;
+                cellFrontPosition.x += 1;
+                RemoveMainPlant(position);
+                RemoveMainPlant(cellFrontPosition);
+            }
+            else
+            {
+                RemoveMainPlant(position);
+                LevelManager.Instance.RemoveOnlyOneUnit(plant.GetType());
+            }
+        }
+        if (plant.plantType.HasFlag(PlantType.LilyPad))
+        {
+            RemoveGroundPlant(position);
+        }
+        else if (plant.plantType.HasFlag(PlantType.Pot))
+        {
+            RemoveGroundPlant(position);
+        }
+        else if (plant.plantType.HasFlag(PlantType.Stackable))
+        {
+            RemoveStackablePlant(plant, position);
+        }
+        else
+        {
+            RemoveMainPlant(position);
+        }
+    }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (boxInfos == null || groundGridInfo == null)
+            return;
+
+        int width = boxInfos.GetLength(0);
+        int height = boxInfos.GetLength(1);
+
+        for (int x = -6; x < width - 6; x++)
+        {
+            for (int y = -3; y <= height - 4; y++)
+            {
+                Vector3Int cellPos = new Vector3Int(x, y);
+                Vector3 worldPos = grid.CellToWorld(cellPos);
+
+                // 获取格子状态
+                int groundType = CheckGrid(cellPos);
+                bool hasPlant = GetAnyPlant(cellPos) != null;
+                bool hasTombstone = HasTombstone(cellPos);
+                bool hasCrater = HasCrater(cellPos);
+                bool canPlace = !hasPlant && !hasTombstone && !hasCrater;
+
+                // 确定边框颜色
+                Color borderColor;
+                if (hasTombstone)
+                {
+                    borderColor = Color.black;
+                }
+                else if (!canPlace)
+                {
+                    borderColor = Color.red;
+                }
+                else
+                {
+                    borderColor = groundType switch
+                    {
+                        // 陆地
+                        0 => Color.green,
+                        // 水池
+                        1 => Color.blue,
+                        // 屋顶
+                        2 => new Color(0.5f, 0.25f, 0f),// 棕色
+                        _ => Color.gray,
+                    };
+                }
+
+                // 绘制边框
+                Gizmos.color = borderColor;
+                Vector3 cellSize = grid.cellSize;
+                Vector3 center = worldPos + new Vector3(cellSize.x / 2, cellSize.y / 2, 0);
+                Vector3 size = new Vector3(cellSize.x * 0.95f, cellSize.y * 0.95f, 0);
+
+                Gizmos.DrawWireCube(center, size);
+            }
+        }
+    }
+#endif
 }

@@ -62,7 +62,7 @@ public class CatapultZombie : BaseZombie
             for (int i = -6; i <= 2; i++)
             {
                 Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 4);
-                targetObj = GridManager.Instance.GetCellAnyPlant(cell);
+                targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {
                     targetEnemy = targetObj.gameObject;
@@ -85,7 +85,7 @@ public class CatapultZombie : BaseZombie
             for (int i = -6; i <= 2; i++)
             {
                 Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 4);
-                targetObj = GridManager.Instance.GetCellAnyPlant(cell);
+                targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {
                     targetEnemy = targetObj.gameObject;

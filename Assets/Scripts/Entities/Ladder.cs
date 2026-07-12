@@ -1,17 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class Ladder : MonoBehaviour
 {
     private List<Vector2> groundPoints = new();
     private readonly List<Vector2> placePoints = new();
-    private List<Vector2> tempPoints = new();
+    private readonly List<Vector2> tempPoints = new();
 
     public bool active;
-    public BasePlant placePlant;
     public EdgeCollider2D affectedGround;
 
-    public void PlaceLadder()
+    public Vector3Int cellPosition;
+
+    public void PlaceLadder(Vector3Int position)
     {
         RaycastHit2D hit = Physics2D.Raycast(transform.position, -transform.up, 1f, Util.GROUND_LAYER);
         if (hit.collider == null)
@@ -42,8 +44,9 @@ public class Ladder : MonoBehaviour
 
         groundPoints.Sort((a, b) => a.x.CompareTo(b.x));
 
+        cellPosition = position;
+        GridManager.Instance.AddLadder(this, cellPosition);
         affectedGround.points = groundPoints.ToArray();
-        placePlant.bePlaceLadder = true;
         active = true;
     }
 
@@ -57,10 +60,9 @@ public class Ladder : MonoBehaviour
             if (tempPoints.Contains(point))
                 tempPoints.Remove(point);
         }
+        GridManager.Instance.RemoveLadder(cellPosition);
         groundPoints = tempPoints;
         affectedGround.points = groundPoints.ToArray();
-        placePlant.bePlaceLadder = false;
-        placePlant = null;
         affectedGround = null;
         active = false;
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
@@ -68,7 +70,6 @@ public class Ladder : MonoBehaviour
 
     private void OnDestroy()
     {
-        placePlant = null;
         affectedGround = null;
         active = false;
     }

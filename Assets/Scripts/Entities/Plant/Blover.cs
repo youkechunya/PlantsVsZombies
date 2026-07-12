@@ -53,7 +53,7 @@ public class Blover : BasePlant
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

@@ -25,8 +25,6 @@ public class GargantuarZombie : BaseZombie
     [SerializeField] protected GameObject impPrefab;
     protected bool throwedImp;
 
-    protected List<BasePlant> onceAttack = new();
-
     [SerializeField] protected SpriteRenderer telephonepole;
     [SerializeField] protected Sprite[] telephonepoleSprite;
 
@@ -83,7 +81,6 @@ public class GargantuarZombie : BaseZombie
     public override void Attack()
     {
         AudioManager.Instance.sfxPool.PlaySFX(attackSound);
-        onceAttack.Clear();
         if (targetEnemy == null)
             return;
 
@@ -95,33 +92,21 @@ public class GargantuarZombie : BaseZombie
         if (targetEnemy.TryGetComponent(out BasePlant plant))
         {
             // 对格子所有植物的伤害判定
-            BasePlant plants = GridManager.Instance.GetCellAnyPlant(plant.cellPosition);
-            int checkCount = 0;
+            BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
             do
             {
-                checkCount++;
-
-                // 如果检查次数太多，报错并退出
-                if (checkCount > 50)
+                if (basePlant == null)
+                    break;
+                if (basePlant is CharredPlant || basePlant is IceShroom)
                 {
-                    Debug.LogError($"死循环检测！检查了 {checkCount} 次，强制退出！");
-                    break;  // 强制退出循环
+                    basePlant.InstantDead();
                 }
-                if (plants != null && !plants.IsDead)
+                else
                 {
-                    if (plants is CharredPlant || plants is IceShroom)
-                    {
-                        plants.InstantDead();
-                    }
-                    else
-                    {
-                        // 造成伤害
-                        plants.TakeDamage(gameObject, plant.Health, transform.position, false, false);
-                    }
-                    onceAttack.Add(plants);
-                    plants = GridManager.Instance.GetCellAnyPlant(plant.cellPosition);
+                    basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, false, false);
                 }
-            } while (plants != null && !plants.IsDead && !onceAttack.Contains(plants));
+                basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
+            } while (basePlant != null);
 
             if (Elite)
             {

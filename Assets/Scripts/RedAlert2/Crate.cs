@@ -122,7 +122,7 @@ public class Crate : MonoBehaviour
             buff.GetComponent<Buff>().getBuffObj = getter.GetComponent<BaseCharacter>();
             buff.GetComponent<Buff>().GetBuffLayer = layer;
         }
-        GridManager.Instance.UpdateCrateGrid(CellPosition, 1);
+        GridManager.Instance.RemoveCrate(CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

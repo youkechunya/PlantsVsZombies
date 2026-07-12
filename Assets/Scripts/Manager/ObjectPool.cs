@@ -183,18 +183,21 @@ public class ObjectPool : MonoBehaviour
     }
 
     /// <summary>
-    /// 将排除某部分的所有取出的对象返回对象池
+    /// 将等待的僵尸返回对象池
     /// </summary>
-    public void ReturnAll(string withouts)
+    public void ReturnAllWaitingZombie()
     {
         if (activeObject == null || activeObject.Count == 0)
             return;
 
         var tempList = new List<GameObject>(activeObject);
-        tempList.ForEach(i =>
+        foreach(var i in tempList)
         {
-            if (i.name.Replace("(Clone)", "").Trim() != withouts)
+            if (!i.TryGetComponent(out BaseZombie zombie))
+                continue;
+
+            if (zombie.WaitingStart)
                 ReturnToPool(i.name, i);
-        });
+        }
     }
 }

@@ -17,7 +17,7 @@ public class CoffeeBean : BasePlant
 
     public void Effect()
     {
-        BasePlant plant = GridManager.Instance.GetCellNormalPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetBoxMainPlant(cellPosition);
         if (plant == null)
         {
             GameEvents.OnReturnToPool(gameObject.name, gameObject);

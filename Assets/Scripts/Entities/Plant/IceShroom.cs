@@ -82,11 +82,10 @@ public class IceShroom : BasePlant
             }
         }
 
-        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
-
         affectedZombies.Clear();
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -94,9 +93,11 @@ public class IceShroom : BasePlant
     {
         if (shroom.IsSleeping)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
             if (baseGroundPlant != null)
+            {
                 baseGroundPlant.RemoveFromBaseGroundPlant();
+            }
+            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         else

@@ -78,7 +78,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         buttons.SetActive(true);
         zombieRemainText.SetActive(true);
         // 将所有物体返回对象池
-        ObjectPool.Instance.ReturnAll("Tombstone");
+        ObjectPool.Instance.ReturnAllWaitingZombie();
         GlobalManager.Instance.InTheGame = true;
         // 播放BGM
         GameEvents.OnBGMPlay(LevelManager.Instance.levelConfig.bgm);

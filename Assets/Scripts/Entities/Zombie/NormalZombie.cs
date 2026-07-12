@@ -128,7 +128,10 @@ public class NormalZombie : BaseZombie
     protected override void WaitingEvent()
     {
         animator.SetFloat("Moving", -3);
-        int randomIdle = Random.Range(0, 2);
-        animator.SetFloat("IdleState", randomIdle);
+        if (Util.HasParameter(animator, "IdleState"))
+        {
+            int randomIdle = Random.Range(0, 2);
+            animator.SetFloat("IdleState", randomIdle);
+        }
     }
 }

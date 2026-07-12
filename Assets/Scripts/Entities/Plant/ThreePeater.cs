@@ -9,7 +9,10 @@ public class ThreePeater : PeaShooter
     [SerializeField] protected Transform[] shootPointList;
 
     protected LevelConfig levelConfig;
-    protected float detectedYOffset;
+    /// <summary>
+    /// 每一行的偏移
+    /// </summary>
+    protected float eachRowYOffset;
 
     protected int currentPeaIndex = 0;
 
@@ -26,17 +29,17 @@ public class ThreePeater : PeaShooter
         {
             case MapType.FrontyardDay:
             case MapType.FrontyardNight:
-                detectedYOffset = 1f;
+                eachRowYOffset = 1f;
                 edgeRowIndex = 4;
                 break;
             case MapType.BackyardDay:
             case MapType.BackyardNight:
-                detectedYOffset = 0.8f;
+                eachRowYOffset = 0.8f;
                 edgeRowIndex = 5;
                 break;
             case MapType.RoofDay:
             case MapType.RoofNight:
-                detectedYOffset = 1f;
+                eachRowYOffset = 0.8f;
                 edgeRowIndex = 4;
                 break;
         }
@@ -79,8 +82,8 @@ public class ThreePeater : PeaShooter
     protected override bool DetectedCondition()
     {
         return DetectedRay(transform.position, false, transform.right, true) ||
-            DetectedRay(transform.position + new Vector3(0, detectedYOffset, 0), false, transform.right, true) ||
-            DetectedRay(transform.position + new Vector3(0, -detectedYOffset, 0), false, transform.right, true);
+            DetectedRay(transform.position + new Vector3(0, eachRowYOffset, 0), false, transform.right, true) ||
+            DetectedRay(transform.position + new Vector3(0, -eachRowYOffset, 0), false, transform.right, true);
     }
 
     public override void Attack()
@@ -114,15 +117,7 @@ public class ThreePeater : PeaShooter
                     else
                     {
                         projectileRow = row - 1;
-                        if (LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight)
-                        {
-                            if (projectileRow == 0 || projectileRow == 1 || projectileRow == 2)
-                                projectileChangeRowY = 2 - projectileRow;
-                            else
-                                projectileChangeRowY = 2.4f - projectileRow;
-                        }
-                        else
-                            projectileChangeRowY = 1.8f - projectileRow;
+                        projectileChangeRowY = transform.position.y + eachRowYOffset;
                         needChangeRow = true;
                     }
                     break;
@@ -144,21 +139,13 @@ public class ThreePeater : PeaShooter
                     else
                     {
                         projectileRow = row + 1;
-                        if (LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight)
-                        {
-                            if (projectileRow == 0 || projectileRow == 1 || projectileRow == 2)
-                                projectileChangeRowY = 2 - projectileRow;
-                            else
-                                projectileChangeRowY = 2.4f - projectileRow;
-                        }
-                        else
-                            projectileChangeRowY = 1.8f - projectileRow;
+                        projectileChangeRowY = transform.position.y - eachRowYOffset;
                         needChangeRow = true;
                     }
                     break;
             }
             projectile.InitializedProjectile(projectileRow, gameObject, radiance: Radiance,
-                needChangeRow: needChangeRow, changeRowY: projectileChangeRowY,changeRowPosition:projectileChangeRowY);
+                needChangeRow: needChangeRow, changeRowY: projectileChangeRowY, changeRowPosition: projectileChangeRowY);
         }
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);

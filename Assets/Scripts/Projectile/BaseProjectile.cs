@@ -55,6 +55,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public bool needChangeRow;
     public float changeRowY;
     public float changeRowPosition;
+    protected bool changingRow;
 
     protected bool antiAir;
 
@@ -92,6 +93,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         needChangeRow = false;
         initialized = false;
         transform.parent.DOKill();
+        changingRow = true;
     }
 
     protected virtual void Update()
@@ -134,6 +136,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         }
         else
         {
+            if (changingRow)
+                return;
+
             GroundRow row = CheckGroundBeHitInRange();
             if (row != null)
             {
@@ -219,10 +224,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             if (collider.TryGetComponent(out GroundRow groundRow))
             {
                 // ÐÐÊýÅÐ¶¨
-                if (groundRow.row != row)
-                    continue;
-
-                return groundRow;
+                if (groundRow.row == row)
+                    return groundRow;
             }
         }
 
@@ -449,12 +452,16 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         this.targetObj = targetObj;
         this.targetPosition = targetPosition;
         this.track = track;
+
+        changingRow = true;
         if (needChangeRow)
         {
             this.changeRowY = changeRowY;
             this.changeRowPosition = changeRowPosition;
-            transform.parent.DOMoveY(changeRowPosition, 0.3f);
+            transform.parent.DOMoveY(changeRowPosition, 0.3f).OnComplete(() => changingRow = false);
         }
+        else
+            changingRow = false;
 
         enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;
         DamageCalculator();

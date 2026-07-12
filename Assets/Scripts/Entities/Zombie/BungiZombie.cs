@@ -66,7 +66,7 @@ public class BungiZombie : BaseZombie
             for (int j = -3; j <= 1; j++)
             {
                 cell = new Vector3Int(i, j);
-                if (GridManager.Instance.GetCellAnyPlant(cell))
+                if (GridManager.Instance.GetAnyPlant(cell))
                     plants.Add(cell);
             }
         }
@@ -201,7 +201,7 @@ public class BungiZombie : BaseZombie
 
     public void Move()
     {
-        BasePlant plant = GridManager.Instance.GetCellAnyPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetAnyPlant(cellPosition);
         if (plant != null)
         {
             plant.Buttering = true;

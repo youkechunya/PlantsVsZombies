@@ -53,7 +53,7 @@ public class Boom : MonoBehaviour
                 if (!InExplosionRange(zombie))
                     continue;
 
-                if (zombie.charredPlants.Contains(owner))
+                if (owner != null && zombie.charredPlants.Contains(owner))
                     continue;
 
                 if (collider.TryGetComponent(out ZamboniZombie zamboni))
@@ -74,7 +74,8 @@ public class Boom : MonoBehaviour
                 if (radiance)
                     Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
                 zombie.TakeDamage(Owner, damage, transform.position, IsCharred);
-                zombie.charredPlants.Add(owner);
+                if (owner != null)
+                    zombie.charredPlants.Add(owner);
                 effectCharacter.Add(zombie);
             }
             else if (collider.TryGetComponent<BasePlant>(out var plant))
@@ -101,24 +102,28 @@ public class Boom : MonoBehaviour
                 }
             }
         }
-        Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, boomRadius, Util.LADDER_LAYER);
-        foreach (Collider2D col in ladders)
+
+        if (isCharred)
         {
-            if (col == null || col.gameObject == null)
-                continue;
-
-            if (!col.TryGetComponent<Ladder>(out var ladder))
-                continue;
-
-            if (ladder.active && ladder.affectedGround != null)
+            Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, boomRadius, Util.LADDER_LAYER);
+            foreach (Collider2D col in ladders)
             {
-                ladder.RemoveLadder();
-            }
-            else
-            {
-                if (!ladder.active)
+                if (col == null || col.gameObject == null)
+                    continue;
+
+                if (!col.TryGetComponent<Ladder>(out var ladder))
+                    continue;
+
+                if (ladder.active && ladder.affectedGround != null)
                 {
-                    Destroy(col.gameObject);
+                    ladder.RemoveLadder();
+                }
+                else
+                {
+                    if (!ladder.active)
+                    {
+                        Destroy(col.gameObject);
+                    }
                 }
             }
         }

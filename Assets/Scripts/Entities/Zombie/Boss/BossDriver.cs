@@ -206,7 +206,7 @@ public class BossDriver : BaseZombie
             for (int j = -3; j <= 1; j++)
             {
                 cell = new Vector3Int(i, j);
-                if (GridManager.Instance.GetCellAnyPlant(cell))
+                if (GridManager.Instance.GetAnyPlant(cell))
                 {
                     animator.SetBool("Trample", true);
                     int row;

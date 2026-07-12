@@ -91,6 +91,8 @@ public class Squash : BasePlant
             offset += 0.63f;
         else if (zombieType is GargantuarZombie)
             offset += 0.5f;
+        else if (zombieType is LadderZombie)
+            offset += 0.6f;
 
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"squash_hmm{randomSound}");
@@ -131,7 +133,8 @@ public class Squash : BasePlant
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
 
         float percent = Random.Range(0.0f, 100.0f);

@@ -46,7 +46,7 @@ public class BaseGroundPlant : BasePlant
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
     {
-        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
+        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
         if (pumpkin != null)
         {
             pumpkin.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);

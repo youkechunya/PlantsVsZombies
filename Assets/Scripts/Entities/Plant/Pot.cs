@@ -5,6 +5,7 @@ public class Pot : BaseGroundPlant
     protected override void DeadEvent(GameObject attacker)
     {
         base.DeadEvent(attacker);
-        GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(Pot));
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

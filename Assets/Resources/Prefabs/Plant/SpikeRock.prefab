@@ -426,6 +426,7 @@ MonoBehaviour:
   isDead: 0
   epicUnit: 1
   ignoreNextDamage: 0
+  mainPoint: {fileID: 0}
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -437,6 +438,7 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   frozen: 0
+  poisonable: 1
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
@@ -470,6 +472,7 @@ MonoBehaviour:
   bungi: 0
   giant: 0
   tallWall: 0
+  regularUnit: 0
   charredPlants: []
   ironArmor: []
   launchHeight: 9
@@ -480,6 +483,7 @@ MonoBehaviour:
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 400
+  requirePlantType: 7
   movable: 0
   bePlaceLadder: 0
   baseDamage: 40

@@ -177,7 +177,7 @@ public class ZamboniZombie : BaseZombie
         {
             cellPosition.x += 1;
             cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
-            GridManager.Instance.UpdateIceGrid(cellPosition, 1);
+            GridManager.Instance.AddIce(cellPosition);
         }
 
         RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, false);

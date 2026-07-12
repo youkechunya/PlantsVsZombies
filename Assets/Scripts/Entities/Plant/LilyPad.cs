@@ -33,6 +33,7 @@ public class LilyPad : BaseGroundPlant
     protected override void DeadEvent(GameObject attacker)
     {
         base.DeadEvent(attacker);
-        GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(LilyPad));
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

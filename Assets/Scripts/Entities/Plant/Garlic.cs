@@ -16,7 +16,7 @@ public class Garlic : WallNut
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
     {
-        if (attacker.TryGetComponent(out BaseZombie zombie))
+        if (attacker != null && attacker.TryGetComponent(out BaseZombie zombie))
         {
             if (zombie is GargantuarZombie || zombie is ZamboniZombie)
             {

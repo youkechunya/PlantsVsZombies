@@ -24,7 +24,7 @@ public class Imitater : BasePlant
     {
         GameObject particle = ParticlePool.Instance.GetFromPool(imitateParticle.name);
         particle.transform.position = transform.position;
-        BasePlant plant = GridManager.Instance.GetCellNormalPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetBoxMainPlant(cellPosition);
         if (plant == null)
             plant = this;
         else if (plant.plantType.HasFlag(PlantType.BaseRequired))

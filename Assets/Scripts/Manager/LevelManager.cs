@@ -386,59 +386,6 @@ public class LevelManager : MonoBehaviour
             Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
             trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
         }
-
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            int MAX_RETRY_COUNT = 100;
-            // 如果没有合法位置，等待后跳过本次生成
-            if (!GridManager.Instance.ExistLegalGridToPlaceCrate())
-            {
-                return;
-            }
-
-            Vector3 position = new(0, 0);
-            int row = 0;
-            int retryCount = 0;
-            Vector3Int cellPosition = new(0, 0);
-
-            // 添加重试次数限制
-            do
-            {
-                // 如果重试次数过多，直接跳出循环
-                if (retryCount >= MAX_RETRY_COUNT)
-                {
-                    Debug.LogWarning("无法找到合法位置生成箱子，跳过本次生成");
-                    break;
-                }
-
-                float randomX = UnityEngine.Random.Range(-3f, 4.5f);
-                float randomY = UnityEngine.Random.Range(-3f, 2f);
-                position = new Vector3(randomX, randomY);
-                cellPosition = GridManager.grid.WorldToCell(position);
-                cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
-                cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
-                Debug.Log(cellPosition);
-                retryCount++;
-            } while (!GridManager.Instance.CheckGridCanPlaceCrate(cellPosition));
-
-            // 如果找到了合法位置才生成
-            if (retryCount < MAX_RETRY_COUNT)
-            {
-                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
-                {
-                    if (cellPosition.x + 6 > 4)
-                        GridManager.RoofRightGrid();
-                    else
-                        GridManager.RoofLeftGrid();
-                }
-                row = totalRow - cellPosition.y - 4;
-                GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
-                crate.GetComponent<Crate>().CellPosition = cellPosition;
-                crate.GetComponent<Crate>().row = row;
-                crate.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
-                GridManager.Instance.UpdateCrateGrid(cellPosition, 0);
-            }
-        }
     }
 
     private void OnDestroy()
@@ -674,13 +621,13 @@ public class LevelManager : MonoBehaviour
                 }
 
                 float randomX = UnityEngine.Random.Range(-3f, 4.5f);
-                float randomY = UnityEngine.Random.Range(-2.85f, -2f);
+                float randomY = UnityEngine.Random.Range(-2.85f, 2f);
                 position = new Vector3(randomX, randomY);
                 cellPosition = GridManager.grid.WorldToCell(position);
                 cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
                 cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
                 retryCount++;
-            } while (!GridManager.Instance.CheckGridCanPlaceCrate(cellPosition));
+            } while (!GridManager.Instance.CheckCratePlaceable(cellPosition));
 
             // 如果找到了合法位置才生成
             if (retryCount < MAX_RETRY_COUNT)
@@ -697,7 +644,7 @@ public class LevelManager : MonoBehaviour
                 crate.GetComponent<Crate>().CellPosition = cellPosition;
                 crate.GetComponent<Crate>().row = row;
                 crate.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
-                GridManager.Instance.UpdateCrateGrid(cellPosition, 0);
+                GridManager.Instance.AddCrate(cellPosition);
             }
 
             yield return new WaitForSeconds(levelConfig.spawnCrateDuration);
@@ -763,7 +710,17 @@ public class LevelManager : MonoBehaviour
                 if (basePlant.plantType.HasFlag(PlantType.Stackable))
                 {
                     // 如果当前格子存在该叠种植物 就转为卡片
-                    if (GridManager.Instance.CheckStackableGridPlaceable(checkPoint, basePlant.GetType()))
+                    if (GridManager.Instance.GetStackablePlant(basePlant.GetType(), checkPoint))
+                    {
+                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
+                        continue;
+                    }
+                }
+                // 如果当前植物为睡莲
+                else if (basePlant.plantType.HasFlag(PlantType.LilyPad))
+                {
+                    // 如果当前格子存在植物 就转为卡片
+                    if (GridManager.Instance.GetAnyPlant(checkPoint) != null)
                     {
                         InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
                         continue;
@@ -772,8 +729,8 @@ public class LevelManager : MonoBehaviour
                 // 如果当前植物为花盆
                 else if (basePlant.plantType.HasFlag(PlantType.Pot))
                 {
-                    // 如果当前格子存在花盆或植物 就转为卡片
-                    if (GridManager.Instance.GetBaseGroundPlant(checkPoint, typeof(Pot)) != null || GridManager.Instance.ExistPlant(checkPoint))
+                    // 如果当前格子存在花盆 就转为卡片
+                    if (GridManager.Instance.GetGroundPlant(checkPoint) != null)
                     {
                         InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
                         continue;
@@ -782,7 +739,7 @@ public class LevelManager : MonoBehaviour
                 else
                 {
                     // 如果当前格子不可种植 就转为卡片
-                    if (!GridManager.Instance.CheckGridPlaceable(checkPoint))
+                    if (!GridManager.Instance.PlantPlaceable(basePlant, checkPoint, false))
                     {
                         InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
                         continue;

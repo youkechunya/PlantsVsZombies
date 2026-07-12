@@ -90,6 +90,8 @@ public class JackboxZombie : BaseZombie
 
     protected virtual void Explosion()
     {
+        if (!gameObject.activeInHierarchy)
+            return;
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosion.name);
         boomParticle.transform.position = transform.position;

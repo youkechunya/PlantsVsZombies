@@ -50,7 +50,9 @@ public class DoomShroom : CharredPlant
             radiation.transform.position = transform.position;
         }
 
-        GridManager.Instance.UpdatePlantGrid(cellPosition, true, this);
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.AddCrater(cellPosition);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     /// <summary>
@@ -77,13 +79,11 @@ public class DoomShroom : CharredPlant
     {
         if (shroom.IsSleeping)
         {
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
             if (baseGroundPlant != null)
             {
                 baseGroundPlant.RemoveFromBaseGroundPlant();
-                GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition,baseGroundPlant.GetType());
-                GameEvents.OnReturnToPool(baseGroundPlant.name, baseGroundPlant.gameObject);
             }
+            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         else

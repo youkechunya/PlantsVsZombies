@@ -35,7 +35,7 @@ public class TombstoneManager : MonoBehaviour
                     {
                         int random = Random.Range(-3, 2);
                         position.y = random;
-                    } while (GridManager.Instance.ExistTombstone(position));
+                    } while (GridManager.Instance.HasTombstone(position));
                     int randomStone = Random.Range(0, tombstones.Length);
                     GameObject obj = ObjectPool.Instance.GetFromPool(tombstone.name);
                     Tombstone stone = obj.GetComponent<Tombstone>();
@@ -43,7 +43,7 @@ public class TombstoneManager : MonoBehaviour
                     stone.mound.sprite = mounds[randomStone];
                     stone.row = levelManager.totalRow - position.y - 4;
                     obj.transform.position = GridManager.grid.GetCellCenterWorld(position);
-                    GridManager.Instance.UpdateTombstoneGrid(position, obj);
+                    GridManager.Instance.AddTombstone(stone, position);
                 }
             }
         }

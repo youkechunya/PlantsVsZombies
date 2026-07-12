@@ -29,7 +29,7 @@ public class Ice : MonoBehaviour
         {
             for (int i = 0; i < 9; i++)
             {
-                GridManager.Instance.UpdateIceGrid(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4), 0);
+                GridManager.Instance.RemoveIce(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4));
             }
             Destroy(gameObject);
         }

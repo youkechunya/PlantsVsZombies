@@ -18,6 +18,7 @@ public class LadderZombie : BaseZombie
         animator.SetBool("Moving", true);
         animator.SetBool("HasLadder", true);
         OnArmorBreak += BreakLadder;
+        place = false;
     }
 
     protected override void OnDisable()
@@ -41,13 +42,10 @@ public class LadderZombie : BaseZombie
             targetEnemy = hit.collider.gameObject;
             if (targetEnemy.TryGetComponent(out BasePlant plant) && plant is WallNut && plant is not Garlic)
             {
-                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(plant.cellPosition, typeof(Pumpkin));
-                if (pumpkin != null)
-                {
-                    plant = pumpkin;
-                }
-                if (plant.bePlaceLadder)
+                // 如果存在梯子就跳过
+                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
                     return;
+
                 if (place)
                 {
                     ChangeState(ZombieState.Attacking);
@@ -69,7 +67,7 @@ public class LadderZombie : BaseZombie
         if (targetEnemy == null) return;
         if (targetEnemy.TryGetComponent(out BasePlant plant))
         {
-            if (plant.bePlaceLadder)
+            if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
             {
                 animator.SetBool("Place", false);
                 return;
@@ -78,8 +76,7 @@ public class LadderZombie : BaseZombie
             GameObject ladder = ObjectPool.Instance.GetFromPool(ladderPrefab.name);
             ladder.transform.position = plant.transform.position + new Vector3(0.2f, -0.1f);
             Ladder ladderAction = ladder.GetComponent<Ladder>();
-            ladderAction.placePlant = plant;
-            ladderAction.PlaceLadder();
+            ladderAction.PlaceLadder(plant.cellPosition);
             ladderSpriteRenderer.sprite = null;
         }
     }

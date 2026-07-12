@@ -39,10 +39,10 @@ public class Gravebuster : BasePlant
         dirt.transform.position = transform.position + new Vector3(0, -0.1f, 0);
         rock.transform.position = transform.position + new Vector3(0, -0.1f, 0);
         SpawnZombie();
-        GameObject tombstone = GridManager.Instance.GetGridStone(cellPosition);
-        GameEvents.OnReturnToPool(tombstone.name, tombstone);
-        GridManager.Instance.UpdateTombstoneGrid(cellPosition, null);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+        Tombstone tombstone = GridManager.Instance.GetTombstone(cellPosition);
+        GameEvents.OnReturnToPool(tombstone.name, tombstone.gameObject);
+        GridManager.Instance.RemoveTombstone(cellPosition);
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

@@ -19,19 +19,9 @@ public class Crater : MonoBehaviour
             if (GridManager.Instance.CheckGrid(cellPosition) == 1)
             {
                 // 如果当前格存在漂浮物
-                if (GridManager.Instance.CheckFloatExist(cellPosition))
-                {
-                    // 设置为父物体
-                    transform.SetParent(GridManager.Instance.GetFloatObj(cellPosition).transform);
-                }
-                else
-                {
-                    GameObject floatObj = new();
-                    floatObj.transform.position = cellPosition;
-                    floatObj.AddComponent<FloatOnPool>();
-                    transform.SetParent(floatObj.transform);
-                    GridManager.Instance.UpdateFloatGrid(cellPosition, floatObj);
-                }
+                GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
+                // 设置为父物体
+                transform.SetParent(floatObj.transform);
             }
         }
     }
@@ -56,7 +46,7 @@ public class Crater : MonoBehaviour
         yield return new WaitForSeconds(45f);
         spriteRenderer.sprite = fadingSprite;
         yield return new WaitForSeconds(45f);
-        GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+        GridManager.Instance.RemoveCrater(cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

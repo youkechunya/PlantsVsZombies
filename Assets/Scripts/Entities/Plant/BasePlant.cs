@@ -27,9 +27,9 @@ public abstract class BasePlant : BaseCharacter
 
     public PlantType plantType;
 
-    public bool movable;
+    public BasePlantType requirePlantType;
 
-    public bool bePlaceLadder;
+    public bool movable;
 
     protected override void OnEnable()
     {
@@ -37,7 +37,6 @@ public abstract class BasePlant : BaseCharacter
         Elite = false;
         ChangeState(PlantState.Idle);
         movable = true;
-        bePlaceLadder = false;
     }
 
     protected override void Update()
@@ -100,7 +99,7 @@ public abstract class BasePlant : BaseCharacter
 
         if (this is not Pumpkin && !penetrate)
         {
-            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
+            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
             if (pumpkin != null && pumpkin.Elite)
             {
                 pumpkin.TakeDamage(null, damage, transform.position);
@@ -109,7 +108,7 @@ public abstract class BasePlant : BaseCharacter
         }
 
         base.TakeDamage(attacker, damage, hitPoint, ignoreArmor);
-        
+
         Health -= DamageCalculate(damage);
         OnHealthBarUpdate?.Invoke();
         if (Health <= 0)
@@ -125,7 +124,7 @@ public abstract class BasePlant : BaseCharacter
         if (ForceProtecting)
             return;
 
-        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(cellPosition, typeof(Pumpkin));
+        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
         if (this is not Pumpkin && pumpkin != null && pumpkin.veterancySystem.Rank > 1)
         {
             pumpkin.TakeDamage(null, 500, transform.position);
@@ -148,23 +147,7 @@ public abstract class BasePlant : BaseCharacter
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            if (plantType.HasFlag(PlantType.IsBase))
-            {
-                GridManager.Instance.RemoveBasePlantGrid(cellPosition, GetType());
-            }
-            if (plantType.HasFlag(PlantType.Stackable))
-            {
-                GridManager.Instance.RemoveStackableGrid(cellPosition, GetType());
-            }
-            if (plantType.HasFlag(PlantType.LilyPad))
-            {
-                GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(LilyPad));
-            }
-            if (plantType.HasFlag(PlantType.Pot))
-            {
-                GridManager.Instance.RemoveBaseGroundPlantGrid(cellPosition, typeof(Pot));
-            }
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
+            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         }
         if (plantType.HasFlag(PlantType.BaseRequired))
         {
@@ -186,26 +169,10 @@ public abstract class BasePlant : BaseCharacter
         DeadEvent(attacker);
         OnPlantDeadOnWheelBarrow?.Invoke();
 
-        Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, 0.1f, Util.LADDER_LAYER);
-        foreach (Collider2D col in ladders)
+        Ladder ladder = GridManager.Instance.GetLadder(cellPosition);
+        if (ladder != null)
         {
-            if (col == null || col.gameObject == null)
-                continue;
-
-            if (!col.TryGetComponent<Ladder>(out var ladder))
-                continue;
-
-            if (ladder.active && ladder.affectedGround != null)
-            {
-                ladder.RemoveLadder();
-            }
-            else
-            {
-                if (!ladder.active)
-                {
-                    Destroy(col.gameObject);
-                }
-            }
+            ladder.RemoveLadder();
         }
 
         // 对精英坚果的特殊判断
@@ -227,15 +194,8 @@ public abstract class BasePlant : BaseCharacter
         // 停止当前所有协程
         StopAllCoroutines();
 
-        // 在死亡时立即更新格子状态
-        if (LevelManager.Instance != null && cellPosition != null)
-        {
-            if (plantType.HasFlag(PlantType.IsBase))
-            {
-                GridManager.Instance.RemoveBasePlantGrid(cellPosition, GetType());
-            }
-            GridManager.Instance.UpdatePlantGrid(cellPosition, false, null);
-        }
+        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     public override void UpdateSortingLayer()
