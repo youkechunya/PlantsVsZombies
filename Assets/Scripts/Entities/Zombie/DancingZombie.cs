@@ -202,7 +202,7 @@ public class DancingZombie : BaseZombie
                         if (row == 4)
                             continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
-                    backup.transform.position = transform.position + new Vector3(0, 1f, 0);
+                    backup.transform.position = transform.position + new Vector3(0, 1.25f, 0);
                     backupRow = row - 1;
                     break;
                 case 3:
@@ -212,19 +212,21 @@ public class DancingZombie : BaseZombie
                         if (row == 1)
                             continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
-                    backup.transform.position = transform.position + new Vector3(0, -1f, 0);
+                    backup.transform.position = transform.position + new Vector3(0, -1.25f, 0);
                     backupRow = row + 1;
                     break;
             }
             GameObject boomParticle = ParticlePool.Instance.GetFromPool(cloud.name);
             boomParticle.transform.position = backup.transform.position;
             BackupDancer backupConfig = backup.GetComponent<BackupDancer>();
-            backupConfig.UpdateSortingLayer();
             backupConfig.DancerIndex = dancer;
             backupConfig.OriginRank = veterancySystem.Rank;
             backupConfig.Bewitched = Bewitched;
             backupConfig.DancingZombie = this;
             backupConfig.row = backupRow;
+            backupConfig.masterSpeed = masterSpeed;
+            backupConfig.Pause = true;
+            backupConfig.UpdateSortingLayer();
             existDancerList.Add(backupConfig);
             if (!Bewitched)
                 spawner.OnSpawnNewZombie(backup);
@@ -246,7 +248,14 @@ public class DancingZombie : BaseZombie
         animator.SetBool("Moving", true);
     }
 
-    public void SpawnCompleted() => spawning = false;
+    public void SpawnCompleted()
+    {
+        spawning = false;
+        foreach (var dancer in existDancerList)
+        {
+            dancer.Pause = false;
+        }
+    }
 
     public void BackupDancerDead(int index)
     {

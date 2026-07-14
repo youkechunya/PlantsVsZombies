@@ -49,7 +49,7 @@ public class GargantuarZombie : BaseZombie
     {
         base.Update();
 
-        if (transform.position.x <= 1.5f)
+        if (transform.position.x <= 1.75f)
             return;
         if (throwedImp)
             return;

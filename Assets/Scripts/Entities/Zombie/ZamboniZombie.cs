@@ -113,6 +113,8 @@ public class ZamboniZombie : BaseZombie
 
     [SerializeField] private GameObject bobsled;
 
+    private Coroutine deadCoroutine;
+
     protected override void WaitingEvent()
     {
         CurrentMoveSpeed = 0;
@@ -252,7 +254,9 @@ public class ZamboniZombie : BaseZombie
 
     protected override void DeadEvent()
     {
-        StartCoroutine(DeadIEnumerator());
+        if (deadCoroutine != null)
+            StopCoroutine(deadCoroutine);
+        deadCoroutine = StartCoroutine(DeadIEnumerator());
     }
 
     private IEnumerator DeadIEnumerator()

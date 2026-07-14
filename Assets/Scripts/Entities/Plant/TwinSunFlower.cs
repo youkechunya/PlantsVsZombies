@@ -51,6 +51,11 @@ public class TwinSunFlower : SunFlower
 
     protected override void PauseEvent()
     {
+        RemoveAllEffect();
+    }
+
+    protected void RemoveAllEffect()
+    {
         List<Collider2D> temp = units.ToList();
         // 移除出范围的物体
         foreach (var coll in temp)
@@ -58,6 +63,12 @@ public class TwinSunFlower : SunFlower
             units.Remove(coll);
             coll.GetComponent<BaseCharacter>().Radiance = false;
         }
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        RemoveAllEffect();
     }
 
     protected override void SpecialEffect()

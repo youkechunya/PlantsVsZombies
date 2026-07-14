@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
-
 [DefaultExecutionOrder(-100)]
 public class GridManager : MonoBehaviour
 {
@@ -285,11 +283,11 @@ public class GridManager : MonoBehaviour
             if (plantType.HasFlag(PlantType.BaseRequired))
             {
                 if (plant is CobCannon)
-                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position)
-                        && HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
+                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
                 else
                 {
-                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position);
+                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position);
                 }
             }
         }
@@ -326,10 +324,10 @@ public class GridManager : MonoBehaviour
             if (plantType.HasFlag(PlantType.BaseRequired))
             {
                 if (plant is CobCannon)
-                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position)
-                        && HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
+                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
                 else
-                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position);
+                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position);
             }
         }
         else
@@ -362,10 +360,10 @@ public class GridManager : MonoBehaviour
             if (plantType.HasFlag(PlantType.BaseRequired))
             {
                 if (plant is CobCannon)
-                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position)
-                        && HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
+                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
                 else
-                    return HasSpecificMainPlant(Util.GetBasePlantType(plant.requirePlantType), position);
+                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position);
             }
         }
         else
@@ -399,19 +397,29 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 查看该格子是否存在指定主植物
+    /// 查看该格子是否存在指定植物
     /// </summary>
     /// <param name="plantType"></param>
     /// <param name="position"></param>
     /// <returns></returns>
-    public bool HasSpecificMainPlant(Type plantType, Vector3Int position)
+    public bool HasSpecificPlant(Type plantType, Vector3Int position)
     {
         var info = GetBoxInfo(position);
         if (info == null)
             return false;
-        if (info.mainPlant == null)
-            return false;
-        return info.mainPlant.GetType() == plantType;
+
+        if (plantType == typeof(LilyPad))
+        {
+            if (info.baseGroundPlant == null)
+                return false;
+            return info.baseGroundPlant.GetType() == plantType;
+        }
+        else
+        {
+            if (info.mainPlant == null)
+                return false;
+            return info.mainPlant.GetType() == plantType;
+        }
     }
 
     public BasePlant GetBoxMainPlant(Vector3Int position)
@@ -713,7 +721,7 @@ public class GridManager : MonoBehaviour
             {
                 for (int j = 0; j < boxInfos.GetLength(1); j++)
                 {
-                    if (boxInfos[i, j] != null && boxInfos[i, j].mainPlant != null && boxInfos[i, j].baseGroundPlant.GetType() == Util.GetBasePlantType(plantType))
+                    if (boxInfos[i, j] != null && boxInfos[i, j].baseGroundPlant != null && boxInfos[i, j].baseGroundPlant.GetType() == Util.GetBasePlantType(plantType))
                     {
                         result.Add(boxInfos[i, j].baseGroundPlant.gameObject);
                     }

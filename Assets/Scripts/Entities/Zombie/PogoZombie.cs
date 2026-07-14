@@ -51,6 +51,7 @@ public class PogoZombie : BaseZombie
         jumping = true;
         float targetPos;
         RaycastHit2D hit = DetectedEnemy(0.1f, Util.PLANT_LAYER, false);
+
         if (hit.collider == null)
         {
             targetPos = (transform.position - transform.right * distancePerMove).x;
@@ -61,7 +62,10 @@ public class PogoZombie : BaseZombie
             {
                 float center = hit.transform.position.x;
                 float size = hit.collider.GetComponent<BoxCollider2D>().size.x;
-                targetPos = center - size / 2 - 0.1f;
+                float plantLeft = center - size / 2;
+                float currentPos = transform.position.x;
+                float plantRight = center + size / 2;
+                targetPos = plantLeft - 0.1f;
             }
             else
             {
@@ -69,6 +73,7 @@ public class PogoZombie : BaseZombie
                 OnPogoLostByTallNut();
             }
         }
+
         AudioManager.Instance.sfxPool.PlaySFX("pogo_zombie");
         transform.DOMoveX(targetPos, jumpClip.length - Time.deltaTime * 3)
                  .SetEase(Ease.OutQuad)
@@ -80,13 +85,9 @@ public class PogoZombie : BaseZombie
         if (!hasPogo)
             return;
 
-        hasPogo = false;
-        animator.SetBool("HasPogo", hasPogo);
-        pogoSpriteRenderer.sprite = null;
         Vector3 lostPos = transform.position;
         lostPos.y = originY;
-        transform.DOKill();
-        transform.DOMove(lostPos, 0.25f);
+        LostPogo(lostPos);
     }
 
     private void OnPogoLostByTallNut()
@@ -94,12 +95,17 @@ public class PogoZombie : BaseZombie
         if (!hasPogo)
             return;
 
-        hasPogo = false;
-        animator.SetBool("HasPogo", hasPogo);
-        pogoSpriteRenderer.sprite = null;
         Vector3 lostPos = transform.position;
         lostPos.x += 1f;
         lostPos.y = originY + 0.18f;
+        LostPogo(lostPos);
+    }
+
+    private void LostPogo(Vector3 lostPos)
+    {
+        hasPogo = false;
+        animator.SetBool("HasPogo", hasPogo);
+        pogoSpriteRenderer.sprite = null;
         transform.DOKill();
         transform.DOMove(lostPos, 0.25f);
     }

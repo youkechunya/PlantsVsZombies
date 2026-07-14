@@ -22,6 +22,8 @@ public class GlobalManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        Screen.SetResolution(1536, 864, false);
+
         advantureCompleted = new bool[advantureLevelCount];
         miniGameCompleted = new bool[miniGameCount];
         challengeCompleted = new bool[challengeCount];

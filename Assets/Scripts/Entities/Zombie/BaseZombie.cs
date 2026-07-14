@@ -295,7 +295,7 @@ public abstract class BaseZombie : BaseCharacter
                 return;
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                if (!giant && GridManager.Instance.GetLadder(plant.cellPosition) != null)
                     return;
             }
             targetEnemy = hit.collider.gameObject;
@@ -323,7 +323,7 @@ public abstract class BaseZombie : BaseCharacter
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
                 // 如果存在梯子就跳过
-                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                if (!giant && GridManager.Instance.GetLadder(plant.cellPosition) != null)
                 {
                     ResetToWalking();
                     return;

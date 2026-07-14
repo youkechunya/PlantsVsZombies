@@ -32,24 +32,24 @@ public class BackupDancer : BaseZombie
         set
         {
             dancerIndex = value;
-            switch (value)
-            {
-                case 0:
-                    offset = new Vector3(-1f, 0);
-                    break;
-                case 1:
-                    offset = new Vector3(1f, 0);
-                    break;
-                case 2:
-                    offset = new Vector3(0, 1f);
-                    break;
-                case 3:
-                    offset = new Vector3(0, -1f);
-                    break;
-            }
+            //switch (value)
+            //{
+            //    case 0:
+            //        offset = new Vector3(-1f, 0);
+            //        break;
+            //    case 1:
+            //        offset = new Vector3(1f, 0);
+            //        break;
+            //    case 2:
+            //        offset = new Vector3(0, 1f);
+            //        break;
+            //    case 3:
+            //        offset = new Vector3(0, -1f);
+            //        break;
+            //}
         }
     }
-    private Vector3 offset;
+    //private Vector3 offset;
 
     protected override void Initialized()
     {
@@ -59,15 +59,15 @@ public class BackupDancer : BaseZombie
         animator.SetBool("Moving", true);
     }
 
-    protected override void Update()
-    {
-        if (DancingZombie != null)
-        {
-            transform.position = DancingZombie.transform.position + offset;
-        }
+    //protected override void Update()
+    //{
+    //    if (DancingZombie != null)
+    //    {
+    //        transform.position = DancingZombie.transform.position + offset;
+    //    }
 
-        base.Update();
-    }
+    //    base.Update();
+    //}
 
     protected override void OnDisable()
     {
