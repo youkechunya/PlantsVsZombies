@@ -220,8 +220,8 @@ public class ZombieSpawner : MonoBehaviour
                     } while (randomRow == 2 || randomRow == 3);
                 }
             }
-            float randomSpeed = Random.Range(0.7f, 1.1f);
-            SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeed, randomRow);
+            float randomSpeedModifier = Random.Range(-0.3f,0.1f);
+            SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeedModifier, randomRow);
         }
     }
 
@@ -237,7 +237,7 @@ public class ZombieSpawner : MonoBehaviour
             GameObject newZombie = ObjectPool.Instance.GetFromPool(boss.type.ToString());
             BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
             zombie.GetComponent<SortingGroup>().sortingOrder = 9999;
-            zombie.masterSpeed = 1f;
+            zombie.masterSpeed.ResetValue();
             newZombie.GetComponent<Animator>().speed = 1f;
             Vector3 spawnPosition = new(7, 3.61f);
             newZombie.transform.position = spawnPosition;
@@ -353,8 +353,8 @@ public class ZombieSpawner : MonoBehaviour
                             } while (randomRow == 2 || randomRow == 3);
                         }
                     }
-                    float randomSpeed = Random.Range(0.7f, 1.1f);
-                    SpawnZombie(waveInfo[i].type.ToString(), randomSpeed, randomRow);
+                    float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
+                    SpawnZombie(waveInfo[i].type.ToString(), randomSpeedModifier, randomRow);
                 }
             }
             float yetiSpawn = Random.Range(0.0f, 100.0f);
@@ -368,8 +368,8 @@ public class ZombieSpawner : MonoBehaviour
                         randomRow = Random.Range(0, totalRow);
                     } while (randomRow == 2 || randomRow == 3);
                 }
-                float randomSpeed = Random.Range(0.7f, 1.1f);
-                SpawnZombie("YetiZombie", randomSpeed, randomRow);
+                float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
+                SpawnZombie("YetiZombie", randomSpeedModifier, randomRow);
             }
             StartCoroutine(OnWaveMoving());
         }
@@ -616,14 +616,15 @@ public class ZombieSpawner : MonoBehaviour
     /// <param name="moveSpeed"></param>
     /// <param name="spawnRow"></param>
     /// <param name="spawnPosition"></param>
-    public void SpawnZombie(string zombieName, float moveSpeed, int spawnRow)
+    public void SpawnZombie(string zombieName, float speedModifier, int spawnRow)
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
         zombie.row = spawnRow;
         zombie.UpdateSortingLayer();
-        zombie.masterSpeed = moveSpeed * LevelConfig.zombieSpeedMagnification;
-        newZombie.GetComponent<Animator>().speed = moveSpeed;
+        float speedModifierPercent = speedModifier + (LevelConfig.zombieSpeedMagnification - 1);
+        zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
+        newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
         float randomOffset = Random.Range(-0.5f, 0.5f);
         Vector3 spawnPosition = new(6.2f + randomOffset, yStart - spawnRow * LevelManager.Instance.rowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;

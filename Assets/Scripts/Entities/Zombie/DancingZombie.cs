@@ -99,6 +99,13 @@ public class DancingZombie : BaseZombie
         StartSpawn();
     }
 
+    protected override void UpdateAttacking()
+    {
+        if (transform.eulerAngles.y % 360 == 180)
+            RotationMyself();
+        base.UpdateAttacking();
+    }
+
     protected override void Dead(GameObject attacker)
     {
         foreach (var dancer in existDancerList)

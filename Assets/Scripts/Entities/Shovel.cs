@@ -36,6 +36,10 @@ public class Shovel : Prop
             LevelManager.Instance.selectedProp = false;
             AudioManager.Instance.sfxPool.PlaySFX("plant2");
             Vector3Int cellPosition = currentFocusPlant.cellPosition;
+            if (currentFocusPlant.baseGroundPlant != null)
+            {
+                currentFocusPlant.baseGroundPlant.RemoveFromBaseGroundPlant();
+            }
             GridManager.Instance.UpdateGridAfterRemove(currentFocusPlant, cellPosition);
             GameEvents.OnReturnToPool(currentFocusPlant.name, currentFocusPlant.gameObject);
 
@@ -45,7 +49,7 @@ public class Shovel : Prop
                 ladder.RemoveLadder();
             }
 
-            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, currentFocusPlant.GetComponent<BasePlant>().cost / 2);
+            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, currentFocusPlant.GetComponent<BasePlant>().unitValue / 2);
             propMovement.Cancel();
 
             focus = false;

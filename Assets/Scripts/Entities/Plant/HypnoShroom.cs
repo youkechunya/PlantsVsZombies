@@ -61,7 +61,7 @@ public class HypnoShroom : BasePlant
         AudioManager.Instance.sfxPool.PlaySFX("mindcontrolled");
         BaseCharacter attackerCharacter = attacker.GetComponent<BaseCharacter>();
         attackerCharacter.Bewitched = true;
-        attackerCharacter.Health = attackerCharacter.MaxHealth;
+        attackerCharacter.Health = (int)attackerCharacter.maxHealth.GetValue();
         attacker.transform.position = new Vector3(attacker.transform.position.x - 0.6f, attacker.transform.position.y);
         VeterancySystem attackerVeterancySystem = attacker.GetComponent<VeterancySystem>();
         if (attackerVeterancySystem.Rank <= veterancySystem.Rank)

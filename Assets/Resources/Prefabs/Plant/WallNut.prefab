@@ -972,16 +972,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cade0f15cbfedf649a60c4263be902d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterConfig: {fileID: 11400000, guid: d0c6a6b1c72ff7643b2e33e85e377821, type: 2}
   originSize: 0.75
-  masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0.1, z: 0}
-  baseMaxHealth: 4000
-  maxHealth: 0
   health: 0
   isDead: 0
   epicUnit: 0
   ignoreNextDamage: 0
+  mainPoint: {fileID: 0}
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -993,6 +992,7 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   frozen: 0
+  poisonable: 1
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
@@ -1006,7 +1006,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 50
+  unitValue: 0
   upgradeCount: 0
   elite: 0
   isInvincible: 0
@@ -1037,8 +1037,8 @@ MonoBehaviour:
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
+  requirePlantType: 0
   movable: 0
-  bePlaceLadder: 0
   originAppearance: {fileID: 21300000, guid: 537f38bf480da6b499376a9e4f22cb5c, type: 3}
   criticalAppearance1: {fileID: 21300000, guid: bfe675c1555610f4e9dcb01ef09e736a, type: 3}
   criticalAppearance2: {fileID: 21300000, guid: d5c4186939041de49804407a7ebe8634, type: 3}

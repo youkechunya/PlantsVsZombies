@@ -43,7 +43,7 @@ public class Tanglekelp : BasePlant
         if (!isSpawn)
         {
             isSpawn = true;
-            character.masterSpeed = 0;
+            character.Pause = true;
             character.UpdateBuffStatus();
             character.isGrab = true;
             GameObject kelp = ObjectPool.Instance.GetFromPool(tanglekelpGrab.name);

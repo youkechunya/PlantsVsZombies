@@ -33,7 +33,7 @@ public class PaperZombie : BaseZombie
     public void Angry()
     {
         animator.SetBool("Angry", true);
-        masterSpeed *= 3f;
+        masterSpeed.AddModifier(new AttributeModifier(3, ModifierType.Mutiple, null));
         UpdateBuffStatus();
 
         int randomSound = Random.Range(1, 3);

@@ -146,7 +146,7 @@ public class BossDriver : BaseZombie
         bungis.Clear();
         for (int i = 0; i < 3; i++)
         {
-            spawner.SpawnZombie(bungiZombie.name, 1f, 0);
+            spawner.SpawnZombie(bungiZombie.name, 0f, 0);
 
             // 获取刚生成的蹦极僵尸并添加到列表
             foreach (var kvp in spawner.zombieList)
@@ -293,7 +293,7 @@ public class BossDriver : BaseZombie
         switch (stage)
         {
             case 1:
-                if (health <= maxHealth * 0.8f)
+                if (health <= maxHealth.GetValue() * 0.8f)
                 {
                     stage = 2;
                     unlockActions = 1;
@@ -308,7 +308,7 @@ public class BossDriver : BaseZombie
                 }
                 break;
             case 2:
-                if (health <= maxHealth * 0.5f)
+                if (health <= maxHealth.GetValue() * 0.5f)
                 {
                     stage = 3;
                     unlockActions = 2;
@@ -323,7 +323,7 @@ public class BossDriver : BaseZombie
                 }
                 break;
             case 3:
-                if (health <= maxHealth * 0.1f)
+                if (health <= maxHealth.GetValue() * 0.1f)
                 {
                     stage = 4;
                     unlockActions = 2;
@@ -375,12 +375,12 @@ public class BossDriver : BaseZombie
                 {
                     if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
                     {
-                        veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 2f);
+                        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
                         return;
                     }
                 }
             }
-            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
+            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
         }
         IsDead = true;
         DeadEvent();

@@ -5203,12 +5203,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2e05e9a665572b4e87b01c38a5d5906, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterConfig: {fileID: 11400000, guid: 76a21a5aa6676184b938fd8a193598bd, type: 2}
   originSize: 0.78
-  masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
-  baseMaxHealth: 40000
-  maxHealth: 0
   health: 0
   isDead: 0
   epicUnit: 0
@@ -5239,7 +5237,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 1000
+  unitValue: 0
   upgradeCount: 0
   elite: 0
   isInvincible: 0

@@ -11140,16 +11140,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef973a5328f12754eb76b214dd15fcbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterConfig: {fileID: 11400000, guid: f0bc949392bffc944be5de244215d180, type: 2}
   originSize: 0.81
-  masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: -0.05, z: 0}
-  baseMaxHealth: 270
-  maxHealth: 0
   health: 0
   isDead: 0
   epicUnit: 0
   ignoreNextDamage: 0
+  mainPoint: {fileID: 0}
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -11161,6 +11160,7 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   frozen: 0
+  poisonable: 1
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
@@ -11174,7 +11174,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 175
+  unitValue: 0
   upgradeCount: 0
   elite: 0
   isInvincible: 0
@@ -11222,6 +11222,7 @@ MonoBehaviour:
   headDrop: {fileID: 1108408578854170634}
   rotate: 0
   needTurnRowAnimation: 0
+  roofExtraOffset: 0
   zombieData: {fileID: 0}
   blackFootball: {fileID: 11400000, guid: 17fa92eb5cadf544d9574d28dac2c457, type: 2}
 --- !u!114 &8038930421861331312

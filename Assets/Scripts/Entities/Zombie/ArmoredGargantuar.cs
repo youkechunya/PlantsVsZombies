@@ -31,7 +31,7 @@ public class ArmoredGargantuar : GargantuarZombie
         {
             if (totalRow == 6 && (i == 2 || i == 3))
                 continue;
-            spawner.SpawnZombie(gargantuar.name, 1f, i);
+            spawner.SpawnZombie(gargantuar.name, 0f, i);
         }
         spawn = true;
     }
@@ -43,7 +43,7 @@ public class ArmoredGargantuar : GargantuarZombie
         {
             if (totalRow == 6 && (i == 2 || i == 3))
                 continue;
-            spawner.SpawnZombie(gargantuar.name, 1f, i);
+            spawner.SpawnZombie(gargantuar.name, 0f, i);
         }
     }
 

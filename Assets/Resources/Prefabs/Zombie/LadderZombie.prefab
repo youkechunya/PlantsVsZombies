@@ -1499,16 +1499,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33c00b12482f06a42a257b49d37673d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterConfig: {fileID: 11400000, guid: 0e9db127ee1a5354db3a98a7a0d29a7a, type: 2}
   originSize: 0.81
-  masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0.5, z: 0}
-  baseMaxHealth: 500
-  maxHealth: 0
   health: 0
   isDead: 0
   epicUnit: 0
   ignoreNextDamage: 0
+  mainPoint: {fileID: 0}
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -1520,6 +1519,7 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 4958942088311823286}
   frozen: 0
+  poisonable: 1
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
@@ -1533,7 +1533,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 150
+  unitValue: 0
   upgradeCount: 0
   elite: 0
   isInvincible: 0
@@ -1551,6 +1551,10 @@ MonoBehaviour:
   diving: 0
   projectileAttackable: 1
   bungi: 0
+  giant: 0
+  tallWall: 0
+  regularUnit: 0
+  charredPlants: []
   ironArmor:
   - {fileID: 8609574178725543592}
   launchHeight: 9
@@ -1577,6 +1581,8 @@ MonoBehaviour:
   headDrop: {fileID: 2939226797001630676}
   rotate: 0
   needTurnRowAnimation: 0
+  roofExtraOffset: 0
+  zombieData: {fileID: 0}
   ladderPrefab: {fileID: 7091028169054612985, guid: e5fe9060c3ef1f54b8c10e3b62db4518, type: 3}
   ladderSpriteRenderer: {fileID: 5780517547344517188}
 --- !u!114 &305034422248756739

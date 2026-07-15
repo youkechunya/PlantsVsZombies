@@ -99,7 +99,7 @@ public class Buff : MonoBehaviour
         foreach (var coll in colls)
         {
             BaseCharacter character = coll.GetComponent<BaseCharacter>();
-            character.Health = character.MaxHealth;
+            character.Health = (int)character.maxHealth.GetValue();
         }
     }
 

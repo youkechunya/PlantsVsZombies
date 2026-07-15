@@ -126,7 +126,7 @@ public class Chomper : BasePlant
 
     protected void Swallow()
     {
-        veterancySystem.Experiment += target.GetComponent<BaseCharacter>().cost * target.GetComponent<VeterancySystem>().Rank;
+        veterancySystem.Experiment += target.GetComponent<BaseCharacter>().unitValue * target.GetComponent<VeterancySystem>().Rank;
         ChangeState(PlantState.Idle);
         target = null;
         chomping = false;

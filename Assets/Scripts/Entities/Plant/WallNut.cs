@@ -22,9 +22,9 @@ public class WallNut : BasePlant
     protected override void Awake()
     {
         base.Awake();
-        MaxHealth = baseMaxHealth;
-        criticalHP1 = MaxHealth * 2 / 3;
-        criticalHP2 = MaxHealth / 3;
+        maxHealth.ResetValue();
+        criticalHP1 = (int)maxHealth.GetValue() * 2 / 3;
+        criticalHP2 = (int)maxHealth.GetValue() / 3;
     }
 
     protected override void OnEnable()
@@ -35,7 +35,7 @@ public class WallNut : BasePlant
             CacheRenderers();
         }
         spriteList[0].sprite = originAppearance;
-        Health = MaxHealth;
+        Health = (int)maxHealth.GetValue();
         currentTime = getExpDuration;
         OnHealthChanged();
     }
@@ -165,12 +165,12 @@ public class WallNut : BasePlant
         else if (zombieType is JackboxZombie)
             offset += 0.4f;
 
-        yield return new WaitForSeconds(1.26f / masterSpeed);
+        yield return new WaitForSeconds(1.26f / masterSpeed.GetValue());
         Vector2 jumpPos = transform.position;
         jumpPos.x += offset - 0.7f;
         jumpPos.y += 1f;
         transform.DOMove(jumpPos, 0.1f);
-        yield return new WaitForSeconds(0.4f / masterSpeed);
+        yield return new WaitForSeconds(0.4f / masterSpeed.GetValue());
         jumpPos.y -= 1.2f;
         transform.DOMove(jumpPos, 0.1f).OnComplete(() =>
         {

@@ -66,7 +66,7 @@ public class Pumpkin : WallNut
     protected override void DeadEvent(GameObject attacker)
     {
         if (protectedPlant != null)
-            protectedPlant.Health = protectedPlant.MaxHealth;
+            protectedPlant.Health = (int)protectedPlant.maxHealth.GetValue();
         base.DeadEvent(attacker);
         GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);

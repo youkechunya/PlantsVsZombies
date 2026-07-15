@@ -80,9 +80,9 @@ public class VeterancySystem : MonoBehaviour
     /// </summary>
     private void UpdateVeterancy()
     {
-        if (Rank == 1 && Experiment >= character.cost * 3)
+        if (Rank == 1 && Experiment >= character.unitValue * 3)
             Rank = 2;
-        if (Rank == 2 && Experiment >= character.cost * 6)
+        if (Rank == 2 && Experiment >= character.unitValue * 6)
             Rank = 3;
     }
 
@@ -98,11 +98,11 @@ public class VeterancySystem : MonoBehaviour
         {
             if (Rank == 1)
             {
-                Experiment = character.cost * 3;
+                Experiment = character.unitValue * 3;
             }
             else if (Rank == 2)
             {
-                Experiment = character.cost * 6;
+                Experiment = character.unitValue * 6;
             }
         }
     }
@@ -116,7 +116,7 @@ public class VeterancySystem : MonoBehaviour
         this.rank = rank;
         if (character == null)
             character = GetComponent<BaseCharacter>();
-        experiment = character.cost * (rank - 1) * 3;
+        experiment = character.unitValue * (rank - 1) * 3;
         for (int i = 1; i < rank; i++)
         {
             character.VeterancyUpEvent();
@@ -127,6 +127,6 @@ public class VeterancySystem : MonoBehaviour
             veterancySpriteRenderer.sprite = veteranSprite;
         else if (rank == 3)
             veterancySpriteRenderer.sprite = eliteSprite;
-        character.Health = character.MaxHealth;
+        character.Health = (int)character.maxHealth.GetValue();
     }
 }

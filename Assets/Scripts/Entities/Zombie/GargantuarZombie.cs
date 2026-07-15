@@ -53,7 +53,7 @@ public class GargantuarZombie : BaseZombie
             return;
         if (throwedImp)
             return;
-        if (health < MaxHealth / 2)
+        if (health < maxHealth.GetValue() / 2)
         {
             throwedImp = true;
             animator.SetTrigger("Throw");
@@ -161,18 +161,18 @@ public class GargantuarZombie : BaseZombie
 
     public void Frenzied()
     {
-        masterSpeed *= 2f;
+        masterSpeed.AddModifier(new AttributeModifier(2, ModifierType.Mutiple, null));
         UpdateBuffStatus();
     }
 
     protected override void OnHealthChanged()
     {
         base.OnHealthChanged();
-        if (health < maxHealth / 3)
+        if (health < maxHealth.GetValue() / 3)
         {
             animator.SetTrigger("SecondWound");
         }
-        else if (health < maxHealth / 3 * 2)
+        else if (health < maxHealth.GetValue() / 3 * 2)
         {
             animator.SetTrigger("FirstWound");
         }

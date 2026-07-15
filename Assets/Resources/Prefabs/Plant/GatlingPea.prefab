@@ -1860,12 +1860,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a66c080c1645454f94b48f01636fe04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterConfig: {fileID: 11400000, guid: 4cd006720e45c9644b9a4e2169f4c834, type: 2}
   originSize: 0.64
-  masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0.15, z: 0}
-  baseMaxHealth: 300
-  maxHealth: 0
   health: 0
   isDead: 0
   epicUnit: 1
@@ -1896,7 +1894,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 300
+  unitValue: 0
   upgradeCount: 0
   elite: 0
   isInvincible: 0
@@ -1929,7 +1927,6 @@ MonoBehaviour:
   plantType: 128
   requirePlantType: 1
   movable: 0
-  bePlaceLadder: 0
   projectile:
   - {fileID: 6421076655213661521, guid: 244c6c83f6209244380c7a16780397ae, type: 3}
   - {fileID: 3472207003960239339, guid: 3bd91a724db624e4e9d592a2f793a82f, type: 3}

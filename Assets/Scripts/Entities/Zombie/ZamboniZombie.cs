@@ -190,13 +190,13 @@ public class ZamboniZombie : BaseZombie
                 if (plant is Caltrop)
                 {
                     caltrop = true;
-                    plant.TakeDamage(null, plant.MaxHealth, transform.position);
-                    TakeDamage(null, MaxHealth, transform.position);
+                    plant.TakeDamage(null, (int)plant.maxHealth.GetValue(), transform.position);
+                    TakeDamage(null, (int)maxHealth.GetValue(), transform.position);
                     return;
                 }
                 else
                 {
-                    plant.TakeDamage(gameObject, plant.MaxHealth, transform.position);
+                    plant.TakeDamage(gameObject, (int)plant.maxHealth.GetValue(), transform.position);
                 }
             }
         }

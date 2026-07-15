@@ -8,6 +8,8 @@ using UnityEngine.Rendering;
 
 public class BaseCharacter : MonoBehaviour
 {
+    [SerializeField] private CharacterConfig characterConfig;
+
     public Action OnBewitched;
     public Action OnIronItemLost;
 
@@ -17,7 +19,7 @@ public class BaseCharacter : MonoBehaviour
     /// 动画机
     /// </summary>
     protected Animator animator;
-    public float masterSpeed = 1f;
+    public Attribute masterSpeed = new(1f);
     /// <summary>
     /// 当前动画速度
     /// </summary>
@@ -32,23 +34,8 @@ public class BaseCharacter : MonoBehaviour
     #region 生命
     public Action OnHealthBarUpdate;
     protected GameObject healthBar;
-    /// <summary>
-    /// 基础最大血量
-    /// </summary>
-    [SerializeField] protected int baseMaxHealth = 300;
-    /// <summary>
-    /// 当前最大血量
-    /// </summary>
-    [SerializeField] protected int maxHealth;
-    public int MaxHealth
-    {
-        get { return maxHealth; }
-        set
-        {
-            maxHealth = value;
-            health = maxHealth;
-        }
-    }
+
+    public Attribute maxHealth = new(300);
 
     /// <summary>
     /// 剩余血量
@@ -60,7 +47,7 @@ public class BaseCharacter : MonoBehaviour
         set
         {
             health = value;
-            health = (int)MathF.Min(health, maxHealth);
+            health = (int)MathF.Min(health, maxHealth.baseValue);
             OnHealthChanged();
             OnHealthBarUpdate?.Invoke();
         }
@@ -87,8 +74,7 @@ public class BaseCharacter : MonoBehaviour
         }
     }
 
-    [Header("史诗单位标记")]
-    public bool epicUnit;
+    [HideInInspector] public bool epicUnit;
     protected float getInvulnerateDuration = 30f;
     protected float nextInvulnerateTime = 30f;
     [SerializeField] private bool ignoreNextDamage;
@@ -459,7 +445,7 @@ public class BaseCharacter : MonoBehaviour
     /// <returns></returns>
     private IEnumerator PoisoningLossHealth()
     {
-        int lossHealthPerTime = (int)(maxHealth * 0.05f * (radiation ? 10 : 1));
+        int lossHealthPerTime = (int)(maxHealth.GetValue() * 0.05f * (radiation ? 10 : 1));
         while (true)
         {
             TakeDamage(null, lossHealthPerTime, Vector2.zero, true);
@@ -536,8 +522,8 @@ public class BaseCharacter : MonoBehaviour
     private IEnumerator FearIEnumerator(float decelerationDuration)
     {
         float timer = 0f;
-        float beforeSpeed = masterSpeed;
-        masterSpeed *= 0.75f;
+        float beforeSpeed = masterSpeed.GetValue();
+        masterSpeed.AddModifier(new AttributeModifier(-0.25f, ModifierType.Percent, null));
         OnFearEvent?.Invoke();
         UpdateBuffStatus();
         while (timer < decelerationDuration)
@@ -546,7 +532,7 @@ public class BaseCharacter : MonoBehaviour
             yield return null;
         }
         Fear = false;
-        masterSpeed = beforeSpeed;
+        masterSpeed.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
         OnFearReliefEvent?.Invoke();
         fearCoroutine = null;
         UpdateBuffStatus();
@@ -722,13 +708,12 @@ public class BaseCharacter : MonoBehaviour
     #endregion
 
     #region 等级
-    [Header("等级系统")]
-    public int cost;
+    [HideInInspector] public int unitValue;
     protected VeterancySystem veterancySystem;
     /// <summary>
     /// 升级次数
     /// </summary>
-    public int upgradeCount = 0;
+    [HideInInspector] public int upgradeCount = 0;
     [SerializeField] protected bool elite;
     public bool Elite
     {
@@ -792,7 +777,7 @@ public class BaseCharacter : MonoBehaviour
             if (!getSpeed)
             {
                 getSpeed = true;
-                masterSpeed *= 1.2f;
+                masterSpeed.AddModifier(new AttributeModifier(0.4f, ModifierType.Percent, null));
                 UnitSpeedUpgrade();
                 UpdateBuffStatus();
             }
@@ -817,22 +802,22 @@ public class BaseCharacter : MonoBehaviour
         {
             if (poisoning && !slowed)
             {
-                animator.speed = ANIMATOR_POISONING_SPEED * masterSpeed;
+                animator.speed = ANIMATOR_POISONING_SPEED * masterSpeed.GetValue();
                 UpdateColor(poisoningColor);
             }
             else if (slowed && !poisoning)
             {
-                animator.speed = ANIMATOR_SLOWED_SPEED * masterSpeed;
+                animator.speed = ANIMATOR_SLOWED_SPEED * masterSpeed.GetValue();
                 UpdateColor(slowedColor);
             }
             else if (slowed && poisoning)
             {
-                animator.speed = ANIMATOR_SLOWED_SPEED * masterSpeed;
+                animator.speed = ANIMATOR_SLOWED_SPEED * masterSpeed.GetValue();
                 UpdateColor(slowedAndPoisoningColor);
             }
             else
             {
-                animator.speed = ANIMATOR_ORIGIN_SPEED * masterSpeed;
+                animator.speed = ANIMATOR_ORIGIN_SPEED * masterSpeed.GetValue();
                 UpdateColor(Color.white);
             }
         }
@@ -949,6 +934,10 @@ public class BaseCharacter : MonoBehaviour
         propertyBlocks = new MaterialPropertyBlock();
         healthBar = GetComponentInChildren<HealthBar>().gameObject;
         iceTrapPosition = transform.Find("IceTrapPosition");
+
+        maxHealth.baseValue = characterConfig.maxHealth;
+        epicUnit = characterConfig.epicUnit;
+        unitValue = characterConfig.unitValue;
     }
 
     protected virtual void OnEnable()
@@ -1028,12 +1017,11 @@ public class BaseCharacter : MonoBehaviour
         bungi = false;
 
         // 重置速度
-        masterSpeed = 1f;
+        masterSpeed.ResetValue();
         UpdateBuffStatus();
 
-        // 重置血量
-        MaxHealth = baseMaxHealth;
-        Health = MaxHealth;
+        maxHealth.ResetValue();
+        Health = (int)maxHealth.GetValue();
         OnHealthBarUpdate?.Invoke();
 
         // 启用资历脚本
@@ -1179,17 +1167,17 @@ public class BaseCharacter : MonoBehaviour
                 {
                     if (plant.baseGroundPlant is LilyPad)
                     {
-                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 0.6f);
+                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 0.6f);
                         return;
                     }
                     else if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
                     {
-                        veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 2f);
+                        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
                         return;
                     }
                 }
             }
-            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
+            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
         }
     }
 
@@ -1299,10 +1287,10 @@ public class BaseCharacter : MonoBehaviour
     /// </summary>
     public void VeterancyUpEvent()
     {
-        int beforeUpgradeHP = maxHealth;
-        maxHealth += (int)(MaxHealth * 0.25f);
-        masterSpeed *= 1.4f;
-        Health += MaxHealth - beforeUpgradeHP;
+        int beforeUpgradeHP = (int)maxHealth.GetValue();
+        maxHealth.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
+        masterSpeed.AddModifier(new AttributeModifier(0.4f, ModifierType.Percent, null));
+        Health += (int)maxHealth.GetValue() - beforeUpgradeHP;
         UpdateBuffStatus();
         ProperityUpgrade();
         SpecialUpgrade();

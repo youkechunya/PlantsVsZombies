@@ -1215,16 +1215,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48266fab60ad7914685d4350cf10f233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterConfig: {fileID: 11400000, guid: 9a2b37190cc73c448b57064acf17a1bb, type: 2}
   originSize: 0.75
-  masterSpeed: 1
   currentSpeed: 0
   spawnOffset: {x: 0, y: -0.05, z: 0}
-  baseMaxHealth: 50
-  maxHealth: 0
   health: 0
   isDead: 0
   epicUnit: 0
   ignoreNextDamage: 0
+  mainPoint: {fileID: 0}
   defence: 1
   damageMagnification: 1
   brightness: 1
@@ -1236,6 +1235,7 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   frozen: 0
+  poisonable: 1
   poisoningRemain: 0
   radiation: 0
   poisoning: 0
@@ -1249,7 +1249,7 @@ MonoBehaviour:
   flashBrightness: 3
   flashSpeed: 2
   currentColor: {r: 0, g: 0, b: 0, a: 0}
-  cost: 25
+  unitValue: 0
   upgradeCount: 0
   elite: 0
   isInvincible: 0
@@ -1269,6 +1269,7 @@ MonoBehaviour:
   bungi: 0
   giant: 0
   tallWall: 0
+  regularUnit: 0
   charredPlants: []
   ironArmor: []
   launchHeight: 9
@@ -1279,8 +1280,8 @@ MonoBehaviour:
   floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
+  requirePlantType: 0
   movable: 0
-  bePlaceLadder: 0
   zombies:
   - {fileID: 4359377191940448949, guid: b7bd5e268d2a73e41ab220e0be60b904, type: 3}
   - {fileID: 4359377191940448949, guid: 8ce40b2496d23c141b5e16adfc4f7109, type: 3}

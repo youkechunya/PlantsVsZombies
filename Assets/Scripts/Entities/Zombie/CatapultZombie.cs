@@ -50,8 +50,8 @@ public class CatapultZombie : BaseZombie
             if (meleeHit.collider.TryGetComponent(out BasePlant plant))
             {
                 if (plant is Caltrop)
-                    TakeDamage(null, MaxHealth, transform.position);
-                plant.TakeDamage(null, plant.MaxHealth, transform.position);
+                    TakeDamage(null, (int)maxHealth.GetValue(), transform.position);
+                plant.TakeDamage(null, (int)plant.maxHealth.GetValue(), transform.position);
                 return;
             }
         }

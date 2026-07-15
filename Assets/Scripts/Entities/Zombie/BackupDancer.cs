@@ -32,24 +32,8 @@ public class BackupDancer : BaseZombie
         set
         {
             dancerIndex = value;
-            //switch (value)
-            //{
-            //    case 0:
-            //        offset = new Vector3(-1f, 0);
-            //        break;
-            //    case 1:
-            //        offset = new Vector3(1f, 0);
-            //        break;
-            //    case 2:
-            //        offset = new Vector3(0, 1f);
-            //        break;
-            //    case 3:
-            //        offset = new Vector3(0, -1f);
-            //        break;
-            //}
         }
     }
-    //private Vector3 offset;
 
     protected override void Initialized()
     {
@@ -58,16 +42,6 @@ public class BackupDancer : BaseZombie
             OnBewitched += LostControl;
         animator.SetBool("Moving", true);
     }
-
-    //protected override void Update()
-    //{
-    //    if (DancingZombie != null)
-    //    {
-    //        transform.position = DancingZombie.transform.position + offset;
-    //    }
-
-    //    base.Update();
-    //}
 
     protected override void OnDisable()
     {
@@ -80,6 +54,30 @@ public class BackupDancer : BaseZombie
     {
         attacking = false;
         base.UpdateWalking();
+        if (dancingZombie == null)
+            return;
+
+        Vector3 position = transform.position;
+        switch (dancerIndex)
+        {
+            case 0:
+                if (transform.position.x < dancingZombie.transform.position.x - 1.25f)
+                    position.x = dancingZombie.transform.position.x - 1.25f;
+                break;
+            case 1:
+                if (transform.position.x < dancingZombie.transform.position.x + 1.25f)
+                    position.x = dancingZombie.transform.position.x + 1.25f;
+                break;
+            case 2:
+                if (transform.position.x < dancingZombie.transform.position.x)
+                    position.x = dancingZombie.transform.position.x;
+                break;
+            case 3:
+                if (transform.position.x < dancingZombie.transform.position.x)
+                    position.x = dancingZombie.transform.position.x;
+                break;
+        }
+        transform.position = position;
     }
 
     protected override void UpdateAttacking()
