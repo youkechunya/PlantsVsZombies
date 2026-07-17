@@ -34,23 +34,9 @@ public class WheelBarrow : Prop
         set
         {
             levelConfig = value;
-            switch (levelConfig.mapType)
-            {
-                case MapType.FrontyardDay:
-                case MapType.FrontyardNight:
-                case MapType.RoofDay:
-                case MapType.RoofNight:
-                    xRange = new Vector2(-6, 2);
-                    yRange = new Vector2(-3, 1);
-                    totalRow = 5;
-                    break;
-                case MapType.BackyardDay:
-                case MapType.BackyardNight:
-                    xRange = new Vector2(-6, 2);
-                    yRange = new Vector2(-3, 2);
-                    totalRow = 6;
-                    break;
-            }
+            xRange = levelConfig.mapConfig.XRange;
+            yRange = levelConfig.mapConfig.YRange;
+            totalRow = levelConfig.mapConfig.Rows;
         }
     }
 
@@ -376,7 +362,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void HandlePlaceSpecialEffect()
     {
-        if (!(GridManager.Instance.CheckGrid(cellPosition) == 1))
+        if (!(GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool))
         {
             HandleLandPlacement();
             return;

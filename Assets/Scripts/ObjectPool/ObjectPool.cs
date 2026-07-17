@@ -97,7 +97,7 @@ public class ObjectPool : MonoBehaviour
     /// <param name="obj"></param>
     private void ReturnToPool(string key, GameObject obj)
     {
-        //Debug.Log($"{obj.name} {obj.GetInstanceID()} 准备返回对象池");
+        Debug.Log($"{obj.name} {obj.GetInstanceID()} 准备返回对象池");
         if (obj == null)
         {
             Debug.LogWarning("警告：调用返回对象池方法时传入的对象为空！");

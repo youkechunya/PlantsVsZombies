@@ -16,7 +16,7 @@ public class Crater : MonoBehaviour
         {
             originSprite = value;
             spriteRenderer.sprite = OriginSprite;
-            if (GridManager.Instance.CheckGrid(cellPosition) == 1)
+            if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
             {
                 // 如果当前格存在漂浮物
                 GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);

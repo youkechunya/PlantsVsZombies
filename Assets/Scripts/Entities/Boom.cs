@@ -69,8 +69,6 @@ public class Boom : MonoBehaviour
                 {
                     zombie.CancelFrozenAndSlowed();
                 }
-                if (zombie.spawner != null)
-                    zombie.spawner.currentWaveHP -= damage;
                 if (radiance)
                     Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
                 zombie.TakeDamage(Owner, damage, transform.position, IsCharred);

@@ -110,6 +110,10 @@ public class DancingZombie : BaseZombie
     {
         foreach (var dancer in existDancerList)
         {
+            dancer.Pause = false;
+        }
+        foreach (var dancer in existDancerList)
+        {
             dancer.DancingZombie = null;
         }
         existDancerList = new();
@@ -316,6 +320,10 @@ public class DancingZombie : BaseZombie
 
     public override void InstantDead()
     {
+        foreach (var dancer in existDancerList)
+        {
+            dancer.Pause = false;
+        }
         if (splotlightObj != null)
             GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
         base.InstantDead();

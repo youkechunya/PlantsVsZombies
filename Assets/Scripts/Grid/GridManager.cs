@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+
 [DefaultExecutionOrder(-100)]
 public class GridManager : MonoBehaviour
 {
@@ -29,38 +30,9 @@ public class GridManager : MonoBehaviour
             config = value;
 
             grid = LevelManager.Instance.grid;
-            switch (config.mapType)
-            {
-                case MapType.FrontyardDay:
-                case MapType.FrontyardNight:
-                    hasPool = false;
-                    onRoof = false;
-                    InitializedAllGrid(9, 5);
-                    break;
-                case MapType.BackyardDay:
-                case MapType.BackyardNight:
-                    hasPool = true;
-                    onRoof = false;
-                    InitializedAllGrid(9, 6);
-                    break;
-                case MapType.RoofDay:
-                case MapType.RoofNight:
-                    hasPool = false;
-                    onRoof = true;
-                    InitializedAllGrid(9, 5);
-                    break;
-            }
+            InitializeBoxInfos(config.mapConfig.Cols, config.mapConfig.Rows);
         }
     }
-
-    private void InitializedAllGrid(int width, int height)
-    {
-        InitializeBoxInfos(width, height);
-        InitializedPool(width, height);
-    }
-
-    private bool hasPool;
-    private bool onRoof;
 
     /// <summary>
     /// 种植网格
@@ -98,88 +70,31 @@ public class GridManager : MonoBehaviour
         return x >= 0 && x < cols && y >= 0 && y < rows;
     }
 
-    #region 地板信息
     /// <summary>
-    /// 地板网格信息  为 0 即陆地，1 为水池，2 为屋顶
-    /// </summary>
-    private int[,] groundGridInfo;
-
-    /// <summary>
-    /// 检查当前格子  0：陆地    1：水池    2：屋顶
+    /// 检查当前格子
     /// </summary>
     /// <param name="cellPosition"></param>
     /// <returns></returns>
-    public int CheckGrid(Vector3Int cellPosition)
+    public MapCellType CheckGrid(Vector3Int cellPosition)
     {
+        var info = GetBoxInfo(cellPosition);
+        if (info == null)
+            return MapCellType.None;
+
         if (!CheckLegalGrid(cellPosition))
-            return -1;
+            return MapCellType.None;
 
-        return groundGridInfo[cellPosition.x + 6, cellPosition.y + 3];
+        return info.groundType;
     }
 
     /// <summary>
-    /// 更新地板网格状态  0：陆地    1：水池    2：屋顶
-    /// </summary>
-    /// <param name="position"></param>
-    /// <param name="status"></param>
-    public void UpdateGroundGrid(Vector3Int position, int status)
-    {
-        if (!CheckLegalGrid(position))
-            return;
-
-        int x = position.x + 6;
-        int y = position.y + 3;
-
-        groundGridInfo[x, y] = status;
-    }
-
-    /// <summary>
-    /// 初始化地板
-    /// </summary>
-    private void InitializedPool(int width, int height)
-    {
-        groundGridInfo = new int[width, height];
-        if (onRoof)
-        {
-            for (int x = -6; x < width - 6; x++)
-            {
-                for (int y = -3; y <= height - 4; y++)
-                {
-                    UpdateGroundGrid(new Vector3Int(x, y), 2);
-                }
-            }
-        }
-        else
-        {
-            for (int x = -6; x < width - 6; x++)
-            {
-                for (int y = -3; y <= height - 4; y++)
-                {
-                    UpdateGroundGrid(new Vector3Int(x, y), 0);
-                }
-            }
-        }
-        if (hasPool)
-        {
-            for (int x = -6; x <= 2; x++)
-            {
-                for (int y = -1; y < 1; y++)
-                {
-                    UpdateGroundGrid(new Vector3Int(x, y), 1);
-                }
-            }
-        }
-    }
-    #endregion
-
-    /// <summary>
-    /// 获取当前格子的类型
+    /// 获取当前格子的外观类型
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
     public CellType GetCellType(Vector3Int position)
     {
-        if (CheckGrid(position) == 1)
+        if (CheckGrid(position) == MapCellType.Pool)
         {
             if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay)
                 return CellType.PoolDay;
@@ -195,11 +110,24 @@ public class GridManager : MonoBehaviour
                 else
                     return CellType.RoofCenter;
             }
-            else if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay)
+            else if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay || config.mapType == MapType.NoGrass)
                 return CellType.GroundDay;
             else
                 return CellType.GroundNight;
         }
+    }
+
+    /// <summary>
+    /// 获取当前格子的地形
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public MapCellType GetMapCellType(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return MapCellType.None;
+        return info.groundType;
     }
 
     public GridBoxInfo[,] boxInfos;
@@ -210,7 +138,10 @@ public class GridManager : MonoBehaviour
         {
             for (int j = 0; j < height; j++)
             {
-                boxInfos[i, j] = new GridBoxInfo();
+                boxInfos[i, j] = new GridBoxInfo
+                {
+                    groundType = config.mapConfig.cells[i].cells[j]
+                };
             }
         }
     }
@@ -234,26 +165,23 @@ public class GridManager : MonoBehaviour
         }
         else if (plant.plantType.HasFlag(PlantType.Aquatic))
         {
-            result = result && (GetCellType(position) == CellType.PoolDay || GetCellType(position) == CellType.PoolNight)
+            return (GetCellType(position) == CellType.PoolDay || GetCellType(position) == CellType.PoolNight)
                && !HasMainPlant(position);
         }
         else if (plant.plantType.HasFlag(PlantType.CoffeeBean))
         {
             return true;
         }
-        CellType cellType = GetCellType(position);
+        MapCellType cellType = GetMapCellType(position);
         switch (cellType)
         {
-            case CellType.GroundDay:
-            case CellType.GroundNight:
+            case MapCellType.Ground:
                 result = result && IsGroundPlaceable(plant, position, firstPlace);
                 break;
-            case CellType.PoolDay:
-            case CellType.PoolNight:
+            case MapCellType.Pool:
                 result = result && IsPoolPlaceable(plant, position, firstPlace);
                 break;
-            case CellType.RoofLeft:
-            case CellType.RoofCenter:
+            case MapCellType.Roof:
                 result = result && IsRoofPlaceable(plant, position, firstPlace);
                 break;
             default:
@@ -896,7 +824,7 @@ public class GridManager : MonoBehaviour
 #if UNITY_EDITOR
     private void OnDrawGizmos()
     {
-        if (boxInfos == null || groundGridInfo == null)
+        if (boxInfos == null)
             return;
 
         int width = boxInfos.GetLength(0);
@@ -906,11 +834,11 @@ public class GridManager : MonoBehaviour
         {
             for (int y = -3; y <= height - 4; y++)
             {
-                Vector3Int cellPos = new Vector3Int(x, y);
+                Vector3Int cellPos = new(x, y);
                 Vector3 worldPos = grid.CellToWorld(cellPos);
 
                 // 获取格子状态
-                int groundType = CheckGrid(cellPos);
+                MapCellType groundType = CheckGrid(cellPos);
                 bool hasPlant = GetAnyPlant(cellPos) != null;
                 bool hasTombstone = HasTombstone(cellPos);
                 bool hasCrater = HasCrater(cellPos);
@@ -931,11 +859,11 @@ public class GridManager : MonoBehaviour
                     borderColor = groundType switch
                     {
                         // 陆地
-                        0 => Color.green,
+                        MapCellType.Ground => Color.green,
                         // 水池
-                        1 => Color.blue,
+                        MapCellType.Pool => Color.blue,
                         // 屋顶
-                        2 => new Color(0.5f, 0.25f, 0f),// 棕色
+                        MapCellType.Roof => new Color(0.5f, 0.25f, 0f),// 棕色
                         _ => Color.gray,
                     };
                 }
@@ -944,7 +872,7 @@ public class GridManager : MonoBehaviour
                 Gizmos.color = borderColor;
                 Vector3 cellSize = grid.cellSize;
                 Vector3 center = worldPos + new Vector3(cellSize.x / 2, cellSize.y / 2, 0);
-                Vector3 size = new Vector3(cellSize.x * 0.95f, cellSize.y * 0.95f, 0);
+                Vector3 size = new(cellSize.x * 0.95f, cellSize.y * 0.95f, 0);
 
                 Gizmos.DrawWireCube(center, size);
             }

@@ -93,24 +93,8 @@ public class ZombieSpawner : MonoBehaviour
             difficultName.text = DifficultManager.DifficultName;
             difficultName.color = DifficultManager.Color;
 
-            switch (levelConfig.mapType)
-            {
-                case MapType.FrontyardDay:
-                case MapType.FrontyardNight:
-                    totalRow = 5;
-                    yStart = 1.4f;
-                    break;
-                case MapType.BackyardDay:
-                case MapType.BackyardNight:
-                    totalRow = 6;
-                    yStart = 1.3f;
-                    break;
-                case MapType.RoofDay:
-                case MapType.RoofNight:
-                    totalRow = 5;
-                    yStart = 1.3f;
-                    break;
-            }
+            totalRow = levelConfig.mapConfig.Rows;
+            yStart = levelConfig.mapConfig.TopRowY;
 
             float rowY = yStart;
             for (int i = 0; i < totalRow; i++)
@@ -257,6 +241,12 @@ public class ZombieSpawner : MonoBehaviour
         // 当没到最后一波时
         while (wave < LevelConfig.totalWave)
         {
+            if (PauseManager.Instance.isPause)
+            {
+                yield return null;
+                continue;
+            }
+
             if (nextWaveRemain > 0)
             {
                 if (currentWaveHP <= criticalWaveHP && nextWaveRemain >= 2f)
@@ -575,6 +565,9 @@ public class ZombieSpawner : MonoBehaviour
                     case ZombieType.LadderZombie:
                         waveHP += 500;
                         break;
+                    case ZombieType.GigaGargantuar:
+                        waveHP += 6000;
+                        break;
                     default:
                         break;
                 }
@@ -650,5 +643,10 @@ public class ZombieSpawner : MonoBehaviour
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
         OnSpawnNewZombie(newZombie);
+    }
+
+    public void DeductCurrentWaveHP(int value)
+    {
+        currentWaveHP -= value;
     }
 }

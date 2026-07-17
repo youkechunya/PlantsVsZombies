@@ -33,6 +33,7 @@ public class LevelConfig : ScriptableObject
 
     [Header("µÿÕº")]
     public MapType mapType;
+    public MapConfig mapConfig;
 
     [Header("ø…∑Ò—°ø®")]
     public bool selectable = true;

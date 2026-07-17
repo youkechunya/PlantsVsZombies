@@ -320,8 +320,8 @@ public class BeforePlace : MonoBehaviour, IReturnable
         // 将当前信息赋给 cellPosition 脚本
         basePlant.cellPosition = cellPosition;
         basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 4;
-        basePlant.UpdateSortingLayer();
         basePlant.OriginRank = originRank;
+        basePlant.UpdateSortingLayer();
         if (basePlant.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
             basePlant.OriginRank = 3;
 
@@ -351,7 +351,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
     /// </summary>
     private void HandlePlaceSpecialEffect(BasePlant plant)
     {
-        if (!(GridManager.Instance.CheckGrid(cellPosition) == 1))
+        if (!(GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool))
         {
             HandleLandPlacement(plant);
             return;

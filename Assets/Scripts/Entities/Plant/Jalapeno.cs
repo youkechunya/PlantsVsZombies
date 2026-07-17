@@ -8,7 +8,7 @@ public class Jalapeno : CharredPlant
     protected override void Boom()
     {
         readyExplosion = true;
-        if (LevelManager.Instance.iceLineRenderers[row] != null)
+        if (row < LevelManager.Instance.iceLineRenderers.Length && LevelManager.Instance.iceLineRenderers[row] != null)
         {
             Destroy(LevelManager.Instance.iceLineRenderers[row]);
             LevelManager.Instance.iceLineRenderers[row] = null;

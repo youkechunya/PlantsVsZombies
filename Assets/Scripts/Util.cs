@@ -143,7 +143,7 @@ public static class Util
         basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 4;
         basePlant.UpdateSortingLayer();
 
-        if (GridManager.Instance.CheckGrid(cellPosition) == 1)
+        if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
         {
             GameObject water = ParticlePool.Instance.GetFromPool("Water");
             Vector3 ground = targetPosition;

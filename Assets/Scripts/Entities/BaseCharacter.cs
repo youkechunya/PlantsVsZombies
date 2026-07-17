@@ -47,7 +47,7 @@ public class BaseCharacter : MonoBehaviour
         set
         {
             health = value;
-            health = (int)MathF.Min(health, maxHealth.baseValue);
+            health = (int)MathF.Min(health, maxHealth.GetValue());
             OnHealthChanged();
             OnHealthBarUpdate?.Invoke();
         }
@@ -1289,8 +1289,9 @@ public class BaseCharacter : MonoBehaviour
     {
         int beforeUpgradeHP = (int)maxHealth.GetValue();
         maxHealth.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
-        masterSpeed.AddModifier(new AttributeModifier(0.4f, ModifierType.Percent, null));
-        Health += (int)maxHealth.GetValue() - beforeUpgradeHP;
+        masterSpeed.AddModifier(new AttributeModifier(0.2f, ModifierType.Percent, null));
+        int recoverHealth = (int)maxHealth.GetValue() - beforeUpgradeHP;
+        Health += recoverHealth;
         UpdateBuffStatus();
         ProperityUpgrade();
         SpecialUpgrade();

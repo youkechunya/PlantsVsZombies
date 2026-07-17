@@ -60,14 +60,6 @@ public class SunManager : MonoBehaviour
         set
         {
             naturalSun = value;
-            if (naturalSun)
-            {
-                StartCoroutine(NaturalSunDrop());
-            }
-            else
-            {
-                StopAllCoroutines();
-            }
         }
     }
 
@@ -83,6 +75,28 @@ public class SunManager : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.OnSunManagerInitial += SunInitial;
+        CalculateNextSunDuration();
+    }
+
+    private void Update()
+    {
+        if (!naturalSun)
+            return;
+
+        if (nextSunDuration > 0)
+        {
+            nextSunDuration -= Time.deltaTime;
+            return;
+        }
+
+        float x = UnityEngine.Random.Range(-3.0f, 4.5f);
+        GameObject sun = ObjectPool.Instance.GetFromPool(sunObj.name);
+        sun.GetComponent<Sun>().SunValue = 25;
+        sun.transform.position = new Vector2(x, 3.5f);
+        float y = UnityEngine.Random.Range(1.7f, -2.3f);
+        sun.transform.DOMoveY(y, 5f);
+        numberOfSunshineProduced++;
+        CalculateNextSunDuration();
     }
 
     private void OnDisable()
@@ -99,22 +113,6 @@ public class SunManager : MonoBehaviour
     private void UpdateBankCollectorPosition()
     {
         BankCollectorPos = GameObject.Find("BankPosition").transform.position;
-    }
-
-    IEnumerator NaturalSunDrop()
-    {
-        while (NaturalSun)
-        {
-            CalculateNextSunDuration();
-            yield return new WaitForSeconds(nextSunDuration);
-            float x = UnityEngine.Random.Range(-3.0f, 4.5f);
-            GameObject sun = ObjectPool.Instance.GetFromPool(sunObj.name);
-            sun.GetComponent<Sun>().SunValue = 25;
-            sun.transform.position = new Vector2(x, 3.5f);
-            float y = UnityEngine.Random.Range(1.7f, -2.3f);
-            sun.transform.DOMoveY(y, 5f);
-            numberOfSunshineProduced++;
-        }
     }
 
     private void CalculateNextSunDuration()

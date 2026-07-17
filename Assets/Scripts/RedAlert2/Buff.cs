@@ -10,7 +10,7 @@ public class Buff : MonoBehaviour
     /// µ√buff’ﬂ
     /// </summary>
     public BaseCharacter getBuffObj;
-    [SerializeField] private BuffType buffType;
+    [SerializeField] private PrizeType buffType;
     [SerializeField] private LayerMask getBuffLayer;
 
     [SerializeField] private Sprite buffImage;
@@ -23,22 +23,22 @@ public class Buff : MonoBehaviour
             getBuffLayer = value;
             switch (buffType)
             {
-                case BuffType.Armor:
+                case PrizeType.Armor:
                     Armor(GetBuffLayer);
                     break;
-                case BuffType.Firepower:
+                case PrizeType.Firepower:
                     Firepower(GetBuffLayer);
                     break;
-                case BuffType.Healall:
+                case PrizeType.Healall:
                     Healall(GetBuffLayer);
                     break;
-                case BuffType.Money:
+                case PrizeType.Money:
                     Money(GetBuffLayer);
                     break;
-                case BuffType.Speed:
+                case PrizeType.Speed:
                     Speed(GetBuffLayer);
                     break;
-                case BuffType.Veteran:
+                case PrizeType.Veteran:
                     Veteran(GetBuffLayer);
                     break;
             }

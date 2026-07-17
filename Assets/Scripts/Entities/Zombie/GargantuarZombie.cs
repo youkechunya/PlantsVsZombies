@@ -97,6 +97,11 @@ public class GargantuarZombie : BaseZombie
             {
                 if (basePlant == null)
                     break;
+                if (basePlant.IsInvincible)
+                    break;
+                if (basePlant.ForceProtecting)
+                    break; 
+
                 if (basePlant is CharredPlant || basePlant is IceShroom)
                 {
                     basePlant.InstantDead();

@@ -63,8 +63,9 @@ public class FogManager : MonoBehaviour
     public void GenerateFog(Sprite[] fogSprites, int mapX, int mapY, Vector2Int xRange, Vector2Int yRange)
     {
         transform.position = new Vector3(6f, 0.4f);
-        fogGrid = new bool[mapX, mapY];
-        fogObjGrid = new GameObject[mapX, mapY];
+        fogGrid = new bool[mapX + 4, mapY + 4];
+        fogObjGrid = new GameObject[mapX + 4, mapY + 4];
+        Debug.Log($"mapX = {mapX} mapY = {mapY}");
         for (int i = xRange.x; i <= xRange.y; i++)
         {
             for (int j = yRange.x; j <= yRange.y; j++)
@@ -82,6 +83,7 @@ public class FogManager : MonoBehaviour
                 fog.transform.localPosition = new(-4.4f + 0.8f * i, -4.8f + 0.87f * j);
                 fog.transform.localScale = Vector3.one * fogScale;
                 fog.layer = LayerMask.NameToLayer("Fog");
+                Debug.Log($"{i} , {j}");
                 fogGrid[i, j] = true;
                 fogObjGrid[i, j] = fog;
             }

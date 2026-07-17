@@ -53,21 +53,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         {
             levelConfig = value;
 
-            switch (levelConfig.mapType)
-            {
-                case MapType.FrontyardDay:
-                case MapType.FrontyardNight:
-                case MapType.RoofDay:
-                case MapType.RoofNight:
-                    xRange = new Vector2(-6, 2);
-                    yRange = new Vector2(-3, 1);
-                    break;
-                case MapType.BackyardDay:
-                case MapType.BackyardNight:
-                    xRange = new Vector2(-6, 2);
-                    yRange = new Vector2(-3, 2);
-                    break;
-            }
+            xRange = levelConfig.mapConfig.XRange;
+            yRange = levelConfig.mapConfig.YRange;
         }
     }
 
@@ -98,11 +85,11 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     protected virtual void Update()
     {
-        if (!LevelManager.Instance.IsStart)
-            return;
-
         // 植物不可点击的遮罩
         disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown);
+
+        if (PauseManager.Instance.isPause)
+            return;
 
         if (plantConfig != null && plantConfig.plantType.HasFlag(PlantType.BaseRequired) && LevelManager.Instance.ExistOnlyOneUnit(plantConfig.GetType()))
         {

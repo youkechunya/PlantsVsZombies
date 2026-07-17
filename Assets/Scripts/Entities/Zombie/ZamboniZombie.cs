@@ -28,24 +28,8 @@ public class ZamboniZombie : BaseZombie
                 startMoving = true;
                 AudioManager.Instance.sfxPool.PlaySFX("zamboni");
 
-                switch (LevelManager.Instance.levelConfig.mapType)
-                {
-                    case MapType.FrontyardDay:
-                    case MapType.FrontyardNight:
-                        xRange = new Vector2(-6, 2);
-                        yRange = new Vector2(-3, 1);
-                        break;
-                    case MapType.BackyardDay:
-                    case MapType.BackyardNight:
-                        xRange = new Vector2(-6, 2);
-                        yRange = new Vector2(-3, 2);
-                        break;
-                    case MapType.RoofDay:
-                    case MapType.RoofNight:
-                        xRange = new Vector2(-6, 2);
-                        yRange = new Vector2(-3, 1);
-                        break;
-                }
+                xRange = LevelManager.Instance.levelConfig.mapConfig.XRange;
+                yRange = LevelManager.Instance.levelConfig.mapConfig.YRange;
             }
         }
     }
@@ -159,7 +143,7 @@ public class ZamboniZombie : BaseZombie
         if (WaitingStart || IsDead)
             return;
 
-        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay && !needTurnRowAnimation)
+        if ((LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight) && !needTurnRowAnimation)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
             transform.position = new(transform.position.x, y);
@@ -223,7 +207,8 @@ public class ZamboniZombie : BaseZombie
         {
             if (belongingWave == spawner.wave)
             {
-                spawner.currentWaveHP -= Mathf.Min(damage, Health);
+                int lostWaveHP = Mathf.Min(damage, Health);
+                spawner.DeductCurrentWaveHP(lostWaveHP);
             }
         }
         Health -= damage;

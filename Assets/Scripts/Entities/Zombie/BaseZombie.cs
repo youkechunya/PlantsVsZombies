@@ -431,7 +431,8 @@ public abstract class BaseZombie : BaseCharacter
             {
                 if (belongingWave == spawner.wave)
                 {
-                    spawner.currentWaveHP -= Mathf.Min(damage, Health);
+                    int lostWaveHP = Mathf.Min(damage, Health);
+                    spawner.DeductCurrentWaveHP(lostWaveHP);
                 }
             }
             Health -= damage;
@@ -477,7 +478,7 @@ public abstract class BaseZombie : BaseCharacter
         {
             if (belongingWave == spawner.wave)
             {
-                spawner.currentWaveHP -= Health;
+                spawner.DeductCurrentWaveHP(Health);
                 if (armor != null)
                 {
                     armor.BeCharred();

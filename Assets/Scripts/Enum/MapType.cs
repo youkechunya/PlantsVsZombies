@@ -5,5 +5,7 @@ public enum MapType
     BackyardDay = 2,
     BackyardNight = 3,
     RoofDay = 4,
-    RoofNight = 5
+    RoofNight = 5,
+    NoGrass = 6,
+    CenterGrass = 7
 }

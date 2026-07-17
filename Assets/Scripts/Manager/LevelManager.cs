@@ -276,49 +276,17 @@ public class LevelManager : MonoBehaviour
         levelConfig = GlobalManager.Instance.currentLevel;
         map.sprite = mapSprites[(int)levelConfig.mapType];
 
-        switch (levelConfig.mapType)
-        {
-            case MapType.FrontyardDay:
-            case MapType.FrontyardNight:
-                grid.transform.localPosition = new Vector2(0.35f, 0.24f);
-                grid.transform.rotation = Quaternion.identity;
-                grid.cellLayout = GridLayout.CellLayout.Rectangle;
-                grid.cellSize = new Vector2(0.8f, 1);
-                grid.cellGap = new Vector2(0, 0);
-                xRange = new Vector2(-6, 2);
-                yRange = new Vector2(-3, 1);
-                iceLineRenderers = new GameObject[5];
-                totalRow = 5;
-                rowOffset = 1f;
-                break;
-            case MapType.BackyardDay:
-            case MapType.BackyardNight:
-                grid.transform.localPosition = new Vector2(0.35f, -0.5f);
-                grid.transform.rotation = Quaternion.identity;
-                grid.cellLayout = GridLayout.CellLayout.Rectangle;
-                grid.cellSize = new Vector2(0.8f, 1);
-                grid.cellGap = new Vector2(0, -0.15f);
-                xRange = new Vector2(-6, 2);
-                yRange = new Vector2(-3, 2);
-                iceLineRenderers = new GameObject[6];
-                totalRow = 6;
-                poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
-                rowOffset = 0.85f;
-                break;
-            case MapType.RoofDay:
-            case MapType.RoofNight:
-                grid.transform.localPosition = new Vector2(0.42f, 0.37f);
-                grid.transform.rotation = Quaternion.identity;
-                grid.cellLayout = GridLayout.CellLayout.Rectangle;
-                grid.cellSize = new Vector2(0.8f, 0.84f);
-                grid.cellGap = new Vector2(0, 0);
-                xRange = new Vector2(-6, 2);
-                yRange = new Vector2(-3, 1);
-                iceLineRenderers = new GameObject[5];
-                totalRow = 5;
-                rowOffset = 0.85f;
-                break;
-        }
+        grid.transform.SetLocalPositionAndRotation(levelConfig.mapConfig.gridPosition, Quaternion.identity);
+        grid.cellLayout = GridLayout.CellLayout.Rectangle;
+        grid.cellSize = levelConfig.mapConfig.gridCellSize;
+        grid.cellGap = levelConfig.mapConfig.gridCellGap;
+        xRange = levelConfig.mapConfig.XRange;
+        yRange = levelConfig.mapConfig.YRange;
+        if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
+            poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
+        iceLineRenderers = new GameObject[totalRow];
+        totalRow = levelConfig.mapConfig.Rows;
+        rowOffset = levelConfig.mapConfig.EachRowOffset;
 
         GridManager.Instance.Config = levelConfig;
         ambientLighting.color = levelConfig.lightColor;

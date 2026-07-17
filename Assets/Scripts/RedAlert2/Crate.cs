@@ -10,7 +10,7 @@ public class Crate : MonoBehaviour
         set
         {
             cellPosition = value;
-            if (GridManager.Instance.CheckGrid(cellPosition) == 1)
+            if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
             {
                 crateSpriteRenderer.sprite = poolSprite;
                 shadowSpriteRenderer.sprite = poolShadow;

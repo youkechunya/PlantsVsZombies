@@ -42,6 +42,7 @@ public class Attribute
     {
         float _finalValue = baseValue;
         float sumPercent = 0f;
+        float multiple = 1f;
         foreach (var modifier in modifiers)
         {
             switch (modifier.modifierType)
@@ -53,17 +54,19 @@ public class Attribute
                     sumPercent += modifier.value;
                     break;
                 case ModifierType.Mutiple:
-                    _finalValue *= modifier.value;
+                    multiple *= modifier.value;
                     break;
             }
         }
         _finalValue *= 1 + sumPercent;
+        _finalValue *= multiple;
         finalValue = _finalValue;
     }
 
     public void ResetValue()
     {
         dirtyRead = false;
+        modifiers.Clear();
         finalValue = baseValue;
     }
 }

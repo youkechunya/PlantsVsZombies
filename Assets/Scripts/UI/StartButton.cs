@@ -20,7 +20,6 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public GameObject zombieRemainText;
 
     public LevelConfig levelConfig;
-    private Vector2Int mapSize;
 
     private void OnEnable()
     {
@@ -89,7 +88,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         LevelManager.Instance.GameStart();
 
         if (levelConfig.generateFog)
-            FogManager.Instance.GenerateFog(levelConfig.fogSprites, mapSize.x, mapSize.y, levelConfig.fogXRange, levelConfig.fogYRange);
+            FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig.mapConfig.Cols, levelConfig.mapConfig.Rows, levelConfig.fogXRange, levelConfig.fogYRange);
 
         LevelManager.Instance.ZombieSpawner();
     }
@@ -107,32 +106,10 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     /// </summary>
     private void SpawnCleaner()
     {
-        float y = 1.6f, eachCarInterval = 1f;
-        int lines = 5;
-        switch (levelConfig.mapType)
-        {
-            case MapType.FrontyardDay:
-            case MapType.FrontyardNight:
-                lines = 5;
-                eachCarInterval = 1f;
-                // 地图外还得再算两圈
-                mapSize = new Vector2Int(13, 9);
-                break;
-            case MapType.BackyardDay:
-            case MapType.BackyardNight:
-                lines = 6;
-                eachCarInterval = 0.85f;
-                mapSize = new Vector2Int(13, 10);
-                break;
-            case MapType.RoofDay:
-            case MapType.RoofNight:
-                lines = 5;
-                eachCarInterval = 0.85f;
-                // 地图外还得再算两圈
-                mapSize = new Vector2Int(13, 9);
-                break;
-        }
-        for (int i = 0; i < lines; i++)
+        float y = 1.6f, eachCarInterval = levelConfig.mapConfig.EachRowOffset;
+        int rows = levelConfig.mapConfig.Rows;
+
+        for (int i = 0; i < rows; i++)
         {
             GameObject cleaner;
             if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
@@ -141,7 +118,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             }
             else
             {
-                if (lines == 6 && (i == 2 || i == 3))
+                if (rows == 6 && (i == 2 || i == 3))
                     cleaner = Instantiate(poolCleaner, new Vector2(-3.7f, y), Quaternion.identity);
                 else
                     cleaner = Instantiate(lawnMower, new Vector2(-3.7f, y), Quaternion.identity);

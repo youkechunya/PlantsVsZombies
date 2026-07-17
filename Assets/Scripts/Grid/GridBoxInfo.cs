@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,7 +6,7 @@ public class GridBoxInfo
     /// <summary>
     /// 网格地板类型
     /// </summary>
-    public CellType groundType;
+    public MapCellType groundType;
 
     /// <summary>
     /// 格子主要植物

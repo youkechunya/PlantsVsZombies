@@ -25,24 +25,8 @@ public class ThreePeater : PeaShooter
         base.OnEnable();
         levelConfig = FindAnyObjectByType<LevelManager>().levelConfig;
 
-        switch (levelConfig.mapType)
-        {
-            case MapType.FrontyardDay:
-            case MapType.FrontyardNight:
-                eachRowYOffset = 1f;
-                edgeRowIndex = 4;
-                break;
-            case MapType.BackyardDay:
-            case MapType.BackyardNight:
-                eachRowYOffset = 0.8f;
-                edgeRowIndex = 5;
-                break;
-            case MapType.RoofDay:
-            case MapType.RoofNight:
-                eachRowYOffset = 0.8f;
-                edgeRowIndex = 4;
-                break;
-        }
+        eachRowYOffset = levelConfig.mapConfig.EachRowOffset;
+        edgeRowIndex = levelConfig.mapConfig.Rows - 1;
     }
 
     private void OnTriggerStay2D(Collider2D collision)
