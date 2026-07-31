@@ -1037,7 +1037,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.927101, y: -3.0361843, z: -0.00662064}
-  m_LocalScale: {x: 92, y: 92, z: 92}
+  m_LocalScale: {x: 64, y: 64, z: 64}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 914570096942020273}
@@ -1083,9 +1083,9 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8894923818214854787}
   m_Enabled: 1
-  m_SortingLayerID: -439117075
-  m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingLayerID: 816716845
+  m_SortingLayer: 5
+  m_SortingOrder: 1
   m_SortAtRoot: 0
 --- !u!114 &729006715669941467
 MonoBehaviour:

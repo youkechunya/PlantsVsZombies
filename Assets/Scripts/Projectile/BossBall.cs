@@ -99,6 +99,9 @@ public class BossBall : MonoBehaviour
                 return;
             plant.TakeDamage(null, plant.Health, Vector3.zero, true, true);
         }
+        if (collision.TryGetComponent(out LawnMover mover))
+            if (mover.belongRow ==  row)
+                Destroy(collision.gameObject);
     }
 
     public void Eliminate()

@@ -119,9 +119,9 @@ MonoBehaviour:
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 1
-  radiance: 0
+  turnSpeed: 360
 --- !u!1 &3770223902975021957
 GameObject:
   m_ObjectHideFlags: 0

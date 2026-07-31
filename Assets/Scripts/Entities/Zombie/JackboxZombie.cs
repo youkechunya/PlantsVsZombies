@@ -113,7 +113,7 @@ public class JackboxZombie : BaseZombie
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(range, null, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: directExplosion, radiance: Radiance, blockable: true);
+        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: directExplosion, radiance: Radiance, blockable: true);
     }
 
     protected void Surprise()

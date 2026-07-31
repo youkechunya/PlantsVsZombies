@@ -4,9 +4,9 @@ public class Imitater : BasePlant
 {
     [SerializeField] protected GameObject imitateParticle;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
+        base.Initialized();
         animator.SetBool("Action", true);
     }
 

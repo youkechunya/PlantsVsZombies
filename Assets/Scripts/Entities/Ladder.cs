@@ -12,6 +12,8 @@ public class Ladder : MonoBehaviour
 
     public Vector3Int cellPosition;
 
+    private float roofCenterPosX = 1f;
+
     public void PlaceLadder(Vector3Int position)
     {
         RaycastHit2D hit = Physics2D.Raycast(transform.position, -transform.up, 1f, Util.GROUND_LAYER);
@@ -34,6 +36,22 @@ public class Ladder : MonoBehaviour
         Vector2 leftPos = new(pos.x - 0.2f, originPoints[0].y);
         Vector2 centerPos = new(pos.x, originPoints[0].y + 0.9f);
         Vector2 rightPos = new(pos.x + 0.4f, originPoints[0].y);
+
+        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+        {
+            if (transform.position.x < roofCenterPosX)
+            {
+                float topTall = 0;
+                float bottom = originPoints[^1].y;
+                float length = 6.7f;
+
+                leftPos.y = Mathf.Lerp(bottom, topTall, (leftPos.x - originPoints[^1].x) / length);
+                centerPos.y = Mathf.Lerp(bottom, topTall, (centerPos.x - originPoints[^1].x) / length);
+                rightPos.y = Mathf.Lerp(bottom, topTall, (rightPos.x - originPoints[^1].x) / length);
+                centerPos.y += 0.9f;
+            }
+        }
+
         groundPoints.Add(leftPos);
         groundPoints.Add(centerPos);
         groundPoints.Add(rightPos);
@@ -54,7 +72,7 @@ public class Ladder : MonoBehaviour
         if (groundPoints.Count == 0) return;
         tempPoints.Clear();
         tempPoints.AddRange(groundPoints);
-        foreach(var point in placePoints)
+        foreach (var point in placePoints)
         {
             if (tempPoints.Contains(point))
                 tempPoints.Remove(point);

@@ -2,7 +2,6 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public abstract class BaseZombie : BaseCharacter
 {
@@ -57,17 +56,13 @@ public abstract class BaseZombie : BaseCharacter
     /// </summary>
     protected GameObject targetEnemy;
     /// <summary>
-    /// 攻击伤害
-    /// </summary>
-    protected int damage = 50;
-    /// <summary>
     /// 被烧死的标记
     /// </summary>
     public bool charred;
     /// <summary>
     /// 断手血量
     /// </summary>
-    public int lossArmHP;
+    protected int lossArmHP;
     /// <summary>
     /// 死亡血量
     /// </summary>
@@ -145,19 +140,25 @@ public abstract class BaseZombie : BaseCharacter
         groundDetectedPosition = transform.Find("GroundDetectedPosition");
     }
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
-        Initialized();
-    }
+        damage.baseValue = 50;
 
-    protected virtual void Initialized()
-    {
         armor = GetComponent<Armor>();
         // 重置标记
         charred = false;
         lossArm = false;
         flyable = false;
+
+        int armLayer = animator.GetLayerIndex("LostArm");
+        if (armLayer != -1)
+            animator.SetLayerWeight(armLayer, 1);
+
+        if (characterConfig.hasCriticalHealth)
+        {
+            lossArmHP = (int)(maxHealth.GetValue() * 2 / 3);
+            deadHP = (int)(maxHealth.GetValue() / 3);
+        }
 
         if (Util.HasParameter(animator, "LostArm"))
             animator.SetBool("LostArm", false);
@@ -174,8 +175,8 @@ public abstract class BaseZombie : BaseCharacter
 
         randomEatingSound = UnityEngine.Random.Range(1, 4);
 
-        detectedBoxSize = new Vector3(currentDetectRange, 2f);
         currentDetectRange = baseDetectRange;
+        detectedBoxSize = new Vector3(currentDetectRange, 2f);
 
         OnFearEvent += OnFear;
         OnFearReliefEvent += OnFearRelief;
@@ -185,6 +186,7 @@ public abstract class BaseZombie : BaseCharacter
         ChangeState(ZombieState.Walking);
 
         attackSound = "chomp" + randomEatingSound;
+        base.Initialized();
     }
 
     protected override void Update()
@@ -295,7 +297,7 @@ public abstract class BaseZombie : BaseCharacter
                 return;
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                if (!giant && GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
                     return;
             }
             targetEnemy = hit.collider.gameObject;
@@ -323,7 +325,7 @@ public abstract class BaseZombie : BaseCharacter
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
                 // 如果存在梯子就跳过
-                if (!giant && GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
                 {
                     ResetToWalking();
                     return;
@@ -359,16 +361,24 @@ public abstract class BaseZombie : BaseCharacter
         RaycastHit2D[] hits = Physics2D.BoxCastAll(detectedPoint.position, detectedBoxSize, 0, -transform.right, detectRange, enemyLayer);
         foreach (var hit in hits)
         {
-            if (hit.collider != null && hit.collider.GetComponent<BaseCharacter>().row == row)
-            {
-                if (hit.collider.CompareTag("AbsoluteImmunity"))
-                    return new RaycastHit2D();
-                if (ignoreSomething)
-                    if (hit.collider.CompareTag("ZombieIgnore"))
-                        return new RaycastHit2D();
-                detectedTarget = true;
-                return hit;
-            }
+            if (hit.collider == null)
+                continue;
+
+            if (!hit.collider.TryGetComponent(out BaseCharacter character))
+                continue;
+
+            if (character.row != row)
+                continue;
+
+            if (hit.collider.CompareTag("AbsoluteImmunity"))
+                continue;
+
+            if (ignoreSomething)
+                if (hit.collider.CompareTag("ZombieIgnore"))
+                    continue;
+
+            detectedTarget = true;
+            return hit;
         }
         detectedTarget = false;
         return new RaycastHit2D();
@@ -478,7 +488,8 @@ public abstract class BaseZombie : BaseCharacter
         {
             if (belongingWave == spawner.wave)
             {
-                spawner.DeductCurrentWaveHP(Health);
+                int deductHealth = (int)MathF.Max(health, 0);
+                spawner.DeductCurrentWaveHP(deductHealth);
                 if (armor != null)
                 {
                     armor.BeCharred();
@@ -515,6 +526,9 @@ public abstract class BaseZombie : BaseCharacter
     {
         if (IsDead)
             return;
+
+        int armLayer = animator.GetLayerIndex("LostArm");
+        animator.SetLayerWeight(armLayer, 0);
 
         base.Dead(attacker);
         DeadInWaveInfluence();
@@ -608,7 +622,8 @@ public abstract class BaseZombie : BaseCharacter
 
     protected override void ProperityUpgrade()
     {
-        damage = (int)(damage * 1.1f);
+        damage.AddModifier(new AttributeModifier(0.1f, ModifierType.Percent, null));
+        damageMultiplier += 0.1f;
     }
 
     public override void InstantDead()
@@ -641,14 +656,14 @@ public abstract class BaseZombie : BaseCharacter
                 BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), plant.cellPosition);
                 if (pumpkin != null)
                 {
-                    pumpkin.TakeDamage(gameObject, damage, transform.position, false, false);
+                    pumpkin.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, false);
                     return;
                 }
             }
         }
 
         // 造成伤害
-        targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, damage, transform.position, false, false);
+        targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, false);
 
         // 攻击后立即检查植物是否被摧毁
         if (!targetEnemy.activeInHierarchy)
@@ -658,19 +673,24 @@ public abstract class BaseZombie : BaseCharacter
         }
     }
 
-    private void OnFear()
+    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
+    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
+
+    protected virtual void OnFear()
     {
-        damageMagnification = 0.75f;
+        damage.AddModifier(fearModifier);
+        damageMultiplier -= 0.25f;
     }
 
-    private void OnFearRelief()
+    protected virtual void OnFearRelief()
     {
-        damageMagnification = 1f;
+        damage.RemoveModifier(fearModifier);
+        damageMultiplier += 0.25f;
     }
 
     public override void UpdateSortingLayer()
     {
-        GetComponent<SortingGroup>().sortingOrder = row * 9 + 4;
+        sortingGroup.sortingOrder = row * 9 + 4;
     }
 
     public void GarlicChangeRow()

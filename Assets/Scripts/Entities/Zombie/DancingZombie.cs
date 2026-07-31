@@ -101,17 +101,21 @@ public class DancingZombie : BaseZombie
 
     protected override void UpdateAttacking()
     {
-        if (transform.eulerAngles.y % 360 == 180)
-            RotationMyself();
+        if (Bewitched)
+        {
+            if (transform.eulerAngles.y % 360 == 0)
+                RotationMyself();
+        }
+        else
+        {
+            if (transform.eulerAngles.y % 360 == 180)
+                RotationMyself();
+        }
         base.UpdateAttacking();
     }
 
     protected override void Dead(GameObject attacker)
     {
-        foreach (var dancer in existDancerList)
-        {
-            dancer.Pause = false;
-        }
         foreach (var dancer in existDancerList)
         {
             dancer.DancingZombie = null;
@@ -213,7 +217,7 @@ public class DancingZombie : BaseZombie
                         if (row == 4)
                             continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
-                    backup.transform.position = transform.position + new Vector3(0, 1.25f, 0);
+                    backup.transform.position = transform.position + new Vector3(0, 1.15f, 0);
                     backupRow = row - 1;
                     break;
                 case 3:
@@ -223,7 +227,7 @@ public class DancingZombie : BaseZombie
                         if (row == 1)
                             continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
-                    backup.transform.position = transform.position + new Vector3(0, -1.25f, 0);
+                    backup.transform.position = transform.position + new Vector3(0, -1.15f, 0);
                     backupRow = row + 1;
                     break;
             }
@@ -236,7 +240,6 @@ public class DancingZombie : BaseZombie
             backupConfig.DancingZombie = this;
             backupConfig.row = backupRow;
             backupConfig.masterSpeed = masterSpeed;
-            backupConfig.Pause = true;
             backupConfig.UpdateSortingLayer();
             existDancerList.Add(backupConfig);
             if (!Bewitched)
@@ -262,10 +265,6 @@ public class DancingZombie : BaseZombie
     public void SpawnCompleted()
     {
         spawning = false;
-        foreach (var dancer in existDancerList)
-        {
-            dancer.Pause = false;
-        }
     }
 
     public void BackupDancerDead(int index)
@@ -320,10 +319,6 @@ public class DancingZombie : BaseZombie
 
     public override void InstantDead()
     {
-        foreach (var dancer in existDancerList)
-        {
-            dancer.Pause = false;
-        }
         if (splotlightObj != null)
             GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
         base.InstantDead();

@@ -21,11 +21,17 @@ public class FirePea : BaseProjectile
 
     protected override void HitEvent(BaseCharacter beHitObject)
     {
+        BeforeHitEffect(beHitObject);
         base.HitEvent(beHitObject);
-        SpecialCase(beHitObject);
+        AfterHitEffect(beHitObject);
     }
 
-    protected virtual void SpecialCase(BaseCharacter beHitObject)
+    protected virtual void BeforeHitEffect(BaseCharacter beHitObject)
+    {
+
+    }
+
+    protected virtual void AfterHitEffect(BaseCharacter beHitObject)
     {
         beHitObject.CancelFrozenAndSlowed();
     }

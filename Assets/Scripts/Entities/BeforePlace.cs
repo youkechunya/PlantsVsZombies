@@ -292,7 +292,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
 
         if (seed != null)
         {
-            if (seed is ConveyedbeltSeed || seed is DisposableSeed || seed is ParachSeed)
+            if (seed is ConveyorbeltSeed || seed is DisposableSeed || seed is ParachSeed)
             {
                 Destroy(seed.gameObject);
             }

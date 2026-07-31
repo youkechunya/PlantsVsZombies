@@ -15,6 +15,12 @@ public class SplitPea : PeaShooter
 
     [SerializeField] private GameObject splitPea;
 
+    protected override void Initialized()
+    {
+        currentSplitShootCount = 0;
+        base.Initialized();
+    }
+
     protected override void Update()
     {
         base.Update();
@@ -23,24 +29,18 @@ public class SplitPea : PeaShooter
             splitShootDuration -= Time.deltaTime;
     }
 
-    protected override void Initial()
-    {
-        base.Initial();
-        currentSplitShootCount = 0;
-    }
-
-    protected override bool DetectedRay(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
+    protected override bool Detected(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
     {
         if (splitShootDuration > 0)
             return false;
 
-        return base.DetectedRay(detectedPoint, antiAir, dir, globalFind);
+        return base.Detected(detectedPoint, antiAir, dir, globalFind);
     }
 
     protected override void UpdateIdle()
     {
-        bool left = DetectedRay(transform.position + new Vector3(0, -0.1f), false, -transform.right);
-        bool right = DetectedRay(transform.position + new Vector3(0, -0.1f), false, transform.right);
+        bool left = Detected(transform.position + new Vector3(0, -0.1f), false, -transform.right);
+        bool right = Detected(transform.position + new Vector3(0, -0.1f), false, transform.right);
 
         animator.SetBool("Left", left);
         animator.SetBool("Right", right);

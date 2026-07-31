@@ -141,13 +141,14 @@ public class CatapultZombie : BaseZombie
             GameObject targetObj;
             if (this.targetObj != null)
             {
-                throwPosition = this.targetObj.transform.position + new Vector3(0.5f, -0.2f);
+                throwPosition = this.targetObj.transform.position + new Vector3(0.3f, -0.5f);
                 targetObj = this.targetObj.gameObject;
             }
             else
             {
                 throwPosition = shootPoint.position;
                 targetObj = null;
+                ChangeState(ZombieState.Walking);
             }
             projectile.InitializedProjectile(row, gameObject, radiance: Radiance, penetrate: true, throwable: true, startPosition: shootPoint.position, targetObj: targetObj, targetPosition: throwPosition);
         }

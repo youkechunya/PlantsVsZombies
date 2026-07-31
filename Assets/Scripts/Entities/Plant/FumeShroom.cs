@@ -8,8 +8,23 @@ public class FumeShroom : PeaShooter
     [SerializeField] protected Color normalColor;
     [SerializeField] protected Color snowColor;
 
-    [SerializeField] protected int baseDamage = 20;
-    protected int damage;
+    protected override void Awake()
+    {
+        base.Awake();
+        shroom = GetComponent<BaseShroom>();
+        if (shroom == null)
+        {
+            Debug.LogError("铸币又忘了加脚本啦！");
+            return;
+        }
+    }
+
+    protected override void AttackableInitialized()
+    {
+        damage.baseValue = 20;
+        ParticleColorChanger(normalColor);
+        ParticleManage(false);
+    }
 
     protected override void Update()
     {
@@ -60,20 +75,6 @@ public class FumeShroom : PeaShooter
         }
     }
 
-    protected override void Initial()
-    {
-        shroom = GetComponent<BaseShroom>();
-        if (shroom == null)
-        {
-            Debug.LogError("铸币又忘了加脚本啦！");
-            return;
-        }
-        detectedRange = baseDetectedRange;
-        damage = baseDamage;
-        ParticleColorChanger(normalColor);
-        ParticleManage(false);
-    }
-
     public override void Attack()
     {
         ParticleManage(true);
@@ -102,7 +103,7 @@ public class FumeShroom : PeaShooter
                 zombie.OnDebuffGetter?.Invoke(true);
                 zombie.OnDebuffGetter = null;
             }
-            zombie.TakeDamage(gameObject, damage, transform.position, false, true);
+            zombie.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
             if (Radiance)
                 Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
         }
@@ -144,10 +145,5 @@ public class FumeShroom : PeaShooter
             detectedRange = 8f;
         }
         ParticleSpeedChanger(detectedRange * 2);
-    }
-
-    protected override void FirepowerUpgrade()
-    {
-        damage = (int)(damage * 1.5f);
     }
 }

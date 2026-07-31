@@ -18,14 +18,11 @@ public class NormalZombie : BaseZombie
     protected override void Initialized()
     {
         base.Initialized();
-        do
-        {
-            randomMovingState = Random.Range(-1, 2);
-        } while (randomMovingState == 0);
+        randomMovingState = Random.Range(0, 2);
         animator.SetFloat("Moving", randomMovingState);
         currentDoorExist = hasScreenDoor;
         if (currentDoorExist)
-            animator.SetFloat("LostDoor", -1);
+            animator.SetBool("LostDoor", false);
         OnArmorBreak += BreakArmor;
         inPool = false;
         detecting = true;
@@ -122,7 +119,7 @@ public class NormalZombie : BaseZombie
             return;
 
         currentDoorExist = false;
-        animator.SetFloat("LostDoor", 1);
+        animator.SetBool("LostDoor", true);
     }
 
     protected override void WaitingEvent()

@@ -512,7 +512,7 @@ MonoBehaviour:
   characterConfig: {fileID: 11400000, guid: 99a3a3181f673c54abd0f23842a15a70, type: 2}
   originSize: 0.4
   currentSpeed: 0
-  spawnOffset: {x: 0, y: -0.175, z: 0}
+  spawnOffset: {x: 0, y: -0.125, z: 0}
   health: 0
   isDead: 0
   epicUnit: 0

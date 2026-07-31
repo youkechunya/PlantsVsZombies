@@ -19,4 +19,6 @@ public class SaveData
     public bool unLockWheelBarrow;
 
     public List<int> lastSelectedCards;
+
+    public bool fullScreen;
 }

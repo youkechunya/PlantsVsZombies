@@ -157,20 +157,24 @@ public class GridManager : MonoBehaviour
         if (HasCrater(position))
             return false;
 
+        if (HasIce(position))
+            return false;
+
         bool result = true;
         // ÏÈÅÐ¶Ï»¥³âµÄ
         if (plant.plantType.HasFlag(PlantType.Gravebuster))
         {
             return HasTombstone(position);
         }
-        else if (plant.plantType.HasFlag(PlantType.Aquatic))
-        {
-            return (GetCellType(position) == CellType.PoolDay || GetCellType(position) == CellType.PoolNight)
-               && !HasMainPlant(position);
-        }
         else if (plant.plantType.HasFlag(PlantType.CoffeeBean))
         {
             return true;
+        }
+        else if (plant.plantType.HasFlag(PlantType.CannotPlaceOnPot))
+        {
+            BaseGroundPlant groundPlant = GetGroundPlant(position);
+            if (groundPlant != null && groundPlant.plantType.HasFlag(PlantType.Pot))
+                return false;
         }
         MapCellType cellType = GetMapCellType(position);
         switch (cellType)
@@ -198,7 +202,7 @@ public class GridManager : MonoBehaviour
             return false;
 
         if (plantType.HasFlag(PlantType.Pot))
-            return !HasGroundPlant(position) && !HasMainPlant(position) && !HasTombstone(position);
+            return !HasGroundPlant(position) && !HasMainPlant(position) && !HasTombstone(position) && CheckLegalGrid(position);
 
         if (plantType.HasFlag(PlantType.Stackable))
         {
@@ -228,7 +232,10 @@ public class GridManager : MonoBehaviour
             }
         }
 
-        return !HasMainPlant(position) && !HasTombstone(position);
+        if (plant.plantType.HasFlag(PlantType.Aquatic))
+            return false;
+        else
+            return !HasMainPlant(position) && !HasTombstone(position);
     }
 
     private bool IsPoolPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
@@ -236,7 +243,7 @@ public class GridManager : MonoBehaviour
         PlantType plantType = plant.plantType;
 
         if (plantType.HasFlag(PlantType.LilyPad))
-            return !HasGroundPlant(position);
+            return !HasGroundPlant(position) && !HasMainPlant(position) && CheckLegalGrid(position);
 
         if (plantType.HasFlag(PlantType.Pot))
             return false;
@@ -246,6 +253,9 @@ public class GridManager : MonoBehaviour
             return !ContainStackablePlant(plant.GetType(), position)
                    && HasGroundPlant(position);
         }
+
+        if (plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
+            return false;
 
         if (firstPlace)
         {
@@ -264,7 +274,11 @@ public class GridManager : MonoBehaviour
                 return !HasMainPlant(position) && HasGroundPlant(position)
                     && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
         }
-        return !HasMainPlant(position) && HasGroundPlant(position);
+
+        if (plant.plantType.HasFlag(PlantType.Aquatic))
+            return !HasMainPlant(position) && !HasGroundPlant(position);
+        else
+            return !HasMainPlant(position) && HasGroundPlant(position);
     }
 
     private bool IsRoofPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
@@ -275,7 +289,7 @@ public class GridManager : MonoBehaviour
             return false;
 
         if (plantType.HasFlag(PlantType.Pot))
-            return !HasGroundPlant(position) && !HasTombstone(position);
+            return !HasGroundPlant(position) && !HasTombstone(position) && CheckLegalGrid(position);
 
         if (plantType.HasFlag(PlantType.Stackable))
         {
@@ -301,7 +315,10 @@ public class GridManager : MonoBehaviour
                     && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
         }
 
-        return !HasMainPlant(position) && HasGroundPlant(position);
+        if (plant.plantType.HasFlag(PlantType.Aquatic))
+            return false;
+        else
+            return !HasMainPlant(position) && HasGroundPlant(position);
     }
 
     private GridBoxInfo GetBoxInfo(Vector3Int position)
@@ -453,10 +470,8 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool HasGroundPlant(Vector3Int position)
     {
-        var info = GetBoxInfo(position);
-        if (info == null)
-            return false;
-        return info.baseGroundPlant != null;
+        var info = GetGroundPlant(position);
+        return info != null;
     }
 
     public void AddGroundPlant(BaseGroundPlant plant, Vector3Int position)
@@ -686,6 +701,14 @@ public class GridManager : MonoBehaviour
         if (info == null)
             return;
         info.hasIce = false;
+    }
+
+    public bool HasIce(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return false;
+        return info.hasIce;
     }
 
     public Ladder GetLadder(Vector3Int position)

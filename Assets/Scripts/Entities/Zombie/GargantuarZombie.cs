@@ -38,6 +38,7 @@ public class GargantuarZombie : BaseZombie
         base.Initialized();
         animator.SetBool("Moving", true);
         attackSound = "gargantuar_thump";
+        targetEnemy = null;
         throwedImp = false;
         int nauseousLayer = animator.GetLayerIndex("Imp");
         animator.SetLayerWeight(nauseousLayer, 1);
@@ -49,7 +50,7 @@ public class GargantuarZombie : BaseZombie
     {
         base.Update();
 
-        if (transform.position.x <= 1.75f)
+        if (transform.position.x <= 2f)
             return;
         if (throwedImp)
             return;

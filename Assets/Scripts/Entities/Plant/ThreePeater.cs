@@ -20,13 +20,12 @@ public class ThreePeater : PeaShooter
 
     protected int edgeRowIndex;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         levelConfig = FindAnyObjectByType<LevelManager>().levelConfig;
-
         eachRowYOffset = levelConfig.mapConfig.EachRowOffset;
         edgeRowIndex = levelConfig.mapConfig.Rows - 1;
+        base.Initialized();
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -65,9 +64,9 @@ public class ThreePeater : PeaShooter
 
     protected override bool DetectedCondition()
     {
-        return DetectedRay(transform.position, false, transform.right, true) ||
-            DetectedRay(transform.position + new Vector3(0, eachRowYOffset, 0), false, transform.right, true) ||
-            DetectedRay(transform.position + new Vector3(0, -eachRowYOffset, 0), false, transform.right, true);
+        return Detected(transform.position, false, transform.right, true) ||
+            Detected(transform.position + new Vector3(0, eachRowYOffset, 0), false, transform.right, true) ||
+            Detected(transform.position + new Vector3(0, -eachRowYOffset, 0), false, transform.right, true);
     }
 
     public override void Attack()

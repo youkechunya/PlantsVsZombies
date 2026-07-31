@@ -5,39 +5,44 @@ public class EliteReverseTeam : BaseSkill
 {
     private readonly float effectDuration = 30f;
 
+    private Coroutine effectCoroutine;
+
     protected override void Initialized()
     {
         place = true;
-        LevelManager.Instance.selectedSeed = false;
         SunManager.Instance.Sun -= cost;
         SkillAction();
     }
 
     protected override void SkillAction()
     {
-        StartCoroutine(Effect());
+        if (effectCoroutine != null)
+            StopCoroutine(effectCoroutine);
+        effectCoroutine = StartCoroutine(Effect());
     }
 
     private IEnumerator Effect()
     {
+        seed.StartCooldown();
+        seed.FinishSelected();
+        LevelManager.Instance.selectedSeed = false;
+
         LevelManager.Instance.eliteReverseTeamEffect = true;
         yield return new WaitForSeconds(effectDuration);
         LevelManager.Instance.eliteReverseTeamEffect = false;
-        if (seed == null)
-        {
-            Debug.LogError("Seed 变量缺失！！！");
-        }
-        // 更新种子脚本中生成植物的参数
-        seed.isSpawning = false;
-        // 使种子开始冷却
-        seed.StartCooldown();
-        seed.FinishSelected();
+
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     protected override void OnDisable()
     {
-
+        if (effectCoroutine != null)
+        {
+            StopCoroutine(effectCoroutine);
+            effectCoroutine = null;
+        }
+        LevelManager.Instance.eliteReverseTeamEffect = false;
+        LevelManager.Instance.selectedSeed = false;
     }
 
     protected override void Cancel() { }

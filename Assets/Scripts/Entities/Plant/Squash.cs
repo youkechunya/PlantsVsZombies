@@ -8,6 +8,7 @@ public class Squash : BasePlant
     private Collider2D coll;
     private bool attack;
     private float resurrectPercent = 0;
+    protected float jumpOffset;
 
     protected override void Awake()
     {
@@ -15,12 +16,12 @@ public class Squash : BasePlant
         coll = GetComponent<Collider2D>();
     }
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         attack = false;
         coll.enabled = true;
         IsInvincible = false;
+        base.Initialized();
     }
 
     protected override void UpdateAction()
@@ -72,27 +73,7 @@ public class Squash : BasePlant
     {
         Vector2 direction = (collider.transform.position - transform.position).normalized;
 
-        float offset = collider.transform.position.x - transform.position.x + 0.1f;
-
-        BaseZombie zombieType = collider.GetComponent<BaseZombie>();
-        if (zombieType is DolphinriderZombie)
-            offset += -1.7f;
-        else if (zombieType is BobsledZombie)
-            offset += 0.6f;
-        else if (zombieType is FootballZombie)
-            offset += 0.45f;
-        else if (zombieType is JackboxZombie)
-            offset += 0.4f;
-        else if (zombieType is PaperZombie)
-            offset += 0.35f;
-        else if (zombieType is DiggerZombie)
-            offset += 0.92f;
-        else if (zombieType is BackupDancer)
-            offset += 0.63f;
-        else if (zombieType is GargantuarZombie)
-            offset += 0.5f;
-        else if (zombieType is LadderZombie)
-            offset += 0.6f;
+        jumpOffset = collider.GetComponent<BaseCharacter>().mainPoint.transform.position.x - transform.position.x - 0.1f;
 
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"squash_hmm{randomSound}");
@@ -100,17 +81,21 @@ public class Squash : BasePlant
             animator.SetTrigger("SeeLeft");
         else
             animator.SetTrigger("SeeRight");
-        yield return new WaitForSeconds(1.26f / masterSpeed.GetValue());
+        yield return new WaitForSeconds(1f / masterSpeed.GetValue());
         coll.enabled = false;
-        Vector2 jumpPos = transform.position;
-        jumpPos.x += offset - 0.7f;
-        jumpPos.y += 1f;
-        transform.DOMove(jumpPos, 0.1f);
-        yield return new WaitForSeconds(0.4f / masterSpeed.GetValue());
+        yield return new WaitForSeconds(0.3f / masterSpeed.GetValue());
         animator.SetTrigger("Down");
-        jumpPos.y -= 1f;
-        transform.DOMove(jumpPos, 0.1f);
+        Vector2 downPos = transform.position;
+        downPos.y -= 1f;
+        transform.DOMove(downPos, 0.1f);
         AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
+    }
+
+    protected void JumpAnimation()
+    {
+        Vector2 jumpPos = transform.position;
+        jumpPos += new Vector2(jumpOffset, 1f);
+        transform.DOMove(jumpPos, 0.1f);
     }
 
     public void Attack()
@@ -118,7 +103,7 @@ public class Squash : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(0.3f, null, enemyLayer, new HashSet<int> { row }, isCharred: false, radiance: Radiance);
+        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, isCharred: false, radiance: Radiance);
     }
 
     public void ReturnPool()

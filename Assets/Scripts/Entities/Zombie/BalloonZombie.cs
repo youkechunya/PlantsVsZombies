@@ -7,19 +7,14 @@ public class BalloonZombie : BaseZombie
 
     protected override void Initialized()
     {
-        base.Initialized();
-        animator.SetBool("Moving", true);
         flyable = true;
         flying = true;
         slowable = true;
         frozenable = false;
         AudioManager.Instance.sfxPool.PlaySFX("ballooninflate");
-    }
-
-    protected override void OnEnable()
-    {
-        base.OnEnable();
         OnArmorBreak += BreakArmor;
+        base.Initialized();
+        animator.SetBool("Moving", true);
     }
 
     protected override void OnDisable()

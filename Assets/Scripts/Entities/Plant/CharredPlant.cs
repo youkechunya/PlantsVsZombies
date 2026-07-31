@@ -31,17 +31,12 @@ public class CharredPlant : BasePlant
     /// </summary>
     protected bool readyExplosion;
 
-    protected override void Awake()
+    protected override void Initialized()
     {
-        base.Awake();
-    }
-
-    protected override void OnEnable()
-    {
-        base.OnEnable();
         explodeRange = baseExplodeRange;
         IsInvincible = true;
         readyExplosion = false;
+        base.Initialized();
     }
 
     protected virtual void Boom()
@@ -53,7 +48,7 @@ public class CharredPlant : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(explodeRange, null, enemyLayer, effectRows, radiance: Radiance);
+        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, radiance: Radiance);
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         if (baseGroundPlant != null)

@@ -37,15 +37,15 @@ public class MagnetShroom : BasePlant
         }
     }
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         cooldown = baseCooldown;
         detectedRadius = baseDetectedRadius;
         foreach (var item in currentIrons)
         {
             item.sprite = null;
         }
+        base.Initialized();
     }
 
     protected void OnDestroy()

@@ -9,4 +9,8 @@ public class CharacterConfig : ScriptableObject
     public bool epicUnit = false;
     [Header("单位价值")]
     public int unitValue;
+
+
+    [Header("僵尸特有字段")]
+    public bool hasCriticalHealth;
 }

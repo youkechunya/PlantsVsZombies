@@ -225,6 +225,7 @@ public class BossDriver : BaseZombie
         // 第一个事件优先蹦极或砸车
         if (currentActionIndex == 0 && unlockActions != 0)
         {
+            animator.SetBool("SpawnZombie", false);
             int random = Random.Range(0, unlockActions);
             switch (random)
             {
@@ -235,9 +236,9 @@ public class BossDriver : BaseZombie
                     break;
                 // 砸车
                 case 1:
-                    animator.SetBool("ThrowCar", true);
                     int randomPositionIndex = Random.Range(0, throwCarPosition.Count);
                     transform.position = throwCarPosition[randomPositionIndex];
+                    animator.SetBool("ThrowCar", true);
                     AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
                     break;
             }

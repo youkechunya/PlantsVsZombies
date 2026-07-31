@@ -5,13 +5,13 @@ public class Caltrop : BasePlant
     protected Vector2 boxSize = new(0.6f, 0.3f);
     protected Vector3 offset = new(0, 0.2f, 0);
     protected readonly float upDistance = 0.2f;
-    [SerializeField] protected int baseDamage = 20;
-    protected int damage;
 
-    protected override void OnEnable()
+    protected int baseDamage = 20;
+
+    protected override void Initialized()
     {
-        base.OnEnable();
-        damage = baseDamage;
+        damage.baseValue = baseDamage;
+        base.Initialized();
     }
 
     protected override void UpdateAction()
@@ -41,7 +41,7 @@ public class Caltrop : BasePlant
         foreach (var hit in hits)
         {
             if (hit.collider.TryGetComponent(out BaseCharacter character))
-                character.TakeDamage(gameObject, damage, transform.position, false, true);
+                character.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
 
             if (!Elite)
                 continue;
@@ -59,6 +59,7 @@ public class Caltrop : BasePlant
 
     protected override void ProperityUpgrade()
     {
-        damage = (int)(damage * 1.5f);
+        damage.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
+        damageMultiplier *= 1.5f;
     }
 }

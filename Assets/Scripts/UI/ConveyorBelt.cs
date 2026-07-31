@@ -61,6 +61,9 @@ public class ConveyorBelt : MonoBehaviour
 
     private void SpawnSeed()
     {
+        if (seedInConveyorBelt.Length > 15)
+            return;
+
         // 更新计时器
         if (nextCardDuration > 0)
         {
@@ -68,12 +71,9 @@ public class ConveyorBelt : MonoBehaviour
             return;  // 还没到时间，不生成卡片
         }
 
-        seedInConveyorBelt = GameObject.FindGameObjectsWithTag("Seed");
-        if (seedInConveyorBelt.Length > 15)
-            return;
-
         InitialSeed(GetWeightedSeedData());
 
+        seedInConveyorBelt = GameObject.FindGameObjectsWithTag("ConveyorbeltSeed");
         if (seedInConveyorBelt.Length <= 4)
             nextCardDuration = baseCardSpawnDuration;
         else if (seedInConveyorBelt.Length <= 6)
@@ -113,7 +113,7 @@ public class ConveyorBelt : MonoBehaviour
         GameObject seed = Instantiate(defaultSeed, root.transform);
         seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
         seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(450, 0f);
-        ConveyedbeltSeed disposableSeed = seed.GetComponent<ConveyedbeltSeed>();
+        ConveyorbeltSeed disposableSeed = seed.GetComponent<ConveyorbeltSeed>();
         disposableSeed.plant = seedData.plant;
         disposableSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
         disposableSeed.LevelConfig = LevelConfig;

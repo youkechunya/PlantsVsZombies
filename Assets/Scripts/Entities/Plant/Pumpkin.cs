@@ -3,8 +3,6 @@ using UnityEngine.Rendering;
 
 public class Pumpkin : WallNut
 {
-    private SortingGroup sortingLayer;
-
     public BasePlant protectedPlant;
     protected float recoverDuration = 3f;
     protected float nextRecoverRemain = 0;
@@ -13,21 +11,20 @@ public class Pumpkin : WallNut
     protected override void Awake()
     {
         base.Awake();
-        sortingLayer = GetComponent<SortingGroup>();
     }
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         recoverDuration = 3f;
         recoverPerTime = 10;
-        sortingLayer.enabled = false; 
+        sortingGroup.enabled = false; 
+        base.Initialized();
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
-        sortingLayer.enabled = true;
+        sortingGroup.enabled = true;
     }
 
     protected override void UpdateIdle()

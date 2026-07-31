@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 /// <summary>
@@ -55,12 +56,19 @@ public class PeaShooter : BasePlant
 
     protected HashSet<BaseZombie> zombies = new();
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
-        Initial();
         OnFearEvent += OnFear;
         OnFearReliefEvent += OnFearRelief;
+        detectedRange = baseDetectedRange;
+        shootSpeed = 1.0f;
+        AttackableInitialized();
+        base.Initialized();
+    }
+
+    protected virtual void AttackableInitialized()
+    {
+        currentProjectile = projectile[0];
     }
 
     protected override void Update()
@@ -75,13 +83,6 @@ public class PeaShooter : BasePlant
         base.OnDisable();
         OnFearEvent -= OnFear;
         OnFearReliefEvent -= OnFearRelief;
-    }
-
-    protected virtual void Initial()
-    {
-        shootSpeed = 1.0f;
-        currentProjectile = projectile[0];
-        detectedRange = baseDetectedRange;
     }
 
     public virtual void Attack()
@@ -111,6 +112,18 @@ public class PeaShooter : BasePlant
         }
     }
 
+    protected override void UpdateIdle()
+    {
+        if (!DetectedCondition())
+            return;
+
+        shootCompleted = false;
+        int attackLayer = animator.GetLayerIndex("Attack");
+        if (attackLayer != -1)
+            animator.SetLayerWeight(attackLayer, 1);
+        ChangeState(PlantState.Action);
+    }
+
     protected override void UpdateAction()
     {
         if (DetectedCondition())
@@ -125,36 +138,27 @@ public class PeaShooter : BasePlant
 
     protected virtual bool DetectedCondition()
     {
-        return DetectedBox(transform.position, false);
+        return Detected(transform.position, false, transform.right);
     }
 
-    protected override void UpdateIdle()
-    {
-        if (!DetectedCondition())
-            return;
-
-        shootCompleted = false;
-        int attackLayer = animator.GetLayerIndex("Attack");
-        if (attackLayer != -1)
-            animator.SetLayerWeight(attackLayer, 1);
-        ChangeState(PlantState.Action);
-    }
-
-    protected virtual bool DetectedRay(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
+    protected virtual bool Detected(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
     {
         if (shootDuration > 0)
             return false;
 
         // 检测前方是否有僵尸
-        RaycastHit2D[] hits = Physics2D.RaycastAll(detectedPoint, dir, detectedRange, enemyLayer);
+        Vector2 boxCenter = detectedPoint + Vector2.right * (detectedRange / 2f);
+        Vector2 boxSize = new(detectedRange, 2f);
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        Collider2D[] hits = Physics2D.OverlapBoxAll(boxCenter, boxSize, angle, enemyLayer);
         if (hits.Length == 0)
             return false;
 
         zombies.Clear();
         foreach (var hit in hits)
         {
-            if (hit.collider == null) continue;
-            if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
+            if (hit == null) continue;
+            if (hit.TryGetComponent<BaseCharacter>(out var character))
             {
                 var zombie = character as BaseZombie;
                 if (zombie != null)
@@ -166,47 +170,6 @@ public class PeaShooter : BasePlant
                         continue;
                     if (antiAir || (!antiAir && !zombie.flyable))
                         zombies.Add(zombie);
-                }
-            }
-        }
-        if (zombies.Count == 0)
-            return false;
-
-        return true;
-    }
-
-    protected virtual bool DetectedBox(Vector2 detectedPoint, bool antiAir, bool globalFind = false)
-    {
-        if (shootDuration > 0)
-            return false;
-
-        // 检测前方是否有僵尸
-        RaycastHit2D[] hits = Physics2D.BoxCastAll(detectedPoint, new Vector2(1f, 4f), 0f, transform.right, detectedRange, enemyLayer);
-        if (hits.Length == 0)
-            return false;
-
-        zombies.Clear();
-        foreach (var hit in hits)
-        {
-            if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
-            {
-                var zombie = character as BaseZombie;
-                if (zombie != null)
-                {
-                    if (zombie.row == -1)
-                    {
-                        zombies.Add(zombie);
-                        continue;
-                    }
-
-                    if (zombie.flyable)
-                        continue;
-
-                    // 如果不需要全局查找则如果僵尸不在当前行就跳过
-                    if (!globalFind && row != zombie.row)
-                        continue;
-
-                    zombies.Add(zombie);
                 }
             }
         }
@@ -245,14 +208,19 @@ public class PeaShooter : BasePlant
         shootSpeed *= 1.2f;
     }
 
+    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
+    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
+
     protected virtual void OnFear()
     {
-        damageMagnification = 0.75f;
+        damage.AddModifier(fearModifier);
+        damageMultiplier -= 0.25f;
     }
 
     protected virtual void OnFearRelief()
     {
-        damageMagnification = 1f;
+        damage.RemoveModifier(fearModifier);
+        damageMultiplier += 0.25f;
     }
 
     public void AttackEvent()

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class YetiZombie : BaseZombie
@@ -8,12 +6,13 @@ public class YetiZombie : BaseZombie
     float currentTime;
     bool isBack;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         isBack = false;
-        randomBackTime = Random.Range(5f, 10f);
+        randomBackTime = Random.Range(5f, 12f);
         currentTime = randomBackTime;
+        base.Initialized();
+        animator.SetBool("Moving", true);
     }
 
     protected override void Update()
@@ -36,10 +35,5 @@ public class YetiZombie : BaseZombie
     protected override void WaitingEvent()
     {
         animator.SetBool("Moving", false);
-    }
-
-    protected override void Initialized()
-    {
-        animator.SetBool("Moving", true);
     }
 }

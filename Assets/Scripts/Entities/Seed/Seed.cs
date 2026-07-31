@@ -85,6 +85,10 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     protected virtual void Update()
     {
+        disable.SetActive(LevelManager.Instance.inStartAnimating);
+        if (!GlobalManager.Instance.InTheGame)
+            return;
+
         // 植物不可点击的遮罩
         disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown);
 

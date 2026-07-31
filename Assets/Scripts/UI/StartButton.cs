@@ -58,6 +58,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         SeedManager.Instance.StoreSelectedCardList();
         // 记录游戏状态
         LevelManager.Instance.IsStart = true;
+        LevelManager.Instance.inStartAnimating = true;
         seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f);
         yield return new WaitForSeconds(0.5f);
         // 移动相机
@@ -70,6 +71,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         yield return new WaitForSeconds(0.5f);
         startText.SetActive(true);
         yield return new WaitForSeconds(2f);
+        LevelManager.Instance.inStartAnimating = false;
         if (LevelManager.Instance.levelConfig.conveyorBeltPlants.Count > 0)
         {
             StartCoroutine(EnableConveyorBelt());

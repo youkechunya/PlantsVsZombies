@@ -40,6 +40,8 @@ public class Crate : MonoBehaviour
     [SerializeField] private List<SeedData> seeds;
     [SerializeField] private List<GameObject> zombies;
 
+    private string money = "Money";
+
     public int row;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -62,67 +64,80 @@ public class Crate : MonoBehaviour
 
     private void RandomBuff(GameObject getter, LayerMask layer)
     {
-        int random = Random.Range(0, buffs.Length + 1);
-        if (random == buffs.Length)
+        int random = Random.Range(0, buffs.Length);
+        BaseCharacter character = getter.GetComponent<BaseCharacter>();
+        switch (buffs[random].name)
         {
-            AudioManager.Instance.sfxPool.PlaySFX("gcrafree");
-            if (getter.CompareTag("Zombie"))
-            {
-                CellType cell = GridManager.Instance.GetCellType(cellPosition);
-                if (cell == CellType.PoolDay || cell == CellType.PoolNight)
+            case "Armor":
+                if (character.getArmor)
                 {
-                    RandomBuff(getter, layer);
+                    SameBuff(character, layer);
                     return;
                 }
-                int randomZombie = Random.Range(0, zombies.Count);
-                ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, getter.GetComponent<BaseCharacter>().row, getter.transform.position);
-            }
-            else
-            {
-                int randomSeed = Random.Range(0, seeds.Count);
-                LevelManager.Instance.InitialDisposableSeed(seeds[randomSeed], 1, false);
-            }
+                break;
+            case "Firepower":
+                if (character.GetFirepower)
+                {
+                    SameBuff(character, layer);
+                    return;
+                }
+                break;
+            case "Speed":
+                if (character.GetSpeed)
+                {
+                    SameBuff(character, layer);
+                    return;
+                }
+                break;
+            case "Veteran":
+                if (character.Elite)
+                {
+                    SameBuff(character, layer);
+                    return;
+                }
+                break;
+            case "RandomUnit":
+                AudioManager.Instance.sfxPool.PlaySFX("gcrafree");
+                if (getter.CompareTag("Zombie"))
+                {
+                    CellType cell = GridManager.Instance.GetCellType(cellPosition);
+                    if (cell == CellType.PoolDay || cell == CellType.PoolNight)
+                    {
+                        RandomBuff(getter, layer);
+                        return;
+                    }
+                    int randomZombie = Random.Range(0, zombies.Count);
+                    ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, character.row, getter.transform.position);
+                }
+                else
+                {
+                    int randomSeed = Random.Range(0, seeds.Count);
+                    LevelManager.Instance.InitialDisposableSeed(seeds[randomSeed], 1, false);
+                }
+                GridManager.Instance.RemoveCrate(CellPosition);
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
+                return;
         }
-        else
-        {
-            BaseCharacter character = getter.GetComponent<BaseCharacter>();
-            switch (buffs[random].name)
-            {
-                case "Armor":
-                    if (character.getArmor)
-                    {
-                        RandomBuff(getter, layer);
-                        return;
-                    }
-                    break;
-                case "Firepower":
-                    if (character.GetFirepower)
-                    {
-                        RandomBuff(getter, layer);
-                        return;
-                    }
-                    break;
-                case "Speed":
-                    if (character.GetSpeed)
-                    {
-                        RandomBuff(getter, layer);
-                        return;
-                    }
-                    break;
-                case "Veteran":
-                    if (character.Elite)
-                    {
-                        RandomBuff(getter, layer);
-                        return;
-                    }
-                    break;
-            }
-            GameObject buff = ObjectPool.Instance.GetFromPool(buffs[random].name);
-            buff.transform.position = transform.position;
-            buff.GetComponent<Buff>().getBuffObj = getter.GetComponent<BaseCharacter>();
-            buff.GetComponent<Buff>().GetBuffLayer = layer;
-        }
+        GameObject buff = ObjectPool.Instance.GetFromPool(buffs[random].name);
+        buff.transform.position = transform.position;
+        buff.GetComponent<Buff>().getBuffObj = character;
+        buff.GetComponent<Buff>().GetBuffLayer = layer;
         GridManager.Instance.RemoveCrate(CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    private void SameBuff(BaseCharacter character, LayerMask layer)
+    {
+        GetMoney(character, layer);
+        GridManager.Instance.RemoveCrate(CellPosition);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    private void GetMoney(BaseCharacter character, LayerMask layer)
+    {
+        GameObject money = ObjectPool.Instance.GetFromPool(this.money);
+        money.transform.position = transform.position;
+        money.GetComponent<Buff>().getBuffObj = character;
+        money.GetComponent<Buff>().GetBuffLayer = layer;
     }
 }

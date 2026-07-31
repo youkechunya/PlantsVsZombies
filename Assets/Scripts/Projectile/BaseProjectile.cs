@@ -83,6 +83,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected bool initialized;
 
+    protected Coroutine parabolicMotionCoroutine;
+
     protected virtual void Awake()
     {
         rb = GetComponentInParent<Rigidbody2D>();
@@ -136,6 +138,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         }
         else
         {
+            if (!(LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight))
+                return;
+
             if (changingRow)
                 return;
 
@@ -285,10 +290,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual void DamageCalculator()
     {
-        if (shooter.GetComponent<BaseCharacter>().GetFirepower)
-            damage = (int)(baseDamage * 1.5f * shooter.GetComponent<BaseCharacter>().damageMagnification);
-        else
-            damage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().damageMagnification);
+        damage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().GetDamageMultiplier());
     }
 
     protected void Hit(BaseCharacter beHitObject)
@@ -474,7 +476,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             float distance = targetPosition.x - shooter.transform.position.x;
             // 解释：地图总长度为 7 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.4 是自己写的距离限制，-0.4 为贴脸修正
             float fixedOffset = distance / 7f * 0.4f - 0.4f;
-            StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(fixedOffset, 0), 3f));
+            if (parabolicMotionCoroutine != null)
+                StopCoroutine(parabolicMotionCoroutine);
+            parabolicMotionCoroutine = StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(fixedOffset, 0), 3f));
         }
         else
         {

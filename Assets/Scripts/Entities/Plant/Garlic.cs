@@ -2,7 +2,16 @@ using UnityEngine;
 
 public class Garlic : WallNut
 {
-    private int damage = 0;
+    protected bool upgradeAdd;
+
+    protected AttributeModifier damageUpgrade;
+
+    protected override void Initialized()
+    {
+        damage.baseValue = 0;
+        damageUpgrade = new(20, ModifierType.Add, gameObject);
+        base.Initialized();
+    }
 
     protected override void UpdateAction()
     {
@@ -46,7 +55,7 @@ public class Garlic : WallNut
         }
         else
         {
-            zombie.TakeDamage(gameObject, damage, transform.position, true, true);
+            zombie.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, true, true);
         }
     }
 
@@ -54,16 +63,20 @@ public class Garlic : WallNut
     {
         if (Elite)
         {
-            damage = 0;
+            if (upgradeAdd)
+                return;
+            upgradeAdd = true;
+            damage.AddModifier(damageUpgrade);
             return;
         }
         if (upgradeCount == 0)
         {
-            damage = 0;
+            damage.RemoveModifier(damageUpgrade);
         }
         else if (upgradeCount == 1)
         {
-            damage = 20;
+            upgradeAdd = true;
+            damage.AddModifier(damageUpgrade);
         }
     }
 }

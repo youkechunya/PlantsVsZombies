@@ -44,11 +44,11 @@ public class Starfruit : PeaShooter
 
     protected override bool DetectedCondition()
     {
-        return DetectedRay(centerPoint.position, false, (shootPointList[0].position - centerPoint.position).normalized, true) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[1].position - centerPoint.position).normalized, true) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[2].position - centerPoint.position).normalized, true) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[3].position - centerPoint.position).normalized, true) ||
-            DetectedRay(centerPoint.position, false, (shootPointList[4].position - centerPoint.position).normalized, true);
+        return Detected(centerPoint.position, false, (shootPointList[0].position - centerPoint.position).normalized, true) ||
+            Detected(centerPoint.position, false, (shootPointList[1].position - centerPoint.position).normalized, true) ||
+            Detected(centerPoint.position, false, (shootPointList[2].position - centerPoint.position).normalized, true) ||
+            Detected(centerPoint.position, false, (shootPointList[3].position - centerPoint.position).normalized, true) ||
+            Detected(centerPoint.position, false, (shootPointList[4].position - centerPoint.position).normalized, true);
     }
 
     protected override void SpecialEffect()
@@ -81,7 +81,7 @@ public class Starfruit : PeaShooter
             Vector3 dir = (shootPointList[i].position - centerPoint.position).normalized;
 
             // 检测该方向是否有僵尸
-            bool hasZombie = DetectedRay(centerPoint.position, false, dir);
+            bool hasZombie = Detected(centerPoint.position, false, dir);
 
             // 根据检测结果设置颜色
             Gizmos.color = hasZombie ? Color.red : Color.yellow;

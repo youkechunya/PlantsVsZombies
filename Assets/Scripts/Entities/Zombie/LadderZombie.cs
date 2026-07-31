@@ -40,22 +40,27 @@ public class LadderZombie : BaseZombie
             if (hit.collider == null)
                 return;
             targetEnemy = hit.collider.gameObject;
-            if (targetEnemy.TryGetComponent(out BasePlant plant) && plant is WallNut && plant is not Garlic)
+            if (targetEnemy.TryGetComponent(out BasePlant plant))
             {
                 // 如果存在梯子就跳过
                 if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
                     return;
 
-                if (place)
+                if (plant is WallNut && plant is not Garlic)
                 {
-                    ChangeState(ZombieState.Attacking);
-                    return;
+                    if (place)
+                    {
+                        ChangeState(ZombieState.Attacking);
+                        return;
+                    }
+                    else
+                    {
+                        animator.SetBool("Place", true);
+                        animator.SetBool("HasLadder", false);
+                    }
                 }
                 else
-                {
-                    animator.SetBool("Place", true);
-                    animator.SetBool("HasLadder", false);
-                }
+                    ChangeState(ZombieState.Attacking);
             }
             else
                 ChangeState(ZombieState.Attacking);

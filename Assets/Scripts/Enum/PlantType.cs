@@ -14,5 +14,6 @@ public enum PlantType
     BaseRequired = 1 << 7,              // 128
     Caltrop = 1 << 8,                   // 256
     Pot = 1 << 9,                       // 512
-    CoffeeBean = 1 << 10                // 1024
+    CoffeeBean = 1 << 10,               // 1024
+    CannotPlaceOnPot = 1 << 11          // 2048
 }

@@ -28,12 +28,12 @@ public class Pult : BasePlant
 
     protected GameObject targetObj;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         Initial();
         OnFearEvent += OnFear;
         OnFearReliefEvent += OnFearRelief;
+        base.Initialized();
     }
 
     protected override void Update()
@@ -177,13 +177,19 @@ public class Pult : BasePlant
         shootSpeed *= 1.2f;
     }
 
+    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
+    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
+
     protected virtual void OnFear()
     {
-        damageMagnification = 0.75f;
+        damage.AddModifier(fearModifier);
+        damageMultiplier -= 0.25f;
     }
 
     protected virtual void OnFearRelief()
     {
-        damageMagnification = 1f;
+        damage.RemoveModifier(fearModifier);
+        damageMultiplier += 0.25f;
     }
+
 }

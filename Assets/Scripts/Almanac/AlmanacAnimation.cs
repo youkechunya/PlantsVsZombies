@@ -16,14 +16,12 @@ public class AlmanacAnimation : MonoBehaviour
             anim.SetTrigger("Almanac");
         else
         {
-            if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+            if (Util.HasParameter(anim, "Idle"))
                 anim.SetTrigger("Idle");
-            else
-            {
-                if (Util.HasParameter(anim, "Idle"))
-                    anim.SetTrigger("Idle");
+            if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+                return;
+            if (Util.GetParameterType(anim, "Moving") == AnimatorControllerParameterType.Bool)
                 anim.SetBool("Moving", false);
-            }
         }
     }
 }

@@ -5,6 +5,8 @@ using UnityEngine;
 [DefaultExecutionOrder(100)] // 延迟执行
 public class SaveSystem : MonoBehaviour
 {
+    public static SaveSystem Instance {  get; private set; }
+
     private readonly string savePath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
     private static readonly string saveFolder = Path.Combine("YouKeChunYa", "PlantsVsZombies");
@@ -17,12 +19,21 @@ public class SaveSystem : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
         directoryInfo = new DirectoryInfo(Path.Combine(savePath, saveFolder));
     }
 
     private void Start()
     {
         LoadData();
+    }
+
+    public void SaveProgressImmediately()
+    {
+        SaveData();
     }
 
     private void OnApplicationQuit()
@@ -56,6 +67,8 @@ public class SaveSystem : MonoBehaviour
 
         saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
         saveData.difficult = DifficultManager.currentDifficult;
+
+        saveData.fullScreen = GlobalManager.Instance.fullScreen;
 
         string data = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
@@ -107,7 +120,7 @@ public class SaveSystem : MonoBehaviour
             if (GlobalManager.Instance.advantureCompleted[24])
                 GlobalManager.Instance.unlockPlant[27] = true;
             // 三十四关补丁，如果通过三十四关直接解锁卷心菜投手
-            if (GlobalManager.Instance.advantureCompleted[34])
+            if (GlobalManager.Instance.advantureCompleted[33])
                 GlobalManager.Instance.unlockPlant[36] = true;
         }
         if (saveData.encounteredZombie != null)
@@ -139,5 +152,8 @@ public class SaveSystem : MonoBehaviour
         DifficultManager.ChangeDifficult(saveData.difficult);
         // 加载最后一次选卡记录
         GlobalManager.Instance.lastSeedChoosed = saveData.lastSelectedCards;
+        // 加载全屏设置
+        GlobalManager.Instance.fullScreen = saveData.fullScreen;
+        Screen.SetResolution(1536, 864, saveData.fullScreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
     }
 }

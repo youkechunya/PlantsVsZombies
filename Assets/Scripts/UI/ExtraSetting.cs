@@ -18,6 +18,8 @@ public class ExtraSetting : MonoBehaviour
         difficultSlider.value = DifficultManager.currentDifficult;
         difficultText.text = DifficultManager.DifficultName;
         difficultText.color = DifficultManager.Color;
+        fullScreen = GlobalManager.Instance.fullScreen;
+        fullScreenCheckbox.sprite = fullScreen ? checkboxSelected : checkbox;
     }
 
     public void ChangedDifficult()
@@ -32,13 +34,13 @@ public class ExtraSetting : MonoBehaviour
         fullScreen = !fullScreen;
         if (fullScreen)
         {
-            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+            Screen.SetResolution(1536, 864, FullScreenMode.FullScreenWindow);
         }
         else
         {
-            Screen.fullScreenMode = FullScreenMode.Windowed;
-            Screen.SetResolution(1536, 864, false);
+            Screen.SetResolution(1536, 864, FullScreenMode.Windowed);
         }
         fullScreenCheckbox.sprite = fullScreen ? checkboxSelected : checkbox;
+        GlobalManager.Instance.fullScreen = fullScreen;
     }
 }

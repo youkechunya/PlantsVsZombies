@@ -64,12 +64,12 @@ public class PotatoMine : BasePlant
 
     [SerializeField] private float timer = 0;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         ResetState();
         timer = 0f;
         growCoroutine = StartCoroutine(WaitForGrow());
+        base.Initialized();
     }
 
     protected override void Update()
@@ -232,19 +232,24 @@ public class PotatoMine : BasePlant
             effectRows = new HashSet<int> { row };
         else
             effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
-        boomConfig.InitializedBoom(explodeRange, null, enemyLayer, effectRows, isCharred: false, radiance: Radiance);
+        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, isCharred: false, radiance: Radiance);
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
-
-        if (veterancySystem.Rank == 3)
-        {
-            GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, cellPosition,
-                LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
-        }
 
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
         GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+
+        if (veterancySystem.Rank == 3)
+        {
+            float random = Random.Range(0.0f, 100.0f);
+            if (random < 50.0f)
+            {
+                GameObject plant = ObjectPool.Instance.GetFromPool(name);
+                Util.DirectPlacement(plant, cellPosition,
+                    LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
+            }
+        }
+
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

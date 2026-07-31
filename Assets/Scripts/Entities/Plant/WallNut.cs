@@ -27,9 +27,8 @@ public class WallNut : BasePlant
         criticalHP2 = (int)maxHealth.GetValue() / 3;
     }
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         if (spriteList.Count == 0)
         {
             CacheRenderers();
@@ -38,6 +37,7 @@ public class WallNut : BasePlant
         Health = (int)maxHealth.GetValue();
         currentTime = getExpDuration;
         OnHealthChanged();
+        base.Initialized();
     }
 
     private void OnTriggerStay2D(Collider2D collision)

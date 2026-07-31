@@ -213,4 +213,17 @@ public static class Util
         }
         return false;
     }
+
+    public static AnimatorControllerParameterType? GetParameterType(Animator animator, string paramName)
+    {
+        if (animator == null) return null;
+
+        var parameters = animator.parameters;
+        foreach (var param in parameters)
+        {
+            if (param.name == paramName)
+                return param.type;
+        }
+        return null;
+    }
 }

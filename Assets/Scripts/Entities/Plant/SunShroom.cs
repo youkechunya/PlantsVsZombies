@@ -1,7 +1,6 @@
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class SunShroom : SunFlower
 {
@@ -24,20 +23,24 @@ public class SunShroom : SunFlower
 
     private BaseShroom shroom;
 
-    protected override void OnEnable()
+    protected override void Awake()
     {
-        base.OnEnable();
-        eachSunCost = 15;
-        transform.localScale = new Vector3(0.36f, 0.36f, 0.36f);
-
         shroom = GetComponent<BaseShroom>();
         if (shroom == null)
         {
             Debug.LogError("铸币又忘了加脚本啦！");
             return;
         }
+        base.Awake();
+    }
+
+    protected override void Initialized()
+    {
+        eachSunCost = 15;
+        transform.localScale = new Vector3(0.36f, 0.36f, 0.36f);
         OnFearEvent += OnFear;
         OnFearReliefEvent += OnFearRelief;
+        base.Initialized();
     }
 
     protected override void Update()
@@ -123,13 +126,19 @@ public class SunShroom : SunFlower
         }
     }
 
+    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
+    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
+
     protected virtual void OnFear()
     {
-        damageMagnification = 0.75f;
+        damage.AddModifier(fearModifier);
+        damageMultiplier -= 0.25f;
     }
 
     protected virtual void OnFearRelief()
     {
-        damageMagnification = 1f;
+        damage.RemoveModifier(fearModifier);
+        damageMultiplier += 0.25f;
     }
+
 }

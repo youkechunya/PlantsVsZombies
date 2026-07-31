@@ -51,7 +51,7 @@ public class Cactus : PeaShooter
 
     protected override bool DetectedCondition()
     {
-        return DetectedRay(transform.position, true, transform.right);
+        return Detected(transform.position, true, transform.right);
     }
 
     protected override void UpdateAction()

@@ -20,14 +20,14 @@ public class Jalapeno : CharredPlant
         {
             if (Elite)
             {
-                SummonBoom(explosionPosition, row);
-                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), row - 1);
-                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), row + 1);
+                SummonBoom(explosionPosition, row, explodeRange);
+                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), row - 1, explodeRange);
+                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), row + 1, explodeRange);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
             else
             {
-                SummonBoom(explosionPosition, row);
+                SummonBoom(explosionPosition, row, explodeRange);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
         }
@@ -36,7 +36,7 @@ public class Jalapeno : CharredPlant
         {
             for (int i = 0; i < 14; i++)
             {
-                SummonBoom(explosionPosition, 10);
+                SummonBoom(explosionPosition, 10, 0.1f);
                 explosionPosition += new Vector3(0, 0.9f, 0);
             }
         }
@@ -51,7 +51,7 @@ public class Jalapeno : CharredPlant
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    private void SummonBoom(Vector3 explosionPosition, int row)
+    private void SummonBoom(Vector3 explosionPosition, int row, float explodeRange)
     {
         Vector3 targetPosition = explosionPosition;
         if (row != 10 && LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
@@ -65,6 +65,11 @@ public class Jalapeno : CharredPlant
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = boomParticle.transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(explodeRange, null, enemyLayer, new HashSet<int> { row }, isJalapeno: true, radiance: Radiance);
+        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, new HashSet<int> { row }, isJalapeno: true, radiance: Radiance);
+    }
+
+    protected override void SpecialEffect()
+    {
+
     }
 }

@@ -12,6 +12,7 @@ public class BackupDancer : BaseZombie
 
             if (dancingZombie == null)
             {
+                Pause = false;
                 Vector3 transformRotate = transform.eulerAngles;
                 if (CompareTag("Zombie"))
                 {
@@ -61,20 +62,52 @@ public class BackupDancer : BaseZombie
         switch (dancerIndex)
         {
             case 0:
-                if (transform.position.x < dancingZombie.transform.position.x - 1.25f)
-                    position.x = dancingZombie.transform.position.x - 1.25f;
+                if (Bewitched)
+                {
+                    if (transform.position.x > dancingZombie.transform.position.x - 1.15f)
+                        position.x = dancingZombie.transform.position.x - 1.15f;
+                }
+                else
+                {
+                    if (transform.position.x < dancingZombie.transform.position.x - 1.15f)
+                        position.x = dancingZombie.transform.position.x - 1.15f;
+                }
                 break;
             case 1:
-                if (transform.position.x < dancingZombie.transform.position.x + 1.25f)
-                    position.x = dancingZombie.transform.position.x + 1.25f;
+                if (Bewitched)
+                {
+                    if (transform.position.x > dancingZombie.transform.position.x + 1.15f)
+                        position.x = dancingZombie.transform.position.x + 1.15f;
+                }
+                else
+                {
+                    if (transform.position.x < dancingZombie.transform.position.x + 1.15f)
+                        position.x = dancingZombie.transform.position.x + 1.15f;
+                }
                 break;
             case 2:
-                if (transform.position.x < dancingZombie.transform.position.x)
-                    position.x = dancingZombie.transform.position.x;
+                if (Bewitched)
+                {
+                    if (transform.position.x > dancingZombie.transform.position.x)
+                        position.x = dancingZombie.transform.position.x;
+                }
+                else
+                {
+                    if (transform.position.x < dancingZombie.transform.position.x)
+                        position.x = dancingZombie.transform.position.x;
+                }
                 break;
             case 3:
-                if (transform.position.x < dancingZombie.transform.position.x)
-                    position.x = dancingZombie.transform.position.x;
+                if (Bewitched)
+                {
+                    if (transform.position.x > dancingZombie.transform.position.x)
+                        position.x = dancingZombie.transform.position.x;
+                }
+                else
+                {
+                    if (transform.position.x < dancingZombie.transform.position.x)
+                        position.x = dancingZombie.transform.position.x;
+                }
                 break;
         }
         transform.position = position;

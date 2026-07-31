@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 8952471881417097717}
   m_Layer: 0
   m_Name: LawnMower
-  m_TagString: Untagged
+  m_TagString: LawnMover
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -32,7 +32,13 @@ public class Attribute
         dirtyRead = true;
     }
 
-    public void RemoveModifier(Object source)
+    public void RemoveModifier(AttributeModifier modifier)
+    {
+        modifiers.Remove(modifier);
+        dirtyRead = true;
+    }
+
+    public void RemoveObjectAllModifier(Object source)
     {
         modifiers.RemoveAll(m => m.source == source);
         dirtyRead = true;

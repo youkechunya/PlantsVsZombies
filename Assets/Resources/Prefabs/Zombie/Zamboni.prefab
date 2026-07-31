@@ -84,6 +84,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &327658478940967308
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 337355682048902526}
+  m_Layer: 0
+  m_Name: MainPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &337355682048902526
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327658478940967308}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.476, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7197071283797664040}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &381830825631896458
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,6 +404,7 @@ Transform:
   m_Children:
   - {fileID: 3161720318916508676}
   - {fileID: 370708344297152783}
+  - {fileID: 337355682048902526}
   - {fileID: 1887563446577955674}
   - {fileID: 7873999221384866019}
   - {fileID: 3332288656818136083}
@@ -436,6 +468,7 @@ MonoBehaviour:
   characterConfig: {fileID: 11400000, guid: b5f90ab3ca952ec469deb6e60be49f24, type: 2}
   originSize: 1
   currentSpeed: 0
+  sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0.45, z: 0}
   health: 0
   isDead: 0
@@ -443,7 +476,7 @@ MonoBehaviour:
   ignoreNextDamage: 0
   mainPoint: {fileID: 0}
   defence: 1
-  damageMagnification: 1
+  damageMultiplier: 1
   brightness: 1
   spriteList: []
   controllable: 1
@@ -499,7 +532,6 @@ MonoBehaviour:
   currentDetectRange: 0
   currentState: 0
   charred: 0
-  lossArmHP: 900
   deadHP: 450
   attacking: 0
   lossArm: 0

@@ -41,7 +41,7 @@ public class LawnMover : MonoBehaviour
         }
 
         if (transform.position.x > 10)
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            Destroy(gameObject);
 
         int hitCount = Physics2D.BoxCastNonAlloc(transform.position, detectedSize, 0, Vector2.right, hitBuffer, 0.1f, enemyLayer);
 

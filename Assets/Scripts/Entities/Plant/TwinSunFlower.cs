@@ -12,10 +12,10 @@ public class TwinSunFlower : SunFlower
     protected List<Collider2D> units = new();
     protected List<Collider2D> newUnits = new();
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         produceCount = 2;
+        base.Initialized();
     }
 
     protected override void UpdateAction()

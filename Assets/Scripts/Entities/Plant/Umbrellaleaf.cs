@@ -3,10 +3,12 @@ using UnityEngine;
 
 public class Umbrellaleaf : BasePlant
 {
-    [SerializeField] protected float detectedRange = 0.54f;
+    [SerializeField] protected float detectedRange = 0.8f;
     [SerializeField] protected LayerMask projectileLayer;
 
     protected Collider2D[] colls;
+
+    protected int sortingOrderIndex;
 
     protected override void UpdateAction()
     {
@@ -44,6 +46,22 @@ public class Umbrellaleaf : BasePlant
                 LaunchProjectile(projectile);
             }
         }
+    }
+
+    public override void UpdateSortingLayer()
+    {
+        base.UpdateSortingLayer();
+        sortingOrderIndex = sortingGroup.sortingOrder;
+    }
+
+    protected void ChangeToTopSortingOrder()
+    {
+        sortingGroup.sortingOrder = 999;
+    }
+
+    protected void ResetSortingOrder()
+    {
+        sortingGroup.sortingOrder = sortingOrderIndex;
     }
 
     private List<BaseCharacter> GetBungiEnemiesInRange()

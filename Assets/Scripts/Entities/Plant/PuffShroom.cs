@@ -4,19 +4,15 @@ public class PuffShroom : PeaShooter
 {
     private BaseShroom shroom;
 
-    protected override void OnEnable()
+    protected override void Awake()
     {
-        base.OnEnable();
-        shootSpeed = 1.0f;
-        currentProjectile = projectile[0];
-        detectedRange = baseDetectedRange;
-
         shroom = GetComponent<BaseShroom>();
         if (shroom == null)
         {
             Debug.LogError("铸币又忘了加脚本啦！");
             return;
         }
+        base.Awake();
     }
 
     protected override void Update()

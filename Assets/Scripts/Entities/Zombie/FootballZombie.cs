@@ -29,9 +29,9 @@ public class FootballZombie : BaseZombie
         }
         else
         {
-            int actualDamage = damage;
+            int actualDamage = (int)damage.GetValue();
             if (spawner.ExistEpicZombie(blackFootball))
-                actualDamage = damage * 2;
+                actualDamage = (int)damage.GetValue() * 2;
             targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, actualDamage, transform.position);
         }
 

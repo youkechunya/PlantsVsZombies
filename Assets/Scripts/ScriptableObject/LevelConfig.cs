@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 [CreateAssetMenu(fileName = "NewLevelConfig", menuName = "PVZ/LevelConfig")]
 public class LevelConfig : ScriptableObject
@@ -12,6 +11,13 @@ public class LevelConfig : ScriptableObject
         public GameObject plant;
         public int originVeterancy;
         public SeedData seed;
+    }
+
+    [System.Serializable]
+    public class OriginCrate
+    {
+        public Vector3Int position;
+        public GameObject crate;
     }
 
     [System.Serializable]
@@ -46,6 +52,9 @@ public class LevelConfig : ScriptableObject
 
     [Header("每个箱子生成的时间间隔")]
     public float spawnCrateDuration = 150;
+
+    [Header("初始箱子")]
+    public List<OriginCrate> originCrates;
 
     [Header("解锁植物ID")]
     public int[] unLockPlantsID;

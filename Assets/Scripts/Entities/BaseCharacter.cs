@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 
 public class BaseCharacter : MonoBehaviour
 {
-    [SerializeField] private CharacterConfig characterConfig;
+    [SerializeField] protected CharacterConfig characterConfig;
 
     public Action OnBewitched;
     public Action OnIronItemLost;
@@ -27,6 +27,8 @@ public class BaseCharacter : MonoBehaviour
     protected const float ANIMATOR_ORIGIN_SPEED = 1f;
     protected const float ANIMATOR_SLOWED_SPEED = 0.5f;
     protected const float ANIMATOR_POISONING_SPEED = 0.8f;
+
+    public SortingGroup sortingGroup;
 
     [Header("生成时的偏移量")]
     public Vector3 spawnOffset;
@@ -109,10 +111,17 @@ public class BaseCharacter : MonoBehaviour
     [SerializeField] protected float defence = 1;
     protected float defenceBeforeChange;
 
-    /// <summary>
-    /// 伤害倍率
-    /// </summary>
-    public float damageMagnification = 1f;
+    protected Attribute damage = new(0);
+    public int GetDamage()
+    {
+        return (int)damage.GetValue();
+    }
+
+    [SerializeField] protected float damageMultiplier = 1;
+    public float GetDamageMultiplier()
+    {
+        return damageMultiplier;
+    }
 
     #region 渲染器
     /// <summary>
@@ -146,6 +155,7 @@ public class BaseCharacter : MonoBehaviour
     /// 获取debuff（传入参数：是否无视二类防具作用）
     /// </summary>
     public Action<bool> OnDebuffGetter;
+    public Action<BaseCharacter> OnRadiationRemove;
 
     #region 减速相关
     [SerializeField] protected bool slowable = true;
@@ -184,7 +194,7 @@ public class BaseCharacter : MonoBehaviour
             return;
 
         Slowed = true;
-        HotLayers = 0;
+        HeatStrokeLayers = 0;
         SlowedEvent(10f);
     }
 
@@ -256,9 +266,6 @@ public class BaseCharacter : MonoBehaviour
         if (IsDead)
             return;
 
-        if (!controllable)
-            return;
-
         if (!frozenable)
             return;
 
@@ -266,7 +273,7 @@ public class BaseCharacter : MonoBehaviour
             return;
 
         Frozen = true;
-        HotLayers = 0;
+        HeatStrokeLayers = 0;
         FrozenEvent(5f);
     }
 
@@ -312,7 +319,7 @@ public class BaseCharacter : MonoBehaviour
         {
             GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
             newIceTrap.transform.position = iceTrapPosition.position;
-            newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = GetComponent<SortingGroup>().sortingOrder;
+            newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder;
             iceTrap = newIceTrap;
         }
 
@@ -347,8 +354,7 @@ public class BaseCharacter : MonoBehaviour
 
     public void CancelFrozenAndSlowed()
     {
-        CancelFrozen();
-        frozen = false;
+        Frozen = false;
         Slowed = false;
     }
     #endregion
@@ -436,6 +442,7 @@ public class BaseCharacter : MonoBehaviour
         }
         Poisoning = false;
         radiation = false;
+        OnRadiationRemove?.Invoke(this);
         StopCoroutine(poisoningLossHealthCoroutine);
     }
 
@@ -585,31 +592,31 @@ public class BaseCharacter : MonoBehaviour
     }
     #endregion
 
-    #region 炎热相关
-    private Coroutine hotCoroutine;
-    private int hotLayers;
-    public int HotLayers
+    #region 中暑相关
+    private Coroutine heatStrokeCoroutine;
+    private int heatStrokeLayers;
+    public int HeatStrokeLayers
     {
-        get { return hotLayers; }
+        get { return heatStrokeLayers; }
         set
         {
-            hotLayers = value;
+            heatStrokeLayers = value;
             UpdateBuffStatus();
-            if (hotCoroutine != null)
-                StopCoroutine(hotCoroutine);
-            if (hotLayers > 5)
-                hotCoroutine = StartCoroutine(HotEvent());
+            if (heatStrokeCoroutine != null)
+                StopCoroutine(heatStrokeCoroutine);
+            if (heatStrokeLayers > 5)
+                heatStrokeCoroutine = StartCoroutine(HeatStrokeEvent());
         }
     }
 
-    private IEnumerator HotEvent()
+    private IEnumerator HeatStrokeEvent()
     {
         float duration;
-        if (hotLayers > 5 && hotLayers <= 10)
+        if (heatStrokeLayers > 5 && heatStrokeLayers <= 10)
         {
             duration = 0.25f;
         }
-        else if (hotLayers > 10 && hotLayers <= 20)
+        else if (heatStrokeLayers > 10 && heatStrokeLayers <= 20)
         {
             duration = 0.1f;
         }
@@ -763,8 +770,9 @@ public class BaseCharacter : MonoBehaviour
             if (!getFirepower)
             {
                 getFirepower = true;
+                damage.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
+                damageMultiplier *= 1.5f;
                 FirepowerUpgrade();
-                UpdateBuffStatus();
             }
         }
     }
@@ -823,7 +831,7 @@ public class BaseCharacter : MonoBehaviour
         }
         if (radiance)
             UpdateColor(radianceColor);
-        if (hotLayers > 5)
+        if (heatStrokeLayers > 5)
             UpdateColor(hotColor);
         if (fear)
             UpdateColor(fearColor);
@@ -930,17 +938,20 @@ public class BaseCharacter : MonoBehaviour
     protected virtual void Awake()
     {
         animator = GetComponent<Animator>();
+        sortingGroup = GetComponent<SortingGroup>();
         veterancySystem = GetComponent<VeterancySystem>();
         propertyBlocks = new MaterialPropertyBlock();
         healthBar = GetComponentInChildren<HealthBar>().gameObject;
+
         iceTrapPosition = transform.Find("IceTrapPosition");
+        mainPoint = transform.Find("MainPoint");
 
         maxHealth.baseValue = characterConfig.maxHealth;
         epicUnit = characterConfig.epicUnit;
         unitValue = characterConfig.unitValue;
     }
 
-    protected virtual void OnEnable()
+    protected void OnEnable()
     {
         Initialized();
     }
@@ -987,7 +998,7 @@ public class BaseCharacter : MonoBehaviour
         initial = false;
     }
 
-    private void Initialized()
+    protected virtual void Initialized()
     {
         animator.Rebind();
         transform.localScale = originSize * Vector3.one;
@@ -998,6 +1009,7 @@ public class BaseCharacter : MonoBehaviour
         getSpeed = false;
         ClearBuffIcon();
 
+        Elite = false;
         isDead = false;
         slowed = false;
         frozen = false;
@@ -1005,7 +1017,7 @@ public class BaseCharacter : MonoBehaviour
         fragile = false;
         fear = false;
         bewitched = false;
-        hotLayers = 0;
+        heatStrokeLayers = 0;
         Buttering = false;
         ForceProtecting = false;
 
@@ -1020,9 +1032,13 @@ public class BaseCharacter : MonoBehaviour
         masterSpeed.ResetValue();
         UpdateBuffStatus();
 
+        // 重置血量
         maxHealth.ResetValue();
         Health = (int)maxHealth.GetValue();
         OnHealthBarUpdate?.Invoke();
+
+        // 重置伤害 
+        damage.ResetValue();
 
         // 启用资历脚本
         veterancySystem.enabled = true;
@@ -1040,7 +1056,7 @@ public class BaseCharacter : MonoBehaviour
             veterancySystem.OnVeterancyUp += VeterancyUp;
         }
 
-        if (Util.HasParameter(animator, "Idle"))
+        if (Util.HasParameter(animator, "Idle") && Util.GetParameterType(animator, "Idle") == AnimatorControllerParameterType.Trigger)
             animator.SetTrigger("Idle");
 
         initial = true;
@@ -1163,6 +1179,8 @@ public class BaseCharacter : MonoBehaviour
         {
             if (attacker.TryGetComponent<BasePlant>(out var plant))
             {
+                if (plant is CharredPlant)
+                    return;
                 if (plant.baseGroundPlant != null)
                 {
                     if (plant.baseGroundPlant is LilyPad)

@@ -22,7 +22,6 @@ public class GlobalManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        Screen.SetResolution(1536, 864, false);
 
         advantureCompleted = new bool[advantureLevelCount];
         miniGameCompleted = new bool[miniGameCount];
@@ -66,7 +65,7 @@ public class GlobalManager : MonoBehaviour
 
     private readonly int advantureLevelCount = 43;
     public bool[] advantureCompleted;
-    private readonly int miniGameCount = 12;
+    private readonly int miniGameCount = 14;
     public bool[] miniGameCompleted;
     private readonly int challengeCount = 14;
     public bool[] challengeCompleted;
@@ -78,6 +77,8 @@ public class GlobalManager : MonoBehaviour
     public int unlockAdvantageLevel = 1;
 
     public List<int> lastSeedChoosed = new();
+
+    public bool fullScreen;
 
     private void OnEnable()
     {

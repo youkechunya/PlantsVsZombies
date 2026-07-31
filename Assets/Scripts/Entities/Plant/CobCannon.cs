@@ -22,10 +22,10 @@ public class CobCannon : BasePlant
 
     protected float explosionRange = 1.1f;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         currentTime = 6.25f;
+        base.Initialized();
     }
 
     protected override void Update()

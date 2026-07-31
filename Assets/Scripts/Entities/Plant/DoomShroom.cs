@@ -18,10 +18,10 @@ public class DoomShroom : CharredPlant
         shroom = GetComponent<BaseShroom>();
     }
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         effectRows = new System.Collections.Generic.HashSet<int> { 0, 1, 2, 3, 4, 5 };
+        base.Initialized();
     }
 
     public void PlaySound()

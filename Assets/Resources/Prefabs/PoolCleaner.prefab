@@ -520,7 +520,7 @@ GameObject:
   - component: {fileID: 6688215149843850918}
   m_Layer: 0
   m_Name: PoolCleaner
-  m_TagString: Untagged
+  m_TagString: LawnMover
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

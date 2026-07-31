@@ -32,6 +32,7 @@ public class PogoZombie : BaseZombie
         pogoSpriteRenderer.sprite = pogo;
         OnIronItemLost += OnPogoLostByMagnet;
         originY = transform.position.y;
+        jumping = false;
     }
 
     protected override void UpdateWalking()
@@ -58,24 +59,27 @@ public class PogoZombie : BaseZombie
         }
         else
         {
-            if (hit.collider.GetComponent<BasePlant>() is not TallNut)
-            {
-                float center = hit.transform.position.x;
-                float size = hit.collider.GetComponent<BoxCollider2D>().size.x;
-                float plantLeft = center - size / 2;
-                float currentPos = transform.position.x;
-                float plantRight = center + size / 2;
-                targetPos = plantLeft - 0.1f;
-            }
+            if (!hit.collider.TryGetComponent(out BasePlant plant))
+                targetPos = (transform.position - transform.right * distancePerMove).x;
             else
             {
-                targetPos = transform.position.x - 0.2f;
-                OnPogoLostByTallNut();
+                if (plant.tallWall)
+                {
+                    targetPos = transform.position.x - 0.2f;
+                    OnPogoLostByTallNut();
+                }
+                else
+                {
+                    float center = hit.transform.position.x;
+                    float size = hit.collider.GetComponent<BoxCollider2D>().size.x;
+                    float plantLeft = center - size / 2;
+                    targetPos = plantLeft - 0.1f;
+                }
             }
         }
 
         AudioManager.Instance.sfxPool.PlaySFX("pogo_zombie");
-        transform.DOMoveX(targetPos, jumpClip.length - Time.deltaTime * 3)
+        transform.DOMoveX(targetPos, jumpClip.length * 0.5f)
                  .SetEase(Ease.OutQuad)
                  .OnComplete(() => jumping = false);
     }

@@ -107,6 +107,7 @@ MonoBehaviour:
   - {fileID: 7705234091006509956, guid: f229146a64ae0394f8d7d2fdb7d7b1e0, type: 3}
   - {fileID: 7071131414727552852, guid: 839df5ec3c1c21c4ea959bed0cf8b4fe, type: 3}
   - {fileID: 4050387193441409239, guid: ed9452fe76e48514bbc26db6930d67b3, type: 3}
+  - {fileID: 3498711620058130473, guid: a537651fd5234ca43a448337d07f72ab, type: 3}
   plantLayer:
     serializedVersion: 2
     m_Bits: 512

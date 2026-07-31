@@ -50,8 +50,12 @@ public class PolevaulterZombie : BaseZombie
         if (!hit.collider.TryGetComponent(out BaseCharacter character))
             return;
 
+        BasePlant plant = character as BasePlant;
         if (isJump)
         {
+            if (plant != null && GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                return;
+
             targetEnemy = hit.collider.gameObject;
             ChangeState(ZombieState.Attacking);
             return;
@@ -60,7 +64,7 @@ public class PolevaulterZombie : BaseZombie
         // ≈–∂œ «∑Òø…Ã¯‘Ω
         bool jumpable;
 
-        if (character is BasePlant plant && plant != null)
+        if (plant != null)
         {
             if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
                 return;

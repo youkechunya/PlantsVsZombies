@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 public class ZombieSpawner : MonoBehaviour
 {
@@ -204,9 +203,15 @@ public class ZombieSpawner : MonoBehaviour
                     } while (randomRow == 2 || randomRow == 3);
                 }
             }
-            float randomSpeedModifier = Random.Range(-0.3f,0.1f);
+            float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
             SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeedModifier, randomRow);
         }
+
+        //if (Input.GetKeyDown(KeyCode.N))
+        //{
+        //    int randomZombie = Random.Range(0, levelConfig.zombieList.Count);
+        //    SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), 2, new Vector3(3.16f, 0));
+        //}
     }
 
     public void SummonZombie()
@@ -220,7 +225,7 @@ public class ZombieSpawner : MonoBehaviour
         {
             GameObject newZombie = ObjectPool.Instance.GetFromPool(boss.type.ToString());
             BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
-            zombie.GetComponent<SortingGroup>().sortingOrder = 9999;
+            zombie.sortingGroup.sortingOrder = 9999;
             zombie.masterSpeed.ResetValue();
             newZombie.GetComponent<Animator>().speed = 1f;
             Vector3 spawnPosition = new(7, 3.61f);

@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -57,6 +56,8 @@ public class LevelManager : MonoBehaviour
         get => isStart;
         set => isStart = value;
     }
+
+    public bool inStartAnimating;
 
     /// <summary>
     /// 选卡时音乐
@@ -115,7 +116,7 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// 时缓按钮
     /// </summary>
-    [SerializeField] private GameObject timeDecelerationButton;
+    [SerializeField] private Button timeDecelerationButton;
 
     private OptionMenu optionMenu;
     private Coroutine selectedSeedCoroutine;
@@ -235,16 +236,11 @@ public class LevelManager : MonoBehaviour
     {
         levelCanvas.worldCamera = Camera.main;
         levelCanvas.sortingLayerName = "UI";
-        EventTrigger trigger = timeDecelerationButton.GetComponent<EventTrigger>();
-        EventTrigger.Entry entry = new()
+        if (timeDecelerationButton != null)
         {
-            eventID = EventTriggerType.PointerClick
-        };
-        entry.callback.AddListener((data) =>
-        {
-            PauseManager.Instance.ToggleTimeDeceleration();
-        });
-        trigger.triggers.Add(entry);
+            timeDecelerationButton.onClick.RemoveAllListeners();
+            timeDecelerationButton.onClick.AddListener(PauseManager.Instance.ToggleTimeDeceleration);
+        }
         PauseManager.Instance.timeDecelerationText = timeDecelerationButton.GetComponent<TMP_Text>();
 
         // 重置标志变量
@@ -284,8 +280,8 @@ public class LevelManager : MonoBehaviour
         yRange = levelConfig.mapConfig.YRange;
         if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
             poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
-        iceLineRenderers = new GameObject[totalRow];
         totalRow = levelConfig.mapConfig.Rows;
+        iceLineRenderers = new GameObject[totalRow];
         rowOffset = levelConfig.mapConfig.EachRowOffset;
 
         GridManager.Instance.Config = levelConfig;
@@ -303,15 +299,23 @@ public class LevelManager : MonoBehaviour
         int zombieTypeCount = levelConfig.zombieList.Count;
         float y = UnityEngine.Random.Range(-2.46f, 1.64f);
         int sortLayer = zombieTypeCount;
+        List<BaseZombie> zombies = new();
         for (int i = 0; i < zombieTypeCount; i++)
         {
             float x = UnityEngine.Random.Range(6.4f, 7.7f);
             GameObject waitingZombie = ObjectPool.Instance.GetFromPool(levelConfig.zombieList[i].name);
-            waitingZombie.GetComponent<BaseZombie>().WaitingStart = true;
+            if (waitingZombie.TryGetComponent(out BaseZombie zombie))
+                zombie.WaitingStart = true;
             waitingZombie.transform.position = new Vector3(x, y);
-            waitingZombie.GetComponent<SortingGroup>().sortingOrder = sortLayer;
+            if (waitingZombie.TryGetComponent(out SortingGroup sg))
+                zombies.Add(zombie);
             sortLayer--;
             y = UnityEngine.Random.Range(-2.46f, 1.64f);
+        }
+        zombies = zombies.OrderByDescending(z => z.mainPoint.position.y).ToList();
+        for (int i = 0; i < zombies.Count; i++)
+        {
+            zombies[i].GetComponent<SortingGroup>().sortingOrder = i;
         }
 
         // 生成墓碑
@@ -342,22 +346,26 @@ public class LevelManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            AudioManager.Instance.sfxPool.PlaySFX("ucheer");
-            spawnTrophy = true;
-            GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
-            trophy.transform.position = new Vector3(0, 0);
-            // 随机偏移
-            float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-            Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-            Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
-            trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
-        }
+        //if (Input.GetKeyDown(KeyCode.H))
+        //{
+        //    AudioManager.Instance.sfxPool.PlaySFX("ucheer");
+        //    spawnTrophy = true;
+        //    GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
+        //    trophy.transform.position = new Vector3(0, 0);
+        //    // 随机偏移
+        //    float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
+        //    Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
+        //    Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
+        //    trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
+        //}
     }
 
     private void OnDestroy()
     {
+        if (timeDecelerationButton != null && timeDecelerationButton.gameObject != null)
+        {
+            timeDecelerationButton.onClick.RemoveAllListeners();
+        }
         GameEvents.OnSunManagerInitial -= NatureSunSpawn;
         InputManager.gameInput.UI.GameCanvas.performed -= OnGameCanvasChanged;
         InputManager.gameInput.UI.ShowHealthBar.performed -= OnShowHealthBar;
@@ -417,7 +425,7 @@ public class LevelManager : MonoBehaviour
         yield return null;
         if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
         {
-            seedChooser.transform.position = new(transform.position.x, 9999);
+            seedChooser.transform.position = new(transform.position.x, -9999);
             SeedManager.Instance.ChooseOriginSeed(levelConfig.originSeedID);
         }
         // 注意！！！这里一定要重置时间！！！
@@ -458,6 +466,7 @@ public class LevelManager : MonoBehaviour
 
     public void ReStart()
     {
+        GameEvents.OnGameUnPause();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -555,6 +564,7 @@ public class LevelManager : MonoBehaviour
                 GlobalManager.Instance.almanac.UpdateZombieView();
             }
         }
+        SaveSystem.Instance.SaveProgressImmediately();
     }
 
     public void SpawnCrate() => StartCoroutine(SpawnCrateIEnumerator());
@@ -639,6 +649,8 @@ public class LevelManager : MonoBehaviour
 
     public void GameStart()
     {
+        // 初始箱子
+        OriginCrate(levelConfig.originCrates);
         // 种植初始植物
         ReforcementPlant(levelConfig.originPlants);
         // 启用铲子
@@ -661,6 +673,30 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    private void OriginCrate(List<LevelConfig.OriginCrate> crates)
+    {
+        if (crates.Count > 0)
+        {
+            foreach (var crate in crates)
+            {
+                Vector3Int checkPoint = new(crate.position.x - 6, crate.position.y - 3);
+                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
+                {
+                    if (checkPoint.x + 6 > 4)
+                        GridManager.RoofRightGrid();
+                    else
+                        GridManager.RoofLeftGrid();
+                }
+                int row = totalRow - checkPoint.y - 4;
+                GameObject newCrate = ObjectPool.Instance.GetFromPool(crate.crate.name);
+                newCrate.GetComponent<Crate>().CellPosition = checkPoint;
+                newCrate.GetComponent<Crate>().row = row;
+                newCrate.transform.position = GridManager.grid.GetCellCenterWorld(checkPoint);
+                GridManager.Instance.AddCrate(checkPoint);
+            }
+        }
+    }
+
     public void ReforcementPlant(List<LevelConfig.OriginPlant> plants)
     {
         StartCoroutine(ReforcementPlantIEnumerator(plants));
@@ -674,46 +710,11 @@ public class LevelManager : MonoBehaviour
             {
                 Vector3Int checkPoint = new(plantData.position.x - 6, plantData.position.y - 3);
                 BasePlant basePlant = plantData.plant.GetComponent<BasePlant>();
-                // 如果当前植物可叠种
-                if (basePlant.plantType.HasFlag(PlantType.Stackable))
+                if (!GridManager.Instance.PlantPlaceable(basePlant, checkPoint, false))
                 {
-                    // 如果当前格子存在该叠种植物 就转为卡片
-                    if (GridManager.Instance.GetStackablePlant(basePlant.GetType(), checkPoint))
-                    {
-                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
-                        continue;
-                    }
+                    InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
+                    continue;
                 }
-                // 如果当前植物为睡莲
-                else if (basePlant.plantType.HasFlag(PlantType.LilyPad))
-                {
-                    // 如果当前格子存在植物 就转为卡片
-                    if (GridManager.Instance.GetAnyPlant(checkPoint) != null)
-                    {
-                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
-                        continue;
-                    }
-                }
-                // 如果当前植物为花盆
-                else if (basePlant.plantType.HasFlag(PlantType.Pot))
-                {
-                    // 如果当前格子存在花盆 就转为卡片
-                    if (GridManager.Instance.GetGroundPlant(checkPoint) != null)
-                    {
-                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
-                        continue;
-                    }
-                }
-                else
-                {
-                    // 如果当前格子不可种植 就转为卡片
-                    if (!GridManager.Instance.PlantPlaceable(basePlant, checkPoint, false))
-                    {
-                        InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
-                        continue;
-                    }
-                }
-
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
                 Util.DirectPlacement(plant, checkPoint,
                     levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight,

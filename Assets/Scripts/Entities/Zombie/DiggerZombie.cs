@@ -37,12 +37,20 @@ public class DiggerZombie : BaseZombie
         hasPickaxe = true;
         int lostPickaxeLayer = animator.GetLayerIndex("LostPickaxe");
         animator.SetLayerWeight(lostPickaxeLayer, 0);
+        int lostArmLayer = animator.GetLayerIndex("LostArm");
+        animator.SetLayerWeight(lostArmLayer, 0);
         OnIronItemLost += OnPickaxeLost;
     }
 
     protected override void WaitingEvent()
     {
         animator.SetBool("Moving", false);
+    }
+
+    protected void ArmAnimator()
+    {
+        int lostArmLayer = animator.GetLayerIndex("LostArm");
+        animator.SetLayerWeight(lostArmLayer, 1);
     }
 
     protected override void UpdateWalking()

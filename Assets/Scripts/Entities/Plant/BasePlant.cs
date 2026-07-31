@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public abstract class BasePlant : BaseCharacter
 {
@@ -31,12 +30,11 @@ public abstract class BasePlant : BaseCharacter
 
     public bool movable;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
-        Elite = false;
         ChangeState(PlantState.Idle);
         movable = true;
+        base.Initialized();
     }
 
     protected override void Update()
@@ -201,10 +199,10 @@ public abstract class BasePlant : BaseCharacter
     public override void UpdateSortingLayer()
     {
         if (plantType.HasFlag(PlantType.LilyPad))
-            GetComponent<SortingGroup>().sortingOrder = row * 9;
+            sortingGroup.sortingOrder = row * 9;
         else if (plantType.HasFlag(PlantType.Pot))
-            GetComponent<SortingGroup>().sortingOrder = row * 9 + 1;
+            sortingGroup.sortingOrder = row * 9 + 1;
         else
-            GetComponent<SortingGroup>().sortingOrder = row * 9 + 2;
+            sortingGroup.sortingOrder = row * 9 + 2;
     }
 }

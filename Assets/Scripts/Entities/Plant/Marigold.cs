@@ -7,11 +7,11 @@ public class Marigold : SunFlower
     private float veteranProbability;
     private float eliteProbability;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         cooldownMin = 46.6f;
         cooldownMax = 50f;
+        base.Initialized();
     }
 
     protected override void ProduceSun()

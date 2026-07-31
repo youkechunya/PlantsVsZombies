@@ -35,7 +35,6 @@ public class Trophy : MonoBehaviour
     IEnumerator WinGame()
     {
         AudioManager.Instance.adjutant.PlaySound("missionacompleted");
-
         yield return new WaitForSeconds(4);
         white.transform.DOScale(new Vector3(50, 50, 50), 4f);
         yield return new WaitForSeconds(3);

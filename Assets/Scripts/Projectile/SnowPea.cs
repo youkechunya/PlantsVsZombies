@@ -20,12 +20,15 @@ public class SnowPea : BaseProjectile
                     beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
                 }
             }
+            else
+            {
+                beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
+            }
         }
         else
         {
             beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
         }
-        beHitObject.OnDebuffGetter?.Invoke(true);
         base.HitEvent(beHitObject);
     }
 }

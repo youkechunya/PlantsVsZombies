@@ -10,13 +10,19 @@ public class SpikeRock : Caltrop
     private float bulletDuration = 1.5f;
     private float currentTime = 1.5f;
 
+    protected override void Initialized()
+    {
+        baseDamage = 40;
+        base.Initialized();
+    }
+
     public override void Attack()
     {
         RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position + offset, boxSize, 0, transform.up, upDistance, enemyLayer);
         foreach (var hit in hits)
         {
             if (hit.collider.TryGetComponent(out BaseCharacter character))
-                character.TakeDamage(gameObject, damage, transform.position, false, true);
+                character.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
         }
         if (veterancySystem.Rank >= 2)
         {

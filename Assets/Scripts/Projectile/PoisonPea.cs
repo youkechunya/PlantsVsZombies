@@ -1,8 +1,7 @@
 public class PoisonPea : FirePea
 {
-    protected override void SpecialCase(BaseCharacter beHitObject)
+    protected override void BeforeHitEffect(BaseCharacter beHitObject)
     {
         beHitObject.OnDebuffGetter += beHitObject.TryPoisoning;
-        beHitObject.OnDebuffGetter?.Invoke(true);
     }
 }

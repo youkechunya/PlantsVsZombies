@@ -58,7 +58,7 @@ public class GloomShroom : FumeShroom
                 zombie.OnDebuffGetter?.Invoke(true);
                 zombie.OnDebuffGetter = null;
             }
-            zombie.TakeDamage(gameObject, damage, transform.position, false, true);
+            zombie.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
             if (Radiance)
                 Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
         }
@@ -113,6 +113,7 @@ public class GloomShroom : FumeShroom
     protected override void ProperityUpgrade()
     {
         base.ProperityUpgrade();
-        damage = (int)(damage * 1.25f);
+        damage.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
+        damageMultiplier += 0.25f;
     }
 }

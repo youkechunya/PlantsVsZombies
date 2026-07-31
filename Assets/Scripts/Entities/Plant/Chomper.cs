@@ -18,17 +18,18 @@ public class Chomper : BasePlant
     /// <summary>
     /// 攻击目标
     /// </summary>
-    [SerializeField] private GameObject target;
+    [SerializeField] private BaseCharacter target;
     /// <summary>
     /// 射线检测
     /// </summary>
-    private RaycastHit2D hit;
+    private Collider2D[] hit;
 
     private bool chomping;
 
-    protected override void OnEnable()
+    private int swallowGetExp = 0;
+
+    protected override void Initialized()
     {
-        base.OnEnable();
         hit = default;
         target = null;
         Elite = false;
@@ -36,35 +37,41 @@ public class Chomper : BasePlant
         detectedRange = 1.2f;
         animator.SetBool("Swallow", false);
         ChangeState(PlantState.Idle);
+        base.Initialized();
     }
 
     protected override void UpdateIdle()
     {
         // 检测前方是否有僵尸
-        hit = Physics2D.Raycast(transform.position, transform.right, detectedRange, enemyLayer);
-        if (hit.collider != null)
+        Vector2 boxCenter = (Vector2)transform.position + Vector2.right * (detectedRange / 2f);
+        Vector2 boxSize = new(detectedRange, 2f);
+        hit = Physics2D.OverlapBoxAll(boxCenter, boxSize, 0, enemyLayer);
+        target = GetClostestEnemy(hit);
+        if (target != null)
         {
-            if (hit.collider.TryGetComponent(out BaseZombie zombie))
+            if (target is BaseZombie zombie)
             {
                 if (zombie.Health <= zombie.deadHP)
                     return;
 
                 if (zombie.flyable)
                     return;
-
-                target = hit.collider.gameObject;
-                animator.SetBool("Swallow", false);
-                ChangeState(PlantState.Action);
             }
+
+            animator.SetBool("Swallow", false);
+            ChangeState(PlantState.Action);
         }
     }
 
     protected override void UpdateAction()
     {
         // 持续检测前方是否有僵尸
-        hit = Physics2D.Raycast(transform.position, transform.right, detectedRange, enemyLayer);
+        Vector2 boxCenter = (Vector2)transform.position + Vector2.right * (detectedRange / 2f);
+        Vector2 boxSize = new(detectedRange, 2f);
+        hit = Physics2D.OverlapBoxAll(boxCenter, boxSize, 0, enemyLayer);
+        target = GetClostestEnemy(hit);
         // 检查目标是否有效
-        if (hit.collider == null && !chomping && hit.collider == target)
+        if (target == null && !chomping)
         {
             hit = default;
             target = null;
@@ -81,21 +88,44 @@ public class Chomper : BasePlant
         }
     }
 
+    protected BaseCharacter GetClostestEnemy(Collider2D[] hits)
+    {
+        if (hit == null) return null;
+        if (hits.Length == 0) return null;
+
+        BaseCharacter result = null;
+        float minDistance = float.MaxValue;
+        foreach (var hit in hits)
+        {
+            BaseCharacter character = hit.GetComponent<BaseCharacter>();
+            if (character.row != row)
+                continue;
+
+            float distance = hit.transform.position.x - transform.position.x;
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                result = character;
+            }
+        }
+        return result;
+    }
+
     /// <summary>
     /// 动画机上触发
     /// </summary>
     public void Attack()
     {
-        if (target == null || (target.TryGetComponent(out BaseCharacter character) && character.IsDead) )
+        if (target == null || target.IsDead)
         {
             ChangeState(PlantState.Idle);
             return;
         }
 
         AudioManager.Instance.sfxPool.PlaySFX("bigchomp");
-        if (character.giant)
+        if (target.giant)
         {
-            character.TakeDamage(gameObject, 20, transform.position, false, false);
+            target.TakeDamage(gameObject, 20, transform.position, false, false);
             animator.SetBool("Chomping", false);
             ChangeState(PlantState.Idle);
         }
@@ -109,7 +139,8 @@ public class Chomper : BasePlant
                     eatingRemain = 1f;
             }
             chomping = true;
-            target.GetComponent<BaseZombie>().InstantDead();
+            swallowGetExp = target.unitValue * target.GetComponent<VeterancySystem>().Rank;
+            target.InstantDead();
             animator.SetBool("Chomping", true);
             animator.SetBool("Swallow", false);
         }
@@ -126,7 +157,8 @@ public class Chomper : BasePlant
 
     protected void Swallow()
     {
-        veterancySystem.Experiment += target.GetComponent<BaseCharacter>().unitValue * target.GetComponent<VeterancySystem>().Rank;
+        veterancySystem.Experiment += swallowGetExp;
+        swallowGetExp = 0;
         ChangeState(PlantState.Idle);
         target = null;
         chomping = false;
@@ -136,33 +168,11 @@ public class Chomper : BasePlant
     {
         eatingDuration /= 1.2f;
     }
-
     private void OnDrawGizmos()
     {
-        // 设置 Gizmos 颜色
-        Gizmos.color = (hit.collider != null) ? Color.red : Color.green;
-
-        // 计算射线终点
-        Vector2 origin = transform.position;
-        Vector2 direction = transform.right;
-        Vector2 endPoint;
-
-        // 如果击中物体，画到击中点；否则画到最大距离
-        if (hit.collider != null)
-        {
-            endPoint = hit.point;
-
-            // 在击中点画一个小球
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(hit.point, 0.2f);
-            Gizmos.color = Color.red; // 恢复颜色画线
-        }
-        else
-        {
-            endPoint = origin + direction * detectedRange;
-        }
-
-        // 绘制射线
-        Gizmos.DrawLine(origin, endPoint);
+        Gizmos.color = Color.red;
+        Vector3 boxCenter = transform.position + transform.right * (detectedRange / 2f);
+        Vector3 boxSize = new Vector3(detectedRange, 2f, 0);
+        Gizmos.DrawWireCube(boxCenter, boxSize);
     }
 }

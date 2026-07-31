@@ -697,7 +697,7 @@ Transform:
   m_GameObject: {fileID: 1003031137433293257}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.84, y: -4.51, z: 0}
+  m_LocalPosition: {x: -3.63, y: -4.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5107,9 +5107,9 @@ GameObject:
   - component: {fileID: 7474727546184811284}
   - component: {fileID: 4129179181221034903}
   - component: {fileID: 8948689066778247088}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DrZomboss
-  m_TagString: Untagged
+  m_TagString: ZombieIgnore
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5206,6 +5206,7 @@ MonoBehaviour:
   characterConfig: {fileID: 11400000, guid: 76a21a5aa6676184b938fd8a193598bd, type: 2}
   originSize: 0.78
   currentSpeed: 0
+  sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0, z: 0}
   health: 0
   isDead: 0
@@ -5213,7 +5214,7 @@ MonoBehaviour:
   ignoreNextDamage: 0
   mainPoint: {fileID: 729781656726669994}
   defence: 1
-  damageMagnification: 1
+  damageMultiplier: 1
   brightness: 1
   spriteList: []
   controllable: 1
@@ -5269,7 +5270,6 @@ MonoBehaviour:
   currentDetectRange: 0
   currentState: 0
   charred: 0
-  lossArmHP: 0
   deadHP: 0
   attacking: 0
   lossArm: 0

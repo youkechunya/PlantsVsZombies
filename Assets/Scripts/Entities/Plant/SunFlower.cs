@@ -35,19 +35,14 @@ public class SunFlower : BasePlant
 
     [SerializeField] protected int eachSunCost = 25;
 
-    protected override void OnEnable()
+    protected override void Initialized()
     {
-        base.OnEnable();
         produceSpeed = 1.0f;
         cooldown = Random.Range(3.0f, 12.5f);
-        ChangeState(PlantState.Action);
         OnFearEvent += OnFear;
         OnFearReliefEvent += OnFearRelief;
-    }
-
-    protected override void Update()
-    {
-        base.Update();
+        base.Initialized();
+        ChangeState(PlantState.Action);
     }
 
     protected override void OnDisable()
@@ -59,7 +54,9 @@ public class SunFlower : BasePlant
     protected override void UpdateAction()
     {
         if (!Pause)
+        {
             cooldown -= Time.deltaTime;
+        }
 
         if (cooldown <= 0)
         {

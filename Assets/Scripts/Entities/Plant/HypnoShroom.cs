@@ -22,7 +22,7 @@ public class HypnoShroom : BasePlant
 
     protected override void UpdateIdle()
     {
-        if (!Elite || Pause)
+        if (!Elite || Pause || shroom.IsSleeping)
             return;
 
         currentTime -= Time.deltaTime;
