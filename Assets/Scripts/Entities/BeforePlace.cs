@@ -432,7 +432,14 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (!gameObject.activeInHierarchy)
             return;
 
-        SeedFinishSelected();
+        try
+        {
+            SeedFinishSelected();
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"SeedFinishSelected 执行失败: {e.Message}");
+        }
 
         AudioManager.Instance.adjutant.PlaySound("cancel");
 
@@ -450,11 +457,23 @@ public class BeforePlace : MonoBehaviour, IReturnable
     {
         if (seed != null)
         {
-            // 更新种子脚本
             seed.FinishSelected();
             seed = null;
         }
-        LevelManager.Instance.selectedSeed = false;
+
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.selectedSeed = false;
+        }
+        else
+        {
+            Debug.LogWarning("LevelManager.Instance 为 null，无法设置 selectedSeed");
+            var levelManager = FindObjectOfType<LevelManager>();
+            if (levelManager != null)
+            {
+                levelManager.selectedSeed = false;
+            }
+        }
     }
 
     public void Cancel(InputAction.CallbackContext ctx) => Cancel();

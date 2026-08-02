@@ -80,6 +80,8 @@ public class GlobalManager : MonoBehaviour
 
     public bool fullScreen;
 
+    public UIManager uiManager;
+
     private void OnEnable()
     {
         gameInput.UI.OptionMenu.performed += OpenOptionMenu;
@@ -108,6 +110,7 @@ public class GlobalManager : MonoBehaviour
                 }
                 else
                 {
+                    uiManager.Pause();
                     GameEvents.OnGamePause?.Invoke();
                 }
             }

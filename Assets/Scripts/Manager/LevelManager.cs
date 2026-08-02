@@ -232,6 +232,9 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    [SerializeField] private TMP_Text levelName;
+    private Tween levelNameTween;
+
     private void OnEnable()
     {
         levelCanvas.worldCamera = Camera.main;
@@ -293,6 +296,11 @@ public class LevelManager : MonoBehaviour
         FindAnyObjectByType<WheelBarrow>().LevelConfig = levelConfig;
         reforcementCount = 0;
 
+        levelName.text = levelConfig.levelName;
+        levelName.color = Color.white;
+        levelNameTween?.Kill();
+        levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f);
+
         pool.SetActive(levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight);
 
         // Éú³É½©Ê¬Ô¤ÀÀ
@@ -344,21 +352,21 @@ public class LevelManager : MonoBehaviour
         InputManager.gameInput.UI.ShowHealthBar.performed += OnShowHealthBar;
     }
 
-    private void Update()
-    {
-        //if (Input.GetKeyDown(KeyCode.H))
-        //{
-        //    AudioManager.Instance.sfxPool.PlaySFX("ucheer");
-        //    spawnTrophy = true;
-        //    GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
-        //    trophy.transform.position = new Vector3(0, 0);
-        //    // Ëæ»úÆ«ÒÆ
-        //    float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-        //    Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-        //    Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
-        //    trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
-        //}
-    }
+    //private void Update()
+    //{
+    //    //if (Input.GetKeyDown(KeyCode.H))
+    //    //{
+    //    //    AudioManager.Instance.sfxPool.PlaySFX("ucheer");
+    //    //    spawnTrophy = true;
+    //    //    GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
+    //    //    trophy.transform.position = new Vector3(0, 0);
+    //    //    // Ëæ»úÆ«ÒÆ
+    //    //    float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
+    //    //    Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
+    //    //    Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
+    //    //    trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
+    //    //}
+    //}
 
     private void OnDestroy()
     {
@@ -507,6 +515,7 @@ public class LevelManager : MonoBehaviour
         {
             if (gameover)
                 return;
+            GlobalManager.Instance.uiManager.Pause();
             GameEvents.OnGamePause?.Invoke();
         }
         else
@@ -810,6 +819,9 @@ public class LevelManager : MonoBehaviour
     public void SubscribeForLastWaveZombie(GameObject zombie)
     {
         if (!LastWaveSpawn)
+            return;
+
+        if (zombie == null || !zombie.activeInHierarchy)
             return;
 
         if (zombie.TryGetComponent(out BaseZombie zombieConfig))

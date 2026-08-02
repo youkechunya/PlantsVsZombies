@@ -15,13 +15,11 @@ public class UIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEvents.OnGamePause += Pause;
         GameEvents.OnGameUnPause += UnPause;
     }
 
     private void OnDisable()
     {
-        GameEvents.OnGamePause -= Pause;
         GameEvents.OnGameUnPause -= UnPause;
     }
 
@@ -34,7 +32,8 @@ public class UIManager : MonoBehaviour
 
     private void UnPause()
     {
-        optionMenu.gameObject.SetActive(false);
+        if (optionMenu != null && optionMenu.gameObject.activeInHierarchy)
+            optionMenu.gameObject.SetActive(false);
     }
 
     public void OpenOptionMenu(bool inTheGame)
@@ -45,7 +44,7 @@ public class UIManager : MonoBehaviour
     }
 
     public OptionMenu GetOptionMenu() { return optionMenu; }
-    public GameObject GetAlmanac() {  return almanac; }
+    public GameObject GetAlmanac() { return almanac; }
 
     public void OpenAlmanac()
     {

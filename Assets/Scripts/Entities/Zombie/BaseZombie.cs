@@ -125,6 +125,8 @@ public abstract class BaseZombie : BaseCharacter
 
     [SerializeField] protected ZombieData zombieData;
 
+    protected Coroutine deadCoroutine;
+
     protected override void Awake()
     {
         base.Awake();
@@ -541,7 +543,12 @@ public abstract class BaseZombie : BaseCharacter
     /// </summary>
     protected virtual void DeadEvent()
     {
-        StartCoroutine(DeadIEnumerator());
+        if (gameObject.activeInHierarchy)
+        {
+            if (deadCoroutine != null)
+                StopCoroutine(deadCoroutine);
+            deadCoroutine = StartCoroutine(DeadIEnumerator());
+        }
     }
 
     private IEnumerator DeadIEnumerator()
