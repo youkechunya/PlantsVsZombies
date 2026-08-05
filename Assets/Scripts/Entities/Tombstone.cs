@@ -61,7 +61,8 @@ public class Tombstone : MonoBehaviour
         zombieConfig.row = row;
         zombieConfig.OriginRank = randomRank;
         zombieConfig.WaitingStart = false;
-        zombieConfig.Bewitched = bewitched;
+        if (bewitched)
+            zombieConfig.buffManager.AddBuff(BuffType.Bewitched, null);
         zombie.transform.position = spawnPoint;
     }
 }

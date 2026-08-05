@@ -8,7 +8,7 @@ public class Garlic : WallNut
 
     protected override void Initialized()
     {
-        damage.baseValue = 0;
+        attack.baseValue = 0;
         damageUpgrade = new(20, ModifierType.Add, gameObject);
         base.Initialized();
     }
@@ -23,18 +23,18 @@ public class Garlic : WallNut
 
     }
 
-    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         if (attacker != null && attacker.TryGetComponent(out BaseZombie zombie))
         {
             if (zombie is GargantuarZombie || zombie is ZamboniZombie)
             {
-                base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
+                base.TakeDamage(attacker, damage, hitPoint, damageType);
                 return;
             }
         }
         damage = 15;
-        base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
+        base.TakeDamage(attacker, damage, hitPoint, damageType);
     }
 
     protected override void OnHealthChanged(GameObject attacker)
@@ -50,12 +50,11 @@ public class Garlic : WallNut
         zombie.GarlicChangeRow();
         if (Elite)
         {
-            zombie.OnDebuffGetter += zombie.TryPoisoning;
-            zombie.OnDebuffGetter?.Invoke(true);
+            zombie.buffManager.AddBuff(BuffType.Poison, this);
         }
         else
         {
-            zombie.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, true, true);
+            zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.True);
         }
     }
 
@@ -66,17 +65,17 @@ public class Garlic : WallNut
             if (upgradeAdd)
                 return;
             upgradeAdd = true;
-            damage.AddModifier(damageUpgrade);
+            attack.AddModifier(damageUpgrade);
             return;
         }
         if (upgradeCount == 0)
         {
-            damage.RemoveModifier(damageUpgrade);
+            attack.RemoveModifier(damageUpgrade);
         }
         else if (upgradeCount == 1)
         {
             upgradeAdd = true;
-            damage.AddModifier(damageUpgrade);
+            attack.AddModifier(damageUpgrade);
         }
     }
 }

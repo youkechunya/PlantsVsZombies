@@ -26,8 +26,7 @@ public class IceSun : SpecialSun
 
             if (zombie != null)
             {
-                zombie.OnDebuffGetter += zombie.TryFrozen;
-                zombie.OnDebuffGetter?.Invoke(true);
+                zombie.buffManager.AddBuff(BuffType.Frozen, Spawner.GetComponent<BaseCharacter>());
             }
         }
 
@@ -43,8 +42,7 @@ public class IceSun : SpecialSun
                 if (!affectedZombies.Contains(zombie) && LayerMask.LayerToName(zombie.gameObject.layer) == "Zombie")
                 {
                     affectedZombies.Add(zombie);
-                    zombie.OnDebuffGetter += zombie.TryFrozen;
-                    zombie.OnDebuffGetter?.Invoke(true);
+                    zombie.buffManager.AddBuff(BuffType.Frozen, Spawner.GetComponent<BaseCharacter>());
                 }
             }
 
@@ -55,7 +53,7 @@ public class IceSun : SpecialSun
         {
             if (zombie != null)
             {
-                zombie.OnDebuffGetter -= zombie.TryFrozen;
+                //zombie.OnDebuffGetter -= zombie.TryFrozen;
             }
         }
 

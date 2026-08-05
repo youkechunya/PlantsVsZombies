@@ -174,6 +174,7 @@ GameObject:
   - component: {fileID: 2647983697928590769}
   - component: {fileID: 5701749409083998107}
   - component: {fileID: 459514287044209199}
+  - component: {fileID: 5034037899746415821}
   m_Layer: 8
   m_Name: BobsledZombie
   m_TagString: Zombie
@@ -261,6 +262,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterConfig: {fileID: 11400000, guid: 057402b7de16a8f4997fef8791a2cbb0, type: 2}
   originSize: 0.8
+  fragile: 0
+  radiance: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -270,30 +273,19 @@ MonoBehaviour:
   ignoreNextDamage: 0
   mainPoint: {fileID: 0}
   defence: 1
-  damageMultiplier: 1
   brightness: 1
   spriteList: []
   controllable: 1
   slowable: 1
-  slowed: 0
   frozenable: 1
+  buffManager: {fileID: 0}
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
-  frozen: 0
-  poisonable: 1
-  poisoningRemain: 0
-  radiation: 0
-  poisoning: 0
   bewitched: 0
-  fearDuration: 12
-  fear: 0
-  fragile: 0
-  radiance: 0
   butter: {fileID: 1554005495333149132}
   butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
-  currentColor: {r: 0, g: 0, b: 0, a: 0}
   unitValue: 0
   upgradeCount: 0
   elite: 0
@@ -445,6 +437,19 @@ SortingGroup:
   m_SortingLayer: 1
   m_SortingOrder: 1
   m_SortAtRoot: 0
+--- !u!114 &5034037899746415821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797227388715819102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4269d63e2f1d0f645867b55bf19d1fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
 --- !u!1 &1055194410115267335
 GameObject:
   m_ObjectHideFlags: 0

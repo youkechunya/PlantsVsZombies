@@ -39,16 +39,16 @@ public class SunFlower : BasePlant
     {
         produceSpeed = 1.0f;
         cooldown = Random.Range(3.0f, 12.5f);
-        OnFearEvent += OnFear;
-        OnFearReliefEvent += OnFearRelief;
+        //OnFearEvent += OnFear;
+        //OnFearReliefEvent += OnFearRelief;
         base.Initialized();
         ChangeState(PlantState.Action);
     }
 
     protected override void OnDisable()
     {
-        OnFearEvent -= OnFear;
-        OnFearReliefEvent -= OnFearRelief;
+        //OnFearEvent -= OnFear;
+        //OnFearReliefEvent -= OnFearRelief;
     }
 
     protected override void UpdateAction()

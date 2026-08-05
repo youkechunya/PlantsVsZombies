@@ -85,6 +85,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   existTime: 10
   currentTime: 10
+  radiationBuff: {fileID: 11400000, guid: 876387067ea5ddb43bcf924556bcd500, type: 2}
 --- !u!95 &1821837273291117210
 Animator:
   serializedVersion: 5

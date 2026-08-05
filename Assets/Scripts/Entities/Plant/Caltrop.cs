@@ -10,7 +10,7 @@ public class Caltrop : BasePlant
 
     protected override void Initialized()
     {
-        damage.baseValue = baseDamage;
+        attack.baseValue = baseDamage;
         base.Initialized();
     }
 
@@ -41,7 +41,7 @@ public class Caltrop : BasePlant
         foreach (var hit in hits)
         {
             if (hit.collider.TryGetComponent(out BaseCharacter character))
-                character.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
+                character.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
 
             if (!Elite)
                 continue;
@@ -59,7 +59,6 @@ public class Caltrop : BasePlant
 
     protected override void ProperityUpgrade()
     {
-        damage.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
-        damageMultiplier *= 1.5f;
+        attack.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
     }
 }

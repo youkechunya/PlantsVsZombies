@@ -28,7 +28,7 @@ public class ExplosionProjectile : Cabbage
         }
         else
             damage = explosionDamage;
-        boomConfig.InitializedBoom(explosionRange, shooter, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: false, radiance: radiance);
+        boomConfig.InitializedBoom(explosionRange, shooter, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, damageType: DamageType.Physics, radiance: radiance);
         if (explosionSound != null)
             AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
     }

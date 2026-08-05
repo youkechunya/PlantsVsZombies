@@ -113,15 +113,16 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 1
-  radiance: 0
+  turnSpeed: 360
+  fragileBuff: {fileID: 11400000, guid: f4dbb0dc5a4219b4e808c5e4cd6bdeca, type: 2}
 --- !u!1 &2198166992970757819
 GameObject:
   m_ObjectHideFlags: 0

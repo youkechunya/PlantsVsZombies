@@ -464,7 +464,7 @@ public class LevelManager : MonoBehaviour
                 return;
             if (character.IsDead)
                 return;
-            if (character.Bewitched)
+            if (character.bewitched)
                 return;
             gameover = true;
             gameOverBoard.SetActive(true);

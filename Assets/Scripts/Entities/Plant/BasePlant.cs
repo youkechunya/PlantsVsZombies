@@ -78,7 +78,7 @@ public abstract class BasePlant : BaseCharacter
 
     protected virtual void ChangeStateEvent() { }
 
-    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         if (IsDead)
             return;
@@ -95,17 +95,17 @@ public abstract class BasePlant : BaseCharacter
             return;
         }
 
-        if (this is not Pumpkin && !penetrate)
+        if (this is not Pumpkin && damageType != DamageType.Penetrate)
         {
             BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
             if (pumpkin != null && pumpkin.Elite)
             {
-                pumpkin.TakeDamage(null, damage, transform.position);
+                pumpkin.TakeDamage(null, damage, transform.position, damageType);
                 return;
             }
         }
 
-        base.TakeDamage(attacker, damage, hitPoint, ignoreArmor);
+        base.TakeDamage(attacker, damage, hitPoint, damageType);
 
         Health -= DamageCalculate(damage);
         OnHealthBarUpdate?.Invoke();
@@ -125,7 +125,7 @@ public abstract class BasePlant : BaseCharacter
         BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
         if (this is not Pumpkin && pumpkin != null && pumpkin.veterancySystem.Rank > 1)
         {
-            pumpkin.TakeDamage(null, 500, transform.position);
+            pumpkin.TakeDamage(null, 500, transform.position, DamageType.Physics);
             return;
         }
 
@@ -193,7 +193,6 @@ public abstract class BasePlant : BaseCharacter
         StopAllCoroutines();
 
         GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     public override void UpdateSortingLayer()

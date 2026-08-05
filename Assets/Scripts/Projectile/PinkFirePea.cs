@@ -1,11 +1,10 @@
 using System.Collections.Generic;
-using UnityEngine;
 
 public class PinkFirePea : FirePea
 {
     private int attackCount = 0;
 
-    private HashSet<BaseCharacter> attackList = new();
+    private readonly HashSet<BaseCharacter> attackList = new();
 
     protected override  void OnEnable()
     {
@@ -21,7 +20,7 @@ public class PinkFirePea : FirePea
 
         attackList.Add(beHitObject);
         HitSpecialEffect();
-        beHitObject.TakeDamage(shooter, damage, transform.position);
+        beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Penetrate);
         attackCount++;
         if (attackCount < 5)
             return;

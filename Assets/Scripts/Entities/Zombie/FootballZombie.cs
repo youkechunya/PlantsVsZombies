@@ -25,14 +25,14 @@ public class FootballZombie : BaseZombie
         if (Elite && firstAttack == 0)
         {
             firstAttack++;
-            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, 999999999, transform.position);
+            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, 999999999, transform.position, DamageType.Physics);
         }
         else
         {
-            int actualDamage = (int)damage.GetValue();
+            int actualDamage = (int)attack.GetValue();
             if (spawner.ExistEpicZombie(blackFootball))
-                actualDamage = (int)damage.GetValue() * 2;
-            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, actualDamage, transform.position);
+                actualDamage = (int)attack.GetValue() * 2;
+            targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, actualDamage, transform.position, DamageType.Physics);
         }
 
         // 攻击后立即检查植物是否被摧毁

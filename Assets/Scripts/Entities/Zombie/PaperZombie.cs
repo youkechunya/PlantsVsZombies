@@ -34,7 +34,7 @@ public class PaperZombie : BaseZombie
     {
         animator.SetBool("Angry", true);
         masterSpeed.AddModifier(new AttributeModifier(3, ModifierType.Mutiple, null));
-        UpdateBuffStatus();
+        UpdateSpeed();
 
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"newspaper_rarrgh{randomSound}");
@@ -45,8 +45,7 @@ public class PaperZombie : BaseZombie
         BasePlant[] plants = FindObjectsOfType<BasePlant>();
         foreach (var plant in plants)
         {
-            plant.fearDuration = 12.0f;
-            plant.Fear = true;
+            plant.buffManager.AddBuff(BuffType.LongFear, this);
         }
     }
 

@@ -155,7 +155,7 @@ public class Umbrellaleaf : BasePlant
                     throwPosition = transform.position;
                     targetObj = null;
                 }
-                newProjectile.InitializedProjectile(row, gameObject, throwable: projectile.throwable, radiance: Radiance, penetrate: projectile.penetrate,
+                newProjectile.InitializedProjectile(row, gameObject, throwable: projectile.throwable, damageType: projectile.damageType,
                     startPosition: transform.position, targetPosition: throwPosition, targetObj: targetObj);
             }
         }

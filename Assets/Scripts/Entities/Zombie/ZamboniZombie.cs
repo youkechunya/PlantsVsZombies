@@ -172,30 +172,27 @@ public class ZamboniZombie : BaseZombie
                 if (plant is Caltrop)
                 {
                     caltrop = true;
-                    plant.TakeDamage(null, (int)plant.maxHealth.GetValue(), transform.position);
-                    TakeDamage(null, (int)maxHealth.GetValue(), transform.position);
+                    plant.TakeDamage(null, (int)plant.maxHealth.GetValue(), transform.position, DamageType.Physics);
+                    TakeDamage(null, (int)maxHealth.GetValue(), transform.position, DamageType.Physics);
                     return;
                 }
                 else
                 {
-                    plant.TakeDamage(gameObject, (int)plant.maxHealth.GetValue(), transform.position);
+                    plant.TakeDamage(gameObject, (int)plant.maxHealth.GetValue(), transform.position, DamageType.Physics);
                 }
             }
         }
     }
 
-    protected override void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    protected override void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         if (IsDead) return;
 
         if (getArmor)
             damage = (int)(damage / 1.5f);
         damage = (int)(damage / defence);
-        if (Fragile)
+        if (fragile)
             damage *= 2;
-
-        OnDebuffGetter?.Invoke(true);
-        OnDebuffGetter = null;
 
         int randomSound = Random.Range(0, hitSounds.Length);
         AudioManager.Instance.sfxPool.PlaySFX(hitSounds[randomSound].name);

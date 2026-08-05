@@ -20,6 +20,8 @@ public class Plantern : BasePlant
 
     protected override void Update()
     {
+        if (Pause)
+            return;
         base.Update();
         EliteEffect();
         ExpGetter();
@@ -72,8 +74,7 @@ public class Plantern : BasePlant
         {
             if (enemy.TryGetComponent(out BaseCharacter character))
             {
-                character.fearDuration = 4.0f;
-                character.Fear = true;
+                character.buffManager.AddBuff(BuffType.ShortFear, this);
             }
         }
     }

@@ -74,7 +74,7 @@ public class SplitPea : PeaShooter
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(row, gameObject, radiance: Radiance);
+            projectile.InitializedProjectile(row, gameObject);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);
@@ -101,7 +101,7 @@ public class SplitPea : PeaShooter
         BaseProjectile splitProjectile = splitPea.GetComponentInChildren<BaseProjectile>(true);
         if (splitProjectile != null)
         {
-            splitProjectile.InitializedProjectile(row, gameObject, radiance: Radiance);
+            splitProjectile.InitializedProjectile(row, gameObject);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);

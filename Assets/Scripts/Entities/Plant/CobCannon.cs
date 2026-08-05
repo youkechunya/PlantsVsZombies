@@ -78,7 +78,7 @@ public class CobCannon : BasePlant
     protected void Shoot()
     {
         GameObject cob = ObjectPool.Instance.GetFromPool(cobPrefab.name);
-        cob.GetComponent<Cob>().Initialized(shootPoint.transform.position, targetPosition, enemyLayer, gameObject, radiance, explosionRange);
+        cob.GetComponent<Cob>().Initialized(shootPoint.transform.position, targetPosition, enemyLayer, gameObject, false, explosionRange);
         AudioManager.Instance.sfxPool.PlaySFX("coblaunch");
         ChangeState(PlantState.Idle);
         currentTime = loadingDuration;

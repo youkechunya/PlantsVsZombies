@@ -110,12 +110,13 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
+  changeRowPosition: 0
   unchangeable: 0
   turnSpeed: 360
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
@@ -123,6 +124,7 @@ MonoBehaviour:
   explosionRange: 99
   explosionDamage: 0
   attenuation: 1
+  frozenBuff: {fileID: 11400000, guid: 07ee60c52a630634d9800bd0087e9de1, type: 2}
 --- !u!1 &4905921154117656145
 GameObject:
   m_ObjectHideFlags: 0

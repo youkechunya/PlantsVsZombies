@@ -125,7 +125,7 @@ public class Chomper : BasePlant
         AudioManager.Instance.sfxPool.PlaySFX("bigchomp");
         if (target.giant)
         {
-            target.TakeDamage(gameObject, 20, transform.position, false, false);
+            target.TakeDamage(gameObject, 20, transform.position, DamageType.Physics);
             animator.SetBool("Chomping", false);
             ChangeState(PlantState.Idle);
         }
@@ -172,7 +172,7 @@ public class Chomper : BasePlant
     {
         Gizmos.color = Color.red;
         Vector3 boxCenter = transform.position + transform.right * (detectedRange / 2f);
-        Vector3 boxSize = new Vector3(detectedRange, 2f, 0);
+        Vector3 boxSize = new(detectedRange, 2f, 0);
         Gizmos.DrawWireCube(boxCenter, boxSize);
     }
 }

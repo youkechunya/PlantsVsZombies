@@ -22,9 +22,9 @@ public class CactusProjectile : BaseProjectile
         attackList.Add(beHitObject);
         HitSpecialEffect();
         if (spike && beHitObject is ZamboniZombie)
-            beHitObject.TakeDamage(shooter, beHitObject.Health, transform.position);
+            beHitObject.TakeDamage(shooter, beHitObject.Health, transform.position, DamageType.Physics);
         else
-            beHitObject.TakeDamage(shooter, damage, transform.position);
+            beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
         attackCount++;
         if (attackCount < attackableCount)
             return;

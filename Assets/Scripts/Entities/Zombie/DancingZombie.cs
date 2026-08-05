@@ -101,7 +101,7 @@ public class DancingZombie : BaseZombie
 
     protected override void UpdateAttacking()
     {
-        if (Bewitched)
+        if (bewitched)
         {
             if (transform.eulerAngles.y % 360 == 0)
                 RotationMyself();
@@ -236,13 +236,14 @@ public class DancingZombie : BaseZombie
             BackupDancer backupConfig = backup.GetComponent<BackupDancer>();
             backupConfig.DancerIndex = dancer;
             backupConfig.OriginRank = veterancySystem.Rank;
-            backupConfig.Bewitched = Bewitched;
+            if (bewitched)
+                backupConfig.buffManager.AddBuff(BuffType.Bewitched, this);
             backupConfig.DancingZombie = this;
             backupConfig.row = backupRow;
             backupConfig.masterSpeed = masterSpeed;
             backupConfig.UpdateSortingLayer();
             existDancerList.Add(backupConfig);
-            if (!Bewitched)
+            if (!bewitched)
                 spawner.OnSpawnNewZombie(backup);
         }
         deadDancerList.Clear();
@@ -253,7 +254,7 @@ public class DancingZombie : BaseZombie
             foreach (var tombstone in tombstones)
             {
                 tombstone.spawner = spawner;
-                tombstone.OnSpawnZombie?.Invoke(Bewitched);
+                tombstone.OnSpawnZombie?.Invoke(bewitched);
             }
         }
 

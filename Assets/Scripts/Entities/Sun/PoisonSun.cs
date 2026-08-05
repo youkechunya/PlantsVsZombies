@@ -25,8 +25,7 @@ public class PoisonSun : SpecialSun
 
             if (zombie != null)
             {
-                zombie.OnDebuffGetter += zombie.TryPoisoning;
-                zombie.OnDebuffGetter?.Invoke(true);
+                zombie.buffManager.AddBuff(BuffType.Poison, Spawner.GetComponent<BaseCharacter>());
             }
         }
 
@@ -41,20 +40,11 @@ public class PoisonSun : SpecialSun
                 if (!affectedZombies.Contains(zombie) && LayerMask.LayerToName(zombie.gameObject.layer) == "Zombie")
                 {
                     affectedZombies.Add(zombie);
-                    zombie.OnDebuffGetter += zombie.TryPoisoning;
-                    zombie.OnDebuffGetter?.Invoke(true);
+                    zombie.buffManager.AddBuff(BuffType.Poison, Spawner.GetComponent<BaseCharacter>());
                 }
             }
 
             yield return null;
-        }
-
-        foreach (var zombie in affectedZombies)
-        {
-            if (zombie != null)
-            {
-                zombie.OnDebuffGetter -= zombie.TryPoisoning;
-            }
         }
 
         affectedZombies.Clear();

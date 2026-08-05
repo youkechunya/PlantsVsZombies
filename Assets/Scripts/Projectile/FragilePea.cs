@@ -1,8 +1,10 @@
+using UnityEngine;
+
 public class FragilePea : BaseProjectile
 {
     protected override void HitEvent(BaseCharacter beHitObject)
     {
         base.HitEvent(beHitObject);
-        beHitObject.Fragile = true;
+        beHitObject.buffManager.AddBuff(BuffType.Fragile, Shooter.GetComponent<BaseCharacter>());
     }
 }

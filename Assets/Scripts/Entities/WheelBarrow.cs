@@ -115,14 +115,13 @@ public class WheelBarrow : Prop
         {
             for (int dy = -1; dy <= 1; dy++)
             {
-                Vector3Int testCell = new Vector3Int(baseCell.x + dx, baseCell.y + dy, 0);
+                Vector3Int testCell = new(baseCell.x + dx, baseCell.y + dy, 0);
 
                 // 获取格子中心的世界坐标
                 Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
 
                 // 计算鼠标到格子中心的距离（只考虑 X 和 Y）
-                float distance = Vector2.Distance(new Vector2(worldPos.x, worldPos.y),
-                                                   new Vector2(cellCenter.x, cellCenter.y));
+                float distance = Vector2.Distance(worldPos, cellCenter);
 
                 if (distance < minDistance)
                 {
@@ -431,6 +430,9 @@ public class WheelBarrow : Prop
         {
             sortingGroup.sortingLayerName = "Character";
         }
+
+        // 恢复速度
+        currentPlant.UpdateSpeed();
 
         // 设置最终位置
         SetPlantFinalPosition();

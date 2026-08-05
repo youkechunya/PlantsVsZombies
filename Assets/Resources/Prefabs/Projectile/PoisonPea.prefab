@@ -299,15 +299,16 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 1
-  radiance: 0
+  turnSpeed: 360
+  poisonBuff: {fileID: 11400000, guid: 0624387909a28fa47a1c8e01bc261fe4, type: 2}
 --- !u!1 &5960621276389477749
 GameObject:
   m_ObjectHideFlags: 0

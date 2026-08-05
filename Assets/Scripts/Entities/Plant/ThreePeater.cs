@@ -127,7 +127,7 @@ public class ThreePeater : PeaShooter
                     }
                     break;
             }
-            projectile.InitializedProjectile(projectileRow, gameObject, radiance: Radiance,
+            projectile.InitializedProjectile(projectileRow, gameObject,
                 needChangeRow: needChangeRow, changeRowY: projectileChangeRowY, changeRowPosition: projectileChangeRowY);
         }
         // ≤•∑≈…˘“Ù

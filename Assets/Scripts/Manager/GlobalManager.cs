@@ -32,6 +32,7 @@ public class GlobalManager : MonoBehaviour
         InTheGame = false;
         for (int i = 0; i < 5; i++) unlockPlant[i] = true;
         encounteredZombie[0] = true;
+        BuffLibrary.Initialize(buffList);
     }
 
     /// <summary>
@@ -81,6 +82,8 @@ public class GlobalManager : MonoBehaviour
     public bool fullScreen;
 
     public UIManager uiManager;
+
+    [SerializeField] private List<BuffData> buffList;
 
     private void OnEnable()
     {

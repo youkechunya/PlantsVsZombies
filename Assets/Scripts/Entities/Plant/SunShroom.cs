@@ -38,8 +38,6 @@ public class SunShroom : SunFlower
     {
         eachSunCost = 15;
         transform.localScale = new Vector3(0.36f, 0.36f, 0.36f);
-        OnFearEvent += OnFear;
-        OnFearReliefEvent += OnFearRelief;
         base.Initialized();
     }
 
@@ -49,13 +47,6 @@ public class SunShroom : SunFlower
             return;
 
         base.Update();
-    }
-
-    protected override void OnDisable()
-    {
-        base.OnDisable();
-        OnFearEvent -= OnFear;
-        OnFearReliefEvent -= OnFearRelief;
     }
 
     protected override void ProduceSun()
@@ -125,20 +116,4 @@ public class SunShroom : SunFlower
             produceCount = 2;
         }
     }
-
-    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
-    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
-
-    protected virtual void OnFear()
-    {
-        damage.AddModifier(fearModifier);
-        damageMultiplier -= 0.25f;
-    }
-
-    protected virtual void OnFearRelief()
-    {
-        damage.RemoveModifier(fearModifier);
-        damageMultiplier += 0.25f;
-    }
-
 }

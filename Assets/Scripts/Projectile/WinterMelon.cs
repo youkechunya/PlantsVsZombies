@@ -10,8 +10,7 @@ public class WinterMelon : ExplosionProjectile
         {
             if (coll.TryGetComponent<BaseCharacter>(out var character))
             {
-                character.OnDebuffGetter += character.TrySlowed;
-                character.OnDebuffGetter?.Invoke(true);
+                character.buffManager.AddBuff(BuffType.Cold, Shooter.GetComponent<BaseCharacter>());
             }
         }
     }

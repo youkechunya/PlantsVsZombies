@@ -46,7 +46,7 @@ public class Cattail : PeaShooter
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(10, gameObject, radiance: Radiance, track: true);
+            projectile.InitializedProjectile(10, gameObject, track: true);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);

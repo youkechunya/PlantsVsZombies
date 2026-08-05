@@ -7,7 +7,7 @@ public class SpikeRock : Caltrop
     [SerializeField] private Transform shootPoint;
     [SerializeField] private GameObject[] projectile;
 
-    private float bulletDuration = 1.5f;
+    private readonly float bulletDuration = 1.5f;
     private float currentTime = 1.5f;
 
     protected override void Initialized()
@@ -22,7 +22,7 @@ public class SpikeRock : Caltrop
         foreach (var hit in hits)
         {
             if (hit.collider.TryGetComponent(out BaseCharacter character))
-                character.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
+                character.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
         }
         if (veterancySystem.Rank >= 2)
         {
@@ -55,8 +55,7 @@ public class SpikeRock : Caltrop
     {
         GameObject pea = ObjectPool.Instance.GetFromPool(name);
         pea.transform.DOKill();
-        pea.transform.rotation = Quaternion.Euler(rotation);
-        pea.transform.position = transform.position;
+        pea.transform.SetPositionAndRotation(transform.position, Quaternion.Euler(rotation));
         pea.transform.DOMove(spawnPoint, 0.5f);
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
@@ -68,7 +67,7 @@ public class SpikeRock : Caltrop
                 Vector2 direction = targetObj.transform.position - transform.position;
                 targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             }
-            projectile.InitializedProjectile(10, gameObject, radiance: Radiance, needRotate: true, rotation: targetAngle, spike: true);
+            projectile.InitializedProjectile(10, gameObject, needRotate: true, rotation: targetAngle, spike: true);
         }
     }
 

@@ -31,8 +31,6 @@ public class DiggerZombie : BaseZombie
         rotate = true;
         Spawnable = false;
         spawnIndex = 0;
-        slowable = false;
-        frozenable = false;
         projectileAttackable = false;
         hasPickaxe = true;
         int lostPickaxeLayer = animator.GetLayerIndex("LostPickaxe");
@@ -83,8 +81,6 @@ public class DiggerZombie : BaseZombie
 
             digging = false;
             animator.SetTrigger("Unearthed");
-            slowable = true;
-            frozenable = true;
             projectileAttackable = true;
             if (Spawnable)
             {

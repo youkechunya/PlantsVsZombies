@@ -44,7 +44,6 @@ public class Tanglekelp : BasePlant
         {
             isSpawn = true;
             character.Pause = true;
-            character.UpdateBuffStatus();
             character.isGrab = true;
             GameObject kelp = ObjectPool.Instance.GetFromPool(tanglekelpGrab.name);
             Vector3 offset = new(-0.6f, 0.3f);
@@ -103,7 +102,7 @@ public class Tanglekelp : BasePlant
         zombieConfig.UpdateSortingLayer();
         zombieConfig.row = row;
         zombieConfig.OriginRank = 3;
-        zombieConfig.Bewitched = true;
+        zombieConfig.buffManager.AddBuff(BuffType.Bewitched, this);
         Vector3 offset = new(0, 0);
         switch (zombieConfig.zombieType)
         {

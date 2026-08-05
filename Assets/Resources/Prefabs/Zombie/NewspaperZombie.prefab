@@ -12628,6 +12628,7 @@ GameObject:
   - component: {fileID: 3123217608363326609}
   - component: {fileID: 40178624349179070}
   - component: {fileID: 7136233476226457421}
+  - component: {fileID: 2532781432169818018}
   m_Layer: 8
   m_Name: NewspaperZombie
   m_TagString: Zombie
@@ -12717,6 +12718,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterConfig: {fileID: 11400000, guid: 513539c48ec6f604db60d5301dc6bf81, type: 2}
   originSize: 0.81
+  fragile: 0
+  radiance: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -12726,30 +12729,19 @@ MonoBehaviour:
   ignoreNextDamage: 0
   mainPoint: {fileID: 0}
   defence: 1
-  damageMultiplier: 1
   brightness: 1
   spriteList: []
   controllable: 1
-  slowable: 1
-  slowed: 0
-  frozenable: 1
+  slowable: 0
+  frozenable: 0
+  buffManager: {fileID: 0}
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
-  frozen: 0
-  poisonable: 1
-  poisoningRemain: 0
-  radiation: 0
-  poisoning: 0
   bewitched: 0
-  fearDuration: 12
-  fear: 0
-  fragile: 0
-  radiance: 0
   butter: {fileID: 7346158033028630710}
   butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
-  currentColor: {r: 0, g: 0, b: 0, a: 0}
   unitValue: 0
   upgradeCount: 0
   elite: 0
@@ -12938,6 +12930,19 @@ SortingGroup:
   m_SortingLayer: 1
   m_SortingOrder: 1
   m_SortAtRoot: 0
+--- !u!114 &2532781432169818018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8084010533795683017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4269d63e2f1d0f645867b55bf19d1fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
 --- !u!1 &8292167900362210826
 GameObject:
   m_ObjectHideFlags: 0

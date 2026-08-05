@@ -31,8 +31,8 @@ public class Pult : BasePlant
     protected override void Initialized()
     {
         Initial();
-        OnFearEvent += OnFear;
-        OnFearReliefEvent += OnFearRelief;
+        //OnFearEvent += OnFear;
+        //OnFearReliefEvent += OnFearRelief;
         base.Initialized();
     }
 
@@ -46,8 +46,8 @@ public class Pult : BasePlant
     protected override void OnDisable()
     {
         base.OnDisable();
-        OnFearEvent -= OnFear;
-        OnFearReliefEvent -= OnFearRelief;
+        //OnFearEvent -= OnFear;
+        //OnFearReliefEvent -= OnFearRelief;
     }
 
     protected virtual void Initial()
@@ -73,7 +73,7 @@ public class Pult : BasePlant
             }
             else
                 throwPosition = shootPoint.position;
-            projectile.InitializedProjectile(row, gameObject, throwable: true, radiance: Radiance, penetrate: true, startPosition: shootPoint.position, targetPosition: throwPosition);
+            projectile.InitializedProjectile(row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);
@@ -176,20 +176,4 @@ public class Pult : BasePlant
     {
         shootSpeed *= 1.2f;
     }
-
-    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
-    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
-
-    protected virtual void OnFear()
-    {
-        damage.AddModifier(fearModifier);
-        damageMultiplier -= 0.25f;
-    }
-
-    protected virtual void OnFearRelief()
-    {
-        damage.RemoveModifier(fearModifier);
-        damageMultiplier += 0.25f;
-    }
-
 }

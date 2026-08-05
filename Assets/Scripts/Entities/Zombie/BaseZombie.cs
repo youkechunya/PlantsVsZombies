@@ -144,7 +144,7 @@ public abstract class BaseZombie : BaseCharacter
 
     protected override void Initialized()
     {
-        damage.baseValue = 50;
+        attack.baseValue = 50;
 
         armor = GetComponent<Armor>();
         // 重置标记
@@ -179,9 +179,6 @@ public abstract class BaseZombie : BaseCharacter
 
         currentDetectRange = baseDetectRange;
         detectedBoxSize = new Vector3(currentDetectRange, 2f);
-
-        OnFearEvent += OnFear;
-        OnFearReliefEvent += OnFearRelief;
 
         UpdateColor(new Color(1, 1, 1, 1));
 
@@ -271,8 +268,6 @@ public abstract class BaseZombie : BaseCharacter
 
     protected override void OnDisable()
     {
-        OnFearEvent -= OnFear;
-        OnFearReliefEvent -= OnFearRelief;
         base.OnDisable();
     }
 
@@ -386,7 +381,7 @@ public abstract class BaseZombie : BaseCharacter
         return new RaycastHit2D();
     }
 
-    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         if (waitingStart)
             return;
@@ -407,8 +402,8 @@ public abstract class BaseZombie : BaseCharacter
         }
 
         // 基类的为视觉效果
-        base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
-        TakeDamageEvent(attacker, damage, hitPoint, ignoreArmor, penetrate);
+        base.TakeDamage(attacker, damage, hitPoint, damageType);
+        TakeDamageEvent(attacker, damage, hitPoint, damageType);
     }
 
     /// <summary>
@@ -419,24 +414,18 @@ public abstract class BaseZombie : BaseCharacter
     /// <param name="hitPoint"></param>
     /// <param name="ignoreArmor"></param>
     /// <param name="penetrate"></param>
-    protected virtual void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    protected virtual void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         damage = DamageCalculate(damage);
         // 如果有防具且伤害无法无视防具
-        if (armor != null && !ignoreArmor)
+        if (armor != null && damageType != DamageType.True)
         {
-            bool block = armor.TakeDamage(attacker, damage, hitPoint, penetrate);
-            // 优先对防具计算伤害
-            OnDebuffGetter?.Invoke(!block);
-            OnDebuffGetter = null;
+            armor.TakeDamage(attacker, damage, hitPoint, damageType);
         }
         else
         {
             if (IsDead)
                 return;
-
-            OnDebuffGetter?.Invoke(true);
-            OnDebuffGetter = null;
 
             // 对波长的影响
             if (spawner != null)
@@ -601,9 +590,6 @@ public abstract class BaseZombie : BaseCharacter
 
     private IEnumerator DeadAlphaIEnumerator()
     {
-        OnDebuffGetter = null;
-        Bewitched = false;
-        UpdateBuffStatus();
         gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
         tag = Util.ZOMBIE_TAG;
         enemyLayer = Util.PLANT_LAYER;
@@ -629,8 +615,7 @@ public abstract class BaseZombie : BaseCharacter
 
     protected override void ProperityUpgrade()
     {
-        damage.AddModifier(new AttributeModifier(0.1f, ModifierType.Percent, null));
-        damageMultiplier += 0.1f;
+        attack.AddModifier(new AttributeModifier(0.1f, ModifierType.Percent, null));
     }
 
     public override void InstantDead()
@@ -663,14 +648,14 @@ public abstract class BaseZombie : BaseCharacter
                 BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), plant.cellPosition);
                 if (pumpkin != null)
                 {
-                    pumpkin.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, false);
+                    pumpkin.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Physics);
                     return;
                 }
             }
         }
 
         // 造成伤害
-        targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, false);
+        targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Physics);
 
         // 攻击后立即检查植物是否被摧毁
         if (!targetEnemy.activeInHierarchy)
@@ -678,21 +663,6 @@ public abstract class BaseZombie : BaseCharacter
             targetEnemy = null;
             ChangeState(ZombieState.Walking);
         }
-    }
-
-    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
-    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
-
-    protected virtual void OnFear()
-    {
-        damage.AddModifier(fearModifier);
-        damageMultiplier -= 0.25f;
-    }
-
-    protected virtual void OnFearRelief()
-    {
-        damage.RemoveModifier(fearModifier);
-        damageMultiplier += 0.25f;
     }
 
     public override void UpdateSortingLayer()
@@ -753,5 +723,13 @@ public abstract class BaseZombie : BaseCharacter
         transform.DOMoveY(launchHeight, launchDuration)
             .SetEase(Ease.OutQuad)
             .OnComplete(() => InstantDead());
+    }
+
+    public bool IsArmorBlockBuff(Vector2 hitPoint)
+    {
+        if (armor == null)
+            return false;
+
+        return armor.IsBlockBuff(hitPoint);
     }
 }

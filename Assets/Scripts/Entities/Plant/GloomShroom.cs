@@ -53,13 +53,10 @@ public class GloomShroom : FumeShroom
 
             if (upgradeCount >= 1)
             {
-                zombie.OnDebuffGetter += zombie.TrySlowed;
-
-                zombie.OnDebuffGetter?.Invoke(true);
-                zombie.OnDebuffGetter = null;
+                zombie.buffManager.AddBuff(BuffType.Cold, this);
             }
-            zombie.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
-            if (Radiance)
+            zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
+            if (radiance)
                 Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
         }
 
@@ -106,14 +103,13 @@ public class GloomShroom : FumeShroom
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(radius, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, radiance: Radiance);
+        boomConfig.InitializedBoom(radius, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, radiance: false);
         AudioManager.Instance.sfxPool.PlaySFX(soundName);
     }
 
     protected override void ProperityUpgrade()
     {
         base.ProperityUpgrade();
-        damage.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
-        damageMultiplier += 0.25f;
+        attack.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
     }
 }

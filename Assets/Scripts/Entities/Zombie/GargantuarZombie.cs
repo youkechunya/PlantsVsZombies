@@ -42,7 +42,7 @@ public class GargantuarZombie : BaseZombie
         throwedImp = false;
         int nauseousLayer = animator.GetLayerIndex("Imp");
         animator.SetLayerWeight(nauseousLayer, 1);
-        int randomTelephonepole = Random.Range(0,telephonepoleSprite.Length);
+        int randomTelephonepole = Random.Range(0, telephonepoleSprite.Length);
         telephonepole.sprite = telephonepoleSprite[randomTelephonepole];
     }
 
@@ -101,7 +101,7 @@ public class GargantuarZombie : BaseZombie
                 if (basePlant.IsInvincible)
                     break;
                 if (basePlant.ForceProtecting)
-                    break; 
+                    break;
 
                 if (basePlant is CharredPlant || basePlant is IceShroom)
                 {
@@ -109,7 +109,7 @@ public class GargantuarZombie : BaseZombie
                 }
                 else
                 {
-                    basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, false, false);
+                    basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, DamageType.Physics);
                 }
                 basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
             } while (basePlant != null);
@@ -120,7 +120,7 @@ public class GargantuarZombie : BaseZombie
                 GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosion.name);
                 boomParticle.transform.position = explosionPosition.position;
                 AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
-                InitializedExplosion(false, 250, explodeRange);
+                InitializedExplosion(DamageType.Physics, 250, explodeRange);
             }
         }
 
@@ -138,12 +138,12 @@ public class GargantuarZombie : BaseZombie
         return DetectedEnemy(currentDetectRange, enemyLayer, false);
     }
 
-    protected void InitializedExplosion(bool directExplosion, int damage, float range)
+    protected void InitializedExplosion(DamageType damageType, int damage, float range)
     {
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = explosionPosition.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: directExplosion, radiance: radiance, blockable: true);
+        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, damageType: damageType, false, blockable: true);
     }
 
     public virtual void SpawnImp()
@@ -156,7 +156,6 @@ public class GargantuarZombie : BaseZombie
         zombieConfig.row = row;
         zombieConfig.OriginRank = GetRank();
         zombieConfig.WaitingStart = false;
-        zombieConfig.Bewitched = Bewitched;
         if (upgradeCount >= 1)
             zombieConfig.gargantuar = this;
         zombie.transform.position = spawnPoint;
@@ -168,7 +167,6 @@ public class GargantuarZombie : BaseZombie
     public void Frenzied()
     {
         masterSpeed.AddModifier(new AttributeModifier(2, ModifierType.Mutiple, null));
-        UpdateBuffStatus();
     }
 
     protected override void OnHealthChanged()

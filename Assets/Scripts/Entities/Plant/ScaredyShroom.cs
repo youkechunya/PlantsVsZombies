@@ -37,7 +37,7 @@ public class ScaredyShroom : PeaShooter
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(row, gameObject, radiance: Radiance);
+            projectile.InitializedProjectile(row, gameObject);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);
@@ -74,13 +74,8 @@ public class ScaredyShroom : PeaShooter
         }
     }
 
-    protected override void OnFear()
+    protected override void FearEvent()
     {
-        animator.SetBool("Scared", true);
-    }
-
-    protected override void OnFearRelief()
-    {
-        animator.SetBool("Scared", false);
+        animator.SetBool("Scared", Fear);
     }
 }

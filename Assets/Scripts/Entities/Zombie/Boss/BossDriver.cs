@@ -81,8 +81,8 @@ public class BossDriver : BaseZombie
         if (WaitingStart || IsDead)
             return;
 
-        if (Frozen)
-            return;
+        //if (Frozen)
+        //    return;
 
         if (currentTime > 0)
         {

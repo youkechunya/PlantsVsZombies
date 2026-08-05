@@ -29,7 +29,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public Vector3 targetPosition;
     public GameObject targetObj;
 
-    public bool penetrate;
+    public DamageType damageType;
 
     [SerializeField] protected GameObject shooter;
     public GameObject Shooter
@@ -290,7 +290,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual void DamageCalculator()
     {
-        damage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().GetDamageMultiplier());
+        damage = (int)(baseDamage);
     }
 
     protected void Hit(BaseCharacter beHitObject)
@@ -323,7 +323,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual void HitEvent(BaseCharacter beHitObject)
     {
-        beHitObject.TakeDamage(shooter, damage, transform.position, penetrate: penetrate);
+        beHitObject.TakeDamage(shooter, damage, transform.position, damageType);
         HitSpecialEffect();
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
@@ -341,9 +341,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     protected virtual void HitSpecialEffect()
     {
         if (radiance)
-        {
             Util.SpawnSun(ObjectManager.Instance.sun, transform.position, 5);
-        }
+
         if (hitParticle != null)
         {
             GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
@@ -395,7 +394,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             HitSpecialEffect();
             if (targetObj != null)
             {
-                targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, penetrate: penetrate);
+                targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, damageType);
             }
             GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
             yield break;
@@ -422,21 +421,20 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         HitSpecialEffect();
         if (targetObj != null)
         {
-            targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, penetrate: penetrate);
+            targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, damageType);
         }
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 
     public void ReturnToPool()
     {
-        penetrate = false;
         transform.DOKill();
         OnReturnToPool?.Invoke(this);
         StopAllCoroutines();
     }
 
     public virtual void InitializedProjectile(int row, GameObject shooter,
-        bool throwable = false, bool radiance = false, bool antiAir = false, bool penetrate = false, bool needRotate = false, float rotation = 0, bool spike = false,
+        bool throwable = false, bool antiAir = false, DamageType damageType = DamageType.Physics, bool needRotate = false, float rotation = 0, bool spike = false,
         Vector3 startPosition = new(), GameObject targetObj = null, Vector3 targetPosition = new(), bool track = false,
         bool needChangeRow = false, float changeRowY = 0, float changeRowPosition = 0)
     {
@@ -444,10 +442,10 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         this.row = row;
         this.shooter = shooter;
         this.throwable = throwable;
-        this.radiance = radiance;
+        this.radiance = shooter.GetComponent<BaseCharacter>().radiance;
         this.antiAir = antiAir;
         this.needChangeRow = needChangeRow;
-        this.penetrate = penetrate;
+        this.damageType = damageType;
         this.needRotate = needRotate;
         this.spike = spike;
         this.startPosition = startPosition;
@@ -492,5 +490,14 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             }
         }
         initialized = true;
+    }
+
+    protected bool BeBlockBuff(BaseCharacter beHitObject)
+    {
+        if (beHitObject is BaseZombie zombie)
+        {
+            return zombie.IsArmorBlockBuff(transform.position);
+        }
+        return false;
     }
 }

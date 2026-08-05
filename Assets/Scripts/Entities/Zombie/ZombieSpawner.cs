@@ -181,37 +181,31 @@ public class ZombieSpawner : MonoBehaviour
         // 下一波倒计时
         nextWaveRemain -= Time.deltaTime;
 
-        //if (Input.GetKeyDown(KeyCode.M))
-        //{
-        //    int randomZombie = Random.Range(0, levelConfig.zombieList.Count);
-        //    int randomRow = Random.Range(0, totalRow); if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
-        //    {
-        //        // 如果当前生成的僵尸只在水池生成但生成的行不为 2 或 3（水池）
-        //        if (poolZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow != 2 && randomRow != 3))
-        //        {
-        //            do
-        //            {
-        //                randomRow = Random.Range(0, totalRow);
-        //            } while (randomRow != 2 && randomRow != 3);
-        //        }
-        //        // 如果当前生成的僵尸不可游泳但生成的行为 2 或 3（水池）
-        //        if (!swimmableZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow == 2 || randomRow == 3))
-        //        {
-        //            do
-        //            {
-        //                randomRow = Random.Range(0, totalRow);
-        //            } while (randomRow == 2 || randomRow == 3);
-        //        }
-        //    }
-        //    float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
-        //    SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeedModifier, randomRow);
-        //}
-
-        //if (Input.GetKeyDown(KeyCode.N))
-        //{
-        //    int randomZombie = Random.Range(0, levelConfig.zombieList.Count);
-        //    SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), 2, new Vector3(3.16f, 0));
-        //}
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            int randomZombie = Random.Range(0, levelConfig.zombieList.Count);
+            int randomRow = Random.Range(0, totalRow); if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
+            {
+                // 如果当前生成的僵尸只在水池生成但生成的行不为 2 或 3（水池）
+                if (poolZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow != 2 && randomRow != 3))
+                {
+                    do
+                    {
+                        randomRow = Random.Range(0, totalRow);
+                    } while (randomRow != 2 && randomRow != 3);
+                }
+                // 如果当前生成的僵尸不可游泳但生成的行为 2 或 3（水池）
+                if (!swimmableZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow == 2 || randomRow == 3))
+                {
+                    do
+                    {
+                        randomRow = Random.Range(0, totalRow);
+                    } while (randomRow == 2 || randomRow == 3);
+                }
+            }
+            float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
+            SpawnZombie(LevelConfig.zombieList[randomZombie].type.ToString(), randomSpeedModifier, randomRow);
+        }
     }
 
     protected Coroutine delayCoroutine, spawnZombieCoroutine;

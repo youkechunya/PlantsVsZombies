@@ -6,13 +6,11 @@ public class Radiation : MonoBehaviour
     public float existTime = 10f;
     public float currentTime = 10f;
 
-    private readonly HashSet<BaseCharacter> affectedCharacters = new();
     private readonly float checkRadius = 1.4f;
 
     private void OnEnable()
     {
         currentTime = existTime;
-        affectedCharacters.Clear();
     }
 
     private void Update()
@@ -36,25 +34,8 @@ public class Radiation : MonoBehaviour
         {
             if (hitColliders[i].TryGetComponent(out BaseCharacter character))
             {
-                if (!affectedCharacters.Contains(character))
-                {
-                    AddCharacterEffect(character);
-                }
+                character.buffManager.AddBuff(BuffType.Radiation, null);
             }
         }
-    }
-
-    private void AddCharacterEffect(BaseCharacter character)
-    {
-        affectedCharacters.Add(character);
-        character.radiation = true;
-        character.OnDebuffGetter += character.TryPoisoning;
-        character.OnDebuffGetter?.Invoke(true);
-        character.OnRadiationRemove += RemoveAffected;
-    }
-
-    private void RemoveAffected(BaseCharacter character)
-    {
-        affectedCharacters.Remove(character);
     }
 }

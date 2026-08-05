@@ -17,7 +17,7 @@ public class GatlingPea : PeaShooter
                 BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
                 if (projectile != null)
                 {
-                    projectile.InitializedProjectile(10, gameObject, radiance: Radiance, antiAir: false, needChangeRow: false);
+                    projectile.InitializedProjectile(10, gameObject, antiAir: false, needChangeRow: false);
                 }
                 angle -= 22.5f;
             }
@@ -50,7 +50,7 @@ public class GatlingPea : PeaShooter
             BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
             if (projectile != null)
             {
-                projectile.InitializedProjectile(row,gameObject,radiance:Radiance);
+                projectile.InitializedProjectile(row, gameObject);
             }
             // ≤•∑≈…˘“Ù
             int randomSound = Random.Range(0, shootSound.Length);
@@ -73,7 +73,7 @@ public class GatlingPea : PeaShooter
     {
         if (Elite)
         {
-            currentProjectile = projectile[projectile.Length - 1];
+            currentProjectile = projectile[^1];
             return;
         }
         if (upgradeCount == 0)

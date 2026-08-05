@@ -48,7 +48,7 @@ public class CharredPlant : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, radiance: Radiance);
+        boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, radiance: false);
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
         if (baseGroundPlant != null)

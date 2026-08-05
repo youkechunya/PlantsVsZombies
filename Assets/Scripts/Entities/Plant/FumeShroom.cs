@@ -21,7 +21,7 @@ public class FumeShroom : PeaShooter
 
     protected override void AttackableInitialized()
     {
-        damage.baseValue = 20;
+        attack.baseValue = 20;
         ParticleColorChanger(normalColor);
         ParticleManage(false);
     }
@@ -96,21 +96,19 @@ public class FumeShroom : PeaShooter
             if (Elite)
             {
                 if (frozen)
-                    zombie.OnDebuffGetter += zombie.TryFrozen;
+                    zombie.buffManager.AddBuff(BuffType.Frozen, this);
                 else
-                    zombie.OnDebuffGetter += zombie.TrySlowed;
+                    zombie.buffManager.AddBuff(BuffType.Cold, this);
 
-                zombie.OnDebuffGetter?.Invoke(true);
-                zombie.OnDebuffGetter = null;
+                zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
+                if (radiance)
+                    Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
             }
-            zombie.TakeDamage(gameObject, (int)damage.GetValue(), transform.position, false, true);
-            if (Radiance)
-                Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
-        }
 
-        // ≤•∑≈…˘“Ù
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+            // ≤•∑≈…˘“Ù
+            int randomSound = Random.Range(0, shootSound.Length);
+            AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        }
     }
 
     public void AttackCompleted()

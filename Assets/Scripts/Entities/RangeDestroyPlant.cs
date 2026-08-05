@@ -29,7 +29,7 @@ public class RangeDestroyPlant : MonoBehaviour
                 }
                 else
                 {
-                    basePlant.TakeDamage(null, basePlant.Health, transform.position, false, false);
+                    basePlant.TakeDamage(null, basePlant.Health, transform.position, DamageType.Physics);
                 }
                 basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
             } while (basePlant != null);

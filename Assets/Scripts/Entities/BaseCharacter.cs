@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
+using static UnityEngine.Rendering.DebugUI;
 
 public class BaseCharacter : MonoBehaviour
 {
@@ -15,11 +16,30 @@ public class BaseCharacter : MonoBehaviour
 
     public float originSize = 1f;
 
+    public Attribute attack = new(20);
+    public Attribute masterSpeed = new(1f);
+    public Attribute maxHealth = new(300);
+    public Attribute damageMultiplier = new(1f);
+
+    public bool fragile;
+    public bool radiance;
+    public bool bewitched;
+    private bool fear;
+    public bool Fear
+    {
+        get {  return fear; }
+        set
+        {
+            fear = value;
+            FearEvent();
+        }
+    }
+    protected virtual void FearEvent() { }
+    
     /// <summary>
     /// 动画机
     /// </summary>
     protected Animator animator;
-    public Attribute masterSpeed = new(1f);
     /// <summary>
     /// 当前动画速度
     /// </summary>
@@ -36,8 +56,6 @@ public class BaseCharacter : MonoBehaviour
     #region 生命
     public Action OnHealthBarUpdate;
     protected GameObject healthBar;
-
-    public Attribute maxHealth = new(300);
 
     /// <summary>
     /// 剩余血量
@@ -65,14 +83,7 @@ public class BaseCharacter : MonoBehaviour
         set
         {
             isDead = value;
-
-            Frozen = false;
-            Slowed = false;
             controllable = false;
-
-            CancelFrozen();
-
-            UpdateBuffStatus();
         }
     }
 
@@ -111,18 +122,6 @@ public class BaseCharacter : MonoBehaviour
     [SerializeField] protected float defence = 1;
     protected float defenceBeforeChange;
 
-    protected Attribute damage = new(0);
-    public int GetDamage()
-    {
-        return (int)damage.GetValue();
-    }
-
-    [SerializeField] protected float damageMultiplier = 1;
-    public float GetDamageMultiplier()
-    {
-        return damageMultiplier;
-    }
-
     #region 渲染器
     /// <summary>
     /// 亮度
@@ -151,528 +150,17 @@ public class BaseCharacter : MonoBehaviour
     /// 是否可被控制
     /// </summary>
     public bool controllable = true;
-    /// <summary>
-    /// 获取debuff（传入参数：是否无视二类防具作用）
-    /// </summary>
-    public Action<bool> OnDebuffGetter;
-    public Action<BaseCharacter> OnRadiationRemove;
 
-    #region 减速相关
-    [SerializeField] protected bool slowable = true;
-    /// <summary>
-    /// 减速协程
-    /// </summary>
-    private Coroutine slowedCoroutine;
-    [SerializeField] private bool slowed;
-    public bool Slowed
-    {
-        get { return slowed; }
-        set
-        {
-            slowed = value;
+    public BuffManager buffManager;
 
-            if (!slowed)
-            {
-                if (slowedCoroutine != null)
-                {
-                    StopCoroutine(slowedCoroutine);
-                }
-                UpdateBuffStatus();
-            }
-        }
-    }
+    public bool slowable;
+    public bool frozenable;
 
-    public void TrySlowed(bool ignoreArmor = false)
-    {
-        if (!controllable)
-            return;
-
-        if (!slowable)
-            return;
-
-        if (!ignoreArmor)
-            return;
-
-        Slowed = true;
-        HeatStrokeLayers = 0;
-        SlowedEvent(10f);
-    }
-
-    public void SlowedEvent(float decelerationDuration)
-    {
-        if (slowedCoroutine != null)
-            StopCoroutine(slowedCoroutine);
-        if (!gameObject.activeInHierarchy)
-            return;
-        if (!(currentColor == slowedColor || currentColor == slowedAndPoisoningColor))
-        {
-            AudioManager.Instance.sfxPool.PlaySFX("frozen");
-        }
-        slowedCoroutine = StartCoroutine(SlowedIEnumerator(decelerationDuration));
-    }
-
-    /// <summary>
-    /// 减速视觉效果协程
-    /// </summary>
-    /// <param name="decelerationDuration"></param>
-    /// <returns></returns>
-    private IEnumerator SlowedIEnumerator(float decelerationDuration)
-    {
-        float timer = 0f;
-        UpdateBuffStatus();
-        while (timer < decelerationDuration)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        Slowed = false;
-        UpdateBuffStatus();
-    }
-    #endregion
-
-    #region 冰冻相关
-    [SerializeField] protected bool frozenable = true;
     [SerializeField] private GameObject iceTrap;
-
     [SerializeField] private Transform iceTrapPosition;
-    /// <summary>
-    /// 冰冻协程
-    /// </summary>
-    private Coroutine frozenCoroutine;
-    [SerializeField] private bool frozen;
-    public bool Frozen
-    {
-        get { return frozen; }
-        set
-        {
-            frozen = value;
 
-            if (!frozen)
-            {
-                if (frozenCoroutine != null)
-                {
-                    StopCoroutine(frozenCoroutine);
-                    CancelFrozen();
-                }
-                frozenCoroutine = null;
-                TrySlowed(true);
-                UpdateBuffStatus();
-            }
-        }
-    }
-
-    public void TryFrozen(bool ignoreArmor = false)
-    {
-        if (IsDead)
-            return;
-
-        if (!frozenable)
-            return;
-
-        if (!ignoreArmor)
-            return;
-
-        Frozen = true;
-        HeatStrokeLayers = 0;
-        FrozenEvent(5f);
-    }
-
-    private void FrozenEvent(float frozenDuration)
-    {
-        if (IsDead)
-            return;
-
-        if (!gameObject.activeInHierarchy)
-            return;
-
-        if (frozen)
-        {
-            if (iceTrap != null)
-            {
-                GameEvents.OnReturnToPool(iceTrap.name, iceTrap);
-                iceTrap = null;
-            }
-            if (frozenCoroutine != null)
-            {
-                StopCoroutine(frozenCoroutine);
-                frozenCoroutine = null;
-            }
-            frozenCoroutine = StartCoroutine(FrozenIEnumerator(frozenDuration));
-            return;
-        }
-
-        CancelFrozen();
-        if (!(currentColor == slowedColor || currentColor == slowedAndPoisoningColor))
-        {
-            AudioManager.Instance.sfxPool.PlaySFX("frozen");
-        }
-        frozenCoroutine = StartCoroutine(FrozenIEnumerator(frozenDuration));
-    }
-
-    private IEnumerator FrozenIEnumerator(float frozenDuration)
-    {
-        animator.speed = 0;
-        currentSpeed = animator.speed;
-        UpdateColor(slowedColor);
-
-        if (iceTrapPosition != null)
-        {
-            GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
-            newIceTrap.transform.position = iceTrapPosition.position;
-            newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder;
-            iceTrap = newIceTrap;
-        }
-
-        yield return new WaitForSeconds(frozenDuration);
-
-        CancelFrozen();
-        Frozen = false;
-        TrySlowed(true);
-    }
-
-    public void CancelFrozen()
-    {
-        // 强制停止冰冻协程并清理特效
-        if (frozenCoroutine != null)
-        {
-            StopCoroutine(frozenCoroutine);
-            frozenCoroutine = null;
-        }
-
-        if (iceTrap != null)
-        {
-            // 产生冰破碎特效
-            GameObject icePart = ParticlePool.Instance.GetFromPool("IcePart");
-            if (icePart != null)
-                icePart.transform.position = iceTrap.transform.position;
-
-            GameEvents.OnReturnToPool(iceTrap.name, iceTrap);
-            iceTrap = null;
-        }
-        UpdateBuffStatus();
-    }
-
-    public void CancelFrozenAndSlowed()
-    {
-        Frozen = false;
-        Slowed = false;
-    }
-    #endregion
-
-    #region 中毒相关
-    [SerializeField] protected bool poisonable = true;
-    /// <summary>
-    /// 中毒协程
-    /// </summary>
-    private Coroutine poisoningCoroutine;
-    private Coroutine poisoningLossHealthCoroutine;
-    [SerializeField] private float poisoningRemain;
-    /// <summary>
-    /// 辐射
-    /// </summary>
-    public bool radiation;
-    [SerializeField] private bool poisoning;
-    public bool Poisoning
-    {
-        get => poisoning;
-        set
-        {
-            poisoning = value;
-
-            if (!poisoning)
-            {
-                if (poisoningCoroutine != null)
-                {
-                    StopCoroutine(poisoningLossHealthCoroutine);
-                    StopCoroutine(poisoningCoroutine);
-                }
-                radiation = false;
-                UpdateBuffStatus();
-            }
-        }
-    }
-
-    public void TryPoisoning(bool ignoreArmor = false)
-    {
-        if (!ignoreArmor)
-            return;
-
-        if (!poisonable)
-            return;
-
-        if (poisoning)
-        {
-            poisoningRemain = 5f;
-            return;
-        }
-
-        Poisoning = true;
-
-        PoisoningEvent(5f);
-    }
-
-
-    private void PoisoningEvent(float decelerationDuration)
-    {
-        if (poisoningCoroutine != null)
-        {
-            StopCoroutine(poisoningLossHealthCoroutine);
-            StopCoroutine(poisoningCoroutine);
-            radiation = false;
-        }
-        if (!gameObject.activeInHierarchy)
-            return;
-        poisoningCoroutine = StartCoroutine(PoisoningIEnumerator(decelerationDuration));
-    }
-
-    /// <summary>
-    /// 中毒视觉效果协程
-    /// </summary>
-    /// <param name="decelerationDuration"></param>
-    /// <returns></returns>
-    private IEnumerator PoisoningIEnumerator(float decelerationDuration)
-    {
-        poisoningRemain = decelerationDuration;
-        poisoningLossHealthCoroutine = StartCoroutine(PoisoningLossHealth());
-        UpdateBuffStatus();
-        while (poisoningRemain > 0f)
-        {
-            poisoningRemain -= Time.deltaTime;
-            yield return null;
-        }
-        Poisoning = false;
-        radiation = false;
-        OnRadiationRemove?.Invoke(this);
-        StopCoroutine(poisoningLossHealthCoroutine);
-    }
-
-    /// <summary>
-    /// 中毒失血
-    /// </summary>
-    /// <returns></returns>
-    private IEnumerator PoisoningLossHealth()
-    {
-        int lossHealthPerTime = (int)(maxHealth.GetValue() * 0.05f * (radiation ? 10 : 1));
-        while (true)
-        {
-            TakeDamage(null, lossHealthPerTime, Vector2.zero, true);
-            yield return new WaitForSeconds(1);
-        }
-    }
-    #endregion
-
-    #region 魅惑相关
-    [SerializeField] private bool bewitched;
-    public bool Bewitched
-    {
-        get { return bewitched; }
-        set
-        {
-            bewitched = value;
-            if (bewitched)
-            {
-                if (LayerMask.LayerToName(gameObject.layer) == Util.GetLayerMaskName(Util.ZOMBIE_LAYER))
-                {
-                    gameObject.layer = Util.GetFirstLayerIndex(Util.PLANT_LAYER);
-                    tag = Util.PLANT_TAG;
-                    enemyLayer = Util.ZOMBIE_LAYER;
-                    transform.rotation = Quaternion.Euler(0, 180, 0);
-                    controllable = false;
-                    OnBewitched?.Invoke();
-                }
-                else
-                {
-                    gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
-                    tag = Util.ZOMBIE_TAG;
-                    enemyLayer = Util.PLANT_LAYER;
-                    transform.rotation = Quaternion.Euler(0, 0, 0);
-                }
-                UpdateBuffStatus();
-            }
-        }
-    }
-    #endregion
-
-    #region 恐惧相关
-    /// <summary>
-    /// 恐惧事件
-    /// </summary>
-    public Action OnFearEvent;
-    /// <summary>
-    /// 恐惧解除事件
-    /// </summary>
-    public Action OnFearReliefEvent;
-    /// <summary>
-    /// 恐惧协程
-    /// </summary>
-    private Coroutine fearCoroutine;
-    public float fearDuration = 12.0f;
-    [SerializeField] private bool fear;
-    public bool Fear
-    {
-        get { return fear; }
-        set
-        {
-            fear = value;
-
-            if (!fear)
-                return;
-            if (fearCoroutine != null)
-                return;
-            if (!gameObject.activeInHierarchy)
-                return;
-            fearCoroutine = StartCoroutine(FearIEnumerator(fearDuration));
-            UpdateBuffStatus();
-        }
-    }
-
-    private IEnumerator FearIEnumerator(float decelerationDuration)
-    {
-        float timer = 0f;
-        float beforeSpeed = masterSpeed.GetValue();
-        masterSpeed.AddModifier(new AttributeModifier(-0.25f, ModifierType.Percent, null));
-        OnFearEvent?.Invoke();
-        UpdateBuffStatus();
-        while (timer < decelerationDuration)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        Fear = false;
-        masterSpeed.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
-        OnFearReliefEvent?.Invoke();
-        fearCoroutine = null;
-        UpdateBuffStatus();
-    }
-    #endregion
-
-    #region 脆弱相关
-    private Coroutine fragileIEnumerator;
-    [SerializeField] private bool fragile;
-    public bool Fragile
-    {
-        get { return fragile; }
-        set
-        {
-            fragile = value;
-
-            if (fragileIEnumerator != null)
-                StopCoroutine(fragileIEnumerator);
-            if (!gameObject.activeInHierarchy)
-                return;
-            fragileIEnumerator = StartCoroutine(FragileIEnumerator(5f));
-        }
-    }
-
-    private IEnumerator FragileIEnumerator(float weakDuration)
-    {
-        float timer = 0f;
-        while (timer < weakDuration)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        Fragile = false;
-    }
-    #endregion
-
-    #region 光辉相关
-    [SerializeField] protected bool radiance;
-    /// <summary>
-    /// 光辉效果
-    /// </summary>
-    public bool Radiance
-    {
-        get { return radiance; }
-        set
-        {
-            radiance = value;
-            UpdateBuffStatus();
-        }
-    }
-    #endregion
-
-    #region 中暑相关
-    private Coroutine heatStrokeCoroutine;
-    private int heatStrokeLayers;
-    public int HeatStrokeLayers
-    {
-        get { return heatStrokeLayers; }
-        set
-        {
-            heatStrokeLayers = value;
-            UpdateBuffStatus();
-            if (heatStrokeCoroutine != null)
-                StopCoroutine(heatStrokeCoroutine);
-            if (heatStrokeLayers > 5)
-                heatStrokeCoroutine = StartCoroutine(HeatStrokeEvent());
-        }
-    }
-
-    private IEnumerator HeatStrokeEvent()
-    {
-        float duration;
-        if (heatStrokeLayers > 5 && heatStrokeLayers <= 10)
-        {
-            duration = 0.25f;
-        }
-        else if (heatStrokeLayers > 10 && heatStrokeLayers <= 20)
-        {
-            duration = 0.1f;
-        }
-        else
-        {
-            duration = Time.deltaTime;
-        }
-        while (health > 0)
-        {
-            TakeDamage(null, 1, transform.position, true, true);
-            yield return new WaitForSeconds(duration);
-        }
-    }
-    #endregion
-
-    #region 黄油相关
-    private Coroutine butteringCoroutine;
     [SerializeField] private GameObject butter;
     [SerializeField] protected bool butteringable = true;
-    private bool buttering;
-    public bool Buttering
-    {
-        get { return buttering; }
-        set
-        {
-            if (IsDead && value)
-                return;
-
-            if (!butteringable)
-                return;
-
-            if (butter == null)
-                return;
-
-            buttering = value;
-            butter.SetActive(buttering);
-            if (buttering)
-            {
-                animator.speed = 0;
-            }
-            else
-            {
-                UpdateBuffStatus();
-            }
-            if (butteringCoroutine != null)
-                StopCoroutine(butteringCoroutine);
-            butteringCoroutine = StartCoroutine(ButteringIEnumerator());
-        }
-    }
-
-    private IEnumerator ButteringIEnumerator()
-    {
-        yield return new WaitForSeconds(4f);
-        Buttering = false;
-    }
-    #endregion
 
     private Coroutine forceProtectingCoroutine;
     public bool ForceProtecting { get; private set; }
@@ -697,21 +185,12 @@ public class BaseCharacter : MonoBehaviour
             yield return null;
         }
         ForceProtecting = false;
-        UpdateBuffStatus();
     }
 
     #region 视觉效果
     [Header("视觉效果")]
     [SerializeField] private float flashBrightness = 3f;
     [SerializeField] private float flashSpeed = 2f;
-    [SerializeField] private Color currentColor;
-    private Color slowedColor = new(0.27f, 0.35f, 1f, 1f);
-    private Color poisoningColor = new(0f, 0.72f, 0f, 1f);
-    private Color slowedAndPoisoningColor = new(0f, 1f, 0.87f, 1f);
-    private Color bewitchedColor = new(1, 0.35f, 1, 1);
-    private Color fearColor = new(0.5f, 0.5f, 0.5f, 1);
-    private Color radianceColor = Color.yellow;
-    private Color hotColor = new(1f, 0.5f, 0f, 1);
     #endregion
 
     #region 等级
@@ -770,8 +249,7 @@ public class BaseCharacter : MonoBehaviour
             if (!getFirepower)
             {
                 getFirepower = true;
-                damage.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
-                damageMultiplier *= 1.5f;
+                attack.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
                 FirepowerUpgrade();
             }
         }
@@ -787,56 +265,13 @@ public class BaseCharacter : MonoBehaviour
                 getSpeed = true;
                 masterSpeed.AddModifier(new AttributeModifier(0.4f, ModifierType.Percent, null));
                 UnitSpeedUpgrade();
-                UpdateBuffStatus();
             }
         }
     }
 
     protected virtual void FirepowerUpgrade() { }
     protected virtual void UnitSpeedUpgrade() { }
-    public virtual void UpdateBuffStatus()
-    {
-        if (animator == null) return;
-        if (pause) return;
-        if (ForceProtecting) return;
-        if (frozen) return;
-        if (buttering) return;
 
-        if (bewitched)
-        {
-            UpdateColor(bewitchedColor);
-        }
-        else
-        {
-            if (poisoning && !slowed)
-            {
-                animator.speed = ANIMATOR_POISONING_SPEED * masterSpeed.GetValue();
-                UpdateColor(poisoningColor);
-            }
-            else if (slowed && !poisoning)
-            {
-                animator.speed = ANIMATOR_SLOWED_SPEED * masterSpeed.GetValue();
-                UpdateColor(slowedColor);
-            }
-            else if (slowed && poisoning)
-            {
-                animator.speed = ANIMATOR_SLOWED_SPEED * masterSpeed.GetValue();
-                UpdateColor(slowedAndPoisoningColor);
-            }
-            else
-            {
-                animator.speed = ANIMATOR_ORIGIN_SPEED * masterSpeed.GetValue();
-                UpdateColor(Color.white);
-            }
-        }
-        if (radiance)
-            UpdateColor(radianceColor);
-        if (heatStrokeLayers > 5)
-            UpdateColor(hotColor);
-        if (fear)
-            UpdateColor(fearColor);
-        currentSpeed = animator.speed;
-    }
     #endregion
 
     [Header("敌人阵营")]
@@ -874,8 +309,6 @@ public class BaseCharacter : MonoBehaviour
                 {
                     col.enabled = true;
                 }
-
-                UpdateBuffStatus();
             }
             PauseEvent();
         }
@@ -942,7 +375,7 @@ public class BaseCharacter : MonoBehaviour
         veterancySystem = GetComponent<VeterancySystem>();
         propertyBlocks = new MaterialPropertyBlock();
         healthBar = GetComponentInChildren<HealthBar>().gameObject;
-
+        buffManager = GetComponent<BuffManager>();
         iceTrapPosition = transform.Find("IceTrapPosition");
         mainPoint = transform.Find("MainPoint");
 
@@ -1011,15 +444,10 @@ public class BaseCharacter : MonoBehaviour
 
         Elite = false;
         isDead = false;
-        slowed = false;
-        frozen = false;
-        poisoning = false;
-        fragile = false;
-        fear = false;
-        bewitched = false;
-        heatStrokeLayers = 0;
-        Buttering = false;
         ForceProtecting = false;
+        fragile = false;
+        radiance = false;
+        Fear = false;
 
         flyable = false;
         projectileAttackable = true;
@@ -1030,7 +458,6 @@ public class BaseCharacter : MonoBehaviour
 
         // 重置速度
         masterSpeed.ResetValue();
-        UpdateBuffStatus();
 
         // 重置血量
         maxHealth.ResetValue();
@@ -1038,7 +465,7 @@ public class BaseCharacter : MonoBehaviour
         OnHealthBarUpdate?.Invoke();
 
         // 重置伤害 
-        damage.ResetValue();
+        attack.ResetValue();
 
         // 启用资历脚本
         veterancySystem.enabled = true;
@@ -1111,7 +538,7 @@ public class BaseCharacter : MonoBehaviour
     /// <param name="hitPoint"></param>
     /// <param name="ignoreArmor"></param>
     /// <param name="penetrate"></param>
-    public virtual void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    public virtual void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         if (!initial)
             return;
@@ -1151,8 +578,7 @@ public class BaseCharacter : MonoBehaviour
             damage = (int)(damage / 1.5f);
         // 防御值计算
         damage = (int)(damage / defence);
-        // 脆弱计算
-        if (Fragile)
+        if (fragile)
             damage *= 2;
         // 保底 1 点伤害
         damage = damage == 0 ? 1 : damage;
@@ -1174,6 +600,8 @@ public class BaseCharacter : MonoBehaviour
         {
             AudioManager.Instance.adjutant.PlaySound("unitlost");
         }
+
+        CancelFrozen();
 
         if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
         {
@@ -1264,7 +692,6 @@ public class BaseCharacter : MonoBehaviour
     public void UpdateColor(Color color)
     {
         SetPropertyBlock(block => block.SetColor(ColorID, color));
-        currentColor = color;
     }
 
     protected virtual void OnHealthChanged() { }
@@ -1310,7 +737,6 @@ public class BaseCharacter : MonoBehaviour
         masterSpeed.AddModifier(new AttributeModifier(0.2f, ModifierType.Percent, null));
         int recoverHealth = (int)maxHealth.GetValue() - beforeUpgradeHP;
         Health += recoverHealth;
-        UpdateBuffStatus();
         ProperityUpgrade();
         SpecialUpgrade();
     }
@@ -1354,4 +780,84 @@ public class BaseCharacter : MonoBehaviour
     /// </summary>
     public virtual void UpdateSortingLayer() { }
 
+    public void UpdateSpeed()
+    {
+        animator.speed = masterSpeed.GetValue();
+        currentSpeed = animator.speed;
+    }
+
+    public void Frozen()
+    {
+        CancelFrozen();
+        GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
+        newIceTrap.transform.position = iceTrapPosition.position;
+        newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
+        newIceTrap.transform.GetChild(0).GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder - 1;
+        iceTrap = newIceTrap;
+    }
+
+    public void MeltFrozen()
+    {
+        CancelFrozen();
+        buffManager.AddBuff(BuffType.Cold, null);
+    }
+
+    public void CancelFrozen()
+    {
+        if (iceTrap != null)
+        {
+            // 产生冰破碎特效
+            GameObject icePart = ParticlePool.Instance.GetFromPool("IcePart");
+            if (icePart != null)
+                icePart.transform.position = iceTrap.transform.position;
+
+            GameEvents.OnReturnToPool(iceTrap.name, iceTrap);
+            iceTrap = null;
+            buffManager.RemoveBuff(BuffType.Frozen);
+        }
+        buffManager.RemoveBuff(BuffType.Cold);
+    }
+
+    public void Betrayal()
+    {
+        bewitched = true;
+        if (LayerMask.LayerToName(gameObject.layer) == Util.GetLayerMaskName(Util.ZOMBIE_LAYER))
+        {
+            gameObject.layer = Util.GetFirstLayerIndex(Util.PLANT_LAYER);
+            tag = Util.PLANT_TAG;
+            enemyLayer = Util.ZOMBIE_LAYER;
+            transform.rotation = Quaternion.Euler(0, 180, 0);
+            controllable = false;
+            OnBewitched?.Invoke();
+        }
+        else
+        {
+            gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
+            tag = Util.ZOMBIE_TAG;
+            enemyLayer = Util.PLANT_LAYER;
+            transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
+    }
+
+    public void BeButtering()
+    {
+        if (IsDead)
+            return;
+
+        if (!butteringable)
+            return;
+
+        if (butter == null)
+            return;
+
+        butter.SetActive(true);
+    }
+
+    public void RemoveButter()
+    {
+        if (butter == null)
+            return;
+
+        butter.SetActive(false);
+    }
 }

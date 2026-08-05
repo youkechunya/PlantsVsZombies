@@ -33,6 +33,6 @@ public class FirePea : BaseProjectile
 
     protected virtual void AfterHitEffect(BaseCharacter beHitObject)
     {
-        beHitObject.CancelFrozenAndSlowed();
+        beHitObject.CancelFrozen();
     }
 }

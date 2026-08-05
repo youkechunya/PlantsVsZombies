@@ -25,7 +25,7 @@ public class Starfruit : PeaShooter
                     int randomType = Random.Range(0, 7);
                     projectile.StarType = (StarType)randomType;
                 }
-                projectile.InitializedProjectile(10, gameObject, radiance: Radiance);
+                projectile.InitializedProjectile(10, gameObject);
             }
         }
         // ≤•∑≈…˘“Ù

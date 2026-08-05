@@ -39,7 +39,7 @@ public class StarProjectile : BaseProjectile
     }
 
     private int attackCount = 0;
-    private HashSet<BaseCharacter> attackList = new();
+    private readonly HashSet<BaseCharacter> attackList = new();
 
     protected override void Awake()
     {
@@ -59,21 +59,18 @@ public class StarProjectile : BaseProjectile
         switch (StarType)
         {
             case StarType.Normal:
-                beHitObject.TakeDamage(shooter, damage, transform.position);
+                beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
                 break;
             case StarType.Snow:
-                beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
-                beHitObject.OnDebuffGetter?.Invoke(true);
-                beHitObject.TakeDamage(shooter, damage, transform.position);
+                beHitObject.buffManager.AddBuff(BuffType.Cold, Shooter.GetComponent<BaseCharacter>());
+                beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
                 break;
             case StarType.Fire:
-                beHitObject.Slowed = false;
-                beHitObject.TakeDamage(shooter, damage * 2, transform.position);
+                beHitObject.TakeDamage(shooter, damage * 2, transform.position, DamageType.Physics);
                 break;
             case StarType.Poison:
-                beHitObject.OnDebuffGetter += beHitObject.TryPoisoning;
-                beHitObject.OnDebuffGetter?.Invoke(true);
-                beHitObject.TakeDamage(shooter, damage, transform.position);
+                beHitObject.buffManager.AddBuff(BuffType.Poison, Shooter.GetComponent<BaseCharacter>());
+                beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
                 break;
             case StarType.PinkFire:
                 if (attackList.Contains(beHitObject))
@@ -90,20 +87,19 @@ public class StarProjectile : BaseProjectile
                 hitParticle.transform.localScale = Vector3.one * hitParticleScale;
                 int randomSound = Random.Range(0, soundClips.Length);
                 AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
-                beHitObject.TakeDamage(shooter, damage * 3, transform.position);
+                beHitObject.TakeDamage(shooter, damage * 3, transform.position, DamageType.Penetrate);
                 attackCount++;
                 if (attackCount < 5)
                     return;
                 GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
                 break;
             case StarType.Fragile:
-                beHitObject.TakeDamage(shooter, damage, transform.position);
-                beHitObject.Fragile = true;
+                beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
+                beHitObject.buffManager.AddBuff(BuffType.Fragile, Shooter.GetComponent<BaseCharacter>());
                 break;
             case StarType.Fear:
-                beHitObject.fearDuration = 6.0f;
-                beHitObject.Fear = true;
-                beHitObject.TakeDamage(shooter, damage, transform.position);
+                beHitObject.buffManager.AddBuff(BuffType.MiddleFear, Shooter.GetComponent<BaseCharacter>());
+                beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
                 break;
         }
         HitSpecialEffect();

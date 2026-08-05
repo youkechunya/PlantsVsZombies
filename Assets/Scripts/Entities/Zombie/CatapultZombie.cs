@@ -50,8 +50,8 @@ public class CatapultZombie : BaseZombie
             if (meleeHit.collider.TryGetComponent(out BasePlant plant))
             {
                 if (plant is Caltrop)
-                    TakeDamage(null, (int)maxHealth.GetValue(), transform.position);
-                plant.TakeDamage(null, (int)plant.maxHealth.GetValue(), transform.position);
+                    TakeDamage(null, (int)maxHealth.GetValue(), transform.position, DamageType.Physics);
+                plant.TakeDamage(null, (int)plant.maxHealth.GetValue(), transform.position, DamageType.Physics);
                 return;
             }
         }
@@ -150,7 +150,7 @@ public class CatapultZombie : BaseZombie
                 targetObj = null;
                 ChangeState(ZombieState.Walking);
             }
-            projectile.InitializedProjectile(row, gameObject, radiance: Radiance, penetrate: true, throwable: true, startPosition: shootPoint.position, targetObj: targetObj, targetPosition: throwPosition);
+            projectile.InitializedProjectile(row, gameObject, damageType: DamageType.Penetrate, throwable: true, startPosition: shootPoint.position, targetObj: targetObj, targetPosition: throwPosition);
         }
         basketballRemain--;
         AudioManager.Instance.sfxPool.PlaySFX("basketball");

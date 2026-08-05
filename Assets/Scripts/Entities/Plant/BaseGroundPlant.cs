@@ -16,22 +16,7 @@ public class BaseGroundPlant : BasePlant
             {
                 animator.speed = 0;
             }
-            else
-            {
-                UpdateBuffStatus();
-            }
         }
-    }
-
-    public override void UpdateBuffStatus()
-    {
-        if (plant != null)
-        {
-            UpdateColor(Color.white);
-            return;
-        }
-
-        base.UpdateBuffStatus();
     }
 
     protected override void UpdateAction()
@@ -44,19 +29,19 @@ public class BaseGroundPlant : BasePlant
 
     }
 
-    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
         if (pumpkin != null)
         {
-            pumpkin.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
+            pumpkin.TakeDamage(attacker, damage, hitPoint, damageType);
             return;
         }
 
         if (Plant == null)
-            base.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
+            base.TakeDamage(attacker, damage, hitPoint, damageType);
         else
-            Plant.TakeDamage(attacker, damage, hitPoint, ignoreArmor, penetrate);
+            Plant.TakeDamage(attacker, damage, hitPoint, damageType);
     }
 
     public virtual void RemoveFromBaseGroundPlant()

@@ -49,24 +49,17 @@ public class IceShroom : BasePlant
             if (!zombie.GetComponent<Collider2D>().enabled)
                 continue;
 
-            zombie.OnDebuffGetter = null; 
-
             if (Elite)
-                zombie.OnDebuffGetter += zombie.TryPoisoning;
+                zombie.buffManager.AddBuff(BuffType.Poison, this);
 
             if (zombie.flyable)
-                zombie.OnDebuffGetter += zombie.TrySlowed;
+                zombie.buffManager.AddBuff(BuffType.Cold, this);
             else
             {
-                zombie.OnDebuffGetter += zombie.TryFrozen;
+                zombie.buffManager.AddBuff(BuffType.Frozen, this);
                 if (zombie is not BossDriver)
-                    zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0));
+                    zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0), DamageType.Physics);
             }
-
-            // ´¥·¢ÊÂ¼þ
-            zombie.OnDebuffGetter?.Invoke(true);
-
-            zombie.OnDebuffGetter = null;
 
             if (radiance)
                 Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);

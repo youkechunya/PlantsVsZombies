@@ -81,7 +81,7 @@ public class PickedBungiZombie : BaseZombie
         BasePlant plant = GridManager.Instance.GetAnyPlant(cellPosition);
         if (plant != null)
         {
-            plant.Buttering = true;
+            plant.Pause = true;
             plant.transform.DOMoveY(9, 1f).OnComplete(() =>
             {
                 plant.InstantDead();

@@ -61,7 +61,7 @@ public class LawnMover : MonoBehaviour
             return;
 
         // ºöÊÓ÷È»ó½©Ê¬
-        if (zombie.Bewitched)
+        if (zombie.bewitched)
             return;
 
         if (zombie.row != belongRow)

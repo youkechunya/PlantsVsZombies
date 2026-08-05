@@ -32,7 +32,7 @@ public class TwinSunFlower : SunFlower
                 if (!units.Contains(coll))
                 {
                     units.Add(coll);
-                    coll.GetComponent<BaseCharacter>().Radiance = true;
+                    coll.GetComponent<BaseCharacter>().radiance = true;
                 }
             }
 
@@ -43,7 +43,7 @@ public class TwinSunFlower : SunFlower
                 if (!newUnits.Contains(coll))
                 {
                     units.Remove(coll);
-                    coll.GetComponent<BaseCharacter>().Radiance = false;
+                    coll.GetComponent<BaseCharacter>().radiance = false;
                 }
             }
         }
@@ -61,7 +61,7 @@ public class TwinSunFlower : SunFlower
         foreach (var coll in temp)
         {
             units.Remove(coll);
-            coll.GetComponent<BaseCharacter>().Radiance = false;
+            coll.GetComponent<BaseCharacter>().radiance = false;
         }
     }
 

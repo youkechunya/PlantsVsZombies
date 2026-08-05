@@ -10,8 +10,7 @@ public class FrostyMelon : ExplosionProjectile
         {
             if (coll.TryGetComponent<BaseCharacter>(out var character))
             {
-                character.OnDebuffGetter += character.TryFrozen;
-                character.OnDebuffGetter?.Invoke(true);
+                character.buffManager.AddBuff(BuffType.Frozen, Shooter.GetComponent<BaseCharacter>());
             }
         }
     }

@@ -7,9 +7,9 @@ public class Boom : MonoBehaviour
     public LayerMask EnemyLayer { get; private set; }
 
     /// <summary>
-    /// ÊÇ·ñÎª»Ò½ýÉËº¦
+    /// ÉËº¦ÀàÐÍ
     /// </summary>
-    public bool IsCharred { get; private set; }
+    public DamageType DamageType { get; private set; }
     /// <summary>
     /// ÊÇ·ñÎªÀ±½·
     /// </summary>
@@ -33,14 +33,14 @@ public class Boom : MonoBehaviour
 
     private readonly List<BaseCharacter> effectCharacter = new();
 
-    public void InitializedBoom(float boomRadius, GameObject owner, LayerMask enemyLayer, HashSet<int> effectRows, int damage = 1800, bool isCharred = true, bool isJalapeno = false, bool radiance = false, bool blockable = false)
+    public void InitializedBoom(float boomRadius, GameObject owner, LayerMask enemyLayer, HashSet<int> effectRows, int damage = 1800, DamageType damageType = DamageType.True, bool isJalapeno = false, bool radiance = false, bool blockable = false)
     {
         this.BoomRadius = boomRadius;
         this.Owner = owner;
         this.EnemyLayer = enemyLayer;
         this.effectRows = effectRows;
         this.Damage = damage;
-        this.IsCharred = isCharred;
+        this.DamageType = damageType;
         this.IsJalapeno = isJalapeno;
         this.Radiance = radiance;
         this.Blockable = blockable;
@@ -61,17 +61,17 @@ public class Boom : MonoBehaviour
                     zamboni.BeDestroyByJalapeno = isJalapeno;
                 }
                 if (zombie.epicUnit)
-                    IsCharred = false;
+                    DamageType = DamageType.Physics;
                 else
-                    IsCharred = isCharred;
-                zombie.charred = IsCharred;
+                    DamageType = damageType;
+                zombie.charred = damageType == DamageType.True;
                 if (IsJalapeno)
                 {
-                    zombie.CancelFrozenAndSlowed();
+                    //zombie.CancelFrozenAndSlowed();
                 }
                 if (radiance)
                     Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
-                zombie.TakeDamage(Owner, damage, transform.position, IsCharred);
+                zombie.TakeDamage(Owner, damage, transform.position, DamageType);
                 if (owner != null)
                     zombie.charredPlants.Add(owner);
                 effectCharacter.Add(zombie);
@@ -82,10 +82,10 @@ public class Boom : MonoBehaviour
                     continue;
                 if (plant.charredPlants.Contains(owner))
                     continue;
-                if (isCharred)
+                if (DamageType == DamageType.True && plant.Health <= damage)
                     plant.InstantDead();
                 else
-                    plant.TakeDamage(Owner, damage, transform.position, isCharred, !blockable);
+                    plant.TakeDamage(Owner, damage, transform.position, DamageType);
                 plant.charredPlants.Add(owner);
                 effectCharacter.Add(plant);
 
@@ -101,7 +101,7 @@ public class Boom : MonoBehaviour
             }
         }
 
-        if (isCharred)
+        if (DamageType == DamageType.True)
         {
             Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, boomRadius, Util.LADDER_LAYER);
             foreach (Collider2D col in ladders)

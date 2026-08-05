@@ -32,8 +32,8 @@ public class Blover : BasePlant
 
             if (Elite)
             {
-                zombie.OnDebuffGetter += zombie.TryFrozen;
-                zombie.TakeDamage(null, 100, zombie.transform.position + new Vector3(0.1f, 0, 0));
+                zombie.buffManager.AddBuff(BuffType.Frozen, this);
+                zombie.TakeDamage(null, 100, zombie.transform.position + new Vector3(0.1f, 0, 0), DamageType.Physics);
             }
         }
         FogManager.Instance.Blowed = true;

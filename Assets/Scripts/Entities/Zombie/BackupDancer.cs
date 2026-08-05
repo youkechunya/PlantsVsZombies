@@ -62,7 +62,7 @@ public class BackupDancer : BaseZombie
         switch (dancerIndex)
         {
             case 0:
-                if (Bewitched)
+                if (bewitched)
                 {
                     if (transform.position.x > dancingZombie.transform.position.x - 1.15f)
                         position.x = dancingZombie.transform.position.x - 1.15f;
@@ -74,7 +74,7 @@ public class BackupDancer : BaseZombie
                 }
                 break;
             case 1:
-                if (Bewitched)
+                if (bewitched)
                 {
                     if (transform.position.x > dancingZombie.transform.position.x + 1.15f)
                         position.x = dancingZombie.transform.position.x + 1.15f;
@@ -86,7 +86,7 @@ public class BackupDancer : BaseZombie
                 }
                 break;
             case 2:
-                if (Bewitched)
+                if (bewitched)
                 {
                     if (transform.position.x > dancingZombie.transform.position.x)
                         position.x = dancingZombie.transform.position.x;
@@ -98,7 +98,7 @@ public class BackupDancer : BaseZombie
                 }
                 break;
             case 3:
-                if (Bewitched)
+                if (bewitched)
                 {
                     if (transform.position.x > dancingZombie.transform.position.x)
                         position.x = dancingZombie.transform.position.x;
@@ -131,9 +131,9 @@ public class BackupDancer : BaseZombie
             return;
         if (!IsDead)
         {
-            if (!DancingZombie.Bewitched && !Bewitched)
+            if (!DancingZombie.bewitched && !bewitched)
                 return;
-            if (DancingZombie.Bewitched && Bewitched)
+            if (DancingZombie.bewitched && bewitched)
                 return;
         }
         DancingZombie.BackupDancerDead(DancerIndex);

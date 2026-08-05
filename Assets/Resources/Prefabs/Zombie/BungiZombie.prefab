@@ -2212,6 +2212,7 @@ GameObject:
   - component: {fileID: 5762987229771103798}
   - component: {fileID: 2203780293292026984}
   - component: {fileID: 3943903995737942246}
+  - component: {fileID: -6398621625552652799}
   m_Layer: 8
   m_Name: BungiZombie
   m_TagString: Zombie
@@ -2295,6 +2296,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterConfig: {fileID: 11400000, guid: 9725095f1403290438b792e66085b2e7, type: 2}
   originSize: 1
+  fragile: 0
+  radiance: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0.54, z: 0}
@@ -2304,30 +2307,19 @@ MonoBehaviour:
   ignoreNextDamage: 0
   mainPoint: {fileID: 0}
   defence: 1
-  damageMultiplier: 1
   brightness: 1
   spriteList: []
   controllable: 1
   slowable: 1
-  slowed: 0
   frozenable: 0
+  buffManager: {fileID: 0}
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
-  frozen: 0
-  poisonable: 1
-  poisoningRemain: 0
-  radiation: 0
-  poisoning: 0
   bewitched: 0
-  fearDuration: 12
-  fear: 0
-  fragile: 0
-  radiance: 0
   butter: {fileID: 5467927549366761978}
   butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
-  currentColor: {r: 0, g: 0, b: 0, a: 0}
   unitValue: 0
   upgradeCount: 0
   elite: 0
@@ -2492,6 +2484,19 @@ SortingGroup:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_SortAtRoot: 0
+--- !u!114 &-6398621625552652799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7295857993634584641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4269d63e2f1d0f645867b55bf19d1fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
 --- !u!1 &7788643744245062545
 GameObject:
   m_ObjectHideFlags: 0

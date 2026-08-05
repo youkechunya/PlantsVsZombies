@@ -6,28 +6,26 @@ public class SnowPea : BaseProjectile
 
     protected override void HitEvent(BaseCharacter beHitObject)
     {
+        if (BeBlockBuff(beHitObject))
+        {
+            base.HitEvent(beHitObject);
+            return;
+        }
         if (canFrozen)
         {
-            if (!beHitObject.Frozen)
+            float random = Random.Range(0.0f, 100.0f);
+            if (random <= 10f)
             {
-                float random = Random.Range(0.0f, 100.0f);
-                if (random <= 10f)
-                {
-                    beHitObject.OnDebuffGetter += beHitObject.TryFrozen;
-                }
-                else
-                {
-                    beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
-                }
+                beHitObject.buffManager.AddBuff(BuffType.Frozen, Shooter.GetComponent<BaseCharacter>());
             }
             else
             {
-                beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
+                beHitObject.buffManager.AddBuff(BuffType.Cold, Shooter.GetComponent<BaseCharacter>());
             }
         }
         else
         {
-            beHitObject.OnDebuffGetter += beHitObject.TrySlowed;
+            beHitObject.buffManager.AddBuff(BuffType.Cold, Shooter.GetComponent<BaseCharacter>());
         }
         base.HitEvent(beHitObject);
     }

@@ -97,7 +97,7 @@ public class BossBall : MonoBehaviour
         {
             if (plant.row != row)
                 return;
-            plant.TakeDamage(null, plant.Health, Vector3.zero, true, true);
+            plant.TakeDamage(null, plant.Health, Vector3.zero, DamageType.True);
         }
         if (collision.TryGetComponent(out LawnMover mover))
             if (mover.belongRow ==  row)

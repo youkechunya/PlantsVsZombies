@@ -2411,6 +2411,7 @@ GameObject:
   - component: {fileID: 8954423416832572404}
   - component: {fileID: 9088593440783658549}
   - component: {fileID: 7008445518743828182}
+  - component: {fileID: -5409718363090488833}
   m_Layer: 8
   m_Name: CatapultZombie
   m_TagString: Zombie
@@ -2503,6 +2504,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterConfig: {fileID: 11400000, guid: 5b24902661e8f0f4f9de2aa7029e23c0, type: 2}
   originSize: 0.9
+  fragile: 0
+  radiance: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 1, z: 0}
@@ -2512,30 +2515,19 @@ MonoBehaviour:
   ignoreNextDamage: 0
   mainPoint: {fileID: 0}
   defence: 1
-  damageMultiplier: 1
   brightness: 1
   spriteList: []
   controllable: 1
   slowable: 1
-  slowed: 0
   frozenable: 1
+  buffManager: {fileID: 0}
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 5623496134306341269}
-  frozen: 0
-  poisonable: 1
-  poisoningRemain: 0
-  radiation: 0
-  poisoning: 0
   bewitched: 0
-  fearDuration: 12
-  fear: 0
-  fragile: 0
-  radiance: 0
   butter: {fileID: 3107281652635547565}
   butteringable: 1
   flashBrightness: 3
   flashSpeed: 2
-  currentColor: {r: 0, g: 0, b: 0, a: 0}
   unitValue: 0
   upgradeCount: 0
   elite: 0
@@ -2693,6 +2685,19 @@ SortingGroup:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_SortAtRoot: 0
+--- !u!114 &-5409718363090488833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5566788125363180140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4269d63e2f1d0f645867b55bf19d1fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
 --- !u!1 &5695097610981389543
 GameObject:
   m_ObjectHideFlags: 0

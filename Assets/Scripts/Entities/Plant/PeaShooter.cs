@@ -58,8 +58,8 @@ public class PeaShooter : BasePlant
 
     protected override void Initialized()
     {
-        OnFearEvent += OnFear;
-        OnFearReliefEvent += OnFearRelief;
+        //OnFearEvent += OnFear;
+        //OnFearReliefEvent += OnFearRelief;
         detectedRange = baseDetectedRange;
         shootSpeed = 1.0f;
         AttackableInitialized();
@@ -81,8 +81,8 @@ public class PeaShooter : BasePlant
     protected override void OnDisable()
     {
         base.OnDisable();
-        OnFearEvent -= OnFear;
-        OnFearReliefEvent -= OnFearRelief;
+        //OnFearEvent -= OnFear;
+        //OnFearReliefEvent -= OnFearRelief;
     }
 
     public virtual void Attack()
@@ -94,7 +94,7 @@ public class PeaShooter : BasePlant
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(row, gameObject, radiance: Radiance);
+            projectile.InitializedProjectile(row, gameObject);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);
@@ -206,21 +206,6 @@ public class PeaShooter : BasePlant
     protected override void UnitSpeedUpgrade()
     {
         shootSpeed *= 1.2f;
-    }
-
-    protected AttributeModifier fearModifier = new(-0.25f, ModifierType.Percent, null);
-    protected AttributeModifier fearDamageModifier = new(-0.25f, ModifierType.Add, null);
-
-    protected virtual void OnFear()
-    {
-        damage.AddModifier(fearModifier);
-        damageMultiplier -= 0.25f;
-    }
-
-    protected virtual void OnFearRelief()
-    {
-        damage.RemoveModifier(fearModifier);
-        damageMultiplier += 0.25f;
     }
 
     public void AttackEvent()

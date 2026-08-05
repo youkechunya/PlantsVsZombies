@@ -888,6 +888,7 @@ GameObject:
   - component: {fileID: 303839768929072419}
   - component: {fileID: 182154710040718671}
   - component: {fileID: 6704038603226087288}
+  - component: {fileID: -9061820933920501364}
   m_Layer: 8
   m_Name: ArmoredGargantuar
   m_TagString: Zombie
@@ -994,6 +995,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterConfig: {fileID: 11400000, guid: 826d4f64ea1f48a40aaa4c6bef40ee50, type: 2}
   originSize: 1
+  fragile: 0
+  radiance: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0.5, z: 0}
@@ -1003,30 +1006,19 @@ MonoBehaviour:
   ignoreNextDamage: 0
   mainPoint: {fileID: 0}
   defence: 1
-  damageMultiplier: 1
   brightness: 1
   spriteList: []
   controllable: 0
   slowable: 0
-  slowed: 0
   frozenable: 0
+  buffManager: {fileID: 0}
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 1427806174573543698}
-  frozen: 0
-  poisonable: 1
-  poisoningRemain: 0
-  radiation: 0
-  poisoning: 0
   bewitched: 0
-  fearDuration: 12
-  fear: 0
-  fragile: 0
-  radiance: 0
   butter: {fileID: 4114559119465372857}
   butteringable: 0
   flashBrightness: 3
   flashSpeed: 2
-  currentColor: {r: 0, g: 0, b: 0, a: 0}
   unitValue: 0
   upgradeCount: 0
   elite: 0
@@ -1229,6 +1221,19 @@ MonoBehaviour:
     criticalHps: 
     currentHP: 0
   armors: []
+--- !u!114 &-9061820933920501364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238278635366505907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4269d63e2f1d0f645867b55bf19d1fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
 --- !u!1 &1285235146320285277
 GameObject:
   m_ObjectHideFlags: 0

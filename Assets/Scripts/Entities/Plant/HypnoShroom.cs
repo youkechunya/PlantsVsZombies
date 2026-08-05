@@ -37,9 +37,9 @@ public class HypnoShroom : BasePlant
         zombieConfig.WaitingStart = false;
         zombieConfig.row = row;
         zombieConfig.OriginRank = randomRank;
-        zombieConfig.Bewitched = true;
         zombie.transform.position = transform.position + new Vector3(0, -0.12f);
         currentTime = spawnTime;
+        zombieConfig.buffManager.AddBuff(BuffType.Bewitched, this);
     }
 
     protected override void OnHealthChanged(GameObject attacker)
@@ -55,19 +55,19 @@ public class HypnoShroom : BasePlant
         if (attacker.GetComponent<BaseZombie>() == null)
             return;
 
-        if (attacker.GetComponent<BaseCharacter>().Bewitched)
+        if (attacker.GetComponent<BaseCharacter>().bewitched)
             return;
 
         AudioManager.Instance.sfxPool.PlaySFX("mindcontrolled");
-        BaseCharacter attackerCharacter = attacker.GetComponent<BaseCharacter>();
-        attackerCharacter.Bewitched = true;
-        attackerCharacter.Health = (int)attackerCharacter.maxHealth.GetValue();
-        attacker.transform.position = new Vector3(attacker.transform.position.x - 0.6f, attacker.transform.position.y);
+        BaseZombie zombie = attacker.GetComponent<BaseZombie>();
+        zombie.Health = (int)zombie.maxHealth.GetValue();
+        zombie.buffManager.AddBuff(BuffType.Bewitched, this);
+        attacker.transform.position = new Vector3(attacker.transform.position.x - 0.8f, attacker.transform.position.y);
         VeterancySystem attackerVeterancySystem = attacker.GetComponent<VeterancySystem>();
         if (attackerVeterancySystem.Rank <= veterancySystem.Rank)
         {
             attackerVeterancySystem.Rank = veterancySystem.Rank + 1;
         }
-        attacker.GetComponent<BaseZombie>().DeadInWaveInfluence();
+        zombie.DeadInWaveInfluence();
     }
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 public class Squash : BasePlant
 {
     private Collider2D coll;
-    private bool attack;
+    private bool attackTrigger;
     private float resurrectPercent = 0;
     protected float jumpOffset;
 
@@ -18,7 +18,7 @@ public class Squash : BasePlant
 
     protected override void Initialized()
     {
-        attack = false;
+        attackTrigger = false;
         coll.enabled = true;
         IsInvincible = false;
         base.Initialized();
@@ -60,10 +60,10 @@ public class Squash : BasePlant
 
     protected void Jump(RaycastHit2D hit)
     {
-        if (!attack)
+        if (!attackTrigger)
         {
             movable = false;
-            attack = true;
+            attackTrigger = true;
             IsInvincible = true;
             StartCoroutine(Jump(hit.collider));
         }
@@ -103,7 +103,7 @@ public class Squash : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, isCharred: false, radiance: Radiance);
+        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, damageType: DamageType.Physics, radiance: false);
     }
 
     public void ReturnPool()

@@ -20,15 +20,26 @@ public class Armor : MonoBehaviour
     private void Awake()
     {
         character = GetComponent<BaseZombie>();
-        // 默认二类防具优先被攻击
-        if (secondaryArmor.armor == null && primaryArmor.armor == null)
+
+        if (primaryArmor == null && secondaryArmor == null)
         {
-            Debug.LogError("挂了脚本但没设置任何防具！");
+            Debug.LogError("未设置任何防具！");
             return;
         }
-        else if (secondaryArmor.armor == null && primaryArmor.armor != null)
+
+        bool hasPrimary = primaryArmor != null && primaryArmor.armor != null;
+        bool hasSecondary = secondaryArmor != null && secondaryArmor.armor != null;
+
+        if (!hasPrimary && !hasSecondary)
+        {
+            Debug.LogError("所有防具的 armor 引用为空！");
+            return;
+        }
+
+        // 默认二类防具优先被攻击
+        if (!hasSecondary && hasPrimary)
             armors = new[] { primaryArmor };
-        else if (secondaryArmor.armor != null && primaryArmor.armor == null)
+        else if (hasSecondary && !hasPrimary)
             armors = new[] { secondaryArmor };
         else
             armors = new[] { secondaryArmor, primaryArmor };
@@ -49,58 +60,59 @@ public class Armor : MonoBehaviour
     /// <param name="attacker"></param>
     /// <param name="damage"></param>
     /// <param name="hitPoint"></param>
-    /// <param name="penetrate"></param>
-    /// <returns>是否被防具完全阻挡（免疫状态效果）</returns>
-    public bool TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, bool penetrate)
+    /// <param name="damageType"></param>
+    public void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
-        // 获取当前防具
-        var activeArmor = armors.FirstOrDefault(a => a.currentHP > 0);
-
         // 遍历防具列表
         if (armors.All(a => a.currentHP <= 0))
         {
-            character.TakeDamage(attacker, damage, hitPoint, true);
-            return false;
+            character.TakeDamage(attacker, damage, hitPoint, DamageType.True);
+            return;
         }
 
-        // 如果当前为二类防具且被穿透类攻击
-        if (activeArmor.type == ArmorData.ArmorType.II && penetrate)
+        // 获取当前防具
+        var activeArmor = armors.FirstOrDefault(a => a.currentHP > 0);
+
+        if (activeArmor == null)
+            return;
+
+        // 如果当前为二类防具
+        if (activeArmor.type == ArmorData.ArmorType.II)
         {
-            // 搜索一类防具
-            activeArmor = armors.FirstOrDefault(a => a.type == ArmorData.ArmorType.I && a.currentHP > 0);
-            // 如果存在一类防具
-            if (activeArmor != null)
+            // 如果是穿透伤害
+            if (damageType == DamageType.Penetrate)
             {
-                ArmorDefend(activeArmor, attacker, damage, hitPoint);
-                return false;
+                // 搜索一类防具
+                activeArmor = armors.FirstOrDefault(a => a.type == ArmorData.ArmorType.I && a.currentHP > 0);
+                // 如果存在一类防具
+                if (activeArmor != null)
+                {
+                    ArmorDefend(activeArmor, attacker, damage, hitPoint);
+                }
+                // 本体承受伤害
+                else
+                {
+                    character.TakeDamage(attacker, damage, hitPoint, DamageType.True);
+                }
             }
-            // 本体承受伤害
+            // 如果不是穿透伤害且为二类防具，则判断角度由决定由防具还是本体承受伤害
             else
             {
-                character.TakeDamage(attacker, damage, hitPoint, true);
-                return false;
-            }
-        }
-        // 如果不是穿透伤害且为二类防具，则判断角度由决定由防具还是本体承受伤害
-        else if (!penetrate && activeArmor.type == ArmorData.ArmorType.II)
-        {
-            // 如果被二类防具挡住则免疫此次攻击的减速中毒和冰冻效果
-            if (activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.centerPoint, hitPoint)))
-            {
-                ArmorDefend(activeArmor, attacker, damage, hitPoint);
-                return true;
-            }
-            else
-            {
-                character.TakeDamage(attacker, damage, hitPoint, true);
-                return false;
+                // 如果被二类防具挡住则免疫此次攻击的减速中毒和冰冻效果
+                if (activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.centerPoint, hitPoint)))
+                {
+                    ArmorDefend(activeArmor, attacker, damage, hitPoint);
+                }
+                else
+                {
+                    character.TakeDamage(attacker, damage, hitPoint, DamageType.True);
+                }
             }
         }
         // 否则只剩一类防具
         else
         {
             ArmorDefend(activeArmor, attacker, damage, hitPoint);
-            return false;
         }
     }
 
@@ -123,7 +135,7 @@ public class Armor : MonoBehaviour
         }
 
         if (overflow > 0)
-            character.TakeDamage(attacker, overflow, hitPoint, true);
+            character.TakeDamage(attacker, overflow, hitPoint, DamageType.True);
 
         if (activeArmor.currentHP <= 0)
         {
@@ -175,6 +187,8 @@ public class Armor : MonoBehaviour
     {
         if (activeArmor.hitSounds.Length == 0)
             return;
+        if (AudioManager.Instance == null || AudioManager.Instance.sfxPool == null)
+            return;
 
         int randomSound = Random.Range(0, activeArmor.hitSounds.Length);
         AudioManager.Instance.sfxPool.PlaySFX(activeArmor.hitSounds[randomSound].name);
@@ -223,25 +237,9 @@ public class Armor : MonoBehaviour
         }
     }
 
-    public int GetMaxHealth()
-    {
-        int result = 0;
-        foreach (var armor in armors)
-        {
-            result += armor.maxHP;
-        }
-        return result;
-    }
+    public int GetMaxHealth() => armors.Sum(a => a.maxHP);
 
-    public int GetCurrentHealth()
-    {
-        int result = 0;
-        foreach (var armor in armors)
-        {
-            result += armor.currentHP;
-        }
-        return result;
-    }
+    public int GetCurrentHealth() => armors.Sum(a => a.currentHP);
 
     public void BreakAllArmor()
     {
@@ -273,5 +271,18 @@ public class Armor : MonoBehaviour
             }
         }
         return null;
+    }
+
+    public bool IsBlockBuff(Vector2 hitPoint)
+    {
+        if (armors.All(a => a.currentHP <= 0))
+            return false;
+
+        var activeArmor = armors.FirstOrDefault(a => a.currentHP > 0);
+        if (activeArmor == null) return false;
+
+        if (activeArmor.type == ArmorData.ArmorType.II)
+            return activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.centerPoint, hitPoint));
+        return false;
     }
 }

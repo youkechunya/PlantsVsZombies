@@ -66,7 +66,7 @@ public class JackboxZombie : BaseZombie
     {
         base.Update();
 
-        if (Frozen || !hasBox)
+        if (!hasBox)
             return;
 
         if (explosionTime > 0)
@@ -95,25 +95,25 @@ public class JackboxZombie : BaseZombie
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosion.name);
         boomParticle.transform.position = transform.position;
-        InitializedExplosion(true, 1800, explodeRange);
+        InitializedExplosion(DamageType.True, 1800, explodeRange);
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         if (upgradeCount == 1)
         {
-            InitializedExplosion(false, 50, 999);
+            InitializedExplosion(DamageType.Physics, 50, 999);
         }
         else if (Elite)
         {
-            InitializedExplosion(false, 100, 999);
+            InitializedExplosion(DamageType.Physics, 100, 999);
         }
         InstantDead();
     }
 
-    protected void InitializedExplosion(bool directExplosion, int damage, float range)
+    protected void InitializedExplosion(DamageType damageType, int damage, float range)
     {
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, isCharred: directExplosion, radiance: Radiance, blockable: true);
+        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, damageType: damageType, radiance: false, blockable: true);
     }
 
     protected void Surprise()

@@ -55,7 +55,7 @@ public class Gravebuster : BasePlant
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
         zombieConfig.WaitingStart = false;
         zombieConfig.OriginRank = veterancySystem.Rank;
-        zombieConfig.Bewitched = true;
+        zombieConfig.buffManager.AddBuff(BuffType.Bewitched, this);
         zombieConfig.row = row;
         zombie.transform.position = spawnPoint;
         zombieConfig.UpdateSortingLayer();

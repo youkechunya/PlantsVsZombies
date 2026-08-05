@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class BlackFootballZombie : FootballZombie
 {
-    protected override void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, bool ignoreArmor = false, bool penetrate = false)
+    protected override void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
-        base.TakeDamageEvent(attacker, damage, hitPoint,ignoreArmor);
+        base.TakeDamageEvent(attacker, damage, hitPoint, damageType);
     }
 
     protected override void DeadEvent()
