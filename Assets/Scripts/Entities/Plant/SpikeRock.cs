@@ -83,10 +83,6 @@ public class SpikeRock : Caltrop
                 if (collider.CompareTag("AbsoluteImmunity"))
                     continue;
 
-                // ¿É¹¥»÷ÐÔÅÐ¶¨
-                if (!character.projectileAttackable)
-                    continue;
-
                 list.Add(character.gameObject);
             }
         }

@@ -47,6 +47,9 @@ public class Squash : BasePlant
         if (character.IsDead)
             return;
 
+        if (character.flying)
+            return;
+
         if (character.row == -1)
         {
             Jump(hit);
@@ -121,6 +124,8 @@ public class Squash : BasePlant
             GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
+        if (baseGroundPlant != null)
+            baseGroundPlant.RemoveFromBaseGroundPlant();
 
         float percent = Random.Range(0.0f, 100.0f);
         if (percent < resurrectPercent)
@@ -129,9 +134,6 @@ public class Squash : BasePlant
             Util.DirectPlacement(plant, cellPosition,
                 LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
         }
-        if (baseGroundPlant != null)
-            baseGroundPlant.RemoveFromBaseGroundPlant();
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     protected override void SpecialEffect()

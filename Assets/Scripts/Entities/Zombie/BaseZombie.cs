@@ -16,7 +16,7 @@ public abstract class BaseZombie : BaseCharacter
 
     public ZombieType zombieType;
 
-    [SerializeField] private bool waitingStart;
+    private bool waitingStart;
     public bool WaitingStart
     {
         get { return waitingStart; }
@@ -46,11 +46,11 @@ public abstract class BaseZombie : BaseCharacter
     /// 攻击距离
     /// </summary>
     [SerializeField] protected float baseDetectRange = 0.05f;
-    [SerializeField] protected float currentDetectRange;
+    protected float currentDetectRange;
     protected Vector3 detectedBoxSize;
     protected bool detectedTarget;
     // 内部状态
-    [SerializeField] protected ZombieState currentState = ZombieState.Walking;
+    protected ZombieState currentState = ZombieState.Walking;
     /// <summary>
     /// 当前攻击目标
     /// </summary>
@@ -58,7 +58,13 @@ public abstract class BaseZombie : BaseCharacter
     /// <summary>
     /// 被烧死的标记
     /// </summary>
-    public bool charred;
+    [HideInInspector] public bool charred;
+
+    [Header("头部配置")]
+    [SerializeField] protected Sprite headSprite;
+    [SerializeField] protected float headSize;
+    [SerializeField] protected Transform headTransform;
+
     /// <summary>
     /// 断手血量
     /// </summary>
@@ -66,7 +72,7 @@ public abstract class BaseZombie : BaseCharacter
     /// <summary>
     /// 死亡血量
     /// </summary>
-    public int deadHP;
+    [HideInInspector] public int deadHP;
     /// <summary>
     /// 掉头后每滴血失去的所需时间
     /// </summary>
@@ -78,24 +84,10 @@ public abstract class BaseZombie : BaseCharacter
     public bool attacking;
 
     [Header("手臂设置")]
-    /// <summary>
-    /// 判断僵尸是否断手
-    /// </summary>
     [SerializeField] protected bool lossArm;
-    [SerializeField] protected Transform lostArmPosition;
-    /// <summary>
-    /// 对应的手臂预制体
-    /// </summary>
-    [SerializeField] private GameObject arm;
-    /// <summary>
-    /// 断手图片
-    /// </summary>
-    [SerializeField] private Sprite armSprite;
+    [SerializeField] protected Transform armTransform;
     [SerializeField] private float armScale = 1f;
-    /// <summary>
-    /// 待生成的手臂
-    /// </summary>
-    private GameObject lossArmObj;
+    [SerializeField] private Sprite armSprite;
 
     public bool hasArmor;
     /// <summary>
@@ -110,8 +102,6 @@ public abstract class BaseZombie : BaseCharacter
     /// 生成器
     /// </summary>
     public ZombieSpawner spawner;
-
-    [SerializeField] private ParticleSystem headDrop;
 
     protected int randomEatingSound;
 
@@ -150,7 +140,7 @@ public abstract class BaseZombie : BaseCharacter
         // 重置标记
         charred = false;
         lossArm = false;
-        flyable = false;
+        flying = false;
 
         int armLayer = animator.GetLayerIndex("LostArm");
         if (armLayer != -1)
@@ -446,7 +436,7 @@ public abstract class BaseZombie : BaseCharacter
                 {
                     // 触发断手
                     lossArm = true;
-                    if (arm != null)
+                    if (armSprite != null)
                     {
                         animator.SetBool("LostArm", lossArm);
                         LossArm();
@@ -494,19 +484,7 @@ public abstract class BaseZombie : BaseCharacter
     {
         // 播放音效
         AudioManager.Instance.sfxPool.PlaySFX("loadingbar_flower");
-        // 透明度临时变量
-        float a = 1;
-        // 获取手臂预制体
-        lossArmObj = ObjectPool.Instance.GetFromPool(arm.name);
-        lossArmObj.transform.localScale = Vector3.one * armScale;
-        lossArmObj.GetComponent<SpriteRenderer>().sprite = this.armSprite;
-        lossArmObj.transform.position = lostArmPosition.position;
-        // 获取手臂的 SpriteRenderer 组件
-        SpriteRenderer armSprite = lossArmObj.GetComponent<SpriteRenderer>();
-        armSprite.color = new Color(1, 1, 1, a);
-        // 掉落手臂
-        lossArmObj.transform.DOMoveY(lossArmObj.transform.position.y - 0.3f, 1f);
-        lossArmObj.transform.DORotate(new Vector3(0, 0, lossArmObj.transform.rotation.z + 90), 1f);
+        SpawnParticle(ObjectName.Arm, armTransform, armSprite, armScale);
     }
 
     /// <summary>
@@ -519,7 +497,8 @@ public abstract class BaseZombie : BaseCharacter
             return;
 
         int armLayer = animator.GetLayerIndex("LostArm");
-        animator.SetLayerWeight(armLayer, 0);
+        if (armLayer != -1)
+            animator.SetLayerWeight(armLayer, 0);
 
         base.Dead(attacker);
         DeadInWaveInfluence();
@@ -553,7 +532,7 @@ public abstract class BaseZombie : BaseCharacter
         {
             // 播放掉头音效
             AudioManager.Instance.sfxPool.PlaySFX("limbs_pop");
-            headDrop.Play();
+            SpawnParticle(ObjectName.Head, headTransform, headSprite, headSize);
             animator.SetTrigger("Dead");
         }
         else
@@ -604,13 +583,11 @@ public abstract class BaseZombie : BaseCharacter
             color.a = a;
             yield return null;
         }
-        if (lossArmObj != null)
-            if (lossArmObj.activeInHierarchy)
-                GameEvents.OnReturnToPool(lossArmObj.name, lossArmObj);
 
         transform.rotation = Quaternion.Euler(0, 0, 0);
         LastZombieDieEvent?.Invoke(gameObject);
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        if (gameObject.activeInHierarchy)
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     protected override void ProperityUpgrade()
@@ -623,9 +600,8 @@ public abstract class BaseZombie : BaseCharacter
         base.InstantDead();
         DeadInWaveInfluence();
         IsDead = true;
-        if (lossArmObj != null)
-            GameEvents.OnReturnToPool(lossArmObj.name, lossArmObj);
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        if (gameObject.activeInHierarchy)
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     // 在动画器上调用
@@ -731,5 +707,27 @@ public abstract class BaseZombie : BaseCharacter
             return false;
 
         return armor.IsBlockBuff(hitPoint);
+    }
+
+    private void SpawnParticle(string name, Transform spawnPoint, Sprite sprite, float size)
+    {
+        if (spawnPoint == null)
+            return;
+        if (sprite == null)
+            return;
+        var obj = ParticlePool.Instance.GetFromPool(name);
+        if (obj == null)
+            return;
+        obj.transform.position = spawnPoint.position;
+        if (!obj.TryGetComponent<ParticleSystem>(out var particle))
+            return;
+        particle.textureSheetAnimation.SetSprite(0, sprite);
+        if (spawner != null)
+            particle.collision.SetPlane(0, spawner.rows[row].transform);
+        if (particle.TryGetComponent<ParticleSystemRenderer>(out var particleSystemRenderer))
+            particleSystemRenderer.sortingOrder = sortingGroup.sortingOrder + 1;
+        var mainParticle = particle.main;
+        mainParticle.startSize = size;
+        particle.Play();
     }
 }

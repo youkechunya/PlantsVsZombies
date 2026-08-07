@@ -14,11 +14,12 @@ public class ArmorData
     }
 
     [Header("防具")] public GameObject armor;
-    [Header("防具掉落特效")] public ParticleSystem drop;
     [Tooltip("防具总血量")] public int maxHP;
     [Header("外观阶段")] public Sprite[] appearances;
     [Header("受击音效")] public AudioClip[] hitSounds;
+    [Header("二类防具判定点")] public Transform checkPoint;
     [Header("防具中心点")] public Transform centerPoint;
+    [Header("掉落大小")] public float dropSize;
     [Header("防护角度范围")] public Vector2 defenseAngleRange = new(135, 225);
     [Header("防具类型")] public ArmorType type;
     /// <summary>
@@ -36,7 +37,7 @@ public class ArmorData
     public void Initialize()
     {
         if (maxHP == 0) Debug.LogError("谁家皇帝的防具");
-        if (centerPoint == null && type == ArmorType.II) Debug.LogError("你家二类防具中心点呢？");
+        if (checkPoint == null && type == ArmorType.II) Debug.LogError("你家二类防具中心点呢？");
         if (appearances == null) Debug.LogWarning("这个防具不会损坏（）");
         if (hitSounds == null) Debug.LogWarning("这个防具没有受击音效（）");
 

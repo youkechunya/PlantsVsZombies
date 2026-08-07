@@ -21,8 +21,8 @@ public class FogManager : MonoBehaviour
     private bool[,] fogGrid;
     private GameObject[,] fogObjGrid;
 
-    private Dictionary<SpriteRenderer, int> fogLightCount = new();
-
+    private readonly Dictionary<SpriteRenderer, int> fogLightCount = new();
+     
     private bool blowed;
     public bool Blowed
     {
@@ -38,7 +38,7 @@ public class FogManager : MonoBehaviour
         }
     }
 
-    private float returnDuration = 20f;
+    private readonly float returnDuration = 20f;
     private float currentTimer = 0f;
 
     private void Update()
@@ -83,7 +83,6 @@ public class FogManager : MonoBehaviour
                 fog.transform.localPosition = new(-4.4f + 0.8f * i, -4.8f + 0.87f * j);
                 fog.transform.localScale = Vector3.one * fogScale;
                 fog.layer = LayerMask.NameToLayer("Fog");
-                Debug.Log($"{i} , {j}");
                 fogGrid[i, j] = true;
                 fogObjGrid[i, j] = fog;
             }

@@ -29,12 +29,12 @@ public class SplitPea : PeaShooter
             splitShootDuration -= Time.deltaTime;
     }
 
-    protected override bool Detected(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
+    protected override bool Detected(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false, int detectedRow = -1)
     {
         if (splitShootDuration > 0)
             return false;
 
-        return base.Detected(detectedPoint, antiAir, dir, globalFind);
+        return base.Detected(detectedPoint, antiAir, dir, globalFind, detectedRow);
     }
 
     protected override void UpdateIdle()

@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class Cactus : PeaShooter
 {
-    private bool stretch;
-    private int projectileAttackableCount = 1;
+    protected bool stretch;
+    protected int projectileAttackableCount = 1;
+    protected bool antiAir;
 
     public override void Attack()
     {
@@ -15,7 +16,7 @@ public class Cactus : PeaShooter
         CactusProjectile projectile = pea.GetComponentInChildren<CactusProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(row, gameObject, antiAir: stretch);
+            projectile.InitializedProjectile(row, gameObject, antiAir: antiAir);
             projectile.attackableCount = projectileAttackableCount;
         }
         // ²¥·ÅÉùÒô
@@ -34,16 +35,13 @@ public class Cactus : PeaShooter
 
     protected override void UpdateIdle()
     {
-        stretch = false;
         if (!DetectedCondition())
         {
             animator.SetBool("Stretch", stretch);
             return;
         }
 
-        bool hasAirZombie = zombies.Any(z => z != null && z.flyable);
-        stretch = hasAirZombie;
-        animator.SetBool("Stretch", stretch);
+        UpdateStretchAnimation();
 
         shootCompleted = false;
         ChangeState(PlantState.Action);
@@ -56,9 +54,7 @@ public class Cactus : PeaShooter
 
     protected override void UpdateAction()
     {
-        bool hasAirZombie = zombies.Any(z => z != null && z.flyable);
-        stretch = hasAirZombie;
-        animator.SetBool("Stretch", stretch);
+        UpdateStretchAnimation();
         base.UpdateAction();
     }
 
@@ -81,4 +77,15 @@ public class Cactus : PeaShooter
             ShootCount = 2;
         }
     }
+
+    private void UpdateStretchAnimation()
+    {
+        bool hasAirZombie = zombies.Any(z => z != null && z.flying);
+        stretch = hasAirZombie;
+        animator.SetBool("Stretch", stretch);
+    }
+
+    protected void AntiAir() => antiAir = true;
+
+    protected void NonAntiAir() => antiAir = false;
 }

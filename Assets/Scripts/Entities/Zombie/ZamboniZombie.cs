@@ -106,21 +106,12 @@ public class ZamboniZombie : BaseZombie
 
     protected override void Initialized()
     {
+        base.Initialized();
         // ÷ÿ÷√±Íº«
-        charred = false;
         beDestroyByJalapeno = false;
-        IsDead = false;
-        Elite = false;
         caltrop = false;
-        controllable = false;
         startMoving = false;
-        gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
-        tag = Util.ZOMBIE_TAG;
-        enemyLayer = Util.PLANT_LAYER;
-        transform.rotation = Quaternion.Euler(0, 0, 0);
-        UpdateColor(new Color(1, 1, 1, 1));
         CurrentMoveSpeed = baseMoveSpeed;
-        currentDetectRange = baseDetectRange;
         detectedBoxSize = new Vector3(currentDetectRange, 3f);
         UpdateZamboniAppearance(0);
 

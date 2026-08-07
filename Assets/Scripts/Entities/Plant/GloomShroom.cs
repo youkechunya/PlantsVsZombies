@@ -25,7 +25,7 @@ public class GloomShroom : FumeShroom
                 var zombie = character as BaseZombie;
                 if (zombie != null)
                 {
-                    if (zombie.flyable)
+                    if (zombie.flying)
                         continue;
 
                     zombies.Add(zombie);
@@ -48,7 +48,7 @@ public class GloomShroom : FumeShroom
         {
             if (!hit.collider.TryGetComponent<BaseZombie>(out var zombie))
                 continue;
-            if (zombie.flyable)
+            if (zombie.flying)
                 continue;
 
             if (upgradeCount >= 1)
@@ -57,7 +57,7 @@ public class GloomShroom : FumeShroom
             }
             zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
             if (radiance)
-                Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
+                Util.SpawnSun(ObjectName.Sun, zombie.transform.position, 5);
         }
 
         if (Elite)

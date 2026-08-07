@@ -78,7 +78,8 @@ public class DancingZombie : BaseZombie
         if (splotlightObj != null)
         {
             splotlightObj.GetComponent<Splotlight>().follower = null;
-            GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
+            if (splotlightObj.activeInHierarchy)
+                GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
         }
         base.OnDisable();
     }

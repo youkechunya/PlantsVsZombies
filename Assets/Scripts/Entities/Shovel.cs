@@ -49,7 +49,7 @@ public class Shovel : Prop
                 ladder.RemoveLadder();
             }
 
-            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, currentFocusPlant.GetComponent<BasePlant>().unitValue / 2);
+            Util.SpawnSun(ObjectName.Sun, transform.position, currentFocusPlant.GetComponent<BasePlant>().unitValue / 2);
             propMovement.Cancel();
 
             focus = false;

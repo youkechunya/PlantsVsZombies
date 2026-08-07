@@ -54,7 +54,7 @@ public class Chomper : BasePlant
                 if (zombie.Health <= zombie.deadHP)
                     return;
 
-                if (zombie.flyable)
+                if (zombie.flying)
                     return;
             }
 
@@ -97,7 +97,8 @@ public class Chomper : BasePlant
         float minDistance = float.MaxValue;
         foreach (var hit in hits)
         {
-            BaseCharacter character = hit.GetComponent<BaseCharacter>();
+            if (!hit.TryGetComponent<BaseCharacter>(out var character))
+                continue;
             if (character.row != row)
                 continue;
 

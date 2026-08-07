@@ -87,8 +87,9 @@ public class FumeShroom : PeaShooter
             frozen = true;
         foreach (var hit in hits)
         {
-            BaseZombie zombie = hit.collider.GetComponent<BaseZombie>();
-            if (zombie.flyable)
+            if (!hit.collider.TryGetComponent<BaseZombie>(out var zombie))
+                continue;
+            if (zombie.flying)
                 continue;
             if (zombie.row != row)
                 continue;
@@ -99,11 +100,10 @@ public class FumeShroom : PeaShooter
                     zombie.buffManager.AddBuff(BuffType.Frozen, this);
                 else
                     zombie.buffManager.AddBuff(BuffType.Cold, this);
-
-                zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
-                if (radiance)
-                    Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
             }
+            zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
+            if (radiance)
+                Util.SpawnSun(ObjectName.Sun, zombie.transform.position, 5);
 
             // ≤•∑≈…˘“Ù
             int randomSound = Random.Range(0, shootSound.Length);

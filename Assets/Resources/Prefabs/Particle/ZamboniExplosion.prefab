@@ -4908,6 +4908,7 @@ GameObject:
   - component: {fileID: 4013260513985722084}
   - component: {fileID: 8129000407018193752}
   - component: {fileID: 4567736379969110615}
+  - component: {fileID: 6711215217940852383}
   m_Layer: 0
   m_Name: ZamboniExplosion
   m_TagString: Untagged
@@ -9793,3 +9794,15 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &6711215217940852383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6559088437761739684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0efc6fba7fb26764c9244fb1b1fa90d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

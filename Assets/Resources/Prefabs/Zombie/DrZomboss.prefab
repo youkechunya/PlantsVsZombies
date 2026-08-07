@@ -5208,72 +5208,58 @@ MonoBehaviour:
   originSize: 0.78
   fragile: 0
   radiance: 0
+  bewitched: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0, z: 0}
   health: 0
-  isDead: 0
   epicUnit: 0
-  ignoreNextDamage: 0
   mainPoint: {fileID: 729781656726669994}
-  defence: 1
   brightness: 1
   spriteList: []
   controllable: 1
+  buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
-  buffManager: {fileID: 0}
+  butteringable: 0
+  bewitchedable: 0
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
-  bewitched: 0
   butter: {fileID: 0}
-  butteringable: 0
-  flashBrightness: 3
-  flashSpeed: 2
   unitValue: 0
   upgradeCount: 0
-  elite: 0
-  isInvincible: 0
   getArmor: 0
-  getFirepower: 0
-  getSpeed: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
   row: 0
-  pause: 0
   inPool: 0
   isGrab: 0
-  flyable: 0
+  flying: 0
   diving: 0
-  projectileAttackable: 1
   bungi: 0
   giant: 1
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor: []
-  launchHeight: 9
-  launchDuration: 1
   zombieType: 25
-  waitingStart: 0
   detectedPoint: {fileID: 0}
   baseDetectRange: 0.05
-  currentDetectRange: 0
-  currentState: 0
   charred: 0
+  headSprite: {fileID: 0}
+  headSize: 0
+  headTransform: {fileID: 0}
   deadHP: 0
   attacking: 0
   lossArm: 0
-  lostArmPosition: {fileID: 0}
-  arm: {fileID: 0}
-  armSprite: {fileID: 0}
+  armTransform: {fileID: 0}
   armScale: 1
+  armSprite: {fileID: 0}
   hasArmor: 0
   armor: {fileID: 0}
   belongingWave: 0
   spawner: {fileID: 0}
-  headDrop: {fileID: 0}
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0

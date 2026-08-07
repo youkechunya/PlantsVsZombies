@@ -997,72 +997,58 @@ MonoBehaviour:
   originSize: 1
   fragile: 0
   radiance: 0
+  bewitched: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0.5, z: 0}
   health: 0
-  isDead: 0
   epicUnit: 1
-  ignoreNextDamage: 0
   mainPoint: {fileID: 0}
-  defence: 1
   brightness: 1
   spriteList: []
   controllable: 0
+  buffManager: {fileID: 0}
   slowable: 0
   frozenable: 0
-  buffManager: {fileID: 0}
+  butteringable: 0
+  bewitchedable: 0
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 1427806174573543698}
-  bewitched: 0
   butter: {fileID: 4114559119465372857}
-  butteringable: 0
-  flashBrightness: 3
-  flashSpeed: 2
   unitValue: 0
   upgradeCount: 0
-  elite: 0
-  isInvincible: 0
   getArmor: 0
-  getFirepower: 0
-  getSpeed: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
   row: 0
-  pause: 0
   inPool: 0
   isGrab: 0
-  flyable: 0
+  flying: 0
   diving: 0
-  projectileAttackable: 1
   bungi: 0
   giant: 1
   tallWall: 1
   regularUnit: 0
   charredPlants: []
   ironArmor: []
-  launchHeight: 9
-  launchDuration: 1
   zombieType: 34
-  waitingStart: 0
   detectedPoint: {fileID: 897497859516005867}
   baseDetectRange: 0.05
-  currentDetectRange: 0
-  currentState: 0
   charred: 0
+  headSprite: {fileID: 0}
+  headSize: 0
+  headTransform: {fileID: 0}
   deadHP: 0
   attacking: 0
   lossArm: 0
-  lostArmPosition: {fileID: 0}
-  arm: {fileID: 0}
-  armSprite: {fileID: 0}
+  armTransform: {fileID: 0}
   armScale: 1
+  armSprite: {fileID: 0}
   hasArmor: 0
   armor: {fileID: 0}
   belongingWave: 0
   spawner: {fileID: 0}
-  headDrop: {fileID: 0}
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
@@ -1197,25 +1183,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   primaryArmor:
     armor: {fileID: 3803796817446722171}
-    drop: {fileID: 0}
     maxHP: 3000
     appearances:
     - {fileID: 21300000, guid: 1d0c644c47a9a144ab7b0e75795fb8d7, type: 3}
     - {fileID: 21300000, guid: 36667f853ad05ff41b9ef393aa1f8347, type: 3}
     - {fileID: 21300000, guid: f757da53063bafa4a8706d263d185559, type: 3}
     hitSounds: []
-    centerPoint: {fileID: 0}
+    checkPoint: {fileID: 0}
+    centerPoint: {fileID: 6761413905888363091}
+    dropSize: 0.84
     defenseAngleRange: {x: 135, y: 225}
     type: 0
     criticalHps: 
     currentHP: 0
   secondaryArmor:
     armor: {fileID: 0}
-    drop: {fileID: 0}
     maxHP: 0
     appearances: []
     hitSounds: []
+    checkPoint: {fileID: 0}
     centerPoint: {fileID: 0}
+    dropSize: 0
     defenseAngleRange: {x: 135, y: 225}
     type: 0
     criticalHps: 

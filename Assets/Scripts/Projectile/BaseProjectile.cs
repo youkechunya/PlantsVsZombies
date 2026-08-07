@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class BaseProjectile : MonoBehaviour, IReturnable
 {
@@ -134,7 +135,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         BaseCharacter target = CheckEnemyBeHitInRange();
         if (target != null)
         {
-            Hit(target);
+            TryHit(target);
         }
         else
         {
@@ -195,16 +196,15 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                     return character;
                 }
 
+                if (character is DiggerZombie digger && digger.digging)
+                    continue;
+
                 // 行数判定
                 if (character.row != row && row < 10)
                     continue;
 
                 // 绝对免疫判定
                 if (collider.CompareTag("AbsoluteImmunity"))
-                    continue;
-
-                // 可攻击性判定
-                if (!character.projectileAttackable)
                     continue;
 
                 return character;
@@ -249,10 +249,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                 if (collider.CompareTag("AbsoluteImmunity"))
                     continue;
 
-                // 可攻击性判定
-                if (!character.projectileAttackable)
-                    continue;
-
                 list.Add(character.gameObject);
             }
         }
@@ -293,7 +289,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         damage = (int)(baseDamage);
     }
 
-    protected void Hit(BaseCharacter beHitObject)
+    protected void TryHit(BaseCharacter beHitObject)
     {
         if (beHitObject == null)
             return;
@@ -304,15 +300,18 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         }
 
         // 如果不能对空但判定者在空中就跳过
-        if (!antiAir && beHitObject.flyable)
+        if (!antiAir && beHitObject.flying)
             return;
 
         // 如果对空但判定者在地上也要跳过
-        if (antiAir && !beHitObject.flyable)
+        if (antiAir && !beHitObject.flying)
             return;
 
         // 潜水的也打不到
         if (beHitObject.diving)
+            return;
+
+        if (beHitObject is DiggerZombie digger && digger.digging)
             return;
 
         if (beHitObject.row == row || row >= 10)
@@ -341,7 +340,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     protected virtual void HitSpecialEffect()
     {
         if (radiance)
-            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, 5);
+            Util.SpawnSun(ObjectName.Sun, transform.position, 5);
 
         if (hitParticle != null)
         {

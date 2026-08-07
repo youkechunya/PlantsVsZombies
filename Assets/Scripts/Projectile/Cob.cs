@@ -58,7 +58,7 @@ public class Cob : MonoBehaviour
     {
         if (radiance)
         {
-            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, 5);
+            Util.SpawnSun(ObjectName.Sun, transform.position, 5);
         }
         if (popcorn != null)
         {

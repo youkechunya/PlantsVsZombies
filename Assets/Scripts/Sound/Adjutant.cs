@@ -61,6 +61,8 @@ public class Adjutant : MonoBehaviour
             Debug.LogError($"Œ¥’“µΩ“Ù–ß: {clipName}");
             return;
         }
+        if (adjutant.isPlaying)
+            return;
         adjutant.clip = clip;
         adjutant.volume = AudioManager.Instance.SFXVolume;
         adjutant.Play();

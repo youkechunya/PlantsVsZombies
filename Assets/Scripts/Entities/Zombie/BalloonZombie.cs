@@ -2,16 +2,14 @@ using UnityEngine;
 
 public class BalloonZombie : BaseZombie
 {
-    public bool flying;
     [SerializeField] protected LayerMask poolLayer;
 
     protected override void Initialized()
     {
-        flyable = true;
+        base.Initialized();
         flying = true;
         AudioManager.Instance.sfxPool.PlaySFX("ballooninflate");
         OnArmorBreak += BreakArmor;
-        base.Initialized();
         animator.SetBool("Moving", true);
     }
 
@@ -39,7 +37,6 @@ public class BalloonZombie : BaseZombie
         if (IsDead) return;
 
         flying = false;
-        flyable = false;
         AudioManager.Instance.sfxPool.PlaySFX("balloon_pop");
         RaycastHit2D checkPool = Physics2D.Raycast(detectedPoint.position + new Vector3(0, -0.2f, 0), -transform.right, 9f, poolLayer);
         if (checkPool.collider != null)

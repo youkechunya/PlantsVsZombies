@@ -210,10 +210,10 @@ public class PotatoMine : BasePlant
         if (!collision.TryGetComponent(out BaseZombie zombie))
             return;
 
-        if (collision.CompareTag("Plant") || collision.CompareTag("AbsoluteImmunity"))
+        if (collision.CompareTag(tag) || collision.CompareTag("AbsoluteImmunity"))
             return;
 
-        if (zombie.flyable)
+        if (zombie.flying)
             return;
 
         if (zombie.row != row)

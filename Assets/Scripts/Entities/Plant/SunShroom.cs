@@ -75,7 +75,7 @@ public class SunShroom : SunFlower
     {
         for (int i = 0; i < produceCount; i++)
         {
-            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, eachSunCost);
+            Util.SpawnSun(ObjectName.Sun, transform.position, eachSunCost);
             veterancySystem.Experiment += (int)(eachSunCost * 0.6f);
         }
     }
@@ -83,7 +83,7 @@ public class SunShroom : SunFlower
     private void SpecialSun()
     {
         int randomSun = Random.Range(1, unLockSunCount);
-        GameObject sun = Util.SpawnSun(sunList[randomSun], transform.position, eachSunCost);
+        GameObject sun = Util.SpawnSun(sunList[randomSun].name, transform.position, eachSunCost);
         sun.GetComponent<SpecialSun>().enemyLayer = enemyLayer;
         sun.GetComponent<SpecialSun>().Spawner = gameObject;
     }

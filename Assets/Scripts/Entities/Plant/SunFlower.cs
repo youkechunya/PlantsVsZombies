@@ -95,7 +95,7 @@ public class SunFlower : BasePlant
     {
         for (int i = 0; i < produceCount; i++)
         {
-            Util.SpawnSun(ObjectManager.Instance.sun, transform.position, eachSunCost);
+            Util.SpawnSun(ObjectName.Sun, transform.position, eachSunCost);
             veterancySystem.Experiment += (int)(eachSunCost * 0.6f);
         }
     }

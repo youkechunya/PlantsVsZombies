@@ -86,10 +86,14 @@ public static class Util
             .SetEase(Ease.OutQuad);
     }
 
-    public static GameObject SpawnSun(GameObject sun, Vector3 spawnPoint, int sunValue)
+    public static GameObject SpawnSun(string sun, Vector3 spawnPoint, int sunValue)
     {
         // 获取阳光
-        GameObject sunObj = ObjectPool.Instance.GetFromPool(sun.name);
+        GameObject sunObj = ObjectPool.Instance.GetFromPool(sun);
+
+        if (sunObj == null)
+            return null;
+
         sunObj.transform.position = spawnPoint;
         // 随机偏移
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);

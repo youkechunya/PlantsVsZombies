@@ -52,7 +52,7 @@ public class IceShroom : BasePlant
             if (Elite)
                 zombie.buffManager.AddBuff(BuffType.Poison, this);
 
-            if (zombie.flyable)
+            if (zombie.flying)
                 zombie.buffManager.AddBuff(BuffType.Cold, this);
             else
             {
@@ -62,7 +62,7 @@ public class IceShroom : BasePlant
             }
 
             if (radiance)
-                Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
+                Util.SpawnSun(ObjectName.Sun, zombie.transform.position, 5);
         }
 
         bossBalls.Clear();

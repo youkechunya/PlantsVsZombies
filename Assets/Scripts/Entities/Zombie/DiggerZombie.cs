@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DiggerZombie : BaseZombie
 {
-    protected bool digging = true;
+    public bool digging = true;
     [SerializeField] protected bool spawnable = false;
     protected bool Spawnable
     {
@@ -31,13 +31,14 @@ public class DiggerZombie : BaseZombie
         rotate = true;
         Spawnable = false;
         spawnIndex = 0;
-        projectileAttackable = false;
         hasPickaxe = true;
         int lostPickaxeLayer = animator.GetLayerIndex("LostPickaxe");
         animator.SetLayerWeight(lostPickaxeLayer, 0);
         int lostArmLayer = animator.GetLayerIndex("LostArm");
         animator.SetLayerWeight(lostArmLayer, 0);
         OnIronItemLost += OnPickaxeLost;
+        slowable = false;
+        frozenable = false;
     }
 
     protected override void WaitingEvent()
@@ -80,8 +81,10 @@ public class DiggerZombie : BaseZombie
                 rotate = false;
 
             digging = false;
+            slowable = true;
+            frozenable = true;
+
             animator.SetTrigger("Unearthed");
-            projectileAttackable = true;
             if (Spawnable)
             {
                 GameObject zombie = ObjectPool.Instance.GetFromPool(spawnZombies[spawnIndex].name);

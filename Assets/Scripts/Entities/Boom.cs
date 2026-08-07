@@ -33,7 +33,8 @@ public class Boom : MonoBehaviour
 
     private readonly List<BaseCharacter> effectCharacter = new();
 
-    public void InitializedBoom(float boomRadius, GameObject owner, LayerMask enemyLayer, HashSet<int> effectRows, int damage = 1800, DamageType damageType = DamageType.True, bool isJalapeno = false, bool radiance = false, bool blockable = false)
+    public void InitializedBoom(float boomRadius, GameObject owner, LayerMask enemyLayer, HashSet<int> effectRows,
+        int damage = 1800, DamageType damageType = DamageType.True, bool isJalapeno = false, bool radiance = false, bool blockable = false, bool attackAllCase = true)
     {
         this.BoomRadius = boomRadius;
         this.Owner = owner;
@@ -56,6 +57,9 @@ public class Boom : MonoBehaviour
                 if (owner != null && zombie.charredPlants.Contains(owner))
                     continue;
 
+                if (!attackAllCase && (zombie.flying || (zombie is DiggerZombie digger && digger.digging)))
+                    continue;
+
                 if (collider.TryGetComponent(out ZamboniZombie zamboni))
                 {
                     zamboni.BeDestroyByJalapeno = isJalapeno;
@@ -67,10 +71,10 @@ public class Boom : MonoBehaviour
                 zombie.charred = damageType == DamageType.True;
                 if (IsJalapeno)
                 {
-                    //zombie.CancelFrozenAndSlowed();
+                    zombie.CancelFrozen();
                 }
                 if (radiance)
-                    Util.SpawnSun(ObjectManager.Instance.sun, zombie.transform.position, 5);
+                    Util.SpawnSun(ObjectName.Sun, zombie.transform.position, 5);
                 zombie.TakeDamage(Owner, damage, transform.position, DamageType);
                 if (owner != null)
                     zombie.charredPlants.Add(owner);
@@ -90,7 +94,7 @@ public class Boom : MonoBehaviour
                 effectCharacter.Add(plant);
 
                 if (radiance)
-                    Util.SpawnSun(ObjectManager.Instance.sun, plant.transform.position, 5);
+                    Util.SpawnSun(ObjectName.Sun, plant.transform.position, 5);
             }
             else if (collider.TryGetComponent(out BossBall ball))
             {

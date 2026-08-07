@@ -170,7 +170,8 @@ public class BungiZombie : BaseZombie
                     // ±Ä¼«»ØÈ¥
                     transform.DOMoveY(9, 0.5f).OnComplete(() =>
                     {
-                        GameEvents.OnReturnToPool(targetObj.name, targetObj);
+                        if (targetObj.activeInHierarchy)
+                            GameEvents.OnReturnToPool(targetObj.name, targetObj);
                         InstantDead();
                     });
                 });
@@ -212,7 +213,8 @@ public class BungiZombie : BaseZombie
         }
         transform.DOMoveY(9, 1f).OnComplete(() =>
         {
-            GameEvents.OnReturnToPool(targetObj.name, targetObj);
+            if (targetObj.activeInHierarchy)
+                GameEvents.OnReturnToPool(targetObj.name, targetObj);
             InstantDead();
         });
     }

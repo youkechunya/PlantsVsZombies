@@ -113,6 +113,7 @@ public class ZombieSpawner : MonoBehaviour
                 else
                     collRange = new Vector2[] { new(-9, 0), new(9, 0) };
                 edge.points = collRange;
+                rows.Add(i, row);
                 rowY -= LevelManager.Instance.rowOffset;
             }
 
@@ -170,6 +171,8 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private Transform backgroundTransform;
 
     [SerializeField] private ZombieData boss;
+
+    public Dictionary<int, GameObject> rows = new();
 
     private void Start()
     {

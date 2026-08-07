@@ -22,7 +22,7 @@ public class Blover : BasePlant
             if (!coll.TryGetComponent(out BaseZombie zombie))
                 continue;
 
-            if (zombie.flyable)
+            if (zombie.flying)
             {
                 zombie.transform.DOMoveX(10, 1f).OnComplete(() => zombie.InstantDead());
             }

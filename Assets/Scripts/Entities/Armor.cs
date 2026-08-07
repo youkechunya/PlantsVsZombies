@@ -1,5 +1,7 @@
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 public class Armor : MonoBehaviour
 {
@@ -99,7 +101,7 @@ public class Armor : MonoBehaviour
             else
             {
                 // 如果被二类防具挡住则免疫此次攻击的减速中毒和冰冻效果
-                if (activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.centerPoint, hitPoint)))
+                if (activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.checkPoint, hitPoint)))
                 {
                     ArmorDefend(activeArmor, attacker, damage, hitPoint);
                 }
@@ -221,8 +223,7 @@ public class Armor : MonoBehaviour
 
         spriteRenderer.sprite = null;
 
-        if (armor.drop != null)
-            armor.drop.Play();
+        SpawnParticle(ObjectName.Prop, armor.centerPoint, armor.GetCurrentAppearance(), armor.dropSize);
     }
 
     public void BeCharred()
@@ -282,7 +283,28 @@ public class Armor : MonoBehaviour
         if (activeArmor == null) return false;
 
         if (activeArmor.type == ArmorData.ArmorType.II)
-            return activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.centerPoint, hitPoint));
+            return activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.checkPoint, hitPoint));
         return false;
+    }
+
+    private void SpawnParticle(string name, Transform spawnPoint, Sprite sprite, float size)
+    {
+        if (spawnPoint == null)
+            return;
+        if (sprite == null)
+            return;
+        var obj = ParticlePool.Instance.GetFromPool(name);
+        if (obj == null)
+            return;
+        obj.transform.position = spawnPoint.position;
+        if (!obj.TryGetComponent<ParticleSystem>(out var particle))
+            return;
+        particle.textureSheetAnimation.SetSprite(0, sprite);
+        particle.collision.SetPlane(0, character.spawner.rows[character.row].transform);
+        if (particle.TryGetComponent<ParticleSystemRenderer>(out var particleSystemRenderer))
+            particleSystemRenderer.sortingOrder = character.sortingGroup.sortingOrder + 1;
+        var mainParticle = particle.main;
+        mainParticle.startSize = size;
+        particle.Play();
     }
 }

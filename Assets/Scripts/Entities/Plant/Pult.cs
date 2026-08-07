@@ -46,8 +46,6 @@ public class Pult : BasePlant
     protected override void OnDisable()
     {
         base.OnDisable();
-        //OnFearEvent -= OnFear;
-        //OnFearReliefEvent -= OnFearRelief;
     }
 
     protected virtual void Initial()
@@ -129,7 +127,10 @@ public class Pult : BasePlant
                         continue;
                     }
 
-                    if (zombie.flyable)
+                    if (zombie.flying)
+                        continue;
+
+                    if (zombie is DiggerZombie digger && digger.digging)
                         continue;
 
                     // 如果不需要全局查找则如果僵尸不在当前行就跳过

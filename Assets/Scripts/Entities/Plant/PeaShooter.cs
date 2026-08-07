@@ -141,14 +141,14 @@ public class PeaShooter : BasePlant
         return Detected(transform.position, false, transform.right);
     }
 
-    protected virtual bool Detected(Vector2 detectedPoint, bool antiAir, Vector3 dir, bool globalFind = false)
+    protected virtual bool Detected(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false,int detectedRow = -1)
     {
         if (shootDuration > 0)
             return false;
 
         // 检测前方是否有僵尸
-        Vector2 boxCenter = detectedPoint + Vector2.right * (detectedRange / 2f);
-        Vector2 boxSize = new(detectedRange, 2f);
+        Vector2 boxCenter = detectedPoint + dir * (detectedRange / 2f);
+        Vector2 boxSize = new(detectedRange, 1f);
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         Collider2D[] hits = Physics2D.OverlapBoxAll(boxCenter, boxSize, angle, enemyLayer);
         if (hits.Length == 0)
@@ -168,7 +168,15 @@ public class PeaShooter : BasePlant
                         continue;
                     if (zombie.diving)
                         continue;
-                    if (antiAir || (!antiAir && !zombie.flyable))
+
+                    if (zombie is DiggerZombie digger && digger.digging)
+                        continue;
+
+                    if (globalFind && detectedRow != -1)
+                        if (detectedRow != zombie.row)
+                            continue;
+
+                    if (antiAir || (!antiAir && !zombie.flying))
                         zombies.Add(zombie);
                 }
             }

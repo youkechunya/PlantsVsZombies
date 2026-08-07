@@ -45,12 +45,24 @@ public class BuffManager : MonoBehaviour
 
     public void AddBuff(BuffType buffType, BaseCharacter caster)
     {
+        if (!character.slowable && buffType == BuffType.Cold)
+            return;
+
+        if (!character.frozenable && buffType == BuffType.Frozen)
+            return;
+
+        if (!character.butteringable && buffType == BuffType.Buttering)
+            return;
+
+        if (!character.bewitchedable && buffType == BuffType.Bewitched)
+            return;
+
         var buff = BuffLibrary.GetBuff(buffType);
         if (buff != null)
             AddBuff(buff, caster);
     }
 
-    public void AddBuff(BuffData buff, BaseCharacter caster)
+    private void AddBuff(BuffData buff, BaseCharacter caster)
     {
         if (character.IsDead)
             return;
@@ -101,7 +113,8 @@ public class BuffManager : MonoBehaviour
 
     private void RemoveAllBuff()
     {
-        foreach (var buff in activeBuffs)
+        var buffsToRemove = new List<BaseBuff>(activeBuffs);
+        foreach (var buff in buffsToRemove)
         {
             buff.OnRemove();
         }

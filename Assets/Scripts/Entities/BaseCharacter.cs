@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
-using static UnityEngine.Rendering.DebugUI;
 
 public class BaseCharacter : MonoBehaviour
 {
@@ -21,9 +20,9 @@ public class BaseCharacter : MonoBehaviour
     public Attribute maxHealth = new(300);
     public Attribute damageMultiplier = new(1f);
 
-    public bool fragile;
-    public bool radiance;
-    public bool bewitched;
+    [HideInInspector] public bool fragile;
+    [HideInInspector] public bool radiance;
+    [HideInInspector] public bool bewitched;
     private bool fear;
     public bool Fear
     {
@@ -48,7 +47,7 @@ public class BaseCharacter : MonoBehaviour
     protected const float ANIMATOR_SLOWED_SPEED = 0.5f;
     protected const float ANIMATOR_POISONING_SPEED = 0.8f;
 
-    public SortingGroup sortingGroup;
+    [HideInInspector] public SortingGroup sortingGroup;
 
     [Header("生成时的偏移量")]
     public Vector3 spawnOffset;
@@ -76,7 +75,7 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 死亡标记
     /// </summary>
-    [SerializeField] protected bool isDead;
+    protected bool isDead;
     public bool IsDead
     {
         get { return isDead; }
@@ -90,7 +89,7 @@ public class BaseCharacter : MonoBehaviour
     [HideInInspector] public bool epicUnit;
     protected float getInvulnerateDuration = 30f;
     protected float nextInvulnerateTime = 30f;
-    [SerializeField] private bool ignoreNextDamage;
+    private bool ignoreNextDamage;
     public bool IgnoreNextDamage
     {
         get => ignoreNextDamage;
@@ -119,14 +118,14 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 防御力
     /// </summary>
-    [SerializeField] protected float defence = 1;
+    protected float defence = 1;
     protected float defenceBeforeChange;
 
     #region 渲染器
     /// <summary>
     /// 亮度
     /// </summary>
-    public float brightness = 1f;
+    [HideInInspector] public float brightness = 1f;
 
     // PropertyBlock只在渲染时临时修改，不占用额外显存
     /// <summary>
@@ -136,7 +135,7 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 渲染器
     /// </summary>
-    public List<SpriteRenderer> spriteList;
+    [HideInInspector] public List<SpriteRenderer> spriteList;
     protected static readonly int BrightnessID = Shader.PropertyToID("_Brightness");
     protected static readonly int ColorID = Shader.PropertyToID("_Color");
     #endregion
@@ -151,16 +150,17 @@ public class BaseCharacter : MonoBehaviour
     /// </summary>
     public bool controllable = true;
 
-    public BuffManager buffManager;
+    [HideInInspector] public BuffManager buffManager;
 
-    public bool slowable;
-    public bool frozenable;
+    public bool slowable = true;
+    public bool frozenable = true;
+    public bool butteringable = true;
+    public bool bewitchedable = true;
 
     [SerializeField] private GameObject iceTrap;
     [SerializeField] private Transform iceTrapPosition;
 
     [SerializeField] private GameObject butter;
-    [SerializeField] protected bool butteringable = true;
 
     private Coroutine forceProtectingCoroutine;
     public bool ForceProtecting { get; private set; }
@@ -187,11 +187,8 @@ public class BaseCharacter : MonoBehaviour
         ForceProtecting = false;
     }
 
-    #region 视觉效果
-    [Header("视觉效果")]
-    [SerializeField] private float flashBrightness = 3f;
-    [SerializeField] private float flashSpeed = 2f;
-    #endregion
+    private readonly float flashBrightness = 3f;
+    private readonly float flashSpeed = 2f;
 
     #region 等级
     [HideInInspector] public int unitValue;
@@ -200,7 +197,7 @@ public class BaseCharacter : MonoBehaviour
     /// 升级次数
     /// </summary>
     [HideInInspector] public int upgradeCount = 0;
-    [SerializeField] protected bool elite;
+    protected bool elite;
     public bool Elite
     {
         get => elite;
@@ -226,7 +223,7 @@ public class BaseCharacter : MonoBehaviour
             veterancySystem.OriginRank(originRank);
         }
     }
-    [SerializeField] private bool isInvincible = false;
+    private bool isInvincible = false;
     public bool IsInvincible
     {
         get => isInvincible;
@@ -239,8 +236,8 @@ public class BaseCharacter : MonoBehaviour
 
     #region Buff
     [Header("Buff")]
-    public bool getArmor;
-    [SerializeField] private bool getFirepower;
+    [HideInInspector] public bool getArmor;
+    private bool getFirepower;
     public bool GetFirepower
     {
         get => getFirepower;
@@ -254,7 +251,7 @@ public class BaseCharacter : MonoBehaviour
             }
         }
     }
-    [SerializeField] private bool getSpeed;
+    private bool getSpeed;
     public bool GetSpeed
     {
         get => getSpeed;
@@ -280,9 +277,9 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 自上往下数
     /// </summary>
-    public int row;
+    [HideInInspector] public int row;
 
-    [SerializeField] private bool pause;
+    private bool pause;
     public bool Pause
     {
         get { return pause; }
@@ -321,27 +318,23 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 是否在水池中
     /// </summary>
-    public bool inPool;
+    [HideInInspector] public bool inPool;
     /// <summary>
     /// 是否被水草抓住
     /// </summary>
-    public bool isGrab;
+    [HideInInspector] public bool isGrab;
     /// <summary>
     /// 是否为飞行物
     /// </summary>
-    public bool flyable;
+    [HideInInspector] public bool flying;
     /// <summary>
     /// 是否在潜水
     /// </summary>
-    public bool diving;
-    /// <summary>
-    /// 是否可被子弹打中
-    /// </summary>
-    public bool projectileAttackable = true;
+    [HideInInspector] public bool diving;
     /// <summary>
     /// 是否可被叶子保护伞弹走
     /// </summary>
-    public bool bungi;
+    [HideInInspector] public bool bungi;
     /// <summary>
     /// 是否为大型实体（无法被大嘴花秒杀）
     /// </summary>
@@ -358,15 +351,15 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 当前是否受到灰烬伤害（每个灰烬只结算一次）
     /// </summary>
-    public List<GameObject> charredPlants = new();
+    [HideInInspector] public List<GameObject> charredPlants = new();
 
     /// <summary>
     /// 铁质防具
     /// </summary>
     public GameObject[] ironArmor;
 
-    [SerializeField] protected float launchHeight = 9f;
-    [SerializeField] protected float launchDuration = 1f;
+    protected float launchHeight = 9f;
+    protected float launchDuration = 1f;
 
     protected virtual void Awake()
     {
@@ -443,14 +436,13 @@ public class BaseCharacter : MonoBehaviour
         ClearBuffIcon();
 
         Elite = false;
-        isDead = false;
+        IsDead = false;
         ForceProtecting = false;
         fragile = false;
         radiance = false;
         Fear = false;
 
-        flyable = false;
-        projectileAttackable = true;
+        flying = false;
         IgnoreNextDamage = false;
         inPool = false;
         isGrab = false;
