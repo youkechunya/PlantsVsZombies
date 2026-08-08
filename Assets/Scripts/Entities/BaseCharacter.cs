@@ -54,7 +54,6 @@ public class BaseCharacter : MonoBehaviour
 
     #region ÉúÃü
     public Action OnHealthBarUpdate;
-    protected GameObject healthBar;
 
     /// <summary>
     /// Ê£ÓàÑªÁ¿
@@ -86,7 +85,7 @@ public class BaseCharacter : MonoBehaviour
         }
     }
 
-    [HideInInspector] public bool epicUnit;
+    public bool epicUnit;
     protected float getInvulnerateDuration = 30f;
     protected float nextInvulnerateTime = 30f;
     private bool ignoreNextDamage;
@@ -367,7 +366,6 @@ public class BaseCharacter : MonoBehaviour
         sortingGroup = GetComponent<SortingGroup>();
         veterancySystem = GetComponent<VeterancySystem>();
         propertyBlocks = new MaterialPropertyBlock();
-        healthBar = GetComponentInChildren<HealthBar>().gameObject;
         buffManager = GetComponent<BuffManager>();
         iceTrapPosition = transform.Find("IceTrapPosition");
         mainPoint = transform.Find("MainPoint");
@@ -384,7 +382,6 @@ public class BaseCharacter : MonoBehaviour
 
     protected virtual void Update()
     {
-        healthBar.SetActive(GlobalManager.Instance.showHealthBar);
         if (!elite)
             return;
 

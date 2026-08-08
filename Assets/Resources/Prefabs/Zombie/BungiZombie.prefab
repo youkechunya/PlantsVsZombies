@@ -997,6 +997,44 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &3267405792498100439
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7487244338422753718}
+  m_Layer: 9
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7487244338422753718
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3267405792498100439}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 600141226799261145}
+  - {fileID: 6574368007069529409}
+  - {fileID: 6416402638496670164}
+  m_Father: {fileID: 5696285253091991281}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -0.000020981}
+  m_SizeDelta: {x: 100, y: 16.676}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3412923584063651744
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,9 +1237,7 @@ RectTransform:
   m_LocalScale: {x: 0.0066666664, y: 0.0066666664, z: 0.0066666664}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 600141226799261145}
-  - {fileID: 6574368007069529409}
-  - {fileID: 6416402638496670164}
+  - {fileID: 7487244338422753718}
   m_Father: {fileID: 5047370893385959466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1374,6 +1410,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
+  visableChangeable: 0
 --- !u!1 &4225590526445382959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1651,17 +1688,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5244915878234242435}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5696285253091991281}
+  m_Father: {fileID: 7487244338422753718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.000019073486}
+  m_SizeDelta: {x: 0, y: -0.00010108948}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3578079975787581013
 CanvasRenderer:
@@ -1894,17 +1931,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6527573689417156558}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5696285253091991281}
+  m_Father: {fileID: 7487244338422753718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.000019073486}
+  m_SizeDelta: {x: 0, y: -0.00010108948}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3300175307929512629
 CanvasRenderer:
@@ -2298,72 +2335,58 @@ MonoBehaviour:
   originSize: 1
   fragile: 0
   radiance: 0
+  bewitched: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: 0.54, z: 0}
   health: 0
-  isDead: 0
   epicUnit: 0
-  ignoreNextDamage: 0
   mainPoint: {fileID: 0}
-  defence: 1
   brightness: 1
   spriteList: []
   controllable: 1
+  buffManager: {fileID: 0}
   slowable: 1
   frozenable: 0
-  buffManager: {fileID: 0}
+  butteringable: 1
+  bewitchedable: 1
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
-  bewitched: 0
   butter: {fileID: 5467927549366761978}
-  butteringable: 1
-  flashBrightness: 3
-  flashSpeed: 2
   unitValue: 0
   upgradeCount: 0
-  elite: 0
-  isInvincible: 0
   getArmor: 0
-  getFirepower: 0
-  getSpeed: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
   row: 0
-  pause: 0
   inPool: 0
   isGrab: 0
-  flyable: 0
+  flying: 0
   diving: 0
-  projectileAttackable: 1
   bungi: 0
   giant: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor: []
-  launchHeight: 9
-  launchDuration: 1
   zombieType: 20
-  waitingStart: 0
   detectedPoint: {fileID: 0}
   baseDetectRange: 0.05
-  currentDetectRange: 0
-  currentState: 0
   charred: 0
+  headSprite: {fileID: 0}
+  headSize: 0
+  headTransform: {fileID: 0}
   deadHP: 0
   attacking: 0
   lossArm: 0
-  lostArmPosition: {fileID: 0}
-  arm: {fileID: 0}
-  armSprite: {fileID: 0}
+  armTransform: {fileID: 0}
   armScale: 1
+  armSprite: {fileID: 0}
   hasArmor: 0
   armor: {fileID: 0}
   belongingWave: 0
   spawner: {fileID: 0}
-  headDrop: {fileID: 0}
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
@@ -2690,17 +2713,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8683274294974966057}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5696285253091991281}
+  m_Father: {fileID: 7487244338422753718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.000019073486}
+  m_SizeDelta: {x: 0, y: -0.00010108948}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8025572268303104400
 CanvasRenderer:

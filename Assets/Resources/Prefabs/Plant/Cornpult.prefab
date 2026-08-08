@@ -362,17 +362,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 971320961282121597}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3811827400640127530}
+  m_Father: {fileID: 4095769976413485641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.0000371933}
+  m_SizeDelta: {x: 0, y: -0.00010108948}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6379637988432190952
 CanvasRenderer:
@@ -905,6 +905,44 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2097014499992475727
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4095769976413485641}
+  m_Layer: 9
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4095769976413485641
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097014499992475727}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2566386243796692265}
+  - {fileID: 8562572476397262114}
+  - {fileID: 3735518817702727707}
+  m_Father: {fileID: 3811827400640127530}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -0.000032425}
+  m_SizeDelta: {x: 100, y: 16.676}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3008593196817837116
 GameObject:
   m_ObjectHideFlags: 0
@@ -1107,9 +1145,7 @@ RectTransform:
   m_LocalScale: {x: 0.007901235, y: 0.007901235, z: 0.007901235}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 2566386243796692265}
-  - {fileID: 8562572476397262114}
-  - {fileID: 3735518817702727707}
+  - {fileID: 4095769976413485641}
   m_Father: {fileID: 6971184916198156385}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1282,6 +1318,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
+  visableChangeable: 0
 --- !u!1 &5732176646048550652
 GameObject:
   m_ObjectHideFlags: 0
@@ -1895,17 +1932,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7309183060533130339}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3811827400640127530}
+  m_Father: {fileID: 4095769976413485641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.0000371933}
+  m_SizeDelta: {x: 0, y: -0.00010108948}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2267623005899377340
 CanvasRenderer:
@@ -2306,17 +2343,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8629501318461857655}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3811827400640127530}
+  m_Father: {fileID: 4095769976413485641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.0000371933}
+  m_SizeDelta: {x: 0, y: -0.00010108948}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5979756429130835269
 CanvasRenderer:
@@ -2542,53 +2579,41 @@ MonoBehaviour:
   originSize: 0.81
   fragile: 0
   radiance: 0
+  bewitched: 0
   currentSpeed: 0
   sortingGroup: {fileID: 0}
   spawnOffset: {x: 0, y: -0.1, z: 0}
   health: 0
-  isDead: 0
   epicUnit: 0
-  ignoreNextDamage: 0
   mainPoint: {fileID: 0}
-  defence: 1
   brightness: 1
   spriteList: []
   controllable: 1
+  buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
-  buffManager: {fileID: 0}
+  butteringable: 1
+  bewitchedable: 1
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
-  bewitched: 0
   butter: {fileID: 0}
-  butteringable: 1
-  flashBrightness: 3
-  flashSpeed: 2
   unitValue: 0
   upgradeCount: 0
-  elite: 0
-  isInvincible: 0
   getArmor: 0
-  getFirepower: 0
-  getSpeed: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
   row: 0
-  pause: 0
   inPool: 0
   isGrab: 0
-  flyable: 0
+  flying: 0
   diving: 0
-  projectileAttackable: 1
   bungi: 0
   giant: 0
   tallWall: 0
   regularUnit: 1
   charredPlants: []
   ironArmor: []
-  launchHeight: 9
-  launchDuration: 1
   seedData: {fileID: 11400000, guid: c194d6acf63761049bbd5ddc4ec4c097, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
   currentState: 0

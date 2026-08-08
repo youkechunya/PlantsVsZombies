@@ -101,7 +101,6 @@ public class PickedBungiZombie : BaseZombie
 
     protected override void Update()
     {
-        healthBar.SetActive(GlobalManager.Instance.showHealthBar);
         if (!elite)
             return;
 

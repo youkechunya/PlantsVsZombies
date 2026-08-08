@@ -128,7 +128,6 @@ public class ZamboniZombie : BaseZombie
 
     protected override void Update()
     {
-        healthBar.SetActive(GlobalManager.Instance.showHealthBar);
         if (WaitingStart || IsDead)
             return;
 

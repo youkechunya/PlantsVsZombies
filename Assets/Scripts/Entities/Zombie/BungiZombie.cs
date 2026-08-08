@@ -228,7 +228,6 @@ public class BungiZombie : BaseZombie
 
     protected override void Update()
     {
-        healthBar.SetActive(GlobalManager.Instance.showHealthBar);
         if (!elite)
             return;
 

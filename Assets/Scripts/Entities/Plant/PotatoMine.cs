@@ -74,7 +74,6 @@ public class PotatoMine : BasePlant
 
     protected override void Update()
     {
-        healthBar.SetActive(GlobalManager.Instance.showHealthBar);
         if (Pause)
             return;
 

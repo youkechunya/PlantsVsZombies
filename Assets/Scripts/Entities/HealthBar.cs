@@ -11,15 +11,19 @@ public class HealthBar : MonoBehaviour
 
     public Image border;
 
+    public bool visibleUpdatable = true;
+    private GameObject bar;
+
     private void Awake()
     {
+        bar = transform.GetChild(0).gameObject;
         Canvas canvas = GetComponent<Canvas>();
         canvas.sortingLayerName = "Character";
         canvas.sortingOrder = 999;
         character = GetComponentInParent<BaseCharacter>();
         healthSlider = GetComponent<Slider>();
         healthSlider.interactable = false;
-        healthImage = transform.Find("Health").GetComponent<Image>();
+        healthImage = bar.transform.Find("Health").GetComponent<Image>();
         gradient.mode = GradientMode.Fixed;
         gradient.colorKeys = new GradientColorKey[]
         {
@@ -28,12 +32,7 @@ public class HealthBar : MonoBehaviour
             new(Color.green,1)
         };
         character.OnHealthBarUpdate += OnHealthChanged;
-        border = transform.Find("Border").GetComponent<Image>();
-    }
-
-    private void OnEnable()
-    {
-        gameObject.SetActive(GlobalManager.Instance.showHealthBar);
+        border = bar.transform.Find("Border").GetComponent<Image>();
     }
 
     private void Update()
@@ -41,6 +40,8 @@ public class HealthBar : MonoBehaviour
         if (border == null)
             border = transform.Find("Border").GetComponent<Image>();
         border.color = character.IgnoreNextDamage ? Color.yellow : Color.black;
+        if (visibleUpdatable)
+            bar.SetActive(GlobalManager.Instance.showHealthBar);
     }
 
     private void OnDestroy()
