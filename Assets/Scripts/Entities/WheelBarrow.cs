@@ -24,8 +24,6 @@ public class WheelBarrow : Prop
     [SerializeField] private bool isPick;
 
     private int totalRow;
-    private Vector2 xRange;
-    private Vector2 yRange;
 
     private LevelConfig levelConfig;
     public LevelConfig LevelConfig
@@ -34,8 +32,6 @@ public class WheelBarrow : Prop
         set
         {
             levelConfig = value;
-            xRange = levelConfig.mapConfig.XRange;
-            yRange = levelConfig.mapConfig.YRange;
             totalRow = levelConfig.mapConfig.Rows;
         }
     }
@@ -84,15 +80,13 @@ public class WheelBarrow : Prop
 
         // 获取精确的格子坐标（基于距离检测）
         cellPosition = GetPreciseCellPosition(mousePos);
-        cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
-        cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
 
         // 获取格子中心的精确世界坐标（浮点数，用于显示）
         cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
 
         if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
         {
-            if (cellPosition.x + 6 > 4)
+            if (cellPosition.x > 4)
                 GridManager.RoofRightGrid();
             else
                 GridManager.RoofLeftGrid();
@@ -438,7 +432,7 @@ public class WheelBarrow : Prop
         SetPlantFinalPosition();
 
         // 更新行信息
-        currentPlant.row = totalRow - cellPosition.y - 4;
+        currentPlant.row = LevelManager.Instance.totalRow - cellPosition.y - 1; ;
 
         currentPlant.UpdateSortingLayer();
     }

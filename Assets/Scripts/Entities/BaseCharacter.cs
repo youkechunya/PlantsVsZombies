@@ -276,7 +276,7 @@ public class BaseCharacter : MonoBehaviour
     /// <summary>
     /// 自上往下数
     /// </summary>
-    [HideInInspector] public int row;
+    public int row;
 
     private bool pause;
     public bool Pause

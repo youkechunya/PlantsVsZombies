@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -71,15 +70,6 @@ public class BeforePlace : MonoBehaviour, IReturnable
     public PlantType plantType;
     [Header("需要的底座类型")]
     public BasePlantType requireBaseType;
-
-    /// <summary>
-    /// x 轴可种植范围
-    /// </summary>
-    public Vector2 xRange;
-    /// <summary>
-    /// y 轴可种植范围
-    /// </summary>
-    public Vector2 yRange;
 
     private Camera mainCamera;
 
@@ -156,8 +146,6 @@ public class BeforePlace : MonoBehaviour, IReturnable
 
         // 获取精确的格子坐标（基于距离检测）
         cellPosition = GetPreciseCellPosition(mousePos);
-        cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
-        cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
 
         // 获取格子中心的精确世界坐标（浮点数，用于显示）
         cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
@@ -269,8 +257,6 @@ public class BeforePlace : MonoBehaviour, IReturnable
         {
             Debug.LogWarning("格子坐标未更新，重新计算");
             cellPosition = GetPreciseCellPosition(transform.position);
-            cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
-            cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
             cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
         }
 
@@ -319,7 +305,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
 
         // 将当前信息赋给 cellPosition 脚本
         basePlant.cellPosition = cellPosition;
-        basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 4;
+        basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 1;
         basePlant.OriginRank = originRank;
         basePlant.UpdateSortingLayer();
         if (basePlant.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)

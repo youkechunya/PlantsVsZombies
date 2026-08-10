@@ -144,7 +144,7 @@ public static class Util
 
         // 将当前信息赋给 cellPosition 脚本
         basePlant.cellPosition = cellPosition;
-        basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 4;
+        basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 1;
         basePlant.UpdateSortingLayer();
 
         if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)

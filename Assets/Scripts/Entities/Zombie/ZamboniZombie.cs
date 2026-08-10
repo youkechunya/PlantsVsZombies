@@ -28,8 +28,7 @@ public class ZamboniZombie : BaseZombie
                 startMoving = true;
                 AudioManager.Instance.sfxPool.PlaySFX("zamboni");
 
-                xRange = LevelManager.Instance.levelConfig.mapConfig.XRange;
-                yRange = LevelManager.Instance.levelConfig.mapConfig.YRange;
+                xRange = LevelManager.Instance.levelConfig.mapConfig.Cols;
             }
         }
     }
@@ -90,8 +89,7 @@ public class ZamboniZombie : BaseZombie
 
     [SerializeField] private AudioClip[] hitSounds;
 
-    public Vector2 xRange;
-    public Vector2 yRange;
+    public int xRange;
 
     protected override void WaitingEvent()
     {
@@ -143,10 +141,9 @@ public class ZamboniZombie : BaseZombie
         ice.SetPosition(1, new Vector3(transform.position.x, transform.position.y - 0.27f, 0));
 
         Vector3Int cellPosition = GridManager.grid.WorldToCell(transform.position);
-        if (cellPosition.x >= xRange.x && cellPosition.x <= xRange.y)
+        if (cellPosition.x >= 0 && cellPosition.x <= xRange)
         {
             cellPosition.x += 1;
-            cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
             GridManager.Instance.AddIce(cellPosition);
         }
 

@@ -65,7 +65,6 @@ public class FogManager : MonoBehaviour
         transform.position = new Vector3(6f, 0.4f);
         fogGrid = new bool[mapX + 4, mapY + 4];
         fogObjGrid = new GameObject[mapX + 4, mapY + 4];
-        Debug.Log($"mapX = {mapX} mapY = {mapY}");
         for (int i = xRange.x; i <= xRange.y; i++)
         {
             for (int j = yRange.x; j <= yRange.y; j++)

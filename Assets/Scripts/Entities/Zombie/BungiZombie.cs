@@ -81,8 +81,6 @@ public class BungiZombie : BaseZombie
             float randomX = Random.Range(-3f, 4.5f);
             Vector2 position = new Vector3(randomX, transform.position.y);
             cellPosition = GridManager.grid.WorldToCell(position);
-            cellPosition.x = Mathf.Clamp(cellPosition.x, -6, 2);
-            cellPosition.y = Mathf.Clamp(cellPosition.y, -3, 1);
         }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
@@ -114,8 +112,6 @@ public class BungiZombie : BaseZombie
         float randomX = Random.Range(2f, 4.5f);
         Vector2 position = new Vector3(randomX, transform.position.y);
         cellPosition = GridManager.grid.WorldToCell(position);
-        cellPosition.x = Mathf.Clamp(cellPosition.x, -6, 2);
-        cellPosition.y = Mathf.Clamp(cellPosition.y, -3, 1);
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
         {

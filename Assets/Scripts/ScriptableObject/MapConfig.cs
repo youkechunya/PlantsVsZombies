@@ -19,9 +19,6 @@ public class MapConfig : ScriptableObject
     public int Rows => rows;
     public int Cols => cols;
 
-    public Vector2 XRange => new(-6, -6 + cols - 1);
-    public Vector2 YRange => new(-3, -3 + rows - 1);
-
     [Header("地图行信息")]
     [SerializeField] private float topRowY = 1.4f;
     [SerializeField] private float eachRowOffset = 1f;

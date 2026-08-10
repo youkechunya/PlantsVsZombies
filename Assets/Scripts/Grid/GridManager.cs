@@ -65,8 +65,8 @@ public class GridManager : MonoBehaviour
         int cols = boxInfos.GetLength(0);
         int rows = boxInfos.GetLength(1);
 
-        int x = cellPosition.x + 6;
-        int y = cellPosition.y + 3;
+        int x = cellPosition.x;
+        int y = cellPosition.y;
         return x >= 0 && x < cols && y >= 0 && y < rows;
     }
 
@@ -105,7 +105,7 @@ public class GridManager : MonoBehaviour
         {
             if (config.mapType == MapType.RoofDay || config.mapType == MapType.RoofNight)
             {
-                if (position.x + 6 <= 5)
+                if (position.x <= 5)
                     return CellType.RoofLeft;
                 else
                     return CellType.RoofCenter;
@@ -131,12 +131,12 @@ public class GridManager : MonoBehaviour
     }
 
     public GridBoxInfo[,] boxInfos;
-    private void InitializeBoxInfos(int width, int height)
+    private void InitializeBoxInfos(int cols, int rows)
     {
-        boxInfos = new GridBoxInfo[width, height];
-        for (int i = 0; i < width; i++)
+        boxInfos = new GridBoxInfo[cols, rows];
+        for (int i = 0; i < cols; i++)
         {
-            for (int j = 0; j < height; j++)
+            for (int j = 0; j < rows; j++)
             {
                 boxInfos[i, j] = new GridBoxInfo
                 {
@@ -154,6 +154,9 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool PlantPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
     {
+        if (!CheckLegalGrid(position))
+            return false;
+
         if (HasCrater(position))
             return false;
 
@@ -325,8 +328,8 @@ public class GridManager : MonoBehaviour
     {
         if (!CheckLegalGrid(position))
             return null;
-        int x = position.x + 6;
-        int y = position.y + 3;
+        int x = position.x;
+        int y = position.y;
         return boxInfos[x, y];
     }
 
@@ -847,17 +850,19 @@ public class GridManager : MonoBehaviour
 #if UNITY_EDITOR
     private void OnDrawGizmos()
     {
-        if (boxInfos == null)
+        if (boxInfos == null || grid == null)
             return;
 
         int width = boxInfos.GetLength(0);
         int height = boxInfos.GetLength(1);
 
-        for (int x = -6; x < width - 6; x++)
+        // 从左上角开始绘制：y 从 height-1 到 0
+        for (int x = 0; x < width; x++)
         {
-            for (int y = -3; y <= height - 4; y++)
+            for (int y = height - 1; y >= 0; y--)
             {
-                Vector3Int cellPos = new(x, y);
+                // 使用原始坐标 (x, y) 对应数组索引
+                Vector3Int cellPos = new Vector3Int(x, y, 0);
                 Vector3 worldPos = grid.CellToWorld(cellPos);
 
                 // 获取格子状态
@@ -881,12 +886,9 @@ public class GridManager : MonoBehaviour
                 {
                     borderColor = groundType switch
                     {
-                        // 陆地
                         MapCellType.Ground => Color.green,
-                        // 水池
                         MapCellType.Pool => Color.blue,
-                        // 屋顶
-                        MapCellType.Roof => new Color(0.5f, 0.25f, 0f),// 棕色
+                        MapCellType.Roof => new Color(0.5f, 0.25f, 0f),
                         _ => Color.gray,
                     };
                 }
@@ -895,11 +897,12 @@ public class GridManager : MonoBehaviour
                 Gizmos.color = borderColor;
                 Vector3 cellSize = grid.cellSize;
                 Vector3 center = worldPos + new Vector3(cellSize.x / 2, cellSize.y / 2, 0);
-                Vector3 size = new(cellSize.x * 0.95f, cellSize.y * 0.95f, 0);
+                Vector3 size = new Vector3(cellSize.x * 0.95f, cellSize.y * 0.95f, 0);
 
                 Gizmos.DrawWireCube(center, size);
             }
         }
     }
 #endif
+
 }

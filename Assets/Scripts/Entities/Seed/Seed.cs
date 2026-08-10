@@ -52,14 +52,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         set
         {
             levelConfig = value;
-
-            xRange = levelConfig.mapConfig.XRange;
-            yRange = levelConfig.mapConfig.YRange;
         }
     }
-
-    protected Vector2 xRange;
-    protected Vector2 yRange;
 
     [SerializeField] protected GameObject description;
     public string titleText;
@@ -181,8 +175,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             beforePlace.seed = this;
             beforePlace.cost = cost;
             beforePlace.originRank = originRank;
-            beforePlace.xRange = xRange;
-            beforePlace.yRange = yRange;
             currentPlantTip = beforePlace;
 
             AudioManager.Instance.sfxPool.PlaySFX("seedlift");

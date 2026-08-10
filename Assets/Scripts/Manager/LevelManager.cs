@@ -146,8 +146,6 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public string playerFaction;
 
-    private Vector2 xRange;
-    private Vector2 yRange;
     public int totalRow;
     public float rowOffset;
 
@@ -266,8 +264,6 @@ public class LevelManager : MonoBehaviour
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
         grid.cellSize = levelConfig.mapConfig.gridCellSize;
         grid.cellGap = levelConfig.mapConfig.gridCellGap;
-        xRange = levelConfig.mapConfig.XRange;
-        yRange = levelConfig.mapConfig.YRange;
         if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
             poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
         totalRow = levelConfig.mapConfig.Rows;
@@ -599,8 +595,6 @@ public class LevelManager : MonoBehaviour
                 float randomY = UnityEngine.Random.Range(-2.85f, 2f);
                 position = new Vector3(randomX, randomY);
                 cellPosition = GridManager.grid.WorldToCell(position);
-                cellPosition.x = Mathf.Clamp(cellPosition.x, (int)xRange.x, (int)xRange.y);
-                cellPosition.y = Mathf.Clamp(cellPosition.y, (int)yRange.x, (int)yRange.y);
                 retryCount++;
             } while (!GridManager.Instance.CheckCratePlaceable(cellPosition));
 
@@ -705,7 +699,7 @@ public class LevelManager : MonoBehaviour
         {
             foreach (var plantData in plants)
             {
-                Vector3Int checkPoint = new(plantData.position.x - 6, plantData.position.y - 3);
+                Vector3Int checkPoint = plantData.position;
                 BasePlant basePlant = plantData.plant.GetComponent<BasePlant>();
                 if (!GridManager.Instance.PlantPlaceable(basePlant, checkPoint, false))
                 {
