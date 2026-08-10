@@ -8,11 +8,7 @@ public class Jalapeno : CharredPlant
     protected override void Boom()
     {
         readyExplosion = true;
-        if (row < LevelManager.Instance.iceLineRenderers.Length && LevelManager.Instance.iceLineRenderers[row] != null)
-        {
-            Destroy(LevelManager.Instance.iceLineRenderers[row]);
-            LevelManager.Instance.iceLineRenderers[row] = null;
-        }
+        ZombieSpawner.Instance.RemoveIce(row);
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         Vector3 explosionPosition = transform.position + new Vector3(-10, 0, 0);
         explosionPosition.y = 1.66f - row * LevelManager.Instance.rowOffset;

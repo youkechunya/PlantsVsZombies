@@ -156,19 +156,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject defaultParachSeed;
     [SerializeField] private SeedData rainSeed;
 
-    /// <summary>
-    /// 每一行的冰道
-    /// </summary>
-    public GameObject[] iceLineRenderers;
-    public LineRenderer GetIceLine(int row)
-    {
-        GameObject obj = iceLineRenderers[row];
-        if (obj == null)
-            return null;
-        else
-            return obj.GetComponent<LineRenderer>();
-    }
-
     [SerializeField] private Canvas gameCanvas;
     [SerializeField] private Canvas levelCanvas;
 
@@ -284,7 +271,6 @@ public class LevelManager : MonoBehaviour
         if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
             poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
         totalRow = levelConfig.mapConfig.Rows;
-        iceLineRenderers = new GameObject[totalRow];
         rowOffset = levelConfig.mapConfig.EachRowOffset;
 
         GridManager.Instance.Config = levelConfig;
@@ -310,6 +296,8 @@ public class LevelManager : MonoBehaviour
         List<BaseZombie> zombies = new();
         for (int i = 0; i < zombieTypeCount; i++)
         {
+            if (levelConfig.zombieList[i].type == ZombieType.Bobsled)
+                continue;
             float x = UnityEngine.Random.Range(6.4f, 7.7f);
             GameObject waitingZombie = ObjectPool.Instance.GetFromPool(levelConfig.zombieList[i].name);
             if (waitingZombie.TryGetComponent(out BaseZombie zombie))

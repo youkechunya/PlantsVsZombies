@@ -43,29 +43,7 @@ public class GatlingPea : PeaShooter
                 int randomPea = Random.Range(0, this.projectile.Length);
                 this.currentProjectile = this.projectile[randomPea];
             }
-            // ∑¢…‰Õ„∂π
-            GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
-            pea.transform.DOKill();
-            pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
-            BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-            if (projectile != null)
-            {
-                projectile.InitializedProjectile(row, gameObject);
-            }
-            // ≤•∑≈…˘“Ù
-            int randomSound = Random.Range(0, shootSound.Length);
-            AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-            currentShootCount++;
-            // À¢–¬¿‰»¥ ±º‰
-            if (currentShootCount == ShootCount)
-            {
-                shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-                currentShootCount = 0;
-                shootCompleted = true;
-                int attackLayer = animator.GetLayerIndex("Attack");
-                animator.SetLayerWeight(attackLayer, 0);
-                ChangeState(PlantState.Idle);
-            }
+            base.Attack();
         }
     }
 

@@ -50,7 +50,7 @@ public class ZamboniZombie : BaseZombie
     {
         if (!beDestroyByJalapeno && IsDead)
         {
-            LineRenderer existIce = LevelManager.Instance.GetIceLine(row);
+            LineRenderer existIce = ZombieSpawner.Instance.GetIceLine(row);
             if (existIce == null)
             {
                 GameObject obj = new();
@@ -58,8 +58,6 @@ public class ZamboniZombie : BaseZombie
                 ice.returnDuration = 30f;
                 ice.ResetTime();
                 ice.row = row;
-                ice.bobsled = bobsled;
-                ice.spawner = spawner;
                 LineRenderer newIce = obj.AddComponent<LineRenderer>();
                 ice.line = newIce;
                 newIce.textureMode = LineTextureMode.Tile;
@@ -68,7 +66,7 @@ public class ZamboniZombie : BaseZombie
                 newIce.endWidth = 0.8f;
                 newIce.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
                 newIce.SetPosition(1, new Vector3(7, transform.position.y - 0.27f));
-                LevelManager.Instance.iceLineRenderers[row] = obj;
+                ZombieSpawner.Instance.iceLineRenderers[row] = obj;
             }
             else
             {
@@ -94,8 +92,6 @@ public class ZamboniZombie : BaseZombie
 
     public Vector2 xRange;
     public Vector2 yRange;
-
-    [SerializeField] private GameObject bobsled;
 
     protected override void WaitingEvent()
     {

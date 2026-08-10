@@ -68,7 +68,7 @@ public enum ZombieType
     /// <summary>
     /// 雪橇车僵尸小队
     /// </summary>
-    ZombieBobsledTeam,
+    Bobsled,
 
     /// <summary>
     /// 海豚僵尸骑士

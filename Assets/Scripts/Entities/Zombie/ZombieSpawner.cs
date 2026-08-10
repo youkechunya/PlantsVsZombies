@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class ZombieSpawner : MonoBehaviour
@@ -119,6 +118,7 @@ public class ZombieSpawner : MonoBehaviour
 
             originRank = levelConfig.originZombieRank;
 
+            iceLineRenderers = new GameObject[totalRow];
         }
     }
 
@@ -170,9 +170,20 @@ public class ZombieSpawner : MonoBehaviour
     public float yStart;
     [SerializeField] private Transform backgroundTransform;
 
-    [SerializeField] private ZombieData boss;
-
     public Dictionary<int, GameObject> rows = new();
+
+    /// <summary>
+    /// 每一行的冰道
+    /// </summary>
+    public GameObject[] iceLineRenderers;
+    public LineRenderer GetIceLine(int row)
+    {
+        GameObject obj = iceLineRenderers[row];
+        if (obj == null)
+            return null;
+        else
+            return obj.GetComponent<LineRenderer>();
+    }
 
     private void Start()
     {
@@ -224,7 +235,7 @@ public class ZombieSpawner : MonoBehaviour
     {
         if (level.levelConfig.bossList.Count != 0)
         {
-            GameObject newZombie = ObjectPool.Instance.GetFromPool(boss.type.ToString());
+            GameObject newZombie = ObjectPool.Instance.GetFromPool(level.levelConfig.bossList[0].type.ToString());
             BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
             zombie.sortingGroup.sortingOrder = 9999;
             zombie.masterSpeed.ResetValue();
@@ -331,6 +342,25 @@ public class ZombieSpawner : MonoBehaviour
             {
                 for (int j = 0; j < waveInfo[i].count; j++)
                 {
+                    if (waveInfo[i].type == ZombieType.Bobsled)
+                    {
+                        int randomIceRow;
+                        do
+                        {
+                            randomIceRow = Random.Range(0, iceLineRenderers.Count());
+                        } while (iceLineRenderers[randomIceRow] == null);
+                        Ice ice = iceLineRenderers[randomIceRow].GetComponent<Ice>();
+                        GameObject bobsled = ObjectPool.Instance.GetFromPool(waveInfo[i].type.ToString());
+                        bobsled.transform.position = ice.line.GetPosition(1) + new Vector3(0, -0.86f, 0);
+                        Bobsled bobsledConfig = bobsled.GetComponent<Bobsled>();
+                        bobsledConfig.row = randomIceRow;
+                        bobsledConfig.Spawner = this;
+                        bobsledConfig.ice = ice.line;
+                        // 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
+                        bobsledConfig.spriteList[0].sortingOrder = randomIceRow * 9 + 5;
+                        bobsledConfig.spriteList[1].sortingOrder = randomIceRow * 9 + 7;
+                        continue;
+                    }
                     int randomRow = Random.Range(0, totalRow);
                     if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
                     {
@@ -656,5 +686,14 @@ public class ZombieSpawner : MonoBehaviour
     public void DeductCurrentWaveHP(int value)
     {
         currentWaveHP -= value;
+    }
+
+    public void RemoveIce(int row)
+    {
+        if (row < iceLineRenderers.Length && iceLineRenderers[row] != null)
+        {
+            Destroy(iceLineRenderers[row]);
+            iceLineRenderers[row] = null;
+        }
     }
 }

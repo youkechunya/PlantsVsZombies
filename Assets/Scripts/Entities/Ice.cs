@@ -9,18 +9,6 @@ public class Ice : MonoBehaviour
     public float currentTime;
     public int row;
 
-    public GameObject bobsled;
-    private readonly float spawnDuration = 12f;
-
-    public ZombieSpawner spawner;
-
-    private Coroutine spawnCoroutine;
-
-    private void OnEnable()
-    {
-        spawnCoroutine = StartCoroutine(SpawnBobsled());
-    }
-
     private void Update()
     {
         currentTime += Time.deltaTime;
@@ -32,28 +20,6 @@ public class Ice : MonoBehaviour
                 GridManager.Instance.RemoveIce(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4));
             }
             Destroy(gameObject);
-        }
-    }
-
-    private void OnDisable()
-    {
-        StopCoroutine(spawnCoroutine);
-    }
-
-    IEnumerator SpawnBobsled()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(spawnDuration);
-            GameObject bobsled = ObjectPool.Instance.GetFromPool(this.bobsled.name);
-            bobsled.transform.position = line.GetPosition(1) + new Vector3(0, -0.86f, 0);
-            Bobsled bobsledConfig = bobsled.GetComponent<Bobsled>();
-            bobsledConfig.row = row;
-            bobsledConfig.Spawner = spawner;
-            bobsledConfig.ice = line;
-            // 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
-            bobsledConfig.spriteList[0].sortingOrder = row * 9 + 5;
-            bobsledConfig.spriteList[1].sortingOrder = row * 9 + 7;
         }
     }
 

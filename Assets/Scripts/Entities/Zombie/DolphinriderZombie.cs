@@ -36,4 +36,14 @@ public class DolphinriderZombie : PolevaulterZombie
     {
         transform.position += new Vector3(1.2f, 0, 0);
     }
+
+
+    protected override void DeadEvent()
+    {
+        base.DeadEvent();
+        if (!isJump)
+        {
+            transform.position += new Vector3(1f, 0);
+        }
+    }
 }
