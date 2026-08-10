@@ -87,9 +87,9 @@ public class WheelBarrow : Prop
         if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
         {
             if (cellPosition.x > 4)
-                GridManager.RoofRightGrid();
+                GridManager.Instance.RoofRightGrid();
             else
-                GridManager.RoofLeftGrid();
+                GridManager.Instance.RoofLeftGrid();
         }
     }
 

@@ -113,10 +113,10 @@ public static class Util
     {
         if (onRoof)
         {
-            if (cellPosition.x + 6 > 4)
-                GridManager.RoofRightGrid();
+            if (cellPosition.x > 4)
+                GridManager.Instance.RoofRightGrid();
             else
-                GridManager.RoofLeftGrid();
+                GridManager.Instance.RoofLeftGrid();
         }
 
         BasePlant basePlant = plant.GetComponent<BasePlant>();

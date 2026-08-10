@@ -136,9 +136,9 @@ public class BeforePlace : MonoBehaviour, IReturnable
         if (onRoof)
         {
             if (mousePos.x < 1.33f)
-                GridManager.RoofLeftGrid();
+                GridManager.Instance.RoofLeftGrid();
             else
-                GridManager.RoofRightGrid();
+                GridManager.Instance.RoofRightGrid();
         }
 
         // 更新当前位置

@@ -39,18 +39,18 @@ public class GridManager : MonoBehaviour
     /// </summary>
     public static Grid grid;
 
-    public static void RoofRightGrid()
+    public void RoofRightGrid()
     {
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
         grid.cellSize = new Vector2(0.8f, 0.84f);
-        grid.transform.localPosition = new Vector2(0.42f, 0.5f);
+        grid.transform.localPosition = config.mapConfig.gridPosition;
         grid.transform.rotation = Quaternion.identity;
     }
-    public static void RoofLeftGrid()
+    public void RoofLeftGrid()
     {
         grid.cellLayout = GridLayout.CellLayout.Isometric;
         grid.cellSize = new Vector2(1.06f, 1.4f);
-        grid.transform.localPosition = new Vector2(0.55f, 0.58f);
+        grid.transform.localPosition = config.mapConfig.gridPosition + new Vector2(-0.05f, -1f);
         grid.transform.rotation = Quaternion.Euler(18, -8, -39);
     }
 
@@ -509,9 +509,13 @@ public class GridManager : MonoBehaviour
             return mainPlant;
         }
         List<BasePlant> plants = GetAllStackablePlant(position);
-        foreach (var stackablePlant in plants)
+        if (plants != null)
         {
-            return stackablePlant;
+            foreach (var stackablePlant in plants)
+            {
+                if (stackablePlant != null)
+                    return stackablePlant;
+            }
         }
         BaseGroundPlant groundPlant = GetGroundPlant(position);
         if (groundPlant != null && !groundPlant.IsDead)

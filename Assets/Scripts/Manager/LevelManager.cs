@@ -603,12 +603,12 @@ public class LevelManager : MonoBehaviour
             {
                 if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
                 {
-                    if (cellPosition.x + 6 > 4)
-                        GridManager.RoofRightGrid();
+                    if (cellPosition.x > 4)
+                        GridManager.Instance.RoofRightGrid();
                     else
-                        GridManager.RoofLeftGrid();
+                        GridManager.Instance.RoofLeftGrid();
                 }
-                row = totalRow - cellPosition.y - 4;
+                row = totalRow - cellPosition.y - 1;
                 GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
                 crate.GetComponent<Crate>().CellPosition = cellPosition;
                 crate.GetComponent<Crate>().row = row;
@@ -673,12 +673,12 @@ public class LevelManager : MonoBehaviour
                 Vector3Int checkPoint = new(crate.position.x - 6, crate.position.y - 3);
                 if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
                 {
-                    if (checkPoint.x + 6 > 4)
-                        GridManager.RoofRightGrid();
+                    if (checkPoint.x > 4)
+                        GridManager.Instance.RoofRightGrid();
                     else
-                        GridManager.RoofLeftGrid();
+                        GridManager.Instance.RoofLeftGrid();
                 }
-                int row = totalRow - checkPoint.y - 4;
+                int row = totalRow - checkPoint.y - 1;
                 GameObject newCrate = ObjectPool.Instance.GetFromPool(crate.crate.name);
                 newCrate.GetComponent<Crate>().CellPosition = checkPoint;
                 newCrate.GetComponent<Crate>().row = row;
