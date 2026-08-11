@@ -7,8 +7,6 @@ public class BaseSkill : MonoBehaviour
     protected Seed seed;
     protected int cost;
 
-    private Game gameInput;
-
     protected bool place;
     protected Vector3 mousePos;
     protected Camera mainCamera;
@@ -36,16 +34,12 @@ public class BaseSkill : MonoBehaviour
 
     protected virtual void OnDisable()
     {
-        if (gameInput != null)
-        {
-            UnSubscribeEvents();
-            gameInput.GamePlay.Disable();
-        }
-        InputManager.gameInput.GamePlay.Shovel.performed -= Cancel;
-        InputManager.gameInput.GamePlay.WheelBarrow.performed -= Cancel;
+        UnSubscribeEvents();
+        InputManager.Instance.gameInput.GamePlay.Shovel.performed -= Cancel;
+        InputManager.Instance.gameInput.GamePlay.WheelBarrow.performed -= Cancel;
     }
 
-    public virtual void Initialized(Seed seed,int cost)
+    public virtual void Initialized(Seed seed, int cost)
     {
         this.seed = seed;
         this.cost = cost;
@@ -55,10 +49,6 @@ public class BaseSkill : MonoBehaviour
     protected virtual void Initialized()
     {
         place = false;
-        // 创建新的 InputAction
-        gameInput ??= new Game();
-        // 启用 InputAction
-        gameInput.GamePlay.Enable();
         // 订阅事件
         SubscribeEvents();
     }
@@ -76,8 +66,6 @@ public class BaseSkill : MonoBehaviour
         place = true;
         // 取消订阅事件
         UnSubscribeEvents();
-        // 禁用 InputAction
-        gameInput.GamePlay.Disable();
         LevelManager.Instance.selectedSeed = false;
         SkillAction();
         SunManager.Instance.Sun -= cost;
@@ -103,8 +91,6 @@ public class BaseSkill : MonoBehaviour
 
         AudioManager.Instance.adjutant.PlaySound("cancel");
 
-        // 禁用 InputAction
-        gameInput.GamePlay.Disable();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -112,13 +98,15 @@ public class BaseSkill : MonoBehaviour
 
     private void SubscribeEvents()
     {
-        gameInput.GamePlay.PlacePlant.performed += Place;
-        gameInput.GamePlay.Cancel.performed += Cancel;
+        InputManager.Instance.gameInput.Seed.Place.performed += Place;
+        InputManager.Instance.gameInput.Seed.Cancel.performed += Cancel;
+        InputManager.Instance.SwitchToSeed();
     }
 
     private void UnSubscribeEvents()
     {
-        gameInput.GamePlay.PlacePlant.performed -= Place;
-        gameInput.GamePlay.Cancel.performed -= Cancel;
+        InputManager.Instance.gameInput.Seed.Place.performed -= Place;
+        InputManager.Instance.gameInput.Seed.Cancel.performed -= Cancel;
+        InputManager.Instance.DisableAll();
     }
 }

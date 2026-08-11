@@ -1,10 +1,9 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class Seed : MonoBehaviour, IPointerEnterHandler,IPointerClickHandler, IPointerExitHandler
 {
     [Header("∂‘”¶÷≤ŒÔ")]
     public GameObject plant;
@@ -41,8 +40,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     protected bool mouseFocus;
 
-    protected Game gameInput;
-
     public int originRank = 1;
 
     protected LevelConfig levelConfig;
@@ -67,12 +64,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     protected virtual void Start()
     {
-        if (gameInput == null)
-        {
-            gameInput = new Game();
-            gameInput.Enable();
-        }
-        gameInput.GamePlay.SelectingSeed.performed += Selected;
         plantConfig = plant.GetComponent<BasePlant>();
         cooldown *= LevelManager.Instance.levelConfig.cooldownMagnification;
     }
@@ -113,7 +104,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         isCoolingDown = false;
     }
 
-    public virtual void Selected(InputAction.CallbackContext ctx)
+    public virtual void Selected()
     {
         if (!mouseFocus || isSpawning || isCoolingDown || LevelManager.Instance.selectedSeed || LevelManager.Instance.selectedProp)
             return;
@@ -215,6 +206,13 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
         textRectTransform.anchoredPosition = GetComponent<RectTransform>().anchoredPosition + new Vector2(0f, -42f);
         textRectTransform.sizeDelta = new Vector2(text.preferredWidth + 10, 12);
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left)
+            return;
+        Selected();
     }
 
     public virtual void OnPointerExit(PointerEventData eventData)

@@ -8,25 +8,25 @@ public class Shovel : Prop
     /// </summary>
     [SerializeField] private GameObject sun;
 
-    private void OnEnable()
+    private void Awake()
     {
-        gameInput.GamePlay.UsingShovel.performed += Remove;
-        clickCount = 0;
+        InputManager.Instance.gameInput.Shovel.Remove.performed += Remove;
+        InputManager.Instance.gameInput.Shovel.Cancel.performed += Cancel;
     }
 
-    private void OnDisable()
+    private void OnEnable()
     {
-        gameInput.GamePlay.UsingShovel.performed -= Remove;
+        InputManager.Instance.SwitchToShovel();
+    }
+
+    private void OnDestroy()
+    {
+        InputManager.Instance.gameInput.Shovel.Remove.performed -= Remove;
+        InputManager.Instance.gameInput.Shovel.Cancel.performed -= Cancel;
     }
 
     protected void Remove(InputAction.CallbackContext ctx)
     {
-        if (clickCount == 0)
-        {
-            clickCount = 1;
-            return;
-        }
-
         if (!focus || currentFocusPlant == null)
         {
             propMovement.Cancel();

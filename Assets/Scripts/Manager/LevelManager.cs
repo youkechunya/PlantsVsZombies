@@ -25,6 +25,9 @@ public class LevelManager : MonoBehaviour
             Destroy(gameObject);
         }
         zombieSpawner.level = this;
+
+        InputManager.Instance.gameInput.GamePlay.GameCanvas.performed += OnGameCanvasChanged;
+        InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed += OnShowHealthBar;
     }
 
     /// <summary>
@@ -331,9 +334,6 @@ public class LevelManager : MonoBehaviour
         {
             selectedSeedCoroutine = StartCoroutine(UnSelectedSeed());
         }
-
-        InputManager.gameInput.UI.GameCanvas.performed += OnGameCanvasChanged;
-        InputManager.gameInput.UI.ShowHealthBar.performed += OnShowHealthBar;
     }
 
     //private void Update()
@@ -359,8 +359,8 @@ public class LevelManager : MonoBehaviour
             timeDecelerationButton.onClick.RemoveAllListeners();
         }
         GameEvents.OnSunManagerInitial -= NatureSunSpawn;
-        InputManager.gameInput.UI.GameCanvas.performed -= OnGameCanvasChanged;
-        InputManager.gameInput.UI.ShowHealthBar.performed -= OnShowHealthBar;
+        InputManager.Instance.gameInput.GamePlay.GameCanvas.performed -= OnGameCanvasChanged;
+        InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed -= OnShowHealthBar;
 
         CleanupZombieEvents();
         StopAllCoroutines();

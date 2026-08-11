@@ -1,9 +1,8 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Prop : MonoBehaviour
 {
-    protected Game gameInput;
-
     /// <summary>
     /// 是否获取植物焦点
     /// </summary>
@@ -16,17 +15,6 @@ public class Prop : MonoBehaviour
     [SerializeField] protected PropMovement propMovement;
 
     [SerializeField] protected LayerMask plantLayer;
-
-    /// <summary>
-    /// 点击计数器，因为选中时会点击一次
-    /// </summary>
-    public int clickCount = 0;
-
-    private void Awake()
-    {
-        gameInput = new Game();
-        gameInput.Enable();
-    }
 
     protected virtual void Update()
     {
@@ -64,10 +52,14 @@ public class Prop : MonoBehaviour
         }
     }
 
+    protected void Cancel(InputAction.CallbackContext ctx) => CancelEvent();
+
     public virtual void CancelEvent()
     {
+        propMovement.Cancel();
         if (currentFocusPlant != null)
             currentFocusPlant.UpdateLight(1f);
         LevelManager.Instance.selectedProp = false;
+        InputManager.Instance.DisableAll();
     }
 }

@@ -27,12 +27,13 @@ public class GlobalManager : MonoBehaviour
         miniGameCompleted = new bool[miniGameCount];
         challengeCompleted = new bool[challengeCount];
         Physics2D.queriesHitTriggers = true;
-        gameInput = new Game();
-        gameInput.Enable();
         InTheGame = false;
         for (int i = 0; i < 5; i++) unlockPlant[i] = true;
         encounteredZombie[0] = true;
         BuffLibrary.Initialize(buffList);
+
+        InputManager.Instance.gameInput.GamePlay.OptionMenu.performed += OpenOptionMenu;
+        GameEvents.OnReturnToMenu += ReturnToMenu;
     }
 
     /// <summary>
@@ -54,8 +55,6 @@ public class GlobalManager : MonoBehaviour
     }
 
     public UIManager ui;
-
-    private Game gameInput;
 
     private bool openMenu;
     public bool openAlmanac;
@@ -84,12 +83,6 @@ public class GlobalManager : MonoBehaviour
     public UIManager uiManager;
 
     [SerializeField] private List<BuffData> buffList;
-
-    private void OnEnable()
-    {
-        gameInput.UI.OptionMenu.performed += OpenOptionMenu;
-        GameEvents.OnReturnToMenu += ReturnToMenu;
-    }
 
     private void Update()
     {
@@ -129,13 +122,9 @@ public class GlobalManager : MonoBehaviour
             openAlmanac = false;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        if (gameInput != null)
-        {
-            gameInput.UI.OptionMenu.performed -= OpenOptionMenu;
-            gameInput.Disable();
-        }
+        InputManager.Instance.gameInput.GamePlay.OptionMenu.performed -= OpenOptionMenu;
         GameEvents.OnReturnToMenu -= ReturnToMenu;
     }
 

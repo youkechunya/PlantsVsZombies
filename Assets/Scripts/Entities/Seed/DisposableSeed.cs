@@ -1,11 +1,9 @@
 using DG.Tweening;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
-public class DisposableSeed : Seed, IPointerEnterHandler, IPointerExitHandler
+public class DisposableSeed : Seed
 {
     public GameObject blackMask;
 
@@ -76,27 +74,12 @@ public class DisposableSeed : Seed, IPointerEnterHandler, IPointerExitHandler
         isSpawning = false;
         mouseFocus = false;
 
-        if (gameInput != null)
-        {
-            gameInput.GamePlay.SelectingSeed.performed -= Selected;
-        }
-
         if (LevelManager.Instance == null)
             return;
 
         if (LevelManager.Instance.selectedSeed && isSpawning)
         {
             LevelManager.Instance.selectedSeed = false;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        if (gameInput != null)
-        {
-            gameInput.GamePlay.SelectingSeed.performed -= Selected;
-            gameInput.Disable();
-            gameInput.Dispose();
         }
     }
 

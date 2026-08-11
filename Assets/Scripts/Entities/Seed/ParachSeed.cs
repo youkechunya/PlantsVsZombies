@@ -2,9 +2,8 @@ using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
-public class ParachSeed : Seed, IPointerEnterHandler, IPointerExitHandler
+public class ParachSeed : Seed
 {
     public GameObject blackMask;
 
@@ -54,11 +53,11 @@ public class ParachSeed : Seed, IPointerEnterHandler, IPointerExitHandler
         }
     }
 
-    public override void Selected(InputAction.CallbackContext ctx)
+    public override void Selected()
     {
         if (!enable)
             return;
-        base.Selected(ctx);
+        base.Selected();
     }
 
     private IEnumerator ReadyDissappear()
@@ -80,27 +79,12 @@ public class ParachSeed : Seed, IPointerEnterHandler, IPointerExitHandler
         isSpawning = false;
         mouseFocus = false;
 
-        if (gameInput != null)
-        {
-            gameInput.GamePlay.SelectingSeed.performed -= Selected;
-        }
-
         if (LevelManager.Instance == null)
             return;
 
         if (LevelManager.Instance.selectedSeed && isSpawning)
         {
             LevelManager.Instance.selectedSeed = false;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        if (gameInput != null)
-        {
-            gameInput.GamePlay.SelectingSeed.performed -= Selected;
-            gameInput.Disable();
-            gameInput.Dispose();
         }
     }
 

@@ -80,7 +80,7 @@ public class PauseManager : MonoBehaviour
         GameEvents.OnGameUnPause += UnPause;
         GameEvents.OnGameOver += Pause;
         GameEvents.OnReturnToMenu += ReturnToMenu;
-        InputManager.gameInput.GamePlay.SpeedDeceleration.performed += SpeedDeceleration;
+        InputManager.Instance.gameInput.GamePlay.SpeedDeceleration.performed += SpeedDeceleration;
         initialized = false;
     }
 
@@ -90,7 +90,7 @@ public class PauseManager : MonoBehaviour
         GameEvents.OnGameUnPause -= UnPause;
         GameEvents.OnGameOver -= Pause;
         GameEvents.OnReturnToMenu -= ReturnToMenu;
-        InputManager.gameInput.GamePlay.SpeedDeceleration.performed -= SpeedDeceleration;
+        InputManager.Instance.gameInput.GamePlay.SpeedDeceleration.performed -= SpeedDeceleration;
     }
 
     private void Pause()

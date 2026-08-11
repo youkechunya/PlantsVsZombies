@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
 {
     public enum PropType
     {
@@ -23,18 +23,14 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     private Vector3 updatedOffset;
     [SerializeField] private Prop prop;
 
-    private Game gameInput;
-
     private bool cooldowning;
     private float cooldownDuration;
     [SerializeField] private Image cooldownMask;
 
     private void Awake()
     {
-        gameInput = new Game();
-        gameInput.Enable();
-        gameInput.GamePlay.SelectingProp.performed += Selected;
-        gameInput.GamePlay.Cancel.performed += Cancel;
+        InputManager.Instance.gameInput.GamePlay.Shovel.performed += OnSelectingShovel;
+        InputManager.Instance.gameInput.GamePlay.WheelBarrow.performed += OnSelectingWheelBarrow;
     }
 
     private void OnEnable()
@@ -42,13 +38,8 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         prop = GetComponentInChildren<Prop>();
         if (prop != null)
             prop.enabled = false;
-        Subscribe();
 
         cooldownDuration = DifficultManager.WheelbarrowCooldown;
-
-        GameEvents.OnGamePause += UnSubscribe;
-        GameEvents.OnGameUnPause += Subscribe;
-        GameEvents.OnGameOver += UnSubscribe;
     }
 
     private void Update()
@@ -63,35 +54,16 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         }
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        UnSubscribe();
-        GameEvents.OnGamePause -= UnSubscribe;
-        GameEvents.OnGameUnPause -= Subscribe;
-        GameEvents.OnGameOver -= UnSubscribe;
-    }
-
-    private void Subscribe()
-    {
-        if (InputManager.gameInput == null) return;
-
-        InputManager.gameInput.GamePlay.Shovel.performed += OnSelectingShovel;
-        InputManager.gameInput.GamePlay.WheelBarrow.performed += OnSelectingWheelBarrow;
-    }
-
-    private void UnSubscribe()
-    {
-        if (InputManager.gameInput == null) return;
-
-        InputManager.gameInput.GamePlay.Shovel.performed -= OnSelectingShovel;
-        InputManager.gameInput.GamePlay.WheelBarrow.performed -= OnSelectingWheelBarrow;
+        InputManager.Instance.gameInput.GamePlay.Shovel.performed += OnSelectingShovel;
+        InputManager.Instance.gameInput.GamePlay.WheelBarrow.performed += OnSelectingWheelBarrow;
     }
 
     /// <summary>
     /// 左键选中
     /// </summary>
-    /// <param name="ctx"></param>
-    private void Selected(InputAction.CallbackContext ctx)
+    private void Selected()
     {
         if (this == null || gameObject == null || cooldowning) return;
 
@@ -116,13 +88,8 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void Cancel()
     {
-        if (prop != null)
-            prop.CancelEvent();
-
         CancelSelect();
     }
-
-    private void Cancel(InputAction.CallbackContext ctx) => Cancel();
 
     private void CancelSelect()
     {
@@ -149,15 +116,6 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             if (LevelManager.Instance != null)
                 LevelManager.Instance.selectedProp = false;
 
-            if (prop is Shovel shovel)
-            {
-                shovel.CancelEvent();
-            }
-            else if (prop is WheelBarrow wheelBarrow)
-            {
-                wheelBarrow.CancelEvent();
-            }
-
             if (LevelManager.Instance.selectedSeed)
             {
                 Seed activeSeed = FindObjectOfType<Seed>();
@@ -166,19 +124,6 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
                     activeSeed.FinishSelected();
                 }
             }
-            if (gameObject != null && gameObject.activeInHierarchy)
-            {
-                StartCoroutine(DelaySubscribe());
-            }
-        }
-    }
-
-    private IEnumerator DelaySubscribe()
-    {
-        yield return new WaitForSeconds(0.1f);
-        if (this != null && gameObject != null && gameInput != null)
-        {
-            gameInput.GamePlay.SelectingProp.performed += Selected;
         }
     }
 
@@ -186,6 +131,12 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         if (this != null && gameObject != null)
             mouseFocus = true;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (!cooldowning)
+            Selected();
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -208,7 +159,6 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         if (propType == PropType.Shovel)
         {
             ActivateProp();
-            prop.clickCount = 1;
         }
         else
         {
@@ -229,6 +179,8 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
         if (propType == PropType.WheelBarrow)
         {
+            if (cooldowning)
+                return;
             ActivateProp();
         }
         else
@@ -264,13 +216,10 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
             if (prop != null)
                 prop.enabled = true;
-
-            if (gameInput != null)
-                gameInput.GamePlay.SelectingProp.performed -= Selected;
         }
         catch (System.NullReferenceException e)
         {
-            Debug.LogError($"ActivateProp失败: {e.Message}\n对象: {gameObject?.name}");
+            Debug.LogError($"ActivateProp失败: {e.Message}\n对象: {gameObject.name}");
         }
     }
 
@@ -289,7 +238,6 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         float timer = cooldownDuration;
         cooldowning = true;
-        InputManager.gameInput.GamePlay.WheelBarrow.performed -= OnSelectingWheelBarrow;
         while (timer > 0)
         {
             timer -= Time.deltaTime;
@@ -297,7 +245,5 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             yield return null;
         }
         cooldowning = false;
-        InputManager.gameInput.GamePlay.WheelBarrow.performed += OnSelectingWheelBarrow;
     }
-
 }

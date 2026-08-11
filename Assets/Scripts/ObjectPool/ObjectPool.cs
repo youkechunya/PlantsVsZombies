@@ -45,6 +45,7 @@ public class ObjectPool : MonoBehaviour
             if (pool.Count > 0)
             {
                 GameObject obj = pool.Dequeue();
+                obj.transform.position = new Vector3(9999, 9999);
                 obj.SetActive(true);
                 activeObject.Add(obj);
                 return obj;
@@ -57,7 +58,7 @@ public class ObjectPool : MonoBehaviour
                 if (prefab != null)
                 {
                     GameObject newObj = Instantiate(prefab, transform);
-                    newObj.transform.position = new Vector3(999, 999);
+                    newObj.transform.position = new Vector3(9999, 9999);
                     newObj.SetActive(true);
                     activeObject.Add(newObj);
                     return newObj;
@@ -76,13 +77,13 @@ public class ObjectPool : MonoBehaviour
                     return null;
                 // 新建对象
                 GameObject obj = Instantiate(prefab, transform);
-                obj.transform.position = new Vector3(999, 999);
                 obj.SetActive(false);
                 newPool.Enqueue(obj);
             }
             // 将该对象池存入字典
             poolDict[key] = newPool;
             GameObject returnObj = newPool.Dequeue();
+            returnObj.transform.position = new Vector3(9999, 9999);
             returnObj.SetActive(true);
             activeObject.Add(returnObj);
             return returnObj;

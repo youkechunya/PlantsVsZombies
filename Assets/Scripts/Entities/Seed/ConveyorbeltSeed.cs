@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ConveyorbeltSeed : Seed, IPointerEnterHandler, IPointerExitHandler
+public class ConveyorbeltSeed : Seed
 {
     private readonly float speed = 100f;
 
@@ -82,27 +82,12 @@ public class ConveyorbeltSeed : Seed, IPointerEnterHandler, IPointerExitHandler
         isSpawning = false;
         mouseFocus = false;
 
-        if (gameInput != null)
-        {
-            gameInput.GamePlay.SelectingSeed.performed -= Selected;
-        }
-
         if (LevelManager.Instance == null)
             return;
 
         if (LevelManager.Instance.selectedSeed && isSpawning)
         {
             LevelManager.Instance.selectedSeed = false;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        if (gameInput != null)
-        {
-            gameInput.GamePlay.SelectingSeed.performed -= Selected;
-            gameInput.Disable();
-            gameInput.Dispose();
         }
     }
 

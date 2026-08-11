@@ -28,63 +28,18 @@ public partial class @Game: IInputActionCollection2, IDisposable
             ""id"": ""a256d00d-2e15-4699-a198-e9e3072c6032"",
             ""actions"": [
                 {
-                    ""name"": ""SelectingSeed"",
-                    ""type"": ""Button"",
-                    ""id"": ""54f81842-78ab-4f9d-9a43-4f0b5fa8e1be"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""PlacePlant"",
-                    ""type"": ""Button"",
-                    ""id"": ""e525e727-4d02-4cd0-b894-af246357d2ea"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""UsingShovel"",
-                    ""type"": ""Button"",
-                    ""id"": ""84976805-5ced-4df1-acca-355ace124e8e"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""PickPlant"",
-                    ""type"": ""Button"",
-                    ""id"": ""081e889c-a417-4fda-8ffe-7e6a317d9b03"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""SelectingProp"",
-                    ""type"": ""Button"",
-                    ""id"": ""58bc7c9c-44ae-4f19-8a45-dabb3810ff65"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Cancel"",
-                    ""type"": ""Button"",
-                    ""id"": ""9343f4b7-9360-48aa-9e8a-d46fd85463ff"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
                     ""name"": ""Shovel"",
                     ""type"": ""Button"",
                     ""id"": ""8a881dbe-eeb2-4392-a6c5-bf8d5c4faf56"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""WheelBarrow"",
+                    ""type"": ""Button"",
+                    ""id"": ""ce119dd1-9e41-45a2-b45c-73213ad24f7a"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -100,9 +55,27 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""WheelBarrow"",
+                    ""name"": ""OptionMenu"",
                     ""type"": ""Button"",
-                    ""id"": ""ce119dd1-9e41-45a2-b45c-73213ad24f7a"",
+                    ""id"": ""a130aefa-92cd-4013-a47f-79abb44f2e37"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""GameCanvas"",
+                    ""type"": ""Button"",
+                    ""id"": ""4856744d-0201-4ca4-bbe4-f389b9060e9d"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ShowHealthBar"",
+                    ""type"": ""Button"",
+                    ""id"": ""2bb0e8f8-ff1e-4d1b-b5b9-7b83e0f86644"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -110,83 +83,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
                 }
             ],
             ""bindings"": [
-                {
-                    ""name"": """",
-                    ""id"": ""fcc97e4e-d3bc-4ff6-b86c-0825e322f6d2"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""SelectingSeed"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""5713cbc9-6dcb-44fe-95ff-d11c38f5f137"",
-                    ""path"": ""<Mouse>/rightButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Cancel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""f920c149-5921-4126-97b8-d8d7c4bd34b2"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""PlacePlant"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""b9fbcf95-5464-4225-8de3-f965d877c133"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""UsingShovel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""63a09315-b7e8-4ce0-b9b3-da8696ace146"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""SelectingProp"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""8af797ab-48d4-4bb6-914d-7d6f17e9e149"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""PickPlant"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""b10b96ec-7dd2-4ff9-bced-730ff8c3e895"",
-                    ""path"": ""<Keyboard>/3"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""SpeedDeceleration"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
                 {
                     ""name"": """",
                     ""id"": ""709d3466-9854-448e-bbd2-8b6c775c0dcd"",
@@ -208,45 +104,10 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""action"": ""Shovel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
-                }
-            ]
-        },
-        {
-            ""name"": ""UI"",
-            ""id"": ""472ef869-01a0-4c42-aa7f-638c3d151ec7"",
-            ""actions"": [
-                {
-                    ""name"": ""OptionMenu"",
-                    ""type"": ""Button"",
-                    ""id"": ""f16bbb02-4892-47e1-aa30-81cbed66db9a"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 },
-                {
-                    ""name"": ""GameCanvas"",
-                    ""type"": ""Button"",
-                    ""id"": ""da08a472-8447-4fb0-aa4b-0998688e02c3"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""ShowHealthBar"",
-                    ""type"": ""Button"",
-                    ""id"": ""5bfcd881-4866-421d-8995-3ce6ea647d48"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                }
-            ],
-            ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""46da46a3-3cda-4fae-ad5f-3d427ecb36f7"",
+                    ""id"": ""e5320d96-3a80-44c2-b309-d8dfbf231921"",
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -257,7 +118,7 @@ public partial class @Game: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""eef0266f-ec89-469f-90ed-cec5bfdcb9f7"",
+                    ""id"": ""8bc6cd42-f5b0-4ee8-9665-9ea79946414b"",
                     ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -268,12 +129,167 @@ public partial class @Game: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""71e08f2b-2cc4-469f-97a1-a85a69c3e4db"",
+                    ""id"": ""a1eaf26c-8ca9-4bad-97b1-493462a7b528"",
                     ""path"": ""<Keyboard>/w"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ShowHealthBar"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b10b96ec-7dd2-4ff9-bced-730ff8c3e895"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SpeedDeceleration"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Seed"",
+            ""id"": ""d2d7f57f-dadb-4f22-8df9-0807edd41988"",
+            ""actions"": [
+                {
+                    ""name"": ""Place"",
+                    ""type"": ""Button"",
+                    ""id"": ""ddf714eb-53d5-4e03-92f6-86a70e969487"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Cancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""6ecc471d-71de-426c-b763-d6632c273853"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""4fec81a2-e95d-4585-9c1b-814ad6f800e4"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Place"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5b02b61e-52c5-4e7b-829f-72086c7943af"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Shovel"",
+            ""id"": ""08b76096-f0e2-4916-8f37-34853b03c785"",
+            ""actions"": [
+                {
+                    ""name"": ""Remove"",
+                    ""type"": ""Button"",
+                    ""id"": ""312f9b42-412c-4670-80c5-878531588997"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Cancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""874d9297-8999-4625-bf78-1dad07945adf"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""5134d48a-a623-45ac-a751-a4d340e19aaa"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Remove"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7078da10-684b-4078-b8d3-478c5c9ae584"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""WheelBarrow"",
+            ""id"": ""5ac3525e-3912-421b-9481-6b31336b6f20"",
+            ""actions"": [
+                {
+                    ""name"": ""PickOrPlace"",
+                    ""type"": ""Button"",
+                    ""id"": ""614da186-1538-4064-bca9-ff803b305a6c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Cancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""8eb00f56-49ba-40ab-ac9d-0745872e3e26"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""ddebcef2-fb60-42c2-90f1-a5a8b2fd1183"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PickOrPlace"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a7f91ffc-9173-439b-87d0-d72f528202ee"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Cancel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -284,20 +300,24 @@ public partial class @Game: IInputActionCollection2, IDisposable
 }");
         // GamePlay
         m_GamePlay = asset.FindActionMap("GamePlay", throwIfNotFound: true);
-        m_GamePlay_SelectingSeed = m_GamePlay.FindAction("SelectingSeed", throwIfNotFound: true);
-        m_GamePlay_PlacePlant = m_GamePlay.FindAction("PlacePlant", throwIfNotFound: true);
-        m_GamePlay_UsingShovel = m_GamePlay.FindAction("UsingShovel", throwIfNotFound: true);
-        m_GamePlay_PickPlant = m_GamePlay.FindAction("PickPlant", throwIfNotFound: true);
-        m_GamePlay_SelectingProp = m_GamePlay.FindAction("SelectingProp", throwIfNotFound: true);
-        m_GamePlay_Cancel = m_GamePlay.FindAction("Cancel", throwIfNotFound: true);
         m_GamePlay_Shovel = m_GamePlay.FindAction("Shovel", throwIfNotFound: true);
-        m_GamePlay_SpeedDeceleration = m_GamePlay.FindAction("SpeedDeceleration", throwIfNotFound: true);
         m_GamePlay_WheelBarrow = m_GamePlay.FindAction("WheelBarrow", throwIfNotFound: true);
-        // UI
-        m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
-        m_UI_OptionMenu = m_UI.FindAction("OptionMenu", throwIfNotFound: true);
-        m_UI_GameCanvas = m_UI.FindAction("GameCanvas", throwIfNotFound: true);
-        m_UI_ShowHealthBar = m_UI.FindAction("ShowHealthBar", throwIfNotFound: true);
+        m_GamePlay_SpeedDeceleration = m_GamePlay.FindAction("SpeedDeceleration", throwIfNotFound: true);
+        m_GamePlay_OptionMenu = m_GamePlay.FindAction("OptionMenu", throwIfNotFound: true);
+        m_GamePlay_GameCanvas = m_GamePlay.FindAction("GameCanvas", throwIfNotFound: true);
+        m_GamePlay_ShowHealthBar = m_GamePlay.FindAction("ShowHealthBar", throwIfNotFound: true);
+        // Seed
+        m_Seed = asset.FindActionMap("Seed", throwIfNotFound: true);
+        m_Seed_Place = m_Seed.FindAction("Place", throwIfNotFound: true);
+        m_Seed_Cancel = m_Seed.FindAction("Cancel", throwIfNotFound: true);
+        // Shovel
+        m_Shovel = asset.FindActionMap("Shovel", throwIfNotFound: true);
+        m_Shovel_Remove = m_Shovel.FindAction("Remove", throwIfNotFound: true);
+        m_Shovel_Cancel = m_Shovel.FindAction("Cancel", throwIfNotFound: true);
+        // WheelBarrow
+        m_WheelBarrow = asset.FindActionMap("WheelBarrow", throwIfNotFound: true);
+        m_WheelBarrow_PickOrPlace = m_WheelBarrow.FindAction("PickOrPlace", throwIfNotFound: true);
+        m_WheelBarrow_Cancel = m_WheelBarrow.FindAction("Cancel", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -359,28 +379,22 @@ public partial class @Game: IInputActionCollection2, IDisposable
     // GamePlay
     private readonly InputActionMap m_GamePlay;
     private List<IGamePlayActions> m_GamePlayActionsCallbackInterfaces = new List<IGamePlayActions>();
-    private readonly InputAction m_GamePlay_SelectingSeed;
-    private readonly InputAction m_GamePlay_PlacePlant;
-    private readonly InputAction m_GamePlay_UsingShovel;
-    private readonly InputAction m_GamePlay_PickPlant;
-    private readonly InputAction m_GamePlay_SelectingProp;
-    private readonly InputAction m_GamePlay_Cancel;
     private readonly InputAction m_GamePlay_Shovel;
-    private readonly InputAction m_GamePlay_SpeedDeceleration;
     private readonly InputAction m_GamePlay_WheelBarrow;
+    private readonly InputAction m_GamePlay_SpeedDeceleration;
+    private readonly InputAction m_GamePlay_OptionMenu;
+    private readonly InputAction m_GamePlay_GameCanvas;
+    private readonly InputAction m_GamePlay_ShowHealthBar;
     public struct GamePlayActions
     {
         private @Game m_Wrapper;
         public GamePlayActions(@Game wrapper) { m_Wrapper = wrapper; }
-        public InputAction @SelectingSeed => m_Wrapper.m_GamePlay_SelectingSeed;
-        public InputAction @PlacePlant => m_Wrapper.m_GamePlay_PlacePlant;
-        public InputAction @UsingShovel => m_Wrapper.m_GamePlay_UsingShovel;
-        public InputAction @PickPlant => m_Wrapper.m_GamePlay_PickPlant;
-        public InputAction @SelectingProp => m_Wrapper.m_GamePlay_SelectingProp;
-        public InputAction @Cancel => m_Wrapper.m_GamePlay_Cancel;
         public InputAction @Shovel => m_Wrapper.m_GamePlay_Shovel;
-        public InputAction @SpeedDeceleration => m_Wrapper.m_GamePlay_SpeedDeceleration;
         public InputAction @WheelBarrow => m_Wrapper.m_GamePlay_WheelBarrow;
+        public InputAction @SpeedDeceleration => m_Wrapper.m_GamePlay_SpeedDeceleration;
+        public InputAction @OptionMenu => m_Wrapper.m_GamePlay_OptionMenu;
+        public InputAction @GameCanvas => m_Wrapper.m_GamePlay_GameCanvas;
+        public InputAction @ShowHealthBar => m_Wrapper.m_GamePlay_ShowHealthBar;
         public InputActionMap Get() { return m_Wrapper.m_GamePlay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -390,64 +404,46 @@ public partial class @Game: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_GamePlayActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_GamePlayActionsCallbackInterfaces.Add(instance);
-            @SelectingSeed.started += instance.OnSelectingSeed;
-            @SelectingSeed.performed += instance.OnSelectingSeed;
-            @SelectingSeed.canceled += instance.OnSelectingSeed;
-            @PlacePlant.started += instance.OnPlacePlant;
-            @PlacePlant.performed += instance.OnPlacePlant;
-            @PlacePlant.canceled += instance.OnPlacePlant;
-            @UsingShovel.started += instance.OnUsingShovel;
-            @UsingShovel.performed += instance.OnUsingShovel;
-            @UsingShovel.canceled += instance.OnUsingShovel;
-            @PickPlant.started += instance.OnPickPlant;
-            @PickPlant.performed += instance.OnPickPlant;
-            @PickPlant.canceled += instance.OnPickPlant;
-            @SelectingProp.started += instance.OnSelectingProp;
-            @SelectingProp.performed += instance.OnSelectingProp;
-            @SelectingProp.canceled += instance.OnSelectingProp;
-            @Cancel.started += instance.OnCancel;
-            @Cancel.performed += instance.OnCancel;
-            @Cancel.canceled += instance.OnCancel;
             @Shovel.started += instance.OnShovel;
             @Shovel.performed += instance.OnShovel;
             @Shovel.canceled += instance.OnShovel;
-            @SpeedDeceleration.started += instance.OnSpeedDeceleration;
-            @SpeedDeceleration.performed += instance.OnSpeedDeceleration;
-            @SpeedDeceleration.canceled += instance.OnSpeedDeceleration;
             @WheelBarrow.started += instance.OnWheelBarrow;
             @WheelBarrow.performed += instance.OnWheelBarrow;
             @WheelBarrow.canceled += instance.OnWheelBarrow;
+            @SpeedDeceleration.started += instance.OnSpeedDeceleration;
+            @SpeedDeceleration.performed += instance.OnSpeedDeceleration;
+            @SpeedDeceleration.canceled += instance.OnSpeedDeceleration;
+            @OptionMenu.started += instance.OnOptionMenu;
+            @OptionMenu.performed += instance.OnOptionMenu;
+            @OptionMenu.canceled += instance.OnOptionMenu;
+            @GameCanvas.started += instance.OnGameCanvas;
+            @GameCanvas.performed += instance.OnGameCanvas;
+            @GameCanvas.canceled += instance.OnGameCanvas;
+            @ShowHealthBar.started += instance.OnShowHealthBar;
+            @ShowHealthBar.performed += instance.OnShowHealthBar;
+            @ShowHealthBar.canceled += instance.OnShowHealthBar;
         }
 
         private void UnregisterCallbacks(IGamePlayActions instance)
         {
-            @SelectingSeed.started -= instance.OnSelectingSeed;
-            @SelectingSeed.performed -= instance.OnSelectingSeed;
-            @SelectingSeed.canceled -= instance.OnSelectingSeed;
-            @PlacePlant.started -= instance.OnPlacePlant;
-            @PlacePlant.performed -= instance.OnPlacePlant;
-            @PlacePlant.canceled -= instance.OnPlacePlant;
-            @UsingShovel.started -= instance.OnUsingShovel;
-            @UsingShovel.performed -= instance.OnUsingShovel;
-            @UsingShovel.canceled -= instance.OnUsingShovel;
-            @PickPlant.started -= instance.OnPickPlant;
-            @PickPlant.performed -= instance.OnPickPlant;
-            @PickPlant.canceled -= instance.OnPickPlant;
-            @SelectingProp.started -= instance.OnSelectingProp;
-            @SelectingProp.performed -= instance.OnSelectingProp;
-            @SelectingProp.canceled -= instance.OnSelectingProp;
-            @Cancel.started -= instance.OnCancel;
-            @Cancel.performed -= instance.OnCancel;
-            @Cancel.canceled -= instance.OnCancel;
             @Shovel.started -= instance.OnShovel;
             @Shovel.performed -= instance.OnShovel;
             @Shovel.canceled -= instance.OnShovel;
-            @SpeedDeceleration.started -= instance.OnSpeedDeceleration;
-            @SpeedDeceleration.performed -= instance.OnSpeedDeceleration;
-            @SpeedDeceleration.canceled -= instance.OnSpeedDeceleration;
             @WheelBarrow.started -= instance.OnWheelBarrow;
             @WheelBarrow.performed -= instance.OnWheelBarrow;
             @WheelBarrow.canceled -= instance.OnWheelBarrow;
+            @SpeedDeceleration.started -= instance.OnSpeedDeceleration;
+            @SpeedDeceleration.performed -= instance.OnSpeedDeceleration;
+            @SpeedDeceleration.canceled -= instance.OnSpeedDeceleration;
+            @OptionMenu.started -= instance.OnOptionMenu;
+            @OptionMenu.performed -= instance.OnOptionMenu;
+            @OptionMenu.canceled -= instance.OnOptionMenu;
+            @GameCanvas.started -= instance.OnGameCanvas;
+            @GameCanvas.performed -= instance.OnGameCanvas;
+            @GameCanvas.canceled -= instance.OnGameCanvas;
+            @ShowHealthBar.started -= instance.OnShowHealthBar;
+            @ShowHealthBar.performed -= instance.OnShowHealthBar;
+            @ShowHealthBar.canceled -= instance.OnShowHealthBar;
         }
 
         public void RemoveCallbacks(IGamePlayActions instance)
@@ -466,83 +462,189 @@ public partial class @Game: IInputActionCollection2, IDisposable
     }
     public GamePlayActions @GamePlay => new GamePlayActions(this);
 
-    // UI
-    private readonly InputActionMap m_UI;
-    private List<IUIActions> m_UIActionsCallbackInterfaces = new List<IUIActions>();
-    private readonly InputAction m_UI_OptionMenu;
-    private readonly InputAction m_UI_GameCanvas;
-    private readonly InputAction m_UI_ShowHealthBar;
-    public struct UIActions
+    // Seed
+    private readonly InputActionMap m_Seed;
+    private List<ISeedActions> m_SeedActionsCallbackInterfaces = new List<ISeedActions>();
+    private readonly InputAction m_Seed_Place;
+    private readonly InputAction m_Seed_Cancel;
+    public struct SeedActions
     {
         private @Game m_Wrapper;
-        public UIActions(@Game wrapper) { m_Wrapper = wrapper; }
-        public InputAction @OptionMenu => m_Wrapper.m_UI_OptionMenu;
-        public InputAction @GameCanvas => m_Wrapper.m_UI_GameCanvas;
-        public InputAction @ShowHealthBar => m_Wrapper.m_UI_ShowHealthBar;
-        public InputActionMap Get() { return m_Wrapper.m_UI; }
+        public SeedActions(@Game wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Place => m_Wrapper.m_Seed_Place;
+        public InputAction @Cancel => m_Wrapper.m_Seed_Cancel;
+        public InputActionMap Get() { return m_Wrapper.m_Seed; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
         public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(UIActions set) { return set.Get(); }
-        public void AddCallbacks(IUIActions instance)
+        public static implicit operator InputActionMap(SeedActions set) { return set.Get(); }
+        public void AddCallbacks(ISeedActions instance)
         {
-            if (instance == null || m_Wrapper.m_UIActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_UIActionsCallbackInterfaces.Add(instance);
-            @OptionMenu.started += instance.OnOptionMenu;
-            @OptionMenu.performed += instance.OnOptionMenu;
-            @OptionMenu.canceled += instance.OnOptionMenu;
-            @GameCanvas.started += instance.OnGameCanvas;
-            @GameCanvas.performed += instance.OnGameCanvas;
-            @GameCanvas.canceled += instance.OnGameCanvas;
-            @ShowHealthBar.started += instance.OnShowHealthBar;
-            @ShowHealthBar.performed += instance.OnShowHealthBar;
-            @ShowHealthBar.canceled += instance.OnShowHealthBar;
+            if (instance == null || m_Wrapper.m_SeedActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_SeedActionsCallbackInterfaces.Add(instance);
+            @Place.started += instance.OnPlace;
+            @Place.performed += instance.OnPlace;
+            @Place.canceled += instance.OnPlace;
+            @Cancel.started += instance.OnCancel;
+            @Cancel.performed += instance.OnCancel;
+            @Cancel.canceled += instance.OnCancel;
         }
 
-        private void UnregisterCallbacks(IUIActions instance)
+        private void UnregisterCallbacks(ISeedActions instance)
         {
-            @OptionMenu.started -= instance.OnOptionMenu;
-            @OptionMenu.performed -= instance.OnOptionMenu;
-            @OptionMenu.canceled -= instance.OnOptionMenu;
-            @GameCanvas.started -= instance.OnGameCanvas;
-            @GameCanvas.performed -= instance.OnGameCanvas;
-            @GameCanvas.canceled -= instance.OnGameCanvas;
-            @ShowHealthBar.started -= instance.OnShowHealthBar;
-            @ShowHealthBar.performed -= instance.OnShowHealthBar;
-            @ShowHealthBar.canceled -= instance.OnShowHealthBar;
+            @Place.started -= instance.OnPlace;
+            @Place.performed -= instance.OnPlace;
+            @Place.canceled -= instance.OnPlace;
+            @Cancel.started -= instance.OnCancel;
+            @Cancel.performed -= instance.OnCancel;
+            @Cancel.canceled -= instance.OnCancel;
         }
 
-        public void RemoveCallbacks(IUIActions instance)
+        public void RemoveCallbacks(ISeedActions instance)
         {
-            if (m_Wrapper.m_UIActionsCallbackInterfaces.Remove(instance))
+            if (m_Wrapper.m_SeedActionsCallbackInterfaces.Remove(instance))
                 UnregisterCallbacks(instance);
         }
 
-        public void SetCallbacks(IUIActions instance)
+        public void SetCallbacks(ISeedActions instance)
         {
-            foreach (var item in m_Wrapper.m_UIActionsCallbackInterfaces)
+            foreach (var item in m_Wrapper.m_SeedActionsCallbackInterfaces)
                 UnregisterCallbacks(item);
-            m_Wrapper.m_UIActionsCallbackInterfaces.Clear();
+            m_Wrapper.m_SeedActionsCallbackInterfaces.Clear();
             AddCallbacks(instance);
         }
     }
-    public UIActions @UI => new UIActions(this);
+    public SeedActions @Seed => new SeedActions(this);
+
+    // Shovel
+    private readonly InputActionMap m_Shovel;
+    private List<IShovelActions> m_ShovelActionsCallbackInterfaces = new List<IShovelActions>();
+    private readonly InputAction m_Shovel_Remove;
+    private readonly InputAction m_Shovel_Cancel;
+    public struct ShovelActions
+    {
+        private @Game m_Wrapper;
+        public ShovelActions(@Game wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Remove => m_Wrapper.m_Shovel_Remove;
+        public InputAction @Cancel => m_Wrapper.m_Shovel_Cancel;
+        public InputActionMap Get() { return m_Wrapper.m_Shovel; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(ShovelActions set) { return set.Get(); }
+        public void AddCallbacks(IShovelActions instance)
+        {
+            if (instance == null || m_Wrapper.m_ShovelActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_ShovelActionsCallbackInterfaces.Add(instance);
+            @Remove.started += instance.OnRemove;
+            @Remove.performed += instance.OnRemove;
+            @Remove.canceled += instance.OnRemove;
+            @Cancel.started += instance.OnCancel;
+            @Cancel.performed += instance.OnCancel;
+            @Cancel.canceled += instance.OnCancel;
+        }
+
+        private void UnregisterCallbacks(IShovelActions instance)
+        {
+            @Remove.started -= instance.OnRemove;
+            @Remove.performed -= instance.OnRemove;
+            @Remove.canceled -= instance.OnRemove;
+            @Cancel.started -= instance.OnCancel;
+            @Cancel.performed -= instance.OnCancel;
+            @Cancel.canceled -= instance.OnCancel;
+        }
+
+        public void RemoveCallbacks(IShovelActions instance)
+        {
+            if (m_Wrapper.m_ShovelActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IShovelActions instance)
+        {
+            foreach (var item in m_Wrapper.m_ShovelActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_ShovelActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public ShovelActions @Shovel => new ShovelActions(this);
+
+    // WheelBarrow
+    private readonly InputActionMap m_WheelBarrow;
+    private List<IWheelBarrowActions> m_WheelBarrowActionsCallbackInterfaces = new List<IWheelBarrowActions>();
+    private readonly InputAction m_WheelBarrow_PickOrPlace;
+    private readonly InputAction m_WheelBarrow_Cancel;
+    public struct WheelBarrowActions
+    {
+        private @Game m_Wrapper;
+        public WheelBarrowActions(@Game wrapper) { m_Wrapper = wrapper; }
+        public InputAction @PickOrPlace => m_Wrapper.m_WheelBarrow_PickOrPlace;
+        public InputAction @Cancel => m_Wrapper.m_WheelBarrow_Cancel;
+        public InputActionMap Get() { return m_Wrapper.m_WheelBarrow; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(WheelBarrowActions set) { return set.Get(); }
+        public void AddCallbacks(IWheelBarrowActions instance)
+        {
+            if (instance == null || m_Wrapper.m_WheelBarrowActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_WheelBarrowActionsCallbackInterfaces.Add(instance);
+            @PickOrPlace.started += instance.OnPickOrPlace;
+            @PickOrPlace.performed += instance.OnPickOrPlace;
+            @PickOrPlace.canceled += instance.OnPickOrPlace;
+            @Cancel.started += instance.OnCancel;
+            @Cancel.performed += instance.OnCancel;
+            @Cancel.canceled += instance.OnCancel;
+        }
+
+        private void UnregisterCallbacks(IWheelBarrowActions instance)
+        {
+            @PickOrPlace.started -= instance.OnPickOrPlace;
+            @PickOrPlace.performed -= instance.OnPickOrPlace;
+            @PickOrPlace.canceled -= instance.OnPickOrPlace;
+            @Cancel.started -= instance.OnCancel;
+            @Cancel.performed -= instance.OnCancel;
+            @Cancel.canceled -= instance.OnCancel;
+        }
+
+        public void RemoveCallbacks(IWheelBarrowActions instance)
+        {
+            if (m_Wrapper.m_WheelBarrowActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IWheelBarrowActions instance)
+        {
+            foreach (var item in m_Wrapper.m_WheelBarrowActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_WheelBarrowActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public WheelBarrowActions @WheelBarrow => new WheelBarrowActions(this);
     public interface IGamePlayActions
     {
-        void OnSelectingSeed(InputAction.CallbackContext context);
-        void OnPlacePlant(InputAction.CallbackContext context);
-        void OnUsingShovel(InputAction.CallbackContext context);
-        void OnPickPlant(InputAction.CallbackContext context);
-        void OnSelectingProp(InputAction.CallbackContext context);
-        void OnCancel(InputAction.CallbackContext context);
         void OnShovel(InputAction.CallbackContext context);
-        void OnSpeedDeceleration(InputAction.CallbackContext context);
         void OnWheelBarrow(InputAction.CallbackContext context);
-    }
-    public interface IUIActions
-    {
+        void OnSpeedDeceleration(InputAction.CallbackContext context);
         void OnOptionMenu(InputAction.CallbackContext context);
         void OnGameCanvas(InputAction.CallbackContext context);
         void OnShowHealthBar(InputAction.CallbackContext context);
+    }
+    public interface ISeedActions
+    {
+        void OnPlace(InputAction.CallbackContext context);
+        void OnCancel(InputAction.CallbackContext context);
+    }
+    public interface IShovelActions
+    {
+        void OnRemove(InputAction.CallbackContext context);
+        void OnCancel(InputAction.CallbackContext context);
+    }
+    public interface IWheelBarrowActions
+    {
+        void OnPickOrPlace(InputAction.CallbackContext context);
+        void OnCancel(InputAction.CallbackContext context);
     }
 }

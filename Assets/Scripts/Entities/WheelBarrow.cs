@@ -1,6 +1,6 @@
-using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
@@ -40,10 +40,15 @@ public class WheelBarrow : Prop
 
     private string beforeTag;
 
+    protected void Awake()
+    {
+        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed += Pick;
+        InputManager.Instance.gameInput.WheelBarrow.Cancel.performed += Cancel;
+    }
+
     protected void OnEnable()
     {
-        gameInput.GamePlay.PickPlant.performed += Pick;
-        gameInput.GamePlay.PlacePlant.performed += Place;
+        InputManager.Instance.SwitchToWheelBarrow();
     }
 
     protected override void Update()
@@ -70,6 +75,17 @@ public class WheelBarrow : Prop
         {
             tip.SetActive(false);
         }
+    }
+
+    private void OnDisable()
+    {
+        cellPosition = new Vector3Int(99, 99);
+    }
+
+    private void OnDestroy()
+    {
+        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed -= Pick;
+        InputManager.Instance.gameInput.WheelBarrow.Cancel.performed -= Cancel;
     }
 
     private void UpdateCellPosition()
@@ -165,13 +181,6 @@ public class WheelBarrow : Prop
         return position;
     }
 
-    private void OnDisable()
-    {
-        cellPosition = new Vector3Int(99, 99);
-        gameInput.GamePlay.PickPlant.performed -= Pick;
-        gameInput.GamePlay.PlacePlant.performed -= Place;
-    }
-
     void Pick(InputAction.CallbackContext ctx)
     {
         if (!CanPickPlant())
@@ -187,6 +196,9 @@ public class WheelBarrow : Prop
 
         isPick = true;
         propMovement.Cancel();
+
+        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed -= Pick;
+        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed += Place;
     }
 
     /// <summary>
@@ -317,6 +329,10 @@ public class WheelBarrow : Prop
         if (CanPlacePlant())
         {
             ExecutePlacePlant();
+
+            InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed -= Place;
+            InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed += Pick;
+
             return;
         }
 
@@ -522,19 +538,13 @@ public class WheelBarrow : Prop
 
     public override void CancelEvent()
     {
-        if (!isPick)
-        {
-            base.CancelEvent();
-            focus = false;
-            currentFocusPlant = null;
-        }
-        else
-        {
-            if (tip == null)
-                return;
+        base.CancelEvent();
+        focus = false;
+        currentFocusPlant = null;
+        if (tip == null)
+            return;
 
-            if (tip.activeInHierarchy)
-                tip.SetActive(false);
-        }
+        if (tip.activeInHierarchy)
+            tip.SetActive(false);
     }
 }

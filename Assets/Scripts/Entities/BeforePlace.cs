@@ -57,9 +57,6 @@ public class BeforePlace : MonoBehaviour, IReturnable
     /// </summary>
     public int cost;
 
-    private Game gameInput;
-    private bool subscribed;
-
     public int originRank;
 
     /// <summary>
@@ -95,10 +92,6 @@ public class BeforePlace : MonoBehaviour, IReturnable
     {
         // 初始化即点击种子后产生的植物预制体，此时必定没被种植在草坪上
         place = false;
-        // 创建新的 InputAction
-        gameInput ??= new Game();
-        // 启用 InputAction
-        gameInput.GamePlay.Enable();
         // 订阅事件
         SubscribeEvents();
         if (!plantType.HasFlag(PlantType.BaseRequired))
@@ -328,7 +321,9 @@ public class BeforePlace : MonoBehaviour, IReturnable
 
         // 如果有提示体则将提示体丢回对象池
         if (tip != null)
+        {
             GameEvents.OnReturnToPool(tip.name, tip);
+        }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -466,33 +461,21 @@ public class BeforePlace : MonoBehaviour, IReturnable
 
     private void SubscribeEvents()
     {
-        gameInput.GamePlay.PlacePlant.performed += Place;
-        gameInput.GamePlay.Cancel.performed += Cancel;
-        InputManager.gameInput.GamePlay.Shovel.performed += Cancel;
-        InputManager.gameInput.GamePlay.WheelBarrow.performed += Cancel;
-        subscribed = true;
+        InputManager.Instance.gameInput.Seed.Place.performed += Place;
+        InputManager.Instance.gameInput.Seed.Cancel.performed += Cancel;
+        InputManager.Instance.SwitchToSeed();
     }
 
     private void UnSubscribeEvents()
     {
-        if (gameInput != null)
-        {
-            gameInput.GamePlay.PlacePlant.performed -= Place;
-            gameInput.GamePlay.Cancel.performed -= Cancel;
-            gameInput.GamePlay.Disable();
-        }
-        if (InputManager.gameInput != null)
-        {
-            InputManager.gameInput.GamePlay.Shovel.performed -= Cancel;
-            InputManager.gameInput.GamePlay.WheelBarrow.performed -= Cancel;
-        }
-        subscribed = false;
+        InputManager.Instance.gameInput.Seed.Place.performed -= Place;
+        InputManager.Instance.gameInput.Seed.Cancel.performed -= Cancel;
+        InputManager.Instance.DisableAll();
     }
 
     public void ReturnToPool()
     {
-        if (subscribed)
-            UnSubscribeEvents();
+        UnSubscribeEvents();
         spriteRenderer.color = Color.white;
         spriteRenderer.sortingOrder = 1;
         enabled = true;
