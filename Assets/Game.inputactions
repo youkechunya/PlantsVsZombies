@@ -24,6 +24,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "WateringCan",
+                    "type": "Button",
+                    "id": "7111be17-a0c6-4ded-b05a-00704e881c97",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "SpeedDeceleration",
                     "type": "Button",
                     "id": "0f25fd51-daea-4647-8f7a-f8e167b3ee3a",
@@ -54,6 +63,15 @@
                     "name": "ShowHealthBar",
                     "type": "Button",
                     "id": "2bb0e8f8-ff1e-4d1b-b5b9-7b83e0f86644",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CameraSpeedUp",
+                    "type": "Button",
+                    "id": "a187f8f6-02a3-4a58-a20e-5db7fb6122a5",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -124,6 +142,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "SpeedDeceleration",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ef2a8116-3fcb-40ef-baac-2094d571a20a",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CameraSpeedUp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d971f378-4ff7-480c-9c75-f8657207758f",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "WateringCan",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -263,6 +303,54 @@
                 {
                     "name": "",
                     "id": "a7f91ffc-9173-439b-87d0-d72f528202ee",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "WateringCan",
+            "id": "7a17e673-1a17-49ce-9351-811929b829f0",
+            "actions": [
+                {
+                    "name": "Watering",
+                    "type": "Button",
+                    "id": "08d49037-3d8c-42c4-84c0-2cd06befcdc9",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Cancel",
+                    "type": "Button",
+                    "id": "cfd76bf6-43d2-4879-b722-c5b18df8885c",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "be7dbe57-5a78-4a8f-86ac-bb0b412e8cb3",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Watering",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "846da562-7ad0-4372-a842-d98d59ea0fe7",
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",

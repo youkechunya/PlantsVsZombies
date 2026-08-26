@@ -245,7 +245,7 @@ public class PotatoMine : BasePlant
             {
                 GameObject plant = ObjectPool.Instance.GetFromPool(name);
                 Util.DirectPlacement(plant, cellPosition,
-                    LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
+                    LevelManager.Instance.levelConfig.mapConfig.onRoof);
             }
         }
 

@@ -5,6 +5,9 @@ using UnityEngine;
 /// </summary>
 public class BaseGroundPlant : BasePlant
 {
+    private AttributeModifier hasPlant = new(0, ModifierType.Mutiple, null);
+    private bool zeroSpeed;
+
     [SerializeField] private BasePlant plant;
     public BasePlant Plant
     {
@@ -14,8 +17,21 @@ public class BaseGroundPlant : BasePlant
             plant = value;
             if (plant != null)
             {
-                animator.speed = 0;
+                if (zeroSpeed)
+                    return;
+
+                zeroSpeed = true;
+                masterSpeed.AddModifier(hasPlant);
             }
+            else
+            {
+                if (!zeroSpeed)
+                    return;
+
+                zeroSpeed = false;
+                masterSpeed.RemoveModifier(hasPlant);
+            }
+            UpdateSpeed();
         }
     }
 

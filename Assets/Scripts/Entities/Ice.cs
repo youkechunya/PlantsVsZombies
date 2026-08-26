@@ -15,9 +15,9 @@ public class Ice : MonoBehaviour
 
         if (currentTime > returnDuration)
         {
-            for (int i = 0; i < 9; i++)
+            for (int i = 0; i < LevelManager.Instance.levelConfig.gridConfig.Cols; i++)
             {
-                GridManager.Instance.RemoveIce(new Vector3Int(i - 6, LevelManager.Instance.totalRow - row - 4));
+                GridManager.Instance.RemoveIce(new Vector3Int(i, LevelManager.Instance.totalRow - row - 1));
             }
             Destroy(gameObject);
         }

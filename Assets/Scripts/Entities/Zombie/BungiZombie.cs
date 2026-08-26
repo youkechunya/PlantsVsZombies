@@ -61,9 +61,9 @@ public class BungiZombie : BaseZombie
     {
         List<Vector3Int> plants = new();
         Vector3Int cell;
-        for (int i = -6; i <= 2; i++)
+        for (int i = 0; i <= 8; i++)
         {
-            for (int j = -3; j <= 1; j++)
+            for (int j = 0; j <= 4; j++)
             {
                 cell = new Vector3Int(i, j);
                 if (GridManager.Instance.GetAnyPlant(cell))
@@ -74,7 +74,7 @@ public class BungiZombie : BaseZombie
         {
             int randomX = Random.Range(0, plants.Count);
             cellPosition = plants[randomX];
-            row = LevelManager.Instance.totalRow - cellPosition.y - 4;
+            row = LevelManager.Instance.totalRow - cellPosition.y - 1;
         }
         else
         {
@@ -83,7 +83,7 @@ public class BungiZombie : BaseZombie
             cellPosition = GridManager.grid.WorldToCell(position);
         }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, row, roofExtraOffset);
             moveToPosition.y = y;
@@ -113,7 +113,7 @@ public class BungiZombie : BaseZombie
         Vector2 position = new Vector3(randomX, transform.position.y);
         cellPosition = GridManager.grid.WorldToCell(position);
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, row, roofExtraOffset);
             moveToPosition.y = y;
@@ -145,7 +145,7 @@ public class BungiZombie : BaseZombie
             int random = Random.Range(1, 4);
             AudioManager.Instance.sfxPool.PlaySFX($"bungee_scream{random}");
             // Ð¯´øµÄ½©Ê¬ÏÂÂä
-            if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+            if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
             {
                 zombie.transform.DOMove(moveToPosition + new Vector3(0.4f, -0.5f), 2f);
             }

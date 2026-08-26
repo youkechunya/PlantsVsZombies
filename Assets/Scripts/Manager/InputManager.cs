@@ -19,23 +19,26 @@ public class InputManager : MonoBehaviour
 
     public void SwitchToSeed()
     {
-        gameInput.Shovel.Disable();
-        gameInput.WheelBarrow.Disable();
+        DisableAll();
         gameInput.Seed.Enable();
     }
 
     public void SwitchToShovel()
     {
-        gameInput.WheelBarrow.Disable();
-        gameInput.Seed.Disable();
+        DisableAll();
         gameInput.Shovel.Enable();
     }
 
     public void SwitchToWheelBarrow()
     {
-        gameInput.Seed.Disable();
-        gameInput.Shovel.Disable();
+        DisableAll();
         gameInput.WheelBarrow.Enable();
+    }
+
+    public void SwitchToWateringCan()
+    {
+        DisableAll();
+        gameInput.WateringCan.Enable();
     }
 
     public void DisableAll()
@@ -43,5 +46,6 @@ public class InputManager : MonoBehaviour
         gameInput.Seed.Disable();
         gameInput.Shovel.Disable();
         gameInput.WheelBarrow.Disable();
+        gameInput.WateringCan.Disable();
     }
 }

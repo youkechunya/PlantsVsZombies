@@ -30,7 +30,7 @@ public class GridManager : MonoBehaviour
             config = value;
 
             grid = LevelManager.Instance.grid;
-            InitializeBoxInfos(config.mapConfig.Cols, config.mapConfig.Rows);
+            InitializeBoxInfos(config.gridConfig.Cols, config.gridConfig.Rows);
         }
     }
 
@@ -39,21 +39,40 @@ public class GridManager : MonoBehaviour
     /// </summary>
     public static Grid grid;
 
+    private GridBoxInfo[,] boxInfos;
+    private void InitializeBoxInfos(int cols, int rows)
+    {
+        boxInfos = new GridBoxInfo[cols, rows];
+        for (int i = 0; i < cols; i++)
+        {
+            for (int j = 0; j < rows; j++)
+            {
+                boxInfos[i, j] = new GridBoxInfo
+                {
+                    groundType = config.gridConfig.cells[i].cells[j]
+                };
+            }
+        }
+    }
+
+    #region 屋顶配置
     public void RoofRightGrid()
     {
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
         grid.cellSize = new Vector2(0.8f, 0.84f);
-        grid.transform.localPosition = config.mapConfig.gridPosition;
+        grid.transform.localPosition = config.gridConfig.gridPosition;
         grid.transform.rotation = Quaternion.identity;
     }
     public void RoofLeftGrid()
     {
         grid.cellLayout = GridLayout.CellLayout.Isometric;
         grid.cellSize = new Vector2(1.06f, 1.4f);
-        grid.transform.localPosition = config.mapConfig.gridPosition + new Vector2(-0.05f, -1f);
+        grid.transform.localPosition = config.gridConfig.gridPosition + new Vector2(-0.05f, -1f);
         grid.transform.rotation = Quaternion.Euler(18, -8, -39);
     }
+    #endregion
 
+    #region 格子
     /// <summary>
     /// 检查格子是否合法
     /// </summary>
@@ -96,21 +115,21 @@ public class GridManager : MonoBehaviour
     {
         if (CheckGrid(position) == MapCellType.Pool)
         {
-            if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay)
+            if (config.mapConfig.spawnSun)
                 return CellType.PoolDay;
             else
                 return CellType.PoolNight;
         }
+        else if (CheckGrid(position) == MapCellType.Roof)
+        {
+            if (position.x <= 5)
+                return CellType.RoofLeft;
+            else
+                return CellType.RoofCenter;
+        }
         else
         {
-            if (config.mapType == MapType.RoofDay || config.mapType == MapType.RoofNight)
-            {
-                if (position.x <= 5)
-                    return CellType.RoofLeft;
-                else
-                    return CellType.RoofCenter;
-            }
-            else if (config.mapType == MapType.FrontyardDay || config.mapType == MapType.BackyardDay || config.mapType == MapType.NoGrass)
+            if (config.mapConfig.spawnSun)
                 return CellType.GroundDay;
             else
                 return CellType.GroundNight;
@@ -129,23 +148,9 @@ public class GridManager : MonoBehaviour
             return MapCellType.None;
         return info.groundType;
     }
+    #endregion
 
-    public GridBoxInfo[,] boxInfos;
-    private void InitializeBoxInfos(int cols, int rows)
-    {
-        boxInfos = new GridBoxInfo[cols, rows];
-        for (int i = 0; i < cols; i++)
-        {
-            for (int j = 0; j < rows; j++)
-            {
-                boxInfos[i, j] = new GridBoxInfo
-                {
-                    groundType = config.mapConfig.cells[i].cells[j]
-                };
-            }
-        }
-    }
-
+    #region 种植判定
     /// <summary>
     /// 判断该格子是否可种植植物，标记：是否为首次种植
     /// </summary>
@@ -210,7 +215,8 @@ public class GridManager : MonoBehaviour
         if (plantType.HasFlag(PlantType.Stackable))
         {
             return !ContainStackablePlant(plant.GetType(), position)
-                   && !HasTombstone(position);
+                && !HasTombstone(position)
+                && (!HasOre(position) || HasGroundPlant(position));
         }
 
         if (firstPlace)
@@ -230,15 +236,16 @@ public class GridManager : MonoBehaviour
         {
             if (plant is CobCannon)
             {
-                return !HasMainPlant(position) && !HasTombstone(position)
-                    && !HasMainPlant(position + new Vector3Int(1, 0)) && !HasTombstone(position + new Vector3Int(1, 0));
+                Vector3Int frontPos = position + new Vector3Int(1, 0);
+                return !HasMainPlant(position) && !HasTombstone(position) && (!HasOre(position) || HasGroundPlant(position))
+                    && !HasMainPlant(frontPos) && !HasTombstone(frontPos) && (!HasOre(frontPos) || HasGroundPlant(frontPos));
             }
         }
 
         if (plant.plantType.HasFlag(PlantType.Aquatic))
             return false;
         else
-            return !HasMainPlant(position) && !HasTombstone(position);
+            return !HasMainPlant(position) && !HasTombstone(position) && (!HasOre(position) || HasGroundPlant(position));
     }
 
     private bool IsPoolPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
@@ -323,6 +330,7 @@ public class GridManager : MonoBehaviour
         else
             return !HasMainPlant(position) && HasGroundPlant(position);
     }
+    #endregion
 
     private GridBoxInfo GetBoxInfo(Vector3Int position)
     {
@@ -333,6 +341,7 @@ public class GridManager : MonoBehaviour
         return boxInfos[x, y];
     }
 
+    #region 格子主植物
     /// <summary>
     /// 查看该格子是否存在主植物
     /// </summary>
@@ -342,32 +351,6 @@ public class GridManager : MonoBehaviour
     {
         var info = GetBoxMainPlant(position);
         return info != null;
-    }
-
-    /// <summary>
-    /// 查看该格子是否存在指定植物
-    /// </summary>
-    /// <param name="plantType"></param>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool HasSpecificPlant(Type plantType, Vector3Int position)
-    {
-        var info = GetBoxInfo(position);
-        if (info == null)
-            return false;
-
-        if (plantType == typeof(LilyPad))
-        {
-            if (info.baseGroundPlant == null)
-                return false;
-            return info.baseGroundPlant.GetType() == plantType;
-        }
-        else
-        {
-            if (info.mainPlant == null)
-                return false;
-            return info.mainPlant.GetType() == plantType;
-        }
     }
 
     public BasePlant GetBoxMainPlant(Vector3Int position)
@@ -393,7 +376,9 @@ public class GridManager : MonoBehaviour
             return;
         info.mainPlant = null;
     }
+    #endregion
 
+    #region 格子叠种植物
     /// <summary>
     /// 查看该格子是否存在指定可叠种植物
     /// </summary>
@@ -465,7 +450,9 @@ public class GridManager : MonoBehaviour
             return;
         info.stackablePlants.Remove(stackablePlant);
     }
+    #endregion
 
+    #region 格子垫子植物
     /// <summary>
     /// 查看该格子是否存在垫子
     /// </summary>
@@ -500,6 +487,34 @@ public class GridManager : MonoBehaviour
             return null;
         return info.baseGroundPlant;
     }
+    #endregion
+
+    #region 获取植物
+    /// <summary>
+    /// 查看该格子是否存在指定植物
+    /// </summary>
+    /// <param name="plantType"></param>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool HasSpecificPlant(Type plantType, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return false;
+
+        if (plantType == typeof(LilyPad))
+        {
+            if (info.baseGroundPlant == null)
+                return false;
+            return info.baseGroundPlant.GetType() == plantType;
+        }
+        else
+        {
+            if (info.mainPlant == null)
+                return false;
+            return info.mainPlant.GetType() == plantType;
+        }
+    }
 
     public BasePlant GetAnyPlant(Vector3Int position)
     {
@@ -524,7 +539,9 @@ public class GridManager : MonoBehaviour
         }
         return null;
     }
+    #endregion
 
+    #region 墓碑
     /// <summary>
     /// 判断该格子是否有墓碑
     /// </summary>
@@ -561,7 +578,9 @@ public class GridManager : MonoBehaviour
             return;
         info.tombstone = null;
     }
+    #endregion
 
+    #region 箱子
     public bool CheckCratePlaceable(Vector3Int position)
     {
         bool result = true;
@@ -612,7 +631,9 @@ public class GridManager : MonoBehaviour
         }
         return false;
     }
+    #endregion
 
+    #region 漂浮物
     public GameObject GetFloatObj(Vector3Int position)
     {
         var info = GetBoxInfo(position);
@@ -632,7 +653,9 @@ public class GridManager : MonoBehaviour
             return info.floatObj;
         }
     }
+    #endregion
 
+    #region 弹坑
     /// <summary>
     /// 判断该格子是否存在弹坑
     /// </summary>
@@ -661,7 +684,9 @@ public class GridManager : MonoBehaviour
             return;
         info.hasCrater = false;
     }
+    #endregion
 
+    #region 基底植物
     public List<GameObject> GetAllBasePlant(BasePlantType plantType)
     {
         var result = new List<GameObject>();
@@ -693,7 +718,9 @@ public class GridManager : MonoBehaviour
         }
         return result;
     }
+    #endregion
 
+    #region 我艹！冰！
     public void AddIce(Vector3Int position)
     {
         var info = GetBoxInfo(position);
@@ -717,7 +744,9 @@ public class GridManager : MonoBehaviour
             return false;
         return info.hasIce;
     }
+    #endregion
 
+    #region 梯子
     public Ladder GetLadder(Vector3Int position)
     {
         var info = GetBoxInfo(position);
@@ -744,7 +773,40 @@ public class GridManager : MonoBehaviour
 
         info.ladder = null;
     }
+    #endregion
 
+    #region 矿石
+    public Ore GetOre(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        return info.ore;
+    }
+
+    public bool HasOre(Vector3Int position)
+    {
+        return GetOre(position) != null;
+    }
+
+    public void AddOre(Ore ore, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.ore = ore;
+    }
+
+    public void RemoveOre(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.ore = null;
+    }
+    #endregion
+
+    #region 更新
     /// <summary>
     /// 更新种植后的网格，标记为 是否为移动植物
     /// </summary>
@@ -850,63 +912,5 @@ public class GridManager : MonoBehaviour
             RemoveMainPlant(position);
         }
     }
-
-#if UNITY_EDITOR
-    private void OnDrawGizmos()
-    {
-        if (boxInfos == null || grid == null)
-            return;
-
-        int width = boxInfos.GetLength(0);
-        int height = boxInfos.GetLength(1);
-
-        // 从左上角开始绘制：y 从 height-1 到 0
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = height - 1; y >= 0; y--)
-            {
-                // 使用原始坐标 (x, y) 对应数组索引
-                Vector3Int cellPos = new Vector3Int(x, y, 0);
-                Vector3 worldPos = grid.CellToWorld(cellPos);
-
-                // 获取格子状态
-                MapCellType groundType = CheckGrid(cellPos);
-                bool hasPlant = GetAnyPlant(cellPos) != null;
-                bool hasTombstone = HasTombstone(cellPos);
-                bool hasCrater = HasCrater(cellPos);
-                bool canPlace = !hasPlant && !hasTombstone && !hasCrater;
-
-                // 确定边框颜色
-                Color borderColor;
-                if (hasTombstone)
-                {
-                    borderColor = Color.black;
-                }
-                else if (!canPlace)
-                {
-                    borderColor = Color.red;
-                }
-                else
-                {
-                    borderColor = groundType switch
-                    {
-                        MapCellType.Ground => Color.green,
-                        MapCellType.Pool => Color.blue,
-                        MapCellType.Roof => new Color(0.5f, 0.25f, 0f),
-                        _ => Color.gray,
-                    };
-                }
-
-                // 绘制边框
-                Gizmos.color = borderColor;
-                Vector3 cellSize = grid.cellSize;
-                Vector3 center = worldPos + new Vector3(cellSize.x / 2, cellSize.y / 2, 0);
-                Vector3 size = new Vector3(cellSize.x * 0.95f, cellSize.y * 0.95f, 0);
-
-                Gizmos.DrawWireCube(center, size);
-            }
-        }
-    }
-#endif
-
+    #endregion
 }

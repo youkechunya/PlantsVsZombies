@@ -12,7 +12,8 @@ public class ScreenShake : MonoBehaviour
             Destroy(gameObject);
     }
 
-    public Vector3 originPos;
+    private Vector3 originPos;
+    private Vector3 targetPos;
     private float strength = 0;
     public bool shake;
 
@@ -23,7 +24,10 @@ public class ScreenShake : MonoBehaviour
 
         float x = (Mathf.PerlinNoise(Time.time * 50, 0) - 0.5f) * strength;
         float y = (Mathf.PerlinNoise(0, Time.time * 50) - 0.5f) * strength;
-        transform.localPosition = originPos + new Vector3(x, y, -10);
+        originPos = transform.position;
+        targetPos = originPos + new Vector3(x, y);
+        targetPos.z = -10;
+        transform.localPosition = targetPos;
     }
 
     public void Shake(float strength, float time)

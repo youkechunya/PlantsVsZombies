@@ -65,7 +65,7 @@ public class Buff : MonoBehaviour
         string layer = Util.GetLayerMaskName(layerMask);
         if (layer == "Plant")
         {
-            AudioManager.Instance.adjutant.PlaySound("armor");
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitArmorUpgraded);
         }
 
         if (!getBuffObj.getArmor)
@@ -82,7 +82,7 @@ public class Buff : MonoBehaviour
         string layer = Util.GetLayerMaskName(layerMask);
         if (layer == "Plant")
         {
-            AudioManager.Instance.adjutant.PlaySound("firepower");
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitFirePowerUpgraded);
         }
 
         if (!getBuffObj.GetFirepower)
@@ -130,7 +130,7 @@ public class Buff : MonoBehaviour
         string layer = Util.GetLayerMaskName(layerMask);
         if (layer == "Plant")
         {
-            AudioManager.Instance.adjutant.PlaySound("speed");
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitSpeedUpgraded);
         }
 
         if (!getBuffObj.GetSpeed)

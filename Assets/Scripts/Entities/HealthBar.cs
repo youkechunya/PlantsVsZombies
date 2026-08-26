@@ -59,11 +59,7 @@ public class HealthBar : MonoBehaviour
         if (character.maxHealth.GetValue() == 0)
             return;
 
-        if (character is BasePlant)
-        {
-            UpdateHealthBar((float)character.Health / (float)character.maxHealth.GetValue());
-        }
-        else if (character is BaseZombie zombie)
+        if (character is BaseZombie zombie)
         {
             if (zombie.hasArmor)
             {
@@ -75,6 +71,10 @@ public class HealthBar : MonoBehaviour
             {
                 UpdateHealthBar((float)character.Health / (float)character.maxHealth.GetValue());
             }
+        }
+        else
+        {
+            UpdateHealthBar((float)character.Health / (float)character.maxHealth.GetValue());
         }
     }
 

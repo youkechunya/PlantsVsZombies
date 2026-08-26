@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class CatapultZombie : BaseZombie
@@ -38,12 +37,20 @@ public class CatapultZombie : BaseZombie
         if (transform.position.x > 5f)
             return;
 
-        if (transform.position.x > 10f)
+        if (transform.position.x > deadEdge)
         {
             Dead(null);
         }
 
         // ½üÕ½¼ì²â
+        MeleeCheck();
+
+        // Ô¶³Ì¹¥»÷¼ì²â
+        BasketballCheck();
+    }
+
+    private void MeleeCheck()
+    {
         RaycastHit2D meleeHit = DetectedEnemy(0.02f, enemyLayer, false);
         if (meleeHit.collider != null)
         {
@@ -55,13 +62,15 @@ public class CatapultZombie : BaseZombie
                 return;
             }
         }
+    }
 
-        // Ô¶³Ì¹¥»÷¼ì²â
+    private void BasketballCheck()
+    {
         if (basketballRemain > 0)
         {
             for (int i = -6; i <= 2; i++)
             {
-                Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 4);
+                Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 1);
                 targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {
@@ -82,9 +91,9 @@ public class CatapultZombie : BaseZombie
         }
         if (targetEnemy == null || !targetEnemy.activeInHierarchy)
         {
-            for (int i = -6; i <= 2; i++)
+            for (int i = 0; i <= 8; i++)
             {
-                Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 4);
+                Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 1);
                 targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {

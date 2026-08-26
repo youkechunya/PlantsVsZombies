@@ -15,7 +15,7 @@ public class SnorkelZombie : BaseZombie
 
     protected override void UpdateWalking()
     {
-        if (transform.position.x > 10f)
+        if (transform.position.x > deadEdge)
         {
             Dead(null);
         }

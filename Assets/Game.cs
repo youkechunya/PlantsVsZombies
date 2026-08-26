@@ -46,6 +46,15 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""WateringCan"",
+                    ""type"": ""Button"",
+                    ""id"": ""7111be17-a0c6-4ded-b05a-00704e881c97"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""SpeedDeceleration"",
                     ""type"": ""Button"",
                     ""id"": ""0f25fd51-daea-4647-8f7a-f8e167b3ee3a"",
@@ -76,6 +85,15 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""name"": ""ShowHealthBar"",
                     ""type"": ""Button"",
                     ""id"": ""2bb0e8f8-ff1e-4d1b-b5b9-7b83e0f86644"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""CameraSpeedUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""a187f8f6-02a3-4a58-a20e-5db7fb6122a5"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -146,6 +164,28 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""SpeedDeceleration"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ef2a8116-3fcb-40ef-baac-2094d571a20a"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CameraSpeedUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d971f378-4ff7-480c-9c75-f8657207758f"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""WateringCan"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -294,6 +334,54 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""WateringCan"",
+            ""id"": ""7a17e673-1a17-49ce-9351-811929b829f0"",
+            ""actions"": [
+                {
+                    ""name"": ""Watering"",
+                    ""type"": ""Button"",
+                    ""id"": ""08d49037-3d8c-42c4-84c0-2cd06befcdc9"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Cancel"",
+                    ""type"": ""Button"",
+                    ""id"": ""cfd76bf6-43d2-4879-b722-c5b18df8885c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""be7dbe57-5a78-4a8f-86ac-bb0b412e8cb3"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Watering"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""846da562-7ad0-4372-a842-d98d59ea0fe7"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -302,10 +390,12 @@ public partial class @Game: IInputActionCollection2, IDisposable
         m_GamePlay = asset.FindActionMap("GamePlay", throwIfNotFound: true);
         m_GamePlay_Shovel = m_GamePlay.FindAction("Shovel", throwIfNotFound: true);
         m_GamePlay_WheelBarrow = m_GamePlay.FindAction("WheelBarrow", throwIfNotFound: true);
+        m_GamePlay_WateringCan = m_GamePlay.FindAction("WateringCan", throwIfNotFound: true);
         m_GamePlay_SpeedDeceleration = m_GamePlay.FindAction("SpeedDeceleration", throwIfNotFound: true);
         m_GamePlay_OptionMenu = m_GamePlay.FindAction("OptionMenu", throwIfNotFound: true);
         m_GamePlay_GameCanvas = m_GamePlay.FindAction("GameCanvas", throwIfNotFound: true);
         m_GamePlay_ShowHealthBar = m_GamePlay.FindAction("ShowHealthBar", throwIfNotFound: true);
+        m_GamePlay_CameraSpeedUp = m_GamePlay.FindAction("CameraSpeedUp", throwIfNotFound: true);
         // Seed
         m_Seed = asset.FindActionMap("Seed", throwIfNotFound: true);
         m_Seed_Place = m_Seed.FindAction("Place", throwIfNotFound: true);
@@ -318,6 +408,10 @@ public partial class @Game: IInputActionCollection2, IDisposable
         m_WheelBarrow = asset.FindActionMap("WheelBarrow", throwIfNotFound: true);
         m_WheelBarrow_PickOrPlace = m_WheelBarrow.FindAction("PickOrPlace", throwIfNotFound: true);
         m_WheelBarrow_Cancel = m_WheelBarrow.FindAction("Cancel", throwIfNotFound: true);
+        // WateringCan
+        m_WateringCan = asset.FindActionMap("WateringCan", throwIfNotFound: true);
+        m_WateringCan_Watering = m_WateringCan.FindAction("Watering", throwIfNotFound: true);
+        m_WateringCan_Cancel = m_WateringCan.FindAction("Cancel", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -381,20 +475,24 @@ public partial class @Game: IInputActionCollection2, IDisposable
     private List<IGamePlayActions> m_GamePlayActionsCallbackInterfaces = new List<IGamePlayActions>();
     private readonly InputAction m_GamePlay_Shovel;
     private readonly InputAction m_GamePlay_WheelBarrow;
+    private readonly InputAction m_GamePlay_WateringCan;
     private readonly InputAction m_GamePlay_SpeedDeceleration;
     private readonly InputAction m_GamePlay_OptionMenu;
     private readonly InputAction m_GamePlay_GameCanvas;
     private readonly InputAction m_GamePlay_ShowHealthBar;
+    private readonly InputAction m_GamePlay_CameraSpeedUp;
     public struct GamePlayActions
     {
         private @Game m_Wrapper;
         public GamePlayActions(@Game wrapper) { m_Wrapper = wrapper; }
         public InputAction @Shovel => m_Wrapper.m_GamePlay_Shovel;
         public InputAction @WheelBarrow => m_Wrapper.m_GamePlay_WheelBarrow;
+        public InputAction @WateringCan => m_Wrapper.m_GamePlay_WateringCan;
         public InputAction @SpeedDeceleration => m_Wrapper.m_GamePlay_SpeedDeceleration;
         public InputAction @OptionMenu => m_Wrapper.m_GamePlay_OptionMenu;
         public InputAction @GameCanvas => m_Wrapper.m_GamePlay_GameCanvas;
         public InputAction @ShowHealthBar => m_Wrapper.m_GamePlay_ShowHealthBar;
+        public InputAction @CameraSpeedUp => m_Wrapper.m_GamePlay_CameraSpeedUp;
         public InputActionMap Get() { return m_Wrapper.m_GamePlay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -410,6 +508,9 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @WheelBarrow.started += instance.OnWheelBarrow;
             @WheelBarrow.performed += instance.OnWheelBarrow;
             @WheelBarrow.canceled += instance.OnWheelBarrow;
+            @WateringCan.started += instance.OnWateringCan;
+            @WateringCan.performed += instance.OnWateringCan;
+            @WateringCan.canceled += instance.OnWateringCan;
             @SpeedDeceleration.started += instance.OnSpeedDeceleration;
             @SpeedDeceleration.performed += instance.OnSpeedDeceleration;
             @SpeedDeceleration.canceled += instance.OnSpeedDeceleration;
@@ -422,6 +523,9 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @ShowHealthBar.started += instance.OnShowHealthBar;
             @ShowHealthBar.performed += instance.OnShowHealthBar;
             @ShowHealthBar.canceled += instance.OnShowHealthBar;
+            @CameraSpeedUp.started += instance.OnCameraSpeedUp;
+            @CameraSpeedUp.performed += instance.OnCameraSpeedUp;
+            @CameraSpeedUp.canceled += instance.OnCameraSpeedUp;
         }
 
         private void UnregisterCallbacks(IGamePlayActions instance)
@@ -432,6 +536,9 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @WheelBarrow.started -= instance.OnWheelBarrow;
             @WheelBarrow.performed -= instance.OnWheelBarrow;
             @WheelBarrow.canceled -= instance.OnWheelBarrow;
+            @WateringCan.started -= instance.OnWateringCan;
+            @WateringCan.performed -= instance.OnWateringCan;
+            @WateringCan.canceled -= instance.OnWateringCan;
             @SpeedDeceleration.started -= instance.OnSpeedDeceleration;
             @SpeedDeceleration.performed -= instance.OnSpeedDeceleration;
             @SpeedDeceleration.canceled -= instance.OnSpeedDeceleration;
@@ -444,6 +551,9 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @ShowHealthBar.started -= instance.OnShowHealthBar;
             @ShowHealthBar.performed -= instance.OnShowHealthBar;
             @ShowHealthBar.canceled -= instance.OnShowHealthBar;
+            @CameraSpeedUp.started -= instance.OnCameraSpeedUp;
+            @CameraSpeedUp.performed -= instance.OnCameraSpeedUp;
+            @CameraSpeedUp.canceled -= instance.OnCameraSpeedUp;
         }
 
         public void RemoveCallbacks(IGamePlayActions instance)
@@ -623,14 +733,70 @@ public partial class @Game: IInputActionCollection2, IDisposable
         }
     }
     public WheelBarrowActions @WheelBarrow => new WheelBarrowActions(this);
+
+    // WateringCan
+    private readonly InputActionMap m_WateringCan;
+    private List<IWateringCanActions> m_WateringCanActionsCallbackInterfaces = new List<IWateringCanActions>();
+    private readonly InputAction m_WateringCan_Watering;
+    private readonly InputAction m_WateringCan_Cancel;
+    public struct WateringCanActions
+    {
+        private @Game m_Wrapper;
+        public WateringCanActions(@Game wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Watering => m_Wrapper.m_WateringCan_Watering;
+        public InputAction @Cancel => m_Wrapper.m_WateringCan_Cancel;
+        public InputActionMap Get() { return m_Wrapper.m_WateringCan; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(WateringCanActions set) { return set.Get(); }
+        public void AddCallbacks(IWateringCanActions instance)
+        {
+            if (instance == null || m_Wrapper.m_WateringCanActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_WateringCanActionsCallbackInterfaces.Add(instance);
+            @Watering.started += instance.OnWatering;
+            @Watering.performed += instance.OnWatering;
+            @Watering.canceled += instance.OnWatering;
+            @Cancel.started += instance.OnCancel;
+            @Cancel.performed += instance.OnCancel;
+            @Cancel.canceled += instance.OnCancel;
+        }
+
+        private void UnregisterCallbacks(IWateringCanActions instance)
+        {
+            @Watering.started -= instance.OnWatering;
+            @Watering.performed -= instance.OnWatering;
+            @Watering.canceled -= instance.OnWatering;
+            @Cancel.started -= instance.OnCancel;
+            @Cancel.performed -= instance.OnCancel;
+            @Cancel.canceled -= instance.OnCancel;
+        }
+
+        public void RemoveCallbacks(IWateringCanActions instance)
+        {
+            if (m_Wrapper.m_WateringCanActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IWateringCanActions instance)
+        {
+            foreach (var item in m_Wrapper.m_WateringCanActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_WateringCanActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public WateringCanActions @WateringCan => new WateringCanActions(this);
     public interface IGamePlayActions
     {
         void OnShovel(InputAction.CallbackContext context);
         void OnWheelBarrow(InputAction.CallbackContext context);
+        void OnWateringCan(InputAction.CallbackContext context);
         void OnSpeedDeceleration(InputAction.CallbackContext context);
         void OnOptionMenu(InputAction.CallbackContext context);
         void OnGameCanvas(InputAction.CallbackContext context);
         void OnShowHealthBar(InputAction.CallbackContext context);
+        void OnCameraSpeedUp(InputAction.CallbackContext context);
     }
     public interface ISeedActions
     {
@@ -645,6 +811,11 @@ public partial class @Game: IInputActionCollection2, IDisposable
     public interface IWheelBarrowActions
     {
         void OnPickOrPlace(InputAction.CallbackContext context);
+        void OnCancel(InputAction.CallbackContext context);
+    }
+    public interface IWateringCanActions
+    {
+        void OnWatering(InputAction.CallbackContext context);
         void OnCancel(InputAction.CallbackContext context);
     }
 }

@@ -2,74 +2,21 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.Rendering;
 
-public class BaseCharacter : MonoBehaviour
+public class BaseCharacter : DamageableObject
 {
     [SerializeField] protected CharacterConfig characterConfig;
 
     public Action OnBewitched;
     public Action OnIronItemLost;
 
-    public float originSize = 1f;
-
     public Attribute attack = new(20);
     public Attribute masterSpeed = new(1f);
-    public Attribute maxHealth = new(300);
     public Attribute damageMultiplier = new(1f);
-
-    [HideInInspector] public bool fragile;
-    [HideInInspector] public bool radiance;
-    [HideInInspector] public bool bewitched;
-    private bool fear;
-    public bool Fear
-    {
-        get {  return fear; }
-        set
-        {
-            fear = value;
-            FearEvent();
-        }
-    }
-    protected virtual void FearEvent() { }
-    
-    /// <summary>
-    /// 动画机
-    /// </summary>
-    protected Animator animator;
-    /// <summary>
-    /// 当前动画速度
-    /// </summary>
-    [SerializeField] protected float currentSpeed = 0;
-    protected const float ANIMATOR_ORIGIN_SPEED = 1f;
-    protected const float ANIMATOR_SLOWED_SPEED = 0.5f;
-    protected const float ANIMATOR_POISONING_SPEED = 0.8f;
-
-    [HideInInspector] public SortingGroup sortingGroup;
 
     [Header("生成时的偏移量")]
     public Vector3 spawnOffset;
-
-    #region 生命
-    public Action OnHealthBarUpdate;
-
-    /// <summary>
-    /// 剩余血量
-    /// </summary>
-    [SerializeField] protected int health;
-    public int Health
-    {
-        get => health;
-        set
-        {
-            health = value;
-            health = (int)MathF.Min(health, maxHealth.GetValue());
-            OnHealthChanged();
-            OnHealthBarUpdate?.Invoke();
-        }
-    }
 
     /// <summary>
     /// 死亡标记
@@ -112,37 +59,12 @@ public class BaseCharacter : MonoBehaviour
     /// 本体位置
     /// </summary>
     public Transform mainPoint;
-    #endregion
 
     /// <summary>
     /// 防御力
     /// </summary>
     protected float defence = 1;
     protected float defenceBeforeChange;
-
-    #region 渲染器
-    /// <summary>
-    /// 亮度
-    /// </summary>
-    [HideInInspector] public float brightness = 1f;
-
-    // PropertyBlock只在渲染时临时修改，不占用额外显存
-    /// <summary>
-    /// 材质属性块，每个物体都有一个独立的属性块，互不影响
-    /// </summary>
-    protected MaterialPropertyBlock propertyBlocks;
-    /// <summary>
-    /// 渲染器
-    /// </summary>
-    [HideInInspector] public List<SpriteRenderer> spriteList;
-    protected static readonly int BrightnessID = Shader.PropertyToID("_Brightness");
-    protected static readonly int ColorID = Shader.PropertyToID("_Color");
-    #endregion
-
-    /// <summary>
-    /// 闪烁协程
-    /// </summary>
-    private Coroutine flashCoroutine;
 
     /// <summary>
     /// 是否可被控制
@@ -185,9 +107,6 @@ public class BaseCharacter : MonoBehaviour
         }
         ForceProtecting = false;
     }
-
-    private readonly float flashBrightness = 3f;
-    private readonly float flashSpeed = 2f;
 
     #region 等级
     [HideInInspector] public int unitValue;
@@ -268,517 +187,27 @@ public class BaseCharacter : MonoBehaviour
     protected virtual void FirepowerUpgrade() { }
     protected virtual void UnitSpeedUpgrade() { }
 
-    #endregion
-
-    [Header("敌人阵营")]
-    public LayerMask enemyLayer;
-
-    /// <summary>
-    /// 自上往下数
-    /// </summary>
-    public int row;
-
-    private bool pause;
-    public bool Pause
+    [HideInInspector] public bool fragile;
+    [HideInInspector] public bool radiance;
+    [HideInInspector] public bool bewitched;
+    private bool fear;
+    public bool Fear
     {
-        get { return pause; }
+        get { return fear; }
         set
         {
-            pause = value;
-
-            if (pause)
-            {
-                animator.speed = 0;
-                currentSpeed = animator.speed;
-
-                var colliders = GetComponents<Collider2D>();
-                foreach (var col in colliders)
-                {
-                    col.enabled = false;
-                }
-            }
-            else
-            {
-                // 恢复碰撞器
-                var colliders = GetComponents<Collider2D>();
-                foreach (var col in colliders)
-                {
-                    col.enabled = true;
-                }
-            }
-            PauseEvent();
+            fear = value;
+            FearEvent();
         }
     }
-
-    protected virtual void PauseEvent() { }
-
-    protected bool initial;
-
-    /// <summary>
-    /// 是否在水池中
-    /// </summary>
-    [HideInInspector] public bool inPool;
-    /// <summary>
-    /// 是否被水草抓住
-    /// </summary>
-    [HideInInspector] public bool isGrab;
-    /// <summary>
-    /// 是否为飞行物
-    /// </summary>
-    [HideInInspector] public bool flying;
-    /// <summary>
-    /// 是否在潜水
-    /// </summary>
-    [HideInInspector] public bool diving;
-    /// <summary>
-    /// 是否可被叶子保护伞弹走
-    /// </summary>
-    [HideInInspector] public bool bungi;
-    /// <summary>
-    /// 是否为大型实体（无法被大嘴花秒杀）
-    /// </summary>
-    public bool giant;
-    /// <summary>
-    /// 是否为高墙类（无法被跳跃跳过）
-    /// </summary>
-    public bool tallWall;
-    /// <summary>
-    /// 常规基础单位（可被精英预备队影响）
-    /// </summary>
-    public bool regularUnit;
-
-    /// <summary>
-    /// 当前是否受到灰烬伤害（每个灰烬只结算一次）
-    /// </summary>
-    [HideInInspector] public List<GameObject> charredPlants = new();
-
-    /// <summary>
-    /// 铁质防具
-    /// </summary>
-    public GameObject[] ironArmor;
-
-    protected float launchHeight = 9f;
-    protected float launchDuration = 1f;
-
-    protected virtual void Awake()
-    {
-        animator = GetComponent<Animator>();
-        sortingGroup = GetComponent<SortingGroup>();
-        veterancySystem = GetComponent<VeterancySystem>();
-        propertyBlocks = new MaterialPropertyBlock();
-        buffManager = GetComponent<BuffManager>();
-        iceTrapPosition = transform.Find("IceTrapPosition");
-        mainPoint = transform.Find("MainPoint");
-
-        maxHealth.baseValue = characterConfig.maxHealth;
-        epicUnit = characterConfig.epicUnit;
-        unitValue = characterConfig.unitValue;
-    }
-
-    protected void OnEnable()
-    {
-        Initialized();
-    }
-
-    protected virtual void Update()
-    {
-        if (!elite)
-            return;
-
-        if (epicUnit) EpicGetInvulnerate();
-
-        if (currentRecoverTime > 0f)
-        {
-            currentRecoverTime -= Time.deltaTime;
-            return;
-        }
-        Health += eliteRecoverPerTime;
-        currentRecoverTime = eliteRecoverDuration;
-    }
-
-    protected void EpicGetInvulnerate()
-    {
-        if (nextInvulnerateTime > 0)
-        {
-            nextInvulnerateTime -= Time.deltaTime;
-            return;
-        }
-        if (IgnoreNextDamage)
-            return;
-        nextInvulnerateTime = getInvulnerateDuration;
-        IgnoreNextDamage = true;
-    }
-
-    protected virtual void OnDisable()
-    {
-        transform.localScale = originSize * Vector3.one;
-        controllable = true;
-        veterancySystem.enabled = false;
-        if (veterancySystem.OnVeterancyUp != null)
-        {
-            veterancySystem.OnVeterancyUp -= VeterancyUp;
-        }
-        initial = false;
-    }
-
-    protected virtual void Initialized()
-    {
-        animator.Rebind();
-        transform.localScale = originSize * Vector3.one;
-        CacheRenderers();
-        // 重置 buff 状态
-        getArmor = false;
-        getFirepower = false;
-        getSpeed = false;
-        ClearBuffIcon();
-
-        Elite = false;
-        IsDead = false;
-        ForceProtecting = false;
-        fragile = false;
-        radiance = false;
-        Fear = false;
-
-        flying = false;
-        IgnoreNextDamage = false;
-        inPool = false;
-        isGrab = false;
-        bungi = false;
-
-        // 重置速度
-        masterSpeed.ResetValue();
-
-        // 重置血量
-        maxHealth.ResetValue();
-        Health = (int)maxHealth.GetValue();
-        OnHealthBarUpdate?.Invoke();
-
-        // 重置伤害 
-        attack.ResetValue();
-
-        // 启用资历脚本
-        veterancySystem.enabled = true;
-        upgradeCount = 0;
-
-        // 可被控制
-        controllable = !Elite;
-
-        // 恢复闪光
-        UpdateLight(1);
-
-        // 注册事件
-        if (veterancySystem.OnVeterancyUp == null)
-        {
-            veterancySystem.OnVeterancyUp += VeterancyUp;
-        }
-
-        if (Util.HasParameter(animator, "Idle") && Util.GetParameterType(animator, "Idle") == AnimatorControllerParameterType.Trigger)
-            animator.SetTrigger("Idle");
-
-        initial = true;
-    }
-
-    private void ClearBuffIcon()
-    {
-        GameObject buffGetter = transform.Find("BuffGetter").gameObject;
-        for (int i = 0; i < buffGetter.transform.childCount; i++)
-        {
-            Destroy(buffGetter.transform.GetChild(i).gameObject);
-        }
-    }
-
-    /// <summary>
-    /// 缓存所有 SpriteRenderer 和对应的 PropertyBlock
-    /// </summary>
-    protected virtual void CacheRenderers()
-    {
-        spriteList.Clear();
-        // 包含 inactive
-        SpriteRenderer[] spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true)
-        .Where(sr => sr.name != "pips_1")
-        .ToArray();
-
-        if (spriteRenderers.Length == 0)
-        {
-            Debug.LogWarning($"[{nameof(BaseCharacter)}] {gameObject.name} 上找不到任何 SpriteRender 组件");
-            return;
-        }
-
-        foreach (var sprite in spriteRenderers)
-        {
-            spriteList.Add(sprite);
-        }
-    }
-
-    /// <summary>
-    /// 重置视觉状态（血量满、亮度正常、颜色默认）
-    /// </summary>
-    protected virtual void ResetVisuals()
-    {
-        brightness = 1f;
-        UpdateLight(brightness);
-    }
-
-    /// <summary>
-    /// 受到伤害（攻击者，伤害值，攻击点，是否忽视防具，是否为穿透伤害）
-    /// </summary>
-    /// <param name="attacker"></param>
-    /// <param name="damage"></param>
-    /// <param name="hitPoint"></param>
-    /// <param name="ignoreArmor"></param>
-    /// <param name="penetrate"></param>
-    public virtual void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
-    {
-        if (!initial)
-            return;
-
-        if (IsInvincible)
-            return;
-
-        if (ForceProtecting)
-            return;
-
-        if (IgnoreNextDamage)
-        {
-            IgnoreNextDamage = false;
-            return;
-        }
-
-        OnHealthChanged(attacker);
-        if (Health - DamageCalculate(damage) > 0)
-        {
-            if (flashCoroutine != null)
-            {
-                StopCoroutine(flashCoroutine);
-            }
-            if (gameObject.activeInHierarchy)
-                flashCoroutine = StartCoroutine(FlashIEnumerator());
-        }
-        //if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction)
-        //{
-        //    AudioManager.Instance.adjutant.PlaySound("underattack");
-        //}
-    }
-
-    protected virtual int DamageCalculate(int damage)
-    {
-        // 护甲计算
-        if (getArmor)
-            damage = (int)(damage / 1.5f);
-        // 防御值计算
-        damage = (int)(damage / defence);
-        if (fragile)
-            damage *= 2;
-        // 保底 1 点伤害
-        damage = damage == 0 ? 1 : damage;
-        return damage;
-    }
-
-    /// <summary>
-    /// 死亡行为（父类为经验获取相关）
-    /// </summary>
-    protected virtual void Dead(GameObject attacker)
-    {
-        if (isDead)
-            return;
-
-        if (attacker == null)
-            return;
-
-        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
-        {
-            AudioManager.Instance.adjutant.PlaySound("unitlost");
-        }
-
-        CancelFrozen();
-
-        if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
-        {
-            if (attacker.TryGetComponent<BasePlant>(out var plant))
-            {
-                if (plant is CharredPlant)
-                    return;
-                if (plant.baseGroundPlant != null)
-                {
-                    if (plant.baseGroundPlant is LilyPad)
-                    {
-                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 0.6f);
-                        return;
-                    }
-                    else if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
-                    {
-                        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
-                        return;
-                    }
-                }
-            }
-            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
-        }
-    }
-
-    public virtual void InstantDead()
-    {
-
-    }
-
-    public virtual void BounceOff()
-    {
-        bungi = false;
-        transform.DOKill();
-        StopAllCoroutines();
-        transform.DOMoveY(launchHeight, launchDuration)
-            .SetEase(Ease.OutQuad)
-            .OnComplete(() => InstantDead());
-    }
-
-    /// <summary>
-    /// 闪烁协程
-    /// </summary>
-    /// <returns></returns>
-    protected IEnumerator FlashIEnumerator()
-    {
-        brightness = flashBrightness;
-        while (brightness > 1)
-        {
-            UpdateLight(brightness);
-            brightness -= Time.deltaTime * flashSpeed;
-            yield return null;
-        }
-        brightness = 1f;
-        UpdateLight(brightness);
-    }
-
-    /// <summary>
-    /// 设置材质属性块
-    /// </summary>
-    /// <param name="setter"></param>
-    private void SetPropertyBlock(Action<MaterialPropertyBlock> setter)
-    {
-        for (int i = 0; i < spriteList.Count; i++)
-        {
-            // 必须先获取 PropertyBlock
-            spriteList[i].GetPropertyBlock(propertyBlocks);
-            // 修改对应数值
-            setter(propertyBlocks);
-            // 再进行应用
-            spriteList[i].SetPropertyBlock(propertyBlocks);
-        }
-    }
-
-    /// <summary>
-    /// 更新灯光
-    /// </summary>
-    /// <param name="brightness"></param>
-    public void UpdateLight(float brightness)
-    {
-        SetPropertyBlock(block => block.SetFloat(BrightnessID, brightness));
-    }
-
-    /// <summary>
-    /// 更新颜色
-    /// </summary>
-    /// <param name="color"></param>
-    public void UpdateColor(Color color)
-    {
-        SetPropertyBlock(block => block.SetColor(ColorID, color));
-    }
-
-    protected virtual void OnHealthChanged() { }
-    protected virtual void OnHealthChanged(GameObject attacker) { }
-
-    /// <summary>
-    /// 资历升级
-    /// </summary>
-    private void VeterancyUp()
-    {
-        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
-        {
-            AudioManager.Instance.adjutant.PlaySound("upgrade");
-        }
-        AudioManager.Instance.sfxPool.PlaySFX(SfxType.UPGRADE);
-        StartCoroutine(VeterancyUpIEnumerator(brightness));
-        VeterancyUpEvent();
-    }
-
-    /// <summary>
-    /// 升级闪光
-    /// </summary>
-    /// <param name="brightness"></param>
-    /// <returns></returns>
-    private IEnumerator VeterancyUpIEnumerator(float brightness)
-    {
-        for (int i = 0; i < 12; i++)
-        {
-            UpdateLight(brightness);
-            yield return new WaitForSeconds(0.05f);
-            UpdateLight(1f);
-            yield return new WaitForSeconds(0.05f);
-        }
-    }
-
-    /// <summary>
-    /// 资历提升后的强化
-    /// </summary>
-    public void VeterancyUpEvent()
-    {
-        int beforeUpgradeHP = (int)maxHealth.GetValue();
-        maxHealth.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
-        masterSpeed.AddModifier(new AttributeModifier(0.2f, ModifierType.Percent, null));
-        int recoverHealth = (int)maxHealth.GetValue() - beforeUpgradeHP;
-        Health += recoverHealth;
-        ProperityUpgrade();
-        SpecialUpgrade();
-    }
-
-    /// <summary>
-    /// 同类物种的通用升级模板（如豌豆射速，向日葵产光速，僵尸移速等）
-    /// </summary>
-    protected virtual void ProperityUpgrade() { }
-    /// <summary>
-    /// 升级的特殊变化
-    /// </summary>
-    protected virtual void SpecialUpgrade()
-    {
-        upgradeCount++;
-        if (upgradeCount == 2) Elite = true;
-        SpecialEffect();
-    }
-
-    /// <summary>
-    /// 升级效果
-    /// </summary>
-    protected virtual void SpecialEffect() { }
-
-    public void SetSortingLayer(string layerName)
-    {
-        foreach (var sprite in spriteList)
-        {
-            sprite.sortingLayerName = layerName;
-        }
-    }
-
-    public int GetRank()
-    {
-        if (veterancySystem == null)
-            veterancySystem = GetComponent<VeterancySystem>();
-        return veterancySystem.Rank;
-    }
-
-    /// <summary>
-    /// 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
-    /// </summary>
-    public virtual void UpdateSortingLayer() { }
-
-    public void UpdateSpeed()
-    {
-        animator.speed = masterSpeed.GetValue();
-        currentSpeed = animator.speed;
-    }
+    protected virtual void FearEvent() { }
 
     public void Frozen()
     {
         CancelFrozen();
         GameObject newIceTrap = ObjectPool.Instance.GetFromPool("Icetrap");
+        if (iceTrapPosition == null)
+            return;
         newIceTrap.transform.position = iceTrapPosition.position;
         newIceTrap.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
         newIceTrap.transform.GetChild(0).GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder - 1;
@@ -848,5 +277,380 @@ public class BaseCharacter : MonoBehaviour
             return;
 
         butter.SetActive(false);
+    }
+    #endregion
+
+    [Header("敌人阵营")]
+    public LayerMask enemyLayer;
+
+    private bool pause;
+    public bool Pause
+    {
+        get { return pause; }
+        set
+        {
+            pause = value;
+
+            if (pause)
+            {
+                animator.speed = 0;
+
+                var colliders = GetComponents<Collider2D>();
+                foreach (var col in colliders)
+                {
+                    col.enabled = false;
+                }
+            }
+            else
+            {
+                // 恢复碰撞器
+                var colliders = GetComponents<Collider2D>();
+                foreach (var col in colliders)
+                {
+                    col.enabled = true;
+                }
+            }
+            PauseEvent();
+        }
+    }
+
+    protected virtual void PauseEvent() { }
+
+    /// <summary>
+    /// 是否在水池中
+    /// </summary>
+    [HideInInspector] public bool inPool;
+    /// <summary>
+    /// 是否被水草抓住
+    /// </summary>
+    [HideInInspector] public bool isGrab;
+    /// <summary>
+    /// 是否为飞行物
+    /// </summary>
+    [HideInInspector] public bool flying;
+    /// <summary>
+    /// 是否在潜水
+    /// </summary>
+    [HideInInspector] public bool diving;
+    /// <summary>
+    /// 是否可被叶子保护伞弹走
+    /// </summary>
+    [HideInInspector] public bool bungi;
+    /// <summary>
+    /// 是否为大型实体（无法被大嘴花秒杀）
+    /// </summary>
+    public bool giant;
+    /// <summary>
+    /// 是否为高墙类（无法被跳跃跳过）
+    /// </summary>
+    public bool tallWall;
+    /// <summary>
+    /// 常规基础单位（可被精英预备队影响）
+    /// </summary>
+    public bool regularUnit;
+
+    /// <summary>
+    /// 当前是否受到灰烬伤害（每个灰烬只结算一次）
+    /// </summary>
+    [HideInInspector] public List<GameObject> charredPlants = new();
+
+    /// <summary>
+    /// 铁质防具
+    /// </summary>
+    public GameObject[] ironArmor;
+
+    protected float launchHeight = 9f;
+    protected float launchDuration = 1f;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        veterancySystem = GetComponent<VeterancySystem>();
+        buffManager = GetComponent<BuffManager>();
+        iceTrapPosition = transform.Find("IceTrapPosition");
+        mainPoint = transform.Find("MainPoint");
+
+        maxHealth.baseValue = characterConfig.maxHealth;
+        epicUnit = characterConfig.epicUnit;
+        unitValue = characterConfig.unitValue;
+    }
+
+    protected virtual void Update()
+    {
+        if (!elite)
+            return;
+
+        if (epicUnit) EpicGetInvulnerate();
+
+        if (currentRecoverTime > 0f)
+        {
+            currentRecoverTime -= Time.deltaTime;
+            return;
+        }
+        Health += eliteRecoverPerTime;
+        currentRecoverTime = eliteRecoverDuration;
+    }
+
+    protected void EpicGetInvulnerate()
+    {
+        if (nextInvulnerateTime > 0)
+        {
+            nextInvulnerateTime -= Time.deltaTime;
+            return;
+        }
+        if (IgnoreNextDamage)
+            return;
+        nextInvulnerateTime = getInvulnerateDuration;
+        IgnoreNextDamage = true;
+    }
+
+    protected virtual void OnDisable()
+    {
+        transform.localScale = originSize * Vector3.one;
+        controllable = true;
+        veterancySystem.enabled = false;
+        if (veterancySystem.OnVeterancyUp != null)
+        {
+            veterancySystem.OnVeterancyUp -= VeterancyUp;
+        }
+        initial = false;
+    }
+
+    protected override void Initialized()
+    {
+        base.Initialized();
+        // 重置 buff 状态
+        getArmor = false;
+        getFirepower = false;
+        getSpeed = false;
+        ClearBuffIcon();
+
+        Elite = false;
+        IsDead = false;
+        ForceProtecting = false;
+        fragile = false;
+        radiance = false;
+        Fear = false;
+
+        flying = false;
+        IgnoreNextDamage = false;
+        inPool = false;
+        isGrab = false;
+        bungi = false;
+
+        // 重置速度
+        masterSpeed.ResetValue();
+
+        // 重置伤害 
+        attack.ResetValue();
+
+        // 启用资历脚本
+        veterancySystem.enabled = true;
+        upgradeCount = 0;
+
+        // 可被控制
+        controllable = !Elite;
+
+        // 注册事件
+        if (veterancySystem.OnVeterancyUp == null)
+        {
+            veterancySystem.OnVeterancyUp += VeterancyUp;
+        }
+
+        if (Util.HasParameter(animator, "Idle") && Util.GetParameterType(animator, "Idle") == AnimatorControllerParameterType.Trigger)
+            animator.SetTrigger("Idle");
+    }
+
+    private void ClearBuffIcon()
+    {
+        GameObject buffGetter = transform.Find("BuffGetter").gameObject;
+        for (int i = 0; i < buffGetter.transform.childCount; i++)
+        {
+            Destroy(buffGetter.transform.GetChild(i).gameObject);
+        }
+    }
+
+    /// <summary>
+    /// 受到伤害
+    /// </summary>
+    /// <param name="attacker"></param>
+    /// <param name="damage"></param>
+    /// <param name="hitPoint"></param>
+    /// <param name="damageType"></param>
+    public virtual void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
+    {
+        if (!initial)
+            return;
+
+        if (IsInvincible)
+            return;
+
+        if (ForceProtecting)
+            return;
+
+        if (IgnoreNextDamage)
+        {
+            IgnoreNextDamage = false;
+            return;
+        }
+
+        OnHealthChanged(attacker);
+        if (Health - DamageCalculate(damage) > 0)
+        {
+            if (flashCoroutine != null)
+            {
+                StopCoroutine(flashCoroutine);
+            }
+            if (gameObject.activeInHierarchy)
+                flashCoroutine = StartCoroutine(FlashIEnumerator());
+        }
+    }
+
+    protected virtual int DamageCalculate(int damage)
+    {
+        // 护甲计算
+        if (getArmor)
+            damage = (int)(damage / 1.5f);
+        // 防御值计算
+        damage = (int)(damage / defence);
+        if (fragile)
+            damage *= 2;
+        // 保底 1 点伤害
+        damage = damage == 0 ? 1 : damage;
+        return damage;
+    }
+
+    /// <summary>
+    /// 死亡行为（父类为经验获取相关）
+    /// </summary>
+    protected virtual void Dead(GameObject attacker)
+    {
+        if (isDead)
+            return;
+
+        if (attacker == null)
+            return;
+
+        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+        {
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
+        }
+
+        CancelFrozen();
+
+        if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
+        {
+            if (attacker.TryGetComponent<BasePlant>(out var plant))
+            {
+                if (plant is CharredPlant)
+                    return;
+                if (plant.baseGroundPlant != null)
+                {
+                    if (plant.baseGroundPlant is LilyPad)
+                    {
+                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 0.6f);
+                        return;
+                    }
+                    else if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
+                    {
+                        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
+                        return;
+                    }
+                }
+            }
+            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
+        }
+    }
+
+    public virtual void InstantDead() { }
+
+    public virtual void BounceOff()
+    {
+        bungi = false;
+        transform.DOKill();
+        StopAllCoroutines();
+        transform.DOMoveY(launchHeight, launchDuration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() => InstantDead());
+    }
+
+    /// <summary>
+    /// 资历升级
+    /// </summary>
+    private void VeterancyUp()
+    {
+        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+        {
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitPromoted);
+        }
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.UPGRADE);
+        StartCoroutine(VeterancyUpIEnumerator(brightness));
+        VeterancyUpEvent();
+    }
+
+    /// <summary>
+    /// 升级闪光
+    /// </summary>
+    /// <param name="brightness"></param>
+    /// <returns></returns>
+    private IEnumerator VeterancyUpIEnumerator(float brightness)
+    {
+        for (int i = 0; i < 12; i++)
+        {
+            UpdateLight(brightness);
+            yield return new WaitForSeconds(0.05f);
+            UpdateLight(1f);
+            yield return new WaitForSeconds(0.05f);
+        }
+    }
+
+    /// <summary>
+    /// 资历提升后的强化
+    /// </summary>
+    public void VeterancyUpEvent()
+    {
+        int beforeUpgradeHP = (int)maxHealth.GetValue();
+        maxHealth.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
+        masterSpeed.AddModifier(new AttributeModifier(0.2f, ModifierType.Percent, null));
+        int recoverHealth = (int)maxHealth.GetValue() - beforeUpgradeHP;
+        Health += recoverHealth;
+        ProperityUpgrade();
+        SpecialUpgrade();
+    }
+
+    /// <summary>
+    /// 同类物种的通用升级模板（如豌豆射速，向日葵产光速，僵尸移速等）
+    /// </summary>
+    protected virtual void ProperityUpgrade() { }
+    /// <summary>
+    /// 升级的特殊变化
+    /// </summary>
+    protected virtual void SpecialUpgrade()
+    {
+        upgradeCount++;
+        if (upgradeCount == 2) Elite = true;
+        SpecialEffect();
+    }
+
+    /// <summary>
+    /// 升级效果
+    /// </summary>
+    protected virtual void SpecialEffect() { }
+
+    public int GetRank()
+    {
+        if (veterancySystem == null)
+            veterancySystem = GetComponent<VeterancySystem>();
+        return veterancySystem.Rank;
+    }
+
+    /// <summary>
+    /// 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
+    /// </summary>
+    public virtual void UpdateSortingLayer() { }
+
+    public void UpdateSpeed()
+    {
+        animator.speed = masterSpeed.GetValue();
     }
 }

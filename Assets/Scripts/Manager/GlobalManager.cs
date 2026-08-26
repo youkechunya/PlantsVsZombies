@@ -8,6 +8,9 @@ public class GlobalManager : MonoBehaviour
     public static GlobalManager Instance { get; private set; }
     private void Awake()
     {
+        System.GC.Collect();
+        System.GC.WaitForPendingFinalizers();
+
         if (ui == null)
         {
             Debug.Log("×¢Òâ£¡ÄãÃ»¹Ò ui ½Å±¾£¡");

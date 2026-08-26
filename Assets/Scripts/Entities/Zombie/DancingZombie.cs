@@ -45,7 +45,7 @@ public class DancingZombie : BaseZombie
         animator.SetBool("Moving", true);
         if (OnBewitched == null)
             OnBewitched += BewitchedEvent;
-        poolMap = LevelManager.Instance.levelConfig.mapType == MapType.BackyardDay || LevelManager.Instance.levelConfig.mapType == MapType.BackyardNight;
+        poolMap = LevelManager.Instance.levelConfig.mapConfig.hasPool;
         transform.rotation = Quaternion.Euler(0, 0, 0);
     }
 

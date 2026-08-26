@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class SelectLevel : MonoBehaviour
@@ -15,7 +14,7 @@ public class SelectLevel : MonoBehaviour
         transform.Find("Title").GetComponent<TMP_Text>().text = levelConfig.levelName;
     }
 
-    private void OnEnable()
+    private void Start()
     {
         levelType = levelConfig.type;
         switch (levelType)

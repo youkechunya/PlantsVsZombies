@@ -16,7 +16,7 @@ public class Airborne : BaseSkill
 
     protected virtual void OnEnable()
     {
-        AudioManager.Instance.adjutant.PlaySound("selecttarget");
+        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.SelectedTarget);
     }
 
     protected override void SkillAction()

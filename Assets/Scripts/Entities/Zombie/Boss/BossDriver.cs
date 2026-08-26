@@ -198,19 +198,19 @@ public class BossDriver : BaseZombie
     protected void Action()
     {
         Vector3Int cell;
-        for (int i = -1; i <= 2; i++)
+        for (int i = 5; i <= 8; i++)
         {
-            for (int j = -3; j <= 1; j++)
+            for (int j = 0; j <= 4; j++)
             {
                 cell = new Vector3Int(i, j);
                 if (GridManager.Instance.GetAnyPlant(cell))
                 {
                     animator.SetBool("Trample", true);
                     int row;
-                    if (j == 1)
+                    if (j == 4)
                         row = 2;
                     else
-                        row = 2 - j;
+                        row = 5 - j;
                     animator.SetInteger("EffectRow", row);
                     currentTime = Random.Range(minActionDuration, maxActionDuration);
                     AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
@@ -360,28 +360,23 @@ public class BossDriver : BaseZombie
         if (isDead)
             return;
 
-        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
-        {
-            AudioManager.Instance.adjutant.PlaySound("unitlost");
-        }
-
-        if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
-        {
-            if (attacker.TryGetComponent<BasePlant>(out var plant))
-            {
-                if (plant.baseGroundPlant != null)
-                {
-                    if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
-                    {
-                        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
-                        return;
-                    }
-                }
-            }
-            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
-        }
         IsDead = true;
         DeadEvent();
+
+        if (attacker == null)
+            return;
+        if (!attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
+            return;
+        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
+        if (!attacker.TryGetComponent<BasePlant>(out var plant))
+            return;
+        if (plant.baseGroundPlant == null)
+            return;
+        if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
+        {
+            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
+            return;
+        }
     }
 
     protected override void DeadEvent()

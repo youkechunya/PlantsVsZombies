@@ -28,6 +28,13 @@ public class LevelConfig : ScriptableObject
         public string[] adjutantText;
     }
 
+    [System.Serializable]
+    public class OriginOre
+    {
+        public Vector3Int position;
+        public OreType oreType;
+    }
+
     [Header("关卡类型")]
     public LevelType type;
 
@@ -38,8 +45,8 @@ public class LevelConfig : ScriptableObject
     public string levelName;
 
     [Header("地图")]
-    public MapType mapType;
     public MapConfig mapConfig;
+    public GridConfig gridConfig;
 
     [Header("可否选卡")]
     public bool selectable = true;
@@ -140,4 +147,7 @@ public class LevelConfig : ScriptableObject
 
     [Header("是否生成小推车")]
     public bool hasLawnMover = true;
+
+    [Header("矿石分布")]
+    public List<OriginOre> originOres;
 }

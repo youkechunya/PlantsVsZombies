@@ -28,7 +28,7 @@ public class ZamboniZombie : BaseZombie
                 startMoving = true;
                 AudioManager.Instance.sfxPool.PlaySFX("zamboni");
 
-                xRange = LevelManager.Instance.levelConfig.mapConfig.Cols;
+                xRange = LevelManager.Instance.levelConfig.gridConfig.Cols;
             }
         }
     }
@@ -64,7 +64,7 @@ public class ZamboniZombie : BaseZombie
                 newIce.startWidth = 0.8f;
                 newIce.endWidth = 0.8f;
                 newIce.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
-                newIce.SetPosition(1, new Vector3(7, transform.position.y - 0.27f));
+                newIce.SetPosition(1, new Vector3(LevelManager.Instance.levelConfig.gridConfig.Cols, transform.position.y - 0.27f));
                 ZombieSpawner.Instance.iceLineRenderers[row] = obj;
             }
             else
@@ -125,7 +125,7 @@ public class ZamboniZombie : BaseZombie
         if (WaitingStart || IsDead)
             return;
 
-        if ((LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight) && !needTurnRowAnimation)
+        if ((LevelManager.Instance.levelConfig.mapConfig.onRoof) && !needTurnRowAnimation)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
             transform.position = new(transform.position.x, y);

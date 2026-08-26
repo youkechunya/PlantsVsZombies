@@ -23,8 +23,8 @@ public class ThreePeater : PeaShooter
     protected override void Initialized()
     {
         levelConfig = FindAnyObjectByType<LevelManager>().levelConfig;
-        eachRowYOffset = levelConfig.mapConfig.EachRowOffset;
-        edgeRowIndex = levelConfig.mapConfig.Rows - 1;
+        eachRowYOffset = levelConfig.gridConfig.EachRowOffset;
+        edgeRowIndex = levelConfig.gridConfig.Rows - 1;
         base.Initialized();
     }
 

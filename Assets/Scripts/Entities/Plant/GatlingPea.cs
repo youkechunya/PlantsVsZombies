@@ -17,7 +17,7 @@ public class GatlingPea : PeaShooter
                 BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
                 if (projectile != null)
                 {
-                    projectile.InitializedProjectile(10, gameObject, antiAir: false, needChangeRow: false);
+                    projectile.InitializedProjectile(-1, gameObject, antiAir: false, needChangeRow: false);
                 }
                 angle -= 22.5f;
             }

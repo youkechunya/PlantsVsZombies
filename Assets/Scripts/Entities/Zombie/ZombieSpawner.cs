@@ -78,10 +78,12 @@ public class ZombieSpawner : MonoBehaviour
                 for (int i = 0; i < LevelConfig.flagWave; i++)
                 {
                     float flagPos = -63 + (63 + 72) / LevelConfig.flagWave * i;
-                    GameObject f = Instantiate(flag);
-                    f.transform.SetParent(slider.gameObject.transform);
-                    f.transform.localScale = new Vector3(1, 1, 1);
-                    f.GetComponent<RectTransform>().anchoredPosition = new Vector3(flagPos, 7, 0);
+                    GameObject f = Instantiate(flag, slider.gameObject.transform);
+                    RectTransform rectTransform = f.GetComponent<RectTransform>();
+                    rectTransform.anchoredPosition = new Vector2(flagPos, 7);
+                    rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+                    rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                    rectTransform.pivot = new Vector2(0.5f, 0.5f);
                     flagBar.flags.Add(f);
                 }
                 flagBar.flagPart.SetSiblingIndex(slider.transform.childCount - 1);
@@ -91,8 +93,8 @@ public class ZombieSpawner : MonoBehaviour
             difficultName.text = DifficultManager.DifficultName;
             difficultName.color = DifficultManager.Color;
 
-            totalRow = levelConfig.mapConfig.Rows;
-            yStart = levelConfig.mapConfig.TopRowY;
+            totalRow = levelConfig.gridConfig.Rows;
+            yStart = levelConfig.gridConfig.TopRowY;
 
             float rowY = yStart;
             for (int i = 0; i < totalRow; i++)
@@ -101,18 +103,18 @@ public class ZombieSpawner : MonoBehaviour
                 {
                     layer = LayerMask.NameToLayer("Ground")
                 };
-                row.transform.SetParent(backgroundTransform);
+                row.transform.SetParent(mapTransform);
                 row.transform.localPosition = new Vector3(0, rowY);
                 row.AddComponent<GroundRow>().row = i;
                 EdgeCollider2D edge = row.AddComponent<EdgeCollider2D>();
                 edge.isTrigger = true;
                 Vector2[] collRange;
-                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
-                    collRange = new Vector2[] { new(7, 0), new(-0.3f, 0), new(-7, -1.5f) };
+                if (levelConfig.mapConfig.onRoof)
+                    collRange = new Vector2[] { new(7, 0), new(1.2f, 0), new(-7, -2f) };
                 else
                     collRange = new Vector2[] { new(-9, 0), new(9, 0) };
                 edge.points = collRange;
-                rows.Add(i, row);
+                LevelManager.Instance.rows.Add(i, row);
                 rowY -= LevelManager.Instance.rowOffset;
             }
 
@@ -168,9 +170,7 @@ public class ZombieSpawner : MonoBehaviour
     /// y 轴最上面
     /// </summary>
     public float yStart;
-    [SerializeField] private Transform backgroundTransform;
-
-    public Dictionary<int, GameObject> rows = new();
+    [SerializeField] private Transform mapTransform;
 
     /// <summary>
     /// 每一行的冰道
@@ -198,7 +198,7 @@ public class ZombieSpawner : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.M))
         {
             int randomZombie = Random.Range(0, levelConfig.zombieList.Count);
-            int randomRow = Random.Range(0, totalRow); if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
+            int randomRow = Random.Range(0, totalRow); if (levelConfig.mapConfig.hasPool)
             {
                 // 如果当前生成的僵尸只在水池生成但生成的行不为 2 或 3（水池）
                 if (poolZombies.Contains(LevelConfig.zombieList[randomZombie].type) && (randomRow != 2 && randomRow != 3))
@@ -344,6 +344,15 @@ public class ZombieSpawner : MonoBehaviour
                 {
                     if (waveInfo[i].type == ZombieType.Bobsled)
                     {
+                        bool existIce = false;
+                        foreach(var iceCheck in iceLineRenderers)
+                        {
+                            if (iceCheck != null)
+                                existIce = true;
+                        }
+                        if (!existIce)
+                            continue;
+
                         int randomIceRow;
                         do
                         {
@@ -362,7 +371,7 @@ public class ZombieSpawner : MonoBehaviour
                         continue;
                     }
                     int randomRow = Random.Range(0, totalRow);
-                    if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
+                    if (levelConfig.mapConfig.hasPool)
                     {
                         // 如果当前生成的僵尸只在水池生成但生成的行不为 2 或 3（水池）
                         if (poolZombies.Contains(waveInfo[i].type) && (randomRow != 2 && randomRow != 3))
@@ -389,7 +398,7 @@ public class ZombieSpawner : MonoBehaviour
             if (yetiSpawn <= 0.1f)
             {
                 int randomRow = Random.Range(0, totalRow);
-                if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
+                if (levelConfig.mapConfig.hasPool)
                 {
                     do
                     {
@@ -657,7 +666,7 @@ public class ZombieSpawner : MonoBehaviour
         zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
         newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
         float randomOffset = Random.Range(-0.5f, 0.5f);
-        Vector3 spawnPosition = new(6.2f + randomOffset, yStart - spawnRow * LevelManager.Instance.rowOffset);
+        Vector3 spawnPosition = new(0.7f * LevelManager.Instance.levelConfig.gridConfig.Cols + randomOffset, yStart - spawnRow * LevelManager.Instance.rowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);

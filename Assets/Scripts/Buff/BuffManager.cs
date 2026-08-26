@@ -4,10 +4,14 @@ using UnityEngine;
 public class BuffManager : MonoBehaviour
 {
     private BaseCharacter character;
-
     private readonly List<BaseBuff> activeBuffs = new();
+    private readonly List<BaseBuff> toRemove = new();
+    private readonly List<BaseBuff> tempBuffList = new();
 
     [SerializeField] private BuffColorConfig colorConfig;
+    private Color cachedColor;
+    private bool colorDirty = true;
+
     private void Awake()
     {
         character = GetComponent<BaseCharacter>();
@@ -16,25 +20,40 @@ public class BuffManager : MonoBehaviour
     private void OnEnable()
     {
         RemoveAllBuff();
+        colorDirty = true;
     }
 
     private void Update()
     {
-        if (activeBuffs.Count <= 0)
-            return;
+        if (activeBuffs.Count <= 0) return;
 
-        // ÄæÐò±éÀú£¬±ÜÃâÒÆ³ýÊ±Ë÷Òý´íÂÒ
-        for (int i = activeBuffs.Count - 1; i >= 0; i--)
+        toRemove.Clear();
+
+        for (int i = 0; i < activeBuffs.Count; i++)
         {
-            if (i < 0)
-                continue;
             var buff = activeBuffs[i];
             buff.OnUpdate(Time.deltaTime);
 
             if (buff.remainDuration <= 0 && buff.buffData.effectDuration > 0)
             {
+                toRemove.Add(buff);
+            }
+        }
+
+        if (toRemove.Count > 0)
+        {
+            foreach (var buff in toRemove)
+            {
                 RemoveBuff(buff);
             }
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (colorDirty)
+        {
+            UpdateColor();
         }
     }
 
@@ -45,16 +64,7 @@ public class BuffManager : MonoBehaviour
 
     public void AddBuff(BuffType buffType, BaseCharacter caster)
     {
-        if (!character.slowable && buffType == BuffType.Cold)
-            return;
-
-        if (!character.frozenable && buffType == BuffType.Frozen)
-            return;
-
-        if (!character.butteringable && buffType == BuffType.Buttering)
-            return;
-
-        if (!character.bewitchedable && buffType == BuffType.Bewitched)
+        if (!CanApplyBuff(buffType))
             return;
 
         var buff = BuffLibrary.GetBuff(buffType);
@@ -62,9 +72,21 @@ public class BuffManager : MonoBehaviour
             AddBuff(buff, caster);
     }
 
+    private bool CanApplyBuff(BuffType buffType)
+    {
+        return buffType switch
+        {
+            BuffType.Cold => character.slowable,
+            BuffType.Frozen => character.frozenable,
+            BuffType.Buttering => character.butteringable,
+            BuffType.Bewitched => character.bewitchedable,
+            _ => true
+        };
+    }
+
     private void AddBuff(BuffData buff, BaseCharacter caster)
     {
-        if (character.IsDead)
+        if (character.IsDead || buff == null)
             return;
 
         var exist = activeBuffs.Find(b => b.buffData.buffId == buff.buffId);
@@ -76,64 +98,88 @@ public class BuffManager : MonoBehaviour
                     return;
                 case BuffStackType.RefreshDuration:
                     exist.RefreshDuration();
+                    MarkColorDirty();
                     return;
                 case BuffStackType.StackLayer:
                     exist.AddLayer();
                     exist.RefreshDuration();
+                    MarkColorDirty();
                     return;
             }
         }
+
         BaseBuff newBuff = new(buff, caster, character);
         newBuff.OnAdd();
         activeBuffs.Add(newBuff);
-        UpdateColor();
+        MarkColorDirty();
     }
 
     private void RemoveBuff(BaseBuff buff)
     {
+        if (buff == null) return;
+
         buff.OnRemove();
         activeBuffs.Remove(buff);
-        UpdateColor();
+        MarkColorDirty();
     }
 
     public void RemoveBuff(BuffType buffType)
     {
-        // ÄæÐò±éÀú£¬±ÜÃâÒÆ³ýÊ±Ë÷Òý´íÂÒ
+        var targetBuff = BuffLibrary.GetBuff(buffType);
+        if (targetBuff == null) return;
+
         for (int i = activeBuffs.Count - 1; i >= 0; i--)
         {
-            if (i < 0)
-                continue;
-            var buff = activeBuffs[i];
-            if (buff.buffData == BuffLibrary.GetBuff(buffType))
+            if (activeBuffs[i].buffData == targetBuff)
             {
-                RemoveBuff(buff);
+                RemoveBuff(activeBuffs[i]);
             }
         }
     }
 
-    private void RemoveAllBuff()
+    public void RemoveAllBuff()
     {
-        var buffsToRemove = new List<BaseBuff>(activeBuffs);
-        foreach (var buff in buffsToRemove)
+        if (activeBuffs.Count == 0) return;
+
+        tempBuffList.Clear();
+        tempBuffList.AddRange(activeBuffs);
+
+        foreach (var buff in tempBuffList)
         {
             buff.OnRemove();
         }
         activeBuffs.Clear();
+        MarkColorDirty();
     }
 
-    private bool ExistBuff(BuffType buffType)
+    public bool ExistBuff(BuffType buffType)
     {
+        var targetBuff = BuffLibrary.GetBuff(buffType);
+        if (targetBuff == null) return false;
+
         foreach (var buff in activeBuffs)
         {
-            if (buff.buffData == BuffLibrary.GetBuff(buffType))
+            if (buff.buffData == targetBuff)
                 return true;
         }
         return false;
     }
 
+    private void MarkColorDirty()
+    {
+        colorDirty = true;
+    }
+
     private void UpdateColor()
     {
+        if (!colorDirty) return;
+
         Color finalColor = colorConfig.GetColor(ExistBuff);
-        character.UpdateColor(finalColor);
+        if (finalColor != cachedColor)
+        {
+            cachedColor = finalColor;
+            character.UpdateColor(finalColor);
+        }
+        colorDirty = false;
     }
 }

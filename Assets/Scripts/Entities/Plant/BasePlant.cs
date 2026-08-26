@@ -30,11 +30,20 @@ public abstract class BasePlant : BaseCharacter
 
     public bool movable;
 
+    public bool watering;
+
     protected override void Initialized()
     {
         ChangeState(PlantState.Idle);
         movable = true;
         base.Initialized();
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        minimapTip.GetComponent<SpriteRenderer>().color = Color.green;
     }
 
     protected override void Update()
@@ -134,7 +143,7 @@ public abstract class BasePlant : BaseCharacter
 
         if (LayerMask.LayerToName(gameObject.layer) == "Plant")
         {
-            AudioManager.Instance.adjutant.PlaySound("unitlost");
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
         }
         if (baseGroundPlant != null)
         {
@@ -198,10 +207,10 @@ public abstract class BasePlant : BaseCharacter
     public override void UpdateSortingLayer()
     {
         if (plantType.HasFlag(PlantType.LilyPad))
-            sortingGroup.sortingOrder = row * 9;
+            sortingGroup.sortingOrder = row * eachRowSortingOrder;
         else if (plantType.HasFlag(PlantType.Pot))
-            sortingGroup.sortingOrder = row * 9 + 1;
+            sortingGroup.sortingOrder = row * eachRowSortingOrder + 1;
         else
-            sortingGroup.sortingOrder = row * 9 + 2;
+            sortingGroup.sortingOrder = row * eachRowSortingOrder + 2;
     }
 }

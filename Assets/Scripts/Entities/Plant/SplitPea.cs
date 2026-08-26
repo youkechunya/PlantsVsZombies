@@ -29,17 +29,17 @@ public class SplitPea : PeaShooter
             splitShootDuration -= Time.deltaTime;
     }
 
-    protected override bool Detected(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false, int detectedRow = -1)
+    protected bool DetectedLeft(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false, int detectedRow = -1)
     {
         if (splitShootDuration > 0)
             return false;
 
-        return base.Detected(detectedPoint, antiAir, dir, globalFind, detectedRow);
+        return Detected(detectedPoint, antiAir, dir, globalFind, detectedRow);
     }
 
     protected override void UpdateIdle()
     {
-        bool left = Detected(transform.position + new Vector3(0, -0.1f), false, -transform.right);
+        bool left = DetectedLeft(transform.position + new Vector3(0, -0.1f), false, -transform.right);
         bool right = Detected(transform.position + new Vector3(0, -0.1f), false, transform.right);
 
         animator.SetBool("Left", left);

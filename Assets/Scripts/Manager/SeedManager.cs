@@ -92,7 +92,7 @@ public class SeedManager : MonoBehaviour
 
     private void Start()
     {
-        for (int i = 0; i < 54; i++)
+        for (int i = 0; i < GlobalManager.Instance.unlockPlant.Length; i++)
         {
             // 如果当前卡片已解锁
             if (GlobalManager.Instance.unlockPlant[i])
@@ -116,7 +116,10 @@ public class SeedManager : MonoBehaviour
             }
         }
 
-        GetComponent<Canvas>().worldCamera = Camera.main;
+        Camera mainCamera = Camera.main;
+        Canvas canvas = GetComponent<Canvas>();
+        canvas.worldCamera = mainCamera;
+        canvas.planeDistance = -mainCamera.transform.position.z;
         // 为图鉴按钮注册事件
         EventTrigger.Entry entry = new()
         {

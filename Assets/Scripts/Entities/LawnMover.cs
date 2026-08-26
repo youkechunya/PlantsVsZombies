@@ -17,16 +17,18 @@ public class LawnMover : MonoBehaviour
 
     private readonly RaycastHit2D[] hitBuffer = new RaycastHit2D[99];
     private Vector2 detectedSize = new(0.2f, 5f);
+    protected float deadEdge;
 
     protected void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
             transform.position = new(transform.position.x, y);
         }
+        deadEdge = LevelManager.Instance.levelConfig.gridConfig.Cols;
     }
 
     protected virtual void Update()
@@ -34,13 +36,13 @@ public class LawnMover : MonoBehaviour
         if (!moving)
             return;
 
-        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
             transform.position = new(transform.position.x, y);
         }
 
-        if (transform.position.x > 10)
+        if (transform.position.x > deadEdge)
             Destroy(gameObject);
 
         int hitCount = Physics2D.BoxCastNonAlloc(transform.position, detectedSize, 0, Vector2.right, hitBuffer, 0.1f, enemyLayer);

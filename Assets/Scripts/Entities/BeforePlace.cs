@@ -45,13 +45,13 @@ public class BeforePlace : MonoBehaviour, IReturnable
     private Vector3 cellCenterWorldPos;
 
     /// <summary>
-    /// 植物预制体
+    /// 植预制体
     /// </summary>
-    [SerializeField] private GameObject plant;
+    [SerializeField] private GameObject character;
     /// <summary>
     /// 植物脚本
     /// </summary>
-    public BasePlant BasePlant { get; private set; }
+    public BaseCharacter BaseCharacter { get; private set; }
     /// <summary>
     /// 费用
     /// </summary>
@@ -79,10 +79,10 @@ public class BeforePlace : MonoBehaviour, IReturnable
         originRank = 1;
         mainCamera = Camera.main;
 
-        plant = Resources.Load<GameObject>($"Prefabs/Plant/{name.Replace("Tip(Clone)", "").Trim()}");
-        BasePlant = plant.GetComponent<BasePlant>();
+        character = Resources.Load<GameObject>($"Prefabs/Plant/{name.Replace("Tip(Clone)", "").Trim()}");
+        BaseCharacter = character.GetComponent<BaseCharacter>();
 
-        onRoof = LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight;
+        onRoof = LevelManager.Instance.levelConfig.mapConfig.onRoof;
     }
 
     /// <summary>
@@ -111,9 +111,9 @@ public class BeforePlace : MonoBehaviour, IReturnable
 
     private void UpdateBasePlantsLight(float lightness)
     {
-        foreach (GameObject basePlant in currentBasePlants)
+        foreach (GameObject baseCharacter in currentBasePlants)
         {
-            basePlant.GetComponent<BasePlant>().UpdateLight(lightness);
+            baseCharacter.GetComponent<BaseCharacter>().UpdateLight(lightness);
         }
     }
 
@@ -143,7 +143,9 @@ public class BeforePlace : MonoBehaviour, IReturnable
         // 获取格子中心的精确世界坐标（浮点数，用于显示）
         cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
 
-        bool canPlace = GridManager.Instance.PlantPlaceable(BasePlant, cellPosition, true);
+        bool canPlace = true;
+        if (BaseCharacter is BasePlant plant)
+            canPlace = GridManager.Instance.PlantPlaceable(plant, cellPosition, true);
         if (canPlace)
         {
             if (!plantType.HasFlag(PlantType.BaseRequired))
@@ -199,7 +201,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
             return;
 
         // 使用精确的浮点数中心位置
-        targetPosition = cellCenterWorldPos + BasePlant.spawnOffset;
+        targetPosition = cellCenterWorldPos + BaseCharacter.spawnOffset;
 
         targetPosition = CalculateTargetPositionOffset(targetPosition);
 
@@ -253,14 +255,16 @@ public class BeforePlace : MonoBehaviour, IReturnable
             cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
         }
 
-        bool canPlace = GridManager.Instance.PlantPlaceable(BasePlant, cellPosition, true);
+        bool canPlace = true;
+        if (BaseCharacter is BasePlant plant)
+            canPlace = GridManager.Instance.PlantPlaceable(plant, cellPosition, true);
         if (canPlace)
         {
             PlaceByPlayer();
         }
         else
         {
-            AudioManager.Instance.adjutant.PlaySound("unableplace");
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.CannotDeployHere);
         }
     }
 
@@ -292,32 +296,34 @@ public class BeforePlace : MonoBehaviour, IReturnable
     {
         // 更新种植参数
         place = true;
-        GameObject plantObj = ObjectPool.Instance.GetFromPool(plant.name);
-        BasePlant basePlant = plantObj.GetComponent<BasePlant>();
+        GameObject characterObj = ObjectPool.Instance.GetFromPool(character.name);
         LevelManager.Instance.selectedSeed = false;
 
-        // 将当前信息赋给 cellPosition 脚本
-        basePlant.cellPosition = cellPosition;
-        basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 1;
-        basePlant.OriginRank = originRank;
-        basePlant.UpdateSortingLayer();
-        if (basePlant.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
-            basePlant.OriginRank = 3;
+        BaseCharacter baseCharacter = characterObj.GetComponent<BaseCharacter>();
+
+        baseCharacter.row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+        baseCharacter.UpdateSortingLayer();
+        SetPlantFinalPosition(characterObj);
+
+        if (characterObj.TryGetComponent<BasePlant>(out var basePlant))
+        {
+            // 将当前信息赋给 cellPosition 脚本
+            basePlant.cellPosition = cellPosition;
+            basePlant.OriginRank = originRank;
+            if (basePlant.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
+                basePlant.OriginRank = 3;
+            HandlePlaceSpecialEffect(basePlant);
+            GridManager.Instance.UpdateGridAfterPlace(basePlant, cellPosition, false);
+            // 处理睡莲关系
+            if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot)))
+            {
+                AttachToBaseGroundPlant(basePlant);
+            }
+        }
 
         UpdateBasePlantsLight(1);
-        GridManager.Instance.UpdateGridAfterPlace(basePlant, cellPosition, false);
-
-        SetPlantFinalPosition(plantObj);
-
-        HandlePlaceSpecialEffect(basePlant);
 
         SeedFinishSelected();
-
-        // 处理睡莲关系
-        if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot)))
-        {
-            AttachToBaseGroundPlant(basePlant);
-        }
 
         // 如果有提示体则将提示体丢回对象池
         if (tip != null)
@@ -392,17 +398,17 @@ public class BeforePlace : MonoBehaviour, IReturnable
     /// <summary>
     /// 设置植物的最终位置
     /// </summary>
-    private void SetPlantFinalPosition(GameObject plant)
+    private void SetPlantFinalPosition(GameObject character)
     {
         // 使用精确的浮点数中心位置
-        Vector3 placePos = cellCenterWorldPos + BasePlant.spawnOffset;
+        Vector3 placePos = cellCenterWorldPos + BaseCharacter.spawnOffset;
 
         placePos = CalculateTargetPositionOffset(placePos);
 
         if (placePos == targetPosition)
-            plant.transform.position = targetPosition;
+            character.transform.position = targetPosition;
         else
-            plant.transform.position = placePos;
+            character.transform.position = placePos;
     }
 
     public void Cancel()
@@ -422,7 +428,7 @@ public class BeforePlace : MonoBehaviour, IReturnable
             Debug.LogWarning($"SeedFinishSelected 执行失败: {e.Message}");
         }
 
-        AudioManager.Instance.adjutant.PlaySound("cancel");
+        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
 
         if (plantType.HasFlag(PlantType.BaseRequired))
         {

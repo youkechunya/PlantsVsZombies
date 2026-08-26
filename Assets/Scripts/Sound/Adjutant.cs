@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 
 public class Adjutant : MonoBehaviour
@@ -49,16 +51,22 @@ public class Adjutant : MonoBehaviour
     /// <summary>
     /// 播放音效
     /// </summary>
-    /// <param name="clipName"></param>
-    /// <param name="pitchVariation"></param>
-    public void PlaySound(string clipName)
+    /// <param name="sound"></param>
+    public void PlaySound(AdjutantSound sound)
     {
-        if (adjutantIndex == 1) clipName = clipName.Insert(0, "ceva");
-        else if (adjutantIndex == 2) clipName = clipName.Insert(0, "csof");
+        StringBuilder TheWholeSound = new();
+        // 盟军
+        if (adjutantIndex == 1) TheWholeSound.Append("ceva");
+        // 苏军
+        else if (adjutantIndex == 2) TheWholeSound.Append("csof");
 
-        if (!audioDict.TryGetValue(clipName, out var clip))
+        int soundToInt = (int)sound;
+        string soundId = soundToInt.ToString("D3");
+        TheWholeSound.Append(soundId);
+
+        if (!audioDict.TryGetValue(TheWholeSound.ToString(), out var clip))
         {
-            Debug.LogError($"未找到音效: {clipName}");
+            Debug.LogError($"未找到音效: {TheWholeSound}");
             return;
         }
         if (adjutant.isPlaying)
@@ -70,6 +78,6 @@ public class Adjutant : MonoBehaviour
 
     private void GameOver()
     {
-        PlaySound("missionfail");
+        PlaySound(AdjutantSound.MissionFailed);
     }
 }

@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 public class BaseProjectile : MonoBehaviour, IReturnable
 {
@@ -29,6 +28,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public Vector3 startPosition;
     public Vector3 targetPosition;
     public GameObject targetObj;
+    private GameObject throwTargetObj;
 
     public DamageType damageType;
 
@@ -86,6 +86,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected Coroutine parabolicMotionCoroutine;
 
+    protected float edgeX;
+    protected float edgeY;
+
     protected virtual void Awake()
     {
         rb = GetComponentInParent<Rigidbody2D>();
@@ -97,6 +100,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         initialized = false;
         transform.parent.DOKill();
         changingRow = true;
+        edgeX = LevelManager.Instance.levelConfig.gridConfig.Cols * 0.7f;
+        edgeY = LevelManager.Instance.levelConfig.gridConfig.Rows * 0.8f;
     }
 
     protected virtual void Update()
@@ -105,8 +110,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             return;
 
         // 边界检测
-        if (transform.position.x > 6f || transform.position.x < -6f ||
-            transform.position.y > 8.5f || transform.position.y < -4f)
+        if (transform.position.x > edgeX || transform.position.x < -6f ||
+            transform.position.y > 8.5f || transform.position.y < -edgeY)
         {
             GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
             return;
@@ -139,7 +144,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         }
         else
         {
-            if (!(LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight))
+            if (!LevelManager.Instance.levelConfig.mapConfig.onRoof)
                 return;
 
             if (changingRow)
@@ -152,6 +157,12 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                 GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
             }
         }
+    }
+
+    private void OnDisable()
+    {
+        targetObj = null;
+        throwTargetObj = null;
     }
 
     /// <summary>
@@ -177,7 +188,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             // 检查是否是雪橇
             if (collider.TryGetComponent(out Bobsled bobsled))
             {
-                if (row == bobsled.row || row >= 10)
+                if (row == bobsled.row || row == -1)
                 {
                     HitEvent(bobsled);
                     return null; // 已经处理了雪橇，返回null避免重复处理
@@ -191,22 +202,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             // 角色判定
             if (collider.TryGetComponent(out BaseCharacter character))
             {
-                if (character.row == -1)
-                {
-                    return character;
-                }
-
-                if (character is DiggerZombie digger && digger.digging)
-                    continue;
-
-                // 行数判定
-                if (character.row != row && row < 10)
-                    continue;
-
-                // 绝对免疫判定
-                if (collider.CompareTag("AbsoluteImmunity"))
-                    continue;
-
                 return character;
             }
         }
@@ -294,11 +289,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (beHitObject == null)
             return;
 
-        if (beHitObject.row == -1)
-        {
-            HitEvent(beHitObject);
-        }
-
         // 如果不能对空但判定者在空中就跳过
         if (!antiAir && beHitObject.flying)
             return;
@@ -314,7 +304,10 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (beHitObject is DiggerZombie digger && digger.digging)
             return;
 
-        if (beHitObject.row == row || row >= 10)
+        if (throwTargetObj != null && beHitObject != throwTargetObj)
+            return;
+
+        if (beHitObject.row == row || row == -1 || beHitObject.row == -1)
         {
             HitEvent(beHitObject);
         }
@@ -470,12 +463,13 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
         if (throwable)
         {
-            float distance = targetPosition.x - shooter.transform.position.x;
+            throwTargetObj = targetObj;
+            //float distance = targetPosition.x - shooter.transform.position.x;
             // 解释：地图总长度为 7 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.4 是自己写的距离限制，-0.4 为贴脸修正
-            float fixedOffset = distance / 7f * 0.4f - 0.4f;
+            //float fixedOffset = distance / 7f * 0.4f - 0.4f;
             if (parabolicMotionCoroutine != null)
                 StopCoroutine(parabolicMotionCoroutine);
-            parabolicMotionCoroutine = StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(fixedOffset, 0), 3f));
+            parabolicMotionCoroutine = StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(-0.1f, 0.25f), 3f));
         }
         else
         {

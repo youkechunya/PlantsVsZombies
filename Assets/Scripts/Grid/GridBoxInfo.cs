@@ -50,4 +50,9 @@ public class GridBoxInfo
     /// ÊÇ·ñ´æÔÚµ¯¿Ó
     /// </summary>
     public bool hasCrater;
+
+    /// <summary>
+    /// ¿óÊ¯
+    /// </summary>
+    public Ore ore = null;
 }

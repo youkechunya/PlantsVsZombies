@@ -1,0 +1,196 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class DamageableObject : MonoBehaviour
+{
+    public float originSize = 1f;
+
+    public Attribute maxHealth = new(300);
+
+    public Action OnHealthBarUpdate;
+
+    /// <summary>
+    /// 剩余血量
+    /// </summary>
+    [SerializeField] protected int health;
+    public int Health
+    {
+        get => health;
+        set
+        {
+            health = value;
+            health = (int)MathF.Min(health, maxHealth.GetValue());
+            OnHealthChanged();
+            OnHealthBarUpdate?.Invoke();
+        }
+    }
+
+    protected virtual void OnHealthChanged() { }
+    protected virtual void OnHealthChanged(GameObject attacker) { }
+
+    #region 渲染器
+    /// <summary>
+    /// 亮度
+    /// </summary>
+    [HideInInspector] public float brightness = 1f;
+
+    // PropertyBlock只在渲染时临时修改，不占用额外显存
+    /// <summary>
+    /// 材质属性块，每个物体都有一个独立的属性块，互不影响
+    /// </summary>
+    protected MaterialPropertyBlock propertyBlocks;
+    /// <summary>
+    /// 渲染器
+    /// </summary>
+    [HideInInspector] public List<SpriteRenderer> spriteList;
+    protected static readonly int BrightnessID = Shader.PropertyToID("_Brightness");
+    protected static readonly int ColorID = Shader.PropertyToID("_Color");
+
+    protected readonly float flashBrightness = 3f;
+    protected readonly float flashSpeed = 2f;
+
+    /// <summary>
+    /// 闪烁协程
+    /// </summary>
+    protected Coroutine flashCoroutine;
+
+    /// <summary>
+    /// 闪烁协程
+    /// </summary>
+    /// <returns></returns>
+    protected IEnumerator FlashIEnumerator()
+    {
+        brightness = flashBrightness;
+        while (brightness > 1)
+        {
+            UpdateLight(brightness);
+            brightness -= Time.deltaTime * flashSpeed;
+            yield return null;
+        }
+        brightness = 1f;
+        UpdateLight(brightness);
+    }
+
+    /// <summary>
+    /// 设置材质属性块
+    /// </summary>
+    /// <param name="setter"></param>
+    private void SetPropertyBlock(Action<MaterialPropertyBlock> setter)
+    {
+        for (int i = 0; i < spriteList.Count; i++)
+        {
+            // 必须先获取 PropertyBlock
+            spriteList[i].GetPropertyBlock(propertyBlocks);
+            // 修改对应数值
+            setter(propertyBlocks);
+            // 再进行应用
+            spriteList[i].SetPropertyBlock(propertyBlocks);
+        }
+    }
+
+    /// <summary>
+    /// 更新灯光
+    /// </summary>
+    /// <param name="brightness"></param>
+    public void UpdateLight(float brightness)
+    {
+        SetPropertyBlock(block => block.SetFloat(BrightnessID, brightness));
+    }
+
+    /// <summary>
+    /// 更新颜色
+    /// </summary>
+    /// <param name="color"></param>
+    public void UpdateColor(Color color)
+    {
+        SetPropertyBlock(block => block.SetColor(ColorID, color));
+    }
+
+    /// <summary>
+    /// 缓存所有 SpriteRenderer 和对应的 PropertyBlock
+    /// </summary>
+    protected virtual void CacheRenderers()
+    {
+        spriteList.Clear();
+        // 包含 inactive
+        SpriteRenderer[] spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true)
+        .Where(sr => sr.name != "pips_1")
+        .ToArray();
+
+        if (spriteRenderers.Length == 0)
+        {
+            Debug.LogWarning($"[{nameof(BaseCharacter)}] {gameObject.name} 上找不到任何 SpriteRender 组件");
+            return;
+        }
+
+        foreach (var sprite in spriteRenderers)
+        {
+            spriteList.Add(sprite);
+        }
+    }
+
+    /// <summary>
+    /// 重置视觉状态（血量满、亮度正常、颜色默认）
+    /// </summary>
+    protected virtual void ResetVisuals()
+    {
+        brightness = 1f;
+        UpdateLight(brightness);
+    }
+
+    #endregion
+
+    /// <summary>
+    /// 动画机
+    /// </summary>
+    protected Animator animator;
+
+    [HideInInspector] public SortingGroup sortingGroup;
+    protected int eachRowSortingOrder = 100;
+
+    /// <summary>
+    /// 自上往下数
+    /// </summary>
+    public int row;
+
+    protected GameObject minimapTip;
+
+    protected bool initial;
+
+    protected virtual void Awake()
+    {
+        animator = GetComponent<Animator>();
+        sortingGroup = GetComponent<SortingGroup>();
+        propertyBlocks = new MaterialPropertyBlock();
+
+        GameObject minimapTipPrefab = Resources.Load<GameObject>("Prefabs/MinimapTip");
+        minimapTip = Instantiate(minimapTipPrefab, transform);
+        minimapTip.transform.localPosition = Vector3.zero;
+    }
+
+    protected void OnEnable()
+    {
+        Initialized();
+    }
+
+    protected virtual void Initialized()
+    {
+        animator.Rebind();
+        transform.localScale = originSize * Vector3.one;
+        CacheRenderers();
+
+        // 重置血量
+        maxHealth.ResetValue();
+        Health = (int)maxHealth.GetValue();
+        OnHealthBarUpdate?.Invoke();
+
+        // 恢复闪光
+        UpdateLight(1);
+
+        initial = true;
+    }
+}

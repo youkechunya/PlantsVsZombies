@@ -38,9 +38,9 @@ public class PickedBungiZombie : BaseZombie
     {
         List<Vector3Int> plants = new();
         Vector3Int cell;
-        for (int i = 0; i <= LevelManager.Instance.levelConfig.mapConfig.Cols; i++)
+        for (int i = 0; i <= LevelManager.Instance.levelConfig.gridConfig.Cols; i++)
         {
-            for (int j = 0; j <= LevelManager.Instance.levelConfig.mapConfig.Rows; j++)
+            for (int j = 0; j <= LevelManager.Instance.levelConfig.gridConfig.Rows; j++)
             {
                 cell = new Vector3Int(i, j);
                 if (GridManager.Instance.GetAnyPlant(cell))
@@ -51,7 +51,7 @@ public class PickedBungiZombie : BaseZombie
         {
             int randomX = Random.Range(0, plants.Count);
             cellPosition = plants[randomX];
-            row = LevelManager.Instance.totalRow - cellPosition.y - 4;
+            row = LevelManager.Instance.totalRow - cellPosition.y - 1;
         }
         else
         {
@@ -60,7 +60,7 @@ public class PickedBungiZombie : BaseZombie
             cellPosition = GridManager.grid.WorldToCell(position);
         }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, row - 1, roofExtraOffset);
             moveToPosition.y = y;

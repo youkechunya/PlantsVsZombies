@@ -6,7 +6,6 @@ public class Starfruit : PeaShooter
     [SerializeField] private Transform centerPoint;
     [SerializeField] private Transform[] shootPointList;
 
-
     public override void Attack()
     {
         for (int i = 0; i < 5; i++)
@@ -25,7 +24,7 @@ public class Starfruit : PeaShooter
                     int randomType = Random.Range(0, 7);
                     projectile.StarType = (StarType)randomType;
                 }
-                projectile.InitializedProjectile(10, gameObject);
+                projectile.InitializedProjectile(-1, gameObject);
             }
         }
         // ²¥·ÅÉùÒô

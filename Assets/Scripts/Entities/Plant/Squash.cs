@@ -90,7 +90,7 @@ public class Squash : BasePlant
         animator.SetTrigger("Down");
         Vector2 downPos = transform.position;
         downPos.y -= 1f;
-        transform.DOMove(downPos, 0.1f);
+        transform.DOMove(downPos, 0.1f / masterSpeed.GetValue());
         AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
     }
 
@@ -98,15 +98,26 @@ public class Squash : BasePlant
     {
         Vector2 jumpPos = transform.position;
         jumpPos += new Vector2(jumpOffset, 1f);
-        transform.DOMove(jumpPos, 0.1f);
+        transform.DOMove(jumpPos, 0.1f / masterSpeed.GetValue());
     }
 
     public void Attack()
     {
-        GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
-        boom.transform.position = transform.position;
-        Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, damageType: DamageType.Physics, radiance: false);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, 0.3f, enemyLayer);
+        List<BaseCharacter> hitCharacter = new();
+        foreach(var hit in hits)
+        {
+            var character = hit.GetComponent<BaseCharacter>();
+            if (character.row == row)
+                hitCharacter.Add(character);
+        }
+        foreach(var character  in hitCharacter)
+        {
+            if (character.Health < 1800)
+                character.InstantDead();
+            else
+                character.TakeDamage(gameObject, 1800, transform.position, DamageType.Physics);
+        }
     }
 
     public void ReturnPool()
@@ -132,7 +143,7 @@ public class Squash : BasePlant
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
             Util.DirectPlacement(plant, cellPosition,
-                LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight);
+                LevelManager.Instance.levelConfig.mapConfig.onRoof);
         }
     }
 

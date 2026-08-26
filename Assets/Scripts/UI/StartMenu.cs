@@ -26,6 +26,7 @@ public class StartMenu : MonoBehaviour
     [SerializeField] private RectTransform woodSign2;
     [SerializeField] private RectTransform woodSign3;
 
+    [SerializeField] private StartMenu otherCanvas;
 
     private void Awake()
     {
@@ -112,5 +113,12 @@ public class StartMenu : MonoBehaviour
     {
         anyInputAction.performed -= _ => CloseHelp();
         anyInputAction?.Dispose();
+    }
+
+    public void OtherCanvas()
+    {
+        otherCanvas.gameObject.SetActive(true);
+        otherCanvas.ResetMenu();
+        gameObject.SetActive(false);
     }
 }

@@ -16,7 +16,7 @@ public class BaseShroom : MonoBehaviour
 
     private void OnEnable()
     {
-        if (LevelManager.Instance.environmentIndex == 0)
+        if (LevelManager.Instance.levelConfig.mapConfig.spawnSun)
         {
             animator.SetBool("Sleep", true);
             isSleeping = true;

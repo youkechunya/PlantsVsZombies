@@ -40,7 +40,7 @@ public class Crate : MonoBehaviour
     [SerializeField] private List<SeedData> seeds;
     [SerializeField] private List<GameObject> zombies;
 
-    private string money = "Money";
+    private readonly string money = "Money";
 
     public int row;
 

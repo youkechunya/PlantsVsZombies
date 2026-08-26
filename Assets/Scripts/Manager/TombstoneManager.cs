@@ -30,10 +30,10 @@ public class TombstoneManager : MonoBehaviour
             {
                 for (int j = 0; j < levelManager.levelConfig.tombstoneData[i]; j++)
                 {
-                    Vector3Int position = new(i - 6, 0);
+                    Vector3Int position = new(i, 0);
                     do
                     {
-                        int random = Random.Range(-3, 2);
+                        int random = Random.Range(0, 5);
                         position.y = random;
                     } while (GridManager.Instance.HasTombstone(position));
                     int randomStone = Random.Range(0, tombstones.Length);
@@ -41,7 +41,7 @@ public class TombstoneManager : MonoBehaviour
                     Tombstone stone = obj.GetComponent<Tombstone>();
                     stone.stone.sprite = tombstones[randomStone];
                     stone.mound.sprite = mounds[randomStone];
-                    stone.row = levelManager.totalRow - position.y - 4;
+                    stone.row = levelManager.totalRow - position.y - 1;
                     obj.transform.position = GridManager.grid.GetCellCenterWorld(position);
                     GridManager.Instance.AddTombstone(stone, position);
                 }

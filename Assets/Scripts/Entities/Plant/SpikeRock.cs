@@ -67,7 +67,7 @@ public class SpikeRock : Caltrop
                 Vector2 direction = targetObj.transform.position - transform.position;
                 targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             }
-            projectile.InitializedProjectile(10, gameObject, needRotate: true, rotation: targetAngle, spike: true);
+            projectile.InitializedProjectile(-1, gameObject, needRotate: true, rotation: targetAngle, spike: true);
         }
     }
 

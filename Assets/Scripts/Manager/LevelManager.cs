@@ -42,14 +42,6 @@ public class LevelManager : MonoBehaviour
     /// 种子选取槽
     /// </summary>
     public RectTransform seedChooser;
-    /// <summary>
-    /// 铲子槽
-    /// </summary>
-    public GameObject shovelBank;
-    /// <summary>
-    /// 手推车槽
-    /// </summary>
-    public GameObject wheelBarrowBank;
 
     public Grid grid;
 
@@ -126,15 +118,9 @@ public class LevelManager : MonoBehaviour
 
     public bool gameover;
 
-    [SerializeField] private Sprite[] mapSprites;
     [SerializeField] private SpriteRenderer map;
     [SerializeField] private GameObject pool;
-    [SerializeField] private Sprite[] poolSprites;
     [SerializeField] private SpriteRenderer poolMap;
-    /// <summary>
-    /// 环境索引（0为白天，1为黑夜）
-    /// </summary>
-    public int environmentIndex;
 
     public bool selectedSeed;
     public bool selectedProp;
@@ -148,9 +134,11 @@ public class LevelManager : MonoBehaviour
     /// 玩家阵营
     /// </summary>
     public string playerFaction;
+    public LineupTechnologyList technologyList;
 
     public int totalRow;
     public float rowOffset;
+    public Dictionary<int, GameObject> rows = new();
 
     public GameObject seedRoot;
     [SerializeField] private GameObject defaultDisposableSeed;
@@ -159,6 +147,9 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField] private Canvas gameCanvas;
     [SerializeField] private Canvas levelCanvas;
+
+    [SerializeField] private GameObject normalUI;
+    [SerializeField] private GameObject ra2UI;
 
     private int currentWave;
     public int CurrentWave
@@ -172,14 +163,14 @@ public class LevelManager : MonoBehaviour
                 return;
 
             if (currentWave == 1)
-                AudioManager.Instance.adjutant.PlaySound("infantrydetected");
+                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EnemyInfantryBattalionDetected);
 
             if (currentWave == levelConfig.reinforcementPlants[reforcementCount].wave)
             {
                 ReforcementPlant(levelConfig.reinforcementPlants[reforcementCount].plants);
                 if (levelConfig.reinforcementPlants[reforcementCount].adjutantText.Length > 0)
                 {
-                    AudioManager.Instance.adjutant.PlaySound("reinforcement");
+                    AudioManager.Instance.adjutant.PlaySound(AdjutantSound.ReinforcementsHaveArrived);
                     StartCoroutine(ShowText(levelConfig.reinforcementPlants[reforcementCount].adjutantText, adjutantColor));
                 }
                 reforcementCount++;
@@ -223,9 +214,13 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TMP_Text levelName;
     private Tween levelNameTween;
 
+    [SerializeField] private OreManager oreManager;
+
     private void OnEnable()
     {
-        levelCanvas.worldCamera = Camera.main;
+        Camera mainCamera = Camera.main;
+        levelCanvas.worldCamera = mainCamera;
+        levelCanvas.planeDistance = -mainCamera.transform.position.z;
         levelCanvas.sortingLayerName = "UI";
         if (timeDecelerationButton != null)
         {
@@ -261,16 +256,17 @@ public class LevelManager : MonoBehaviour
 
         // 从全局管理中获取当前关卡配置
         levelConfig = GlobalManager.Instance.currentLevel;
-        map.sprite = mapSprites[(int)levelConfig.mapType];
+        map.sprite = levelConfig.mapConfig.mapSprite;
+        map.transform.position = levelConfig.mapConfig.mapPosition;
 
-        grid.transform.SetLocalPositionAndRotation(levelConfig.mapConfig.gridPosition, Quaternion.identity);
+        grid.transform.SetLocalPositionAndRotation(levelConfig.gridConfig.gridPosition, Quaternion.identity);
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
-        grid.cellSize = levelConfig.mapConfig.gridCellSize;
-        grid.cellGap = levelConfig.mapConfig.gridCellGap;
-        if (levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight)
-            poolMap.sprite = poolSprites[(int)levelConfig.mapType - 2];
-        totalRow = levelConfig.mapConfig.Rows;
-        rowOffset = levelConfig.mapConfig.EachRowOffset;
+        grid.cellSize = levelConfig.gridConfig.gridCellSize;
+        grid.cellGap = levelConfig.gridConfig.gridCellGap;
+        if (levelConfig.mapConfig.hasPool)
+            poolMap.sprite = levelConfig.mapConfig.poolSprite;
+        totalRow = levelConfig.gridConfig.Rows;
+        rowOffset = levelConfig.gridConfig.EachRowOffset;
 
         GridManager.Instance.Config = levelConfig;
         ambientLighting.color = levelConfig.lightColor;
@@ -278,7 +274,10 @@ public class LevelManager : MonoBehaviour
         SunManager.Instance.Config = levelConfig;
         SeedManager.Instance.config = levelConfig;
         startButton.levelConfig = levelConfig;
-        FindAnyObjectByType<WheelBarrow>().LevelConfig = levelConfig;
+        FindAnyObjectByType<CameraMovement>().Initialized(levelConfig.gridConfig);
+
+        FindAnyObjectByType<TechnologyTree>().Initialized(technologyList);
+
         reforcementCount = 0;
 
         levelName.text = levelConfig.levelName;
@@ -286,7 +285,7 @@ public class LevelManager : MonoBehaviour
         levelNameTween?.Kill();
         levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f);
 
-        pool.SetActive(levelConfig.mapType == MapType.BackyardDay || levelConfig.mapType == MapType.BackyardNight);
+        pool.SetActive(levelConfig.mapConfig.hasPool);
 
         // 生成僵尸预览
         int zombieTypeCount = levelConfig.zombieList.Count;
@@ -316,7 +315,10 @@ public class LevelManager : MonoBehaviour
         // 生成墓碑
         TombstoneManager.Instance.SpawnTombstone();
 
-        AudioManager.Instance.adjutant.PlaySound("start");
+        // 生成矿石
+        oreManager.InitializedOre(levelConfig);
+
+        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
 
         // 播放选卡音乐
         AudioManager.Instance.bgmPlayer.PlayMusic(selectMusic);
@@ -393,8 +395,8 @@ public class LevelManager : MonoBehaviour
     IEnumerator SelectedSeed()
     {
         // 不可视铲子槽
-        shovelBank.SetActive(false);
-        wheelBarrowBank.SetActive(false);
+        normalUI.SetActive(false);
+        ra2UI.SetActive(false);
 
         // 注意！！！这里一定要重置时间！！！
         Time.timeScale = PauseManager.Instance.GameSpeed;
@@ -412,8 +414,8 @@ public class LevelManager : MonoBehaviour
     IEnumerator UnSelectedSeed()
     {
         // 不可视铲子槽
-        shovelBank.SetActive(false);
-        wheelBarrowBank.SetActive(false);
+        normalUI.SetActive(false);
+        ra2UI.SetActive(false);
         yield return null;
         if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
         {
@@ -576,7 +578,6 @@ public class LevelManager : MonoBehaviour
                 continue;
             }
 
-            Vector3 position;
             int row;
             int retryCount = 0;
             Vector3Int cellPosition = new(0, 0);
@@ -591,17 +592,16 @@ public class LevelManager : MonoBehaviour
                     break;
                 }
 
-                float randomX = UnityEngine.Random.Range(-3f, 4.5f);
-                float randomY = UnityEngine.Random.Range(-2.85f, 2f);
-                position = new Vector3(randomX, randomY);
-                cellPosition = GridManager.grid.WorldToCell(position);
+                float randomX = UnityEngine.Random.Range(0, levelConfig.gridConfig.Cols);
+                float randomY = UnityEngine.Random.Range(0, levelConfig.gridConfig.Rows);
+                cellPosition = GridManager.grid.WorldToCell(new(randomX, randomY));
                 retryCount++;
             } while (!GridManager.Instance.CheckCratePlaceable(cellPosition));
 
             // 如果找到了合法位置才生成
             if (retryCount < MAX_RETRY_COUNT)
             {
-                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
+                if (levelConfig.mapConfig.onRoof)
                 {
                     if (cellPosition.x > 4)
                         GridManager.Instance.RoofRightGrid();
@@ -622,20 +622,8 @@ public class LevelManager : MonoBehaviour
 
     private void NatureSunSpawn()
     {
-        // 根据地图类型设置环境索引
-        if (levelConfig.mapType == MapType.FrontyardNight ||
-            levelConfig.mapType == MapType.BackyardNight ||
-            levelConfig.mapType == MapType.RoofNight)
-        {
-            environmentIndex = 1;  // 黑夜
-        }
-        else
-        {
-            environmentIndex = 0;  // 白天
-        }
-
         // 只有白天才自然生成阳光
-        SunManager.Instance.NaturalSun = (environmentIndex == 0);
+        SunManager.Instance.NaturalSun = levelConfig.mapConfig.spawnSun;
     }
 
     public void GameStart()
@@ -644,11 +632,26 @@ public class LevelManager : MonoBehaviour
         OriginCrate(levelConfig.originCrates);
         // 种植初始植物
         ReforcementPlant(levelConfig.originPlants);
-        // 启用铲子
-        shovelBank.SetActive(true);
+
+        bool raUIShowable = levelConfig.gridConfig.cameraMovable;
+        normalUI.SetActive(!raUIShowable);
+        ra2UI.SetActive(raUIShowable);
+        Transform wheelBarrowBank;
+        if (raUIShowable)
+            wheelBarrowBank = ra2UI.transform.Find("WheelBarrowBank");
+        else
+            wheelBarrowBank = normalUI.transform.Find("WheelBarrowBank");
+
         // 判断是否有手推车
         if (GlobalManager.Instance.unLockWheelBarrow && levelConfig.wheelBarrowUseable)
-            wheelBarrowBank.SetActive(true);
+        {
+            if (wheelBarrowBank != null)
+            {
+                wheelBarrowBank.gameObject.SetActive(true);
+                FindAnyObjectByType<WheelBarrow>().LevelConfig = levelConfig;
+            }
+        }
+
         // 判断是否生成箱子
         if (levelConfig.spawnCrate)
             SpawnCrate();
@@ -671,7 +674,7 @@ public class LevelManager : MonoBehaviour
             foreach (var crate in crates)
             {
                 Vector3Int checkPoint = new(crate.position.x - 6, crate.position.y - 3);
-                if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
+                if (levelConfig.mapConfig.onRoof)
                 {
                     if (checkPoint.x > 4)
                         GridManager.Instance.RoofRightGrid();
@@ -708,7 +711,7 @@ public class LevelManager : MonoBehaviour
                 }
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
                 Util.DirectPlacement(plant, checkPoint,
-                    levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight,
+                    levelConfig.mapConfig.onRoof,
                     plantData.originVeterancy);
             }
         }

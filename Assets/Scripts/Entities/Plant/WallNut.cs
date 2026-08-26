@@ -19,12 +19,36 @@ public class WallNut : BasePlant
     protected int expGetPerTime = 1;
     protected float currentTime = 0f;
 
+    protected bool beAttack;
+    protected float speedRecoverInterval = 1f;
+    protected float speedRecoverTimer;
+    protected AttributeModifier beAttackSpeed;
+
     protected override void Awake()
     {
         base.Awake();
         maxHealth.ResetValue();
         criticalHP1 = (int)maxHealth.GetValue() * 2 / 3;
         criticalHP2 = (int)maxHealth.GetValue() / 3;
+        beAttackSpeed = new(0, ModifierType.Mutiple, null);
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        if (!beAttack)
+            return;
+
+        if (speedRecoverTimer > 0f)
+        {
+            speedRecoverTimer -= Time.deltaTime;
+            return;
+        }
+
+        beAttack = false;
+        masterSpeed.RemoveModifier(beAttackSpeed);
+        UpdateSpeed();
     }
 
     protected override void Initialized()
@@ -38,20 +62,6 @@ public class WallNut : BasePlant
         currentTime = getExpDuration;
         OnHealthChanged();
         base.Initialized();
-    }
-
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        if (collision.GetComponent<BaseZombie>() != null)
-            if (Util.HasParameter(animator, "BeAttacking"))
-            animator.SetBool("BeAttacking", true);
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.GetComponent<BaseZombie>() != null)
-            if (Util.HasParameter(animator, "BeAttacking"))
-                animator.SetBool("BeAttacking", false);
     }
 
     protected override void UpdateAction() { }
@@ -87,6 +97,18 @@ public class WallNut : BasePlant
         }
     }
 
+    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
+    {
+        speedRecoverTimer = speedRecoverInterval;
+        if (!beAttack)
+        {
+            beAttack = true;
+            masterSpeed.AddModifier(beAttackSpeed);
+            UpdateSpeed();
+        }
+        base.TakeDamage(attacker, damage, hitPoint, damageType);
+    }
+
     /// <summary>
     /// 资历提升的普通变化
     /// </summary>
@@ -98,6 +120,7 @@ public class WallNut : BasePlant
 
     protected override void DeadEvent(GameObject attacker)
     {
+        masterSpeed.ResetValue();
         if (this is not TallNut && this is not Pumpkin && this is not Garlic)
         {
             if (Elite)

@@ -89,7 +89,7 @@ public class BaseSkill : MonoBehaviour
             seed = null;
         }
 
-        AudioManager.Instance.adjutant.PlaySound("cancel");
+        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
 
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

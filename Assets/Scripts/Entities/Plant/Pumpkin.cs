@@ -55,9 +55,9 @@ public class Pumpkin : WallNut
 
     public override void UpdateSortingLayer()
     {
-        transform.GetChild(0).GetComponent<SpriteRenderer>().sortingOrder = row * 9 + 3;
-        transform.GetChild(1).GetComponent<SpriteRenderer>().sortingOrder = row * 9 + 1;
-        transform.GetChild(2).GetComponent<SpriteRenderer>().sortingOrder = row * 9 + 9;
+        transform.GetChild(0).GetComponent<SpriteRenderer>().sortingOrder = row * eachRowSortingOrder + 3;
+        transform.GetChild(1).GetComponent<SpriteRenderer>().sortingOrder = row * eachRowSortingOrder + 1;
+        transform.GetChild(2).GetComponent<SpriteRenderer>().sortingOrder = row * eachRowSortingOrder + 9;
     }
 
     protected override void DeadEvent(GameObject attacker)

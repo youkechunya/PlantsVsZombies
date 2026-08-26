@@ -35,7 +35,7 @@ public class PolevaulterZombie : BaseZombie
     protected override void UpdateWalking()
     {
         // ±ß½ç¼ì²â
-        if (transform.position.x > 10f)
+        if (transform.position.x > deadEdge)
         {
             Dead(null);
             return;

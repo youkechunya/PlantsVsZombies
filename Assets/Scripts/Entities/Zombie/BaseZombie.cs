@@ -116,6 +116,7 @@ public abstract class BaseZombie : BaseCharacter
     [SerializeField] protected ZombieData zombieData;
 
     protected Coroutine deadCoroutine;
+    protected float deadEdge;
 
     protected override void Awake()
     {
@@ -130,6 +131,9 @@ public abstract class BaseZombie : BaseCharacter
             _ => 0f,
         };
         groundDetectedPosition = transform.Find("GroundDetectedPosition");
+
+        minimapTip.GetComponent<SpriteRenderer>().color = Color.red;
+        deadEdge = LevelManager.Instance.levelConfig.gridConfig.Cols;
     }
 
     protected override void Initialized()
@@ -271,7 +275,7 @@ public abstract class BaseZombie : BaseCharacter
     // 各状态更新方法（子类可重写）
     protected virtual void UpdateWalking()
     {
-        if (transform.position.x > 10f)
+        if (transform.position.x > deadEdge)
         {
             Dead(null);
         }
@@ -499,6 +503,7 @@ public abstract class BaseZombie : BaseCharacter
         int armLayer = animator.GetLayerIndex("LostArm");
         if (armLayer != -1)
             animator.SetLayerWeight(armLayer, 0);
+        buffManager.RemoveAllBuff();
 
         base.Dead(attacker);
         DeadInWaveInfluence();
@@ -643,7 +648,7 @@ public abstract class BaseZombie : BaseCharacter
 
     public override void UpdateSortingLayer()
     {
-        sortingGroup.sortingOrder = row * 9 + 4;
+        sortingGroup.sortingOrder = row * eachRowSortingOrder + 4;
     }
 
     public void GarlicChangeRow()
@@ -723,7 +728,7 @@ public abstract class BaseZombie : BaseCharacter
             return;
         particle.textureSheetAnimation.SetSprite(0, sprite);
         if (spawner != null)
-            particle.collision.SetPlane(0, spawner.rows[row].transform);
+            particle.collision.SetPlane(0, LevelManager.Instance.rows[row].transform);
         if (particle.TryGetComponent<ParticleSystemRenderer>(out var particleSystemRenderer))
             particleSystemRenderer.sortingOrder = sortingGroup.sortingOrder + 1;
         var mainParticle = particle.main;

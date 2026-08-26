@@ -90,7 +90,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         LevelManager.Instance.GameStart();
 
         if (levelConfig.generateFog)
-            FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig.mapConfig.Cols, levelConfig.mapConfig.Rows, levelConfig.fogXRange, levelConfig.fogYRange);
+            FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig.gridConfig.Cols, levelConfig.gridConfig.Rows, levelConfig.fogXRange, levelConfig.fogYRange);
 
         LevelManager.Instance.ZombieSpawner();
     }
@@ -108,13 +108,13 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     /// </summary>
     private void SpawnCleaner()
     {
-        float y = 1.6f, eachCarInterval = levelConfig.mapConfig.EachRowOffset;
-        int rows = levelConfig.mapConfig.Rows;
+        float y = 1.6f, eachCarInterval = levelConfig.gridConfig.EachRowOffset;
+        int rows = levelConfig.gridConfig.Rows;
 
         for (int i = 0; i < rows; i++)
         {
             GameObject cleaner;
-            if (levelConfig.mapType == MapType.RoofDay || levelConfig.mapType == MapType.RoofNight)
+            if (levelConfig.mapConfig.onRoof)
             {
                 cleaner = Instantiate(roofCleaner, new Vector2(-3.7f, y), Quaternion.identity);
             }

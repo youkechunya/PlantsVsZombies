@@ -12,7 +12,7 @@ public class Ladder : MonoBehaviour
 
     public Vector3Int cellPosition;
 
-    private float roofCenterPosX = 1f;
+    private readonly float roofCenterPosX = 1f;
 
     public void PlaceLadder(Vector3Int position)
     {
@@ -37,7 +37,7 @@ public class Ladder : MonoBehaviour
         Vector2 centerPos = new(pos.x, originPoints[0].y + 0.9f);
         Vector2 rightPos = new(pos.x + 0.4f, originPoints[0].y);
 
-        if (LevelManager.Instance.levelConfig.mapType == MapType.RoofDay || LevelManager.Instance.levelConfig.mapType == MapType.RoofNight)
+        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
             if (transform.position.x < roofCenterPosX)
             {
