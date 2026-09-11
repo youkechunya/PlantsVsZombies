@@ -167,7 +167,7 @@ public class WallNut : BasePlant
             yield break;
         }
 
-        if (row != character.row)
+        if (Row != character.Row)
         {
             base.DeadEvent(attacker);
             yield break;
@@ -209,6 +209,6 @@ public class WallNut : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, damageType: DamageType.Physics, radiance: false);
+        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { Row }, damageType: DamageType.Physics, radiance: false);
     }
 }

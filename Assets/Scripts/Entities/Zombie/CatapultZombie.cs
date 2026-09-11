@@ -70,7 +70,7 @@ public class CatapultZombie : BaseZombie
         {
             for (int i = -6; i <= 2; i++)
             {
-                Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 1);
+                Vector3Int cell = new(i, LevelManager.Instance.totalRow - Row - 1);
                 targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {
@@ -93,7 +93,7 @@ public class CatapultZombie : BaseZombie
         {
             for (int i = 0; i <= 8; i++)
             {
-                Vector3Int cell = new(i, LevelManager.Instance.totalRow - row - 1);
+                Vector3Int cell = new(i, LevelManager.Instance.totalRow - Row - 1);
                 targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {
@@ -159,7 +159,7 @@ public class CatapultZombie : BaseZombie
                 targetObj = null;
                 ChangeState(ZombieState.Walking);
             }
-            projectile.InitializedProjectile(row, gameObject, damageType: DamageType.Penetrate, throwable: true, startPosition: shootPoint.position, targetObj: targetObj, targetPosition: throwPosition);
+            projectile.InitializedProjectile(Row, gameObject, damageType: DamageType.Penetrate, throwable: true, startPosition: shootPoint.position, targetObj: targetObj, targetPosition: throwPosition);
         }
         basketballRemain--;
         AudioManager.Instance.sfxPool.PlaySFX("basketball");

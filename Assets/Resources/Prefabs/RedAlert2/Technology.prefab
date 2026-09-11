@@ -269,7 +269,9 @@ MonoBehaviour:
   cooldown: {fileID: 7628748760937130990}
   border: {fileID: 5644457054600661409}
   disable: {fileID: 7147635431728433534}
-  completed: {fileID: 5798339192658512180}
+  textObject: {fileID: 5798339192658512180}
+  tipText: {fileID: 8963966293543042804}
+  technologyType: 0
 --- !u!222 &8294872320693833780
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -470,7 +472,7 @@ GameObject:
   - component: {fileID: 5555655255300844795}
   - component: {fileID: 2734055312518728739}
   m_Layer: 5
-  m_Name: Completed
+  m_Name: TextObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

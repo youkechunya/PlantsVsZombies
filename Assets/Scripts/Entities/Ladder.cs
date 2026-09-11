@@ -16,7 +16,7 @@ public class Ladder : MonoBehaviour
 
     public void PlaceLadder(Vector3Int position)
     {
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, -transform.up, 1f, Util.GROUND_LAYER);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, -transform.up, 1f, Util.groundLayer);
         if (hit.collider == null)
             return;
 

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5780194246970824032}
   - component: {fileID: 4341250972109525596}
-  - component: {fileID: -5513556321604865557}
+  - component: {fileID: -682923687335542039}
   m_Layer: 0
   m_Name: CherryBombTip
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &-5513556321604865557
+--- !u!114 &-682923687335542039
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -94,16 +94,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 6530840378076970902}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1700f718d00628d4b9905b2d2332da6d, type: 3}
+  m_Script: {fileID: 11500000, guid: c843a188e2d87be4480170be2533f60b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   place: 0
-  seed: {fileID: 0}
-  plant: {fileID: 0}
+  character: {fileID: 0}
   cost: 0
-  originRank: 0
   targetPosition: {x: 0, y: 0, z: 0}
-  plantType: 1
+  seed: {fileID: 0}
+  originRank: 0
+  plantType: 0
   requireBaseType: 0
-  xRange: {x: 0, y: 0}
-  yRange: {x: 0, y: 0}

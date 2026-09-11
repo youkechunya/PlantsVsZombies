@@ -7,9 +7,7 @@ public class SaveSystem : MonoBehaviour
 {
     public static SaveSystem Instance {  get; private set; }
 
-    private readonly string savePath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-    private static readonly string saveFolder = Path.Combine("YouKeChunYa", "PlantsVsZombiesRA");
+    private string savePath;
 
     private const string saveFileName = "playerData";
 
@@ -23,7 +21,8 @@ public class SaveSystem : MonoBehaviour
             Instance = this;
         else
             Destroy(gameObject);
-        directoryInfo = new DirectoryInfo(Path.Combine(savePath, saveFolder));
+        savePath = Application.persistentDataPath;
+        directoryInfo = new DirectoryInfo(savePath);
     }
 
     private void Start()

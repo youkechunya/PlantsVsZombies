@@ -466,19 +466,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81e45be67b6cac4cab201845e4345b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: b5f90ab3ca952ec469deb6e60be49f24, type: 2}
+  objectPoolInitialized: 0
   originSize: 1
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: 0.45, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  cost: 0
+  characterConfig: {fileID: 11400000, guid: b5f90ab3ca952ec469deb6e60be49f24, type: 2}
+  spawnOffset: {x: 0, y: 0.45, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 0
@@ -488,13 +485,14 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -545,9 +543,7 @@ MonoBehaviour:
   hitSounds:
   - {fileID: 8300000, guid: 8ac06003e039cd94680fb502bd6bd574, type: 3}
   - {fileID: 8300000, guid: 0e50a012510a3174ba7eb8c3d55a6a0e, type: 3}
-  xRange: {x: 0, y: 0}
-  yRange: {x: 0, y: 0}
-  bobsled: {fileID: 6668228730587109291, guid: 83cb2b880d458c6498277fe3f91fd08d, type: 3}
+  xRange: 0
 --- !u!114 &2510155539890459468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -598,7 +594,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.53013337, y: -0.23247623}
+  m_Offset: {x: -0.08098233, y: -0.23247623}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -609,7 +605,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.587723, y: 0.68496895}
+  m_Size: {x: 1.4860251, y: 0.68496895}
   m_EdgeRadius: 0
 --- !u!50 &7642929469863866854
 Rigidbody2D:
@@ -2665,7 +2661,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &8397439139795142838
 GameObject:
   m_ObjectHideFlags: 0

@@ -35,7 +35,7 @@ public class HypnoShroom : BasePlant
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
         zombieConfig.UpdateSortingLayer();
         zombieConfig.WaitingStart = false;
-        zombieConfig.row = row;
+        zombieConfig.Row = Row;
         zombieConfig.OriginRank = randomRank;
         zombie.transform.position = transform.position + new Vector3(0, -0.12f);
         currentTime = spawnTime;

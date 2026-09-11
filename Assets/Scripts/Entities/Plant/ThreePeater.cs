@@ -65,8 +65,8 @@ public class ThreePeater : PeaShooter
     protected override bool DetectedCondition()
     {
         return Detected(transform.position, false, transform.right, false) ||
-            Detected(transform.position + new Vector3(0, eachRowYOffset, 0), false, transform.right, true, row - 1) ||
-            Detected(transform.position + new Vector3(0, -eachRowYOffset, 0), false, transform.right, true, row + 1);
+            Detected(transform.position + new Vector3(0, eachRowYOffset, 0), false, transform.right, true, Row - 1) ||
+            Detected(transform.position + new Vector3(0, -eachRowYOffset, 0), false, transform.right, true, Row + 1);
     }
 
     public override void Attack()
@@ -91,7 +91,7 @@ public class ThreePeater : PeaShooter
                 // 上一行
                 case 0:
                     // 如果当前为第 0 行（最上面一行）
-                    if (row == 0)
+                    if (Row == 0)
                     {
                         projectileRow = 0;
                         pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
@@ -99,21 +99,21 @@ public class ThreePeater : PeaShooter
                     }
                     else
                     {
-                        projectileRow = row - 1;
+                        projectileRow = Row - 1;
                         projectileChangeRowY = transform.position.y + eachRowYOffset;
                         needChangeRow = true;
                     }
                     break;
                 // 自身所属行
                 case 1:
-                    projectileRow = row;
+                    projectileRow = Row;
                     projectileChangeRowY = transform.position.y;
                     needChangeRow = false;
                     break;
                 // 下一行
                 case 2:
                     // 如果在最后一行（最下面一行）
-                    if (row == edgeRowIndex)
+                    if (Row == edgeRowIndex)
                     {
                         projectileRow = edgeRowIndex;
                         pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
@@ -121,7 +121,7 @@ public class ThreePeater : PeaShooter
                     }
                     else
                     {
-                        projectileRow = row + 1;
+                        projectileRow = Row + 1;
                         projectileChangeRowY = transform.position.y - eachRowYOffset;
                         needChangeRow = true;
                     }

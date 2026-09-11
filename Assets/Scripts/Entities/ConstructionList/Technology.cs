@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -19,25 +20,76 @@ public class Technology : MonoBehaviour, IPointerEnterHandler, IPointerClickHand
     [SerializeField] private Image cooldown;
     [SerializeField] private GameObject border;
     [SerializeField] private GameObject disable;
-    [SerializeField] private GameObject completed;
+    [SerializeField] private GameObject textObject;
+    [SerializeField] private TMP_Text tipText;
+    private bool buildingCompleted;
 
-    private bool enable = true;
-    private bool cooling;
+    public TechnologyType technologyType;
+
+    private bool onHold;
 
     private void OnEnable()
     {
-        cooling = false;
         cooldown.fillAmount = 0;
         disable.SetActive(false);
         border.SetActive(false);
-        completed.SetActive(false);
+        textObject.SetActive(false);
+        buildingCompleted = false;
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (!enable || cooling)
-            return;
-        technologyManager.OnTechnologyClick(this);
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            if (buildingCompleted)
+            {
+                // 生成预放置体
+                GameObject constructionTip = ObjectPool.Instance.GetFromPool(prefab.name + "Tip");
+                if (constructionTip == null)
+                {
+                    Debug.LogError($"生成建筑失败: {prefab.name}");
+                    return;
+                }
+
+                if (!constructionTip.TryGetComponent<ConstructionTip>(out var constructionTipScript))
+                {
+                    Debug.LogError($"生成的{constructionTip}缺少 ConstructionTip 脚本！猪笔: {constructionTip.name}");
+                    GameEvents.OnReturnToPool(constructionTip.name, constructionTip);
+                    return;
+                }
+                constructionTipScript.InitializedConfig(this);
+                constructionTipScript.Initialized();
+            }
+            else
+            {
+                if (textObject.activeInHierarchy)
+                    textObject.SetActive(false);
+                onHold = false;
+                technologyManager.OnTechnologyClick(this);
+            }
+        }
+        else if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            if (!technologyManager.Running)
+                return;
+
+            if (buildingCompleted || onHold)
+            {
+                onHold = false;
+                cooldown.fillAmount = 0;
+                technologyManager.OnCancel();
+                buildingCompleted = false;
+                textObject.SetActive(false);
+                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
+            }
+            else
+            {
+                onHold = true;
+                technologyManager.OnHold();
+                ShowTextTip();
+                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.OnHold);
+            }
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -57,19 +109,32 @@ public class Technology : MonoBehaviour, IPointerEnterHandler, IPointerClickHand
 
     public void Lock()
     {
-        enable = false;
-        disable.SetActive(!enable);
+        disable.SetActive(true);
     }
 
     public void UnLock()
     {
-        enable = true;
-        disable.SetActive(!enable);
+        disable.SetActive(false);
     }
 
     public void Completed()
     {
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.ConstructionComplete);
-        completed.SetActive(true);
+        buildingCompleted = true;
+        ShowTextTip();
+    }
+
+    public void FinishPlace()
+    {
+        technologyManager.OnFinishOnceUnit();
+        buildingCompleted = false;
+        textObject.SetActive(false);
+        FindAnyObjectByType<TechnologyTree>().AddTechnology(technologyType);
+    }
+
+    private void ShowTextTip()
+    {
+        textObject.SetActive(true);
+        tipText.text = onHold ? "等待" : "就绪";
     }
 }

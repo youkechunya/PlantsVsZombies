@@ -3,18 +3,22 @@ using UnityEngine.InputSystem;
 
 public class Prop : MonoBehaviour
 {
+    [SerializeField] protected Animator animator;
+
     /// <summary>
     /// 是否获取植物焦点
     /// </summary>
     [SerializeField] protected bool focus;
     /// <summary>
     /// 获取到焦点的物体
-    /// </summary>
-    [SerializeField] protected BasePlant currentFocusPlant;
+    /// </summary>`
+    [SerializeField] protected DamageableObject currentFocusObject;
 
     [SerializeField] protected PropMovement propMovement;
 
     [SerializeField] protected LayerMask plantLayer;
+
+    protected readonly int focusConstructionHash = Animator.StringToHash("FocusConstruction");
 
     protected virtual void Update()
     {
@@ -23,31 +27,45 @@ public class Prop : MonoBehaviour
         {
             focus = true;
 
-            if (!hit.TryGetComponent<BasePlant>(out var plant))
+            if (!hit.TryGetComponent<DamageableObject>(out var damageableObject))
                 return;
 
-            if (currentFocusPlant != null && currentFocusPlant != plant)
+            if (damageableObject is BaseZombie)
+                return;
+
+            if (animator != null)
             {
-                currentFocusPlant.UpdateLight(1f);
+                if (damageableObject is BaseConstruction)
+                    animator.SetBool(focusConstructionHash, true);
+                else
+                    animator.SetBool(focusConstructionHash, false);
             }
 
-            currentFocusPlant = plant;
+            if (currentFocusObject != null && currentFocusObject != damageableObject)
+            {
+                currentFocusObject.UpdateLight(1f);
+            }
 
-            if (plant is BaseGroundPlant groundPlant)
+            currentFocusObject = damageableObject;
+
+            if (damageableObject is BaseGroundPlant groundPlant)
             {
                 if (groundPlant.Plant != null)
-                    currentFocusPlant = groundPlant.Plant;
+                    currentFocusObject = groundPlant.Plant;
             }
 
-            currentFocusPlant.UpdateLight(4f);
+            currentFocusObject.UpdateLight(4f);
         }
         else
         {
             focus = false;
 
-            if (currentFocusPlant != null)
+            if (animator != null)
+                animator.SetBool(focusConstructionHash, false);
+
+            if (currentFocusObject != null)
             {
-                currentFocusPlant.UpdateLight(1f);
+                currentFocusObject.UpdateLight(1f);
             }
         }
     }
@@ -58,8 +76,10 @@ public class Prop : MonoBehaviour
     {
         if (propMovement == null)
             return;
+        if (animator != null)
+            animator.SetBool(focusConstructionHash, false);
         propMovement.Cancel();
-        if (currentFocusPlant != null)
-            currentFocusPlant.UpdateLight(1f);
+        if (currentFocusObject != null)
+            currentFocusObject.UpdateLight(1f);
     }
 }

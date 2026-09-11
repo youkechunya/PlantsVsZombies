@@ -51,13 +51,13 @@ public class NormalZombie : BaseZombie
             return;
 
         RaycastHit2D checkPool = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, 9, poolLayer);
-        if (checkPool.collider != null && (row == 2 || row == 3))
+        if (checkPool.collider != null && (Row == 2 || Row == 3))
             duckytube.SetActive(true);
         else
             duckytube.SetActive(false);
         RaycastHit2D hit = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, currentDetectRange, poolLayer);
         // 如果前方有水池
-        if (hit.collider != null && (row == 2 || row == 3))
+        if (hit.collider != null && (Row == 2 || Row == 3))
         {
             // 如果当前不在水池中
             if (!inPool)

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8887484977899891552}
   - component: {fileID: 2721403589192604145}
-  - component: {fileID: 2222472331727088286}
+  - component: {fileID: 181294192706071620}
   m_Layer: 0
   m_Name: GloomShroomTip
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2222472331727088286
+--- !u!114 &181294192706071620
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -94,16 +94,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 3394181714410040978}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1700f718d00628d4b9905b2d2332da6d, type: 3}
+  m_Script: {fileID: 11500000, guid: c843a188e2d87be4480170be2533f60b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   place: 0
-  seed: {fileID: 0}
-  plant: {fileID: 0}
+  character: {fileID: 0}
   cost: 0
-  originRank: 0
   targetPosition: {x: 0, y: 0, z: 0}
-  plantType: 128
+  seed: {fileID: 0}
+  originRank: 0
+  plantType: 64
   requireBaseType: 4
-  xRange: {x: 0, y: 0}
-  yRange: {x: 0, y: 0}

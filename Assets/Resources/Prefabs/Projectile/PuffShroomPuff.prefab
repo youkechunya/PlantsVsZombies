@@ -113,7 +113,7 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
@@ -5033,6 +5033,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7094201300505322083}
   - component: {fileID: 8028934358056404687}
+  - component: {fileID: 3484355547087993564}
   m_Layer: 12
   m_Name: PuffShroomPuff
   m_TagString: Untagged
@@ -5085,6 +5086,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!210 &3484355547087993564
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4029378390062614632}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &5306015690654763643
 GameObject:
   m_ObjectHideFlags: 0

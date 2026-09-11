@@ -49,7 +49,7 @@ public class LawnMover : MonoBehaviour
 
         for (int i = 0; i < hitCount; i++)
         {
-            if (hitBuffer[i].transform.TryGetComponent(out BaseZombie zombie) && zombie.row == belongRow)
+            if (hitBuffer[i].transform.TryGetComponent(out BaseZombie zombie) && zombie.Row == belongRow)
             {
                 zombie.InstantDead();
             }
@@ -66,7 +66,7 @@ public class LawnMover : MonoBehaviour
         if (zombie.bewitched)
             return;
 
-        if (zombie.row != belongRow)
+        if (zombie.Row != belongRow)
             return;
 
         if (zombie.rotate)

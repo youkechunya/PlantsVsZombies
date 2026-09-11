@@ -204,32 +204,32 @@ public class DancingZombie : BaseZombie
                 case 0:
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(-0.8f, 0, 0);
-                    backupRow = row;
+                    backupRow = Row;
                     break;
                 case 1:
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0.8f, 0, 0);
-                    backupRow = row;
+                    backupRow = Row;
                     break;
                 case 2:
-                    if (row == 0)
+                    if (Row == 0)
                         continue;
                     if (poolMap)
-                        if (row == 4)
+                        if (Row == 4)
                             continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0, 1.15f, 0);
-                    backupRow = row - 1;
+                    backupRow = Row - 1;
                     break;
                 case 3:
-                    if (row == LevelManager.Instance.totalRow - 1)
+                    if (Row == LevelManager.Instance.totalRow - 1)
                         continue;
                     if (poolMap)
-                        if (row == 1)
+                        if (Row == 1)
                             continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0, -1.15f, 0);
-                    backupRow = row + 1;
+                    backupRow = Row + 1;
                     break;
             }
             GameObject boomParticle = ParticlePool.Instance.GetFromPool(cloud.name);
@@ -240,7 +240,7 @@ public class DancingZombie : BaseZombie
             if (bewitched)
                 backupConfig.buffManager.AddBuff(BuffType.Bewitched, this);
             backupConfig.DancingZombie = this;
-            backupConfig.row = backupRow;
+            backupConfig.Row = backupRow;
             backupConfig.masterSpeed = masterSpeed;
             backupConfig.UpdateSortingLayer();
             existDancerList.Add(backupConfig);

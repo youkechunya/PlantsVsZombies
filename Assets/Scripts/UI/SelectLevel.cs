@@ -9,9 +9,12 @@ public class SelectLevel : MonoBehaviour
     [SerializeField] private LevelConfig levelConfig;
     [SerializeField] private GameObject trophy;
 
+    private StartMenu parentMenu;
+
     private void Awake()
     {
         transform.Find("Title").GetComponent<TMP_Text>().text = levelConfig.levelName;
+        parentMenu = GetComponentInParent<StartMenu>();
     }
 
     private void Start()
@@ -33,7 +36,23 @@ public class SelectLevel : MonoBehaviour
 
     public void SelectedGame()
     {
-        GlobalManager.Instance.currentLevel = levelConfig;
-        SceneManager.LoadSceneAsync(LoadingManager.GAME);
+        if (parentMenu == null || parentMenu.selectedGameBoard == null)
+        {
+            LevelPackage levelPackage = new()
+            {
+                levelConfig = levelConfig,
+                Adjutant = (AdjutantType)Random.Range(0, 2),
+                factionConfig = GlobalManager.Instance.defaultPlant
+            };
+            GlobalManager.Instance.currentLevelPackage = levelPackage;
+            SceneManager.LoadSceneAsync(LoadingManager.GAME);
+        }
+        else
+        {
+            SelectedGame selectedBoard = parentMenu.selectedGameBoard.GetComponent<SelectedGame>();
+            selectedBoard.title.text = levelConfig.levelName;
+            selectedBoard.levelConfig = levelConfig;
+            parentMenu.selectedGameBoard.SetActive(true);
+        }
     }
 }

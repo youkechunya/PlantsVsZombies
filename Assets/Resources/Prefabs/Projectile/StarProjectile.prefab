@@ -123,10 +123,6 @@ MonoBehaviour:
   unchangeable: 1
   turnSpeed: 360
   starType: 0
-  coldBuff: {fileID: 11400000, guid: b8ff7fa705157a54296048a64909450e, type: 2}
-  poisonBuff: {fileID: 11400000, guid: 0624387909a28fa47a1c8e01bc261fe4, type: 2}
-  fearBuff: {fileID: 11400000, guid: 19e068402403b0841a890fdbbdbe6d76, type: 2}
-  fragileBuff: {fileID: 11400000, guid: f4dbb0dc5a4219b4e808c5e4cd6bdeca, type: 2}
 --- !u!1 &6517898498811037162
 GameObject:
   m_ObjectHideFlags: 0
@@ -138,6 +134,7 @@ GameObject:
   - component: {fileID: 7861790586969797864}
   - component: {fileID: 6451001431980855568}
   - component: {fileID: 2766476305107542234}
+  - component: {fileID: -5728201485989748630}
   m_Layer: 12
   m_Name: StarProjectile
   m_TagString: Untagged
@@ -223,3 +220,15 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.1
+--- !u!210 &-5728201485989748630
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6517898498811037162}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

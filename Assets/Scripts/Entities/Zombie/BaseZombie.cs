@@ -163,9 +163,9 @@ public abstract class BaseZombie : BaseCharacter
             Elite = false;
         controllable = !Elite;
 
-        gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
-        tag = Util.ZOMBIE_TAG;
-        enemyLayer = Util.PLANT_LAYER;
+        gameObject.layer = Util.GetFirstLayerIndex(Util.zombieLayer);
+        tag = Util.zombieTag;
+        enemyLayer = Util.plantLayer;
 
         transform.rotation = Quaternion.Euler(0, 0, 0);
 
@@ -250,11 +250,11 @@ public abstract class BaseZombie : BaseCharacter
 
     protected RaycastHit2D GetRowGround(Vector3 direction)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, Mathf.Infinity, Util.GROUND_LAYER);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, Mathf.Infinity, Util.groundLayer);
         foreach (RaycastHit2D hit in hits)
         {
             GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
-            if (groundRow != null && groundRow.row == row)
+            if (groundRow != null && groundRow.row == Row)
                 return hit;
         }
         return new RaycastHit2D();
@@ -355,10 +355,10 @@ public abstract class BaseZombie : BaseCharacter
             if (hit.collider == null)
                 continue;
 
-            if (!hit.collider.TryGetComponent(out BaseCharacter character))
+            if (!hit.collider.TryGetComponent(out DamageableObject damageableObject))
                 continue;
 
-            if (character.row != row)
+            if (damageableObject.Row != Row)
                 continue;
 
             if (hit.collider.CompareTag("AbsoluteImmunity"))
@@ -574,9 +574,9 @@ public abstract class BaseZombie : BaseCharacter
 
     private IEnumerator DeadAlphaIEnumerator()
     {
-        gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
-        tag = Util.ZOMBIE_TAG;
-        enemyLayer = Util.PLANT_LAYER;
+        gameObject.layer = Util.GetFirstLayerIndex(Util.zombieLayer);
+        tag = Util.zombieTag;
+        enemyLayer = Util.plantLayer;
 
         float a = 1;
         Color color = propertyBlocks.GetColor(ColorID);
@@ -617,12 +617,11 @@ public abstract class BaseZombie : BaseCharacter
         if (targetEnemy == null)
             return;
 
-        if (targetEnemy != null && targetEnemy.GetComponent<BaseCharacter>().Pause)
-        {
+        DamageableObject damageableObject = targetEnemy.GetComponent<DamageableObject>();
+        if (targetEnemy == null || damageableObject == null)
             return;
-        }
 
-        if (targetEnemy.TryGetComponent(out BasePlant plant))
+        if (damageableObject is BasePlant plant)
         {
             if (plant is not Pumpkin)
             {
@@ -636,7 +635,7 @@ public abstract class BaseZombie : BaseCharacter
         }
 
         // 造成伤害
-        targetEnemy.GetComponent<BaseCharacter>().TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Physics);
+        damageableObject.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Physics);
 
         // 攻击后立即检查植物是否被摧毁
         if (!targetEnemy.activeInHierarchy)
@@ -648,7 +647,7 @@ public abstract class BaseZombie : BaseCharacter
 
     public override void UpdateSortingLayer()
     {
-        sortingGroup.sortingOrder = row * eachRowSortingOrder + 4;
+        sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 4;
     }
 
     public void GarlicChangeRow()
@@ -656,24 +655,24 @@ public abstract class BaseZombie : BaseCharacter
         if (this is GargantuarZombie)
             return;
 
-        if (row == 0)
+        if (Row == 0)
         {
-            row += 1;
+            Row += 1;
         }
-        else if (row == LevelManager.Instance.totalRow - 1)
+        else if (Row == LevelManager.Instance.totalRow - 1)
         {
-            row -= 1;
+            Row -= 1;
         }
         else
         {
             float randomMove = UnityEngine.Random.Range(0.0f, 100.0f);
             if (randomMove < 50.0f)
             {
-                row += 1;
+                Row += 1;
             }
             else
             {
-                row -= 1;
+                Row -= 1;
             }
         }
         needTurnRowAnimation = true;
@@ -685,7 +684,7 @@ public abstract class BaseZombie : BaseCharacter
             animator.SetBool("Nauseous", true);
         }
         AudioManager.Instance.sfxPool.PlaySFX("yuck" + randomSound);
-        float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
+        float y = Util.CalculateRoofYOffset(transform.position.x, Row, roofExtraOffset);
         transform.DOMoveY(y, 2f).OnComplete(() =>
         {
             needTurnRowAnimation = false;
@@ -728,7 +727,7 @@ public abstract class BaseZombie : BaseCharacter
             return;
         particle.textureSheetAnimation.SetSprite(0, sprite);
         if (spawner != null)
-            particle.collision.SetPlane(0, LevelManager.Instance.rows[row].transform);
+            particle.collision.SetPlane(0, LevelManager.Instance.rows[Row].transform);
         if (particle.TryGetComponent<ParticleSystemRenderer>(out var particleSystemRenderer))
             particleSystemRenderer.sortingOrder = sortingGroup.sortingOrder + 1;
         var mainParticle = particle.main;

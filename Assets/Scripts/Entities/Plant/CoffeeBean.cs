@@ -37,7 +37,7 @@ public class CoffeeBean : BasePlant
 
     public override void UpdateSortingLayer()
     {
-        sortingGroup.sortingOrder = row * eachRowSortingOrder + 3;
+        sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 3;
     }
 
     protected override void SpecialEffect()

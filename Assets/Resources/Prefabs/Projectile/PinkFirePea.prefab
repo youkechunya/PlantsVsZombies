@@ -193,15 +193,15 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 1
-  radiance: 0
+  turnSpeed: 360
 --- !u!1 &6362734554193020647
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,6 +213,7 @@ GameObject:
   - component: {fileID: 772269098825848090}
   - component: {fileID: 7331588641800821544}
   - component: {fileID: 5685381300562098856}
+  - component: {fileID: 3069400425870185912}
   m_Layer: 12
   m_Name: PinkFirePea
   m_TagString: Untagged
@@ -300,6 +301,18 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.1
+--- !u!210 &3069400425870185912
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6362734554193020647}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &7802064397543573191
 GameObject:
   m_ObjectHideFlags: 0

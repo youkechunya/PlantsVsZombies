@@ -91,7 +91,7 @@ public class FumeShroom : PeaShooter
                 continue;
             if (zombie.flying)
                 continue;
-            if (zombie.row != row)
+            if (zombie.Row != Row)
                 continue;
 
             if (Elite)

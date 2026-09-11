@@ -98,15 +98,15 @@ public class BaseSkill : MonoBehaviour
 
     private void SubscribeEvents()
     {
-        InputManager.Instance.gameInput.Seed.Place.performed += Place;
-        InputManager.Instance.gameInput.Seed.Cancel.performed += Cancel;
-        InputManager.Instance.SwitchToSeed();
+        InputManager.Instance.gameInput.PlaceableObj.Place.performed += Place;
+        InputManager.Instance.gameInput.PlaceableObj.Cancel.performed += Cancel;
+        InputManager.Instance.SwitchToPlaceableObj();
     }
 
     private void UnSubscribeEvents()
     {
-        InputManager.Instance.gameInput.Seed.Place.performed -= Place;
-        InputManager.Instance.gameInput.Seed.Cancel.performed -= Cancel;
+        InputManager.Instance.gameInput.PlaceableObj.Place.performed -= Place;
+        InputManager.Instance.gameInput.PlaceableObj.Cancel.performed -= Cancel;
         InputManager.Instance.DisableAll();
     }
 }

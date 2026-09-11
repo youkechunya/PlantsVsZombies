@@ -64,7 +64,7 @@ public class WheelBarrow : Prop
 
         if (CanPlacePlant())
         {
-            tip.GetComponent<BeforePlace>().enabled = false;
+            tip.GetComponent<BaseTip>().enabled = false;
             UpdateTipPosition();
         }
         else if (tip != null)
@@ -164,11 +164,11 @@ public class WheelBarrow : Prop
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant is LilyPad)
             {
-                position += new Vector3(0, Util.ON_LILYPAD_OFFSET);
+                position += new Vector3(0, Util.onLilyPadOffset);
             }
             else if (baseGroundPlant is Pot)
             {
-                position += new Vector3(0, Util.ON_POT_OFFSET);
+                position += new Vector3(0, Util.onPotOffset);
             }
 
             if (LevelManager.Instance.totalRow == 6)
@@ -203,33 +203,36 @@ public class WheelBarrow : Prop
     private bool CanPickPlant()
     {
         // 基础条件检查
-        if (!focus || isPick || currentFocusPlant == null ||
-            !currentFocusPlant.gameObject.activeInHierarchy)
+        if (!focus || isPick || currentFocusObject == null ||
+            !currentFocusObject.gameObject.activeInHierarchy)
         {
             return false;
         }
 
-        if (currentFocusPlant.plantType.HasFlag(PlantType.Gravebuster) ||
-            currentFocusPlant.plantType.HasFlag(PlantType.LilyPad) ||
-            currentFocusPlant.plantType.HasFlag(PlantType.Aquatic))
+        if (currentFocusObject is not BasePlant plant)
+            return false;
+
+        if (plant.plantType.HasFlag(PlantType.Gravebuster) ||
+            plant.plantType.HasFlag(PlantType.LilyPad) ||
+            plant.plantType.HasFlag(PlantType.Aquatic))
         {
             return false;
         }
 
         // 可移动性检查
-        if (!currentFocusPlant.movable)
+        if (!plant.movable)
         {
             return false;
         }
 
         // 被搭梯子的不可移动
-        if (GridManager.Instance.GetLadder(currentFocusPlant.cellPosition) != null)
+        if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
         {
             return false;
         }
 
         // 受力场护盾保护的不可移动
-        if (currentFocusPlant.ForceProtecting)
+        if (plant.ForceProtecting)
         {
             return false;
         }
@@ -242,9 +245,9 @@ public class WheelBarrow : Prop
     /// </summary>
     private void CapturePlant()
     {
-        currentPlant = currentFocusPlant;
+        currentPlant = (BasePlant)currentFocusObject;
 
-        GridManager.Instance.UpdateGridAfterRemove(currentPlant, currentPlant.cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(currentPlant, currentPlant.cellPosition);
         SetupPlantForCarry();
     }
 
@@ -289,7 +292,7 @@ public class WheelBarrow : Prop
         string tipName = currentPlant.name.Replace("(Clone)", "").Trim() + "Tip";
         tip = ObjectPool.Instance.GetFromPool(tipName);
         tip.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
-        tip.GetComponent<BeforePlace>().enabled = false;
+        tip.GetComponent<BaseTip>().enabled = false;
 
         if (tip == null)
         {
@@ -319,10 +322,10 @@ public class WheelBarrow : Prop
 
     void Place(InputAction.CallbackContext ctx)
     {
-        if (currentFocusPlant == null || tip == null || !isPick || !GridManager.Instance.CheckLegalGrid(cellPosition))
+        if (currentFocusObject == null || tip == null || !isPick || !GridManager.Instance.CheckLegalGrid(cellPosition))
             return;
 
-        currentFocusPlant.UpdateLight(1);
+        currentFocusObject.UpdateLight(1);
         if (CanPlacePlant())
         {
             ExecutePlacePlant();
@@ -349,7 +352,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void ExecutePlacePlant()
     {
-        GridManager.Instance.UpdateGridAfterPlace(currentPlant, cellPosition, true);
+        GridManager.Instance.UpdateGridAfterPlacePlant(currentPlant, cellPosition, true);
         HandlePlaceSpecialEffect();
         // 处理睡莲关系
         if (!(currentPlant.plantType.HasFlag(PlantType.LilyPad) || currentPlant.plantType.HasFlag(PlantType.Pot)))
@@ -443,7 +446,7 @@ public class WheelBarrow : Prop
         SetPlantFinalPosition();
 
         // 更新行信息
-        currentPlant.row = LevelManager.Instance.totalRow - cellPosition.y - 1; ;
+        currentPlant.Row = LevelManager.Instance.totalRow - cellPosition.y - 1; ;
 
         currentPlant.UpdateSortingLayer();
     }
@@ -535,7 +538,7 @@ public class WheelBarrow : Prop
     {
         base.CancelEvent();
         focus = false;
-        currentFocusPlant = null;
+        currentFocusObject = null;
         if (tip == null)
             return;
 

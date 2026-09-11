@@ -36,7 +36,7 @@ public class WinterMelonpult : Pult
                         float ranX = Random.Range(startX, 4.25f);
                         float ranY = Random.Range(-2.5f, 2f);
                         throwPosition = new(ranX, ranY);
-                        projectile.InitializedProjectile(row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
+                        projectile.InitializedProjectile(Row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
                     }
                 }
             }

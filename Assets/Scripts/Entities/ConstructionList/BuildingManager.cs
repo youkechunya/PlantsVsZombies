@@ -1,21 +1,33 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class BuildingManager : MonoBehaviour, ITechnologyManage
 {
-    private bool building;
+    private readonly List<Technology> constructionList = new();
 
-    private List<Technology> constructionList = new();
-
-    private Technology currentBuilding;
+    public Technology currentBuilding;
     private int consume;
     private int currentConsume;
 
     private bool buildingStop;
 
+    public float speed = 0.2f;
+
+    public bool Running { get; set; }
+
+    private bool pause;
+
+    private void OnEnable()
+    {
+        GameEvents.OnGamePause += Pause;
+        GameEvents.OnGameUnPause += UnPause;
+    }
+
     private void Update()
     {
+        if (pause)
+            return;
+
         if (buildingStop)
             return;
 
@@ -25,7 +37,9 @@ public class BuildingManager : MonoBehaviour, ITechnologyManage
         if (CashManager.Instance.cash <= 0)
             return;
 
-        currentConsume++;
+        int perConsume = (int)(10 * speed);
+        currentConsume += perConsume;
+        CashManager.Instance.SubtractCash(perConsume);
         currentBuilding.UpdateSlider(1 - (float)currentConsume / (float)consume);
         if (currentConsume == consume)
         {
@@ -34,15 +48,27 @@ public class BuildingManager : MonoBehaviour, ITechnologyManage
         }
     }
 
+    private void OnDisable()
+    {
+        GameEvents.OnGamePause -= Pause;
+        GameEvents.OnGameUnPause -= UnPause;
+    }
+
     public void OnTechnologyClick(Technology technology)
     {
-        if (building)
+        if (buildingStop)
         {
-            //AudioManager.Instance.adjutant.PlaySound("");
+            buildingStop = false;
             return;
         }
-        building = true;
+        if (Running)
+        {
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.BuildingInProgress);
+            return;
+        }
         LockAll();
+        Running = true;
+        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Building);
         technology.UnLock();
         currentBuilding = technology;
         currentBuilding.UpdateSlider(1f);
@@ -61,4 +87,36 @@ public class BuildingManager : MonoBehaviour, ITechnologyManage
             item.Lock();
         }
     }
+
+    public void UnlockAll()
+    {
+        foreach (var item in constructionList)
+        {
+            item.UnLock();
+        }
+    }
+
+    public void OnFinishOnceUnit()
+    {
+        Running = false;
+        buildingStop = false;
+        currentBuilding = null;
+        currentConsume = 0;
+        UnlockAll();
+    }
+
+    public void OnHold()
+    {
+        buildingStop = true;
+    }
+
+    public void OnCancel()
+    {
+        buildingStop = false;
+        CashManager.Instance.AddCash(currentConsume);
+        OnFinishOnceUnit();
+    }
+
+    private void Pause() => pause = true;
+    private void UnPause() => pause = false;
 }

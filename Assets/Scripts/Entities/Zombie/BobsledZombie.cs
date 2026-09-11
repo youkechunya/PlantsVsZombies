@@ -30,7 +30,7 @@ public class BobsledZombie : BaseZombie
         {
             animator.SetTrigger("Jump");
             bobsled.bePushing = false;
-            sortingGroup.sortingOrder = row * eachRowSortingOrder + 6;
+            sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 6;
         }
         pushingCount++;
     }

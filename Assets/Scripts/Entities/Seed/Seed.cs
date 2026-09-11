@@ -3,8 +3,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Seed : MonoBehaviour, IPointerEnterHandler,IPointerClickHandler, IPointerExitHandler
+public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
 {
+    [HideInInspector] public SeedData seedData;
     [Header("对应植物")]
     public GameObject plant;
     protected BasePlant plantConfig;
@@ -55,7 +56,13 @@ public class Seed : MonoBehaviour, IPointerEnterHandler,IPointerClickHandler, IP
     [SerializeField] protected GameObject description;
     public string titleText;
 
-    public BeforePlace currentPlantTip;
+    public BaseTip currentPlantTip;
+
+    private bool unlock = true;
+    public void UpdateLock(bool unlock)
+    {
+        this.unlock = unlock;
+    }
 
     protected virtual void OnEnable()
     {
@@ -75,7 +82,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler,IPointerClickHandler, IP
             return;
 
         // 植物不可点击的遮罩
-        disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown);
+        disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown || !unlock);
 
         if (PauseManager.Instance.isPause)
             return;
@@ -115,7 +122,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler,IPointerClickHandler, IP
             return;
         }
 
-        if (currentCooldown > 0 || SunManager.Instance.Sun < cost)
+        if (currentCooldown > 0 || SunManager.Instance.Sun < cost || !unlock)
         {
             AudioManager.Instance.sfxPool.PlaySFX("buzzer");
             return;
@@ -154,19 +161,17 @@ public class Seed : MonoBehaviour, IPointerEnterHandler,IPointerClickHandler, IP
                 return;
             }
 
-            if (!spawnedPlant.TryGetComponent<BeforePlace>(out var beforePlace))
+            if (!spawnedPlant.TryGetComponent<PlantTip>(out var plantTip))
             {
                 Debug.LogError($"生成的{spawnedPlant}缺少 BeforePlace 脚本！猪笔: {seedChooseName}");
                 GameEvents.OnReturnToPool(seedChooseName, spawnedPlant);
                 return;
             }
-            beforePlace.Initialized();
+            plantTip.InitializedConfig(this, originRank, cost);
+            plantTip.Initialized();
 
             isSelected = true;
-            beforePlace.seed = this;
-            beforePlace.cost = cost;
-            beforePlace.originRank = originRank;
-            currentPlantTip = beforePlace;
+            currentPlantTip = plantTip;
 
             AudioManager.Instance.sfxPool.PlaySFX("seedlift");
             isSpawning = true;

@@ -24,7 +24,7 @@ public class Blover : BasePlant
 
             if (zombie.flying)
             {
-                zombie.transform.DOMoveX(10, 1f).OnComplete(() => zombie.InstantDead());
+                zombie.transform.DOMoveX(LevelManager.Instance.levelConfig.gridConfig.Cols, 1f).OnComplete(() => zombie.InstantDead());
             }
 
             if (LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")
@@ -53,7 +53,7 @@ public class Blover : BasePlant
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

@@ -16,7 +16,7 @@ public class Cactus : PeaShooter
         CactusProjectile projectile = pea.GetComponentInChildren<CactusProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(row, gameObject, antiAir: antiAir);
+            projectile.InitializedProjectile(Row, gameObject, antiAir: antiAir);
             projectile.attackableCount = projectileAttackableCount;
         }
         // ≤•∑≈…˘“Ù

@@ -7,16 +7,18 @@ using UnityEngine;
 /// </summary>
 public static class Util
 {
-    public static float ON_LILYPAD_OFFSET = 0.05f;
-    public static float ON_POT_OFFSET = 0.15f;
+    public static float onLilyPadOffset = 0.05f;
+    public static float onPotOffset = 0.1f;
 
-    public static string PLANT_TAG = "Plant";
-    public static string ZOMBIE_TAG = "Zombie";
+    public static string plantTag = "Plant";
+    public static string zombieTag = "Zombie";
 
-    public static int PLANT_LAYER = 1 << LayerMask.NameToLayer("Plant");
-    public static int ZOMBIE_LAYER = 1 << LayerMask.NameToLayer("Zombie");
-    public static int GROUND_LAYER = 1 << LayerMask.NameToLayer("Ground");
-    public static int LADDER_LAYER = 1 << LayerMask.NameToLayer("Ladder");
+    public static int plantLayer = 1 << LayerMask.NameToLayer("Plant");
+    public static int zombieLayer = 1 << LayerMask.NameToLayer("Zombie");
+    public static int groundLayer = 1 << LayerMask.NameToLayer("Ground");
+    public static int ladderLayer = 1 << LayerMask.NameToLayer("Ladder");
+
+    public static int eachRowSortingOrder = 100;
 
     /// <summary>
     /// 通过 LayerMask 获取对应掩码
@@ -127,24 +129,24 @@ public static class Util
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant is LilyPad)
             {
-                targetPosition += new Vector3(0, ON_LILYPAD_OFFSET);
+                targetPosition += new Vector3(0, onLilyPadOffset);
             }
             else if (baseGroundPlant is Pot)
             {
-                targetPosition += new Vector3(0, ON_POT_OFFSET);
+                targetPosition += new Vector3(0, onPotOffset);
             }
 
             if (LevelManager.Instance.totalRow == 6)
                 targetPosition += new Vector3(0, 0.1f);
         }
 
-        GridManager.Instance.UpdateGridAfterPlace(basePlant, cellPosition, true);
+        GridManager.Instance.UpdateGridAfterPlacePlant(basePlant, cellPosition, true);
 
         LevelManager.Instance.selectedSeed = false;
 
         // 将当前信息赋给 cellPosition 脚本
         basePlant.cellPosition = cellPosition;
-        basePlant.row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+        basePlant.Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
         basePlant.UpdateSortingLayer();
 
         if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)

@@ -773,7 +773,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &3907766489370174621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1289,6 +1289,7 @@ GameObject:
   - component: {fileID: 7210876474437570126}
   - component: {fileID: 4460267834445132995}
   - component: {fileID: -1151775508270069835}
+  - component: {fileID: 4174466911800384661}
   m_Layer: 9
   m_Name: Melonpult
   m_TagString: Plant
@@ -1460,19 +1461,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99b62aa5c150ed14ebb8c55dab3baaf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: 7f0726cda6bcfd34fa92a253a1bcb749, type: 2}
   originSize: 0.81
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: -0.1, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  row: 0
+  characterConfig: {fileID: 11400000, guid: 7f0726cda6bcfd34fa92a253a1bcb749, type: 2}
+  spawnOffset: {x: 0, y: -0.1, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
@@ -1485,10 +1482,12 @@ MonoBehaviour:
   unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -1501,12 +1500,11 @@ MonoBehaviour:
   ironArmor: []
   seedData: {fileID: 11400000, guid: 194aaa111b3413640824d0f5d8febd71, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
-  currentState: 0
-  floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
-  plantType: 64
+  plantType: 32
   requirePlantType: 0
   movable: 0
+  watering: 0
   projectile:
   - {fileID: 4793755602486548564, guid: b1d910d6100fedb4988ad733b770302f, type: 3}
   - {fileID: 4793755602486548564, guid: f432e31cffb472046a98317fb1390d9a, type: 3}
@@ -1530,6 +1528,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
+--- !u!114 &4174466911800384661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6871744383976076211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewRadius: 5
 --- !u!1 &6947142032147533026
 GameObject:
   m_ObjectHideFlags: 0

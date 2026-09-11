@@ -327,7 +327,7 @@ public class MagnetShroom : BasePlant
 
     private Ladder[] FindClostestLadder()
     {
-        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, detectedRadius, Util.LADDER_LAYER);
+        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, detectedRadius, Util.ladderLayer);
         List<Ladder> detectedLadder = new();
         Ladder[] result = new Ladder[absortCount];
         int index = 0;

@@ -33,6 +33,15 @@ public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExit
         }
     }
 
+    private void OnEnable()
+    {
+        if (image != null && origin != null)
+            image.sprite = origin;
+
+        // 恢复位置（如果还在按下状态）
+        ResetPosition();
+    }
+
     private void OnDestroy()
     {
         // 清理动画

@@ -15,11 +15,11 @@ public class CashManager : MonoBehaviour
     }
 
     public int cash;
-    public int finalCash;
+    private int finalCash;
 
-    private readonly float baseSpeed = 100f;
+    private readonly float baseSpeed = 10f;
     private readonly float speedFactor = 10f;
-    private readonly float maxSpeed = 1000f;
+    private readonly float maxSpeed = 10000f;
 
     private float floatCash;
 

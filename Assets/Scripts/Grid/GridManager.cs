@@ -210,13 +210,15 @@ public class GridManager : MonoBehaviour
             return false;
 
         if (plantType.HasFlag(PlantType.Pot))
-            return !HasGroundPlant(position) && !HasMainPlant(position) && !HasTombstone(position) && CheckLegalGrid(position);
+            return !HasGroundPlant(position) && !HasMainPlant(position) && !HasTombstone(position)
+                   && CheckLegalGrid(position) && !HasConstruction(position);
 
         if (plantType.HasFlag(PlantType.Stackable))
         {
             return !ContainStackablePlant(plant.GetType(), position)
                 && !HasTombstone(position)
-                && (!HasOre(position) || HasGroundPlant(position));
+                && (!HasOre(position) || HasGroundPlant(position))
+                && !HasConstruction(position);
         }
 
         if (firstPlace)
@@ -225,10 +227,13 @@ public class GridManager : MonoBehaviour
             {
                 if (plant is CobCannon)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
-                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0))
+                        && !HasConstruction(position)
+                        && !HasConstruction(position + new Vector3Int(1, 0));
                 else
                 {
-                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position);
+                    return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
+                        && !HasConstruction(position);
                 }
             }
         }
@@ -237,15 +242,15 @@ public class GridManager : MonoBehaviour
             if (plant is CobCannon)
             {
                 Vector3Int frontPos = position + new Vector3Int(1, 0);
-                return !HasMainPlant(position) && !HasTombstone(position) && (!HasOre(position) || HasGroundPlant(position))
-                    && !HasMainPlant(frontPos) && !HasTombstone(frontPos) && (!HasOre(frontPos) || HasGroundPlant(frontPos));
+                return !HasMainPlant(position) && !HasTombstone(position) && (!HasOre(position) || HasGroundPlant(position)) && !HasConstruction(position)
+                    && !HasMainPlant(frontPos) && !HasTombstone(frontPos) && (!HasOre(frontPos) || HasGroundPlant(frontPos)) && !HasConstruction(position);
             }
         }
 
         if (plant.plantType.HasFlag(PlantType.Aquatic))
             return false;
         else
-            return !HasMainPlant(position) && !HasTombstone(position) && (!HasOre(position) || HasGroundPlant(position));
+            return !HasMainPlant(position) && !HasTombstone(position) && (!HasOre(position) || HasGroundPlant(position)) && !HasConstruction(position);
     }
 
     private bool IsPoolPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
@@ -806,6 +811,76 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
+    #region 建筑判定
+    public bool ConstructionPlaceable(BaseConstruction construction, Vector3Int position)
+    {
+        if (!CheckLegalGrid(position))
+            return false;
+
+        if (HasCrater(position))
+            return false;
+
+        if (HasIce(position))
+            return false;
+
+        if (HasCrate(position))
+            return false;
+
+        bool result = true;
+        MapCellType cellType = GetMapCellType(position);
+        switch (cellType)
+        {
+            case MapCellType.Ground:
+                result = result && IsGroundPlaceable(construction, position);
+                break;
+            case MapCellType.Pool:
+            case MapCellType.Roof:
+            default:
+                return false;
+        }
+        return result;
+    }
+
+
+    private bool IsGroundPlaceable(BaseConstruction construction, Vector3Int position)
+    {
+        return !HasMainPlant(position) && !HasTombstone(position) && !HasOre(position) && !HasGroundPlant(position) && !HasConstruction(position);
+    }
+
+    #endregion
+
+    #region 建筑
+    public bool HasConstruction(Vector3Int position)
+    {
+        var info = GetConstruction(position);
+        return info != null;
+    }
+
+    public BaseConstruction GetConstruction(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        return info.construction;
+    }
+
+    public void AddConstruction(BaseConstruction construction, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.construction = construction;
+    }
+
+    public void RemoveConstruction(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.construction = null;
+    }
+    #endregion
+
     #region 更新
     /// <summary>
     /// 更新种植后的网格，标记为 是否为移动植物
@@ -813,7 +888,7 @@ public class GridManager : MonoBehaviour
     /// <param name="plant"></param>
     /// <param name="position"></param>
     /// <param name="isMove"></param>
-    public void UpdateGridAfterPlace(BasePlant plant, Vector3Int position, bool isMove)
+    public void UpdateGridAfterPlacePlant(BasePlant plant, Vector3Int position, bool isMove)
     {
         if (plant.plantType.HasFlag(PlantType.BaseRequired))
         {
@@ -878,7 +953,7 @@ public class GridManager : MonoBehaviour
         plant.cellPosition = position;
     }
 
-    public void UpdateGridAfterRemove(BasePlant plant, Vector3Int position)
+    public void UpdateGridAfterRemovePlant(BasePlant plant, Vector3Int position)
     {
         if (plant.plantType.HasFlag(PlantType.BaseRequired))
         {
@@ -911,6 +986,16 @@ public class GridManager : MonoBehaviour
         {
             RemoveMainPlant(position);
         }
+    }
+
+    public void UpdateGridAfterPlaceConstruction(BaseConstruction construction, Vector3Int position)
+    {
+        AddConstruction(construction, position);
+    }
+
+    public void UpdateGridAfterRemoveConstruction(BaseConstruction construction, Vector3Int position)
+    {
+        RemoveConstruction(position);
     }
     #endregion
 }

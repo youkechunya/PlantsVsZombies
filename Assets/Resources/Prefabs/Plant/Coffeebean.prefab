@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 3589635919806133329}
   - component: {fileID: 7811464525535426005}
   - component: {fileID: -2499705603196298226}
+  - component: {fileID: 9025511566418258281}
   m_Layer: 0
   m_Name: Coffeebean
   m_TagString: Untagged
@@ -161,19 +162,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 950deb58f675cd7498732cf870925342, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: d8ea4927bece0b145a41ed913630c56e, type: 2}
   originSize: 0.5
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: 0.6, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  row: 0
+  characterConfig: {fileID: 11400000, guid: d8ea4927bece0b145a41ed913630c56e, type: 2}
+  spawnOffset: {x: 0, y: 0.6, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
@@ -186,10 +183,12 @@ MonoBehaviour:
   unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -202,12 +201,11 @@ MonoBehaviour:
   ironArmor: []
   seedData: {fileID: 11400000, guid: 19cef8d033f1b9040baf13313ce87b6e, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
-  currentState: 0
-  floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
-  plantType: 1024
+  plantType: 512
   requirePlantType: 0
   movable: 0
+  watering: 0
 --- !u!114 &859837375375832804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,6 +321,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
+--- !u!114 &9025511566418258281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1568865533485544850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewRadius: 5
 --- !u!1 &1945421370017770618
 GameObject:
   m_ObjectHideFlags: 0
@@ -698,7 +709,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &5064681680729806575
 GameObject:
   m_ObjectHideFlags: 0

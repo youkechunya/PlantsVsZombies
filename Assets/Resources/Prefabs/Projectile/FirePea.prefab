@@ -109,15 +109,15 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 0
-  radiance: 0
+  turnSpeed: 360
 --- !u!1 &2435041479206047973
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,6 +213,7 @@ GameObject:
   - component: {fileID: 1265485419874126228}
   - component: {fileID: 2129179968332320244}
   - component: {fileID: 1856175276200420841}
+  - component: {fileID: 5461976914918772588}
   m_Layer: 12
   m_Name: FirePea
   m_TagString: Untagged
@@ -300,6 +301,18 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.1
+--- !u!210 &5461976914918772588
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3472207003960239339}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &5116778992958178465
 GameObject:
   m_ObjectHideFlags: 0

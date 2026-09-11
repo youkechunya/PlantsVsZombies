@@ -660,7 +660,7 @@ public class ZombieSpawner : MonoBehaviour
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
-        zombie.row = spawnRow;
+        zombie.Row = spawnRow;
         zombie.UpdateSortingLayer();
         float speedModifierPercent = speedModifier + (LevelConfig.zombieSpeedMagnification - 1);
         zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
@@ -683,7 +683,7 @@ public class ZombieSpawner : MonoBehaviour
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
-        zombie.row = spawnRow;
+        zombie.Row = spawnRow;
         zombie.UpdateSortingLayer();
         Vector3 spawnPosition = new(position.x, yStart - spawnRow * LevelManager.Instance.rowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;

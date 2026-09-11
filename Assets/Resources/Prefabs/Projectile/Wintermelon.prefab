@@ -124,7 +124,6 @@ MonoBehaviour:
   explosionRange: 0.75
   explosionDamage: 0
   attenuation: 1
-  coldBuff: {fileID: 11400000, guid: b8ff7fa705157a54296048a64909450e, type: 2}
 --- !u!1 &4793755602486548564
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,6 +135,7 @@ GameObject:
   - component: {fileID: 5491740616866154259}
   - component: {fileID: 7938772310538692531}
   - component: {fileID: 1924249124191887096}
+  - component: {fileID: 5332035701669366713}
   m_Layer: 12
   m_Name: Wintermelon
   m_TagString: Untagged
@@ -222,6 +222,18 @@ CircleCollider2D:
   m_Offset: {x: 0.010084152, y: 0.2438106}
   serializedVersion: 2
   m_Radius: 0.2469492
+--- !u!210 &5332035701669366713
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4793755602486548564}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &6980275495566682447
 GameObject:
   m_ObjectHideFlags: 0

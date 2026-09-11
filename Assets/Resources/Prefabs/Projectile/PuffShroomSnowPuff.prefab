@@ -4995,6 +4995,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3769472567734415403}
   - component: {fileID: 4705104321037291610}
+  - component: {fileID: 8031215105583685415}
   m_Layer: 12
   m_Name: PuffShroomSnowPuff
   m_TagString: Untagged
@@ -5047,6 +5048,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!210 &8031215105583685415
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3930298345931453090}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &5497398331730279917
 GameObject:
   m_ObjectHideFlags: 0
@@ -5170,4 +5183,3 @@ MonoBehaviour:
   unchangeable: 1
   turnSpeed: 360
   canFrozen: 0
-  coldBuff: {fileID: 11400000, guid: b8ff7fa705157a54296048a64909450e, type: 2}

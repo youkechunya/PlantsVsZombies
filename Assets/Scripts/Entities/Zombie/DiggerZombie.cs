@@ -96,7 +96,7 @@ public class DiggerZombie : BaseZombie
                 zombieConfig.WaitingStart = false;
                 zombieConfig.OriginRank = veterancySystem.Rank;
                 zombieConfig.spawner = spawner;
-                zombieConfig.row = row;
+                zombieConfig.Row = Row;
                 zombie.transform.position = spawnPoint;
                 if (rotate)
                     zombie.transform.rotation = Quaternion.Euler(0, 180, 0);

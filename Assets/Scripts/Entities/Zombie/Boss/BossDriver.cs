@@ -72,7 +72,7 @@ public class BossDriver : BaseZombie
         currentTime = Random.Range(minActionDuration, maxActionDuration);
         currentActionIndex = 0;
         stage = 1;
-        row = -1;
+        Row = -1;
         controllable = false;
     }
 
@@ -367,14 +367,14 @@ public class BossDriver : BaseZombie
             return;
         if (!attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
             return;
-        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
+        veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
         if (!attacker.TryGetComponent<BasePlant>(out var plant))
             return;
         if (plant.baseGroundPlant == null)
             return;
         if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
         {
-            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
+            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 2f);
             return;
         }
     }

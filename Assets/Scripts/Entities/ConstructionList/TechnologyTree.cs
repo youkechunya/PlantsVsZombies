@@ -6,26 +6,37 @@ using UnityEngine.UI;
 public class TechnologyTree : MonoBehaviour
 {
     private readonly Dictionary<TechnologyType, int> technologyDict = new();
+    /// <summary>
+    /// 该科技持有数量
+    /// </summary>
+    private readonly Dictionary<TechnologyType, int> technologyCount = new();
 
+    /// <summary>
+    /// 该科技是否解锁
+    /// </summary>
     private readonly Dictionary<TechnologyType, bool> unlockTechnology = new();
 
-    private List<GameObject> constructionList = new();
+    private readonly List<GameObject> constructionList = new();
     private List<TechnologyConfig> technologyConfigs = new();
-
-    private List<TechnologyType> existTechnology = new();
 
     [SerializeField] private BuildingManager buildingManager;
     [SerializeField] private TrainingManager traingManager;
 
     [SerializeField] private GameObject icon;
 
+    private List<Seed> seeds = new();
+
+    private bool lowPower;
+
     public void Initialized(LineupTechnologyList technologyList)
     {
+        // 获取所有建筑科技
         technologyConfigs = technologyList.construction;
         technologyConfigs = SortTechnologies(technologyConfigs);
         for (int i = 0; i < technologyConfigs.Count; i++)
         {
             technologyDict.Add(technologyConfigs[i].technologyType, i);
+            technologyCount.Add(technologyConfigs[i].technologyType, 0);
             bool unlock = technologyConfigs[i].requiredTechnology.Count == 0;
             unlockTechnology.Add(technologyConfigs[i].technologyType, unlock);
             GameObject icon = Instantiate(this.icon, buildingManager.transform);
@@ -35,31 +46,60 @@ public class TechnologyTree : MonoBehaviour
             technology.cost = technologyConfigs[i].cost;
             technology.prefab = technologyConfigs[i].prefab;
             technology.technologyManager = buildingManager;
-            this.constructionList.Add(icon);
+            technology.technologyType = technologyConfigs[i].technologyType;
+            constructionList.Add(icon);
             buildingManager.AddConstructionToList(technology);
             icon.SetActive(unlock);
         }
     }
 
-    public void UpdateTechnology(TechnologyType technology)
+    public void InitializedSeedList(List<Seed> seeds)
     {
-        if (existTechnology.Contains(technology))
-            return;
+        this.seeds = seeds;
+        foreach(var seed in seeds)
+        {
+            if (seed.seedData.requiredTechnology == null || seed.seedData.requiredTechnology.Count == 0)
+                seed.UpdateLock(true);
+            else
+                seed.UpdateLock(false);
+        }
+    }
 
-        existTechnology.Add(technology);
+    public void UpdateTechnology()
+    {
         foreach (var config in technologyConfigs)
         {
             bool existAllRequire = true;
             foreach (var require in config.requiredTechnology)
             {
-                if (!existTechnology.Contains(require))
+                if (technologyCount[require] == 0 || !unlockTechnology[require])
                 {
                     existAllRequire = false;
                     break;
                 }
             }
             if (existAllRequire)
-                AddTechnology(config.technologyType);
+                ShowTechnology(config.technologyType);
+            else
+                HideTechnology(config.technologyType);
+        }
+        foreach (var config in seeds)
+        {
+            bool existAllRequire = true;
+            if (config.seedData.requiredTechnology == null)
+                return;
+            foreach (var require in config.seedData.requiredTechnology)
+            {
+                if (technologyCount[require] <= 0 || !unlockTechnology[require])
+                {
+                    existAllRequire = false;
+                    break;
+                }
+            }
+            if (existAllRequire)
+                config.UpdateLock(true);
+            else
+                config.UpdateLock(false);
         }
     }
 
@@ -67,7 +107,7 @@ public class TechnologyTree : MonoBehaviour
     /// 获取科技
     /// </summary>
     /// <param name="technology"></param>
-    public void AddTechnology(TechnologyType technology)
+    public void ShowTechnology(TechnologyType technology)
     {
         unlockTechnology[technology] = true;
         constructionList[technologyDict[technology]].SetActive(true);
@@ -77,10 +117,52 @@ public class TechnologyTree : MonoBehaviour
     /// 损失科技
     /// </summary>
     /// <param name="technology"></param>
-    public void RemoveTechnology(TechnologyType technology)
+    public void HideTechnology(TechnologyType technology)
     {
         unlockTechnology[technology] = false;
         constructionList[technologyDict[technology]].SetActive(false);
+
+        if (buildingManager == null)
+            return;
+        if (buildingManager.currentBuilding == null)
+            return;
+        if(buildingManager.currentBuilding.technologyType == technology)
+        {
+            buildingManager.OnCancel();
+        }
+    }
+
+    public void AddTechnology(TechnologyType technology)
+    {
+        // 如果是雷达且当前数量为 0 ，获取雷达效果
+        if (technology == TechnologyType.Radar && (!technologyCount.TryGetValue(technology, out int count) || count == 0))
+        {
+            GetRadar();
+        }
+
+        if (!technologyCount.ContainsKey(technology))
+            technologyCount[technology] = 0;
+
+        technologyCount[technology]++;
+        UpdateTechnology();
+    }
+
+    public void RemoveTechnology(TechnologyType technology)
+    {
+        if (!technologyCount.TryGetValue(technology, out int count))
+            return;
+
+        if (count <= 0)
+            return;
+
+        // 如果是雷达且移除后数量变为 0 ，失去雷达效果
+        if (technology == TechnologyType.Radar && count - 1 == 0)
+        {
+            LostRadar();
+        }
+
+        technologyCount[technology] = count - 1;
+        UpdateTechnology();
     }
 
     /// <summary>
@@ -126,5 +208,45 @@ public class TechnologyTree : MonoBehaviour
         }
 
         return result;
+    }
+
+    public void GetRadar()
+    {
+        PowerManager.Instance.UpdateRadarExist(true);
+    }
+
+    public void LostRadar()
+    {
+        PowerManager.Instance.UpdateRadarExist(false);
+    }
+
+    public void LowPower()
+    {
+        if (lowPower)
+            return;
+        lowPower = true;
+        foreach(var tech in technologyConfigs)
+        {
+            if (tech.needPower)
+            {
+                unlockTechnology[tech.technologyType] = false;
+            }
+        }
+        UpdateTechnology();
+    }
+
+    public void Power()
+    {
+        if (!lowPower)
+            return;
+        lowPower = false;
+        foreach (var tech in technologyConfigs)
+        {
+            if (tech.needPower && technologyCount[tech.technologyType] > 0)
+            {
+                unlockTechnology[tech.technologyType] = true;
+            }
+        }
+        UpdateTechnology();
     }
 }

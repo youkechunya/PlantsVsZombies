@@ -123,8 +123,6 @@ MonoBehaviour:
   unchangeable: 1
   turnSpeed: 360
   canFrozen: 1
-  coldBuff: {fileID: 11400000, guid: b8ff7fa705157a54296048a64909450e, type: 2}
-  frozenBuff: {fileID: 11400000, guid: 07ee60c52a630634d9800bd0087e9de1, type: 2}
 --- !u!1 &5564292608912392032
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,6 +133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8055049640258327461}
   - component: {fileID: 7547659730386892801}
+  - component: {fileID: -5024005864656169641}
   m_Layer: 12
   m_Name: Icicle
   m_TagString: Untagged
@@ -187,6 +186,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!210 &-5024005864656169641
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5564292608912392032}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &8750846744515963396
 GameObject:
   m_ObjectHideFlags: 0

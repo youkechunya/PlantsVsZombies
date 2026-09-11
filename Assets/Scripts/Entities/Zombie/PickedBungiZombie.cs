@@ -51,7 +51,7 @@ public class PickedBungiZombie : BaseZombie
         {
             int randomX = Random.Range(0, plants.Count);
             cellPosition = plants[randomX];
-            row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+            Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
         }
         else
         {
@@ -62,7 +62,7 @@ public class PickedBungiZombie : BaseZombie
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
-            float y = Util.CalculateRoofYOffset(moveToPosition.x, row - 1, roofExtraOffset);
+            float y = Util.CalculateRoofYOffset(moveToPosition.x, Row - 1, roofExtraOffset);
             moveToPosition.y = y;
         }
         Vector3 targetPosition = moveToPosition + new Vector3(0, 9);

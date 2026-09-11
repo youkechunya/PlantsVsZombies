@@ -24,7 +24,7 @@ public class Stinky : BaseCharacter
     private readonly float miningInterval = 3f;
     private float miningCooldown;
     private readonly int maxOreCapacity = 5;
-    private readonly float returnXPosition = -3.6f;
+    [SerializeField] private float returnXPosition = -3.6f;
     private readonly float waitTimeAtBase = 1.5f;
     private float waitingTimer;
 
@@ -41,13 +41,21 @@ public class Stinky : BaseCharacter
     private int cols;
 
     // 动画哈希
-    private static readonly int MovingHash = Animator.StringToHash("Moving");
-    private static readonly int MiningHash = Animator.StringToHash("Mining");
-    private static readonly int TurningHash = Animator.StringToHash("Turning");
+    private readonly int MovingHash = Animator.StringToHash("Moving");
+    private readonly int MiningHash = Animator.StringToHash("Mining");
+    private readonly int TurningHash = Animator.StringToHash("Turning");
 
     [SerializeField] private Ore currentOre;
 
     [SerializeField] private StinkyState state;
+
+    public void OuterInitialized(int row,Vector3 position)
+    {
+        Row = row;
+        transform.position = position;
+        returnXPosition = position.x;
+        UpdateSortingLayer();
+    }
 
     protected override void Initialized()
     {
@@ -207,7 +215,11 @@ public class Stinky : BaseCharacter
 
     private void UpdateReturning()
     {
-        if (direction != Direction.Left)
+        // 判断基地在左边还是右边
+        bool baseIsLeft = returnXPosition < transform.position.x;
+
+        // 如果方向不对，先转向
+        if ((baseIsLeft && direction != Direction.Left) || (!baseIsLeft && direction != Direction.Right))
         {
             turning = true;
             moving = false;
@@ -215,8 +227,11 @@ public class Stinky : BaseCharacter
             return;
         }
 
-        if (transform.position.x <= returnXPosition)
+        // 检查是否到达基地（误差范围 0.1）
+        float distanceToBase = Mathf.Abs(transform.position.x - returnXPosition);
+        if (distanceToBase <= 0.1f)
         {
+            // 到达基地，停止移动
             moving = false;
             UpdateAnimator();
 
@@ -226,6 +241,7 @@ public class Stinky : BaseCharacter
                 return;
             }
 
+            // 结算矿石
             int oreValue = CalculateOreValue();
             CashManager.Instance.AddCash(oreValue);
             oreList.Clear();
@@ -235,8 +251,10 @@ public class Stinky : BaseCharacter
             return;
         }
 
+        // 向基地移动
         moving = true;
         mining = false;
+
         UpdateAnimator();
     }
 
@@ -284,18 +302,28 @@ public class Stinky : BaseCharacter
 
     private Ore DetectedOre()
     {
+        Ore nearestOre = null;
+        float nearestDistance = float.MaxValue;
+
         for (int i = 0; i < cols; i++)
         {
-            Vector3Int position = new(i, LevelManager.Instance.totalRow - row - 1);
+            Vector3Int position = new(i, LevelManager.Instance.totalRow - Row - 1);
             Ore ore = GridManager.Instance.GetOre(position);
             if (ore != null && ore.gameObject.activeInHierarchy)
-                return ore;
+            {
+                float distance = Vector3.Distance(transform.position, ore.transform.position);
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearestOre = ore;
+                }
+            }
         }
-        return null;
+        return nearestOre;
     }
 
     public override void UpdateSortingLayer()
     {
-        sortingGroup.sortingOrder = row * eachRowSortingOrder + 4;
+        sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 4;
     }
 }

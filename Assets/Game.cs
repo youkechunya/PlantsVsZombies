@@ -192,7 +192,7 @@ public partial class @Game: IInputActionCollection2, IDisposable
             ]
         },
         {
-            ""name"": ""Seed"",
+            ""name"": ""PlaceableObj"",
             ""id"": ""d2d7f57f-dadb-4f22-8df9-0807edd41988"",
             ""actions"": [
                 {
@@ -396,10 +396,10 @@ public partial class @Game: IInputActionCollection2, IDisposable
         m_GamePlay_GameCanvas = m_GamePlay.FindAction("GameCanvas", throwIfNotFound: true);
         m_GamePlay_ShowHealthBar = m_GamePlay.FindAction("ShowHealthBar", throwIfNotFound: true);
         m_GamePlay_CameraSpeedUp = m_GamePlay.FindAction("CameraSpeedUp", throwIfNotFound: true);
-        // Seed
-        m_Seed = asset.FindActionMap("Seed", throwIfNotFound: true);
-        m_Seed_Place = m_Seed.FindAction("Place", throwIfNotFound: true);
-        m_Seed_Cancel = m_Seed.FindAction("Cancel", throwIfNotFound: true);
+        // PlaceableObj
+        m_PlaceableObj = asset.FindActionMap("PlaceableObj", throwIfNotFound: true);
+        m_PlaceableObj_Place = m_PlaceableObj.FindAction("Place", throwIfNotFound: true);
+        m_PlaceableObj_Cancel = m_PlaceableObj.FindAction("Cancel", throwIfNotFound: true);
         // Shovel
         m_Shovel = asset.FindActionMap("Shovel", throwIfNotFound: true);
         m_Shovel_Remove = m_Shovel.FindAction("Remove", throwIfNotFound: true);
@@ -572,26 +572,26 @@ public partial class @Game: IInputActionCollection2, IDisposable
     }
     public GamePlayActions @GamePlay => new GamePlayActions(this);
 
-    // Seed
-    private readonly InputActionMap m_Seed;
-    private List<ISeedActions> m_SeedActionsCallbackInterfaces = new List<ISeedActions>();
-    private readonly InputAction m_Seed_Place;
-    private readonly InputAction m_Seed_Cancel;
-    public struct SeedActions
+    // PlaceableObj
+    private readonly InputActionMap m_PlaceableObj;
+    private List<IPlaceableObjActions> m_PlaceableObjActionsCallbackInterfaces = new List<IPlaceableObjActions>();
+    private readonly InputAction m_PlaceableObj_Place;
+    private readonly InputAction m_PlaceableObj_Cancel;
+    public struct PlaceableObjActions
     {
         private @Game m_Wrapper;
-        public SeedActions(@Game wrapper) { m_Wrapper = wrapper; }
-        public InputAction @Place => m_Wrapper.m_Seed_Place;
-        public InputAction @Cancel => m_Wrapper.m_Seed_Cancel;
-        public InputActionMap Get() { return m_Wrapper.m_Seed; }
+        public PlaceableObjActions(@Game wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Place => m_Wrapper.m_PlaceableObj_Place;
+        public InputAction @Cancel => m_Wrapper.m_PlaceableObj_Cancel;
+        public InputActionMap Get() { return m_Wrapper.m_PlaceableObj; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
         public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(SeedActions set) { return set.Get(); }
-        public void AddCallbacks(ISeedActions instance)
+        public static implicit operator InputActionMap(PlaceableObjActions set) { return set.Get(); }
+        public void AddCallbacks(IPlaceableObjActions instance)
         {
-            if (instance == null || m_Wrapper.m_SeedActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_SeedActionsCallbackInterfaces.Add(instance);
+            if (instance == null || m_Wrapper.m_PlaceableObjActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_PlaceableObjActionsCallbackInterfaces.Add(instance);
             @Place.started += instance.OnPlace;
             @Place.performed += instance.OnPlace;
             @Place.canceled += instance.OnPlace;
@@ -600,7 +600,7 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @Cancel.canceled += instance.OnCancel;
         }
 
-        private void UnregisterCallbacks(ISeedActions instance)
+        private void UnregisterCallbacks(IPlaceableObjActions instance)
         {
             @Place.started -= instance.OnPlace;
             @Place.performed -= instance.OnPlace;
@@ -610,21 +610,21 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @Cancel.canceled -= instance.OnCancel;
         }
 
-        public void RemoveCallbacks(ISeedActions instance)
+        public void RemoveCallbacks(IPlaceableObjActions instance)
         {
-            if (m_Wrapper.m_SeedActionsCallbackInterfaces.Remove(instance))
+            if (m_Wrapper.m_PlaceableObjActionsCallbackInterfaces.Remove(instance))
                 UnregisterCallbacks(instance);
         }
 
-        public void SetCallbacks(ISeedActions instance)
+        public void SetCallbacks(IPlaceableObjActions instance)
         {
-            foreach (var item in m_Wrapper.m_SeedActionsCallbackInterfaces)
+            foreach (var item in m_Wrapper.m_PlaceableObjActionsCallbackInterfaces)
                 UnregisterCallbacks(item);
-            m_Wrapper.m_SeedActionsCallbackInterfaces.Clear();
+            m_Wrapper.m_PlaceableObjActionsCallbackInterfaces.Clear();
             AddCallbacks(instance);
         }
     }
-    public SeedActions @Seed => new SeedActions(this);
+    public PlaceableObjActions @PlaceableObj => new PlaceableObjActions(this);
 
     // Shovel
     private readonly InputActionMap m_Shovel;
@@ -798,7 +798,7 @@ public partial class @Game: IInputActionCollection2, IDisposable
         void OnShowHealthBar(InputAction.CallbackContext context);
         void OnCameraSpeedUp(InputAction.CallbackContext context);
     }
-    public interface ISeedActions
+    public interface IPlaceableObjActions
     {
         void OnPlace(InputAction.CallbackContext context);
         void OnCancel(InputAction.CallbackContext context);

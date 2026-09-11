@@ -10,7 +10,7 @@ public class CherryBomb : CharredPlant
 
     protected override void Boom()
     {
-        effectRows = new System.Collections.Generic.HashSet<int> { row - 1, row, row + 1, };
+        effectRows = new System.Collections.Generic.HashSet<int> { Row - 1, Row, Row + 1, };
         if (Elite)
         {
             float random = Random.Range(0.0f, 100.0f);

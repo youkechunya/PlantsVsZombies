@@ -50,12 +50,12 @@ public class Squash : BasePlant
         if (character.flying)
             return;
 
-        if (character.row == -1)
+        if (character.Row == -1)
         {
             Jump(hit);
         }
 
-        if (row != character.row)
+        if (Row != character.Row)
             return;
 
         Jump(hit);
@@ -104,19 +104,19 @@ public class Squash : BasePlant
     public void Attack()
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, 0.3f, enemyLayer);
-        List<BaseCharacter> hitCharacter = new();
-        foreach(var hit in hits)
+        List<DamageableObject> hitObjects = new();
+        foreach (var hit in hits)
         {
-            var character = hit.GetComponent<BaseCharacter>();
-            if (character.row == row)
-                hitCharacter.Add(character);
+            if (hit.TryGetComponent<DamageableObject>(out var damageableObject))
+                if (damageableObject.Row == Row)
+                    hitObjects.Add(damageableObject);
         }
-        foreach(var character  in hitCharacter)
+        foreach (var hitObject in hitObjects)
         {
-            if (character.Health < 1800)
+            if (hitObject is BaseCharacter character && character.Health <= 1800)
                 character.InstantDead();
             else
-                character.TakeDamage(gameObject, 1800, transform.position, DamageType.Physics);
+                hitObject.TakeDamage(gameObject, 1800, transform.position, DamageType.Physics);
         }
     }
 
@@ -132,7 +132,7 @@ public class Squash : BasePlant
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         if (baseGroundPlant != null)

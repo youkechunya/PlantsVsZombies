@@ -55,9 +55,9 @@ public class Pumpkin : WallNut
 
     public override void UpdateSortingLayer()
     {
-        transform.GetChild(0).GetComponent<SpriteRenderer>().sortingOrder = row * eachRowSortingOrder + 3;
-        transform.GetChild(1).GetComponent<SpriteRenderer>().sortingOrder = row * eachRowSortingOrder + 1;
-        transform.GetChild(2).GetComponent<SpriteRenderer>().sortingOrder = row * eachRowSortingOrder + 9;
+        transform.GetChild(0).GetComponent<SpriteRenderer>().sortingOrder = Row * Util.eachRowSortingOrder + 3;
+        transform.GetChild(1).GetComponent<SpriteRenderer>().sortingOrder = Row * Util.eachRowSortingOrder + 1;
+        transform.GetChild(2).GetComponent<SpriteRenderer>().sortingOrder = Row * Util.eachRowSortingOrder + 9;
     }
 
     protected override void DeadEvent(GameObject attacker)
@@ -65,7 +65,7 @@ public class Pumpkin : WallNut
         if (protectedPlant != null)
             protectedPlant.Health = (int)protectedPlant.maxHealth.GetValue();
         base.DeadEvent(attacker);
-        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

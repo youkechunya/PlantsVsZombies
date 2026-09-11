@@ -8,22 +8,22 @@ public class Jalapeno : CharredPlant
     protected override void Boom()
     {
         readyExplosion = true;
-        ZombieSpawner.Instance.RemoveIce(row);
+        ZombieSpawner.Instance.RemoveIce(Row);
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         Vector3 explosionPosition = transform.position + new Vector3(-10, 0, 0);
-        explosionPosition.y = 1.66f - row * LevelManager.Instance.rowOffset;
+        explosionPosition.y = 1.66f - Row * LevelManager.Instance.rowOffset;
         for (int i = 0; i < 23; i++)
         {
             if (Elite)
             {
-                SummonBoom(explosionPosition, row, explodeRange);
-                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), row - 1, explodeRange);
-                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), row + 1, explodeRange);
+                SummonBoom(explosionPosition, Row, explodeRange);
+                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), Row - 1, explodeRange);
+                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), Row + 1, explodeRange);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
             else
             {
-                SummonBoom(explosionPosition, row, explodeRange);
+                SummonBoom(explosionPosition, Row, explodeRange);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
         }
@@ -38,12 +38,12 @@ public class Jalapeno : CharredPlant
         }
         for (int i = 0; i < LevelManager.Instance.levelConfig.gridConfig.Cols; i++)
         {
-            GridManager.Instance.RemoveIce(new Vector3Int(i, LevelManager.Instance.totalRow - row - 1));
+            GridManager.Instance.RemoveIce(new Vector3Int(i, LevelManager.Instance.totalRow - Row - 1));
         }
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
-        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

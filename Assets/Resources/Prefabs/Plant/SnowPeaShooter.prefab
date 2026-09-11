@@ -207,7 +207,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &279730336838127834
 GameObject:
   m_ObjectHideFlags: 0
@@ -1510,6 +1510,7 @@ GameObject:
   - component: {fileID: 3333128487725643882}
   - component: {fileID: 4722684224886032785}
   - component: {fileID: 8548921703620130462}
+  - component: {fileID: -7639357148649968249}
   m_Layer: 9
   m_Name: SnowPeaShooter
   m_TagString: Plant
@@ -1557,19 +1558,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa1cb87f282c754db02eedface0f7f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: 4a1b4ef35aa93ac4f88ce71cefdbf586, type: 2}
   originSize: 0.64
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: 0.175, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  row: 0
+  characterConfig: {fileID: 11400000, guid: 4a1b4ef35aa93ac4f88ce71cefdbf586, type: 2}
+  spawnOffset: {x: 0, y: 0.175, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
@@ -1582,10 +1579,12 @@ MonoBehaviour:
   unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -1598,12 +1597,11 @@ MonoBehaviour:
   ironArmor: []
   seedData: {fileID: 11400000, guid: b94ae879820883e46b3794c1a222110c, type: 2}
   cellPosition: {x: 999, y: 999, z: 0}
-  currentState: 0
-  floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   requirePlantType: 0
   movable: 0
+  watering: 0
   projectile:
   - {fileID: 8298989358322131962, guid: 4d88b44907ff15049ad902a9e19d4de0, type: 3}
   - {fileID: 5564292608912392032, guid: b1a65101bbfcccf43b8bbb29159c23dc, type: 3}
@@ -1754,6 +1752,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
+--- !u!114 &-7639357148649968249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6466387249146197879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewRadius: 5
 --- !u!1 &6677128138954861620
 GameObject:
   m_ObjectHideFlags: 0

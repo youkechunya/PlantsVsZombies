@@ -195,16 +195,14 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 0
-  radiance: 0
-  track: 0
   turnSpeed: 360
 --- !u!1 &6421076655213661521
 GameObject:
@@ -217,6 +215,7 @@ GameObject:
   - component: {fileID: 9089896465981036115}
   - component: {fileID: -5697579823750871812}
   - component: {fileID: 4086061372989592200}
+  - component: {fileID: -690203667115013043}
   m_Layer: 12
   m_Name: Pea
   m_TagString: Untagged
@@ -303,3 +302,15 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.1
+--- !u!210 &-690203667115013043
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6421076655213661521}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

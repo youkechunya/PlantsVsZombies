@@ -42,7 +42,7 @@ public class GlobalManager : MonoBehaviour
     /// <summary>
     /// 存储当前选中的关卡数据
     /// </summary>
-    public LevelConfig currentLevel;
+    public LevelPackage currentLevelPackage;
 
     [SerializeField] private bool inTheGame;
     /// <summary>
@@ -86,6 +86,8 @@ public class GlobalManager : MonoBehaviour
     public UIManager uiManager;
 
     [SerializeField] private List<BuffData> buffList;
+
+    public FactionConfig defaultPlant;
 
     private void Update()
     {

@@ -99,7 +99,7 @@ public class Chomper : BasePlant
         {
             if (!hit.TryGetComponent<BaseCharacter>(out var character))
                 continue;
-            if (character.row != row)
+            if (character.Row != Row)
                 continue;
 
             float distance = hit.transform.position.x - transform.position.x;
@@ -140,7 +140,7 @@ public class Chomper : BasePlant
                     eatingRemain = 1f;
             }
             chomping = true;
-            swallowGetExp = target.unitValue * target.GetComponent<VeterancySystem>().Rank;
+            swallowGetExp = target.cost * target.GetComponent<VeterancySystem>().Rank;
             target.InstantDead();
             animator.SetBool("Chomping", true);
             animator.SetBool("Swallow", false);

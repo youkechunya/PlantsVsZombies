@@ -136,6 +136,9 @@ public class LevelConfig : ScriptableObject
     public Vector2Int fogXRange;
     public Vector2Int fogYRange;
 
+    [Header("排山倒海模式")]
+    public bool enableColumnLikeYouSeeEm = false;
+
     [Header("增援植物【(0，0)为左下第一格】")]
     public List<ReforcementPlants> reinforcementPlants;
 
@@ -150,4 +153,7 @@ public class LevelConfig : ScriptableObject
 
     [Header("矿石分布")]
     public List<OriginOre> originOres;
+
+    [Header("初始资金")]
+    public int originCash;
 }

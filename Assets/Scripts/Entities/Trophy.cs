@@ -39,7 +39,6 @@ public class Trophy : MonoBehaviour
         white.transform.DOScale(new Vector3(50, 50, 50), 4f);
         yield return new WaitForSeconds(3);
         OnLevelCompletedEvent?.Invoke();
-        CameraEvents.OnResetCameraPosition?.Invoke();
         GameEvents.OnReturnToMenu?.Invoke();
     }
 }

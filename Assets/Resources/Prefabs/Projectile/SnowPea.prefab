@@ -5110,7 +5110,6 @@ MonoBehaviour:
   unchangeable: 0
   turnSpeed: 360
   canFrozen: 0
-  coldBuff: {fileID: 11400000, guid: b8ff7fa705157a54296048a64909450e, type: 2}
 --- !u!1 &8298989358322131962
 GameObject:
   m_ObjectHideFlags: 0
@@ -5122,6 +5121,7 @@ GameObject:
   - component: {fileID: 3692052903585757178}
   - component: {fileID: 9197464331446836641}
   - component: {fileID: 6815812718938397516}
+  - component: {fileID: 1986522086752850587}
   m_Layer: 12
   m_Name: SnowPea
   m_TagString: Untagged
@@ -5209,3 +5209,15 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.1
+--- !u!210 &1986522086752850587
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8298989358322131962}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

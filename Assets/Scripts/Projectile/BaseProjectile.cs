@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class BaseProjectile : MonoBehaviour, IReturnable
 {
@@ -214,7 +215,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// </summary>
     protected virtual GroundRow CheckGroundBeHitInRange()
     {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, Util.GROUND_LAYER);
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, Util.groundLayer);
 
         foreach (Collider2D collider in colliders)
         {
@@ -307,7 +308,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (throwTargetObj != null && beHitObject != throwTargetObj)
             return;
 
-        if (beHitObject.row == row || row == -1 || beHitObject.row == -1)
+        if (beHitObject.Row == row || row == -1 || beHitObject.Row == -1)
         {
             HitEvent(beHitObject);
         }
@@ -482,6 +483,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                 rb.velocity = moveSpeed * transform.parent.right;
             }
         }
+        GetComponentInParent<SortingGroup>().sortingOrder = Row * Util.eachRowSortingOrder + 4;
         initialized = true;
     }
 

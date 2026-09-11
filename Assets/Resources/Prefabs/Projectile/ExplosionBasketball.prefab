@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8445801738743365182}
   - component: {fileID: 7425211011010460411}
   - component: {fileID: 3200710630651896737}
+  - component: {fileID: -5269000100448991532}
   m_Layer: 12
   m_Name: ExplosionBasketball
   m_TagString: Untagged
@@ -97,6 +98,18 @@ CircleCollider2D:
   m_Offset: {x: 0.0038399696, y: 0.1343872}
   serializedVersion: 2
   m_Radius: 0.12883586
+--- !u!210 &-5269000100448991532
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021933509459806665}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &4327223761115024528
 GameObject:
   m_ObjectHideFlags: 0
@@ -290,15 +303,15 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 0
-  radiance: 0
+  turnSpeed: 360
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 8300000, guid: 0d9e7dc09b0c6654fa18c86e4a25da33, type: 3}
   explosionRange: 0.75

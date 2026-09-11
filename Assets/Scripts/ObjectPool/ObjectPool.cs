@@ -147,6 +147,9 @@ public class ObjectPool : MonoBehaviour
 
         string[] paths = new string[]
         {
+            $"Prefabs/ConstructionTip/{normalizedKey}",
+            $"Prefabs/Construction/{normalizedKey}",
+            $"Prefabs/Unit/{normalizedKey}",
             $"Prefabs/PlantTip/{normalizedKey}",
             $"Prefabs/Plant/{normalizedKey}",
             $"Prefabs/Zombie/{normalizedKey}",

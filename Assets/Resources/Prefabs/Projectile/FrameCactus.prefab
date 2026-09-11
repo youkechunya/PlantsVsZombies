@@ -111,16 +111,14 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 0
-  radiance: 0
-  track: 0
   turnSpeed: 360
 --- !u!1 &1438072483706209659
 GameObject:
@@ -133,6 +131,7 @@ GameObject:
   - component: {fileID: 8676027211269419917}
   - component: {fileID: 5684348767777530092}
   - component: {fileID: 1832263810604536001}
+  - component: {fileID: 1223192082087993691}
   m_Layer: 12
   m_Name: FrameCactus
   m_TagString: Untagged
@@ -219,6 +218,18 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.1
+--- !u!210 &1223192082087993691
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1438072483706209659}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &6241368364211621328
 GameObject:
   m_ObjectHideFlags: 0

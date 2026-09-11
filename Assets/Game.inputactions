@@ -170,7 +170,7 @@
             ]
         },
         {
-            "name": "Seed",
+            "name": "PlaceableObj",
             "id": "d2d7f57f-dadb-4f22-8df9-0807edd41988",
             "actions": [
                 {

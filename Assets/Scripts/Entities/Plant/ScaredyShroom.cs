@@ -37,7 +37,7 @@ public class ScaredyShroom : PeaShooter
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(row, gameObject);
+            projectile.InitializedProjectile(Row, gameObject);
         }
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);

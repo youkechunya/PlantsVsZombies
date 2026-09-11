@@ -74,7 +74,7 @@ public class BungiZombie : BaseZombie
         {
             int randomX = Random.Range(0, plants.Count);
             cellPosition = plants[randomX];
-            row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+            Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
         }
         else
         {
@@ -85,7 +85,7 @@ public class BungiZombie : BaseZombie
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
-            float y = Util.CalculateRoofYOffset(moveToPosition.x, row, roofExtraOffset);
+            float y = Util.CalculateRoofYOffset(moveToPosition.x, Row, roofExtraOffset);
             moveToPosition.y = y;
         }
         Vector3 targetPosition = moveToPosition + new Vector3(0, 9);
@@ -115,7 +115,7 @@ public class BungiZombie : BaseZombie
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
-            float y = Util.CalculateRoofYOffset(moveToPosition.x, row, roofExtraOffset);
+            float y = Util.CalculateRoofYOffset(moveToPosition.x, Row, roofExtraOffset);
             moveToPosition.y = y;
         }
         Vector3 targetPosition = moveToPosition + new Vector3(0, 9);
@@ -132,7 +132,7 @@ public class BungiZombie : BaseZombie
         spawnZombie.bungi = true;
         spawnZombie.WaitingStart = true;
         spawnZombie.OriginRank = veterancySystem.Rank;
-        spawnZombie.row = row;
+        spawnZombie.Row = Row;
         spawnZombie.UpdateSortingLayer();
         if (explosion)
         {

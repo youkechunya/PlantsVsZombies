@@ -110,12 +110,13 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
+  changeRowPosition: 0
   unchangeable: 0
   turnSpeed: 360
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
@@ -134,6 +135,7 @@ GameObject:
   - component: {fileID: 5491740616866154259}
   - component: {fileID: 7938772310538692531}
   - component: {fileID: 1924249124191887096}
+  - component: {fileID: 7577670998490751744}
   m_Layer: 12
   m_Name: Watermelon
   m_TagString: Untagged
@@ -220,6 +222,18 @@ CircleCollider2D:
   m_Offset: {x: 0.010084152, y: 0.2438106}
   serializedVersion: 2
   m_Radius: 0.2469492
+--- !u!210 &7577670998490751744
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4793755602486548564}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &6980275495566682447
 GameObject:
   m_ObjectHideFlags: 0

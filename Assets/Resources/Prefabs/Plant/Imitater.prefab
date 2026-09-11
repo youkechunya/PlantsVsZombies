@@ -207,7 +207,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &1334608745203385424
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,6 +686,7 @@ GameObject:
   - component: {fileID: 7304929784897095108}
   - component: {fileID: 7591435278909441469}
   - component: {fileID: 8631729739982205490}
+  - component: {fileID: -4054068399830955673}
   m_Layer: 9
   m_Name: Imitater
   m_TagString: Plant
@@ -752,19 +753,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78076edf19d49c34ba0dce7a4d8ae207, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: e785b869cea36c4468c578fb234b4a0f, type: 2}
   originSize: 0.81
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: 0, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  row: 0
+  characterConfig: {fileID: 11400000, guid: e785b869cea36c4468c578fb234b4a0f, type: 2}
+  spawnOffset: {x: 0, y: 0, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
@@ -777,10 +774,12 @@ MonoBehaviour:
   unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -793,12 +792,11 @@ MonoBehaviour:
   ironArmor: []
   seedData: {fileID: 11400000, guid: 1c94ccde281dbb04f87a06ab7f5002f6, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
-  currentState: 0
-  floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
-  plantType: 1024
+  plantType: 512
   requirePlantType: 0
   movable: 0
+  watering: 0
   imitateParticle: {fileID: 2530451596269601810, guid: 4fcba0da3e5565b418d4171e6e09da44, type: 3}
 --- !u!114 &3887562846570045782
 MonoBehaviour:
@@ -915,6 +913,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
+--- !u!114 &-4054068399830955673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3604746369910862911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewRadius: 5
 --- !u!1 &3719819219888181329
 GameObject:
   m_ObjectHideFlags: 0

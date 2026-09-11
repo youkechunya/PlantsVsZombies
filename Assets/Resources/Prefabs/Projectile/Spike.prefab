@@ -111,16 +111,14 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 1
-  radiance: 0
-  track: 0
   turnSpeed: 360
   attackableCount: 1
 --- !u!1 &8356549865557829566
@@ -134,6 +132,7 @@ GameObject:
   - component: {fileID: 6131773872117878276}
   - component: {fileID: 5926140564227025119}
   - component: {fileID: 7329669795940232901}
+  - component: {fileID: -6001384111347563401}
   m_Layer: 0
   m_Name: Spike
   m_TagString: Untagged
@@ -219,3 +218,15 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.05
+--- !u!210 &-6001384111347563401
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8356549865557829566}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

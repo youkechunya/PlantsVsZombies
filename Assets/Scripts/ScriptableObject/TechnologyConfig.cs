@@ -33,4 +33,9 @@ public class TechnologyConfig : ScriptableObject
     /// 解锁所需科技
     /// </summary>
     public List<TechnologyType> requiredTechnology;
+
+    /// <summary>
+    /// 是否需要电力运行
+    /// </summary>
+    public bool needPower;
 }

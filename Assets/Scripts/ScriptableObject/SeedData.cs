@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewSeedConfig", menuName = "PVZ/SeedData")]
@@ -23,4 +24,7 @@ public class SeedData : ScriptableObject
     public int id;
     [Header("卡片描述")]
     public string description;
+
+    [Header("解锁所需科技")]
+    public List<TechnologyType> requiredTechnology;
 }

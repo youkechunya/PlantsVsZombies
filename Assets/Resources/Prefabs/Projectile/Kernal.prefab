@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 732128858487944785}
   - component: {fileID: 2965268357223735449}
   - component: {fileID: 8842562005366847666}
+  - component: {fileID: 8684523133938070214}
   m_Layer: 12
   m_Name: Kernal
   m_TagString: Untagged
@@ -97,6 +98,18 @@ CircleCollider2D:
   m_Offset: {x: -0.0003232956, y: 0.24000645}
   serializedVersion: 2
   m_Radius: 0.09473401
+--- !u!210 &8684523133938070214
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728443928306858762}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &3049845949488199998
 GameObject:
   m_ObjectHideFlags: 0
@@ -291,11 +304,12 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
+  changeRowPosition: 0
   unchangeable: 0
   turnSpeed: 360

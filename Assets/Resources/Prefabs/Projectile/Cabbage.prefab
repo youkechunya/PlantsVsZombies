@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7516120131347444794}
   - component: {fileID: 8416951790952591516}
   - component: {fileID: 862545976950015007}
+  - component: {fileID: -7245960166977032137}
   m_Layer: 12
   m_Name: Cabbage
   m_TagString: Untagged
@@ -97,6 +98,18 @@ CircleCollider2D:
   m_Offset: {x: 0.0038399696, y: 0.1343872}
   serializedVersion: 2
   m_Radius: 0.12883586
+--- !u!210 &-7245960166977032137
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6249477802451248844}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &8243770657937873596
 GameObject:
   m_ObjectHideFlags: 0
@@ -208,15 +221,15 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
-  antiAir: 0
+  changeRowPosition: 0
   unchangeable: 0
-  radiance: 0
+  turnSpeed: 360
 --- !u!1 &8782768871715920616
 GameObject:
   m_ObjectHideFlags: 0

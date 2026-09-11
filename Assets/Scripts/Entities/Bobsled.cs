@@ -60,7 +60,7 @@ public class Bobsled : MonoBehaviour
                 bobsledZombies.Add(bobsledZombieConfig);
                 BaseZombie zombie = bobsledZombie.GetComponent<BaseZombie>();
                 spawner.OnSpawnNewZombie(bobsledZombie);
-                zombie.row = row;
+                zombie.Row = row;
                 // 图层顺序依次为底座植物，植物，包围植物，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
                 var sortingOrder = i switch
                 {

@@ -52,7 +52,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -136,7 +136,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182,9 +182,9 @@ GameObject:
   - component: {fileID: 1838824745856964007}
   - component: {fileID: 9018613450599778895}
   - component: {fileID: 3368251731181992647}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: GreenBarracks
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -239,12 +239,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6524a8dca05ebe489a9702d5dfd821f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 1
-  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  unitValue: 0
+  load: 10
+  cellPosition: {x: 7, y: 9, z: 0}
 --- !u!61 &1838824745856964007
 BoxCollider2D:
   m_ObjectHideFlags: 0

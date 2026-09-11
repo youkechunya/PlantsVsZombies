@@ -107,7 +107,7 @@ public class Boom : MonoBehaviour
 
         if (DamageType == DamageType.True)
         {
-            Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, boomRadius, Util.LADDER_LAYER);
+            Collider2D[] ladders = Physics2D.OverlapCircleAll(transform.position, boomRadius, Util.ladderLayer);
             foreach (Collider2D col in ladders)
             {
                 if (col == null || col.gameObject == null)
@@ -144,12 +144,12 @@ public class Boom : MonoBehaviour
 
     protected bool InExplosionRange(BaseCharacter character)
     {
-        if (character.row == -1)
+        if (character.Row == -1)
             return true;
 
         if (effectRows.Contains(10))
             return true;
 
-        return effectRows.Contains(character.row);
+        return effectRows.Contains(character.Row);
     }
 }

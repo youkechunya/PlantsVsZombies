@@ -20,7 +20,7 @@ public class DoomShroom : CharredPlant
 
     protected override void Initialized()
     {
-        effectRows = new System.Collections.Generic.HashSet<int> { row, row + 1, row + 2, row - 1, row - 2 };
+        effectRows = new System.Collections.Generic.HashSet<int> { Row, Row + 1, Row + 2, Row - 1, Row - 2 };
         base.Initialized();
     }
 
@@ -50,7 +50,7 @@ public class DoomShroom : CharredPlant
             radiation.transform.position = transform.position;
         }
 
-        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         GridManager.Instance.AddCrater(cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
@@ -83,7 +83,7 @@ public class DoomShroom : CharredPlant
             {
                 baseGroundPlant.RemoveFromBaseGroundPlant();
             }
-            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         else

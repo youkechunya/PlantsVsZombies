@@ -55,4 +55,9 @@ public class GridBoxInfo
     /// ¿óÊ¯
     /// </summary>
     public Ore ore = null;
+
+    /// <summary>
+    /// ½¨Öþ
+    /// </summary>
+    public BaseConstruction construction;
 }

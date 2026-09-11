@@ -121,7 +121,6 @@ MonoBehaviour:
   unchangeable: 1
   turnSpeed: 360
   canFrozen: 0
-  coldBuff: {fileID: 11400000, guid: b8ff7fa705157a54296048a64909450e, type: 2}
 --- !u!1 &8356549865557829566
 GameObject:
   m_ObjectHideFlags: 0
@@ -133,6 +132,7 @@ GameObject:
   - component: {fileID: 6131773872117878276}
   - component: {fileID: 5926140564227025119}
   - component: {fileID: 7329669795940232901}
+  - component: {fileID: 3322109252138582614}
   m_Layer: 0
   m_Name: SnowSpike
   m_TagString: Untagged
@@ -218,3 +218,15 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.05
+--- !u!210 &3322109252138582614
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8356549865557829566}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

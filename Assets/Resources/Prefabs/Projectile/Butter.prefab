@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2372976216011625043}
   - component: {fileID: 6890863379310296414}
   - component: {fileID: 4303643804563443795}
+  - component: {fileID: -6489828962662609473}
   m_Layer: 12
   m_Name: Butter
   m_TagString: Untagged
@@ -97,6 +98,18 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0.28809384}
   serializedVersion: 2
   m_Radius: 0.19943455
+--- !u!210 &-6489828962662609473
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125608346839391724}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &2128756540583927482
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,11 +305,12 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   targetObj: {fileID: 0}
-  penetrate: 0
+  damageType: 0
   shooter: {fileID: 0}
   row: 0
   detectRadius: 0.3
   needChangeRow: 0
   changeRowY: 0
+  changeRowPosition: 0
   unchangeable: 0
   turnSpeed: 360

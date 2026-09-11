@@ -124,7 +124,6 @@ MonoBehaviour:
   explosionRange: 99
   explosionDamage: 0
   attenuation: 1
-  frozenBuff: {fileID: 11400000, guid: 07ee60c52a630634d9800bd0087e9de1, type: 2}
 --- !u!1 &4905921154117656145
 GameObject:
   m_ObjectHideFlags: 0
@@ -220,6 +219,7 @@ GameObject:
   - component: {fileID: 8793912184708726306}
   - component: {fileID: 2487056305864821622}
   - component: {fileID: 6328078656573691188}
+  - component: {fileID: -5194642833041938199}
   m_Layer: 12
   m_Name: FrostyMelon
   m_TagString: Untagged
@@ -306,3 +306,15 @@ CircleCollider2D:
   m_Offset: {x: 0.010084152, y: 0.2438106}
   serializedVersion: 2
   m_Radius: 0.2469492
+--- !u!210 &-5194642833041938199
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5276833890567035540}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

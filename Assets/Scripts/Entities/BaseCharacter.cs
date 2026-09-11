@@ -109,7 +109,6 @@ public class BaseCharacter : DamageableObject
     }
 
     #region 等级
-    [HideInInspector] public int unitValue;
     protected VeterancySystem veterancySystem;
     /// <summary>
     /// 升级次数
@@ -239,20 +238,20 @@ public class BaseCharacter : DamageableObject
     public void Betrayal()
     {
         bewitched = true;
-        if (LayerMask.LayerToName(gameObject.layer) == Util.GetLayerMaskName(Util.ZOMBIE_LAYER))
+        if (LayerMask.LayerToName(gameObject.layer) == Util.GetLayerMaskName(Util.zombieLayer))
         {
-            gameObject.layer = Util.GetFirstLayerIndex(Util.PLANT_LAYER);
-            tag = Util.PLANT_TAG;
-            enemyLayer = Util.ZOMBIE_LAYER;
+            gameObject.layer = Util.GetFirstLayerIndex(Util.plantLayer);
+            tag = Util.plantTag;
+            enemyLayer = Util.zombieLayer;
             transform.rotation = Quaternion.Euler(0, 180, 0);
             controllable = false;
             OnBewitched?.Invoke();
         }
         else
         {
-            gameObject.layer = Util.GetFirstLayerIndex(Util.ZOMBIE_LAYER);
-            tag = Util.ZOMBIE_TAG;
-            enemyLayer = Util.PLANT_LAYER;
+            gameObject.layer = Util.GetFirstLayerIndex(Util.zombieLayer);
+            tag = Util.zombieTag;
+            enemyLayer = Util.plantLayer;
             transform.rotation = Quaternion.Euler(0, 0, 0);
         }
     }
@@ -372,7 +371,7 @@ public class BaseCharacter : DamageableObject
 
         maxHealth.baseValue = characterConfig.maxHealth;
         epicUnit = characterConfig.epicUnit;
-        unitValue = characterConfig.unitValue;
+        cost = characterConfig.unitValue;
     }
 
     protected virtual void Update()
@@ -404,8 +403,9 @@ public class BaseCharacter : DamageableObject
         IgnoreNextDamage = true;
     }
 
-    protected virtual void OnDisable()
+    protected override void OnDisable()
     {
+        base.OnDisable();
         transform.localScale = originSize * Vector3.one;
         controllable = true;
         veterancySystem.enabled = false;
@@ -477,7 +477,7 @@ public class BaseCharacter : DamageableObject
     /// <param name="damage"></param>
     /// <param name="hitPoint"></param>
     /// <param name="damageType"></param>
-    public virtual void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
+    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         if (!initial)
             return;
@@ -493,20 +493,10 @@ public class BaseCharacter : DamageableObject
             IgnoreNextDamage = false;
             return;
         }
-
-        OnHealthChanged(attacker);
-        if (Health - DamageCalculate(damage) > 0)
-        {
-            if (flashCoroutine != null)
-            {
-                StopCoroutine(flashCoroutine);
-            }
-            if (gameObject.activeInHierarchy)
-                flashCoroutine = StartCoroutine(FlashIEnumerator());
-        }
+        base.TakeDamage(attacker, damage, hitPoint, damageType);
     }
 
-    protected virtual int DamageCalculate(int damage)
+    protected override int DamageCalculate(int damage)
     {
         // 护甲计算
         if (getArmor)
@@ -523,7 +513,7 @@ public class BaseCharacter : DamageableObject
     /// <summary>
     /// 死亡行为（父类为经验获取相关）
     /// </summary>
-    protected virtual void Dead(GameObject attacker)
+    protected override void Dead(GameObject attacker)
     {
         if (isDead)
             return;
@@ -548,17 +538,17 @@ public class BaseCharacter : DamageableObject
                 {
                     if (plant.baseGroundPlant is LilyPad)
                     {
-                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 0.6f);
+                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 0.6f);
                         return;
                     }
                     else if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
                     {
-                        veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank * 2f);
+                        veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 2f);
                         return;
                     }
                 }
             }
-            veterancySystem.Experiment += (int)(unitValue * this.veterancySystem.Rank);
+            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
         }
     }
 
@@ -643,11 +633,6 @@ public class BaseCharacter : DamageableObject
             veterancySystem = GetComponent<VeterancySystem>();
         return veterancySystem.Rank;
     }
-
-    /// <summary>
-    /// 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
-    /// </summary>
-    public virtual void UpdateSortingLayer() { }
 
     public void UpdateSpeed()
     {

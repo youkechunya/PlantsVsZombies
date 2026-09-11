@@ -215,7 +215,7 @@ public class PotatoMine : BasePlant
         if (zombie.flying)
             return;
 
-        if (zombie.row != row)
+        if (zombie.Row != Row)
             return;
 
         hasExploded = true;
@@ -228,7 +228,7 @@ public class PotatoMine : BasePlant
         Boom boomConfig = boom.GetComponent<Boom>();
         HashSet<int> effectRows;
         if (upgradeCount == 0)
-            effectRows = new HashSet<int> { row };
+            effectRows = new HashSet<int> { Row };
         else
             effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
         boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, damageType: DamageType.Physics, radiance: false);
@@ -236,7 +236,7 @@ public class PotatoMine : BasePlant
 
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
-        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
 
         if (veterancySystem.Rank == 3)
         {

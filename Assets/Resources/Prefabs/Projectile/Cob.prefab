@@ -178,6 +178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1783209747916735907}
   - component: {fileID: 7465929663714533649}
+  - component: {fileID: 4400976724619405869}
   m_Layer: 0
   m_Name: Cob
   m_TagString: Untagged
@@ -217,7 +218,18 @@ MonoBehaviour:
   child: {fileID: 8232985886541842621}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 8300000, guid: ab51a7020295d9a4ca2b1404ebb3afd9, type: 3}
-  explosionRange: 1.1
   explosionDamage: 1800
   popcorn: {fileID: 561111355062083358, guid: 509fae14e324bf54cab8b95b8bb31a48, type: 3}
   blackMark: {fileID: 7014459422483044656, guid: 0a2fafcce494d494998300186c30efb4, type: 3}
+--- !u!210 &4400976724619405869
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8313251571747478464}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

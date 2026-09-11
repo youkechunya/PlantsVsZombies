@@ -58,7 +58,7 @@ public class Tombstone : MonoBehaviour
         int randomRank = UnityEngine.Random.Range(1, 4);
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
         zombieConfig.UpdateSortingLayer();
-        zombieConfig.row = row;
+        zombieConfig.Row = row;
         zombieConfig.OriginRank = randomRank;
         zombieConfig.WaitingStart = false;
         if (bewitched)

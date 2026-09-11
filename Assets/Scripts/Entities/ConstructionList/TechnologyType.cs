@@ -4,10 +4,24 @@ public enum TechnologyType
     /// 发电厂
     /// </summary>
     PowerPlant,
-    PowerPlant2,
-    PowerPlant3,
     /// <summary>
     /// 兵营
     /// </summary>
-    Barracks
+    Barracks,
+    /// <summary>
+    /// 矿场
+    /// </summary>
+    Mine,
+    /// <summary>
+    /// 重工
+    /// </summary>
+    Industy,
+    /// <summary>
+    /// 雷达
+    /// </summary>
+    Radar,
+    /// <summary>
+    /// 高科
+    /// </summary>
+    Lab
 }

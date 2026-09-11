@@ -13,24 +13,20 @@ public abstract class BasePlant : BaseCharacter
     /// <summary>
     /// 当前状态
     /// </summary>
-    [SerializeField] protected PlantState currentState;
+    protected PlantState currentState;
 
-    /// <summary>
-    /// 水上漂浮父物体
-    /// </summary>
-    public GameObject floatObj;
     /// <summary>
     /// 脚下的底盘植物
     /// </summary>
-    public BaseGroundPlant baseGroundPlant;
+    [HideInInspector] public BaseGroundPlant baseGroundPlant;
 
     public PlantType plantType;
 
     public BasePlantType requirePlantType;
 
-    public bool movable;
+    [HideInInspector] public bool movable;
 
-    public bool watering;
+    public WateringCanItem wateringCan;
 
     protected override void Initialized()
     {
@@ -154,7 +150,7 @@ public abstract class BasePlant : BaseCharacter
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
-            GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         }
         if (plantType.HasFlag(PlantType.BaseRequired))
         {
@@ -201,16 +197,16 @@ public abstract class BasePlant : BaseCharacter
         // 停止当前所有协程
         StopAllCoroutines();
 
-        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
     }
 
     public override void UpdateSortingLayer()
     {
         if (plantType.HasFlag(PlantType.LilyPad))
-            sortingGroup.sortingOrder = row * eachRowSortingOrder;
+            sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder;
         else if (plantType.HasFlag(PlantType.Pot))
-            sortingGroup.sortingOrder = row * eachRowSortingOrder + 1;
+            sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 1;
         else
-            sortingGroup.sortingOrder = row * eachRowSortingOrder + 2;
+            sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 2;
     }
 }

@@ -80,7 +80,7 @@ public class Umbrellaleaf : BasePlant
             if (!coll.TryGetComponent(out BaseCharacter character))
                 continue;
 
-            if (!(character.row == row || character.row == row + 1 || character.row == row - 1))
+            if (!(character.Row == Row || character.Row == Row + 1 || character.Row == Row - 1))
                 continue;
 
             if (character.Pause || !character.bungi)
@@ -111,7 +111,7 @@ public class Umbrellaleaf : BasePlant
             if (projectile.Shooter.GetComponent<BaseCharacter>().enemyLayer == enemyLayer)
                 continue;
 
-            if (!(projectile.Row == row || projectile.Row == row + 1 || projectile.Row == row - 1))
+            if (!(projectile.Row == Row || projectile.Row == Row + 1 || projectile.Row == Row - 1))
                 continue;
 
             if (!projectile.throwable)
@@ -155,7 +155,7 @@ public class Umbrellaleaf : BasePlant
                     throwPosition = transform.position;
                     targetObj = null;
                 }
-                newProjectile.InitializedProjectile(row, gameObject, throwable: projectile.throwable, damageType: projectile.damageType,
+                newProjectile.InitializedProjectile(Row, gameObject, throwable: projectile.throwable, damageType: projectile.damageType,
                     startPosition: transform.position, targetPosition: throwPosition, targetObj: targetObj);
             }
         }

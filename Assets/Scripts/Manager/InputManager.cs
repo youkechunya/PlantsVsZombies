@@ -17,10 +17,10 @@ public class InputManager : MonoBehaviour
 
     public Game gameInput;
 
-    public void SwitchToSeed()
+    public void SwitchToPlaceableObj()
     {
         DisableAll();
-        gameInput.Seed.Enable();
+        gameInput.PlaceableObj.Enable();
     }
 
     public void SwitchToShovel()
@@ -43,7 +43,7 @@ public class InputManager : MonoBehaviour
 
     public void DisableAll()
     {
-        gameInput.Seed.Disable();
+        gameInput.PlaceableObj.Disable();
         gameInput.Shovel.Disable();
         gameInput.WheelBarrow.Disable();
         gameInput.WateringCan.Disable();

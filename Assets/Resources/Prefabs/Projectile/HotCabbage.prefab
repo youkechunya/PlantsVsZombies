@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3736884206580390209}
   - component: {fileID: 5086985708991692883}
   - component: {fileID: 3664855883736080329}
+  - component: {fileID: -4971883911894818549}
   m_Layer: 12
   m_Name: HotCabbage
   m_TagString: Untagged
@@ -97,6 +98,18 @@ CircleCollider2D:
   m_Offset: {x: 0.0038399696, y: 0.1343872}
   serializedVersion: 2
   m_Radius: 0.12883586
+--- !u!210 &-4971883911894818549
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214740407221978497}
+  m_Enabled: 1
+  m_SortingLayerID: -439117075
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &5573310492204155773
 GameObject:
   m_ObjectHideFlags: 0
@@ -217,7 +230,6 @@ MonoBehaviour:
   changeRowPosition: 0
   unchangeable: 0
   turnSpeed: 360
-  heatStrokeBuff: {fileID: 11400000, guid: 8183b9086f1ef434ca8957f917637112, type: 2}
 --- !u!1 &5618881386326552576
 GameObject:
   m_ObjectHideFlags: 0

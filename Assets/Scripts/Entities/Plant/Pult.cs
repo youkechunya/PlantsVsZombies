@@ -71,7 +71,7 @@ public class Pult : BasePlant
             }
             else
                 throwPosition = shootPoint.position;
-            projectile.InitializedProjectile(row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
+            projectile.InitializedProjectile(Row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
         }
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);
@@ -121,7 +121,7 @@ public class Pult : BasePlant
                 var zombie = character as BaseZombie;
                 if (zombie != null)
                 {
-                    if (zombie.row == -1)
+                    if (zombie.Row == -1)
                     {
                         list.Add(zombie.gameObject);
                         continue;
@@ -134,7 +134,7 @@ public class Pult : BasePlant
                         continue;
 
                     // 如果不需要全局查找则如果僵尸不在当前行就跳过
-                    if (!globalFind && row != zombie.row)
+                    if (!globalFind && Row != zombie.Row)
                         continue;
 
                     list.Add(zombie.gameObject);

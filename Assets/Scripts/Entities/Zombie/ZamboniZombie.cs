@@ -49,14 +49,14 @@ public class ZamboniZombie : BaseZombie
     {
         if (!beDestroyByJalapeno && IsDead)
         {
-            LineRenderer existIce = ZombieSpawner.Instance.GetIceLine(row);
+            LineRenderer existIce = ZombieSpawner.Instance.GetIceLine(Row);
             if (existIce == null)
             {
                 GameObject obj = new();
                 Ice ice = obj.AddComponent<Ice>();
                 ice.returnDuration = 30f;
                 ice.ResetTime();
-                ice.row = row;
+                ice.row = Row;
                 LineRenderer newIce = obj.AddComponent<LineRenderer>();
                 ice.line = newIce;
                 newIce.textureMode = LineTextureMode.Tile;
@@ -65,7 +65,7 @@ public class ZamboniZombie : BaseZombie
                 newIce.endWidth = 0.8f;
                 newIce.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
                 newIce.SetPosition(1, new Vector3(LevelManager.Instance.levelConfig.gridConfig.Cols, transform.position.y - 0.27f));
-                ZombieSpawner.Instance.iceLineRenderers[row] = obj;
+                ZombieSpawner.Instance.iceLineRenderers[Row] = obj;
             }
             else
             {
@@ -127,7 +127,7 @@ public class ZamboniZombie : BaseZombie
 
         if ((LevelManager.Instance.levelConfig.mapConfig.onRoof) && !needTurnRowAnimation)
         {
-            float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
+            float y = Util.CalculateRoofYOffset(transform.position.x, Row, roofExtraOffset);
             transform.position = new(transform.position.x, y);
         }
 

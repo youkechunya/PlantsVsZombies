@@ -24,23 +24,44 @@ public class WateringCan : Prop
 
     private void Watering(InputAction.CallbackContext ctx)
     {
-        if (focus && currentFocusPlant != null && !currentFocusPlant.watering)
+        if (focus && currentFocusObject != null)
         {
-            GameObject wateringCanObj = ObjectPool.Instance.GetFromPool(wateringCan.name);
-            wateringCanObj.GetComponent<WateringCanItem>().Initialized(currentFocusPlant);
-            currentFocusPlant.UpdateLight(1);
-            AudioManager.Instance.sfxPool.PlaySFX("watering");
-
-            focus = false;
-            currentFocusPlant = null;
+            if (currentFocusObject is BasePlant plant)
+            {
+                if (plant.wateringCan != null)
+                {
+                    plant.wateringCan.Cancel();
+                }
+                else
+                {
+                    GameObject wateringCanObj = ObjectPool.Instance.GetFromPool(wateringCan.name);
+                    wateringCanObj.GetComponent<WateringCanItem>().Initialized(plant);
+                    currentFocusObject.UpdateLight(1);
+                    AudioManager.Instance.sfxPool.PlaySFX("watering");
+                }
+            }
+            else if (currentFocusObject is BaseConstruction construction)
+            {
+                if (construction.repairingItem != null)
+                {
+                    construction.repairingItem.Cancel();
+                }
+                else
+                {
+                    GameObject wateringCanObj = ObjectPool.Instance.GetFromPool(wateringCan.name);
+                    wateringCanObj.GetComponent<WateringCanItem>().Initialized(construction);
+                    currentFocusObject.UpdateLight(1);
+                    AudioManager.Instance.sfxPool.PlaySFX("watering");
+                }
+            }
         }
-        propMovement.Cancel();
+        CancelEvent();
     }
 
     public override void CancelEvent()
     {
         base.CancelEvent();
         focus = false;
-        currentFocusPlant = null;
+        currentFocusObject = null;
     }
 }

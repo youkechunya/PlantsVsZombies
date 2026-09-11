@@ -4,6 +4,15 @@ using UnityEngine.UI;
 
 public class PowerManager : MonoBehaviour
 {
+    public static PowerManager Instance { get; private set; }
+    private void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
+    }
+
     /// <summary>
     /// 当前电量
     /// </summary>
@@ -14,6 +23,7 @@ public class PowerManager : MonoBehaviour
         set
         {
             power = Mathf.Max(0, value);
+            CheckPower();
             if (powerUpdateCoroutine != null)
                 StopCoroutine(powerUpdateCoroutine);
             powerUpdateCoroutine = StartCoroutine(SmoothUpdatePower());
@@ -30,6 +40,7 @@ public class PowerManager : MonoBehaviour
         set
         {
             load = Mathf.Max(0, value);
+            CheckPower();
             if (loadUpdateCoroutine != null)
                 StopCoroutine(loadUpdateCoroutine);
             loadUpdateCoroutine = StartCoroutine(SmoothUpdateLoad());
@@ -43,10 +54,10 @@ public class PowerManager : MonoBehaviour
     [SerializeField] private Slider yellowSlider;
     [SerializeField] private Slider loadSlider;
 
-    private int maxPower = 1000;
-    private int maxLoad = 1000;
+    [SerializeField] private int maxPower = 1000;
+    [SerializeField] private int maxLoad = 1000;
 
-    private float smoothSpeed = 0.5f;
+    [SerializeField] private float smoothSpeed = 0.5f;
 
     // 当前显示数值（用于平滑过渡）
     private float currentDisplayPower;
@@ -58,8 +69,21 @@ public class PowerManager : MonoBehaviour
     private float targetDisplayLoad;
     private float targetDisplayYellow;
 
+    // 建造列表
+    [SerializeField] private BuildingManager buildingManager;
+    [SerializeField] private TrainingManager trainingManager;
+
+    public bool existRadar;
+
+    private TechnologyTree technologyTree;
+
     private void Start()
     {
+        // 确保 Slider 的 maxValue 为 1（如果 Inspector 中已设置，这行可省略）
+        if (powerSlider != null) powerSlider.maxValue = 1f;
+        if (loadSlider != null) loadSlider.maxValue = 1f;
+        if (yellowSlider != null) yellowSlider.maxValue = 1f;
+
         currentDisplayPower = power;
         currentDisplayLoad = load;
         currentDisplayYellow = GetYellowThreshold();
@@ -67,6 +91,8 @@ public class PowerManager : MonoBehaviour
         targetDisplayPower = currentDisplayPower;
         targetDisplayLoad = currentDisplayLoad;
         targetDisplayYellow = currentDisplayYellow;
+
+        technologyTree = FindAnyObjectByType<TechnologyTree>();
 
         UpdateSliders();
     }
@@ -92,12 +118,14 @@ public class PowerManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 计算 Slider 值 (0~1)
+    /// 计算 Slider 值 (0~1)，确保不超过 1
     /// </summary>
     private float GetSliderValue(float currentValue, int maxValue)
     {
         if (maxValue <= 0) return 0f;
-        return Mathf.Clamp01(currentValue / maxValue);
+        // 先确保 currentValue 不超过 maxValue，再计算百分比
+        float clampedValue = Mathf.Min(currentValue, maxValue);
+        return Mathf.Clamp01(clampedValue / maxValue);
     }
 
     /// <summary>
@@ -203,24 +231,28 @@ public class PowerManager : MonoBehaviour
         Load -= amount;
     }
 
-    #region 编辑器工具
+    private void CheckPower()
+    {
+        if (Load > Power)
+        {
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.LowPower);
+            LevelManager.Instance.UnlockRadar = false;
+            buildingManager.speed = 0.1f;
+            trainingManager.speed = 0.1f;
+            technologyTree.LowPower();
+        }
+        else
+        {
+            LevelManager.Instance.UnlockRadar = existRadar;
+            buildingManager.speed = 0.2f;
+            trainingManager.speed = 0.2f;
+            technologyTree.Power();
+        }
+    }
 
-#if UNITY_EDITOR
-    [ContextMenu("增加电力 +100")]
-    private void TestAddPower() => AddPower(100);
-
-    [ContextMenu("增加电力 +1000")]
-    private void TestAddPower1000() => AddPower(1000);
-
-    [ContextMenu("减少电力 -100")]
-    private void TestSubtractPower() => SubtractPower(100);
-
-    [ContextMenu("增加负载 +50")]
-    private void TestAddLoad() => AddLoad(50);
-
-    [ContextMenu("减少负载 -50")]
-    private void TestSubtractLoad() => SubtractLoad(50);
-#endif
-
-    #endregion
+    public void UpdateRadarExist(bool exist)
+    {
+        existRadar = exist;
+        CheckPower();
+    }
 }

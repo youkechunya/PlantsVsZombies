@@ -98,8 +98,8 @@ public class Buff : MonoBehaviour
         Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, 99f, layerMask);
         foreach (var coll in colls)
         {
-            BaseCharacter character = coll.GetComponent<BaseCharacter>();
-            character.Health = (int)character.maxHealth.GetValue();
+            if (coll.TryGetComponent<DamageableObject>(out var damageableObject))
+                damageableObject.Health = (int)damageableObject.maxHealth.GetValue();
         }
     }
 

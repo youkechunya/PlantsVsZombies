@@ -300,7 +300,7 @@ public class Armor : MonoBehaviour
         if (!obj.TryGetComponent<ParticleSystem>(out var particle))
             return;
         particle.textureSheetAnimation.SetSprite(0, sprite);
-        particle.collision.SetPlane(0, LevelManager.Instance.rows[character.row].transform);
+        particle.collision.SetPlane(0, LevelManager.Instance.rows[character.Row].transform);
         if (particle.TryGetComponent<ParticleSystemRenderer>(out var particleSystemRenderer))
             particleSystemRenderer.sortingOrder = character.sortingGroup.sortingOrder + 1;
         var mainParticle = particle.main;

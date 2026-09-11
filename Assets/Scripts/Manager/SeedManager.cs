@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -80,39 +81,59 @@ public class SeedManager : MonoBehaviour
     /// <summary>
     /// 可选植物列表
     /// </summary>
-    public List<SeedData> plantList;
+    private List<SeedData> plantList;
     /// <summary>
     /// 卡槽
     /// </summary>
-    public List<SeedChoose> seedChooses = new();
+    public Dictionary<int, SeedChoose> seedChooses = new();
     /// <summary>
     /// 空槽列表
     /// </summary>
     [SerializeField] private List<GameObject> blankList;
 
-    private void Start()
+    public void Initialized(FactionConfig factionConfig)
     {
-        for (int i = 0; i < GlobalManager.Instance.unlockPlant.Length; i++)
+        plantList = factionConfig.seedDatas;
+        if (factionConfig.playerFaction == PlayerFactionType.DefaultPlant)
         {
-            // 如果当前卡片已解锁
-            if (GlobalManager.Instance.unlockPlant[i])
+            for (int i = 0; i < GlobalManager.Instance.unlockPlant.Length; i++)
+            {
+                // 如果当前卡片已解锁
+                if (GlobalManager.Instance.unlockPlant[i])
+                {
+                    GameObject seedChooser = Instantiate(defaultSeedChooser, seedChooserBoard.transform);
+                    seedChooser.name = factionConfig.seedDatas[i].name;
+                    seedChooser.transform.Find("Background").GetComponent<Image>().sprite = factionConfig.seedDatas[i].background;
+                    seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = factionConfig.seedDatas[i].icon;
+                    seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = factionConfig.seedDatas[i].cost.ToString();
+                    SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
+                    seedChooserConfig.titleText = factionConfig.seedDatas[i].plantName;
+                    seedChooserConfig.descriptionText = factionConfig.seedDatas[i].description;
+                    seedChooserConfig.cardID = factionConfig.seedDatas[i].id;
+                    seedChooserConfig.seedData = factionConfig.seedDatas[i];
+                    seedChooses.Add(seedChooserConfig.cardID, seedChooserConfig);
+                }
+                else
+                {
+                    Instantiate(blank, seedChooserBoard.transform);
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < factionConfig.seedDatas.Count; i++)
             {
                 GameObject seedChooser = Instantiate(defaultSeedChooser, seedChooserBoard.transform);
-                seedChooser.name = plantList[i].name;
-                seedChooser.transform.Find("Background").GetComponent<Image>().sprite = plantList[i].background;
-                seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = plantList[i].icon;
-                seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = plantList[i].cost.ToString();
+                seedChooser.name = factionConfig.seedDatas[i].name;
+                seedChooser.transform.Find("Background").GetComponent<Image>().sprite = factionConfig.seedDatas[i].background;
+                seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = factionConfig.seedDatas[i].icon;
+                seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = factionConfig.seedDatas[i].cost.ToString();
                 SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
-                seedChooserConfig.titleText = plantList[i].plantName;
-                seedChooserConfig.descriptionText = plantList[i].description;
-                seedChooserConfig.cardID = plantList[i].id;
-                seedChooserConfig.seedData = plantList[i];
-                seedChooses.Add(seedChooserConfig);
-            }
-            else
-            {
-                Instantiate(blank, seedChooserBoard.transform);
-                seedChooses.Add(null);
+                seedChooserConfig.titleText = factionConfig.seedDatas[i].plantName;
+                seedChooserConfig.descriptionText = factionConfig.seedDatas[i].description;
+                seedChooserConfig.cardID = factionConfig.seedDatas[i].id;
+                seedChooserConfig.seedData = factionConfig.seedDatas[i];
+                seedChooses.Add(seedChooserConfig.cardID, seedChooserConfig);
             }
         }
 
@@ -152,7 +173,8 @@ public class SeedManager : MonoBehaviour
     {
         foreach (var seed in GlobalManager.Instance.lastSeedChoosed)
         {
-            ChooseSeed(seedChooses[seed]);
+            if (seedChooses.ContainsKey(seed))
+                ChooseSeed(seedChooses[seed]);
         }
     }
 
@@ -197,6 +219,7 @@ public class SeedManager : MonoBehaviour
         obj.transform.Find("Icon").GetComponent<Image>().sprite = seed.seedData.icon;
         obj.transform.Find("Cost").GetComponent<TMP_Text>().text = seed.seedData.cost.ToString();
         Seed objSeed = obj.GetComponent<Seed>();
+        objSeed.seedData = seed.seedData;
         objSeed.plant = seed.seedData.plant;
         objSeed.cost = seed.seedData.cost;
         objSeed.disable = obj.transform.Find("Disable").gameObject;
@@ -232,7 +255,7 @@ public class SeedManager : MonoBehaviour
         // 设置卡片的位置
         obj.transform.SetSiblingIndex(position);
         // 播放声音
-        int randomSound = Random.Range(1, 3);
+        int randomSound = UnityEngine.Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX("tap" + randomSound);
         selectedCards.Add(seed.cardID);
     }
@@ -246,6 +269,7 @@ public class SeedManager : MonoBehaviour
         obj.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
         obj.transform.Find("Cost").GetComponent<TMP_Text>().text = seedData.cost.ToString();
         Seed objSeed = obj.GetComponent<Seed>();
+        objSeed.seedData = seedData;
         objSeed.plant = seedData.plant;
         objSeed.cost = seedData.cost;
         objSeed.disable = obj.transform.Find("Disable").gameObject;

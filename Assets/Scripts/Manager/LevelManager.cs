@@ -126,15 +126,26 @@ public class LevelManager : MonoBehaviour
     public bool selectedProp;
 
     /// <summary>
-    /// 副官索引（1.盟军   2.苏军）
+    /// 副官
     /// </summary>
-    public int adjutantIndex;
+    public AdjutantType adjutant;
     private Color adjutantColor;
     /// <summary>
     /// 玩家阵营
     /// </summary>
     public string playerFaction;
     public LineupTechnologyList technologyList;
+    [SerializeField] private GameObject minimap;
+    private bool unlockRadar;
+    public bool UnlockRadar
+    {
+        get => unlockRadar;
+        set
+        {
+            unlockRadar = value;
+            minimap.SetActive(unlockRadar);
+        }
+    }
 
     public int totalRow;
     public float rowOffset;
@@ -236,13 +247,6 @@ public class LevelManager : MonoBehaviour
         selectedSeed = false;
         isStart = false;
 
-        // 随机副官
-        adjutantIndex = UnityEngine.Random.Range(1, 3);
-        AudioManager.Instance.adjutant.adjutantIndex = adjutantIndex;
-        if (adjutantIndex == 1)
-            adjutantColor = Color.blue;
-        else if (adjutantIndex == 2)
-            adjutantColor = Color.red;
         playerFaction = "Plant";
 
         // 获取选项卡
@@ -254,8 +258,19 @@ public class LevelManager : MonoBehaviour
         // 将全局变量中的游戏中设为 false
         GlobalManager.Instance.InTheGame = false;
 
+        LevelPackage levelPackage = GlobalManager.Instance.currentLevelPackage;
+
         // 从全局管理中获取当前关卡配置
-        levelConfig = GlobalManager.Instance.currentLevel;
+        levelConfig = levelPackage.levelConfig;
+        AdjutantType adjutantType = levelPackage.Adjutant;
+        adjutant = adjutantType;
+        AudioManager.Instance.adjutant.adjutantIndex = adjutantType;
+        adjutantColor = levelPackage.adjutantColor;
+        SeedManager.Instance.Initialized(levelPackage.factionConfig);
+        technologyList = levelPackage.factionConfig.technologies;
+
+        ScreenShake.Instance.staticScreen = !levelConfig.gridConfig.cameraMovable;
+
         map.sprite = levelConfig.mapConfig.mapSprite;
         map.transform.position = levelConfig.mapConfig.mapPosition;
 
@@ -276,7 +291,8 @@ public class LevelManager : MonoBehaviour
         startButton.levelConfig = levelConfig;
         FindAnyObjectByType<CameraMovement>().Initialized(levelConfig.gridConfig);
 
-        FindAnyObjectByType<TechnologyTree>().Initialized(technologyList);
+        if (technologyList != null)
+            FindAnyObjectByType<TechnologyTree>().Initialized(technologyList);
 
         reforcementCount = 0;
 
@@ -507,7 +523,6 @@ public class LevelManager : MonoBehaviour
         else
         {
             StopCoroutine(selectedSeedCoroutine);
-            CameraEvents.OnResetCameraPosition?.Invoke();
             optionMenu.ReturnToMenu();
         }
     }
@@ -636,20 +651,23 @@ public class LevelManager : MonoBehaviour
         bool raUIShowable = levelConfig.gridConfig.cameraMovable;
         normalUI.SetActive(!raUIShowable);
         ra2UI.SetActive(raUIShowable);
-        Transform wheelBarrowBank;
-        if (raUIShowable)
-            wheelBarrowBank = ra2UI.transform.Find("WheelBarrowBank");
-        else
-            wheelBarrowBank = normalUI.transform.Find("WheelBarrowBank");
+        TechnologyTree technologyTree = FindAnyObjectByType<TechnologyTree>();
+        if (technologyTree != null)
+            technologyTree.InitializedSeedList(SeedManager.Instance.selectedSeedList);
+        Transform wheelBarrowBank = normalUI.transform.Find("WheelBarrowBank");
 
-        // 判断是否有手推车
-        if (GlobalManager.Instance.unLockWheelBarrow && levelConfig.wheelBarrowUseable)
+        if (wheelBarrowBank != null)
         {
-            if (wheelBarrowBank != null)
+            // 判断是否有手推车
+            if (GlobalManager.Instance.unLockWheelBarrow && levelConfig.wheelBarrowUseable)
             {
                 wheelBarrowBank.gameObject.SetActive(true);
-                FindAnyObjectByType<WheelBarrow>().LevelConfig = levelConfig;
+                WheelBarrow wheelBarrow = FindAnyObjectByType<WheelBarrow>();
+                if (wheelBarrow != null)
+                    wheelBarrow.LevelConfig = levelConfig;
             }
+            else
+                wheelBarrowBank.gameObject.SetActive(false);
         }
 
         // 判断是否生成箱子
@@ -665,6 +683,8 @@ public class LevelManager : MonoBehaviour
             // 生成传送带卡片
             StartCoroutine(EnableConveyorBelt());
         }
+
+        CashManager.Instance.AddCash(levelConfig.originCash);
     }
 
     private void OriginCrate(List<LevelConfig.OriginCrate> crates)

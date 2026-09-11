@@ -94,7 +94,7 @@ public class PeaShooter : BasePlant
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(row, gameObject);
+            projectile.InitializedProjectile(Row, gameObject);
         }
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);
@@ -164,7 +164,7 @@ public class PeaShooter : BasePlant
                 if (zombie != null)
                 {
                     // 如果不需要全局查找则如果僵尸不在当前行就跳过
-                    if (!globalFind && row != zombie.row)
+                    if (!globalFind && Row != zombie.Row)
                         continue;
                     if (zombie.diving)
                         continue;
@@ -173,7 +173,7 @@ public class PeaShooter : BasePlant
                         continue;
 
                     if (globalFind && detectedRow != -1)
-                        if (detectedRow != zombie.row)
+                        if (detectedRow != zombie.Row)
                             continue;
 
                     if (antiAir || (!antiAir && !zombie.flying))

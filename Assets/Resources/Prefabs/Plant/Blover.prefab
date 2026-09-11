@@ -427,6 +427,7 @@ GameObject:
   - component: {fileID: 7326412670895734231}
   - component: {fileID: 6335548507800878210}
   - component: {fileID: -8768561329368358713}
+  - component: {fileID: -3471164227255977586}
   m_Layer: 9
   m_Name: Blover
   m_TagString: Plant
@@ -494,19 +495,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f189909c5f3d55840a49412e57dc759c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: aebd6b0f9a2947d49a99959552681adc, type: 2}
   originSize: 0.8
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: 0, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  row: 0
+  characterConfig: {fileID: 11400000, guid: aebd6b0f9a2947d49a99959552681adc, type: 2}
+  spawnOffset: {x: 0, y: 0, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 0
@@ -519,10 +516,12 @@ MonoBehaviour:
   unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -535,12 +534,11 @@ MonoBehaviour:
   ironArmor: []
   seedData: {fileID: 11400000, guid: 262737129d08d924e836e135fa658554, type: 2}
   cellPosition: {x: 0, y: 0, z: 0}
-  currentState: 0
-  floatObj: {fileID: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   requirePlantType: 0
   movable: 0
+  watering: 0
 --- !u!114 &3121260515007093199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,6 +654,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
+--- !u!114 &-3471164227255977586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6171909446868975215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewRadius: 5
 --- !u!1 &6462980865916113777
 GameObject:
   m_ObjectHideFlags: 0
@@ -1387,7 +1398,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &8350193395469251055
 GameObject:
   m_ObjectHideFlags: 0

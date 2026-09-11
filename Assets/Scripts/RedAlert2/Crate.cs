@@ -48,7 +48,7 @@ public class Crate : MonoBehaviour
     {
         if (collision.TryGetComponent(out BaseCharacter character))
         {
-            if (character.row != row)
+            if (character.Row != row)
                 return;
         }
 
@@ -65,7 +65,8 @@ public class Crate : MonoBehaviour
     private void RandomBuff(GameObject getter, LayerMask layer)
     {
         int random = Random.Range(0, buffs.Length);
-        BaseCharacter character = getter.GetComponent<BaseCharacter>();
+        if (!getter.TryGetComponent<BaseCharacter>(out var character))
+            return;
         switch (buffs[random].name)
         {
             case "Armor":
@@ -107,7 +108,7 @@ public class Crate : MonoBehaviour
                         return;
                     }
                     int randomZombie = Random.Range(0, zombies.Count);
-                    ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, character.row, getter.transform.position);
+                    ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, character.Row, getter.transform.position);
                 }
                 else
                 {

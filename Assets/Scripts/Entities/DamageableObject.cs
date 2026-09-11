@@ -7,6 +7,8 @@ using UnityEngine.Rendering;
 
 public class DamageableObject : MonoBehaviour
 {
+    public bool objectPoolInitialized;
+
     public float originSize = 1f;
 
     public Attribute maxHealth = new(300);
@@ -16,7 +18,7 @@ public class DamageableObject : MonoBehaviour
     /// <summary>
     /// 剩余血量
     /// </summary>
-    [SerializeField] protected int health;
+    protected int health;
     public int Health
     {
         get => health;
@@ -150,16 +152,25 @@ public class DamageableObject : MonoBehaviour
     protected Animator animator;
 
     [HideInInspector] public SortingGroup sortingGroup;
-    protected int eachRowSortingOrder = 100;
 
     /// <summary>
     /// 自上往下数
     /// </summary>
-    public int row;
+    private int row;
+    public int Row
+    {
+        get { return row; }
+        set
+        {
+            row = value;
+        }
+    }
 
     protected GameObject minimapTip;
 
     protected bool initial;
+
+    [HideInInspector] public int cost;
 
     protected virtual void Awake()
     {
@@ -192,5 +203,59 @@ public class DamageableObject : MonoBehaviour
         UpdateLight(1);
 
         initial = true;
+    }
+
+    protected virtual void OnDisable()
+    {
+        objectPoolInitialized = true;
+    }
+
+    /// <summary>
+    /// 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
+    /// </summary>
+    public virtual void UpdateSortingLayer() { }
+
+
+    /// <summary>
+    /// 受到伤害
+    /// </summary>
+    /// <param name="attacker"></param>
+    /// <param name="damage"></param>
+    /// <param name="hitPoint"></param>
+    /// <param name="damageType"></param>
+    public virtual void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
+    {
+        if (!initial)
+            return;
+
+        OnHealthChanged(attacker);
+        if (Health - DamageCalculate(damage) > 0)
+        {
+            if (flashCoroutine != null)
+            {
+                StopCoroutine(flashCoroutine);
+            }
+            if (gameObject.activeInHierarchy)
+                flashCoroutine = StartCoroutine(FlashIEnumerator());
+        }
+    }
+
+    protected virtual int DamageCalculate(int damage)
+    {
+        // 保底 1 点伤害
+        damage = damage == 0 ? 1 : damage;
+        return damage;
+    }
+
+    protected virtual void Dead(GameObject attacker)
+    {
+        if (attacker == null)
+            return;
+
+        if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
+        {
+            veterancySystem.Experiment += (int)(cost);
+        }
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

@@ -12,9 +12,9 @@ public class Adjutant : MonoBehaviour
     [SerializeField] private AudioSource adjutant;
 
     /// <summary>
-    /// 副官索引（1.盟军   2.苏军）
+    /// 副官
     /// </summary>
-    public int adjutantIndex;
+    public AdjutantType adjutantIndex;
 
     /// <summary>
     /// 音效库
@@ -56,9 +56,9 @@ public class Adjutant : MonoBehaviour
     {
         StringBuilder TheWholeSound = new();
         // 盟军
-        if (adjutantIndex == 1) TheWholeSound.Append("ceva");
+        if (adjutantIndex == AdjutantType.Eva) TheWholeSound.Append("ceva");
         // 苏军
-        else if (adjutantIndex == 2) TheWholeSound.Append("csof");
+        else if (adjutantIndex == AdjutantType.Sofia) TheWholeSound.Append("csof");
 
         int soundToInt = (int)sound;
         string soundId = soundToInt.ToString("D3");

@@ -85,12 +85,11 @@ public class GargantuarZombie : BaseZombie
         if (targetEnemy == null)
             return;
 
-        if (targetEnemy != null && targetEnemy.GetComponent<BaseCharacter>().Pause)
-        {
+        DamageableObject damageableObject = targetEnemy.GetComponent<BaseCharacter>();
+        if (targetEnemy == null || damageableObject == null)
             return;
-        }
 
-        if (targetEnemy.TryGetComponent(out BasePlant plant))
+        if (damageableObject is BasePlant plant)
         {
             // 对格子所有植物的伤害判定
             BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
@@ -123,7 +122,19 @@ public class GargantuarZombie : BaseZombie
                 InitializedExplosion(DamageType.Physics, 250, explodeRange);
             }
         }
+        else if (damageableObject is BaseConstruction construction)
+        {
+            construction.TakeDamage(gameObject, construction.Health, transform.position, DamageType.Physics);
 
+            if (Elite)
+            {
+                ScreenShake.Instance.Shake(0.15f, 0.2f);
+                GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosion.name);
+                boomParticle.transform.position = explosionPosition.position;
+                AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
+                InitializedExplosion(DamageType.Physics, 250, explodeRange);
+            }
+        }
 
         // 攻击后立即检查植物是否被摧毁
         if (!targetEnemy.activeInHierarchy)
@@ -153,7 +164,7 @@ public class GargantuarZombie : BaseZombie
         spawner.OnSpawnNewZombie(zombie);
         ImpZombie zombieConfig = zombie.GetComponent<ImpZombie>();
         zombieConfig.UpdateSortingLayer();
-        zombieConfig.row = row;
+        zombieConfig.Row = Row;
         zombieConfig.OriginRank = GetRank();
         zombieConfig.WaitingStart = false;
         if (upgradeCount >= 1)

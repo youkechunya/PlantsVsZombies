@@ -33,7 +33,7 @@ public class Tanglekelp : BasePlant
         }
         if (!hit.collider.TryGetComponent(out BaseCharacter character))
             return;
-        if (character.row != row)
+        if (character.Row != Row)
             return;
 
         target = hit.collider.gameObject;
@@ -69,7 +69,7 @@ public class Tanglekelp : BasePlant
     public void ReturnToPool()
     {
         StopAllCoroutines();
-        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -100,7 +100,7 @@ public class Tanglekelp : BasePlant
         GameObject zombie = ObjectPool.Instance.GetFromPool(target.name);
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
         zombieConfig.UpdateSortingLayer();
-        zombieConfig.row = row;
+        zombieConfig.Row = Row;
         zombieConfig.OriginRank = 3;
         zombieConfig.buffManager.AddBuff(BuffType.Bewitched, this);
         Vector3 offset = new(0, 0);

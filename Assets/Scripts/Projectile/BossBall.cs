@@ -81,7 +81,7 @@ public class BossBall : MonoBehaviour
 
     protected RaycastHit2D GetRowGround(Vector3 direction)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, Mathf.Infinity, Util.GROUND_LAYER);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, Mathf.Infinity, Util.groundLayer);
         foreach (RaycastHit2D hit in hits)
         {
             GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
@@ -95,7 +95,7 @@ public class BossBall : MonoBehaviour
     {
         if (collision.TryGetComponent(out BasePlant plant))
         {
-            if (plant.row != row)
+            if (plant.Row != row)
                 return;
             plant.TakeDamage(null, plant.Health, Vector3.zero, DamageType.True);
         }

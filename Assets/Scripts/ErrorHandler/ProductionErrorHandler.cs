@@ -11,18 +11,16 @@ public class ProductionErrorHandler : MonoBehaviour
     [SerializeField] private GameObject errorPopupPrefab;
     [SerializeField] private TMP_Text errorText; // 错误弹窗的文本组件
 
-    private readonly string savePath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-    private const string saveFolder = "YouKeChunYa\\PlantsVsZombiesRA";
+    private string savePath;
     private const string errorFileName = "error.log";
 
-    private string fullPath;
     private bool isRestarting = false;
     private bool hasError = false;
 
     private void Start()
     {
         // 初始化路径
-        fullPath = Path.Combine(savePath, saveFolder, errorFileName);
+        savePath = Application.persistentDataPath;
 
         // 确保目录存在
         EnsureDirectoryExists();
@@ -44,7 +42,7 @@ public class ProductionErrorHandler : MonoBehaviour
     {
         try
         {
-            string directoryPath = Path.Combine(savePath, saveFolder);
+            string directoryPath = savePath;
             if (!Directory.Exists(directoryPath))
             {
                 Directory.CreateDirectory(directoryPath);
@@ -209,7 +207,7 @@ public class ProductionErrorHandler : MonoBehaviour
     {
         try
         {
-            GameObject[] allObjects = UnityEngine.Object.FindObjectsOfType<GameObject>();
+            GameObject[] allObjects = FindObjectsOfType<GameObject>();
             int activeCount = 0;
 
             foreach (var obj in allObjects)
@@ -289,7 +287,7 @@ public class ProductionErrorHandler : MonoBehaviour
                 // 获取当前所有激活的 BeforePlace 对象（如果有）
                 try
                 {
-                    var beforePlaces = UnityEngine.Object.FindObjectsOfType<BeforePlace>();
+                    var beforePlaces = UnityEngine.Object.FindObjectsOfType<BaseTip>();
                     if (beforePlaces.Length > 0)
                     {
                         sb.AppendLine($"   - 当前激活的 BeforePlace 对象数量: {beforePlaces.Length}");
@@ -325,10 +323,10 @@ public class ProductionErrorHandler : MonoBehaviour
             sb.AppendLine();
 
             // 只写入一个文件
-            File.AppendAllText(fullPath, sb.ToString());
+            File.AppendAllText(savePath + errorFileName, sb.ToString());
 
             // 控制台输出
-            UnityEngine.Debug.Log($"错误已记录到: {fullPath}");
+            UnityEngine.Debug.Log($"错误已记录到: {savePath + errorFileName}");
         }
         catch (Exception e)
         {

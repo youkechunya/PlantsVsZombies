@@ -37,7 +37,7 @@ public class SnorkelZombie : BaseZombie
         {
             // 检查前方是否有敌人
             RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
-            if (hit.collider != null && hit.collider.GetComponent<BaseCharacter>().row == row && !hit.collider.CompareTag("ZombieIgnore"))
+            if (hit.collider != null && hit.collider.GetComponent<BaseCharacter>().Row == Row && !hit.collider.CompareTag("ZombieIgnore"))
             {
                 diving = false;
                 targetEnemy = hit.collider.gameObject;

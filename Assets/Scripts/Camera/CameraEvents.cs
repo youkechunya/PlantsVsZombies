@@ -12,8 +12,6 @@ public class CameraEvents : MonoBehaviour
 
     public static Action OnReturnToOriginPosition;
 
-    public static Action OnResetCameraPosition;
-
     [SerializeField] private Image colorImage;
     private Color currentColor;
 
@@ -37,14 +35,14 @@ public class CameraEvents : MonoBehaviour
     {
         OnSelectSeed += SelectedSeedMoving;
         OnReturnToOriginPosition += ReturnToOriginPosition;
-        OnResetCameraPosition += ResetCameraPosition;
+        GameEvents.OnReturnToMenu += ResetCameraPosition;
     }
 
     private void OnDisable()
     {
         OnSelectSeed -= SelectedSeedMoving;
         OnReturnToOriginPosition -= ReturnToOriginPosition;
-        OnResetCameraPosition -= ResetCameraPosition;
+        GameEvents.OnReturnToMenu -= ResetCameraPosition;
     }
 
     private void SelectedSeedMoving()

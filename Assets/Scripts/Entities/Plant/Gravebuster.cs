@@ -42,7 +42,7 @@ public class Gravebuster : BasePlant
         Tombstone tombstone = GridManager.Instance.GetTombstone(cellPosition);
         GameEvents.OnReturnToPool(tombstone.name, tombstone.gameObject);
         GridManager.Instance.RemoveTombstone(cellPosition);
-        GridManager.Instance.UpdateGridAfterRemove(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -56,7 +56,7 @@ public class Gravebuster : BasePlant
         zombieConfig.WaitingStart = false;
         zombieConfig.OriginRank = veterancySystem.Rank;
         zombieConfig.buffManager.AddBuff(BuffType.Bewitched, this);
-        zombieConfig.row = row;
+        zombieConfig.Row = Row;
         zombie.transform.position = spawnPoint;
         zombieConfig.UpdateSortingLayer();
     }
