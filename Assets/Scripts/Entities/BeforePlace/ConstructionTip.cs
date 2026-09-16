@@ -20,11 +20,7 @@ public class ConstructionTip : BaseTip
     {
         base.Initialized();
         baseConstruction = (BaseConstruction)DamageableObject;
-        GameObject tip = ObjectPool.Instance.GetFromPool(name.Replace("(Clone)", "").Trim());
-        tip.GetComponent<SpriteRenderer>().sortingOrder = 0;
-        tip.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
-        tip.GetComponent<BaseTip>().enabled = false;
-        tips.Add(tip);
+        InitializedTip();
     }
 
     protected override bool PlaceCondition()
@@ -44,7 +40,7 @@ public class ConstructionTip : BaseTip
 
         if (technology != null)
         {
-            technology.FinishPlace();
+            technology.Finish();
         }
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.NewConstructionOptions);
         ExecutePlaceTip();
@@ -71,7 +67,7 @@ public class ConstructionTip : BaseTip
         baseConstruction.cellPosition = cellPosition;
         GridManager.Instance.UpdateGridAfterPlaceConstruction(baseConstruction, cellPosition);
 
-        AudioManager.Instance.sfxPool.PlaySFX("uplace");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.place);
 
         base.ExecutePlaceTip();
     }

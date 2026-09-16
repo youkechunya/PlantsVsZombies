@@ -582,7 +582,6 @@ GameObject:
   - component: {fileID: 6715301451282951299}
   - component: {fileID: -1075106179314658499}
   - component: {fileID: -2704540159068504001}
-  - component: {fileID: -2285000002763692554}
   m_Layer: 9
   m_Name: ScaredyShroom
   m_TagString: Plant
@@ -724,11 +723,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3963fe7b6c4e2f84f8f818c209d9b1e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 1
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: f055ddddf183e5943bc7c25cad5a66a4, type: 2}
   spawnOffset: {x: 0, y: 0.05, z: 0}
   epicUnit: 0
@@ -742,7 +743,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -767,7 +767,7 @@ MonoBehaviour:
   plantType: 0
   requirePlantType: 0
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   projectile:
   - {fileID: 4029378390062614632, guid: caa8d955d5971ca43a00010a7272e4b9, type: 3}
   - {fileID: 3930298345931453090, guid: 0ca0d71c383b38c4d80655e59e9143bd, type: 3}
@@ -837,19 +837,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &-2285000002763692554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2876129962775972160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5
 --- !u!1 &3383228048459830127
 GameObject:
   m_ObjectHideFlags: 0

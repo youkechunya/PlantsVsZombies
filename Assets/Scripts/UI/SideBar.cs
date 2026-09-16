@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class SideBar : MonoBehaviour
 {
-    [SerializeField] private GameObject buildingList;
-    [SerializeField] private GameObject trainingList;
+    [SerializeField] private RectTransform buildingList;
+    [SerializeField] private RectTransform trainingList;
 
     public void ShowBuildingList()
     {
-        buildingList.SetActive(true);
-        trainingList.SetActive(false);
+        buildingList.anchoredPosition = new Vector2(0, 0);
+        trainingList.anchoredPosition = new Vector2(9999, 9999);
     }
 
     public void ShowTrainingList()
     {
-        buildingList.SetActive(false);
-        trainingList.SetActive(true);
+        buildingList.anchoredPosition = new Vector2(9999, 9999);
+        trainingList.anchoredPosition = new Vector2(0, 0);
     }
 }

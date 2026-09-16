@@ -1108,7 +1108,6 @@ GameObject:
   - component: {fileID: -3057136295232994534}
   - component: {fileID: 2709346106587153309}
   - component: {fileID: -311747469661604584}
-  - component: {fileID: -3859016685872494374}
   m_Layer: 9
   m_Name: SunFlower
   m_TagString: Plant
@@ -1268,11 +1267,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a86a07d7e6facb4688df9a625545a20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 1.2
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: 2f23ccd979f961a4baec0cd168488fbe, type: 2}
   spawnOffset: {x: 0, y: 0.075, z: 0}
   epicUnit: 0
@@ -1286,7 +1287,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -1311,7 +1311,7 @@ MonoBehaviour:
   plantType: 32
   requirePlantType: 0
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   cooldown: 24
   sun: {fileID: 3059534656983569702, guid: 03ef500fd8d463c41a7832859f2f3c45, type: 3}
   eachSunCost: 25
@@ -1358,19 +1358,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &-3859016685872494374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3845186957002400376}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5
 --- !u!1 &4334285186583243108
 GameObject:
   m_ObjectHideFlags: 0

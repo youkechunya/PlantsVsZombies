@@ -5,9 +5,14 @@ using UnityEngine;
 public class FactionConfig : ScriptableObject
 {
     /// <summary>
-    /// 玩家阵营
+    /// 大阵营
     /// </summary>
-    public PlayerFactionType playerFaction;
+    public PlayerFaction playerFaction;
+
+    /// <summary>
+    /// 玩家具体阵营
+    /// </summary>
+    public FactionType playerFactionType;
 
     /// <summary>
     /// 可选卡片

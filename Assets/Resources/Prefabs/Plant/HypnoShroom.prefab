@@ -1120,7 +1120,6 @@ GameObject:
   - component: {fileID: 8201485563738985146}
   - component: {fileID: -7301018432430966631}
   - component: {fileID: 1448704582774421412}
-  - component: {fileID: -7800512475539312441}
   m_Layer: 9
   m_Name: HypnoShroom
   m_TagString: Plant
@@ -1254,11 +1253,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48266fab60ad7914685d4350cf10f233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 0.75
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: 9a2b37190cc73c448b57064acf17a1bb, type: 2}
   spawnOffset: {x: 0, y: -0.05, z: 0}
   epicUnit: 0
@@ -1272,7 +1273,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -1297,7 +1297,7 @@ MonoBehaviour:
   plantType: 0
   requirePlantType: 0
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   zombies:
   - {fileID: 4359377191940448949, guid: b7bd5e268d2a73e41ab220e0be60b904, type: 3}
   - {fileID: 4359377191940448949, guid: 8ce40b2496d23c141b5e16adfc4f7109, type: 3}
@@ -1358,16 +1358,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &-7800512475539312441
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8949408356700414387}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5

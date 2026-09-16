@@ -67,12 +67,12 @@ public class TextController : MonoBehaviour
             txt.text += t;
             if (textIndex == 0 && !firstSoundPlay)
             {
-                AudioManager.Instance.sfxPool.PlaySFX("umessage");
+                AudioManager.Instance.sfxPool.PlaySFX(SfxType.message);
                 firstSoundPlay = true;
             }
             else if (textIndex > 0)
             {
-                AudioManager.Instance.sfxPool.PlaySFX("utext");
+                AudioManager.Instance.sfxPool.PlaySFX(SfxType.text);
             }
             yield return new WaitForSeconds(0.04f);
         }

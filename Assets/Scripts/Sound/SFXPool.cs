@@ -76,7 +76,7 @@ public class SFXPool : MonoBehaviour
         // 从音效池中取出播放器
         AudioSource audio = audioSourcePool.Dequeue();
         audio.clip = clip;
-        if(clip.name == SfxType.UPGRADE || clip.name == "dolphin_appears")
+        if(clip.name == SfxType.upgrade || clip.name == "dolphin_appears")
         {
             audio.volume = AudioManager.Instance.SFXVolume / 10;
         }
@@ -112,23 +112,23 @@ public class SFXPool : MonoBehaviour
 
     private void Pause()
     {
-        PlaySFX(SfxType.PAUSE);
+        PlaySFX(SfxType.pause);
     }
 
     private void UnPause()
     {
-        PlaySFX(SfxType.BUTTON_CLICK);
+        PlaySFX(SfxType.buttonClick);
     }
 
     private void ReturnToMenu()
     {
         
-        PlaySFX(SfxType.GRAVEBUTTON);
+        PlaySFX(SfxType.graveButton);
     }
 
     private void GameOver()
     {
-        PlaySFX(SfxType.GAMEOVER); ;
+        PlaySFX(SfxType.gameover); ;
     }
 
     /// <summary>

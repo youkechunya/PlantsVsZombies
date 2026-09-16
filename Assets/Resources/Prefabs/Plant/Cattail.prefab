@@ -1823,7 +1823,6 @@ GameObject:
   - component: {fileID: 3888159952809282883}
   - component: {fileID: 3537627658200913327}
   - component: {fileID: -551469209368374621}
-  - component: {fileID: 5164735127510195823}
   m_Layer: 9
   m_Name: Cattail
   m_TagString: Plant
@@ -1893,11 +1892,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a588fa2161f9dd247b69c2a471c66ca5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 0.84
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: 726b3ef2bef6c8b4598c24f9fbde600f, type: 2}
   spawnOffset: {x: 0, y: -0.2, z: 0}
   epicUnit: 1
@@ -1911,7 +1912,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -1936,7 +1936,7 @@ MonoBehaviour:
   plantType: 68
   requirePlantType: 3
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   projectile:
   - {fileID: 6421076655213661521, guid: d9483910281388546a948e0967c56873, type: 3}
   - {fileID: 1438072483706209659, guid: 7087828795467584799e9aa222b9935f, type: 3}
@@ -2066,16 +2066,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &5164735127510195823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9055506329455844806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5

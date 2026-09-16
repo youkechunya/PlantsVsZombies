@@ -4295,7 +4295,6 @@ GameObject:
   - component: {fileID: 2689644968336442003}
   - component: {fileID: 4110844777839735866}
   - component: {fileID: -5336616498738136094}
-  - component: {fileID: 8341174092948022442}
   m_Layer: 9
   m_Name: TwinSunFlower
   m_TagString: Plant
@@ -4347,11 +4346,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9cc4a5d0c992c748a263316e82e306d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 1
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: 729f3c85ba5277341915643645da6be0, type: 2}
   spawnOffset: {x: 0, y: 0, z: 0}
   epicUnit: 1
@@ -4365,7 +4366,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -4390,7 +4390,7 @@ MonoBehaviour:
   plantType: 64
   requirePlantType: 2
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   cooldown: 24
   sun: {fileID: 3059534656983569702, guid: 03ef500fd8d463c41a7832859f2f3c45, type: 3}
   eachSunCost: 25
@@ -4530,19 +4530,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &8341174092948022442
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7611632114362076549}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5
 --- !u!1 &7638430681793767934
 GameObject:
   m_ObjectHideFlags: 0

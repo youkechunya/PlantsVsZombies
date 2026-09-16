@@ -101,7 +101,7 @@ public class StartMenu : MonoBehaviour
 
     public void CloseBoard(GameObject obj)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("buttonclick");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.buttonClick);
         obj.SetActive(false);
         ResetMenu();
     }

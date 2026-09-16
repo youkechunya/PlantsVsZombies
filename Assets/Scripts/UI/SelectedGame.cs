@@ -22,7 +22,7 @@ public class SelectedGame : MonoBehaviour
         {
             levelConfig = levelConfig,
             Adjutant = (AdjutantType)adjutantDropdown.value,
-            factionConfig = factionConfigs[factionDropdown.value]
+            factionConfig = factionConfigs[factionDropdown.value],
         };
         GlobalManager.Instance.currentLevelPackage = levelPackage;
         SceneManager.LoadSceneAsync(LoadingManager.GAME);

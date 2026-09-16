@@ -156,7 +156,7 @@ public class DamageableObject : MonoBehaviour
     /// <summary>
     /// 自上往下数
     /// </summary>
-    private int row;
+    [SerializeField] private int row;
     public int Row
     {
         get { return row; }
@@ -171,6 +171,13 @@ public class DamageableObject : MonoBehaviour
     protected bool initial;
 
     [HideInInspector] public int cost;
+
+    public ArmorType armorType;
+
+    /// <summary>
+    /// 唯一性
+    /// </summary>
+    public bool onlyOne;
 
     protected virtual void Awake()
     {

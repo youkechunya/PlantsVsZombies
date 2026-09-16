@@ -602,7 +602,6 @@ GameObject:
   - component: {fileID: 8029527530498121366}
   - component: {fileID: 1111752368725397543}
   - component: {fileID: 6058572405401698376}
-  - component: {fileID: 8748724963588521539}
   m_Layer: 9
   m_Name: Starfruit
   m_TagString: Plant
@@ -667,11 +666,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c138aa97998b59d4d8913c82c8e1d17e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 0.81
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: 61cde9512f0a5b942867e5f603221440, type: 2}
   spawnOffset: {x: 0, y: 0.05, z: 0}
   epicUnit: 0
@@ -685,7 +686,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -710,7 +710,7 @@ MonoBehaviour:
   plantType: 0
   requirePlantType: 0
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   projectile:
   - {fileID: 6517898498811037162, guid: 5b3c1068c6bfc7f43b47144f5b3410a9, type: 3}
   currentProjectile: {fileID: 0}
@@ -846,19 +846,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &8748724963588521539
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3163534659345932083}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5
 --- !u!1 &3218059510420792583
 GameObject:
   m_ObjectHideFlags: 0

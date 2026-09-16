@@ -244,7 +244,7 @@ public class DancingZombie : BaseZombie
             backupConfig.masterSpeed = masterSpeed;
             backupConfig.UpdateSortingLayer();
             existDancerList.Add(backupConfig);
-            if (!bewitched)
+            if (!bewitched && spawner != null)
                 spawner.OnSpawnNewZombie(backup);
         }
         deadDancerList.Clear();

@@ -34,9 +34,10 @@ public class ObjectPool : MonoBehaviour
     /// <summary>
     /// 从对象池里获取指定 key 对象
     /// </summary>
-    /// <param name="key"></param>
+    /// <param name="key">预制体名称</param>
+    /// <param name="path">预制体路径（不填就使用内置路径库）</param>
     /// <returns></returns>
-    public GameObject GetFromPool(string key)
+    public GameObject GetFromPool(string key, string path = null)
     {
         //Debug.Log($"[ObjectPool] 尝试从字典中获取对象: {key}");
         // 尝试从字典中获取对象
@@ -137,40 +138,51 @@ public class ObjectPool : MonoBehaviour
     /// <summary>
     /// 通过关键字从对象池列表获取预制体，用于在对象池空了时临时新建一个物体。
     /// </summary>
-    /// <param name="key"></param>
+    /// <param name="key">预制体名称</param>
+    /// <param name="path">预制体路径（不填就使用内置路径库）</param>
     /// <returns></returns>
-    private GameObject GetPrefabByKey(string key)
+    private GameObject GetPrefabByKey(string key, string path = null)
     {
         string normalizedKey = key.Replace("(Clone)", "").Trim();
         if (prefabCache.TryGetValue(normalizedKey, out GameObject gameObject))
             return gameObject;
 
-        string[] paths = new string[]
+        if(path != null)
         {
+            string wholePath = $"{path}/{key}";
+            gameObject = Resources.Load<GameObject>(wholePath);
+        }
+        else
+        {
+            string[] paths = new string[]
+            {
             $"Prefabs/ConstructionTip/{normalizedKey}",
             $"Prefabs/Construction/{normalizedKey}",
             $"Prefabs/Unit/{normalizedKey}",
             $"Prefabs/PlantTip/{normalizedKey}",
             $"Prefabs/Plant/{normalizedKey}",
+            $"Prefabs/ZombieTip/{normalizedKey}",
             $"Prefabs/Zombie/{normalizedKey}",
             $"Prefabs/Projectile/{normalizedKey}",
             $"Prefabs/RedAlert2/{normalizedKey}",
             $"Prefabs/RedAlert2/Skill/{normalizedKey}",
             $"Prefabs/Particle/{normalizedKey}",
             $"Prefabs/{normalizedKey}"
-        };
+            };
 
-        foreach (string path in paths)
-        {
-            gameObject = Resources.Load<GameObject>(path);
-            if (gameObject != null)
-                break;
+            foreach (string p in paths)
+            {
+                gameObject = Resources.Load<GameObject>(p);
+                if (gameObject != null)
+                    break;
+            }
         }
-
-        prefabCache[normalizedKey] = gameObject;
 
         if (gameObject == null)
             Debug.LogError($"未找到预制体: {normalizedKey}");
+
+        prefabCache[normalizedKey] = gameObject;
+
         return gameObject;
     }
 
@@ -195,7 +207,7 @@ public class ObjectPool : MonoBehaviour
             return;
 
         var tempList = new List<GameObject>(activeObject);
-        foreach(var i in tempList)
+        foreach (var i in tempList)
         {
             if (!i.TryGetComponent(out BaseZombie zombie))
                 continue;

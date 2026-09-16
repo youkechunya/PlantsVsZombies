@@ -39,7 +39,7 @@ public class Buff : MonoBehaviour
                     Speed(GetBuffLayer);
                     break;
                 case PrizeType.Veteran:
-                    Veteran(GetBuffLayer);
+                    Veteran();
                     break;
             }
         }
@@ -60,7 +60,7 @@ public class Buff : MonoBehaviour
 
     private void Armor(LayerMask layerMask)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("gcraarmo");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.armorUpgrade);
 
         string layer = Util.GetLayerMaskName(layerMask);
         if (layer == "Plant")
@@ -77,7 +77,7 @@ public class Buff : MonoBehaviour
 
     private void Firepower(LayerMask layerMask)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("gcrafire");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.firepowerUpgrade);
 
         string layer = Util.GetLayerMaskName(layerMask);
         if (layer == "Plant")
@@ -94,7 +94,7 @@ public class Buff : MonoBehaviour
 
     private void Healall(LayerMask layerMask)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("gcraheal");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.healAll);
         Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, 99f, layerMask);
         foreach (var coll in colls)
         {
@@ -105,7 +105,7 @@ public class Buff : MonoBehaviour
 
     private void Money(LayerMask layerMask)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("ubonus");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.bonus);
         string layer = Util.GetLayerMaskName(layerMask);
         if (layer == "Plant")
         {
@@ -125,7 +125,7 @@ public class Buff : MonoBehaviour
 
     private void Speed(LayerMask layerMask)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("gcraspee");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.speedUpgrade);
 
         string layer = Util.GetLayerMaskName(layerMask);
         if (layer == "Plant")
@@ -140,10 +140,10 @@ public class Buff : MonoBehaviour
         }
     }
 
-    private void Veteran(LayerMask layerMask)
+    private void Veteran()
     {
-        AudioManager.Instance.sfxPool.PlaySFX("gcraprom");
-        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, 1.2f, layerMask);
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.promote);
+        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, 1.2f);
         foreach (var coll in colls)
         {
             if (coll == null)

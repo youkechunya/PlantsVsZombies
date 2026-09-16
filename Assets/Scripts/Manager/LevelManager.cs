@@ -133,7 +133,7 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// 玩家阵营
     /// </summary>
-    public string playerFaction;
+    public PlayerFaction playerFaction;
     public LineupTechnologyList technologyList;
     [SerializeField] private GameObject minimap;
     private bool unlockRadar;
@@ -227,6 +227,8 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField] private OreManager oreManager;
 
+    private int houseHealth;
+
     private void OnEnable()
     {
         Camera mainCamera = Camera.main;
@@ -247,8 +249,6 @@ public class LevelManager : MonoBehaviour
         selectedSeed = false;
         isStart = false;
 
-        playerFaction = "Plant";
-
         // 获取选项卡
         optionMenu = GlobalManager.Instance.ui.GetOptionMenu();
 
@@ -268,11 +268,13 @@ public class LevelManager : MonoBehaviour
         adjutantColor = levelPackage.adjutantColor;
         SeedManager.Instance.Initialized(levelPackage.factionConfig);
         technologyList = levelPackage.factionConfig.technologies;
+        playerFaction = levelPackage.factionConfig.playerFaction;
 
         ScreenShake.Instance.staticScreen = !levelConfig.gridConfig.cameraMovable;
 
         map.sprite = levelConfig.mapConfig.mapSprite;
         map.transform.position = levelConfig.mapConfig.mapPosition;
+        map.transform.localScale = Vector3.one * levelConfig.mapConfig.mapScale;
 
         grid.transform.SetLocalPositionAndRotation(levelConfig.gridConfig.gridPosition, Quaternion.identity);
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
@@ -282,6 +284,8 @@ public class LevelManager : MonoBehaviour
             poolMap.sprite = levelConfig.mapConfig.poolSprite;
         totalRow = levelConfig.gridConfig.Rows;
         rowOffset = levelConfig.gridConfig.EachRowOffset;
+
+        houseHealth = levelConfig.houseHealth;
 
         GridManager.Instance.Config = levelConfig;
         ambientLighting.color = levelConfig.lightColor;
@@ -354,21 +358,26 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    //private void Update()
-    //{
-    //    //if (Input.GetKeyDown(KeyCode.H))
-    //    //{
-    //    //    AudioManager.Instance.sfxPool.PlaySFX("ucheer");
-    //    //    spawnTrophy = true;
-    //    //    GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
-    //    //    trophy.transform.position = new Vector3(0, 0);
-    //    //    // 随机偏移
-    //    //    float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-    //    //    Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-    //    //    Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
-    //    //    trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
-    //    //}
-    //}
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            WinGame();
+        }
+    }
+
+    private void WinGame()
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("ucheer");
+        spawnTrophy = true;
+        GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
+        trophy.transform.position = new Vector3(0, 0);
+        // 随机偏移
+        float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
+        Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
+        Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
+        trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
+    }
 
     private void OnDestroy()
     {
@@ -468,9 +477,26 @@ public class LevelManager : MonoBehaviour
                 return;
             if (character.bewitched)
                 return;
-            gameover = true;
-            gameOverBoard.SetActive(true);
-            GameEvents.OnGameOver?.Invoke();
+
+            if (houseHealth - 1 <= 0)
+            {
+                if (playerFaction == PlayerFaction.Plant)
+                {
+                    gameover = true;
+                    gameOverBoard.SetActive(true);
+                    GameEvents.OnGameOver?.Invoke();
+                }
+                else
+                {
+                    gameover = true;
+                    WinGame();
+                }
+            }
+            else
+            {
+                houseHealth--;
+                GameEvents.OnReturnToPool(collision.name, collision.gameObject);
+            }
         }
     }
 
@@ -496,7 +522,7 @@ public class LevelManager : MonoBehaviour
 
     public void CompletedGameDirect(GameObject obj)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("ucheer");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.cheer);
         spawnTrophy = true;
         GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
         trophy.transform.position = obj.transform.position;
@@ -746,9 +772,9 @@ public class LevelManager : MonoBehaviour
         seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
         DisposableSeed disposableSeed = seed.GetComponent<DisposableSeed>();
         disposableSeed.rainSeed = isRainSeed;
-        disposableSeed.plant = seedData.plant;
+        disposableSeed.unit = seedData.prefab;
         disposableSeed.originRank = rank;
-        disposableSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        disposableSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
         disposableSeed.LevelConfig = levelConfig;
         return seed;
     }
@@ -779,9 +805,9 @@ public class LevelManager : MonoBehaviour
         seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
         seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
         ParachSeed disposableSeed = seed.GetComponent<ParachSeed>();
-        disposableSeed.plant = seedData.plant;
+        disposableSeed.unit = seedData.prefab;
         disposableSeed.originRank = rank;
-        disposableSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        disposableSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
         disposableSeed.LevelConfig = levelConfig;
         return seed;
     }

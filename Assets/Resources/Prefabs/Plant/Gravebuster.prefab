@@ -1168,7 +1168,6 @@ GameObject:
   - component: {fileID: 4557336352014047888}
   - component: {fileID: 5338667172214131104}
   - component: {fileID: 8334263586613569382}
-  - component: {fileID: 5515737185942350248}
   m_Layer: 9
   m_Name: Gravebuster
   m_TagString: Plant
@@ -1333,11 +1332,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3c1a09bef830bc489b5e0a56258fd38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 1.24
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: 1750e030c8218504faf89feb453b81a1, type: 2}
   spawnOffset: {x: 0, y: 0, z: 0}
   epicUnit: 0
@@ -1351,7 +1352,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -1376,7 +1376,7 @@ MonoBehaviour:
   plantType: 1
   requirePlantType: 0
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   zombies:
   - {fileID: 4359377191940448949, guid: 67608c97c8c50184680623a0e3f9afa7, type: 3}
   - {fileID: 4359377191940448949, guid: 8ce40b2496d23c141b5e16adfc4f7109, type: 3}
@@ -1409,19 +1409,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &5515737185942350248
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4850633588465362522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5
 --- !u!1 &5113256073995455623
 GameObject:
   m_ObjectHideFlags: 0

@@ -143,7 +143,10 @@ public class FogMeshSystem : MonoBehaviour
             for (int y = 0; y < gridSize.y; y++)
             {
                 if (fogGrid[x, y] == FogState.Visible)
+                {
                     fogGrid[x, y] = FogState.Explored;
+                    MarkTileDirty(new Vector2Int(x, y));
+                }
             }
         }
     }

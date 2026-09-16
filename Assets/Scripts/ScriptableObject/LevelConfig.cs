@@ -35,6 +35,7 @@ public class LevelConfig : ScriptableObject
         public OreType oreType;
     }
 
+    [Header("--------------关卡基本配置---------------")]
     [Header("关卡类型")]
     public LevelType type;
 
@@ -48,30 +49,26 @@ public class LevelConfig : ScriptableObject
     public MapConfig mapConfig;
     public GridConfig gridConfig;
 
-    [Header("可否选卡")]
-    public bool selectable = true;
+    [Header("墓碑生成情况")]
+    public int[] tombstoneData = new int[9];
 
-    [Header("锁卡槽")]
-    public int[] originSeedID;
+    [Header("是否生成小推车")]
+    public bool hasLawnMover = true;
 
-    [Header("是否生成箱子")]
-    public bool spawnCrate = true;
+    [Header("关卡氛围灯")]
+    public Color lightColor = new(1, 1, 1, 1);
 
-    [Header("每个箱子生成的时间间隔")]
-    public float spawnCrateDuration = 150;
+    [Header("关卡初始阳光")]
+    public int originSun = 50;
 
-    [Header("初始箱子")]
-    public List<OriginCrate> originCrates;
-
-    [Header("解锁植物ID")]
-    public int[] unLockPlantsID;
-
-    [Header("遇见的新僵尸ID")]
-    public int[] encounteredZombiesId;
+    [Header("排山倒海模式")]
+    public bool enableColumnLikeYouSeeEm = false;
 
     [Header("背景音乐")]
     public AudioClip[] bgm;
 
+    [Space(50)]
+    [Header("--------------出怪配置---------------")]
     [Header("总波数")]
     public int totalWave;
 
@@ -81,26 +78,34 @@ public class LevelConfig : ScriptableObject
     [Header("僵尸移速倍率")]
     public float zombieSpeedMagnification = 0.2f;
 
-    [Header("植物冷却倍率")]
-    public float cooldownMagnification = 1f;
-
     [Header("出怪倍率")]
     public float spawnMagnification = 1;
-
-    [Header("保护波数（即不受出怪倍率影响的波数）")]
-    public int protectWaveNumber = 5;
 
     [Header("本关僵尸列表")]
     public List<ZombieData> zombieList;
 
-    [Header("墓碑生成情况")]
-    public int[] tombstoneData = new int[9];
-
     [Header("本关Boss")]
     public List<ZombieData> bossList;
 
+    [Header("保护波数（即不受出怪倍率影响的波数）")]
+    public int protectWaveNumber = 5;
+
+    [Header("僵尸初始星级")]
+    public int originZombieRank = 1;
+
+    [Space(50)]
+    [Header("--------------卡片配置---------------")]
+    [Header("可否选卡")]
+    public bool selectable = true;
+
+    [Header("锁卡槽")]
+    public int[] originSeedID;
+
     [Header("初始植物【(0，0)为左下第一格】")]
     public List<OriginPlant> originPlants;
+
+    [Header("植物冷却倍率")]
+    public float cooldownMagnification = 1f;
 
     [Header("传送带种子")]
     public List<DisposableSeedWithWeight> conveyorBeltPlants;
@@ -114,18 +119,33 @@ public class LevelConfig : ScriptableObject
     [Header("一次性种子生成时间")]
     public float disposableSeedSpawnDuration = 60;
 
-    [Header("关卡氛围灯")]
-    public Color lightColor = new(1, 1, 1, 1);
-
-    [Header("关卡初始阳光")]
-    public int originSun = 50;
-
     [Header("植物初始星级")]
     public int originPlantRank = 1;
 
-    [Header("僵尸初始星级")]
-    public int originZombieRank = 1;
+    [Header("增援植物【(0，0)为左下第一格】")]
+    public List<ReforcementPlants> reinforcementPlants;
 
+    [Space(50)]
+    [Header("--------------箱子配置---------------")]
+    [Header("是否生成箱子")]
+    public bool spawnCrate = true;
+
+    [Header("每个箱子生成的时间间隔")]
+    public float spawnCrateDuration = 150;
+
+    [Header("初始箱子")]
+    public List<OriginCrate> originCrates;
+
+    [Space(50)]
+    [Header("--------------通关配置---------------")]
+    [Header("解锁植物ID")]
+    public int[] unLockPlantsID;
+
+    [Header("遇见的新僵尸ID")]
+    public int[] encounteredZombiesId;
+
+    [Space(50)]
+    [Header("--------------迷雾配置---------------")]
     [Header("是否生成迷雾")]
     public bool generateFog;
 
@@ -136,24 +156,25 @@ public class LevelConfig : ScriptableObject
     public Vector2Int fogXRange;
     public Vector2Int fogYRange;
 
-    [Header("排山倒海模式")]
-    public bool enableColumnLikeYouSeeEm = false;
-
-    [Header("增援植物【(0，0)为左下第一格】")]
-    public List<ReforcementPlants> reinforcementPlants;
-
+    [Space(50)]
+    [Header("--------------手推车配置---------------")]
     [Header("手推车是否可用")]
     public bool wheelBarrowUseable = true;
 
     [Header("手推车无冷却模式")]
     public bool wheelBarrowNoCooling;
 
-    [Header("是否生成小推车")]
-    public bool hasLawnMover = true;
-
+    [Space(50)]
+    [Header("--------------红警金融配置---------------")]
     [Header("矿石分布")]
     public List<OriginOre> originOres;
 
     [Header("初始资金")]
     public int originCash;
+
+    [Space(50)]
+    [Header("--------------房屋配置---------------")]
+    [Header("房屋血量")]
+    public int houseHealth = 1;
+
 }

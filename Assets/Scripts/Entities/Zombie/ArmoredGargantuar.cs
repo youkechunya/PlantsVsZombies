@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ArmoredGargantuar : GargantuarZombie
@@ -31,9 +32,30 @@ public class ArmoredGargantuar : GargantuarZombie
         {
             if (totalRow == 6 && (i == 2 || i == 3))
                 continue;
-            spawner.SpawnZombie(gargantuar.name, 0f, i);
+            
+            SpawnZombie(gargantuar.name, 0f, i);
         }
         spawn = true;
+    }
+
+    public void SpawnZombie(string zombieName, float speedModifier, int spawnRow)
+    {
+        GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
+        BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
+        zombie.Row = spawnRow;
+        zombie.UpdateSortingLayer();
+        float speedModifierPercent = speedModifier;
+        zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
+        newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
+        float randomOffset = Random.Range(-0.5f, 0.5f);
+        Vector3 spawnPosition = new(0.7f * LevelManager.Instance.levelConfig.gridConfig.Cols
+            + LevelManager.Instance.levelConfig.gridConfig.zombieSpawnOffset
+            + randomOffset,
+            LevelManager.Instance.levelConfig.gridConfig.TopRowY
+            - spawnRow * LevelManager.Instance.rowOffset);
+        newZombie.transform.position = spawnPosition + zombie.spawnOffset;
+        zombie.WaitingStart = false;
+        newZombie.GetComponent<VeterancySystem>().OriginRank(OriginRank);
     }
 
     public override void SpawnImp()

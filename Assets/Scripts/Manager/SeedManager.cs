@@ -94,7 +94,7 @@ public class SeedManager : MonoBehaviour
     public void Initialized(FactionConfig factionConfig)
     {
         plantList = factionConfig.seedDatas;
-        if (factionConfig.playerFaction == PlayerFactionType.DefaultPlant)
+        if (factionConfig.playerFactionType == FactionType.DefaultPlant)
         {
             for (int i = 0; i < GlobalManager.Instance.unlockPlant.Length; i++)
             {
@@ -107,7 +107,7 @@ public class SeedManager : MonoBehaviour
                     seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = factionConfig.seedDatas[i].icon;
                     seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = factionConfig.seedDatas[i].cost.ToString();
                     SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
-                    seedChooserConfig.titleText = factionConfig.seedDatas[i].plantName;
+                    seedChooserConfig.titleText = factionConfig.seedDatas[i].objectName;
                     seedChooserConfig.descriptionText = factionConfig.seedDatas[i].description;
                     seedChooserConfig.cardID = factionConfig.seedDatas[i].id;
                     seedChooserConfig.seedData = factionConfig.seedDatas[i];
@@ -129,7 +129,7 @@ public class SeedManager : MonoBehaviour
                 seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = factionConfig.seedDatas[i].icon;
                 seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = factionConfig.seedDatas[i].cost.ToString();
                 SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
-                seedChooserConfig.titleText = factionConfig.seedDatas[i].plantName;
+                seedChooserConfig.titleText = factionConfig.seedDatas[i].objectName;
                 seedChooserConfig.descriptionText = factionConfig.seedDatas[i].description;
                 seedChooserConfig.cardID = factionConfig.seedDatas[i].id;
                 seedChooserConfig.seedData = factionConfig.seedDatas[i];
@@ -220,19 +220,19 @@ public class SeedManager : MonoBehaviour
         obj.transform.Find("Cost").GetComponent<TMP_Text>().text = seed.seedData.cost.ToString();
         Seed objSeed = obj.GetComponent<Seed>();
         objSeed.seedData = seed.seedData;
-        objSeed.plant = seed.seedData.plant;
+        objSeed.unit = seed.seedData.prefab;
         objSeed.cost = seed.seedData.cost;
         objSeed.disable = obj.transform.Find("Disable").gameObject;
         objSeed.disable.SetActive(false);
         objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
         objSeed.cooldown = seed.seedData.cooldown;
-        if (!objSeed.plant.TryGetComponent(out BaseSkill _))
-            objSeed.SeedChooseName = seed.seedData.plant.name.Replace("(Clone)", "");
+        if (!objSeed.unit.TryGetComponent(out BaseSkill _))
+            objSeed.SeedChooseName = seed.seedData.prefab.name.Replace("(Clone)", "");
         else
-            objSeed.SkillName = seed.seedData.plant.name.Replace("(Clone)", "");
+            objSeed.SkillName = seed.seedData.prefab.name.Replace("(Clone)", "");
         objSeed.originRank = config.originPlantRank;
         objSeed.LevelConfig = config;
-        objSeed.titleText = seed.seedData.plantName;
+        objSeed.titleText = seed.seedData.objectName;
 
         selectedSeedList.Add(objSeed);
         // 获取卡片的 RectTransform
@@ -270,19 +270,19 @@ public class SeedManager : MonoBehaviour
         obj.transform.Find("Cost").GetComponent<TMP_Text>().text = seedData.cost.ToString();
         Seed objSeed = obj.GetComponent<Seed>();
         objSeed.seedData = seedData;
-        objSeed.plant = seedData.plant;
+        objSeed.unit = seedData.prefab;
         objSeed.cost = seedData.cost;
         objSeed.disable = obj.transform.Find("Disable").gameObject;
         objSeed.disable.SetActive(false);
         objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
         objSeed.cooldown = seedData.cooldown;
-        if (!objSeed.plant.TryGetComponent(out BaseSkill _))
-            objSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        if (!objSeed.unit.TryGetComponent(out BaseSkill _))
+            objSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
         else
-            objSeed.SkillName = seedData.plant.name.Replace("(Clone)", "");
+            objSeed.SkillName = seedData.prefab.name.Replace("(Clone)", "");
         objSeed.originRank = config.originPlantRank;
         objSeed.LevelConfig = config;
-        objSeed.titleText = seedData.plantName;
+        objSeed.titleText = seedData.objectName;
         // 获取卡片的 RectTransform
         RectTransform objTransform = obj.GetComponent<RectTransform>();
         // 设置卡片定点

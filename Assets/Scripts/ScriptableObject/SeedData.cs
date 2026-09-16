@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewSeedConfig", menuName = "PVZ/SeedData")]
 public class SeedData : ScriptableObject
@@ -8,12 +9,14 @@ public class SeedData : ScriptableObject
     public Sprite background;
     [Header("背景颜色")]
     public Color color;
-    [Header("植物名")]
-    public string plantName;
-    [Header("植物图片")]
+    [Header("实体名称")]
+    [FormerlySerializedAs("plantName")]
+    public string objectName;
+    [Header("图片")]
     public Sprite icon;
-    [Header("植物预制体")]
-    public GameObject plant;
+    [Header("预制体")]
+    [FormerlySerializedAs("plant")]
+    public GameObject prefab;
     [Header("植物造价")]
     public int cost;
     [Header("植物冷却时长")]

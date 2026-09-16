@@ -438,6 +438,8 @@ public class BaseCharacter : DamageableObject
         isGrab = false;
         bungi = false;
 
+        Pause = false;
+
         // ÷ÿ÷√ÀŸ∂»
         masterSpeed.ResetValue();
 
@@ -573,7 +575,7 @@ public class BaseCharacter : DamageableObject
         {
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitPromoted);
         }
-        AudioManager.Instance.sfxPool.PlaySFX(SfxType.UPGRADE);
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.upgrade);
         StartCoroutine(VeterancyUpIEnumerator(brightness));
         VeterancyUpEvent();
     }
@@ -599,11 +601,7 @@ public class BaseCharacter : DamageableObject
     /// </summary>
     public void VeterancyUpEvent()
     {
-        int beforeUpgradeHP = (int)maxHealth.GetValue();
-        maxHealth.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
         masterSpeed.AddModifier(new AttributeModifier(0.2f, ModifierType.Percent, null));
-        int recoverHealth = (int)maxHealth.GetValue() - beforeUpgradeHP;
-        Health += recoverHealth;
         ProperityUpgrade();
         SpecialUpgrade();
     }

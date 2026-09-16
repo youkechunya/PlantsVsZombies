@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Stinky : BaseCharacter
+public class Stinky : BaseUnit
 {
     private enum StinkyState
     {

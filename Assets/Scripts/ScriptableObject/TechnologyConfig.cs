@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "PVZ/TechnologyConfig")]
+[CreateAssetMenu(menuName = "PVZ/RedAlert2/TechnologyConfig")]
 public class TechnologyConfig : ScriptableObject
 {
     /// <summary>

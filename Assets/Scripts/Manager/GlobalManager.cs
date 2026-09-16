@@ -68,7 +68,7 @@ public class GlobalManager : MonoBehaviour
 
     private readonly int advantureLevelCount = 43;
     public bool[] advantureCompleted;
-    private readonly int miniGameCount = 14;
+    private readonly int miniGameCount = 15;
     public bool[] miniGameCompleted;
     private readonly int challengeCount = 14;
     public bool[] challengeCompleted;
@@ -121,7 +121,7 @@ public class GlobalManager : MonoBehaviour
 
     public void CloseBoard(GameObject obj)
     {
-        AudioManager.Instance.sfxPool.PlaySFX("buttonclick");
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.buttonClick);
         obj.SetActive(false);
         if (obj.name == "AlmanacBoard")
             openAlmanac = false;

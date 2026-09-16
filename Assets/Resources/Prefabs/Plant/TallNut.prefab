@@ -460,7 +460,6 @@ GameObject:
   - component: {fileID: 5579231662142727871}
   - component: {fileID: 3743779616710486069}
   - component: {fileID: -9039219692737119672}
-  - component: {fileID: -3182801039070547883}
   m_Layer: 9
   m_Name: TallNut
   m_TagString: Plant
@@ -521,11 +520,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36edd801f2b4c24697fadbe3c2393ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectPoolInitialized: 0
   originSize: 0.85
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
-  row: 0
+  cost: 0
+  armorType: 0
   characterConfig: {fileID: 11400000, guid: 7896c53431cd10b469dd7100910e42f9, type: 2}
   spawnOffset: {x: 0, y: 0.2, z: 0}
   epicUnit: 0
@@ -539,7 +540,6 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
   fragile: 0
@@ -564,7 +564,7 @@ MonoBehaviour:
   plantType: 0
   requirePlantType: 0
   movable: 0
-  watering: 0
+  wateringCan: {fileID: 0}
   originAppearance: {fileID: 21300000, guid: 001a417e5924ead48b31a7c406195795, type: 3}
   criticalAppearance1: {fileID: 21300000, guid: 443f905230fcf1d4196f7bd611f8ebfd, type: 3}
   criticalAppearance2: {fileID: 21300000, guid: c3b6b3cff9a0ce04eaba6fa53d9140f6, type: 3}
@@ -683,19 +683,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
---- !u!114 &-3182801039070547883
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4403649091270803263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d151efdc8fd16d418f7b51e060c95e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewRadius: 5
 --- !u!1 &7226156823617793247
 GameObject:
   m_ObjectHideFlags: 0

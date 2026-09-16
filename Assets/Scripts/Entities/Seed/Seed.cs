@@ -6,9 +6,9 @@ using UnityEngine.UI;
 public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
 {
     [HideInInspector] public SeedData seedData;
-    [Header("对应植物")]
-    public GameObject plant;
-    protected BasePlant plantConfig;
+    [Header("对应单位")]
+    public GameObject unit;
+    protected BaseCharacter characterConfig;
     [Header("价格")]
     public int cost;
 
@@ -71,7 +71,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
 
     protected virtual void Start()
     {
-        plantConfig = plant.GetComponent<BasePlant>();
+        characterConfig = unit.GetComponent<BaseCharacter>();
         cooldown *= LevelManager.Instance.levelConfig.cooldownMagnification;
     }
 
@@ -87,7 +87,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         if (PauseManager.Instance.isPause)
             return;
 
-        if (plantConfig != null && plantConfig.plantType.HasFlag(PlantType.BaseRequired) && LevelManager.Instance.ExistOnlyOneUnit(plantConfig.GetType()))
+        if (characterConfig != null && characterConfig.onlyOne && LevelManager.Instance.ExistOnlyOneUnit(characterConfig.GetType()))
         {
             currentCooldown = cooldown;
             coolDownImage.fillAmount = currentCooldown / cooldown;
@@ -161,17 +161,21 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
                 return;
             }
 
-            if (!spawnedPlant.TryGetComponent<PlantTip>(out var plantTip))
+            if (!spawnedPlant.TryGetComponent<BaseTip>(out var tip))
             {
-                Debug.LogError($"生成的{spawnedPlant}缺少 BeforePlace 脚本！猪笔: {seedChooseName}");
+                Debug.LogError($"生成的{spawnedPlant}缺少 BaseTip 脚本！猪笔: {seedChooseName}");
                 GameEvents.OnReturnToPool(seedChooseName, spawnedPlant);
                 return;
             }
-            plantTip.InitializedConfig(this, originRank, cost);
-            plantTip.Initialized();
+
+            if (tip is PlantTip plantTip)
+                plantTip.InitializedConfig(this, originRank, cost);
+            if (tip is ZombieTip zombieTip)
+                zombieTip.InitializedConfig(this, originRank, cost);
+            tip.Initialized();
 
             isSelected = true;
-            currentPlantTip = plantTip;
+            currentPlantTip = tip;
 
             AudioManager.Instance.sfxPool.PlaySFX("seedlift");
             isSpawning = true;

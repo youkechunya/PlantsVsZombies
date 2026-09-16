@@ -21,13 +21,13 @@ public class OptionMenu : MonoBehaviour
 
     public void CheckAlmanac()
     {
-        AudioManager.Instance.sfxPool.PlaySFX(SfxType.GRAVEBUTTON);
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.graveButton);
         GlobalManager.Instance.ui.OpenAlmanac();
     }
 
     public void Restart()
     {
-        AudioManager.Instance.sfxPool.PlaySFX(SfxType.GRAVEBUTTON);
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.graveButton);
         confirmRestart.SetActive(false);
         gameObject.SetActive(false);
         SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
@@ -48,7 +48,7 @@ public class OptionMenu : MonoBehaviour
 
     public void ReturnToGame()
     {
-        AudioManager.Instance.sfxPool.PlaySFX(SfxType.GRAVEBUTTON);
+        AudioManager.Instance.sfxPool.PlaySFX(SfxType.graveButton);
         GameEvents.OnGameUnPause?.Invoke();
     }
 

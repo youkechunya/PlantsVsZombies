@@ -62,16 +62,6 @@ public class PlantTip : BaseTip
         }
     }
 
-    private void InitializedTip()
-    {
-        // 从对象池中获取对应提示体
-        GameObject tip = ObjectPool.Instance.GetFromPool(name.Replace("(Clone)", "").Trim());
-        tip.GetComponent<SpriteRenderer>().sortingOrder = 0;
-        tip.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
-        tip.GetComponent<BaseTip>().enabled = false;
-        tips.Add(tip);
-    }
-
     private void UpdateBasePlantsLight(float lightness)
     {
         foreach (GameObject baseCharacter in currentBasePlants)
@@ -205,7 +195,6 @@ public class PlantTip : BaseTip
         else
             character.transform.position = placePos;
     }
-
 
     /// <summary>
     /// 处理种植特效

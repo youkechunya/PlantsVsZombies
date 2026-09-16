@@ -98,7 +98,7 @@ public class Crate : MonoBehaviour
                 }
                 break;
             case "RandomUnit":
-                AudioManager.Instance.sfxPool.PlaySFX("gcrafree");
+                AudioManager.Instance.sfxPool.PlaySFX(SfxType.freeTank);
                 if (getter.CompareTag("Zombie"))
                 {
                     CellType cell = GridManager.Instance.GetCellType(cellPosition);

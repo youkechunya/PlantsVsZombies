@@ -80,9 +80,9 @@ public class VeterancySystem : MonoBehaviour
     /// </summary>
     private void UpdateVeterancy()
     {
-        if (Rank == 1 && Experiment >= character.cost * 3)
+        if (Rank == 1 && Experiment > character.cost * 3)
             Rank = 2;
-        if (Rank == 2 && Experiment >= character.cost * 6)
+        if (Rank == 2 && Experiment > character.cost * 6)
             Rank = 3;
     }
 
@@ -98,11 +98,11 @@ public class VeterancySystem : MonoBehaviour
         {
             if (Rank == 1)
             {
-                Experiment = character.cost * 3;
+                Experiment = character.cost * 3 + 1;
             }
             else if (Rank == 2)
             {
-                Experiment = character.cost * 6;
+                Experiment = character.cost * 6 + 1;
             }
         }
     }

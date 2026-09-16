@@ -35,9 +35,9 @@ public class Airborne : BaseSkill
         seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
         seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
         ParachSeed parachSeed = seed.GetComponent<ParachSeed>();
-        parachSeed.plant = seedData.plant;
+        parachSeed.unit = seedData.prefab;
         parachSeed.originRank = rank;
-        parachSeed.SeedChooseName = seedData.plant.name.Replace("(Clone)", "");
+        parachSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
         parachSeed.LevelConfig = LevelManager.Instance.levelConfig;
         return seed;
     }

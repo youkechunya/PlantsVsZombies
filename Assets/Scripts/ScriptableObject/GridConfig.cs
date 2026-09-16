@@ -31,6 +31,8 @@ public class GridConfig : ScriptableObject
     public Vector2 gridCellSize = new(0.8f, 1f);
     public Vector2 gridCellGap = new(0, 0);
 
+    public float zombieSpawnOffset;
+
     [Header("œ‡ª˙≈‰÷√")]
     public bool cameraMovable;
 
