@@ -51,7 +51,7 @@ public class PickedBungiZombie : BaseZombie
         {
             int randomX = Random.Range(0, plants.Count);
             cellPosition = plants[randomX];
-            Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+            Row = cellPosition.y;
         }
         else
         {
@@ -82,12 +82,12 @@ public class PickedBungiZombie : BaseZombie
             plant.Pause = true;
             plant.transform.DOMoveY(9, 1f).OnComplete(() =>
             {
-                plant.InstantDead();
+                plant.InstantDead(gameObject);
             });
         }
         transform.DOMoveY(9, 1f).OnComplete(() =>
         {
-            InstantDead();
+            InstantDead(gameObject);
         });
     }
 

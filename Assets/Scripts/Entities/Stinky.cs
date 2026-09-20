@@ -113,7 +113,6 @@ public class Stinky : BaseUnit
         OnHealthBarUpdate?.Invoke();
         if (Health <= 0)
         {
-            IsDead = true;
             Dead(attacker);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
             return;
@@ -307,7 +306,7 @@ public class Stinky : BaseUnit
 
         for (int i = 0; i < cols; i++)
         {
-            Vector3Int position = new(i, LevelManager.Instance.totalRow - Row - 1);
+            Vector3Int position = new(i, Row);
             Ore ore = GridManager.Instance.GetOre(position);
             if (ore != null && ore.gameObject.activeInHierarchy)
             {

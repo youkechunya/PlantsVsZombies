@@ -74,7 +74,7 @@ public class BungiZombie : BaseZombie
         {
             int randomX = Random.Range(0, plants.Count);
             cellPosition = plants[randomX];
-            Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+            Row = cellPosition.y;
         }
         else
         {
@@ -168,13 +168,13 @@ public class BungiZombie : BaseZombie
                     {
                         if (targetObj.activeInHierarchy)
                             GameEvents.OnReturnToPool(targetObj.name, targetObj);
-                        InstantDead();
+                        InstantDead(gameObject);
                     });
                 });
         });
     }
 
-    public override void BounceOff()
+    public override void BounceOff(GameObject caster)
     {
         if (spawnZombie != null)
         {
@@ -183,17 +183,17 @@ public class BungiZombie : BaseZombie
 
             if (!spawnZombie.IsDead)
             {
-                spawnZombie.InstantDead();
+                spawnZombie.InstantDead(caster);
             }
             spawnZombie = null;
         }
 
         if (targetObj != null && targetObj.activeInHierarchy)
         {
-            InstantDead();
+            InstantDead(caster);
             targetObj = null;
         }
-        base.BounceOff();
+        base.BounceOff(caster);
     }
 
     public void Move()
@@ -204,14 +204,14 @@ public class BungiZombie : BaseZombie
             plant.Pause = true;
             plant.transform.DOMoveY(9, 1f).OnComplete(() =>
             {
-                plant.InstantDead();
+                plant.InstantDead(gameObject);
             });
         }
         transform.DOMoveY(9, 1f).OnComplete(() =>
         {
             if (targetObj.activeInHierarchy)
                 GameEvents.OnReturnToPool(targetObj.name, targetObj);
-            InstantDead();
+            InstantDead(gameObject);
         });
     }
 
@@ -250,7 +250,7 @@ public class BungiZombie : BaseZombie
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject attacker)
     {
         if (spawnZombie != null)
         {
@@ -259,6 +259,6 @@ public class BungiZombie : BaseZombie
         }
         if (targetObj != null && targetObj.activeInHierarchy)
             GameEvents.OnReturnToPool(targetObj.name, targetObj);
-        base.InstantDead();
+        base.InstantDead(attacker);
     }
 }

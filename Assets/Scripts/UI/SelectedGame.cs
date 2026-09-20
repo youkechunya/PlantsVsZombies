@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -5,23 +6,39 @@ using UnityEngine.SceneManagement;
 
 public class SelectedGame : MonoBehaviour
 {
+    private RectTransform rectTransform;
+
     public TMP_Text title;
 
     [SerializeField] private TMP_Dropdown adjutantDropdown;
     [SerializeField] private TMP_Dropdown factionDropdown;
     [SerializeField] private List<FactionConfig> factionConfigs;
+    [SerializeField] private List<AdjutantType> adjutants;
 
     /// <summary>
     /// πÿø®≈‰÷√
     /// </summary>
     public LevelConfig levelConfig;
 
+    private void Awake()
+    {
+        rectTransform = GetComponent<RectTransform>();
+    }
+
+    private void OnEnable()
+    {
+        rectTransform.anchoredPosition = new Vector2(0, -Screen.height / 2);
+        rectTransform.localScale = Vector2.zero;
+        rectTransform.DOAnchorPos(new Vector2(0, 0), 0.2f);
+        rectTransform.DOScale(Vector3.one, 0.2f);
+    }
+
     public void StartGame()
     {
         LevelPackage levelPackage = new()
         {
             levelConfig = levelConfig,
-            Adjutant = (AdjutantType)adjutantDropdown.value,
+            Adjutant = adjutants[adjutantDropdown.value],
             factionConfig = factionConfigs[factionDropdown.value],
         };
         GlobalManager.Instance.currentLevelPackage = levelPackage;
@@ -44,7 +61,7 @@ public class LevelPackage
         set
         {
             adjutant = value;
-            
+
             if (adjutant == AdjutantType.Eva)
             {
                 adjutantColor = Color.blue;
@@ -52,6 +69,10 @@ public class LevelPackage
             else if (adjutant == AdjutantType.Sofia)
             {
                 adjutantColor = Color.red;
+            }
+            else if (adjutant == AdjutantType.Yuri)
+            {
+                adjutantColor = Color.red + Color.blue;
             }
             else
             {

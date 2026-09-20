@@ -41,7 +41,7 @@ public class TombstoneManager : MonoBehaviour
                     Tombstone stone = obj.GetComponent<Tombstone>();
                     stone.stone.sprite = tombstones[randomStone];
                     stone.mound.sprite = mounds[randomStone];
-                    stone.row = levelManager.totalRow - position.y - 1;
+                    stone.row = position.y;
                     obj.transform.position = GridManager.grid.GetCellCenterWorld(position);
                     GridManager.Instance.AddTombstone(stone, position);
                 }

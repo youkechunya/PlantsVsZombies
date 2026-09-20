@@ -17,7 +17,7 @@ public class Ice : MonoBehaviour
         {
             for (int i = 0; i < LevelManager.Instance.levelConfig.gridConfig.Cols; i++)
             {
-                GridManager.Instance.RemoveIce(new Vector3Int(i, LevelManager.Instance.totalRow - row - 1));
+                GridManager.Instance.RemoveIce(new Vector3Int(i, row));
             }
             Destroy(gameObject);
         }

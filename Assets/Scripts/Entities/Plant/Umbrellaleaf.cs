@@ -130,7 +130,7 @@ public class Umbrellaleaf : BasePlant
         if (enemy == null) return;
 
         AudioManager.Instance.sfxPool.PlaySFX("boing");
-        enemy.BounceOff();
+        enemy.BounceOff(gameObject);
     }
     private void LaunchProjectile(BaseProjectile projectile)
     {

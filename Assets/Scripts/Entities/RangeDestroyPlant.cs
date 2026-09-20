@@ -25,7 +25,7 @@ public class RangeDestroyPlant : MonoBehaviour
                     break;
                 if (basePlant is CharredPlant || basePlant is IceShroom)
                 {
-                    basePlant.InstantDead();
+                    basePlant.InstantDead(gameObject);
                 }
                 else
                 {

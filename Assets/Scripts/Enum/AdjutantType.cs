@@ -7,5 +7,9 @@ public enum AdjutantType
     /// <summary>
     /// Ë÷·Ææ«£¨ËÕ¾ü£©
     /// </summary>
-    Sofia
+    Sofia,
+    /// <summary>
+    /// ÓÈÀï
+    /// </summary>
+    Yuri
 }

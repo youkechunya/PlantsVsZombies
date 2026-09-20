@@ -20,14 +20,14 @@ public class LilyPad : BaseGroundPlant
         base.RemoveFromBaseGroundPlant();
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject attacker)
     {
         if (Plant == null)
         {
-            base.InstantDead();
+            base.InstantDead(attacker);
         }
         else
-            Plant.InstantDead();
+            Plant.InstantDead(attacker);
     }
 
     protected override void DeadEvent(GameObject attacker)

@@ -446,7 +446,7 @@ public class WheelBarrow : Prop
         SetPlantFinalPosition();
 
         // 更新行信息
-        currentPlant.Row = LevelManager.Instance.totalRow - cellPosition.y - 1; ;
+        currentPlant.Row = cellPosition.y; ;
 
         currentPlant.UpdateSortingLayer();
     }

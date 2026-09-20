@@ -55,7 +55,7 @@ public class ConstructionTip : BaseTip
 
         BaseConstruction baseConstruction = constructionObj.GetComponent<BaseConstruction>();
 
-        baseConstruction.Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+        baseConstruction.Row = cellPosition.y;
         baseConstruction.UpdateSortingLayer();
         baseConstruction.technologyType = technology.technologyType;
         baseConstruction.cost = technology.cost;

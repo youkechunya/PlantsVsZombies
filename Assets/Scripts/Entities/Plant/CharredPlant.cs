@@ -9,6 +9,11 @@ public class CharredPlant : BasePlant
     /// ±¬Õ¨·¶Î§
     /// </summary>
     [SerializeField] protected float explodeRange;
+    public float ExplodeRange
+    {
+        get { return explodeRange; }
+        set { explodeRange = value; }
+    }
     protected HashSet<int> effectRows = new();
 
     /// <summary>
@@ -80,7 +85,7 @@ public class CharredPlant : BasePlant
         }
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject attacker)
     {
         if (!readyExplosion)
         {

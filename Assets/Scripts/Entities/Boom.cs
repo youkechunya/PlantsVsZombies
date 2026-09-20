@@ -74,7 +74,7 @@ public class Boom : MonoBehaviour
                     zombie.CancelFrozen();
                 }
                 if (radiance)
-                    Util.SpawnSun(ObjectName.Sun, zombie.transform.position, 5);
+                    Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
                 zombie.TakeDamage(Owner, damage, transform.position, DamageType);
                 if (owner != null)
                     zombie.charredPlants.Add(owner);
@@ -87,14 +87,14 @@ public class Boom : MonoBehaviour
                 if (plant.charredPlants.Contains(owner))
                     continue;
                 if (DamageType == DamageType.True && plant.Health <= damage)
-                    plant.InstantDead();
+                    plant.InstantDead(gameObject);
                 else
                     plant.TakeDamage(Owner, damage, transform.position, DamageType);
                 plant.charredPlants.Add(owner);
                 effectCharacter.Add(plant);
 
                 if (radiance)
-                    Util.SpawnSun(ObjectName.Sun, plant.transform.position, 5);
+                    Util.SpawnSunOrBrain(ObjectName.Sun, plant.transform.position, 5);
             }
             else if (collider.TryGetComponent(out BossBall ball))
             {

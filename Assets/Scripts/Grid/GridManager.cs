@@ -842,7 +842,7 @@ public class GridManager : MonoBehaviour
     }
 
 
-    private bool IsGroundPlaceable(BaseConstruction construction, Vector3Int position)
+    private bool IsGroundPlaceable(BaseConstruction _, Vector3Int position)
     {
         return !HasMainPlant(position) && !HasTombstone(position) && !HasOre(position) && !HasGroundPlant(position) && !HasConstruction(position);
     }
@@ -890,6 +890,8 @@ public class GridManager : MonoBehaviour
     /// <param name="isMove"></param>
     public void UpdateGridAfterPlacePlant(BasePlant plant, Vector3Int position, bool isMove)
     {
+        if (plant.onlyOne)
+            LevelManager.Instance.AddOnlyOneUnit(plant.GetType());
         if (plant.plantType.HasFlag(PlantType.BaseRequired))
         {
             if (plant is Cattail cattail)
@@ -928,7 +930,6 @@ public class GridManager : MonoBehaviour
                 }
                 AddMainPlant(plant, position);
             }
-            LevelManager.Instance.AddOnlyOneUnit(plant.GetType());
         }
         if (plant.plantType.HasFlag(PlantType.LilyPad))
         {
@@ -955,6 +956,8 @@ public class GridManager : MonoBehaviour
 
     public void UpdateGridAfterRemovePlant(BasePlant plant, Vector3Int position)
     {
+        if (plant.onlyOne)
+            LevelManager.Instance.RemoveOnlyOneUnit(plant.GetType());
         if (plant.plantType.HasFlag(PlantType.BaseRequired))
         {
             if (plant is CobCannon)
@@ -967,7 +970,6 @@ public class GridManager : MonoBehaviour
             else
             {
                 RemoveMainPlant(position);
-                LevelManager.Instance.RemoveOnlyOneUnit(plant.GetType());
             }
         }
         if (plant.plantType.HasFlag(PlantType.LilyPad))
@@ -993,9 +995,68 @@ public class GridManager : MonoBehaviour
         AddConstruction(construction, position);
     }
 
-    public void UpdateGridAfterRemoveConstruction(BaseConstruction construction, Vector3Int position)
+    public void UpdateGridAfterRemoveConstruction(BaseConstruction _, Vector3Int position)
     {
         RemoveConstruction(position);
     }
     #endregion
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (boxInfos == null) return;
+
+        int cols = boxInfos.GetLength(0);
+        int rows = boxInfos.GetLength(1);
+
+        if (grid == null) return;
+
+        // 保存原 Gizmos 颜色和矩阵
+        Color oldColor = Gizmos.color;
+        Matrix4x4 oldMatrix = Gizmos.matrix;
+
+        // 应用 Grid 的变换，使 Gizmos 与格子对齐
+        Gizmos.matrix = grid.transform.localToWorldMatrix;
+
+        Gizmos.color = Color.green;
+
+        for (int x = 0; x < cols; x++)
+        {
+            for (int y = 0; y < rows; y++)
+            {
+                // 计算格子中心（Grid 本地空间）
+                Vector3 center = grid.GetCellCenterLocal(new Vector3Int(x, y, 0));
+
+                // 根据 Grid 布局计算格子大小
+                Vector3 size;
+                if (grid.cellLayout == GridLayout.CellLayout.Rectangle)
+                {
+                    size = new Vector3(grid.cellSize.x, grid.cellSize.y, 0f);
+                }
+                else if (grid.cellLayout == GridLayout.CellLayout.Isometric)
+                {
+                    // 等距布局下，格子实际占据的本地空间范围
+                    size = new Vector3(grid.cellSize.x, grid.cellSize.y, 0f);
+                }
+                else
+                {
+                    size = new Vector3(grid.cellSize.x, grid.cellSize.y, 0f);
+                }
+
+                // 绘制边框（只画线框，不填充）
+                Gizmos.DrawWireCube(center, size);
+
+#if UNITY_EDITOR
+                // 显示坐标文字
+                Vector3 worldCenter = grid.transform.TransformPoint(center);
+                UnityEditor.Handles.Label(worldCenter, $"({x},{y})");
+#endif
+            }
+        }
+
+        // 恢复 Gizmos 状态
+        Gizmos.color = oldColor;
+        Gizmos.matrix = oldMatrix;
+    }
+#endif
 }

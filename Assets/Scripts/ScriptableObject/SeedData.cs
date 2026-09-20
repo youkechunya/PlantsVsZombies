@@ -17,10 +17,12 @@ public class SeedData : ScriptableObject
     [Header("预制体")]
     [FormerlySerializedAs("plant")]
     public GameObject prefab;
-    [Header("植物造价")]
+    [Header("造价")]
     public int cost;
-    [Header("植物冷却时长")]
+    [Header("冷却时长")]
     public float cooldown;
+    [Header("卡片类型")]
+    public PlantCategory objectType;
 
     [Space(10)]
     [Header("卡片ID")]

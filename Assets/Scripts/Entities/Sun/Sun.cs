@@ -11,25 +11,38 @@ public class Sun : MonoBehaviour
         set
         {
             sunValue = value;
-            transform.localScale = Vector3.one * Mathf.Min((float)sunValue / 25.0f, 0.8f);
+            transform.localScale = Vector3.zero;
+            transform.DOScale(Vector3.one * Mathf.Min((float)sunValue / 25.0f, 0.8f), 0.5f);
             StartCoroutine(AutoCollector());
         }
     }
 
     IEnumerator AutoCollector()
     {
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.5f);
         Collect();
     }
 
     private void Collect()
     {
-        AudioManager.Instance.sfxPool.PlaySFX("points");
-        transform.DOMove(SunManager.Instance.BankCollectorPos, 1f).OnComplete(() =>
+        if (LevelRecorder.Instance.plantSpawner == null)
         {
-            SunManager.Instance.Sun += sunValue;
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
-        });
-        transform.DOScale(new Vector3(0, 0, 0), 1f);
+            AudioManager.Instance.sfxPool.PlaySFX("points");
+            transform.DOMove(SunManager.Instance.BankCollectorPos, 1f).OnComplete(() =>
+            {
+                SunManager.Instance.Sun += sunValue;
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            });
+            transform.DOScale(new Vector3(0, 0, 0), 1f);
+        }
+        else
+        {
+            transform.DOMove(SunManager.Instance.BankCollectorPos, 1f).OnComplete(() =>
+            {
+                LevelRecorder.Instance.plantSpawner.sun += sunValue;
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            });
+            transform.DOScale(new Vector3(0, 0, 0), 1f);
+        }
     }
 }

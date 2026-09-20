@@ -68,7 +68,7 @@ public class LevelConfig : ScriptableObject
     public AudioClip[] bgm;
 
     [Space(50)]
-    [Header("--------------出怪配置---------------")]
+    [Header("--------------僵尸出怪配置---------------")]
     [Header("总波数")]
     public int totalWave;
 
@@ -94,7 +94,7 @@ public class LevelConfig : ScriptableObject
     public int originZombieRank = 1;
 
     [Space(50)]
-    [Header("--------------卡片配置---------------")]
+    [Header("--------------玩家卡片配置---------------")]
     [Header("可否选卡")]
     public bool selectable = true;
 
@@ -177,4 +177,11 @@ public class LevelConfig : ScriptableObject
     [Header("房屋血量")]
     public int houseHealth = 1;
 
+
+    [Space(50)]
+    [Header("--------------敌方卡片配置---------------")]
+    [Header("本关卡是否为僵尸方")]
+    public bool zombieFaction;
+    [Header("敌方植物卡片")]
+    public List<SeedData> plantSeeds;
 }

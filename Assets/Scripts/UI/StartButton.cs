@@ -72,6 +72,8 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         startText.SetActive(true);
         yield return new WaitForSeconds(2f);
         LevelManager.Instance.inStartAnimating = false;
+        if (LevelRecorder.Instance != null)
+            LevelRecorder.Instance.startGame = true;
         if (LevelManager.Instance.levelConfig.conveyorBeltPlants.Count > 0)
         {
             StartCoroutine(EnableConveyorBelt());
@@ -108,26 +110,11 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     /// </summary>
     private void SpawnCleaner()
     {
-        float y = 1.6f, eachCarInterval = levelConfig.gridConfig.EachRowOffset;
         int rows = levelConfig.gridConfig.Rows;
 
         for (int i = 0; i < rows; i++)
         {
-            GameObject cleaner;
-            if (levelConfig.mapConfig.onRoof)
-            {
-                cleaner = Instantiate(roofCleaner, new Vector2(-3.7f, y), Quaternion.identity);
-            }
-            else
-            {
-                if (rows == 6 && (i == 2 || i == 3))
-                    cleaner = Instantiate(poolCleaner, new Vector2(-3.7f, y), Quaternion.identity);
-                else
-                    cleaner = Instantiate(lawnMower, new Vector2(-3.7f, y), Quaternion.identity);
-            }
-            y -= eachCarInterval;
-            cleaner.GetComponent<LawnMover>().belongRow = i;
-            cleaner.transform.DOMoveX(-3.18f, 0.5f);
+            Util.SpawnCleaner(i, levelConfig);
         }
     }
 }

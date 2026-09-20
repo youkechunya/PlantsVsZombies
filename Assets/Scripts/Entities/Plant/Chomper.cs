@@ -141,7 +141,7 @@ public class Chomper : BasePlant
             }
             chomping = true;
             swallowGetExp = target.cost * target.GetComponent<VeterancySystem>().Rank;
-            target.InstantDead();
+            target.InstantDead(gameObject);
             animator.SetBool("Chomping", true);
             animator.SetBool("Swallow", false);
         }

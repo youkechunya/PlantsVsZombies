@@ -53,7 +53,7 @@ public class Shovel : Prop
                     ladder.RemoveLadder();
                 }
 
-                Util.SpawnSun(ObjectName.Sun, transform.position, plant.cost / 2);
+                Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, plant.cost / 2);
             }
             else if (currentFocusObject is BaseConstruction construction)
             {

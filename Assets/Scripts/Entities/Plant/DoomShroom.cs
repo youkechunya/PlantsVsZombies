@@ -75,7 +75,7 @@ public class DoomShroom : CharredPlant
         }
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject attacker)
     {
         if (shroom.IsSleeping)
         {
@@ -87,6 +87,6 @@ public class DoomShroom : CharredPlant
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         else
-            base.InstantDead();
+            base.InstantDead(attacker);
     }
 }

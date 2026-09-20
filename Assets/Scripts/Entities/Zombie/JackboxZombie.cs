@@ -105,7 +105,7 @@ public class JackboxZombie : BaseZombie
         {
             InitializedExplosion(DamageType.Physics, 100, 999);
         }
-        InstantDead();
+        InstantDead(gameObject);
     }
 
     protected void InitializedExplosion(DamageType damageType, int damage, float range)

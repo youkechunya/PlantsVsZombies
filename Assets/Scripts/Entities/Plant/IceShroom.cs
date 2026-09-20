@@ -62,7 +62,7 @@ public class IceShroom : BasePlant
             }
 
             if (radiance)
-                Util.SpawnSun(ObjectName.Sun, zombie.transform.position, 5);
+                Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
         }
 
         bossBalls.Clear();
@@ -82,7 +82,7 @@ public class IceShroom : BasePlant
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject attacker)
     {
         if (shroom.IsSleeping)
         {

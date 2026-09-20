@@ -57,7 +57,7 @@ public class GloomShroom : FumeShroom
             }
             zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
             if (radiance)
-                Util.SpawnSun(ObjectName.Sun, zombie.transform.position, 5);
+                Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
         }
 
         if (Elite)

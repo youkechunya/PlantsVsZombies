@@ -114,7 +114,7 @@ public class Squash : BasePlant
         foreach (var hitObject in hitObjects)
         {
             if (hitObject is BaseCharacter character && character.Health <= 1800)
-                character.InstantDead();
+                character.InstantDead(gameObject);
             else
                 hitObject.TakeDamage(gameObject, 1800, transform.position, DamageType.Physics);
         }

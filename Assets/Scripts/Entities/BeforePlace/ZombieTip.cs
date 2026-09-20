@@ -73,7 +73,7 @@ public class ZombieTip : BaseTip
 
     protected override bool TipShowableCondition()
     {
-        return true;
+        return GridManager.Instance.CheckLegalGrid(cellPosition);
     }
 
     protected override bool PlaceCondition() { return true; }
@@ -105,6 +105,8 @@ public class ZombieTip : BaseTip
     private void PlaceZombie(int row)
     {
         ZombieSpawner.Instance.PlayerAddZombie(zombieType, row);
+        if (baseZombie.onlyOne)
+            LevelManager.Instance.AddOnlyOneUnit(baseZombie.GetType());
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
     }
 

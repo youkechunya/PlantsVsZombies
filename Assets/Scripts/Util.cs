@@ -88,21 +88,23 @@ public static class Util
             .SetEase(Ease.OutQuad);
     }
 
-    public static GameObject SpawnSun(string sun, Vector3 spawnPoint, int sunValue)
+    public static GameObject SpawnSunOrBrain(string name, Vector3 spawnPoint, int value)
     {
         // 获取阳光
-        GameObject sunObj = ObjectPool.Instance.GetFromPool(sun);
+        GameObject obj = ObjectPool.Instance.GetFromPool(name);
 
-        if (sunObj == null)
+        if (obj == null)
             return null;
 
-        sunObj.transform.position = spawnPoint;
+        obj.transform.position = spawnPoint;
         // 随机偏移
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-        if (sunObj.TryGetComponent(out Sun sunScript))
-            sunScript.SunValue = sunValue;
-        ParabolicMotion(sunObj.transform, spawnPoint, new Vector2(spawnPoint.x + xOffset, spawnPoint.y));
-        return sunObj;
+        if (obj.TryGetComponent(out Sun sunScript))
+            sunScript.SunValue = value;
+        if (obj.TryGetComponent(out Brain brainScript))
+            brainScript.BrainValue = value;
+        ParabolicMotion(obj.transform, spawnPoint, new Vector2(spawnPoint.x + xOffset, spawnPoint.y));
+        return obj;
     }
 
     /// <summary>
@@ -146,7 +148,7 @@ public static class Util
 
         // 将当前信息赋给 cellPosition 脚本
         basePlant.cellPosition = cellPosition;
-        basePlant.Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+        basePlant.Row = cellPosition.y;
         basePlant.UpdateSortingLayer();
 
         if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
@@ -231,5 +233,55 @@ public static class Util
                 return param.type;
         }
         return null;
+    }
+
+    public static void ShovelRemovePlant(Vector3Int cellPosition)
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("plant2");
+        BasePlant plant = GridManager.Instance.GetBoxMainPlant(cellPosition);
+        if (plant == null)
+            return;
+        if (plant.baseGroundPlant != null)
+        {
+            plant.baseGroundPlant.RemoveFromBaseGroundPlant();
+        }
+        GridManager.Instance.UpdateGridAfterRemovePlant(plant, cellPosition);
+        GameEvents.OnReturnToPool(plant.name, plant.gameObject);
+
+        Ladder ladder = GridManager.Instance.GetLadder(cellPosition);
+        if (ladder != null)
+        {
+            ladder.RemoveLadder();
+        }
+
+        SpawnSunOrBrain(ObjectName.Sun, plant.transform.position, plant.cost / 2);
+    }
+
+    /// <summary>
+    /// 生成小推车
+    /// </summary>
+    /// <param name="row"></param>
+    /// <param name="levelConfig"></param>
+    public static LawnMover SpawnCleaner(int row, LevelConfig levelConfig)
+    {
+        float y = 1.6f - levelConfig.gridConfig.EachRowOffset * row;
+
+        GameObject cleaner;
+        if (levelConfig.mapConfig.onRoof)
+        {
+            cleaner = ObjectPool.Instance.GetFromPool(ObjectName.RoofCleaner);
+        }
+        else
+        {
+            if (levelConfig.mapConfig.hasPool && (row == 2 || row == 3))
+                cleaner = ObjectPool.Instance.GetFromPool(ObjectName.PoolCleaner);
+            else
+                cleaner = ObjectPool.Instance.GetFromPool(ObjectName.LawnMower);
+        }
+        cleaner.transform.SetPositionAndRotation(new Vector2(-3.7f, y), Quaternion.identity);
+        LawnMover mover = cleaner.GetComponent<LawnMover>();
+        mover.belongRow = row;
+        cleaner.transform.DOMoveX(-3.18f, 0.5f);
+        return mover;
     }
 }

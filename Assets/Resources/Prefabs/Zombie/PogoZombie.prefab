@@ -1141,19 +1141,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9535e91dde292ec4bbc6fdcf34a9fa43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: 6542fff227d13664d9bfc23e889e1376, type: 2}
+  objectPoolInitialized: 0
   originSize: 0.81
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: 0.55, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  row: 0
+  cost: 0
+  armorType: 0
+  onlyOne: 0
+  characterConfig: {fileID: 11400000, guid: 6542fff227d13664d9bfc23e889e1376, type: 2}
+  spawnOffset: {x: 0, y: 0.55, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
@@ -1163,13 +1163,14 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 2304176550592790020}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -1201,7 +1202,7 @@ MonoBehaviour:
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
-  zombieData: {fileID: 0}
+  zombieData: {fileID: 11400000, guid: ed1ffbe822ad5654092fd0939aef70bf, type: 2}
   jumpClip: {fileID: 7400000, guid: bb8d065216050b94a878f70865051258, type: 2}
   pogoSpriteRenderer: {fileID: 8818709262786283766}
   pogo: {fileID: 822397120, guid: 2517bdd40845efd48871a8b7a0f7ab61, type: 3}
@@ -2709,7 +2710,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &6874616364766151348
 GameObject:
   m_ObjectHideFlags: 0

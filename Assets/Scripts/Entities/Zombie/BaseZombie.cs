@@ -1,7 +1,9 @@
 using DG.Tweening;
 using System;
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public abstract class BaseZombie : BaseCharacter
 {
@@ -113,7 +115,7 @@ public abstract class BaseZombie : BaseCharacter
 
     protected string attackSound;
 
-    [SerializeField] protected ZombieData zombieData;
+    public ZombieData zombieData;
 
     protected Coroutine deadCoroutine;
     protected float deadEdge;
@@ -507,8 +509,11 @@ public abstract class BaseZombie : BaseCharacter
 
         base.Dead(attacker);
         DeadInWaveInfluence();
+        DeadInfluentToLevel(attacker);
         DeadEvent();
-        IsDead = true;
+
+        if (onlyOne)
+            LevelManager.Instance.RemoveOnlyOneUnit(GetType());
     }
 
     /// <summary>
@@ -600,13 +605,35 @@ public abstract class BaseZombie : BaseCharacter
         attack.AddModifier(new AttributeModifier(0.1f, ModifierType.Percent, null));
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject caster)
     {
-        base.InstantDead();
+        base.InstantDead(caster);
         DeadInWaveInfluence();
         IsDead = true;
+        DeadInfluentToLevel(caster);
         if (gameObject.activeInHierarchy)
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    private void DeadInfluentToLevel(GameObject attacker)
+    {
+        if (LevelManager.Instance != null && attacker != null)
+        {
+            if (attacker.TryGetComponent(out BasePlant plant))
+            {
+                // 如果玩家是僵尸阵营
+                if (LevelManager.Instance.levelConfig.zombieFaction)
+                {
+                    if (LevelRecorder.Instance.plantSpawner != null)
+                        LevelRecorder.Instance.plantSpawner.PlantGetContribution(plant.cellPosition, cost);
+
+
+                    Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 10);
+                }
+            }
+        }
+        if (LevelRecorder.Instance != null)
+            LevelRecorder.Instance.RemoveZombie(Row, this);
     }
 
     // 在动画器上调用
@@ -695,14 +722,15 @@ public abstract class BaseZombie : BaseCharacter
             }
         });
     }
-    public override void BounceOff()
+
+    public override void BounceOff(GameObject caster)
     {
         bungi = false;
         transform.DOKill();
         StopAllCoroutines();
         transform.DOMoveY(launchHeight, launchDuration)
             .SetEase(Ease.OutQuad)
-            .OnComplete(() => InstantDead());
+            .OnComplete(() => InstantDead(caster));
     }
 
     public bool IsArmorBlockBuff(Vector2 hitPoint)

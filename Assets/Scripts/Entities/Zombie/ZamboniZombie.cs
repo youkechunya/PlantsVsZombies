@@ -224,7 +224,6 @@ public class ZamboniZombie : BaseZombie
 
     private IEnumerator DeadIEnumerator()
     {
-        IsDead = true;
         ice.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
         ice.SetPosition(1, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
         currentMoveSpeed = 0;

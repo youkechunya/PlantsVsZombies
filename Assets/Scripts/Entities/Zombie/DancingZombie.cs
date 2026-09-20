@@ -319,11 +319,11 @@ public class DancingZombie : BaseZombie
         StartSpawn();
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject caster)
     {
         if (splotlightObj != null)
             GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
-        base.InstantDead();
+        base.InstantDead(caster);
     }
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);

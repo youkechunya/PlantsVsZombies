@@ -162,7 +162,7 @@ public class PlantTip : BaseTip
 
         BasePlant baseCharacter = characterObj.GetComponent<BasePlant>();
 
-        baseCharacter.Row = LevelManager.Instance.totalRow - cellPosition.y - 1;
+        baseCharacter.Row = cellPosition.y;
         baseCharacter.UpdateSortingLayer();
         SetPlantFinalPosition(characterObj, cellCenterWorldPos);
 

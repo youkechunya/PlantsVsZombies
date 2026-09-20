@@ -609,19 +609,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eb9ad6ec68b0b948ae0353ef106e217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterConfig: {fileID: 11400000, guid: 270a2a9b0d313bc4cbb11285247ca4d4, type: 2}
+  objectPoolInitialized: 0
   originSize: 0.83
-  fragile: 0
-  radiance: 0
-  bewitched: 0
-  currentSpeed: 0
-  sortingGroup: {fileID: 0}
-  spawnOffset: {x: 0, y: 0.05, z: 0}
-  health: 0
-  epicUnit: 0
-  mainPoint: {fileID: 0}
   brightness: 1
   spriteList: []
+  sortingGroup: {fileID: 0}
+  row: 0
+  cost: 0
+  armorType: 0
+  onlyOne: 0
+  characterConfig: {fileID: 11400000, guid: 270a2a9b0d313bc4cbb11285247ca4d4, type: 2}
+  spawnOffset: {x: 0, y: 0.05, z: 0}
+  epicUnit: 0
+  mainPoint: {fileID: 0}
   controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
@@ -631,13 +631,14 @@ MonoBehaviour:
   iceTrap: {fileID: 0}
   iceTrapPosition: {fileID: 0}
   butter: {fileID: 298499048232546002}
-  unitValue: 0
   upgradeCount: 0
   getArmor: 0
+  fragile: 0
+  radiance: 0
+  bewitched: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 512
-  row: 0
   inPool: 0
   isGrab: 0
   flying: 0
@@ -668,7 +669,7 @@ MonoBehaviour:
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
-  zombieData: {fileID: 0}
+  zombieData: {fileID: 11400000, guid: 7184f1d19831fe44b84a30f2a3a070d8, type: 2}
   isJump: 0
   originTag: Zombie
 --- !u!61 &2387508737219527785
@@ -1850,7 +1851,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visableChangeable: 0
+  visibleUpdatable: 1
 --- !u!1 &5484861909956490178
 GameObject:
   m_ObjectHideFlags: 0

@@ -437,6 +437,7 @@ public class BaseCharacter : DamageableObject
         inPool = false;
         isGrab = false;
         bungi = false;
+        IsInvincible = false;
 
         Pause = false;
 
@@ -520,12 +521,19 @@ public class BaseCharacter : DamageableObject
         if (isDead)
             return;
 
+        IsDead = true;
+
         if (attacker == null)
             return;
 
-        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+        if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction.ToString())
         {
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
+        }
+        else
+        {
+            if (LevelManager.Instance.playerFaction == PlayerFaction.Zombie)
+                Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 4);
         }
 
         CancelFrozen();
@@ -554,16 +562,20 @@ public class BaseCharacter : DamageableObject
         }
     }
 
-    public virtual void InstantDead() { }
+    public virtual void InstantDead(GameObject caster) { }
 
-    public virtual void BounceOff()
+    /// <summary>
+    /// ±»µ¯·É
+    /// </summary>
+    /// <param name="caster"></param>
+    public virtual void BounceOff(GameObject caster)
     {
         bungi = false;
         transform.DOKill();
         StopAllCoroutines();
         transform.DOMoveY(launchHeight, launchDuration)
             .SetEase(Ease.OutQuad)
-            .OnComplete(() => InstantDead());
+            .OnComplete(() => InstantDead(caster));
     }
 
     /// <summary>
@@ -571,7 +583,7 @@ public class BaseCharacter : DamageableObject
     /// </summary>
     private void VeterancyUp()
     {
-        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+        if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction.ToString())
         {
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitPromoted);
         }

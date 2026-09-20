@@ -70,7 +70,7 @@ public class CatapultZombie : BaseZombie
         {
             for (int i = -6; i <= 2; i++)
             {
-                Vector3Int cell = new(i, LevelManager.Instance.totalRow - Row - 1);
+                Vector3Int cell = new(i, Row);
                 targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {
@@ -93,7 +93,7 @@ public class CatapultZombie : BaseZombie
         {
             for (int i = 0; i <= 8; i++)
             {
-                Vector3Int cell = new(i, LevelManager.Instance.totalRow - Row - 1);
+                Vector3Int cell = new(i, Row);
                 targetObj = GridManager.Instance.GetAnyPlant(cell);
                 if (targetObj != null)
                 {
@@ -117,7 +117,6 @@ public class CatapultZombie : BaseZombie
 
     private IEnumerator DeadIEnumerator()
     {
-        IsDead = true;
         if (!charred)
         {
             animator.SetTrigger("Dead");

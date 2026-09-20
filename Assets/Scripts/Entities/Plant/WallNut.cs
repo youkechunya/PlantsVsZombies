@@ -24,6 +24,8 @@ public class WallNut : BasePlant
     protected float speedRecoverTimer;
     protected AttributeModifier beAttackSpeed;
 
+    protected Coroutine deadCoroutine;
+
     protected override void Awake()
     {
         base.Awake();
@@ -107,6 +109,11 @@ public class WallNut : BasePlant
             UpdateSpeed();
         }
         base.TakeDamage(attacker, damage, hitPoint, damageType);
+
+        if (LevelRecorder.Instance.plantSpawner != null)
+        {
+            LevelRecorder.Instance.plantSpawner.PlantGetContribution(cellPosition, damage);
+        }
     }
 
     /// <summary>
@@ -126,20 +133,22 @@ public class WallNut : BasePlant
             if (Elite)
             {
                 IsInvincible = true;
-                StartCoroutine(DeadIEnumerator(attacker));
+                if (deadCoroutine != null)
+                    StopCoroutine(deadCoroutine);
+                deadCoroutine = StartCoroutine(DeadIEnumerator());
             }
             else
             {
-                base.DeadEvent(attacker);
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
             }
         }
         else
         {
-            base.DeadEvent(attacker);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
     }
 
-    IEnumerator DeadIEnumerator(GameObject attacker)
+    IEnumerator DeadIEnumerator()
     {
         yield return new WaitForSeconds(0.25f);
         // 获取范围内的僵尸
@@ -150,26 +159,26 @@ public class WallNut : BasePlant
             hit = Physics2D.Raycast(transform.position, -transform.right, 0.5f, enemyLayer);
             if (hit.collider == null)
             {
-                base.DeadEvent(attacker);
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
                 yield break;
             }
         }
 
         if (!hit.collider.TryGetComponent(out BaseCharacter character))
         {
-            base.DeadEvent(attacker);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
             yield break;
         }
 
         if (character.IsDead)
         {
-            base.DeadEvent(attacker);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
             yield break;
         }
 
         if (Row != character.Row)
         {
-            base.DeadEvent(attacker);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
             yield break;
         }
 
@@ -197,10 +206,15 @@ public class WallNut : BasePlant
         jumpPos.y -= 1.2f;
         transform.DOMove(jumpPos, 0.1f).OnComplete(() =>
         {
-            Attack();
-            AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
-            base.DeadEvent(attacker);
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            try
+            {
+                Attack();
+                AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
+            }
+            finally
+            {
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            }
         });
     }
 

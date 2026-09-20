@@ -31,7 +31,6 @@ public class SunFlower : BasePlant
     protected int produceCount = 1;
 
     private float produceSpeed = 1.0f;
-    private float beforeFearSpeed;
 
     [SerializeField] protected int eachSunCost = 25;
 
@@ -39,16 +38,8 @@ public class SunFlower : BasePlant
     {
         produceSpeed = 1.0f;
         cooldown = Random.Range(3.0f, 12.5f);
-        //OnFearEvent += OnFear;
-        //OnFearReliefEvent += OnFearRelief;
         base.Initialized();
         ChangeState(PlantState.Action);
-    }
-
-    protected override void OnDisable()
-    {
-        //OnFearEvent -= OnFear;
-        //OnFearReliefEvent -= OnFearRelief;
     }
 
     protected override void UpdateAction()
@@ -95,8 +86,15 @@ public class SunFlower : BasePlant
     {
         for (int i = 0; i < produceCount; i++)
         {
-            Util.SpawnSun(ObjectName.Sun, transform.position, eachSunCost);
+            Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, eachSunCost);
             veterancySystem.Experiment += (int)(eachSunCost * 0.6f);
+
+            // 如果玩家是僵尸阵容
+            if (LevelManager.Instance.levelConfig.zombieFaction)
+            {
+                LevelRecorder.Instance.plantSpawner.PlantGetContribution(cellPosition, eachSunCost);
+            }
+
         }
     }
 
@@ -127,16 +125,5 @@ public class SunFlower : BasePlant
         {
             produceCount = 2;
         }
-    }
-
-    private void OnFear()
-    {
-        beforeFearSpeed = produceSpeed;
-        produceSpeed *= 0.5f;
-    }
-
-    private void OnFearRelief()
-    {
-        produceSpeed = beforeFearSpeed;
     }
 }

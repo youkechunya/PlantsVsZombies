@@ -45,12 +45,12 @@ public class Pumpkin : WallNut
         protectedPlant.Health += recoverPerTime;
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject attacker)
     {
         if (Elite && OnSavePosition())
             return;
 
-        base.InstantDead();
+        base.InstantDead(attacker);
     }
 
     public override void UpdateSortingLayer()

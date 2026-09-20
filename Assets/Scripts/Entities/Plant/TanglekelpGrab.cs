@@ -20,7 +20,7 @@ public class TanglekelpGrab : MonoBehaviour
             spawner.EliteSpawn();
         GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
         splash.transform.position = transform.position + new Vector3(-0.12f, 0.25f);
-        Target.GetComponent<BaseZombie>().InstantDead();
+        Target.GetComponent<BaseZombie>().InstantDead(gameObject);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
         float random = Random.Range(0.0f, 100.0f);
         if (random < spawner.alivePercent)

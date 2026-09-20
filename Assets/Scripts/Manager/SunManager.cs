@@ -48,8 +48,6 @@ public class SunManager : MonoBehaviour
         }
     }
 
-    [SerializeField] private GameObject sunObj;
-
     private bool naturalSun;
     /// <summary>
     /// 自然阳光产出
@@ -90,7 +88,7 @@ public class SunManager : MonoBehaviour
         }
 
         float x = UnityEngine.Random.Range(-3.0f, 4.5f);
-        GameObject sun = ObjectPool.Instance.GetFromPool(sunObj.name);
+        GameObject sun = ObjectPool.Instance.GetFromPool(ObjectName.Sun);
         sun.GetComponent<Sun>().SunValue = 25;
         sun.transform.position = new Vector2(x, 3.5f);
         float y = UnityEngine.Random.Range(1.7f, -2.3f);

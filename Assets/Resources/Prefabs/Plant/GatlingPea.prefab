@@ -1903,8 +1903,10 @@ MonoBehaviour:
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
+  row: 0
   cost: 0
   armorType: 0
+  onlyOne: 1
   characterConfig: {fileID: 11400000, guid: 4cd006720e45c9644b9a4e2169f4c834, type: 2}
   spawnOffset: {x: 0, y: 0.15, z: 0}
   epicUnit: 1

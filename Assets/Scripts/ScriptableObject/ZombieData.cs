@@ -11,6 +11,8 @@ public class ZombieData : ScriptableObject
     public int baseWeight;
     [Header("预制体")]
     public GameObject prefab;
+    [Header("威胁权重")]
+    public float threatWeight;
 
     /// <summary>
     /// 动态获取权重

@@ -116,13 +116,12 @@ public abstract class BasePlant : BaseCharacter
         OnHealthBarUpdate?.Invoke();
         if (Health <= 0)
         {
-            IsDead = true;
             Dead(attacker);
             return;
         }
     }
 
-    public override void InstantDead()
+    public override void InstantDead(GameObject caster)
     {
         if (ForceProtecting)
             return;
@@ -137,7 +136,7 @@ public abstract class BasePlant : BaseCharacter
         if (isDead)
             return;
 
-        if (LayerMask.LayerToName(gameObject.layer) == "Plant")
+        if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction.ToString())
         {
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
         }
@@ -145,30 +144,35 @@ public abstract class BasePlant : BaseCharacter
         {
             baseGroundPlant.RemoveFromBaseGroundPlant();
         }
-        // 停止当前所有协程
-        StopAllCoroutines();
         // 在死亡时立即更新格子状态
         if (LevelManager.Instance != null && cellPosition != null)
         {
             GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
         }
-        if (plantType.HasFlag(PlantType.BaseRequired))
-        {
-            LevelManager.Instance.RemoveOnlyOneUnit(GetType());
-        }
 
+        // 停止当前所有协程
+        StopAllCoroutines();
         // 丢回对象池
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
-
     }
 
     protected override void Dead(GameObject attacker)
     {
         base.Dead(attacker);
-        if (plantType.HasFlag(PlantType.BaseRequired))
+
+        if (seedData.objectType == PlantCategory.FrontAttack
+            || seedData.objectType == PlantCategory.CenterAttack
+            || seedData.objectType == PlantCategory.RearAttack)
         {
-            LevelManager.Instance.RemoveOnlyOneUnit(GetType());
+            LevelRecorder.Instance.LostAttackPlant(Row);
         }
+
+        // 如果玩家是僵尸阵容
+        if (LevelManager.Instance.levelConfig.zombieFaction)
+        {
+            LevelRecorder.Instance.plantSpawner.PlantDead(cellPosition);
+        }
+
         DeadEvent(attacker);
         OnPlantDeadOnWheelBarrow?.Invoke();
 
@@ -178,6 +182,12 @@ public abstract class BasePlant : BaseCharacter
             ladder.RemoveLadder();
         }
 
+        if (baseGroundPlant != null)
+        {
+            baseGroundPlant.RemoveFromBaseGroundPlant();
+        }
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+
         // 对精英坚果的特殊判断
         bool isEliteWallNut = (this is WallNut wallNut && wallNut.Elite && this is not TallNut && this is not Pumpkin);
 
@@ -186,18 +196,13 @@ public abstract class BasePlant : BaseCharacter
             AudioManager.Instance.sfxPool.PlaySFX("gulp");
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
+        // 停止当前所有协程
+        StopAllCoroutines();
     }
 
     protected virtual void DeadEvent(GameObject attacker)
     {
-        if (baseGroundPlant != null)
-        {
-            baseGroundPlant.RemoveFromBaseGroundPlant();
-        }
-        // 停止当前所有协程
-        StopAllCoroutines();
 
-        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
     }
 
     public override void UpdateSortingLayer()

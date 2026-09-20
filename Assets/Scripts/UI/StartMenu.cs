@@ -17,7 +17,8 @@ public class StartMenu : MonoBehaviour
     private GameObject almanacBoard;
     [SerializeField] private GameObject helpBoard;
 
-    public GameObject selectedGameBoard;
+    public GameObject selectedPlantGameBoard;
+    public GameObject selectedZombieGameBoard;
 
     // 实现按任意键进行操作的 InputAction
     private InputAction anyInputAction;

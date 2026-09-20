@@ -104,7 +104,7 @@ public class GargantuarZombie : BaseZombie
 
                 if (basePlant is CharredPlant || basePlant is IceShroom)
                 {
-                    basePlant.InstantDead();
+                    basePlant.InstantDead(gameObject);
                 }
                 else
                 {

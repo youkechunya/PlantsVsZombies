@@ -40,7 +40,7 @@ public class BalloonZombie : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX("balloon_pop");
         RaycastHit2D checkPool = Physics2D.Raycast(detectedPoint.position + new Vector3(0, -0.2f, 0), -transform.right, 9f, poolLayer);
         if (checkPool.collider != null)
-            InstantDead();
+            InstantDead(checkPool.collider.gameObject);
         else
             animator.SetTrigger("Popped");
     }

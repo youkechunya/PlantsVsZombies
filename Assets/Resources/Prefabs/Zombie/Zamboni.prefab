@@ -471,7 +471,10 @@ MonoBehaviour:
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
+  row: 0
   cost: 0
+  armorType: 0
+  onlyOne: 0
   characterConfig: {fileID: 11400000, guid: b5f90ab3ca952ec469deb6e60be49f24, type: 2}
   spawnOffset: {x: 0, y: 0.45, z: 0}
   epicUnit: 0
@@ -523,7 +526,7 @@ MonoBehaviour:
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
-  zombieData: {fileID: 0}
+  zombieData: {fileID: 11400000, guid: 6d8364b3f0fcd314bbbcd6b1419e9ba0, type: 2}
   zamboniUpRenderer: {fileID: 1139423062561893352}
   zamboniDownRenderer: {fileID: 9188894018885620431}
   zamboniUp:

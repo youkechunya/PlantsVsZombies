@@ -36,7 +36,7 @@ public class SelectLevel : MonoBehaviour
 
     public void SelectedGame()
     {
-        if (parentMenu == null || parentMenu.selectedGameBoard == null)
+        if (parentMenu == null || parentMenu.selectedPlantGameBoard == null || parentMenu.selectedZombieGameBoard == null)
         {
             LevelPackage levelPackage = new()
             {
@@ -49,10 +49,14 @@ public class SelectLevel : MonoBehaviour
         }
         else
         {
-            SelectedGame selectedBoard = parentMenu.selectedGameBoard.GetComponent<SelectedGame>();
+            SelectedGame selectedBoard;
+            if (levelConfig.zombieFaction)
+                selectedBoard = parentMenu.selectedZombieGameBoard.GetComponent<SelectedGame>();
+            else
+                selectedBoard = parentMenu.selectedPlantGameBoard.GetComponent<SelectedGame>();
             selectedBoard.title.text = levelConfig.levelName;
             selectedBoard.levelConfig = levelConfig;
-            parentMenu.selectedGameBoard.SetActive(true);
+            selectedBoard.gameObject.SetActive(true);
         }
     }
 }

@@ -188,8 +188,8 @@ public class ZombieSpawner : MonoBehaviour
             return obj.GetComponent<LineRenderer>();
     }
 
-    private List<SummonZombieInfo> playerSummonZombieList = new();
-    public void PlayerAddZombie(ZombieType zombieType,int row)
+    private readonly List<SummonZombieInfo> playerSummonZombieList = new();
+    public void PlayerAddZombie(ZombieType zombieType, int row)
     {
         var find = playerSummonZombieList.Find(zombie => zombie.type == zombieType && zombie.row == row);
         if (find != null)
@@ -361,8 +361,8 @@ public class ZombieSpawner : MonoBehaviour
                 yield return new WaitForSeconds(3f);
             }
             // 生成僵尸
-            SpawnZombieFromList(waveInfo);
-            SpawnZombieFromList(playerSummonZombieList);
+            RandomSpawnZombie(waveInfo);
+            SpawnPlayerZombie(playerSummonZombieList);
             playerSummonZombieList.Clear();
             float yetiSpawn = Random.Range(0.0f, 100.0f);
             if (yetiSpawn <= 0.1f)
@@ -382,7 +382,7 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
 
-    private void SpawnZombieFromList(List<SummonZombieInfo> waveInfo)
+    private void RandomSpawnZombie(List<SummonZombieInfo> waveInfo)
     {
         if (waveInfo == null)
             return;
@@ -441,6 +441,49 @@ public class ZombieSpawner : MonoBehaviour
                 }
                 float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
                 SpawnZombie(waveInfo[i].type.ToString(), randomSpeedModifier, randomRow);
+            }
+        }
+    }
+
+    private void SpawnPlayerZombie(List<SummonZombieInfo> waveInfo)
+    {
+        if (waveInfo == null)
+            return;
+
+        for (int i = 0; i < waveInfo.Count; i++)
+        {
+            for (int j = 0; j < waveInfo[i].count; j++)
+            {
+                if (waveInfo[i].type == ZombieType.Bobsled)
+                {
+                    bool existIce = false;
+                    foreach (var iceCheck in iceLineRenderers)
+                    {
+                        if (iceCheck != null)
+                            existIce = true;
+                    }
+                    if (!existIce)
+                        continue;
+
+                    int randomIceRow;
+                    do
+                    {
+                        randomIceRow = Random.Range(0, iceLineRenderers.Count());
+                    } while (iceLineRenderers[randomIceRow] == null);
+                    Ice ice = iceLineRenderers[randomIceRow].GetComponent<Ice>();
+                    GameObject bobsled = ObjectPool.Instance.GetFromPool(waveInfo[i].type.ToString());
+                    bobsled.transform.position = ice.line.GetPosition(1) + new Vector3(0, -0.86f, 0);
+                    Bobsled bobsledConfig = bobsled.GetComponent<Bobsled>();
+                    bobsledConfig.row = randomIceRow;
+                    bobsledConfig.Spawner = this;
+                    bobsledConfig.ice = ice.line;
+                    // 图层顺序依次为底座植物，包围植物后层，植物，包围植物前层，僵尸后层（大部分僵尸），雪橇车后层，僵尸中层，雪橇车前层，僵尸前层
+                    bobsledConfig.spriteList[0].sortingOrder = randomIceRow * Util.eachRowSortingOrder + 5;
+                    bobsledConfig.spriteList[1].sortingOrder = randomIceRow * Util.eachRowSortingOrder + 7;
+                    continue;
+                }
+                float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
+                SpawnZombie(waveInfo[i].type.ToString(), randomSpeedModifier, waveInfo[i].row);
             }
         }
     }
@@ -703,6 +746,8 @@ public class ZombieSpawner : MonoBehaviour
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
         OnSpawnNewZombie(newZombie);
+        if (LevelRecorder.Instance != null)
+            LevelRecorder.Instance.AddZombie(spawnRow, zombie);
     }
 
     /// <summary>
@@ -722,6 +767,8 @@ public class ZombieSpawner : MonoBehaviour
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
         OnSpawnNewZombie(newZombie);
+        if (LevelRecorder.Instance != null)
+            LevelRecorder.Instance.AddZombie(spawnRow, zombie);
     }
 
     public void DeductCurrentWaveHP(int value)

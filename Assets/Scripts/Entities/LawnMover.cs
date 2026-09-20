@@ -19,10 +19,14 @@ public class LawnMover : MonoBehaviour
     private Vector2 detectedSize = new(0.2f, 5f);
     protected float deadEdge;
 
-    protected void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+    }
+
+    protected void Start()
+    {
         if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
@@ -51,7 +55,7 @@ public class LawnMover : MonoBehaviour
         {
             if (hitBuffer[i].transform.TryGetComponent(out BaseZombie zombie) && zombie.Row == belongRow)
             {
-                zombie.InstantDead();
+                zombie.InstantDead(gameObject);
             }
         }
     }
@@ -77,10 +81,15 @@ public class LawnMover : MonoBehaviour
 
         if (!moving)
         {
-            AudioManager.Instance.sfxPool.PlaySFX("lawnmower");
-            moving = true;
-            animator.SetTrigger("Moving");
-            rb.velocity = moveSpeed * Vector2.right;
+            Active();
         }
+    }
+
+    public void Active()
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("lawnmower");
+        moving = true;
+        animator.SetTrigger("Moving");
+        rb.velocity = moveSpeed * Vector2.right;
     }
 }

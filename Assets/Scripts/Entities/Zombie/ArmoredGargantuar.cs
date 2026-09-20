@@ -55,6 +55,7 @@ public class ArmoredGargantuar : GargantuarZombie
             - spawnRow * LevelManager.Instance.rowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
+        zombie.spawner = spawner;
         newZombie.GetComponent<VeterancySystem>().OriginRank(OriginRank);
     }
 
