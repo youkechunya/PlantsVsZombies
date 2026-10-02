@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 public class LawnMover : MonoBehaviour
 {
@@ -11,7 +10,23 @@ public class LawnMover : MonoBehaviour
     /// <summary>
     ///  À˘ Ù––
     /// </summary>
-    public int belongRow;
+    [SerializeField] private int belongRow;
+    public int BelongRow
+    {
+        get { return belongRow; }
+        set
+        {
+            belongRow = value;
+            int mapIndex = Util.GetRowInMapIndex(BelongRow, LevelManager.Instance.levelConfig.gridConfig);
+            onRoof = LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof;
+            if (onRoof)
+            {
+                float y = Util.CalculateRoofYOffset(transform.position.x, BelongRow, 0.1f);
+                transform.position = new(transform.position.x, y);
+            }
+            deadEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
+        }
+    }
 
     [SerializeField] private LayerMask enemyLayer;
 
@@ -19,20 +34,12 @@ public class LawnMover : MonoBehaviour
     private Vector2 detectedSize = new(0.2f, 5f);
     protected float deadEdge;
 
+    protected bool onRoof;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-    }
-
-    protected void Start()
-    {
-        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
-        {
-            float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
-            transform.position = new(transform.position.x, y);
-        }
-        deadEdge = LevelManager.Instance.levelConfig.gridConfig.Cols;
     }
 
     protected virtual void Update()
@@ -40,9 +47,9 @@ public class LawnMover : MonoBehaviour
         if (!moving)
             return;
 
-        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
+        if (onRoof)
         {
-            float y = Util.CalculateRoofYOffset(transform.position.x, belongRow, 0.1f);
+            float y = Util.CalculateRoofYOffset(transform.position.x, BelongRow, 0.1f);
             transform.position = new(transform.position.x, y);
         }
 
@@ -53,7 +60,7 @@ public class LawnMover : MonoBehaviour
 
         for (int i = 0; i < hitCount; i++)
         {
-            if (hitBuffer[i].transform.TryGetComponent(out BaseZombie zombie) && zombie.Row == belongRow)
+            if (hitBuffer[i].transform.TryGetComponent(out BaseZombie zombie) && zombie.Row == BelongRow)
             {
                 zombie.InstantDead(gameObject);
             }
@@ -70,7 +77,7 @@ public class LawnMover : MonoBehaviour
         if (zombie.bewitched)
             return;
 
-        if (zombie.Row != belongRow)
+        if (zombie.Row != BelongRow)
             return;
 
         if (zombie.rotate)
@@ -90,6 +97,8 @@ public class LawnMover : MonoBehaviour
         AudioManager.Instance.sfxPool.PlaySFX("lawnmower");
         moving = true;
         animator.SetTrigger("Moving");
+        if (rb == null)
+            rb = GetComponent<Rigidbody2D>();
         rb.velocity = moveSpeed * Vector2.right;
     }
 }

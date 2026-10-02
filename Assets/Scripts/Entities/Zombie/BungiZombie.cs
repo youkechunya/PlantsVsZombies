@@ -83,7 +83,7 @@ public class BungiZombie : BaseZombie
             cellPosition = GridManager.grid.WorldToCell(position);
         }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
+        if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, Row, roofExtraOffset);
             moveToPosition.y = y;
@@ -113,7 +113,7 @@ public class BungiZombie : BaseZombie
         Vector2 position = new Vector3(randomX, transform.position.y);
         cellPosition = GridManager.grid.WorldToCell(position);
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
+        if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, Row, roofExtraOffset);
             moveToPosition.y = y;
@@ -145,7 +145,7 @@ public class BungiZombie : BaseZombie
             int random = Random.Range(1, 4);
             AudioManager.Instance.sfxPool.PlaySFX($"bungee_scream{random}");
             // Ð¯´øµÄ½©Ê¬ÏÂÂä
-            if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
+            if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
             {
                 zombie.transform.DOMove(moveToPosition + new Vector3(0.4f, -0.5f), 2f);
             }

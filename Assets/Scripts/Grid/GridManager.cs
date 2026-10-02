@@ -30,7 +30,19 @@ public class GridManager : MonoBehaviour
             config = value;
 
             grid = LevelManager.Instance.grid;
-            InitializeBoxInfos(config.gridConfig.Cols, config.gridConfig.Rows);
+
+            int cols = 0, rows = 0;
+            List<GridConfig.Grid> grids = config.gridConfig.grids;
+            for (int i = 0; i < grids.Count; i++)
+            {
+                if (grids[i].bottomRightCorner.x > rows)
+                    rows = grids[i].bottomRightCorner.x;
+
+                if (grids[i].bottomRightCorner.y > cols)
+                    cols = grids[i].bottomRightCorner.y;
+            }
+
+            InitializeBoxInfos(cols + 1, rows + 1);
         }
     }
 
@@ -43,32 +55,64 @@ public class GridManager : MonoBehaviour
     private void InitializeBoxInfos(int cols, int rows)
     {
         boxInfos = new GridBoxInfo[cols, rows];
-        for (int i = 0; i < cols; i++)
+
+        List<GridConfig.Grid> grids = config.gridConfig.grids;
+
+        for (int i = 0; i < cols; i++)      // i 是列
         {
-            for (int j = 0; j < rows; j++)
+            for (int j = 0; j < rows; j++)  // j 是行
             {
+                MapCellType cellType = MapCellType.None;
+
+                for (int g = 0; g < grids.Count; g++)
+                {
+                    GridConfig.Grid gridData = grids[g];
+
+                    // topLeftCorner / bottomRightCorner 是 (行, 列)
+                    int rowStart = gridData.topLeftCorner.x;
+                    int rowEnd = gridData.bottomRightCorner.x;
+                    int colStart = gridData.topLeftCorner.y;
+                    int colEnd = gridData.bottomRightCorner.y;
+
+                    if (j >= rowStart && j <= rowEnd && i >= colStart && i <= colEnd)
+                    {
+                        // cells 按列存储：cells[列].cells[行]
+                        int localCol = i - colStart;
+                        int localRow = j - rowStart;
+
+                        if (gridData.cells != null
+                            && localCol >= 0 && localCol < gridData.cells.Length
+                            && gridData.cells[localCol].cells != null
+                            && localRow >= 0 && localRow < gridData.cells[localCol].cells.Length)
+                        {
+                            cellType = gridData.cells[localCol].cells[localRow];
+                        }
+                        break;
+                    }
+                }
+
                 boxInfos[i, j] = new GridBoxInfo
                 {
-                    groundType = config.gridConfig.cells[i].cells[j]
+                    groundType = cellType
                 };
             }
         }
     }
 
     #region 屋顶配置
-    public void RoofRightGrid()
+    public void RoofRightGrid(int mapIndex)
     {
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
         grid.cellSize = new Vector2(0.8f, 0.84f);
-        grid.transform.localPosition = config.gridConfig.gridPosition;
-        grid.transform.rotation = Quaternion.identity;
+        grid.transform.localPosition = config.gridConfig.grids[mapIndex].gridPosition;
+        grid.transform.rotation = Quaternion.Euler(180, 0, 0);
     }
-    public void RoofLeftGrid()
+    public void RoofLeftGrid(int mapIndex)
     {
         grid.cellLayout = GridLayout.CellLayout.Isometric;
-        grid.cellSize = new Vector2(1.06f, 1.4f);
-        grid.transform.localPosition = config.gridConfig.gridPosition + new Vector2(-0.05f, -1f);
-        grid.transform.rotation = Quaternion.Euler(18, -8, -39);
+        grid.cellSize = new Vector2(1.35f, 1.6f);
+        grid.transform.localPosition = config.gridConfig.grids[mapIndex].gridPosition + new Vector2(-0.05f, -1f);
+        grid.transform.rotation = Quaternion.Euler(208f, 42f, -61.7f);
     }
     #endregion
 

@@ -45,7 +45,9 @@ public class PlantTip : BaseTip
         {
             if (levelConfig.enableColumnLikeYouSeeEm)
             {
-                for (int i = 0; i < levelConfig.gridConfig.Rows; i++)
+                int top = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
+                int bottom = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].bottomRightCorner.x;
+                for (int i = top; i <= bottom; i++)
                 {
                     InitializedTip();
                 }
@@ -93,7 +95,7 @@ public class PlantTip : BaseTip
                 }
             }
 
-            if (LevelManager.Instance.totalRow == 6)
+            if (levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].hasPool)
                 position += new Vector3(0, 0.1f);
         }
         return position;

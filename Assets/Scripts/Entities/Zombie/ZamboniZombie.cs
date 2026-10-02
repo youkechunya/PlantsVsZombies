@@ -28,7 +28,7 @@ public class ZamboniZombie : BaseZombie
                 startMoving = true;
                 AudioManager.Instance.sfxPool.PlaySFX("zamboni");
 
-                xRange = LevelManager.Instance.levelConfig.gridConfig.Cols;
+                xRange = LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y;
             }
         }
     }
@@ -54,9 +54,8 @@ public class ZamboniZombie : BaseZombie
             {
                 GameObject obj = new();
                 Ice ice = obj.AddComponent<Ice>();
-                ice.returnDuration = 30f;
-                ice.ResetTime();
-                ice.row = Row;
+                ice.ReturnDuration = 30f;
+                ice.Row = Row;
                 LineRenderer newIce = obj.AddComponent<LineRenderer>();
                 ice.line = newIce;
                 newIce.textureMode = LineTextureMode.Tile;
@@ -64,8 +63,8 @@ public class ZamboniZombie : BaseZombie
                 newIce.startWidth = 0.8f;
                 newIce.endWidth = 0.8f;
                 newIce.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
-                newIce.SetPosition(1, new Vector3(LevelManager.Instance.levelConfig.gridConfig.Cols, transform.position.y - 0.27f));
-                ZombieSpawner.Instance.iceLineRenderers[Row] = obj;
+                newIce.SetPosition(1, new Vector3(LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y, transform.position.y - 0.27f));
+                ZombieSpawner.Instance.iceLineRenderers[Row] = ice;
             }
             else
             {
@@ -76,7 +75,7 @@ public class ZamboniZombie : BaseZombie
                 {
                     existIce.SetPosition(0, newEndPos);
                 }
-                existIce.GetComponent<Ice>().ResetTime();
+                existIce.GetComponent<Ice>().ReturnDuration = 30f;
             }
         }
     }
@@ -125,7 +124,7 @@ public class ZamboniZombie : BaseZombie
         if (WaitingStart || IsDead)
             return;
 
-        if ((LevelManager.Instance.levelConfig.mapConfig.onRoof) && !needTurnRowAnimation)
+        if ((LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof) && !needTurnRowAnimation)
         {
             float y = Util.CalculateRoofYOffset(transform.position.x, Row, roofExtraOffset);
             transform.position = new(transform.position.x, y);

@@ -100,12 +100,14 @@ public abstract class BasePlant : BaseCharacter
             return;
         }
 
+        // 只要不是南瓜且受到非穿透伤害
         if (this is not Pumpkin && damageType != DamageType.Penetrate)
         {
+            // 检测该格子是否有南瓜
             BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
             if (pumpkin != null && pumpkin.Elite)
             {
-                pumpkin.TakeDamage(null, damage, transform.position, damageType);
+                pumpkin.TakeDamage(attacker, damage, transform.position, damageType);
                 return;
             }
         }
@@ -196,8 +198,6 @@ public abstract class BasePlant : BaseCharacter
             AudioManager.Instance.sfxPool.PlaySFX("gulp");
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
-        // 停止当前所有协程
-        StopAllCoroutines();
     }
 
     protected virtual void DeadEvent(GameObject attacker)

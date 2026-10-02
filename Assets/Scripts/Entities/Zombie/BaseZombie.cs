@@ -1,9 +1,7 @@
 using DG.Tweening;
 using System;
 using System.Collections;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 public abstract class BaseZombie : BaseCharacter
 {
@@ -103,7 +101,7 @@ public abstract class BaseZombie : BaseCharacter
     /// <summary>
     /// Éú³ÉÆ÷
     /// </summary>
-    public ZombieSpawner spawner;
+    [HideInInspector] public ZombieSpawner spawner;
 
     protected int randomEatingSound;
 
@@ -135,7 +133,6 @@ public abstract class BaseZombie : BaseCharacter
         groundDetectedPosition = transform.Find("GroundDetectedPosition");
 
         minimapTip.GetComponent<SpriteRenderer>().color = Color.red;
-        deadEdge = LevelManager.Instance.levelConfig.gridConfig.Cols;
     }
 
     protected override void Initialized()
@@ -174,13 +171,16 @@ public abstract class BaseZombie : BaseCharacter
         randomEatingSound = UnityEngine.Random.Range(1, 4);
 
         currentDetectRange = baseDetectRange;
-        detectedBoxSize = new Vector3(currentDetectRange, 2f);
+        detectedBoxSize = new Vector3(currentDetectRange, 3f);
 
         UpdateColor(new Color(1, 1, 1, 1));
 
         ChangeState(ZombieState.Walking);
 
         attackSound = "chomp" + randomEatingSound;
+
+        int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
+        deadEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
         base.Initialized();
     }
 
@@ -260,11 +260,6 @@ public abstract class BaseZombie : BaseCharacter
                 return hit;
         }
         return new RaycastHit2D();
-    }
-
-    protected override void OnDisable()
-    {
-        base.OnDisable();
     }
 
     public void ChangeState(ZombieState state)
@@ -674,7 +669,7 @@ public abstract class BaseZombie : BaseCharacter
 
     public override void UpdateSortingLayer()
     {
-        sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 4;
+        sortingGroup.sortingOrder = row * Util.eachRowSortingOrder + 4;
     }
 
     public void GarlicChangeRow()
@@ -682,24 +677,24 @@ public abstract class BaseZombie : BaseCharacter
         if (this is GargantuarZombie)
             return;
 
-        if (Row == 0)
+        if (row == 0)
         {
-            Row += 1;
+            row += 1;
         }
-        else if (Row == LevelManager.Instance.totalRow - 1)
+        else if (row == LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x)
         {
-            Row -= 1;
+            row -= 1;
         }
         else
         {
             float randomMove = UnityEngine.Random.Range(0.0f, 100.0f);
             if (randomMove < 50.0f)
             {
-                Row += 1;
+                row += 1;
             }
             else
             {
-                Row -= 1;
+                row -= 1;
             }
         }
         needTurnRowAnimation = true;
@@ -711,7 +706,7 @@ public abstract class BaseZombie : BaseCharacter
             animator.SetBool("Nauseous", true);
         }
         AudioManager.Instance.sfxPool.PlaySFX("yuck" + randomSound);
-        float y = Util.CalculateRoofYOffset(transform.position.x, Row, roofExtraOffset);
+        float y = Util.CalculateRoofYOffset(transform.position.x, row, roofExtraOffset);
         transform.DOMoveY(y, 2f).OnComplete(() =>
         {
             needTurnRowAnimation = false;

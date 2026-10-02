@@ -37,7 +37,7 @@ public class ObjectPool : MonoBehaviour
     /// <param name="key">预制体名称</param>
     /// <param name="path">预制体路径（不填就使用内置路径库）</param>
     /// <returns></returns>
-    public GameObject GetFromPool(string key, string path = null)
+    public GameObject GetFromPool(string key)
     {
         //Debug.Log($"[ObjectPool] 尝试从字典中获取对象: {key}");
         // 尝试从字典中获取对象

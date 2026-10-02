@@ -37,7 +37,8 @@ public class Ladder : MonoBehaviour
         Vector2 centerPos = new(pos.x, originPoints[0].y + 0.9f);
         Vector2 rightPos = new(pos.x + 0.4f, originPoints[0].y);
 
-        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
+        int mapIndex = Util.GetRowInMapIndex(cellPosition.y, LevelManager.Instance.levelConfig.gridConfig);
+        if (LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof)
         {
             if (transform.position.x < roofCenterPosX)
             {

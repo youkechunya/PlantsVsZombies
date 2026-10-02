@@ -12,8 +12,10 @@ public class SelectedGame : MonoBehaviour
 
     [SerializeField] private TMP_Dropdown adjutantDropdown;
     [SerializeField] private TMP_Dropdown factionDropdown;
-    [SerializeField] private List<FactionConfig> factionConfigs;
+    [SerializeField] private TMP_Dropdown propDropdown;
     [SerializeField] private List<AdjutantType> adjutants;
+    [SerializeField] private List<FactionConfig> factionConfigs;
+    [SerializeField] private List<PropType> props;
 
     /// <summary>
     /// πÿø®≈‰÷√
@@ -40,6 +42,7 @@ public class SelectedGame : MonoBehaviour
             levelConfig = levelConfig,
             Adjutant = adjutants[adjutantDropdown.value],
             factionConfig = factionConfigs[factionDropdown.value],
+            propType = props[propDropdown.value]
         };
         GlobalManager.Instance.currentLevelPackage = levelPackage;
         SceneManager.LoadSceneAsync(LoadingManager.GAME);
@@ -82,4 +85,5 @@ public class LevelPackage
     }
     public Color adjutantColor;
     public FactionConfig factionConfig;
+    public PropType propType;
 }

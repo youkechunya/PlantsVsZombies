@@ -1,27 +1,46 @@
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Ice : MonoBehaviour
 {
     public LineRenderer line;
 
-    public float returnDuration;
-    public float currentTime;
-    public int row;
-
-    private void Update()
+    private float returnDuration;
+    public float ReturnDuration
     {
-        currentTime += Time.deltaTime;
-
-        if (currentTime > returnDuration)
+        get => returnDuration;
+        set
         {
-            for (int i = 0; i < LevelManager.Instance.levelConfig.gridConfig.Cols; i++)
-            {
-                GridManager.Instance.RemoveIce(new Vector3Int(i, row));
-            }
-            Destroy(gameObject);
+            returnDuration = value;
+        }
+    }
+    private int row;
+    public int Row
+    {
+        get => row;
+        set
+        {
+            row = value;
+
+            belongMapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
         }
     }
 
-    public void ResetTime() => currentTime = 0;
+    private int belongMapIndex;
+
+    private void Update()
+    {
+        if (returnDuration > 0)
+        {
+            returnDuration -= Time.deltaTime;
+            return;
+        }
+
+        List<GridConfig.Grid> grids = LevelManager.Instance.levelConfig.gridConfig.grids;
+        for (int i = grids[belongMapIndex].topLeftCorner.y; i < grids[belongMapIndex].bottomRightCorner.y; i++)
+        {
+            GridManager.Instance.RemoveIce(new Vector3Int(i, Row));
+        }
+        Destroy(gameObject);
+    }
 }

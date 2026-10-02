@@ -13,7 +13,7 @@ public class DolphinriderZombie : PolevaulterZombie
 
     protected override void UpdateWalking()
     {
-        RaycastHit2D hit = Physics2D.Raycast(detectedPoint.position, -transform.right, 0.1f, poolLayer);
+        RaycastHit2D hit = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, 0.1f, poolLayer);
         // 如果前方有水池
         if (hit.collider != null)
         {

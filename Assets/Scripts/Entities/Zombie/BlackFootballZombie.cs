@@ -10,7 +10,7 @@ public class BlackFootballZombie : FootballZombie
     protected override void DeadEvent()
     {
         base.DeadEvent();
-        spawner.RemoveExistEpicZombie(zombieData);
+        LevelManager.Instance.RemoveOnlyOneUnit(GetType());
     }
 
     protected override int DamageCalculate(int damage)

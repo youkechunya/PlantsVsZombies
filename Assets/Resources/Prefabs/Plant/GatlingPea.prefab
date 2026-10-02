@@ -1075,9 +1075,9 @@ Transform:
   m_GameObject: {fileID: 4200525876496209941}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.045547068, w: 0.9989622}
-  m_LocalPosition: {x: -0.113702655, y: 0.092071876, z: 0}
-  m_LocalScale: {x: 1.096743, y: 1.139128, z: 1.174384}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: -0.138, y: 0.053, z: 0}
+  m_LocalScale: {x: 1, y: 1.0386462, z: 1.0707923}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6148329377281139372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -5.221}
@@ -1900,6 +1900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objectPoolInitialized: 0
   originSize: 0.64
+  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
@@ -1917,8 +1918,6 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
   getArmor: 0

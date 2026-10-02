@@ -20,7 +20,7 @@ public class DoomShroom : CharredPlant
 
     protected override void Initialized()
     {
-        effectRows = new System.Collections.Generic.HashSet<int> { Row, Row + 1, Row + 2, Row - 1, Row - 2 };
+        effectRows = new System.Collections.Generic.HashSet<int> { row, row + 1, row + 2, row - 1, row - 2 };
         base.Initialized();
     }
 

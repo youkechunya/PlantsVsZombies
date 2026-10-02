@@ -38,9 +38,15 @@ public class PickedBungiZombie : BaseZombie
     {
         List<Vector3Int> plants = new();
         Vector3Int cell;
-        for (int i = 0; i <= LevelManager.Instance.levelConfig.gridConfig.Cols; i++)
+
+        int top = LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].topLeftCorner.x;
+        int bottom = LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x;
+        int left = LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].topLeftCorner.y;
+        int right = LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y;
+
+        for (int i = left; i <= right; i++)
         {
-            for (int j = 0; j <= LevelManager.Instance.levelConfig.gridConfig.Rows; j++)
+            for (int j = top; j <= bottom; j++)
             {
                 cell = new Vector3Int(i, j);
                 if (GridManager.Instance.GetAnyPlant(cell))
@@ -60,7 +66,7 @@ public class PickedBungiZombie : BaseZombie
             cellPosition = GridManager.grid.WorldToCell(position);
         }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
-        if (LevelManager.Instance.levelConfig.mapConfig.onRoof)
+        if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, Row - 1, roofExtraOffset);
             moveToPosition.y = y;

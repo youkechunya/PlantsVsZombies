@@ -228,9 +228,9 @@ public class PotatoMine : BasePlant
         Boom boomConfig = boom.GetComponent<Boom>();
         HashSet<int> effectRows;
         if (upgradeCount == 0)
-            effectRows = new HashSet<int> { Row };
+            effectRows = new HashSet<int> { row };
         else
-            effectRows = new HashSet<int> { 0, 1, 2, 3, 4, 5 };
+            effectRows = new HashSet<int> { row - 1, row, row + 1 };
         boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, damageType: DamageType.Physics, radiance: false);
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
 
@@ -244,8 +244,7 @@ public class PotatoMine : BasePlant
             if (random < 50.0f)
             {
                 GameObject plant = ObjectPool.Instance.GetFromPool(name);
-                Util.DirectPlacement(plant, cellPosition,
-                    LevelManager.Instance.levelConfig.mapConfig.onRoof);
+                Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, cellPosition);
             }
         }
 

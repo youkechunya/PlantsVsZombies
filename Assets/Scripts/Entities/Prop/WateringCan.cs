@@ -40,20 +40,6 @@ public class WateringCan : Prop
                     AudioManager.Instance.sfxPool.PlaySFX("watering");
                 }
             }
-            else if (currentFocusObject is BaseConstruction construction)
-            {
-                if (construction.repairingItem != null)
-                {
-                    construction.repairingItem.Cancel();
-                }
-                else
-                {
-                    GameObject wateringCanObj = ObjectPool.Instance.GetFromPool(wateringCan.name);
-                    wateringCanObj.GetComponent<WateringCanItem>().Initialized(construction);
-                    currentFocusObject.UpdateLight(1);
-                    AudioManager.Instance.sfxPool.PlaySFX("watering");
-                }
-            }
         }
         CancelEvent();
     }

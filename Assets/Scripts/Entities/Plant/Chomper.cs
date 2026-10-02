@@ -56,6 +56,12 @@ public class Chomper : BasePlant
 
                 if (zombie.flying)
                     return;
+
+                if (zombie.diving)
+                    return;
+
+                if (zombie is DiggerZombie digger && digger.digging)
+                    return;
             }
 
             animator.SetBool("Swallow", false);

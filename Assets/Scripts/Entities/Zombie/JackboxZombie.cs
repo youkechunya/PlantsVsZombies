@@ -11,6 +11,7 @@ public class JackboxZombie : BaseZombie
     /// 爆炸时间
     /// </summary>
     public float explosionTime;
+    // 额外适配值（因为出场位置的问题，必须在原版基础上加点适配值，不然还没进场就爆了）
     private readonly float adjustedValue = 4f;
 
     [SerializeField] protected float baseExplodeRange = 1.18f;
@@ -18,6 +19,7 @@ public class JackboxZombie : BaseZombie
     /// 爆炸范围
     /// </summary>
     [SerializeField] protected float explodeRange;
+    protected float hugeExplodeRange = 3.25f;
 
     /// <summary>
     /// 爆炸物
@@ -99,11 +101,11 @@ public class JackboxZombie : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         if (upgradeCount == 1)
         {
-            InitializedExplosion(DamageType.Physics, 50, 999);
+            InitializedExplosion(DamageType.Physics, 50, hugeExplodeRange);
         }
         else if (Elite)
         {
-            InitializedExplosion(DamageType.Physics, 100, 999);
+            InitializedExplosion(DamageType.Physics, 100, hugeExplodeRange);
         }
         InstantDead(gameObject);
     }
@@ -113,7 +115,7 @@ public class JackboxZombie : BaseZombie
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, damageType: damageType, radiance: false, blockable: true);
+        boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { -1 }, damage: damage, damageType: damageType, radiance: false, blockable: true);
     }
 
     protected void Surprise()

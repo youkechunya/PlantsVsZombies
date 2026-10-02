@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// 豌豆射手，基本上所有可攻击植物都是继承自豌豆射手
@@ -55,10 +56,10 @@ public class PeaShooter : BasePlant
 
     protected HashSet<BaseZombie> zombies = new();
 
+    protected GameObject target;
+
     protected override void Initialized()
     {
-        //OnFearEvent += OnFear;
-        //OnFearReliefEvent += OnFearRelief;
         detectedRange = baseDetectedRange;
         shootSpeed = 1.0f;
         AttackableInitialized();
@@ -75,13 +76,6 @@ public class PeaShooter : BasePlant
         base.Update();
         if (shootCompleted)
             shootDuration -= Time.deltaTime;
-    }
-
-    protected override void OnDisable()
-    {
-        base.OnDisable();
-        //OnFearEvent -= OnFear;
-        //OnFearReliefEvent -= OnFearRelief;
     }
 
     public virtual void Attack()
@@ -102,13 +96,18 @@ public class PeaShooter : BasePlant
         // 刷新冷却时间
         if (currentShootCount == ShootCount)
         {
-            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentShootCount = 0;
-            shootCompleted = true;
-            int attackLayer = animator.GetLayerIndex("Attack");
-            animator.SetLayerWeight(attackLayer, 0);
-            ChangeState(PlantState.Idle);
+            Refresh();
         }
+    }
+
+    protected virtual void Refresh()
+    {
+        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        currentShootCount = 0;
+        shootCompleted = true;
+        int attackLayer = animator.GetLayerIndex("Attack");
+        animator.SetLayerWeight(attackLayer, 0);
+        ChangeState(PlantState.Idle);
     }
 
     protected override void UpdateIdle()
@@ -128,10 +127,14 @@ public class PeaShooter : BasePlant
         if (DetectedCondition())
             return;
 
+        if (currentShootCount > 0 || currentShootCount != shootCount)
+            return;
+
         shootCompleted = true;
         int attackLayer = animator.GetLayerIndex("Attack");
         if (attackLayer != -1)
             animator.SetLayerWeight(attackLayer, 0);
+        target = null;
         ChangeState(PlantState.Idle);
     }
 
@@ -140,7 +143,7 @@ public class PeaShooter : BasePlant
         return Detected(transform.position, false, transform.right);
     }
 
-    protected virtual bool Detected(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false,int detectedRow = -1)
+    protected virtual bool Detected(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false, int detectedRow = -1)
     {
         if (shootDuration > 0)
             return false;
@@ -177,6 +180,9 @@ public class PeaShooter : BasePlant
 
                     if (antiAir || (!antiAir && !zombie.flying))
                         zombies.Add(zombie);
+
+                    if (target == null)
+                        target = zombie.gameObject;
                 }
             }
         }

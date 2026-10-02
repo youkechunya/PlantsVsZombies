@@ -8,22 +8,23 @@ public class Jalapeno : CharredPlant
     protected override void Boom()
     {
         readyExplosion = true;
-        ZombieSpawner.Instance.RemoveIce(Row);
+        ZombieSpawner.Instance.RemoveIce(row);
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         Vector3 explosionPosition = transform.position + new Vector3(-10, 0, 0);
-        explosionPosition.y = 1.66f - Row * LevelManager.Instance.rowOffset;
+        int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
+        explosionPosition.y = 1.66f - row * LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].EachRowOffset;
         for (int i = 0; i < 23; i++)
         {
             if (Elite)
             {
-                SummonBoom(explosionPosition, Row, explodeRange);
-                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), Row - 1, explodeRange);
-                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), Row + 1, explodeRange);
+                SummonBoom(explosionPosition, row, explodeRange);
+                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), row - 1, explodeRange);
+                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), row + 1, explodeRange);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
             else
             {
-                SummonBoom(explosionPosition, Row, explodeRange);
+                SummonBoom(explosionPosition, row, explodeRange);
                 explosionPosition += new Vector3(0.8f, 0, 0);
             }
         }
@@ -36,9 +37,12 @@ public class Jalapeno : CharredPlant
                 explosionPosition += new Vector3(0, 0.9f, 0);
             }
         }
-        for (int i = 0; i < LevelManager.Instance.levelConfig.gridConfig.Cols; i++)
+
+        int leftEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].topLeftCorner.y;
+        int rightEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
+        for (int i = leftEdge; i < rightEdge; i++)
         {
-            GridManager.Instance.RemoveIce(new Vector3Int(i, Row));
+            GridManager.Instance.RemoveIce(new Vector3Int(i, row));
         }
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         if (baseGroundPlant != null)
@@ -50,7 +54,8 @@ public class Jalapeno : CharredPlant
     private void SummonBoom(Vector3 explosionPosition, int row, float explodeRange)
     {
         Vector3 targetPosition = explosionPosition;
-        if (row != -1 && LevelManager.Instance.levelConfig.mapConfig.onRoof)
+        int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
+        if (row != -1 && LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof)
         {
             float y = Util.CalculateRoofYOffset(explosionPosition.x, row, 0f);
             targetPosition.y = y;

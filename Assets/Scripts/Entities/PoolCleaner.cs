@@ -58,7 +58,7 @@ public class PoolCleaner : LawnMover
         if (zombie.bewitched)
             return;
 
-        if (zombie.Row != belongRow)
+        if (zombie.Row != BelongRow)
             return;
 
         if (zombie.rotate)

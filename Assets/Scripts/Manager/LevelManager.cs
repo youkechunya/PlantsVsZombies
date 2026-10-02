@@ -118,10 +118,6 @@ public class LevelManager : MonoBehaviour
 
     public bool gameover;
 
-    [SerializeField] private SpriteRenderer map;
-    [SerializeField] private GameObject pool;
-    [SerializeField] private SpriteRenderer poolMap;
-
     public bool selectedSeed;
     public bool selectedProp;
 
@@ -147,8 +143,7 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    public int totalRow;
-    public float rowOffset;
+    [SerializeField] private Transform map;
     public Dictionary<int, GameObject> rows = new();
 
     public GameObject seedRoot;
@@ -160,7 +155,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private Canvas levelCanvas;
 
     [SerializeField] private GameObject normalUI;
-    [SerializeField] private GameObject ra2UI;
 
     private int currentWave;
     public int CurrentWave
@@ -242,6 +236,8 @@ public class LevelManager : MonoBehaviour
 
     public List<PlantSpawnerData> difficultPlantSpawnerDatas;
 
+    [SerializeField] private GameObject poolShadow;
+
     private void OnEnable()
     {
         Camera mainCamera = Camera.main;
@@ -288,21 +284,40 @@ public class LevelManager : MonoBehaviour
 
         LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
         recorder.Initialized(levelConfig);
+        recorder.grid = grid;
+        recorder.CurrentMap = 0;
 
-        ScreenShake.Instance.staticScreen = !levelConfig.gridConfig.cameraMovable;
-
-        map.sprite = levelConfig.mapConfig.mapSprite;
-        map.transform.position = levelConfig.mapConfig.mapPosition;
-        map.transform.localScale = Vector3.one * levelConfig.mapConfig.mapScale;
-
-        grid.transform.SetLocalPositionAndRotation(levelConfig.gridConfig.gridPosition, Quaternion.Euler(180, 0, 0));
-        grid.cellLayout = GridLayout.CellLayout.Rectangle;
-        grid.cellSize = levelConfig.gridConfig.gridCellSize;
-        grid.cellGap = levelConfig.gridConfig.gridCellGap;
-        if (levelConfig.mapConfig.hasPool)
-            poolMap.sprite = levelConfig.mapConfig.poolSprite;
-        totalRow = levelConfig.gridConfig.Rows;
-        rowOffset = levelConfig.gridConfig.EachRowOffset;
+        int mapCount = levelConfig.mapConfig.maps.Count;
+        for (int i = 0; i < mapCount; i++)
+        {
+            MapConfig.Map map = levelConfig.mapConfig.maps[i];
+            GameObject newMap = new()
+            {
+                name = "background" + i,
+                layer = LayerMask.NameToLayer("Global")
+            };
+            newMap.transform.SetParent(this.map);
+            newMap.AddComponent<SpriteRenderer>().sprite = map.mapSprite;
+            newMap.transform.SetPositionAndRotation(map.mapPosition, Quaternion.identity);
+            newMap.transform.localScale = Vector3.one * map.mapScale;
+            if (map.hasPool)
+            {
+                GameObject pool = new()
+                {
+                    name = "pool",
+                    layer = LayerMask.NameToLayer("Pool")
+                };
+                pool.transform.SetParent(newMap.transform);
+                pool.transform.SetLocalPositionAndRotation(map.poolPosition, Quaternion.identity);
+                pool.transform.localScale = map.poolScale;
+                pool.AddComponent<BoxCollider2D>().isTrigger = true;
+                SpriteMask poolMask = pool.AddComponent<SpriteMask>();
+                poolMask.sprite = Resources.Load<Sprite>("Sprites/Square");
+                poolMask.isCustomRangeActive = true;
+                poolMask.frontSortingOrder = 3;
+                Instantiate(poolShadow, newMap.transform);
+            }
+        }
 
         HouseHealth = levelConfig.houseHealth;
 
@@ -314,7 +329,11 @@ public class LevelManager : MonoBehaviour
         FindAnyObjectByType<CameraMovement>().Initialized(levelConfig.gridConfig);
 
         if (technologyList != null)
-            FindAnyObjectByType<TechnologyTree>().Initialized(technologyList);
+        {
+            TechnologyTree technologyTree = FindAnyObjectByType<TechnologyTree>();
+            if (technologyTree != null)
+                technologyTree.Initialized(technologyList);
+        }
 
         reforcementCount = 0;
 
@@ -322,8 +341,6 @@ public class LevelManager : MonoBehaviour
         levelName.color = Color.white;
         levelNameTween?.Kill();
         levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f);
-
-        pool.SetActive(levelConfig.mapConfig.hasPool);
 
         // 生成僵尸预览
         int zombieTypeCount = levelConfig.zombieList.Count;
@@ -439,7 +456,6 @@ public class LevelManager : MonoBehaviour
     {
         // 不可视铲子槽
         normalUI.SetActive(false);
-        ra2UI.SetActive(false);
 
         // 注意！！！这里一定要重置时间！！！
         Time.timeScale = PauseManager.Instance.GameSpeed;
@@ -458,7 +474,6 @@ public class LevelManager : MonoBehaviour
     {
         // 不可视铲子槽
         normalUI.SetActive(false);
-        ra2UI.SetActive(false);
         yield return null;
         if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
         {
@@ -660,6 +675,7 @@ public class LevelManager : MonoBehaviour
                 continue;
             }
 
+            int randomMap = 0;
             int row;
             int retryCount = 0;
             Vector3Int cellPosition = new(0, 0);
@@ -674,8 +690,11 @@ public class LevelManager : MonoBehaviour
                     break;
                 }
 
-                float randomX = UnityEngine.Random.Range(0, levelConfig.gridConfig.Cols);
-                float randomY = UnityEngine.Random.Range(0, levelConfig.gridConfig.Rows);
+                randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
+                float randomX = UnityEngine.Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x,
+                    levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x);
+                float randomY = UnityEngine.Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.y,
+                    levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y);
                 cellPosition = GridManager.grid.WorldToCell(new(randomX, randomY));
                 retryCount++;
             } while (!GridManager.Instance.CheckCratePlaceable(cellPosition));
@@ -683,12 +702,12 @@ public class LevelManager : MonoBehaviour
             // 如果找到了合法位置才生成
             if (retryCount < MAX_RETRY_COUNT)
             {
-                if (levelConfig.mapConfig.onRoof)
+                if (levelConfig.mapConfig.maps[randomMap].onRoof)
                 {
                     if (cellPosition.x > 4)
-                        GridManager.Instance.RoofRightGrid();
+                        GridManager.Instance.RoofRightGrid(randomMap);
                     else
-                        GridManager.Instance.RoofLeftGrid();
+                        GridManager.Instance.RoofLeftGrid(randomMap);
                 }
                 row = cellPosition.y;
                 GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
@@ -717,26 +736,35 @@ public class LevelManager : MonoBehaviour
 
         if (!levelConfig.zombieFaction)
         {
-            bool raUIShowable = levelConfig.gridConfig.cameraMovable;
-            normalUI.SetActive(!raUIShowable);
-            ra2UI.SetActive(raUIShowable);
-            TechnologyTree technologyTree = FindAnyObjectByType<TechnologyTree>();
-            if (technologyTree != null)
-                technologyTree.InitializedSeedList(SeedManager.Instance.selectedSeedList);
+            normalUI.SetActive(true);
             Transform wheelBarrowBank = normalUI.transform.Find("WheelBarrowBank");
+            Transform wateringCanBank = normalUI.transform.Find("WateringCanBank");
 
-            if (wheelBarrowBank != null)
+            switch (GlobalManager.Instance.currentLevelPackage.propType)
             {
-                // 判断是否有手推车
-                if (GlobalManager.Instance.unLockWheelBarrow && levelConfig.wheelBarrowUseable)
-                {
-                    wheelBarrowBank.gameObject.SetActive(true);
-                    WheelBarrow wheelBarrow = FindAnyObjectByType<WheelBarrow>();
-                    if (wheelBarrow != null)
-                        wheelBarrow.LevelConfig = levelConfig;
-                }
-                else
-                    wheelBarrowBank.gameObject.SetActive(false);
+                case PropType.WheelBarrow:
+                    if (wateringCanBank != null)
+                        wateringCanBank.gameObject.SetActive(false);
+                    if (wheelBarrowBank != null)
+                    {
+                        // 判断是否有手推车
+                        if (GlobalManager.Instance.unLockWheelBarrow && levelConfig.wheelBarrowUseable)
+                        {
+                            wheelBarrowBank.gameObject.SetActive(true);
+                            WheelBarrow wheelBarrow = FindAnyObjectByType<WheelBarrow>();
+                            if (wheelBarrow != null)
+                                wheelBarrow.LevelConfig = levelConfig;
+                        }
+                        else
+                            wheelBarrowBank.gameObject.SetActive(false);
+                    }
+                    break;
+                case PropType.WateringCan:
+                    if (wheelBarrowBank != null)
+                        wheelBarrowBank.gameObject.SetActive(false);
+                    if (wateringCanBank != null)
+                        wateringCanBank.gameObject.SetActive(true);
+                    break;
             }
         }
 
@@ -753,8 +781,6 @@ public class LevelManager : MonoBehaviour
             // 生成传送带卡片
             StartCoroutine(EnableConveyorBelt());
         }
-
-        CashManager.Instance.AddCash(levelConfig.originCash);
     }
 
     private void OriginCrate(List<LevelConfig.OriginCrate> crates)
@@ -764,14 +790,15 @@ public class LevelManager : MonoBehaviour
             foreach (var crate in crates)
             {
                 Vector3Int checkPoint = crate.position;
-                if (levelConfig.mapConfig.onRoof)
+                int row = checkPoint.y;
+                int mapIndex = Util.GetRowInMapIndex(row, levelConfig.gridConfig);
+                if (levelConfig.mapConfig.maps[mapIndex].onRoof)
                 {
                     if (checkPoint.x > 4)
-                        GridManager.Instance.RoofRightGrid();
+                        GridManager.Instance.RoofRightGrid(mapIndex);
                     else
-                        GridManager.Instance.RoofLeftGrid();
+                        GridManager.Instance.RoofLeftGrid(mapIndex);
                 }
-                int row = checkPoint.y;
                 GameObject newCrate = ObjectPool.Instance.GetFromPool(crate.crate.name);
                 Crate crateScript = newCrate.GetComponent<Crate>();
                 crateScript.CellPosition = checkPoint;
@@ -801,9 +828,7 @@ public class LevelManager : MonoBehaviour
                     continue;
                 }
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
-                Util.DirectPlacement(plant, checkPoint,
-                    levelConfig.mapConfig.onRoof,
-                    plantData.originVeterancy);
+                Util.DirectPlacement(plant, levelConfig, checkPoint, plantData.originVeterancy);
             }
         }
         yield return null;

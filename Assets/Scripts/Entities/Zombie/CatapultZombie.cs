@@ -89,7 +89,7 @@ public class CatapultZombie : BaseZombie
             ChangeState(ZombieState.Walking);
             return;
         }
-        if (targetEnemy == null || !targetEnemy.activeInHierarchy)
+        if (targetEnemy == null || !targetEnemy.activeInHierarchy || (targetEnemy.TryGetComponent(out BaseCharacter baseCharacter) && baseCharacter.Pause))
         {
             for (int i = 0; i <= 8; i++)
             {

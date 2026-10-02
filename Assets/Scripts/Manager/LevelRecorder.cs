@@ -1,8 +1,6 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 /// <summary>
 /// 关卡实时记录器
@@ -60,54 +58,77 @@ public class LevelRecorder : MonoBehaviour
 
     public PlantSpawner plantSpawner;
 
-    [SerializeField] private List<RowInfomation> rowInfos = new();
+    [SerializeField] private Dictionary<int, RowInfomation> rowInfos = new();
 
-    private int totalRow;
-    private float mapLength;
+    private LevelConfig levelConfig;
+
+    private int currentMap;
+    /// <summary>
+    /// 玩家当前看的地图
+    /// </summary>
+    public int CurrentMap
+    {
+        get { return currentMap; }
+        set
+        {
+            currentMap = value;
+            Vector3 targetPosition = levelConfig.mapConfig.maps[currentMap].cameraPosition;
+            targetPosition.z = -10;
+            Camera.main.transform.position = targetPosition;
+            grid.transform.SetLocalPositionAndRotation(levelConfig.gridConfig.grids[currentMap].gridPosition, Quaternion.Euler(180, 0, 0));
+            grid.cellLayout = GridLayout.CellLayout.Rectangle;
+            grid.cellSize = levelConfig.gridConfig.grids[currentMap].gridCellSize;
+            grid.cellGap = levelConfig.gridConfig.grids[currentMap].gridCellGap;
+        }
+    }
 
     /// <summary>
     /// 最高级威胁权重
     /// </summary>
     private const float MaxThreatWeight = 999f;
 
+    public Grid grid;
+
     private void Update()
     {
-        for (int i = 0; i < rowInfos.Count; i++)
+        foreach (var item in rowInfos)
         {
-            var info = rowInfos[i];
-            if (!info.inTopThreat) continue;
+            if (!item.Value.inTopThreat)
+                continue;
 
-            info.topThreatRemain -= Time.deltaTime;
-            if (info.topThreatRemain <= 0f)
+            item.Value.topThreatRemain -= Time.deltaTime;
+            if (item.Value.topThreatRemain <= 0f)
             {
-                info.topThreatRemain = 0f;
-                info.inTopThreat = false;
+                item.Value.topThreatRemain = 0f;
+                item.Value.inTopThreat = false;
             }
         }
         bool counter = false;
-        for (int i = 0; i < rowInfos.Count; i++)
+        foreach (var item in rowInfos)
         {
-            if (rowInfos[i].inTopThreat)
+            if (item.Value.inTopThreat)
                 counter = true;
         }
-        plantSpawner.Counter = counter;
+        if (plantSpawner != null)
+            plantSpawner.Counter = counter;
     }
 
     public void Initialized(LevelConfig levelConfig)
     {
-        totalRow = levelConfig.gridConfig.Rows;
-        mapLength = levelConfig.gridConfig.Cols / 2;
+        this.levelConfig = levelConfig;
         rowInfos.Clear();
-        // 生成行数
-        for (int i = 0; i < totalRow; i++)
+        for (int i = 0; i < levelConfig.gridConfig.grids.Count; i++)
         {
-            rowInfos.Add(new());
+            for(int j = levelConfig.gridConfig.grids[i].topLeftCorner.x; j <= levelConfig.gridConfig.grids[i].bottomRightCorner.x; j++)
+            {
+                rowInfos.Add(j, new());
+            }
         }
         if (levelConfig.zombieFaction)
         {
             GameObject enemyPlantAdjutant = new();
             PlantSpawner plantSpawner = enemyPlantAdjutant.AddComponent<PlantSpawner>();
-            plantSpawner.Config = levelConfig;
+            plantSpawner.LevelConfig = levelConfig;
             plantSpawner.name = "PlantSpawner";
             this.plantSpawner = plantSpawner;
         }
@@ -169,6 +190,8 @@ public class LevelRecorder : MonoBehaviour
 
         if (minDistance <= 0.01f) minDistance = 0.01f;
 
+        int mapIndex = Util.GetRowInMapIndex(row, levelConfig.gridConfig);
+        float mapLength = levelConfig.gridConfig.grids[mapIndex].Cols;
         return mapLength / minDistance;
     }
 
@@ -178,16 +201,17 @@ public class LevelRecorder : MonoBehaviour
     /// <returns>第一个值为行数，第二个值为僵尸所在最近的网格 x 坐标</returns>
     public (int, int) CheckCloseThreat()
     {
-        for (int i = 0; i < totalRow; i++)
+        foreach(var item in rowInfos)
         {
-            RowInfomation rowInfo = rowInfos[i];
-            foreach (var zombie in rowInfo.zombieList)
+            foreach (var zombie in item.Value.zombieList)
             {
                 float distance = zombie.transform.position.x - transform.position.x;
+                int mapIndex = Util.GetRowInMapIndex(zombie.GetComponent<BaseZombie>().Row, levelConfig.gridConfig);
+                float mapLength = levelConfig.gridConfig.grids[mapIndex].Cols;
                 if (distance < transform.position.x + mapLength / 4)
                 {
                     Vector3Int cellPosition = GridManager.grid.WorldToCell(zombie.transform.position);
-                    return (i, cellPosition.x);
+                    return (item.Key, cellPosition.x);
                 }
             }
         }

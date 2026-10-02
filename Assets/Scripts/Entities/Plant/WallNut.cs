@@ -128,6 +128,7 @@ public class WallNut : BasePlant
     protected override void DeadEvent(GameObject attacker)
     {
         masterSpeed.ResetValue();
+        UpdateSpeed();
         if (this is not TallNut && this is not Pumpkin && this is not Garlic)
         {
             if (Elite)
@@ -176,7 +177,7 @@ public class WallNut : BasePlant
             yield break;
         }
 
-        if (Row != character.Row)
+        if (row != character.Row)
         {
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
             yield break;
@@ -185,22 +186,11 @@ public class WallNut : BasePlant
         movable = false;
         IsInvincible = true;
 
-        float offset = hit.collider.transform.position.x - transform.position.x + 0.1f;
-
-        BaseZombie zombieType = hit.collider.GetComponent<BaseZombie>();
-        if (zombieType is DolphinriderZombie)
-            offset += -1.7f;
-        else if (zombieType is BobsledZombie)
-            offset += 0.6f;
-        else if (zombieType is FootballZombie)
-            offset += 0.45f;
-        else if (zombieType is JackboxZombie)
-            offset += 0.4f;
+        float offset = character.mainPoint.transform.position.x - transform.position.x - 0.1f;
 
         yield return new WaitForSeconds(1.26f / masterSpeed.GetValue());
         Vector2 jumpPos = transform.position;
-        jumpPos.x += offset - 0.7f;
-        jumpPos.y += 1f;
+        jumpPos += new Vector2(offset, 1f);
         transform.DOMove(jumpPos, 0.1f);
         yield return new WaitForSeconds(0.4f / masterSpeed.GetValue());
         jumpPos.y -= 1.2f;
@@ -223,6 +213,6 @@ public class WallNut : BasePlant
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { Row }, damageType: DamageType.Physics, radiance: false);
+        boomConfig.InitializedBoom(0.3f, gameObject, enemyLayer, new HashSet<int> { row }, damageType: DamageType.Physics, radiance: false);
     }
 }

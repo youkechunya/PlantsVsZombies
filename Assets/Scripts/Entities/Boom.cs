@@ -147,7 +147,7 @@ public class Boom : MonoBehaviour
         if (character.Row == -1)
             return true;
 
-        if (effectRows.Contains(10))
+        if (effectRows.Contains(-1))
             return true;
 
         return effectRows.Contains(character.Row);

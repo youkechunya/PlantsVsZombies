@@ -10,7 +10,7 @@ public class CherryBomb : CharredPlant
 
     protected override void Boom()
     {
-        effectRows = new System.Collections.Generic.HashSet<int> { Row - 1, Row, Row + 1, };
+        effectRows = new System.Collections.Generic.HashSet<int> { row - 1, row, row + 1, };
         if (Elite)
         {
             float random = Random.Range(0.0f, 100.0f);
@@ -38,22 +38,19 @@ public class CherryBomb : CharredPlant
             if (GridManager.Instance.PlantPlaceable(this, position, true))
             {
                 GameObject plant = ObjectPool.Instance.GetFromPool(name);
-                Util.DirectPlacement(plant, position,
-                    LevelManager.Instance.levelConfig.mapConfig.onRoof);
+                Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, position);
             }
             position.x += 1;
             if (GridManager.Instance.PlantPlaceable(this, position, true))
             {
                 GameObject plant1 = ObjectPool.Instance.GetFromPool(name);
-                Util.DirectPlacement(plant1, position,
-                    LevelManager.Instance.levelConfig.mapConfig.onRoof);
+                Util.DirectPlacement(plant1, LevelManager.Instance.levelConfig, position);
             }
             position.x += 1;
             if (GridManager.Instance.PlantPlaceable(this, position, true))
             {
                 GameObject plant2 = ObjectPool.Instance.GetFromPool(name);
-                Util.DirectPlacement(plant2, position,
-                    LevelManager.Instance.levelConfig.mapConfig.onRoof);
+                Util.DirectPlacement(plant2, LevelManager.Instance.levelConfig, position);
             }
             position.y -= 1;
         }

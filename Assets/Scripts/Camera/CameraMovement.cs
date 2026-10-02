@@ -53,8 +53,8 @@ public class CameraMovement : MonoBehaviour
     public void Initialized(GridConfig map)
     {
         movable = map.cameraMovable;
-        edgeX = 0.79f * map.Cols - 7.1f;
-        edgeY = -1.25f * map.Rows + 8.1f;
+        edgeX = 0.79f * map.grids[0].bottomRightCorner.y - 7.1f;
+        edgeY = -1.25f * map.grids[0].bottomRightCorner.x + 8.1f;
     }
 
     private void HandleEdgeScroll()

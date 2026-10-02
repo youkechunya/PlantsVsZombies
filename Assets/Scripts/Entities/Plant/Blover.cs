@@ -24,7 +24,8 @@ public class Blover : BasePlant
 
             if (zombie.flying)
             {
-                zombie.transform.DOMoveX(LevelManager.Instance.levelConfig.gridConfig.Cols, 1f).OnComplete(() => zombie.InstantDead(gameObject));
+                int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
+                zombie.transform.DOMoveX(LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y, 1f).OnComplete(() => zombie.InstantDead(gameObject));
             }
 
             if (LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")

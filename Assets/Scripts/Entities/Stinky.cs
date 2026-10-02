@@ -38,7 +38,7 @@ public class Stinky : BaseUnit
 
     public int MaxOreCapacity => maxOreCapacity;
 
-    private int cols;
+    private readonly int cols;
 
     // ¶¯»­¹þÏ£
     private readonly int MovingHash = Animator.StringToHash("Moving");
@@ -65,7 +65,7 @@ public class Stinky : BaseUnit
         mining = false;
         miningCooldown = miningInterval;
         waitingTimer = waitTimeAtBase;
-        cols = LevelManager.Instance.levelConfig.gridConfig.Cols;
+        //cols = LevelManager.Instance.levelConfig.gridConfig.Cols;
 
         direction = Direction.Left;
         transform.localScale = new Vector3(1, 1, 1);

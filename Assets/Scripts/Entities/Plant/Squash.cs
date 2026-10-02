@@ -84,13 +84,13 @@ public class Squash : BasePlant
             animator.SetTrigger("SeeLeft");
         else
             animator.SetTrigger("SeeRight");
-        yield return new WaitForSeconds(1f / masterSpeed.GetValue());
+        yield return new WaitForSeconds(1f);
         coll.enabled = false;
-        yield return new WaitForSeconds(0.3f / masterSpeed.GetValue());
+        yield return new WaitForSeconds(0.3f);
         animator.SetTrigger("Down");
         Vector2 downPos = transform.position;
         downPos.y -= 1f;
-        transform.DOMove(downPos, 0.1f / masterSpeed.GetValue());
+        transform.DOMove(downPos, 0.1f);
         AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
     }
 
@@ -98,7 +98,7 @@ public class Squash : BasePlant
     {
         Vector2 jumpPos = transform.position;
         jumpPos += new Vector2(jumpOffset, 1f);
-        transform.DOMove(jumpPos, 0.1f / masterSpeed.GetValue());
+        transform.DOMove(jumpPos, 0.1f);
     }
 
     public void Attack()
@@ -142,8 +142,7 @@ public class Squash : BasePlant
         if (percent < resurrectPercent)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, cellPosition,
-                LevelManager.Instance.levelConfig.mapConfig.onRoof);
+            Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, cellPosition);
         }
     }
 

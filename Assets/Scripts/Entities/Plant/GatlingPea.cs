@@ -28,12 +28,7 @@ public class GatlingPea : PeaShooter
             // À¢–¬¿‰»¥ ±º‰
             if (currentShootCount == ShootCount)
             {
-                shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-                currentShootCount = 0;
-                shootCompleted = true;
-                int attackLayer = animator.GetLayerIndex("Attack");
-                animator.SetLayerWeight(attackLayer, 0);
-                ChangeState(PlantState.Idle);
+                Refresh();
             }
         }
         else
@@ -63,5 +58,4 @@ public class GatlingPea : PeaShooter
 
         }
     }
-
 }

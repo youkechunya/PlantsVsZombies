@@ -32,7 +32,8 @@ public class TwinSunFlower : SunFlower
                 if (!units.Contains(coll))
                 {
                     units.Add(coll);
-                    coll.GetComponent<BaseCharacter>().radiance = true;
+                    if (coll.TryGetComponent(out BaseCharacter character))
+                        character.radiance = true;
                 }
             }
 
@@ -43,7 +44,8 @@ public class TwinSunFlower : SunFlower
                 if (!newUnits.Contains(coll))
                 {
                     units.Remove(coll);
-                    coll.GetComponent<BaseCharacter>().radiance = false;
+                    if (coll.TryGetComponent(out BaseCharacter character))
+                        character.radiance = false;
                 }
             }
         }
@@ -61,14 +63,15 @@ public class TwinSunFlower : SunFlower
         foreach (var coll in temp)
         {
             units.Remove(coll);
-            coll.GetComponent<BaseCharacter>().radiance = false;
+            if (coll.TryGetComponent(out BaseCharacter character))
+                character.radiance = false;
         }
     }
 
     protected override void OnDisable()
     {
-        base.OnDisable();
         RemoveAllEffect();
+        base.OnDisable();
     }
 
     protected override void SpecialEffect()

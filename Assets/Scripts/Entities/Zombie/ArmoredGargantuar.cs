@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ArmoredGargantuar : GargantuarZombie
@@ -9,13 +8,13 @@ public class ArmoredGargantuar : GargantuarZombie
     [SerializeField] protected float currentTime = 0;
     protected bool spawn;
 
-    private int totalRow;
+    private LevelConfig levelConfig;
 
     protected override void Initialized()
     {
         base.Initialized();
         currentTime = spawnTime;
-        totalRow = LevelManager.Instance.totalRow;
+        levelConfig = LevelManager.Instance.levelConfig;
     }
 
     protected override void Update()
@@ -28,9 +27,11 @@ public class ArmoredGargantuar : GargantuarZombie
             currentTime -= Time.deltaTime;
             return;
         }
-        for (int i = 0; i < totalRow; i++)
+        int topRow = levelConfig.gridConfig.grids[belongMap].topLeftCorner.x;
+        int bottomRow = levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x;
+        for (int i = topRow; i <= bottomRow; i++)
         {
-            if (totalRow == 6 && (i == 2 || i == 3))
+            if (levelConfig.gridConfig.grids[belongMap].poolRows != null && levelConfig.gridConfig.grids[belongMap].poolRows.Contains(i))
                 continue;
             
             SpawnZombie(gargantuar.name, 0f, i);
@@ -48,31 +49,21 @@ public class ArmoredGargantuar : GargantuarZombie
         zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
         newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
         float randomOffset = Random.Range(-0.5f, 0.5f);
-        Vector3 spawnPosition = new(0.7f * LevelManager.Instance.levelConfig.gridConfig.Cols
-            + LevelManager.Instance.levelConfig.gridConfig.zombieSpawnOffset
+        int cols = levelConfig.gridConfig.grids[belongMap].Cols;
+        Vector3 spawnPosition = new(0.7f * cols
+            + levelConfig.gridConfig.zombieSpawnOffset
             + randomOffset,
-            LevelManager.Instance.levelConfig.gridConfig.TopRowY
-            - spawnRow * LevelManager.Instance.rowOffset);
+            levelConfig.gridConfig.grids[belongMap].TopRowY
+            - spawnRow * levelConfig.gridConfig.grids[belongMap].EachRowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         zombie.spawner = spawner;
         newZombie.GetComponent<VeterancySystem>().OriginRank(OriginRank);
     }
 
-    public override void SpawnImp()
-    {
-        base.SpawnImp();
-        for (int i = 0; i < LevelManager.Instance.totalRow; i++)
-        {
-            if (totalRow == 6 && (i == 2 || i == 3))
-                continue;
-            spawner.SpawnZombie(gargantuar.name, 0f, i);
-        }
-    }
-
     protected override void DeadEvent()
     {
-        spawner.RemoveExistEpicZombie(zombieData);
+        LevelManager.Instance.RemoveOnlyOneUnit(GetType());
         base.DeadEvent();
     }
 }

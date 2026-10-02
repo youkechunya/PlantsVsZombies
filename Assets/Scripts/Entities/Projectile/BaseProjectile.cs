@@ -1,0 +1,515 @@
+using DG.Tweening;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class BaseProjectile : MonoBehaviour, IReturnable
+{
+    public Action<BaseProjectile> OnReturnToPool;
+
+    protected Rigidbody2D rb;
+
+    protected readonly float moveSpeed = 5f;
+    [SerializeField] protected int baseDamage = 20;
+    protected int damage;
+
+    /// <summary>
+    /// 敌人层级
+    /// </summary>
+    public LayerMask enemyLayer;
+
+    [SerializeField] protected AudioClip[] soundClips;
+
+    [SerializeField] protected GameObject hitParticle;
+    public float hitParticleScale = 1f;
+
+    public bool throwable;
+    public Vector3 startPosition;
+    public Vector3 targetPosition;
+    public GameObject targetObj;
+    private GameObject throwTargetObj;
+
+    public DamageType damageType;
+
+    [SerializeField] protected GameObject shooter;
+    public GameObject Shooter
+    {
+        get => shooter;
+        set
+        {
+            shooter = value;
+        }
+    }
+
+    [SerializeField] protected int row;
+    public int Row
+    {
+        get { return row; }
+        set
+        {
+            row = value;
+            belongMap = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig, shooter.GetComponent<BaseCharacter>());
+            var maps = LevelManager.Instance.levelConfig.mapConfig.maps[belongMap];
+            top = maps.top;
+            bottom = maps.bottom;
+            left = maps.left;
+            right = maps.right;
+        }
+    }
+    protected int belongMap;
+
+    [SerializeField] protected float detectRadius = 0.3f;
+    public bool needChangeRow;
+    public float changeRowY;
+    public float changeRowPosition;
+    protected bool changingRow;
+
+    protected bool antiAir;
+
+    public bool unchangeable;
+
+    /// <summary>
+    /// 光辉效果
+    /// </summary>
+    protected bool radiance;
+
+    /// <summary>
+    /// 追踪效果
+    /// </summary>
+    protected bool track;
+    // 每秒最多转多少度
+    public float turnSpeed = 360f;
+    /// <summary>
+    /// 追踪直接攻击
+    /// </summary>
+    protected bool directedAttack;
+
+    protected bool needRotate;
+
+    protected bool spike;
+
+    protected bool initialized;
+
+    protected Coroutine parabolicMotionCoroutine;
+
+    protected float top;
+    protected float bottom;
+    protected float left;
+    protected float right;
+
+    protected virtual void Awake()
+    {
+        rb = GetComponentInParent<Rigidbody2D>();
+    }
+
+    protected virtual void OnEnable()
+    {
+        needChangeRow = false;
+        initialized = false;
+        transform.parent.DOKill();
+        changingRow = true;
+    }
+
+    protected virtual void Update()
+    {
+        if (!initialized)
+            return;
+
+        // 边界检测
+        if (transform.position.x > right || transform.position.x < left ||
+            transform.position.y > top || transform.position.y < bottom)
+        {
+            GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+            return;
+        }
+
+        if (track)
+        {
+            rb.velocity = moveSpeed * transform.parent.right;
+            if (targetObj == null || !targetObj.activeInHierarchy || targetObj.GetComponent<BaseCharacter>().IsDead)
+                targetObj = DetectedEnemy();
+            if (targetObj != null)
+            {
+                // 获取目标物体与自身的距离
+                Vector2 direction = targetObj.transform.position - transform.parent.position;
+                // 获取目标物体与自身的方向
+                float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                // 获取当前角度
+                float currentAngle = transform.parent.eulerAngles.z;
+                // 获取每帧最大旋转速度
+                float maxRotate = turnSpeed * Time.deltaTime;
+                // 旋转角度
+                float newAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, maxRotate);
+                transform.parent.rotation = Quaternion.Euler(0, 0, newAngle);
+            }
+        }
+        BaseCharacter target = CheckEnemyBeHitInRange();
+        if (target != null)
+        {
+            TryHit(target);
+        }
+        else
+        {
+            if (!LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
+                return;
+
+            if (changingRow)
+                return;
+
+            GroundRow row = CheckGroundBeHitInRange();
+            if (row != null)
+            {
+                HitSpecialEffect();
+                GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+            }
+        }
+    }
+
+    private void OnDisable()
+    {
+        targetObj = null;
+        throwTargetObj = null;
+    }
+
+    /// <summary>
+    /// 检测圆形范围内的敌人
+    /// </summary>
+    protected virtual BaseCharacter CheckEnemyBeHitInRange()
+    {
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, enemyLayer);
+
+        foreach (Collider2D collider in colliders)
+        {
+            if (collider == null) continue;
+
+            // 跳过发射者自己
+            if (collider.gameObject == shooter) continue;
+
+            if (track && targetObj != null && targetObj.activeInHierarchy && !directedAttack)
+            {
+                if (collider.gameObject != targetObj)
+                    continue;
+            }
+
+            // 检查是否是雪橇
+            if (collider.TryGetComponent(out Bobsled bobsled))
+            {
+                if (row == bobsled.row || row == -1)
+                {
+                    HitEvent(bobsled);
+                    return null; // 已经处理了雪橇，返回null避免重复处理
+                }
+                else
+                {
+                    continue;
+                }
+            }
+
+            // 角色判定
+            if (collider.TryGetComponent(out BaseCharacter character))
+            {
+                return character;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// 检测地板
+    /// </summary>
+    protected virtual GroundRow CheckGroundBeHitInRange()
+    {
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, Util.groundLayer);
+
+        foreach (Collider2D collider in colliders)
+        {
+            if (collider == null) continue;
+
+            // 角色判定
+            if (collider.TryGetComponent(out GroundRow groundRow))
+            {
+                // 行数判定
+                if (groundRow.row == row)
+                    return groundRow;
+            }
+        }
+
+        return null;
+    }
+
+    protected virtual GameObject DetectedEnemy()
+    {
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, 99f, enemyLayer);
+        List<GameObject> list = new();
+        foreach (Collider2D collider in colliders)
+        {
+            if (collider.TryGetComponent(out BaseCharacter character))
+            {
+                // 绝对免疫判定
+                if (collider.CompareTag("AbsoluteImmunity"))
+                    continue;
+
+                // 不锁潜水和在地下的矿工
+                if (character.diving || (character is DiggerZombie digger && digger.digging))
+                    continue;
+
+                if (character.BelongMap != belongMap)
+                    continue;
+
+                list.Add(character.gameObject);
+            }
+        }
+        float minDistance = Mathf.Infinity, minDoorDistance = Mathf.Infinity;
+        GameObject nearDoorTarget = null, nearTransfromTarget = null;
+        foreach (var obj in list)
+        {
+            if (obj.transform.position.x < 1.28f)
+            {
+                // 离家门的距离
+                float doorDistance = obj.transform.position.x + 3.5f;
+                if (doorDistance < minDoorDistance)
+                {
+                    nearDoorTarget = obj;
+                    minDoorDistance = doorDistance;
+                }
+            }
+            else
+            {
+                float distance = Vector2.Distance(obj.transform.position, transform.position);
+                if (distance < minDistance)
+                {
+                    nearTransfromTarget = obj;
+                    minDistance = distance;
+                }
+            }
+        }
+        if (minDoorDistance != Mathf.Infinity && nearDoorTarget != null)
+            return nearDoorTarget;
+        else if (nearTransfromTarget != null)
+            return nearTransfromTarget;
+        else
+            return null;
+    }
+
+    protected virtual void DamageCalculator()
+    {
+        damage = (int)(baseDamage);
+    }
+
+    protected void TryHit(BaseCharacter beHitObject)
+    {
+        if (beHitObject == null)
+            return;
+
+        // 如果不能对空但判定者在空中就跳过
+        if (!antiAir && beHitObject.flying)
+            return;
+
+        // 如果对空但判定者在地上也要跳过
+        if (antiAir && !beHitObject.flying)
+            return;
+
+        // 潜水的也打不到
+        if (beHitObject.diving)
+            return;
+
+        if (beHitObject is DiggerZombie digger && digger.digging)
+            return;
+
+        if (throwTargetObj != null && beHitObject != throwTargetObj)
+            return;
+
+        if (beHitObject.Row == row || row == -1 || beHitObject.Row == -1)
+        {
+            HitEvent(beHitObject);
+        }
+    }
+
+    protected virtual void HitEvent(BaseCharacter beHitObject)
+    {
+        beHitObject.TakeDamage(shooter, damage, transform.position, damageType);
+        HitSpecialEffect();
+        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+    }
+
+    protected virtual void HitEvent(Bobsled bobsled)
+    {
+        bobsled.TakeDamage(damage);
+        HitSpecialEffect();
+        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+    }
+
+    /// <summary>
+    /// 攻击特效
+    /// </summary>
+    protected virtual void HitSpecialEffect()
+    {
+        if (radiance)
+            Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, 5);
+
+        if (hitParticle != null)
+        {
+            GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
+            if (hitParticle != null)
+                hitParticle.transform.position = transform.position;
+            else
+            {
+                hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
+                hitParticle.transform.position = transform.position;
+            }
+            hitParticle.transform.localScale = Vector3.one * hitParticleScale;
+        }
+        if (soundClips != null && soundClips.Length > 0)
+        {
+            int randomSound = UnityEngine.Random.Range(0, soundClips.Length);
+            AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
+        }
+    }
+
+    protected IEnumerator ParabolicMotion(Vector3 startPosition, Vector3 endPosition, float height)
+    {
+        // 计算控制点（抛物线顶点）
+        Vector3 peakPoint = new(
+            (startPosition.x + endPosition.x) / 2,
+            Mathf.Max(startPosition.y, endPosition.y) + height,
+            0
+        );
+
+        // 计算总弧长（近似）
+        float arcLength = 0f;
+        Vector3 prevPoint = startPosition;
+
+        // 采样计算弧长
+        for (int i = 1; i <= 100; i++)
+        {
+            float t = i / 100f;
+            float x = Mathf.Lerp(Mathf.Lerp(startPosition.x, peakPoint.x, t), Mathf.Lerp(peakPoint.x, endPosition.x, t), t);
+            float y = Mathf.Lerp(Mathf.Lerp(startPosition.y, peakPoint.y, t), Mathf.Lerp(peakPoint.y, endPosition.y, t), t);
+            Vector3 currentPoint = new(x, y, 0);
+            arcLength += Vector3.Distance(prevPoint, currentPoint);
+            prevPoint = currentPoint;
+        }
+
+        // 恒定速度决定总时长
+        float constantSpeed = moveSpeed * 1.5f;
+        float totalDuration = arcLength / constantSpeed;
+
+        if (arcLength < 0.01f)
+        {
+            // 直接命中
+            transform.parent.position = endPosition;
+            HitSpecialEffect();
+            if (targetObj != null)
+            {
+                targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, damageType);
+            }
+            GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+            yield break;
+        }
+
+        float elapsedTime = 0f;
+
+        while (elapsedTime < totalDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            float t = elapsedTime / totalDuration;
+            t = Mathf.Clamp01(t);
+
+            // 二次贝塞尔曲线
+            float x = Mathf.Lerp(Mathf.Lerp(startPosition.x, peakPoint.x, t), Mathf.Lerp(peakPoint.x, endPosition.x, t), t);
+            float y = Mathf.Lerp(Mathf.Lerp(startPosition.y, peakPoint.y, t), Mathf.Lerp(peakPoint.y, endPosition.y, t), t);
+
+            transform.parent.position = new Vector3(x, y, 0);
+
+            yield return null;
+        }
+
+        transform.parent.position = endPosition;
+        HitSpecialEffect();
+        if (targetObj != null)
+        {
+            targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, damageType);
+        }
+        GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
+    }
+
+    public void ReturnToPool()
+    {
+        transform.DOKill();
+        OnReturnToPool?.Invoke(this);
+        StopAllCoroutines();
+    }
+
+    public virtual void InitializedProjectile(int row, GameObject shooter,
+        bool throwable = false, bool antiAir = false, DamageType damageType = DamageType.Physics, bool needRotate = false, float rotation = 0, bool spike = false,
+        Vector3 startPosition = new(), GameObject targetObj = null, Vector3 targetPosition = new(), bool track = false,
+        bool needChangeRow = false, float changeRowY = 0, float changeRowPosition = 0)
+    {
+        initialized = false;
+        this.shooter = shooter;
+        Row = row;
+        this.throwable = throwable;
+        this.radiance = shooter.GetComponent<BaseCharacter>().radiance;
+        this.antiAir = antiAir;
+        this.needChangeRow = needChangeRow;
+        this.damageType = damageType;
+        this.needRotate = needRotate;
+        this.spike = spike;
+        this.startPosition = startPosition;
+        this.targetObj = targetObj;
+        this.targetPosition = targetPosition;
+        this.track = track;
+
+        changingRow = true;
+        if (needChangeRow)
+        {
+            this.changeRowY = changeRowY;
+            this.changeRowPosition = changeRowPosition;
+            transform.parent.DOMoveY(changeRowPosition, 0.3f).OnComplete(() => changingRow = false);
+        }
+        else
+            changingRow = false;
+
+        enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;
+        DamageCalculator();
+
+        if (hitParticle != null)
+            hitParticle.SetActive(true);
+
+        if (throwable)
+        {
+            throwTargetObj = targetObj;
+            //float distance = targetPosition.x - shooter.transform.position.x;
+            // 解释：地图总长度为 7 ，后续如果扩大地图要改为变量赋值，距离 / 总长度获取到修正比，0.4 是自己写的距离限制，-0.4 为贴脸修正
+            //float fixedOffset = distance / 7f * 0.4f - 0.4f;
+            if (parabolicMotionCoroutine != null)
+                StopCoroutine(parabolicMotionCoroutine);
+            parabolicMotionCoroutine = StartCoroutine(ParabolicMotion(startPosition, targetPosition + new Vector3(-0.1f, 0.25f), 3f));
+        }
+        else
+        {
+            if (needRotate)
+            {
+                transform.parent.DORotate(new Vector3(0, 0, 360 + rotation), 0.5f, RotateMode.LocalAxisAdd).OnComplete(() => rb.velocity = moveSpeed * transform.parent.right);
+            }
+            else
+            {
+                rb.velocity = moveSpeed * transform.parent.right;
+            }
+        }
+        GetComponentInParent<SortingGroup>().sortingOrder = Row * Util.eachRowSortingOrder + 4;
+        initialized = true;
+    }
+
+    protected bool BeBlockBuff(BaseCharacter beHitObject)
+    {
+        if (beHitObject is BaseZombie zombie)
+        {
+            return zombie.IsArmorBlockBuff(transform.position);
+        }
+        return false;
+    }
+}

@@ -178,5 +178,10 @@ public enum ZombieType
     /// <summary>
     /// 僵王手上的蹦极
     /// </summary>
-    PickedBungiZombie
+    PickedBungiZombie,
+
+    /// <summary>
+    /// 弓箭手僵尸
+    /// </summary>
+    ArcherZombie
 }

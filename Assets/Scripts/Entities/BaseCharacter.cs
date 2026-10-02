@@ -78,8 +78,8 @@ public class BaseCharacter : DamageableObject
     public bool butteringable = true;
     public bool bewitchedable = true;
 
-    [SerializeField] private GameObject iceTrap;
-    [SerializeField] private Transform iceTrapPosition;
+    private GameObject iceTrap;
+    private Transform iceTrapPosition;
 
     [SerializeField] private GameObject butter;
 

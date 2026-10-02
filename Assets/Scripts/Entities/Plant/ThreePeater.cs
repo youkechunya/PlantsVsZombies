@@ -1,4 +1,3 @@
-using DG.Tweening;
 using UnityEngine;
 
 public class ThreePeater : PeaShooter
@@ -23,9 +22,13 @@ public class ThreePeater : PeaShooter
     protected override void Initialized()
     {
         levelConfig = FindAnyObjectByType<LevelManager>().levelConfig;
-        eachRowYOffset = levelConfig.gridConfig.EachRowOffset;
-        edgeRowIndex = levelConfig.gridConfig.Rows - 1;
         base.Initialized();
+    }
+
+    protected override void ChangeRowEvent()
+    {
+        eachRowYOffset = levelConfig.gridConfig.grids[belongMap].EachRowOffset;
+        edgeRowIndex = levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x;
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -90,10 +93,10 @@ public class ThreePeater : PeaShooter
             {
                 // 上一行
                 case 0:
-                    // 如果当前为第 0 行（最上面一行）
-                    if (Row == 0)
+                    // 如果当前为最上面一行
+                    if (row == levelConfig.gridConfig.grids[belongMap].topLeftCorner.x)
                     {
-                        projectileRow = 0;
+                        projectileRow = row;
                         pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
                         needChangeRow = false;
                     }
@@ -106,22 +109,22 @@ public class ThreePeater : PeaShooter
                     break;
                 // 自身所属行
                 case 1:
-                    projectileRow = Row;
+                    projectileRow = row;
                     projectileChangeRowY = transform.position.y;
                     needChangeRow = false;
                     break;
                 // 下一行
                 case 2:
                     // 如果在最后一行（最下面一行）
-                    if (Row == edgeRowIndex)
+                    if (row == edgeRowIndex)
                     {
-                        projectileRow = edgeRowIndex;
+                        projectileRow = row;
                         pea.transform.position = new Vector3(pea.transform.position.x - 0.15f, pea.transform.position.y);
                         needChangeRow = false;
                     }
                     else
                     {
-                        projectileRow = Row + 1;
+                        projectileRow = row + 1;
                         projectileChangeRowY = transform.position.y - eachRowYOffset;
                         needChangeRow = true;
                     }
@@ -137,12 +140,7 @@ public class ThreePeater : PeaShooter
         // 刷新冷却时间
         if (currentShootCount == ShootCount)
         {
-            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentShootCount = 0;
-            shootCompleted = true;
-            int attackLayer = animator.GetLayerIndex("Attack");
-            animator.SetLayerWeight(attackLayer, 0);
-            ChangeState(PlantState.Idle);
+            Refresh();
         }
     }
 

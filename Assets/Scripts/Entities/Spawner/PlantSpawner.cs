@@ -1,4 +1,3 @@
-using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,15 +34,15 @@ public class PlantSpawner : MonoBehaviour
     private int numberOfSunshineProduced;
     private float nextSunDuration;
 
-    private LevelConfig config;
-    public LevelConfig Config
+    private LevelConfig levelConfig;
+    public LevelConfig LevelConfig
     {
-        get { return config; }
+        get { return levelConfig; }
         set
         {
-            config = value;
-            naturalSun = config.mapConfig.spawnSun;
-            plantSeed = config.plantSeeds;
+            levelConfig = value;
+            naturalSun = levelConfig.mapConfig.spawnSun;
+            plantSeed = levelConfig.plantSeeds;
 
             cooldown.Clear();
             currentCooldown.Clear();
@@ -219,6 +218,7 @@ public class PlantSpawner : MonoBehaviour
         }
 
         (int row, int cellX) = LevelRecorder.Instance.CheckCloseThreat();
+        int mapIndex = Util.GetRowInMapIndex(row, levelConfig.gridConfig);
         if (row != -1)
         {
             int charredIndex = FindCharredSeed();
@@ -229,7 +229,7 @@ public class PlantSpawner : MonoBehaviour
                 bool findCellToPlaceCharred = TryFindCellAroundCenter(prefabPlant, center, out Vector3Int target);
                 if (findCellToPlaceCharred)
                 {
-                    if (ExecutePlacePlant(charredIndex, target))
+                    if (ExecutePlacePlant(mapIndex, charredIndex, target))
                     {
                         nextPlaceTimeRemain = placeDuration;
                         return;
@@ -254,7 +254,7 @@ public class PlantSpawner : MonoBehaviour
             Debug.Log("无位置可种植，跳过此次种植");
             return;
         }
-        ExecutePlacePlant(seedIndex, cell);
+        ExecutePlacePlant(mapIndex, seedIndex, cell);
 
         // 重置行动间隔
         nextPlaceTimeRemain = placeDuration;
@@ -353,21 +353,22 @@ public class PlantSpawner : MonoBehaviour
         BasePlant prefabPlant = plantSeed[seedIndex].prefab.GetComponent<BasePlant>();
         bool isProducePlant = (seedIndex == producePlantIndex);
 
-        int maxCol = config.gridConfig.Cols;
-        int minCol = 0;
+        int randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
+        int maxCol = levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y;
+        int minCol = levelConfig.gridConfig.grids[randomMap].topLeftCorner.y;
 
         if (isProducePlant)
-            return FindRandomCell(prefabPlant, spawnerData.GetMinCol(plantSeed[seedIndex].objectType), spawnerData.GetMaxCol(plantSeed[seedIndex].objectType));
+            return FindRandomCell(randomMap, prefabPlant, spawnerData.GetMinCol(plantSeed[seedIndex].objectType), spawnerData.GetMaxCol(plantSeed[seedIndex].objectType));
         else
         {
-            int weightedRow = PickWeightedRow();
+            int weightedRow = PickWeightedRow(randomMap);
             if (weightedRow >= 0)
             {
                 Vector3Int cell = FindCellInRow(prefabPlant, weightedRow, spawnerData.GetMinCol(plantSeed[seedIndex].objectType), spawnerData.GetMaxCol(plantSeed[seedIndex].objectType));
                 if (cell.x >= 0) return cell;
             }
 
-            return FindRandomCell(prefabPlant, minCol, maxCol);
+            return FindRandomCell(randomMap, prefabPlant, minCol, maxCol);
         }
     }
 
@@ -375,12 +376,12 @@ public class PlantSpawner : MonoBehaviour
     /// 根据权重选择种植行
     /// </summary>
     /// <returns></returns>
-    private int PickWeightedRow()
+    private int PickWeightedRow(int mapIndex)
     {
         if (LevelRecorder.Instance == null)
             return -1;
 
-        int rows = config.gridConfig.Rows;
+        int rows = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
 
         float[] weights = new float[rows];
 
@@ -428,16 +429,16 @@ public class PlantSpawner : MonoBehaviour
     /// <summary>
     /// 范围内随机找可种植格
     /// </summary>
-    private Vector3Int FindRandomCell(BasePlant prefabPlant, int minCol, int maxCol)
+    private Vector3Int FindRandomCell(int mapIndex, BasePlant prefabPlant, int minCol, int maxCol)
     {
         int tryCount = 0;
         const int maxTry = 40;
 
         while (tryCount++ < maxTry)
         {
-            int x = UnityEngine.Random.Range(minCol, maxCol);
-            int y = UnityEngine.Random.Range(0, config.gridConfig.Rows);
-            Vector3Int cell = new(x, y, 0);
+            int col = UnityEngine.Random.Range(minCol, maxCol);
+            int row = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x);
+            Vector3Int cell = new(col, row, 0);
 
             if (GridManager.Instance.PlantPlaceable(prefabPlant, cell, true))
                 return cell;
@@ -445,7 +446,7 @@ public class PlantSpawner : MonoBehaviour
         return new Vector3Int(-1, -1, 0);
     }
 
-    private bool ExecutePlacePlant(int seedIndex, Vector3Int cellPosition)
+    private bool ExecutePlacePlant(int mapIndex, int seedIndex, Vector3Int cellPosition)
     {
         if (IsOnCooldown(seedIndex)) return false;
         if (sun - plantSeed[seedIndex].cost < 0) return false;
@@ -458,7 +459,7 @@ public class PlantSpawner : MonoBehaviour
 
         basePlant.Row = cellPosition.y;
         basePlant.UpdateSortingLayer();
-        SetPlantFinalPosition(basePlant, cellCenterWorldPos, cellPosition);
+        SetPlantFinalPosition(mapIndex, basePlant, cellCenterWorldPos, cellPosition);
 
         basePlant.cellPosition = cellPosition;
         basePlant.OriginRank = 1;
@@ -501,14 +502,14 @@ public class PlantSpawner : MonoBehaviour
         return true;
     }
 
-    private void SetPlantFinalPosition(BasePlant basePlant, Vector3 cellCenterWorldPos, Vector3Int cellPosition)
+    private void SetPlantFinalPosition(int mapIndex, BasePlant basePlant, Vector3 cellCenterWorldPos, Vector3Int cellPosition)
     {
         Vector3 placePos = cellCenterWorldPos + basePlant.spawnOffset;
-        placePos = CalculateTargetPositionOffset(basePlant, placePos, cellPosition);
+        placePos = CalculateTargetPositionOffset(mapIndex, basePlant, placePos, cellPosition);
         basePlant.transform.position = placePos;
     }
 
-    private Vector3 CalculateTargetPositionOffset(BasePlant basePlant, Vector3 position, Vector3Int cellPosition)
+    private Vector3 CalculateTargetPositionOffset(int mapIndex, BasePlant basePlant, Vector3 position, Vector3Int cellPosition)
     {
         if (!basePlant.plantType.HasFlag(PlantType.LilyPad) && !basePlant.plantType.HasFlag(PlantType.Pot))
         {
@@ -518,7 +519,7 @@ public class PlantSpawner : MonoBehaviour
                 if (baseGroundPlant is LilyPad) position += new Vector3(0, Util.onLilyPadOffset);
                 else if (baseGroundPlant is Pot) position += new Vector3(0, Util.onPotOffset);
             }
-            if (LevelManager.Instance.totalRow == 6) position += new Vector3(0, 0.1f);
+            if (levelConfig.gridConfig.grids[mapIndex].poolRows != null) position += new Vector3(0, 0.1f);
         }
         return position;
     }

@@ -6,8 +6,6 @@ using UnityEngine.UI;
 
 public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
 {
-    public enum PropType { Shovel, WheelBarrow, WateringCan }
-
     public PropType propType;
 
     public Transform bankPosition;

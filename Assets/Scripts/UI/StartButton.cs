@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -92,7 +93,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         LevelManager.Instance.GameStart();
 
         if (levelConfig.generateFog)
-            FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig.gridConfig.Cols, levelConfig.gridConfig.Rows, levelConfig.fogXRange, levelConfig.fogYRange);
+            FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig.gridConfig.grids[0].Cols, levelConfig.gridConfig.grids[0].Rows, levelConfig.fogXRange, levelConfig.fogYRange);
 
         LevelManager.Instance.ZombieSpawner();
     }
@@ -110,11 +111,11 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     /// </summary>
     private void SpawnCleaner()
     {
-        int rows = levelConfig.gridConfig.Rows;
-
-        for (int i = 0; i < rows; i++)
+        List<GridConfig.Grid> grids = levelConfig.gridConfig.grids;
+        for (int i = 0; i < grids.Count; i++)
         {
-            Util.SpawnCleaner(i, levelConfig);
+            for (int j = grids[i].topLeftCorner.x; j <= grids[i].bottomRightCorner.x; j++)
+                Util.SpawnCleaner(j, levelConfig);
         }
     }
 }

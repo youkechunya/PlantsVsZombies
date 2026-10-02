@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public static class Util
 {
-    public static float onLilyPadOffset = 0.05f;
+    public static float onLilyPadOffset = 0f;
     public static float onPotOffset = 0.1f;
 
     public static string plantTag = "Plant";
@@ -113,14 +113,16 @@ public static class Util
     /// <param name="plant"></param>
     /// <param name="cellPosition"></param>
     /// <param name="originRank"></param>
-    public static void DirectPlacement(GameObject plant, Vector3Int cellPosition, bool onRoof, int originRank = 1)
+    public static void DirectPlacement(GameObject plant, LevelConfig levelConfig, Vector3Int cellPosition, int originRank = 1)
     {
-        if (onRoof)
+        int row = cellPosition.y;
+        int mapIndex = GetRowInMapIndex(row, levelConfig.gridConfig);
+        if (levelConfig.mapConfig.maps[mapIndex].onRoof)
         {
             if (cellPosition.x > 4)
-                GridManager.Instance.RoofRightGrid();
+                GridManager.Instance.RoofRightGrid(mapIndex);
             else
-                GridManager.Instance.RoofLeftGrid();
+                GridManager.Instance.RoofLeftGrid(mapIndex);
         }
 
         BasePlant basePlant = plant.GetComponent<BasePlant>();
@@ -138,7 +140,7 @@ public static class Util
                 targetPosition += new Vector3(0, onPotOffset);
             }
 
-            if (LevelManager.Instance.totalRow == 6)
+            if (levelConfig.mapConfig.maps[mapIndex].hasPool)
                 targetPosition += new Vector3(0, 0.1f);
         }
 
@@ -264,24 +266,45 @@ public static class Util
     /// <param name="levelConfig"></param>
     public static LawnMover SpawnCleaner(int row, LevelConfig levelConfig)
     {
-        float y = 1.6f - levelConfig.gridConfig.EachRowOffset * row;
+        int mapIndex = GetRowInMapIndex(row, levelConfig.gridConfig);
+        float topY = levelConfig.gridConfig.grids[mapIndex].TopRowY + 0.2f;
+        float eachRowOffset = levelConfig.gridConfig.grids[mapIndex].EachRowOffset;
+        int transformRow = row - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
+        float y = topY - eachRowOffset * transformRow;
 
         GameObject cleaner;
-        if (levelConfig.mapConfig.onRoof)
+        if (levelConfig.mapConfig.maps[mapIndex].onRoof)
         {
             cleaner = ObjectPool.Instance.GetFromPool(ObjectName.RoofCleaner);
         }
         else
         {
-            if (levelConfig.mapConfig.hasPool && (row == 2 || row == 3))
+            if (levelConfig.gridConfig.grids[mapIndex].poolRows != null && levelConfig.gridConfig.grids[mapIndex].poolRows.Contains(row))
                 cleaner = ObjectPool.Instance.GetFromPool(ObjectName.PoolCleaner);
             else
                 cleaner = ObjectPool.Instance.GetFromPool(ObjectName.LawnMower);
         }
         cleaner.transform.SetPositionAndRotation(new Vector2(-3.7f, y), Quaternion.identity);
         LawnMover mover = cleaner.GetComponent<LawnMover>();
-        mover.belongRow = row;
+        mover.BelongRow = row;
         cleaner.transform.DOMoveX(-3.18f, 0.5f);
         return mover;
+    }
+
+    public static int GetRowInMapIndex(int row, GridConfig gridConfig, BaseCharacter character = null)
+    {
+        if (row < 0 && character != null)
+        {
+            return GetRowInMapIndex(character.Row, gridConfig);
+        }
+
+        for (int i = 0; i < gridConfig.grids.Count; i++)
+        {
+            if (row >= gridConfig.grids[i].topLeftCorner.x && row <= gridConfig.grids[i].bottomRightCorner.x)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 }

@@ -18,7 +18,7 @@ public class DamageableObject : MonoBehaviour
     /// <summary>
     /// 剩余血量
     /// </summary>
-    protected int health;
+    [SerializeField] protected int health;
     public int Health
     {
         get => health;
@@ -156,15 +156,27 @@ public class DamageableObject : MonoBehaviour
     /// <summary>
     /// 自上往下数
     /// </summary>
-    [SerializeField] private int row;
+    [SerializeField] protected int row;
     public int Row
     {
         get { return row; }
         set
         {
             row = value;
+            belongMap = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
+            ChangeRowEvent();
         }
     }
+    protected int belongMap;
+    public int BelongMap
+    {
+        get { return belongMap; }
+        set
+        {
+            belongMap = value;
+        }
+    }
+    protected virtual void ChangeRowEvent() { }
 
     protected GameObject minimapTip;
 

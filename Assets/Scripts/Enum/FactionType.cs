@@ -1,9 +1,8 @@
 public enum FactionType
 {
     DefaultPlant,
-    Plant_Element,
-    Plant_Physics,
-    Plant_Shroom,
+    Plant_Alliy,
+    Plant_Soviet,
     DefaultZombie,
     Zombie_Charge,
     Zombie_Magic,

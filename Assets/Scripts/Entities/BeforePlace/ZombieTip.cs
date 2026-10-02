@@ -37,7 +37,9 @@ public class ZombieTip : BaseTip
         levelConfig = LevelManager.Instance.levelConfig;
         if (levelConfig.enableColumnLikeYouSeeEm)
         {
-            for (int i = 0; i < levelConfig.gridConfig.Rows; i++)
+            int top = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
+            int bottom = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].bottomRightCorner.x;
+            for (int i = top; i <= bottom; i++)
             {
                 InitializedTip();
             }
@@ -157,6 +159,9 @@ public class ZombieTip : BaseTip
 
     protected override void UpdateTipPosition()
     {
+        int mapIndex = LevelRecorder.Instance.CurrentMap;
+        int cols = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y - levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x;
+
         if (LevelManager.Instance.levelConfig.enableColumnLikeYouSeeEm)
         {
             if (tips.Count == 0)
@@ -164,7 +169,7 @@ public class ZombieTip : BaseTip
 
             for (int i = 0; i < tips.Count; i++)
             {
-                Vector3Int cellPosition = new(levelConfig.gridConfig.Cols, i);
+                Vector3Int cellPosition = new(cols, i);
                 Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
                 Vector3 targetPos = cellCenterWorldPos;
                 if (DamageableObject is BaseCharacter character)
@@ -179,7 +184,7 @@ public class ZombieTip : BaseTip
         }
         else
         {
-            Vector3Int cellPosition = new(levelConfig.gridConfig.Cols, this.cellPosition.y);
+            Vector3Int cellPosition = new(cols, this.cellPosition.y);
             Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
             Vector3 targetPos = cellCenterWorldPos;
             targetPosition = targetPos;

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static MapConfig;
 
 public class DancingZombie : BaseZombie
 {
@@ -27,7 +28,7 @@ public class DancingZombie : BaseZombie
     [SerializeField] private GameObject splotlight;
     [SerializeField] private GameObject splotlightObj;
 
-    private bool poolMap;
+    private LevelConfig levelConfig;
 
     protected override void Initialized()
     {
@@ -45,8 +46,8 @@ public class DancingZombie : BaseZombie
         animator.SetBool("Moving", true);
         if (OnBewitched == null)
             OnBewitched += BewitchedEvent;
-        poolMap = LevelManager.Instance.levelConfig.mapConfig.hasPool;
         transform.rotation = Quaternion.Euler(0, 0, 0);
+        levelConfig = LevelManager.Instance.levelConfig;
     }
 
     protected override void Update()
@@ -201,35 +202,37 @@ public class DancingZombie : BaseZombie
             int backupRow = 0;
             switch (dancer)
             {
+                // 前方
                 case 0:
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(-0.8f, 0, 0);
-                    backupRow = Row;
+                    backupRow = row;
                     break;
+                // 后方
                 case 1:
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0.8f, 0, 0);
-                    backupRow = Row;
+                    backupRow = row;
                     break;
+                // 上方
                 case 2:
-                    if (Row == 0)
+                    if (row == levelConfig.gridConfig.grids[belongMap].topLeftCorner.x)
                         continue;
-                    if (poolMap)
-                        if (Row == 4)
-                            continue;
+                    if (levelConfig.gridConfig.grids[belongMap].poolRows != null && levelConfig.gridConfig.grids[belongMap].poolRows.Contains(row - 1))
+                        continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0, 1.15f, 0);
-                    backupRow = Row - 1;
+                    backupRow = row - 1;
                     break;
+                // 下方
                 case 3:
-                    if (Row == LevelManager.Instance.totalRow - 1)
+                    if (row == levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x)
                         continue;
-                    if (poolMap)
-                        if (Row == 1)
-                            continue;
+                    if (levelConfig.gridConfig.grids[belongMap].poolRows != null && levelConfig.gridConfig.grids[belongMap].poolRows.Contains(row + 1))
+                        continue;
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0, -1.15f, 0);
-                    backupRow = Row + 1;
+                    backupRow = row + 1;
                     break;
             }
             GameObject boomParticle = ParticlePool.Instance.GetFromPool(cloud.name);

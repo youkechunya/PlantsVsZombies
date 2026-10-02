@@ -17,8 +17,6 @@ public class ScreenShake : MonoBehaviour
     private float strength = 0;
     public bool shake;
 
-    public bool staticScreen;
-
     private void Update()
     {
         if (!shake)
@@ -26,10 +24,7 @@ public class ScreenShake : MonoBehaviour
 
         float x = (Mathf.PerlinNoise(Time.time * 50, 0) - 0.5f) * strength;
         float y = (Mathf.PerlinNoise(0, Time.time * 50) - 0.5f) * strength;
-        if (staticScreen)
-            originPos = new Vector3(0, 0, -10);
-        else
-            originPos = transform.position;
+        originPos = LevelManager.Instance.levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].cameraPosition;
         targetPos = originPos + new Vector3(x, y);
         targetPos.z = -10;
         transform.localPosition = targetPos;

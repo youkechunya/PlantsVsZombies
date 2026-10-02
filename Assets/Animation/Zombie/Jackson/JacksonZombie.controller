@@ -314,7 +314,7 @@ AnimatorStateMachine:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Nauseous
+  m_Name: Face
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 1747307781053963802}
@@ -688,7 +688,7 @@ AnimatorController:
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
   - serializedVersion: 5
-    m_Name: LostArm
+    m_Name: Arm
     m_StateMachine: {fileID: 8757827819237571360}
     m_Mask: {fileID: 0}
     m_Motions: []
@@ -700,7 +700,7 @@ AnimatorController:
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
   - serializedVersion: 5
-    m_Name: Nauseous
+    m_Name: Face
     m_StateMachine: {fileID: -3034587711964149289}
     m_Mask: {fileID: 0}
     m_Motions: []
@@ -1131,7 +1131,7 @@ AnimatorStateMachine:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: LostArm
+  m_Name: Arm
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: -134336634986701034}

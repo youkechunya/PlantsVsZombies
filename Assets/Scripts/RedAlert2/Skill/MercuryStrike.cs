@@ -12,7 +12,7 @@ public class MercuryStrike : MonoBehaviour
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(explosionRange, null, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: 1200);
+        boomConfig.InitializedBoom(explosionRange, null, enemyLayer, new HashSet<int> { -1 }, damage: 1200);
     }
 
     protected void ReturnToPool() => GameEvents.OnReturnToPool(gameObject.name, gameObject);

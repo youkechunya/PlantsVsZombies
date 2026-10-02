@@ -73,13 +73,9 @@ public class WheelBarrow : Prop
         }
     }
 
-    private void OnDisable()
-    {
-        cellPosition = new Vector3Int(99, 99);
-    }
-
     private void OnDestroy()
     {
+        cellPosition = new Vector3Int(99, 99);
         InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed -= Pick;
         InputManager.Instance.gameInput.WheelBarrow.Cancel.performed -= Cancel;
     }
@@ -96,12 +92,12 @@ public class WheelBarrow : Prop
         // 获取格子中心的精确世界坐标（浮点数，用于显示）
         cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
 
-        if (levelConfig.mapConfig.onRoof)
+        if (levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof)
         {
             if (cellPosition.x > 4)
-                GridManager.Instance.RoofRightGrid();
+                GridManager.Instance.RoofRightGrid(LevelRecorder.Instance.CurrentMap);
             else
-                GridManager.Instance.RoofLeftGrid();
+                GridManager.Instance.RoofLeftGrid(LevelRecorder.Instance.CurrentMap);
         }
     }
 
@@ -171,7 +167,7 @@ public class WheelBarrow : Prop
                 position += new Vector3(0, Util.onPotOffset);
             }
 
-            if (LevelManager.Instance.totalRow == 6)
+            if (levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].hasPool)
                 position += new Vector3(0, 0.1f);
         }
         return position;
@@ -322,10 +318,10 @@ public class WheelBarrow : Prop
 
     void Place(InputAction.CallbackContext ctx)
     {
-        if (currentFocusObject == null || tip == null || !isPick || !GridManager.Instance.CheckLegalGrid(cellPosition))
+        if (currentPlant == null || tip == null || !isPick || !GridManager.Instance.CheckLegalGrid(cellPosition))
             return;
 
-        currentFocusObject.UpdateLight(1);
+        currentPlant.UpdateLight(1);
         if (CanPlacePlant())
         {
             ExecutePlacePlant();
@@ -446,7 +442,7 @@ public class WheelBarrow : Prop
         SetPlantFinalPosition();
 
         // 更新行信息
-        currentPlant.Row = cellPosition.y; ;
+        currentPlant.Row = cellPosition.y;
 
         currentPlant.UpdateSortingLayer();
     }
