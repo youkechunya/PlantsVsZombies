@@ -236,7 +236,7 @@ public class PotatoMine : BasePlant
 
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
-        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
 
         if (veterancySystem.Rank == 3)
         {
@@ -244,7 +244,7 @@ public class PotatoMine : BasePlant
             if (random < 50.0f)
             {
                 GameObject plant = ObjectPool.Instance.GetFromPool(name);
-                Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, cellPosition);
+                Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, CellPosition);
             }
         }
 

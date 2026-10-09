@@ -47,7 +47,7 @@ public class Jalapeno : CharredPlant
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
-        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

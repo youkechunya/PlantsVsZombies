@@ -28,34 +28,23 @@ public class GoldMagnet : BasePlant
         resting = false;
     }
 
-
-    private void OnTriggerStay2D(Collider2D collision)
+    protected override void Update()
     {
+        base.Update();
+
         if (resting)
             return;
-        if (collision.CompareTag("Cursor"))
-        {
-            if (!mouseFocus)
-            {
-                mouseFocus = true;
-                UpdateLight(3f);
-            }
-            if (Input.GetMouseButtonDown(0))
-            {
-                ChangeState(PlantState.Action);
-                GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
-                shining.transform.position = transform.position;
-                AudioManager.Instance.sfxPool.PlaySFX("prize");
-            }
-        }
-    }
 
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Cursor"))
+        if (!cursorFocus)
+            return;
+
+        UpdateLight(3f);
+        if (Input.GetMouseButtonDown(0))
         {
-            mouseFocus = false;
-            UpdateLight(1f);
+            ChangeState(PlantState.Action);
+            GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
+            shining.transform.position = transform.position;
+            AudioManager.Instance.sfxPool.PlaySFX("prize");
         }
     }
 

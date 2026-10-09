@@ -18,7 +18,7 @@ public class RangeDestroyPlant : MonoBehaviour
                 return;
 
             // 对格子所有植物的伤害判定
-            BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
+            BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             do
             {
                 if (basePlant == null)
@@ -31,7 +31,7 @@ public class RangeDestroyPlant : MonoBehaviour
                 {
                     basePlant.TakeDamage(null, basePlant.Health, transform.position, DamageType.Physics);
                 }
-                basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
+                basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             } while (basePlant != null);
 
             coll.enabled = false;

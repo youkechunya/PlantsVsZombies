@@ -11,7 +11,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected Rigidbody2D rb;
 
-    protected readonly float moveSpeed = 5f;
+    [SerializeField] protected float moveSpeed = 5f;
     [SerializeField] protected int baseDamage = 20;
     protected int damage;
 
@@ -296,7 +296,10 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual void DamageCalculator()
     {
-        damage = (int)(baseDamage);
+        if (shooter != null)
+            damage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().damageMultiplier.GetValue());
+        else
+            damage = baseDamage;
     }
 
     protected void TryHit(BaseCharacter beHitObject)

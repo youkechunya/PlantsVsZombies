@@ -2,10 +2,9 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
-/// 豌豆射手，基本上所有可攻击植物都是继承自豌豆射手
+/// 豌豆射手，基本上所有平射植物都是继承自豌豆射手
 /// </summary>
 public class PeaShooter : BasePlant
 {
@@ -25,10 +24,11 @@ public class PeaShooter : BasePlant
     /// 下次射击间隔
     /// </summary>
     [SerializeField] protected float shootDuration = 1.4f;
-    protected readonly float shootDurationMin = 1.36f;
-    protected readonly float shootDurationMax = 1.5f;
-    protected bool shootCompleted = true;
+    protected float shootDurationMin = 1.36f;
+    protected float shootDurationMax = 1.5f;
     protected float shootSpeed = 1.0f;
+    protected bool readyToShoot = false;
+    protected bool shootCompleted = false;
     /// <summary>
     /// 一次射击数量
     /// </summary>
@@ -58,11 +58,14 @@ public class PeaShooter : BasePlant
 
     protected GameObject target;
 
+    protected readonly int attackHash = Animator.StringToHash("Attack");
+
     protected override void Initialized()
     {
         detectedRange = baseDetectedRange;
         shootSpeed = 1.0f;
         AttackableInitialized();
+        Refresh();
         base.Initialized();
     }
 
@@ -74,8 +77,15 @@ public class PeaShooter : BasePlant
     protected override void Update()
     {
         base.Update();
-        if (shootCompleted)
+
+        // 攻击冷却计时器
+        if (!readyToShoot && shootCompleted && shootDuration > 0)
+        {
             shootDuration -= Time.deltaTime;
+            return;
+        }
+        if (shootDuration <= 0)
+            readyToShoot = true;
     }
 
     public virtual void Attack()
@@ -89,9 +99,12 @@ public class PeaShooter : BasePlant
         {
             projectile.InitializedProjectile(Row, gameObject);
         }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        if (shootSound.Length > 0)
+        {
+            // 播放声音
+            int randomSound = Random.Range(0, shootSound.Length);
+            AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        }
         currentShootCount++;
         // 刷新冷却时间
         if (currentShootCount == ShootCount)
@@ -102,38 +115,36 @@ public class PeaShooter : BasePlant
 
     protected virtual void Refresh()
     {
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-        currentShootCount = 0;
         shootCompleted = true;
-        int attackLayer = animator.GetLayerIndex("Attack");
-        animator.SetLayerWeight(attackLayer, 0);
-        ChangeState(PlantState.Idle);
+        currentShootCount = 0;
     }
 
     protected override void UpdateIdle()
     {
+        // 如果没有检测到敌人就空放
         if (!DetectedCondition())
             return;
 
-        shootCompleted = false;
-        int attackLayer = animator.GetLayerIndex("Attack");
-        if (attackLayer != -1)
-            animator.SetLayerWeight(attackLayer, 1);
+        // 检测到敌人进入攻击状态
         ChangeState(PlantState.Action);
     }
 
     protected override void UpdateAction()
     {
+        // 如果攻击冷却完成就进行一次攻击
+        if (readyToShoot)
+        {
+            animator.SetTrigger(attackHash);
+            readyToShoot = false;
+            shootCompleted = false;
+            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+            return;
+        }
+
+        // 如果检测到敌人
         if (DetectedCondition())
             return;
 
-        if (currentShootCount > 0 || currentShootCount != shootCount)
-            return;
-
-        shootCompleted = true;
-        int attackLayer = animator.GetLayerIndex("Attack");
-        if (attackLayer != -1)
-            animator.SetLayerWeight(attackLayer, 0);
         target = null;
         ChangeState(PlantState.Idle);
     }
@@ -145,9 +156,6 @@ public class PeaShooter : BasePlant
 
     protected virtual bool Detected(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false, int detectedRow = -1)
     {
-        if (shootDuration > 0)
-            return false;
-
         // 检测前方是否有僵尸
         Vector2 boxCenter = detectedPoint + dir * (detectedRange / 2f);
         Vector2 boxSize = new(detectedRange, 1f);

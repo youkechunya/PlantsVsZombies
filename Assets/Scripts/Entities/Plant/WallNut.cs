@@ -112,7 +112,7 @@ public class WallNut : BasePlant
 
         if (LevelRecorder.Instance.plantSpawner != null)
         {
-            LevelRecorder.Instance.plantSpawner.PlantGetContribution(cellPosition, damage);
+            LevelRecorder.Instance.plantSpawner.PlantGetContribution(CellPosition, damage);
         }
     }
 
@@ -121,7 +121,7 @@ public class WallNut : BasePlant
     /// </summary>
     protected override void ProperityUpgrade()
     {
-        defence *= 1.2f;
+        defense.AddModifier(new AttributeModifier(1.2f, ModifierType.Mutiple, gameObject));
         OnHealthChanged();
     }
 

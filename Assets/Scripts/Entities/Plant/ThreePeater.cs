@@ -31,37 +31,23 @@ public class ThreePeater : PeaShooter
         edgeRowIndex = levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x;
     }
 
-    private void OnTriggerStay2D(Collider2D collision)
+    protected override void Update()
     {
+        base.Update();
+
         if (veterancySystem.Rank != 2)
             return;
 
-        if (collision.CompareTag("Cursor"))
-        {
-            if (!mouseFocus)
-            {
-                mouseFocus = true;
-                UpdateLight(3f);
-            }
-            if (Input.GetMouseButtonDown(0))
-            {
-                ChangePea();
-                GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
-                shining.transform.position = transform.position;
-                AudioManager.Instance.sfxPool.PlaySFX("prize");
-            }
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (veterancySystem.Rank != 2)
+        if (!cursorFocus)
             return;
 
-        if (collision.CompareTag("Cursor"))
+        UpdateLight(3f);
+        if (Input.GetMouseButtonDown(0))
         {
-            mouseFocus = false;
-            UpdateLight(1f);
+            ChangePea();
+            GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
+            shining.transform.position = transform.position;
+            AudioManager.Instance.sfxPool.PlaySFX("prize");
         }
     }
 

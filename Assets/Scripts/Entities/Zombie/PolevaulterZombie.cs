@@ -53,7 +53,7 @@ public class PolevaulterZombie : BaseZombie
         BasePlant plant = character as BasePlant;
         if (isJump)
         {
-            if (plant != null && GridManager.Instance.GetLadder(plant.cellPosition) != null)
+            if (plant != null && GridManager.Instance.GetLadder(plant.CellPosition) != null)
                 return;
 
             targetEnemy = hit.collider.gameObject;
@@ -66,10 +66,10 @@ public class PolevaulterZombie : BaseZombie
 
         if (plant != null)
         {
-            if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+            if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                 return;
 
-            var cell = GridManager.Instance.GetAnyPlant(plant.cellPosition);
+            var cell = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             jumpable = cell != null && !cell.tallWall;
         }
         else if (character is BaseZombie zombie && zombie != null)

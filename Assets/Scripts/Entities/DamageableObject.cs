@@ -109,7 +109,7 @@ public class DamageableObject : MonoBehaviour
     /// <param name="color"></param>
     public void UpdateColor(Color color)
     {
-        SetPropertyBlock(block => block.SetColor(ColorID, color));
+        spriteList.ForEach(sprite => sprite.color = color);
     }
 
     /// <summary>
@@ -191,6 +191,8 @@ public class DamageableObject : MonoBehaviour
     /// </summary>
     public bool onlyOne;
 
+    protected bool cursorFocus;
+
     protected virtual void Awake()
     {
         animator = GetComponent<Animator>();
@@ -227,6 +229,21 @@ public class DamageableObject : MonoBehaviour
     protected virtual void OnDisable()
     {
         objectPoolInitialized = true;
+    }
+
+    protected void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Cursor"))
+            cursorFocus = true;
+    }
+
+    protected void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Cursor"))
+        {
+            cursorFocus = false;
+            UpdateLight(1f);
+        }
     }
 
     /// <summary>

@@ -49,7 +49,6 @@ public class BaseConstruction : DamageableObject
     protected virtual void StructureSoldAnimation()
     {
         PowerManager.Instance.SubtractLoad(load);
-        GridManager.Instance.UpdateGridAfterRemoveConstruction(this, cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

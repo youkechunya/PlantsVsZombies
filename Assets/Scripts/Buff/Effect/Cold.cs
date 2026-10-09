@@ -26,7 +26,7 @@ public class Cold : BuffEffectAsset
                 buff.target.Frozen();
             }
             buff.target.buffManager.RemoveBuff(BuffType.Heatstroke);
-            deceleratedModifier = new(deceleratedPercent, modifierType, null);
+            deceleratedModifier = new(deceleratedPercent, modifierType, buff.caster.gameObject);
             buff.target.masterSpeed.AddModifier(deceleratedModifier);
             buff.target.UpdateSpeed();
         }

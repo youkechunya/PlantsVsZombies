@@ -186,6 +186,7 @@ MonoBehaviour:
   startVFX: {fileID: 6748276859726390425}
   endVFX: {fileID: 6723059160981880275}
   line: {fileID: 2689886745554148131}
+  originColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &6723059160981880275
 GameObject:
   m_ObjectHideFlags: 0

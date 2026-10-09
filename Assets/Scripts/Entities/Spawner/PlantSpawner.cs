@@ -112,7 +112,7 @@ public class PlantSpawner : MonoBehaviour
     /// </summary>
     private readonly List<PlantType> noContributeNeeded = new()
     {
-        PlantType.LilyPad, PlantType.BaseRequired, PlantType.CoffeeBean, PlantType.Stackable
+        PlantType.LilyPad, PlantType.BaseRequired, PlantType.CoffeeBean, PlantType.Stackable,PlantType.LowFly,PlantType.HighFly
     };
     /// <summary>
     /// 最高优先级保留植物
@@ -461,7 +461,7 @@ public class PlantSpawner : MonoBehaviour
         basePlant.UpdateSortingLayer();
         SetPlantFinalPosition(mapIndex, basePlant, cellCenterWorldPos, cellPosition);
 
-        basePlant.cellPosition = cellPosition;
+        basePlant.CellPosition = cellPosition;
         basePlant.OriginRank = 1;
 
         HandlePlaceSpecialEffect(basePlant, cellPosition);

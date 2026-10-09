@@ -13,7 +13,7 @@ public class WateringCanItem : MonoBehaviour
     {
         wateringPlant = plant;
         wateringPlant.wateringCan = this;
-        Vector3Int plantPosition = plant.cellPosition;
+        Vector3Int plantPosition = plant.CellPosition;
         Vector3 position = GridManager.grid.GetCellCenterWorld(plantPosition);
         transform.position = position + new Vector3(0.25f, 0.36f);
         if (sortingGroup == null)

@@ -8,8 +8,18 @@ public abstract class BasePlant : BaseCharacter
     [Header("卡片信息")]
     public SeedData seedData;
 
-    [Header("所占格子")]
-    public Vector3Int cellPosition;
+    private Vector3Int cellPosition;
+    public Vector3Int CellPosition
+    {
+        get { return cellPosition; }
+        set
+        {
+            cellPosition = value;
+            ChangeCellEvent();
+        }
+    }
+    protected virtual void ChangeCellEvent() { }
+
     /// <summary>
     /// 当前状态
     /// </summary>
@@ -104,7 +114,7 @@ public abstract class BasePlant : BaseCharacter
         if (this is not Pumpkin && damageType != DamageType.Penetrate)
         {
             // 检测该格子是否有南瓜
-            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
+            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), CellPosition);
             if (pumpkin != null && pumpkin.Elite)
             {
                 pumpkin.TakeDamage(attacker, damage, transform.position, damageType);
@@ -128,7 +138,7 @@ public abstract class BasePlant : BaseCharacter
         if (ForceProtecting)
             return;
 
-        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
+        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), CellPosition);
         if (this is not Pumpkin && pumpkin != null && pumpkin.veterancySystem.Rank > 1)
         {
             pumpkin.TakeDamage(null, 500, transform.position, DamageType.Physics);
@@ -147,9 +157,9 @@ public abstract class BasePlant : BaseCharacter
             baseGroundPlant.RemoveFromBaseGroundPlant();
         }
         // 在死亡时立即更新格子状态
-        if (LevelManager.Instance != null && cellPosition != null)
+        if (LevelManager.Instance != null && CellPosition != null)
         {
-            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         }
 
         // 停止当前所有协程
@@ -172,13 +182,13 @@ public abstract class BasePlant : BaseCharacter
         // 如果玩家是僵尸阵容
         if (LevelManager.Instance.levelConfig.zombieFaction)
         {
-            LevelRecorder.Instance.plantSpawner.PlantDead(cellPosition);
+            LevelRecorder.Instance.plantSpawner.PlantDead(CellPosition);
         }
 
         DeadEvent(attacker);
         OnPlantDeadOnWheelBarrow?.Invoke();
 
-        Ladder ladder = GridManager.Instance.GetLadder(cellPosition);
+        Ladder ladder = GridManager.Instance.GetLadder(CellPosition);
         if (ladder != null)
         {
             ladder.RemoveLadder();
@@ -188,7 +198,7 @@ public abstract class BasePlant : BaseCharacter
         {
             baseGroundPlant.RemoveFromBaseGroundPlant();
         }
-        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
 
         // 对精英坚果的特殊判断
         bool isEliteWallNut = (this is WallNut wallNut && wallNut.Elite && this is not TallNut && this is not Pumpkin);

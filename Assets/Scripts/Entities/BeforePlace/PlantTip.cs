@@ -169,7 +169,7 @@ public class PlantTip : BaseTip
         SetPlantFinalPosition(characterObj, cellCenterWorldPos);
 
         // 将当前信息赋给 cellPosition 脚本
-        baseCharacter.cellPosition = cellPosition;
+        baseCharacter.CellPosition = cellPosition;
         baseCharacter.OriginRank = originRank;
         if (baseCharacter.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
             baseCharacter.OriginRank = 3;

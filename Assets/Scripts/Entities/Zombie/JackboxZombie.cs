@@ -97,7 +97,7 @@ public class JackboxZombie : BaseZombie
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosion.name);
         boomParticle.transform.position = transform.position;
-        InitializedExplosion(DamageType.True, 1800, explodeRange);
+        InitializedExplosion(DamageType.True, 999999, explodeRange);
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         if (upgradeCount == 1)
         {

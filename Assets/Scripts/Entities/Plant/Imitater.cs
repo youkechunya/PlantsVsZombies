@@ -4,12 +4,6 @@ public class Imitater : BasePlant
 {
     [SerializeField] protected GameObject imitateParticle;
 
-    protected override void Initialized()
-    {
-        base.Initialized();
-        animator.SetBool("Action", true);
-    }
-
     protected override void UpdateAction()
     {
 
@@ -24,7 +18,7 @@ public class Imitater : BasePlant
     {
         GameObject particle = ParticlePool.Instance.GetFromPool(imitateParticle.name);
         particle.transform.position = transform.position;
-        BasePlant plant = GridManager.Instance.GetBoxMainPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetMainPlant(CellPosition);
         if (plant == null)
             plant = this;
         else if (plant.plantType.HasFlag(PlantType.BaseRequired))

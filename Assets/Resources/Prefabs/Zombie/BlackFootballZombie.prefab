@@ -868,6 +868,7 @@ Transform:
   m_LocalScale: {x: 0.81, y: 0.81, z: 0.81}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 8976712762085299974}
   - {fileID: 7831621410223903859}
   - {fileID: 4472752244891551812}
   - {fileID: 685775074685839381}
@@ -932,6 +933,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objectPoolInitialized: 0
   originSize: 0.81
+  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
@@ -949,8 +951,6 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 0
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 7002115860167875149}
   butter: {fileID: 5520331944359203753}
   upgradeCount: 0
   getArmor: 0
@@ -1461,6 +1461,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &3748719885867899409
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8976712762085299974}
+  m_Layer: 8
+  m_Name: CenterPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8976712762085299974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3748719885867899409}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.606, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4696941644584620897}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3806160034187362632
 GameObject:
   m_ObjectHideFlags: 0

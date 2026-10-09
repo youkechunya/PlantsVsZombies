@@ -10,5 +10,8 @@ public enum BuffType
     Fragile = 7,
     Heatstroke = 8,
     Bewitched = 9,
-    Buttering = 10
+    Buttering = 10,
+    Locked = 11,
+    Power = 12,
+    EnhanceLocked = 13,
 }

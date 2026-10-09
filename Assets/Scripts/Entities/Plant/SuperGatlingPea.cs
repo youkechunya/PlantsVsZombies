@@ -82,7 +82,6 @@ public class SuperGatlingPea : PeaShooter
         }
         shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
         currentShootCount = 0;
-        shootCompleted = true;
         if (ultimateMoving)
             return;
         int attackLayer = animator.GetLayerIndex("Attack");

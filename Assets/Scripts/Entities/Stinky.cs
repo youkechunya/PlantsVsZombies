@@ -163,20 +163,20 @@ public class Stinky : BaseUnit
 
     private void UpdateMoving()
     {
-        if (turning)
-            return;
+        //if (turning)
+        //    return;
 
-        if (currentOre == null)
-        {
-            Ore detect = DetectedOre();
-            if (detect == null)
-            {
-                moving = false;
-                UpdateAnimator();
-                return;
-            }
-            currentOre = detect;
-        }
+        //if (currentOre == null)
+        //{
+        //    Ore detect = DetectedOre();
+        //    if (detect == null)
+        //    {
+        //        moving = false;
+        //        UpdateAnimator();
+        //        return;
+        //    }
+        //    currentOre = detect;
+        //}
 
         // 检查是否到达矿石位置
         if (Mathf.Abs(transform.position.x - currentOre.transform.position.x) < 0.1f)
@@ -299,27 +299,27 @@ public class Stinky : BaseUnit
         animator.SetBool(TurningHash, turning);
     }
 
-    private Ore DetectedOre()
-    {
-        Ore nearestOre = null;
-        float nearestDistance = float.MaxValue;
+    //private Ore DetectedOre()
+    //{
+        //Ore nearestOre = null;
+        //float nearestDistance = float.MaxValue;
 
-        for (int i = 0; i < cols; i++)
-        {
-            Vector3Int position = new(i, Row);
-            Ore ore = GridManager.Instance.GetOre(position);
-            if (ore != null && ore.gameObject.activeInHierarchy)
-            {
-                float distance = Vector3.Distance(transform.position, ore.transform.position);
-                if (distance < nearestDistance)
-                {
-                    nearestDistance = distance;
-                    nearestOre = ore;
-                }
-            }
-        }
-        return nearestOre;
-    }
+        //for (int i = 0; i < cols; i++)
+        //{
+        //    Vector3Int position = new(i, Row);
+        //    Ore ore = GridManager.Instance.GetOre(position);
+        //    if (ore != null && ore.gameObject.activeInHierarchy)
+        //    {
+        //        float distance = Vector3.Distance(transform.position, ore.transform.position);
+        //        if (distance < nearestDistance)
+        //        {
+        //            nearestDistance = distance;
+        //            nearestOre = ore;
+        //        }
+        //    }
+        //}
+        //return nearestOre;
+    //}
 
     public override void UpdateSortingLayer()
     {

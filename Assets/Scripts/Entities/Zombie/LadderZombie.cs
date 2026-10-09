@@ -43,7 +43,7 @@ public class LadderZombie : BaseZombie
             if (targetEnemy.TryGetComponent(out BasePlant plant))
             {
                 // 如果存在梯子就跳过
-                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                     return;
 
                 if (plant is WallNut && plant is not Garlic)
@@ -72,7 +72,7 @@ public class LadderZombie : BaseZombie
         if (targetEnemy == null) return;
         if (targetEnemy.TryGetComponent(out BasePlant plant))
         {
-            if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+            if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
             {
                 animator.SetBool("Place", false);
                 return;
@@ -81,7 +81,7 @@ public class LadderZombie : BaseZombie
             GameObject ladder = ObjectPool.Instance.GetFromPool(ladderPrefab.name);
             ladder.transform.position = plant.transform.position + new Vector3(0.2f, -0.1f);
             Ladder ladderAction = ladder.GetComponent<Ladder>();
-            ladderAction.PlaceLadder(plant.cellPosition);
+            ladderAction.PlaceLadder(plant.CellPosition);
             ladderSpriteRenderer.sprite = null;
         }
     }

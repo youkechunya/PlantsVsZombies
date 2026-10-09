@@ -6,6 +6,8 @@ public class LightPrism : PeaShooter
 
     protected int damage = 40;
 
+    protected int scatteringTimes = 1;
+
     protected override void AttackableInitialized()
     {
 
@@ -14,7 +16,7 @@ public class LightPrism : PeaShooter
     public override void Attack()
     {
         GameObject lase = ObjectPool.Instance.GetFromPool(this.lase.name);
-        lase.GetComponent<Laser>().Initialized(shootPoint.position, detectedRange, enemyLayer, row, false, transform.right, gameObject, elite, damage);
+        lase.GetComponent<Laser>().Initialized(shootPoint.position, detectedRange, enemyLayer, row, false, transform.right, gameObject, damage, null, scatteringTimes);
         // ≤•∑≈…˘“Ù
         int randomSound = Random.Range(0, shootSound.Length);
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
@@ -36,16 +38,16 @@ public class LightPrism : PeaShooter
     {
         if (Elite)
         {
-
+            scatteringTimes = 5;
             return;
         }
         if (upgradeCount == 0)
         {
-
+            scatteringTimes = 1;
         }
         else if (upgradeCount == 1)
         {
-
+            scatteringTimes = 2;
         }
     }
 }

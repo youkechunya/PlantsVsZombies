@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Laser : MonoBehaviour
@@ -16,33 +17,46 @@ public class Laser : MonoBehaviour
 
     protected BaseZombie target;
 
-    public void Initialized(Vector2 startPosition, float detectedRange, LayerMask enemyLayer,
-        int row, bool antiAir, Vector2 dir, GameObject shooter, bool elite, int damage, DamageableObject excludeTarget = null)
+    protected int damage;
+    protected LayerMask enemyLayer;
+
+    [SerializeField] protected Color originColor;
+    [SerializeField] protected float transparentSpeed = 1;
+
+    public virtual void Initialized(Vector2 startPosition, float detectedRange, LayerMask enemyLayer,
+        int row, bool antiAir, Vector2 dir, GameObject shooter, int damage, List<GameObject> beAttackObjects, int scatteringTimes)
     {
         this.shooter = shooter;
+        this.damage = damage;
+        this.enemyLayer = enemyLayer;
         transform.position = Vector2.zero;
         startVFX.transform.position = startPosition;
-        Vector2 endPosition = Detected(startPosition, detectedRange, enemyLayer, row, antiAir, dir, damage, excludeTarget);
+        Vector2 endPosition = Detected(startPosition, detectedRange, row, antiAir, dir, beAttackObjects: beAttackObjects);
         endVFX.transform.position = endPosition;
         line.SetPosition(0, startPosition);
         line.SetPosition(1, endPosition);
 
-        if (elite)
+        beAttackObjects ??= new List<GameObject>();
+        if (beAttackObjects.Count < scatteringTimes)
         {
-            if (damage / 2 > 0)
+            Collider2D[] colls = Physics2D.OverlapCircleAll(endPosition, spreadRange, enemyLayer);
+            if (colls != null)
             {
-                Collider2D coll = Physics2D.OverlapCircle(endPosition, spreadRange, enemyLayer);
-                if (coll != null)
+                foreach (Collider2D coll in colls)
                 {
+                    if (beAttackObjects.Contains(coll.gameObject))
+                        continue;
+
                     DamageableObject damageableObject = coll.GetComponent<DamageableObject>();
-                    if (damageableObject is BaseZombie zombie && zombie != target)
+                    if (damageableObject is BaseZombie zombie)
                     {
+                        beAttackObjects.Add(coll.gameObject);
                         GameObject spreadLaser = ObjectPool.Instance.GetFromPool(name);
                         Vector2 direction = (coll.transform.position - (Vector3)endPosition).normalized;
                         spreadLaser.GetComponent<Laser>().Initialized(
                             endPosition, detectedRange, enemyLayer, zombie.Row, antiAir, direction,
-                            shooter, elite, damage / 2,
-                            excludeTarget: target);
+                            shooter, damage / 2,
+                            beAttackObjects: beAttackObjects, --scatteringTimes);
                     }
                 }
             }
@@ -61,23 +75,26 @@ public class Laser : MonoBehaviour
         if (!init)
             return;
 
-        Color color = new(1, 1, 1, a);
+        Color color = originColor;
+        color.a = a;
         line.startColor = color;
         line.endColor = color;
-        a -= Time.deltaTime;
+        a -= Time.deltaTime * transparentSpeed;
 
         if (a <= 0f)
         {
-            line.startColor = new Color(1, 1, 1, 0);
-            line.endColor = new Color(1, 1, 1, 0);
+            color.a = 0;
+            line.startColor = color;
+            line.endColor = color;
             init = false;
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
     }
 
-    protected virtual Vector2 Detected(Vector2 detectedPoint, float detectedRange, LayerMask enemyLayer, int row,
-        bool antiAir, Vector2 dir, int damage, bool globalFind = false, int detectedRow = -1, DamageableObject excludeTarget = null)
+    protected Vector2 Detected(Vector2 detectedPoint, float detectedRange, int row,
+        bool antiAir, Vector2 dir, bool globalFind = false, int detectedRow = -1, List<GameObject> beAttackObjects = null)
     {
+        beAttackObjects ??= new List<GameObject>();
         target = null;
         // 检测前方是否有僵尸
         Vector2 boxCenter = detectedPoint + dir * (detectedRange / 2f);
@@ -97,7 +114,7 @@ public class Laser : MonoBehaviour
                 if (zombie != null)
                 {
                     // 排除刚刚打中的敌人
-                    if (zombie == excludeTarget)
+                    if (beAttackObjects.Contains(zombie.gameObject))
                         continue;
                     // 如果不需要全局查找则如果僵尸不在当前行就跳过
                     if (!globalFind && row != zombie.Row)
@@ -125,9 +142,14 @@ public class Laser : MonoBehaviour
         }
         if (target != null)
         {
-            target.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
-            return target.mainPoint.transform.position;
+            DetectedEvent();
+            return target.centerPoint.transform.position;
         }
         return detectedPoint;
+    }
+
+    protected virtual void DetectedEvent()
+    {
+        target.TakeDamage(shooter, damage, transform.position, DamageType.Physics);
     }
 }

@@ -81,6 +81,9 @@ public class LevelConfig : ScriptableObject
     [Header("出怪倍率")]
     public float spawnMagnification = 1;
 
+    [Header("僵尸每波的保底战力值")]
+    public int originLevelCap = 0;
+
     [Header("本关僵尸列表")]
     public List<ZombieData> zombieList;
 

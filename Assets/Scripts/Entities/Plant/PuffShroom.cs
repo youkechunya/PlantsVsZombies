@@ -2,22 +2,19 @@ using UnityEngine;
 
 public class PuffShroom : PeaShooter
 {
-    private BaseShroom shroom;
+    protected BaseShroom shroom;
 
     protected override void Awake()
     {
+        base.Awake();
         shroom = GetComponent<BaseShroom>();
         if (shroom == null)
-        {
-            Debug.LogError("铸币又忘了加脚本啦！");
             return;
-        }
-        base.Awake();
     }
 
     protected override void Update()
     {
-        if (shroom.IsSleeping)
+        if (shroom != null && shroom.IsSleeping)
             return;
 
         base.Update();

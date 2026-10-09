@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Starfruit : PeaShooter
 {
-    [SerializeField] private Transform centerPoint;
     [SerializeField] private Transform[] shootPointList;
 
     public override void Attack()

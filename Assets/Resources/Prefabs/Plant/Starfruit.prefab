@@ -151,7 +151,6 @@ Transform:
   - {fileID: 7125934484753002014}
   - {fileID: 6823005993573904987}
   - {fileID: 7524500185551148529}
-  - {fileID: 1198896277255313079}
   m_Father: {fileID: 7541082736512572631}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3362394362469296033
@@ -622,6 +621,7 @@ Transform:
   m_LocalScale: {x: 0.81, y: 0.81, z: 0.81}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 1198896277255313079}
   - {fileID: 3621982224847860067}
   - {fileID: 770088150899882523}
   - {fileID: 4262382194790963647}
@@ -668,11 +668,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objectPoolInitialized: 0
   originSize: 0.81
+  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
+  row: 0
   cost: 0
   armorType: 0
+  onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 61cde9512f0a5b942867e5f603221440, type: 2}
   spawnOffset: {x: 0, y: 0.05, z: 0}
   epicUnit: 0
@@ -683,8 +686,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 0}
+  centerPoint: {fileID: 1198896277255313079}
   butter: {fileID: 0}
   upgradeCount: 0
   getArmor: 0
@@ -705,7 +707,6 @@ MonoBehaviour:
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: b5e72b725e6494a43b66ebf4f0ec8814, type: 2}
-  cellPosition: {x: 0, y: 0, z: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   requirePlantType: 0
@@ -724,7 +725,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 75ce5efa035ccc94abfb0ad0458230e8, type: 3}
   - {fileID: 8300000, guid: de29ca1e6cc303241b078c7394b1dad7, type: 3}
   attackCount: 0
-  centerPoint: {fileID: 1198896277255313079}
   shootPointList:
   - {fileID: 5272041835093745856}
   - {fileID: 5949102928752626665}
@@ -1148,7 +1148,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1198896277255313079}
   m_Layer: 0
-  m_Name: CentrePoint
+  m_Name: CenterPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1163,11 +1163,11 @@ Transform:
   m_GameObject: {fileID: 4835181011571318690}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.12, y: 0.08, z: 0.08622731}
+  m_LocalPosition: {x: -0.1373974, y: 0.022692444, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3621982224847860067}
+  m_Father: {fileID: 7541082736512572631}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5251916363236349546
 GameObject:

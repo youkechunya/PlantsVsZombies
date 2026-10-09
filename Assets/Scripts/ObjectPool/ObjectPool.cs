@@ -127,6 +127,11 @@ public class ObjectPool : MonoBehaviour
             returnInterface = obj.GetComponentInChildren<IReturnable>();
         returnInterface?.ReturnToPool();
 
+        if (obj.TryGetComponent<Animator>(out var anim))
+        {
+            anim.Rebind();
+            anim.Update(0f);
+        }
         obj.transform.SetParent(transform);
         obj.SetActive(false);
         pool.Enqueue(obj);

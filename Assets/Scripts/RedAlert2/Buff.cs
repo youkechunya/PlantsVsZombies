@@ -148,7 +148,9 @@ public class Buff : MonoBehaviour
         {
             if (coll == null)
                 continue;
-            coll.GetComponent<VeterancySystem>().InstantUpgrade(1);
+
+            if (coll.TryGetComponent<VeterancySystem>(out var veterancySystem))
+                veterancySystem.InstantUpgrade(1);
         }
     }
 

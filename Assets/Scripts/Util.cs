@@ -149,7 +149,7 @@ public static class Util
         LevelManager.Instance.selectedSeed = false;
 
         // 将当前信息赋给 cellPosition 脚本
-        basePlant.cellPosition = cellPosition;
+        basePlant.CellPosition = cellPosition;
         basePlant.Row = cellPosition.y;
         basePlant.UpdateSortingLayer();
 
@@ -240,7 +240,7 @@ public static class Util
     public static void ShovelRemovePlant(Vector3Int cellPosition)
     {
         AudioManager.Instance.sfxPool.PlaySFX("plant2");
-        BasePlant plant = GridManager.Instance.GetBoxMainPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetMainPlant(cellPosition);
         if (plant == null)
             return;
         if (plant.baseGroundPlant != null)

@@ -28,7 +28,6 @@ public class Cactus : PeaShooter
         {
             shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
             currentShootCount = 0;
-            shootCompleted = true;
             ChangeState(PlantState.Idle);
         }
     }
@@ -43,7 +42,6 @@ public class Cactus : PeaShooter
 
         UpdateStretchAnimation();
 
-        shootCompleted = false;
         ChangeState(PlantState.Action);
     }
 

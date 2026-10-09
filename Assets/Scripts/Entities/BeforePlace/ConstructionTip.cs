@@ -23,10 +23,10 @@ public class ConstructionTip : BaseTip
         InitializedTip();
     }
 
-    protected override bool PlaceCondition()
-    {
-        return GridManager.Instance.ConstructionPlaceable(baseConstruction, cellPosition);
-    }
+    //protected override bool PlaceCondition()
+    //{
+    //   return GridManager.Instance.ConstructionPlaceable(baseConstruction, cellPosition);
+    //}
 
     protected override bool TipShowableCondition()
     {
@@ -65,7 +65,6 @@ public class ConstructionTip : BaseTip
 
         // 将当前信息赋给 cellPosition 脚本
         baseConstruction.cellPosition = cellPosition;
-        GridManager.Instance.UpdateGridAfterPlaceConstruction(baseConstruction, cellPosition);
 
         AudioManager.Instance.sfxPool.PlaySFX(SfxType.place);
 

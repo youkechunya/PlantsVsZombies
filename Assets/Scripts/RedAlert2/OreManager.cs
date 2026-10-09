@@ -32,7 +32,7 @@ public class OreManager : MonoBehaviour
             Ore oreScript = ore.GetComponent<Ore>();
             oreScript.position = item.position;
             oreScript.oreType = item.oreType;
-            GridManager.Instance.AddOre(oreScript, item.position);
+           // GridManager.Instance.AddOre(oreScript, item.position);
         }
     }
 }

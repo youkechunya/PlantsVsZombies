@@ -315,5 +315,5 @@ MonoBehaviour:
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 8300000, guid: 0d9e7dc09b0c6654fa18c86e4a25da33, type: 3}
   explosionRange: 0.75
-  explosionDamage: 100
+  explosionDamage: 25
   attenuation: 0

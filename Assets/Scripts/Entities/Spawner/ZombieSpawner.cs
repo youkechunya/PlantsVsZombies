@@ -597,6 +597,7 @@ public class ZombieSpawner : MonoBehaviour
     {
         // 每波级别上限 = int(int((当前波数 + 已完成选卡数 * 每轮总波数) * 0.8) / 2) + 1，旗帜波再* 2.5并向零取整。
         levelCap = (int)((wave + (currentFlagWave - 1) * LevelConfig.totalWave / LevelConfig.flagWave) * 0.8f * ((wave > LevelConfig.protectWaveNumber) ? LevelConfig.spawnMagnification : 0.2) / 2 + 1);
+        levelCap += levelConfig.originLevelCap;
         if (LevelConfig.flagWave == 0)
         {
             Debug.LogError("警告！当前关卡未设置旗帜波！");

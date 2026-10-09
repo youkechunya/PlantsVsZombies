@@ -14,6 +14,10 @@ public class BaseCharacter : DamageableObject
     public Attribute attack = new(20);
     public Attribute masterSpeed = new(1f);
     public Attribute damageMultiplier = new(1f);
+    /// <summary>
+    /// 防御力
+    /// </summary>
+    public Attribute defense = new(1);
 
     [Header("生成时的偏移量")]
     public Vector3 spawnOffset;
@@ -61,12 +65,6 @@ public class BaseCharacter : DamageableObject
     public Transform mainPoint;
 
     /// <summary>
-    /// 防御力
-    /// </summary>
-    protected float defence = 1;
-    protected float defenceBeforeChange;
-
-    /// <summary>
     /// 是否可被控制
     /// </summary>
     public bool controllable = true;
@@ -80,6 +78,9 @@ public class BaseCharacter : DamageableObject
 
     private GameObject iceTrap;
     private Transform iceTrapPosition;
+
+    [HideInInspector] public Transform centerPoint;
+    private GameObject locked;
 
     [SerializeField] private GameObject butter;
 
@@ -235,6 +236,20 @@ public class BaseCharacter : DamageableObject
         buffManager.RemoveBuff(BuffType.Cold);
     }
 
+    public void BeLocked()
+    {
+        if (locked != null)
+            locked.SetActive(true);
+    }
+
+    public void CancelLocked()
+    {
+        if (locked != null)
+        {
+            locked.SetActive(false);
+        }
+    }
+
     public void Betrayal()
     {
         bewitched = true;
@@ -368,10 +383,20 @@ public class BaseCharacter : DamageableObject
         buffManager = GetComponent<BuffManager>();
         iceTrapPosition = transform.Find("IceTrapPosition");
         mainPoint = transform.Find("MainPoint");
+        centerPoint = transform.Find("CenterPoint");
 
         maxHealth.baseValue = characterConfig.maxHealth;
         epicUnit = characterConfig.epicUnit;
         cost = characterConfig.unitValue;
+
+        if (centerPoint == null && mainPoint == null)
+            return;
+        GameObject locked = ObjectPool.Instance.GetFromPool("Locked");
+        locked.transform.position = centerPoint == null ? mainPoint.position : centerPoint.position;
+        locked.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
+        locked.transform.SetParent(transform);
+        locked.SetActive(false);
+        this.locked = locked;
     }
 
     protected virtual void Update()
@@ -447,6 +472,12 @@ public class BaseCharacter : DamageableObject
         // 重置伤害 
         attack.ResetValue();
 
+        // 重置防御
+        defense.ResetValue();
+
+        // 重置伤害修正
+        damageMultiplier.ResetValue();
+
         // 启用资历脚本
         veterancySystem.enabled = true;
         upgradeCount = 0;
@@ -505,7 +536,7 @@ public class BaseCharacter : DamageableObject
         if (getArmor)
             damage = (int)(damage / 1.5f);
         // 防御值计算
-        damage = (int)(damage / defence);
+        damage = (int)(damage / defense.GetValue());
         if (fragile)
             damage *= 2;
         // 保底 1 点伤害

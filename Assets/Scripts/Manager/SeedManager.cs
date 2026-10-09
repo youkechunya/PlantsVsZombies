@@ -1,5 +1,4 @@
 using DG.Tweening;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -10,6 +9,7 @@ using UnityEngine.UI;
 public class SeedManager : MonoBehaviour
 {
     public static SeedManager Instance { get; private set; }
+
     private void Awake()
     {
         if (Instance == null)
@@ -68,6 +68,7 @@ public class SeedManager : MonoBehaviour
     /// 可选种子数量
     /// </summary>
     private readonly int bankSize = 14;
+
     /// <summary>
     /// 当前选中的植物数量
     /// </summary>
@@ -82,18 +83,39 @@ public class SeedManager : MonoBehaviour
     /// 可选植物列表
     /// </summary>
     private List<SeedData> plantList;
+
     /// <summary>
     /// 卡槽
     /// </summary>
     public Dictionary<int, SeedChoose> seedChooses = new();
+
     /// <summary>
     /// 空槽列表
     /// </summary>
     [SerializeField] private List<GameObject> blankList;
 
+    [Header("原版固定卡组")]
+    [SerializeField] private FactionConfig originSeedDatas;
+
+    /// <summary>
+    /// 阵营卡组生成的选卡槽对象
+    /// </summary>
+    private readonly List<GameObject> factionCardObjects = new();
+
+    /// <summary>
+    /// 原版卡组生成的选卡槽对象
+    /// </summary>
+    private readonly List<GameObject> originCardObjects = new();
+
+    /// <summary>
+    /// 是否已经初始化过阵营卡组
+    /// </summary>
+    private bool factionInitialized = false;
+
     public void Initialized(FactionConfig factionConfig)
     {
         plantList = factionConfig.seedDatas;
+
         if (factionConfig.playerFactionType == FactionType.DefaultPlant)
         {
             for (int i = 0; i < GlobalManager.Instance.unlockPlant.Length; i++)
@@ -101,21 +123,12 @@ public class SeedManager : MonoBehaviour
                 // 如果当前卡片已解锁
                 if (GlobalManager.Instance.unlockPlant[i])
                 {
-                    GameObject seedChooser = Instantiate(defaultSeedChooser, seedChooserBoard.transform);
-                    seedChooser.name = factionConfig.seedDatas[i].name;
-                    seedChooser.transform.Find("Background").GetComponent<Image>().sprite = factionConfig.seedDatas[i].background;
-                    seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = factionConfig.seedDatas[i].icon;
-                    seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = factionConfig.seedDatas[i].cost.ToString();
-                    SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
-                    seedChooserConfig.titleText = factionConfig.seedDatas[i].objectName;
-                    seedChooserConfig.descriptionText = factionConfig.seedDatas[i].description;
-                    seedChooserConfig.cardID = factionConfig.seedDatas[i].id;
-                    seedChooserConfig.seedData = factionConfig.seedDatas[i];
-                    seedChooses.Add(seedChooserConfig.cardID, seedChooserConfig);
+                    SpawnSeedCard(factionConfig, i, true);
                 }
                 else
                 {
-                    Instantiate(blank, seedChooserBoard.transform);
+                    GameObject blankObj = Instantiate(blank, seedChooserBoard.transform);
+                    factionCardObjects.Add(blankObj);
                 }
             }
         }
@@ -123,24 +136,18 @@ public class SeedManager : MonoBehaviour
         {
             for (int i = 0; i < factionConfig.seedDatas.Count; i++)
             {
-                GameObject seedChooser = Instantiate(defaultSeedChooser, seedChooserBoard.transform);
-                seedChooser.name = factionConfig.seedDatas[i].name;
-                seedChooser.transform.Find("Background").GetComponent<Image>().sprite = factionConfig.seedDatas[i].background;
-                seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = factionConfig.seedDatas[i].icon;
-                seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = factionConfig.seedDatas[i].cost.ToString();
-                SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
-                seedChooserConfig.titleText = factionConfig.seedDatas[i].objectName;
-                seedChooserConfig.descriptionText = factionConfig.seedDatas[i].description;
-                seedChooserConfig.cardID = factionConfig.seedDatas[i].id;
-                seedChooserConfig.seedData = factionConfig.seedDatas[i];
-                seedChooses.Add(seedChooserConfig.cardID, seedChooserConfig);
+                SpawnSeedCard(factionConfig, i, true);
             }
         }
+
+        factionInitialized = true;
+        ShowFactionCardGroup();
 
         Camera mainCamera = Camera.main;
         Canvas canvas = GetComponent<Canvas>();
         canvas.worldCamera = mainCamera;
         canvas.planeDistance = -mainCamera.transform.position.z;
+
         // 为图鉴按钮注册事件
         EventTrigger.Entry entry = new()
         {
@@ -162,6 +169,108 @@ public class SeedManager : MonoBehaviour
             GetLastCard();
         });
         getLastCard.triggers.Add(entry);
+    }
+
+    private void SpawnSeedCard(FactionConfig factionConfig, int i, bool isFactionCard)
+    {
+        GameObject seedChooser = Instantiate(defaultSeedChooser, seedChooserBoard.transform);
+        seedChooser.name = factionConfig.seedDatas[i].name;
+        seedChooser.transform.Find("Background").GetComponent<Image>().sprite = factionConfig.seedDatas[i].background;
+        seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = factionConfig.seedDatas[i].icon;
+        seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = factionConfig.seedDatas[i].cost.ToString();
+
+        SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
+        seedChooserConfig.titleText = factionConfig.seedDatas[i].objectName;
+        seedChooserConfig.descriptionText = factionConfig.seedDatas[i].description;
+        seedChooserConfig.cardID = factionConfig.seedDatas[i].id;
+        seedChooserConfig.seedData = factionConfig.seedDatas[i];
+
+        seedChooses[seedChooserConfig.cardID] = seedChooserConfig;
+
+        if (isFactionCard)
+            factionCardObjects.Add(seedChooser);
+    }
+
+    private void SpawnOriginSeedCard(SeedData seedData)
+    {
+        GameObject seedChooser = Instantiate(defaultSeedChooser, seedChooserBoard.transform);
+        seedChooser.name = seedData.name;
+        seedChooser.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
+        seedChooser.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
+        seedChooser.transform.Find("Cost").GetComponent<TMP_Text>().text = seedData.cost.ToString();
+
+        SeedChoose seedChooserConfig = seedChooser.GetComponent<SeedChoose>();
+        seedChooserConfig.titleText = seedData.objectName;
+        seedChooserConfig.descriptionText = seedData.description;
+        seedChooserConfig.cardID = seedData.id;
+        seedChooserConfig.seedData = seedData;
+
+        seedChooses[seedChooserConfig.cardID] = seedChooserConfig;
+        originCardObjects.Add(seedChooser);
+    }
+
+    /// <summary>
+    /// 显示原版固定卡组
+    /// </summary>
+    public void ShowOriginCardGroup()
+    {
+        EnsureOriginCardsCreated();
+
+        foreach (var obj in factionCardObjects)
+        {
+            if (obj != null)
+                obj.SetActive(false);
+        }
+
+        foreach (var obj in originCardObjects)
+        {
+            if (obj != null)
+                obj.SetActive(true);
+        }
+    }
+
+    /// <summary>
+    /// 显示阵营卡组
+    /// </summary>
+    public void ShowFactionCardGroup()
+    {
+        if (!factionInitialized)
+            return;
+
+        foreach (var obj in originCardObjects)
+        {
+            if (obj != null)
+                obj.SetActive(false);
+        }
+
+        foreach (var obj in factionCardObjects)
+        {
+            if (obj != null)
+                obj.SetActive(true);
+        }
+    }
+
+    /// <summary>
+    /// 确保原版卡组对象已经生成
+    /// </summary>
+    private void EnsureOriginCardsCreated()
+    {
+        if (originCardObjects.Count > 0)
+            return;
+
+        for (int i = 0; i < originSeedDatas.seedDatas.Count; i++)
+        {
+            if (originSeedDatas.seedDatas[i] == null)
+                continue;
+
+            SpawnOriginSeedCard(originSeedDatas.seedDatas[i]);
+        }
+
+        foreach (var obj in originCardObjects)
+        {
+            if (obj != null)
+                obj.SetActive(false);
+        }
     }
 
     private void CheckAlmanac()
@@ -209,6 +318,7 @@ public class SeedManager : MonoBehaviour
         // 使种子不可再次被选中
         seed.Disable = true;
         seed.disableMask.SetActive(seed.Disable);
+
         // 获取种子在卡槽中的位置
         int position = currentSize++;
 
@@ -218,6 +328,7 @@ public class SeedManager : MonoBehaviour
         obj.transform.Find("Background").GetComponent<Image>().color = seed.seedData.color;
         obj.transform.Find("Icon").GetComponent<Image>().sprite = seed.seedData.icon;
         obj.transform.Find("Cost").GetComponent<TMP_Text>().text = seed.seedData.cost.ToString();
+
         Seed objSeed = obj.GetComponent<Seed>();
         objSeed.seedData = seed.seedData;
         objSeed.unit = seed.seedData.prefab;
@@ -226,48 +337,62 @@ public class SeedManager : MonoBehaviour
         objSeed.disable.SetActive(false);
         objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
         objSeed.cooldown = seed.seedData.cooldown;
+
         if (!objSeed.unit.TryGetComponent(out BaseSkill _))
             objSeed.SeedChooseName = seed.seedData.prefab.name.Replace("(Clone)", "");
         else
             objSeed.SkillName = seed.seedData.prefab.name.Replace("(Clone)", "");
+
         objSeed.originRank = config.originPlantRank;
         objSeed.LevelConfig = config;
         objSeed.titleText = seed.seedData.objectName;
 
         selectedSeedList.Add(objSeed);
+
         // 获取卡片的 RectTransform
         RectTransform objTransform = obj.GetComponent<RectTransform>();
+
         // 设置卡片定点
         objTransform.anchorMin = new Vector3(0, 1);
         objTransform.anchorMax = new Vector3(0, 1);
+
         // 获取卡片位置
         objTransform.position = seed.transform.GetComponent<RectTransform>().position;
         objTransform.localScale = new Vector3(1.7f, 1.7f, 1.7f);
         objTransform.DOAnchorPos(currentChoosePos, 0.1f);
+
         // 将下一张卡片的位置后移
         currentChoosePos.x += seedOffset;
+
         yield return new WaitForSeconds(0.1f);
+
         // 将卡片放入卡槽
         obj.transform.SetParent(seedBank.transform);
         objTransform.localScale = new Vector3(1, 1, 1);
+
         // 销毁最后面的一个空槽（相当于销毁当前格）
         Destroy(seedBank.transform.GetChild(bankSize - 1).gameObject);
+
         // 设置卡片的位置
         obj.transform.SetSiblingIndex(position);
+
         // 播放声音
         int randomSound = UnityEngine.Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX("tap" + randomSound);
+
         selectedCards.Add(seed.cardID);
     }
 
     private void ChooseOriginSeed(SeedData seedData)
     {
         int position = currentSize++;
+
         GameObject obj = Instantiate(defaultSeed, seedBank.transform);
         obj.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
         obj.transform.Find("Background").GetComponent<Image>().color = seedData.color;
         obj.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
         obj.transform.Find("Cost").GetComponent<TMP_Text>().text = seedData.cost.ToString();
+
         Seed objSeed = obj.GetComponent<Seed>();
         objSeed.seedData = seedData;
         objSeed.unit = seedData.prefab;
@@ -276,21 +401,28 @@ public class SeedManager : MonoBehaviour
         objSeed.disable.SetActive(false);
         objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
         objSeed.cooldown = seedData.cooldown;
+
         if (!objSeed.unit.TryGetComponent(out BaseSkill _))
             objSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
         else
             objSeed.SkillName = seedData.prefab.name.Replace("(Clone)", "");
+
         objSeed.originRank = config.originPlantRank;
         objSeed.LevelConfig = config;
         objSeed.titleText = seedData.objectName;
+
         // 获取卡片的 RectTransform
         RectTransform objTransform = obj.GetComponent<RectTransform>();
+
         // 设置卡片定点
         objTransform.anchorMin = new Vector3(0, 1);
         objTransform.anchorMax = new Vector3(0, 1);
+
         // 将下一张卡片的位置后移
         currentChoosePos.x += seedOffset;
+
         Destroy(seedBank.transform.GetChild(bankSize - 1).gameObject);
+
         obj.transform.SetSiblingIndex(position);
     }
 
@@ -310,6 +442,7 @@ public class SeedManager : MonoBehaviour
         string seedCardName = seed.SeedChooseName;
         if (seedCardName == "" || seedCardName.Trim() == "")
             seedCardName = seed.SkillName;
+
         if (seedCardName == "" || seedCardName.Trim() == "")
             yield break;
 
@@ -319,26 +452,34 @@ public class SeedManager : MonoBehaviour
 
         // 获取种子在选卡槽的卡片
         SeedChoose seedChoose = seedCard.GetComponent<SeedChoose>();
+
         // 获取对应选卡槽卡片在选卡槽的相对位置
         Vector3 returnPos = seedChoose.GetComponent<RectTransform>().anchoredPosition;
+
         // 转换卡片的相对坐标
         returnPos = AnchoredSwitcher(returnPos);
+
         // 将卡片从卡槽中抽出
         seed.transform.SetParent(transform);
         selectedSeedList.Remove(seed);
         seed.GetComponent<RectTransform>().DOAnchorPos(returnPos, 0.1f);
+
         // 生成一个空槽
         GameObject blank = Instantiate(this.blank, seedBank.transform);
         blank.transform.localScale = new Vector3(1, 1, 1);
+
         currentSize--;
         currentChoosePos.x -= seedOffset;
+
         yield return new WaitForSeconds(0.1f);
+
         // 使选卡槽的对应卡片可被选中
         seedChoose.Disable = false;
         seedChoose.disableMask.SetActive(seedChoose.Disable);
+
         if (seed.gameObject.activeInHierarchy)
-            // 销毁卡片
             Destroy(seed.gameObject);
+
         selectedCards.Remove(seedChoose.cardID);
     }
 
@@ -353,6 +494,7 @@ public class SeedManager : MonoBehaviour
         Vector2Int firstAnchoredPos = new(45, -80);
         int x = ((int)pos.x - firstAnchoredPos.x) / 52;
         int y = ((int)pos.y - firstAnchoredPos.y) / 72;
+
         return firstSeedChooseCard + new Vector3(seedChooseOffset.x * x, seedChooseOffset.y * y);
     }
 

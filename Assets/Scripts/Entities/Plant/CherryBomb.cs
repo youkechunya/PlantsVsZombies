@@ -29,7 +29,7 @@ public class CherryBomb : CharredPlant
 
     private void Spawn(string name)
     {
-        Vector3Int position = cellPosition;
+        Vector3Int position = CellPosition;
         position.y += 1;
         int x = position.x - 1;
         for (int i = 0; i < 3; i++)

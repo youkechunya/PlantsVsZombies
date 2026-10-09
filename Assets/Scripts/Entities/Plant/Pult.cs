@@ -22,30 +22,33 @@ public class Pult : BasePlant
     protected readonly float shootDurationMin = 2.86f;
     protected readonly float shootDurationMax = 3f;
     protected bool shootCompleted = true;
+    protected bool readyToShoot = false;
     protected float shootSpeed = 1.0f;
 
     [SerializeField] protected AudioClip[] shootSound;
 
     protected GameObject targetObj;
 
+    protected readonly int attackHash = Animator.StringToHash("Attack");
+
     protected override void Initialized()
     {
         Initial();
-        //OnFearEvent += OnFear;
-        //OnFearReliefEvent += OnFearRelief;
         base.Initialized();
     }
 
     protected override void Update()
     {
         base.Update();
-        if (shootCompleted)
-            shootDuration -= Time.deltaTime;
-    }
 
-    protected override void OnDisable()
-    {
-        base.OnDisable();
+        // 攻击冷却计时器
+        if (!readyToShoot && shootCompleted && shootDuration > 0)
+        {
+            shootDuration -= Time.deltaTime;
+            return;
+        }
+        if (shootDuration <= 0)
+            readyToShoot = true;
     }
 
     protected virtual void Initial()
@@ -82,31 +85,38 @@ public class Pult : BasePlant
         ChangeState(PlantState.Idle);
     }
 
-    protected override void UpdateAction()
-    {
-        targetObj = Detected(transform.position, false);
-        if (targetObj != null)
-            return;
-
-        shootCompleted = true;
-        ChangeState(PlantState.Idle);
-    }
-
     protected override void UpdateIdle()
     {
         targetObj = Detected(transform.position, false);
         if (targetObj == null)
             return;
 
-        shootCompleted = false;
         ChangeState(PlantState.Action);
+    }
+
+    protected override void UpdateAction()
+    {
+        targetObj = Detected(transform.position, false);
+        if (targetObj != null)
+        {
+            // 如果攻击冷却完成就进行一次攻击
+            if (readyToShoot)
+            {
+                animator.SetTrigger(attackHash);
+                readyToShoot = false;
+                shootCompleted = false;
+                shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+                return;
+            }
+            return;
+        }
+
+        targetObj = null;
+        ChangeState(PlantState.Idle);
     }
 
     protected virtual GameObject Detected(Vector2 detectedPoint, bool antiAir, bool globalFind = false)
     {
-        if (shootDuration > 0)
-            return null;
-
         // 检测前方是否有僵尸
         Collider2D[] colls = Physics2D.OverlapBoxAll(detectedPoint, new Vector2(32f, 4f), 0f, enemyLayer);
         List<GameObject> list = new();

@@ -109,7 +109,7 @@ public abstract class BaseZombie : BaseCharacter
     public bool needTurnRowAnimation;
     public float roofExtraOffset = 0f;
 
-    private Transform groundDetectedPosition;
+    [HideInInspector] public Transform groundDetectedPosition;
 
     protected string attackSound;
 
@@ -285,7 +285,7 @@ public abstract class BaseZombie : BaseCharacter
                 return;
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                     return;
             }
             targetEnemy = hit.collider.gameObject;
@@ -313,7 +313,7 @@ public abstract class BaseZombie : BaseCharacter
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
                 // 如果存在梯子就跳过
-                if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+                if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                 {
                     ResetToWalking();
                     return;
@@ -620,7 +620,7 @@ public abstract class BaseZombie : BaseCharacter
                 if (LevelManager.Instance.levelConfig.zombieFaction)
                 {
                     if (LevelRecorder.Instance.plantSpawner != null)
-                        LevelRecorder.Instance.plantSpawner.PlantGetContribution(plant.cellPosition, cost);
+                        LevelRecorder.Instance.plantSpawner.PlantGetContribution(plant.CellPosition, cost);
 
 
                     Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 10);
@@ -647,7 +647,7 @@ public abstract class BaseZombie : BaseCharacter
         {
             if (plant is not Pumpkin)
             {
-                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), plant.cellPosition);
+                BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), plant.CellPosition);
                 if (pumpkin != null)
                 {
                     pumpkin.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Physics);

@@ -172,7 +172,7 @@ public class ZamboniZombie : BaseZombie
 
         if (getArmor)
             damage = (int)(damage / 1.5f);
-        damage = (int)(damage / defence);
+        damage = (int)(damage / defense.GetValue());
         if (fragile)
             damage *= 2;
 

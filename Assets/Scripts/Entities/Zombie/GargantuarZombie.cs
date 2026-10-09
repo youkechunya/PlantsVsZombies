@@ -92,7 +92,7 @@ public class GargantuarZombie : BaseZombie
         if (damageableObject is BasePlant plant)
         {
             // 对格子所有植物的伤害判定
-            BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
+            BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             do
             {
                 if (basePlant == null)
@@ -110,7 +110,7 @@ public class GargantuarZombie : BaseZombie
                 {
                     basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, DamageType.Physics);
                 }
-                basePlant = GridManager.Instance.GetAnyPlant(plant.cellPosition);
+                basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             } while (basePlant != null);
 
             if (Elite)

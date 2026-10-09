@@ -52,7 +52,6 @@ public class Ore : MonoBehaviour
                 UpdateSprite(allOreSprite[oreSpriteIndex].sprites[remainOre]);
             else
             {
-                GridManager.Instance.RemoveOre(position);
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
             }
             return true;

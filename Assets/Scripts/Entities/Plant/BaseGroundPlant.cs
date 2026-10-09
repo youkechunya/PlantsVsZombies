@@ -5,7 +5,7 @@ using UnityEngine;
 /// </summary>
 public class BaseGroundPlant : BasePlant
 {
-    private AttributeModifier hasPlant = new(0, ModifierType.Mutiple, null);
+    private readonly AttributeModifier hasPlant = new(0, ModifierType.Mutiple, null);
     private bool zeroSpeed;
 
     [SerializeField] private BasePlant plant;
@@ -47,7 +47,7 @@ public class BaseGroundPlant : BasePlant
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
-        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), cellPosition);
+        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), CellPosition);
         if (pumpkin != null)
         {
             pumpkin.TakeDamage(attacker, damage, hitPoint, damageType);

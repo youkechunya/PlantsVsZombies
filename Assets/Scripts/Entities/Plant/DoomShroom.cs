@@ -40,9 +40,9 @@ public class DoomShroom : CharredPlant
         targetPosition.y -= 0.15f;
         crater.transform.position = targetPosition;
         Crater craterConfig = crater.GetComponent<Crater>();
-        craterConfig.cellPosition = cellPosition;
-        craterConfig.OriginSprite = craterSprites[(int)GridManager.Instance.GetCellType(cellPosition)];
-        craterConfig.fadingSprite = craterFadingSprites[(int)GridManager.Instance.GetCellType(cellPosition)];
+        craterConfig.cellPosition = CellPosition;
+        craterConfig.OriginSprite = craterSprites[(int)GridManager.Instance.GetCellType(CellPosition)];
+        craterConfig.fadingSprite = craterFadingSprites[(int)GridManager.Instance.GetCellType(CellPosition)];
 
         if (Elite)
         {
@@ -50,8 +50,8 @@ public class DoomShroom : CharredPlant
             radiation.transform.position = transform.position;
         }
 
-        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
-        GridManager.Instance.AddCrater(cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
+        GridManager.Instance.AddCrater(CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -83,7 +83,7 @@ public class DoomShroom : CharredPlant
             {
                 baseGroundPlant.RemoveFromBaseGroundPlant();
             }
-            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         else

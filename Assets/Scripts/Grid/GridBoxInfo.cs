@@ -20,6 +20,14 @@ public class GridBoxInfo
     /// 格子下底座植物
     /// </summary>
     public BaseGroundPlant baseGroundPlant;
+    /// <summary>
+    /// 低空飞行植物
+    /// </summary>
+    public BasePlant lowFlyPlant;
+    /// <summary>
+    /// 高空飞行植物
+    /// </summary>
+    public BasePlant highFlyPlant;
 
     /// <summary>
     /// 墓碑

@@ -52,9 +52,9 @@ public class Blover : BasePlant
         StopAllCoroutines();
 
         // 在死亡时立即更新格子状态
-        if (LevelManager.Instance != null && cellPosition != null)
+        if (LevelManager.Instance != null && CellPosition != null)
         {
-            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

@@ -130,9 +130,9 @@ public class Squash : BasePlant
         StopAllCoroutines();
 
         // 在死亡时立即更新格子状态
-        if (LevelManager.Instance != null && cellPosition != null)
+        if (LevelManager.Instance != null && CellPosition != null)
         {
-            GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
         if (baseGroundPlant != null)
@@ -142,7 +142,7 @@ public class Squash : BasePlant
         if (percent < resurrectPercent)
         {
             GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, cellPosition);
+            Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, CellPosition);
         }
     }
 

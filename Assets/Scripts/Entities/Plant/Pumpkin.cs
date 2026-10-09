@@ -36,7 +36,7 @@ public class Pumpkin : WallNut
             return;
         }
         nextRecoverRemain = recoverDuration;
-        protectedPlant = GridManager.Instance.GetBoxMainPlant(cellPosition);
+        protectedPlant = GridManager.Instance.GetMainPlant(CellPosition);
         if (protectedPlant == null)
         {
             nextRecoverRemain = recoverDuration;
@@ -65,7 +65,7 @@ public class Pumpkin : WallNut
         if (protectedPlant != null)
             protectedPlant.Health = (int)protectedPlant.maxHealth.GetValue();
         base.DeadEvent(attacker);
-        GridManager.Instance.UpdateGridAfterRemovePlant(this, cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -95,12 +95,12 @@ public class Pumpkin : WallNut
     /// <returns></returns>
     protected bool OnSavePosition()
     {
-        CellType currentCell = GridManager.Instance.GetCellType(cellPosition);
+        CellType currentCell = GridManager.Instance.GetCellType(CellPosition);
         // 判断是不是在水池上
         if (currentCell == CellType.PoolDay || currentCell == CellType.PoolNight
             || currentCell == CellType.RoofLeft || currentCell == CellType.RoofCenter)
         {
-            return GridManager.Instance.HasGroundPlant(cellPosition);
+            return GridManager.Instance.HasGroundPlant(CellPosition);
         }
         return true;
     }

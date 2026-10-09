@@ -210,7 +210,9 @@ public class WheelBarrow : Prop
 
         if (plant.plantType.HasFlag(PlantType.Gravebuster) ||
             plant.plantType.HasFlag(PlantType.LilyPad) ||
-            plant.plantType.HasFlag(PlantType.Aquatic))
+            plant.plantType.HasFlag(PlantType.Aquatic) ||
+            plant.plantType.HasFlag(PlantType.LowFly) || 
+            plant.plantType.HasFlag(PlantType.HighFly))
         {
             return false;
         }
@@ -222,7 +224,7 @@ public class WheelBarrow : Prop
         }
 
         // 被搭梯子的不可移动
-        if (GridManager.Instance.GetLadder(plant.cellPosition) != null)
+        if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
         {
             return false;
         }
@@ -243,7 +245,7 @@ public class WheelBarrow : Prop
     {
         currentPlant = (BasePlant)currentFocusObject;
 
-        GridManager.Instance.UpdateGridAfterRemovePlant(currentPlant, currentPlant.cellPosition);
+        GridManager.Instance.UpdateGridAfterRemovePlant(currentPlant, currentPlant.CellPosition);
         SetupPlantForCarry();
     }
 
