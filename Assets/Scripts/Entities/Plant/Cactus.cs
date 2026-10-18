@@ -1,53 +1,30 @@
 using DG.Tweening;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class Cactus : PeaShooter
+public class Cactus : StraightShotPlant
 {
     protected bool stretch;
     protected int projectileAttackableCount = 1;
-    protected bool antiAir;
 
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
-        GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
+        GameObject pea = ObjectPool.Instance.GetFromPool(currentProjectile.name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
         CactusProjectile projectile = pea.GetComponentInChildren<CactusProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(Row, gameObject, antiAir: antiAir);
+            projectile.InitializedProjectile(Row, gameObject, antiAir: onlyAntiAir);
             projectile.attackableCount = projectileAttackableCount;
-        }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        currentShootCount++;
-        // 刷新冷却时间
-        if (currentShootCount == ShootCount)
-        {
-            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentShootCount = 0;
-            ChangeState(PlantState.Idle);
         }
     }
 
     protected override void UpdateIdle()
     {
-        if (!DetectedCondition())
-        {
-            animator.SetBool("Stretch", stretch);
-            return;
-        }
-
         UpdateStretchAnimation();
-
-        ChangeState(PlantState.Action);
-    }
-
-    protected override bool DetectedCondition()
-    {
-        return Detected(transform.position, true, transform.right);
+        base.UpdateIdle();
     }
 
     protected override void UpdateAction()
@@ -78,12 +55,16 @@ public class Cactus : PeaShooter
 
     private void UpdateStretchAnimation()
     {
+        List<BaseZombie> zombies = detector.DetectInBox(new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, true, DivingDetect, true));
+        if (zombies == null || zombies.Count == 0)
+            return;
         bool hasAirZombie = zombies.Any(z => z != null && z.flying);
         stretch = hasAirZombie;
+        onlyAntiAir = stretch;
         animator.SetBool("Stretch", stretch);
     }
 
-    protected void AntiAir() => antiAir = true;
+    protected void AntiAir() => onlyAntiAir = true;
 
-    protected void NonAntiAir() => antiAir = false;
+    protected void NonAntiAir() => onlyAntiAir = false;
 }

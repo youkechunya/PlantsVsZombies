@@ -22,6 +22,8 @@ public class SFXPool : MonoBehaviour
     /// </summary>
     private readonly Dictionary<string, AudioClip> audioDict = new();
 
+    [SerializeField] private List<AudioClip> nonRepeatClips = new();
+
     private void OnEnable()
     {
         GameEvents.OnGamePause += Pause;
@@ -73,17 +75,15 @@ public class SFXPool : MonoBehaviour
             Debug.LogError($"未找到音效: {clipName}");
             return;
         }
+        // 如果被标记为不可同时播放的音频且当前正在播放该音频就跳过
+        if (nonRepeatClips.Exists(item => item.name == clipName) &&
+            activeAudioSources.Exists(item => item.clip.name == clipName))
+            return;
+
         // 从音效池中取出播放器
         AudioSource audio = audioSourcePool.Dequeue();
         audio.clip = clip;
-        if(clip.name == SfxType.upgrade || clip.name == "dolphin_appears")
-        {
-            audio.volume = AudioManager.Instance.SFXVolume / 10;
-        }
-        else
-        {
-            audio.volume = AudioManager.Instance.SFXVolume;
-        }
+        audio.volume = AudioManager.Instance.SFXVolume;
 
         // 如果该音效需要修改音调
         if (pitchVariation > 0)
@@ -122,7 +122,7 @@ public class SFXPool : MonoBehaviour
 
     private void ReturnToMenu()
     {
-        
+
         PlaySFX(SfxType.graveButton);
     }
 
@@ -137,7 +137,7 @@ public class SFXPool : MonoBehaviour
     /// <param name="volume"></param>
     public void SetVolume(float volume)
     {
-        foreach(var source in activeAudioSources)
+        foreach (var source in activeAudioSources)
         {
             source.volume = volume;
         }

@@ -50,7 +50,7 @@ public class GargantuarZombie : BaseZombie
     {
         base.Update();
 
-        if (transform.position.x <= 2f)
+        if (transform.position.x <= 2.25f)
             return;
         if (throwedImp)
             return;
@@ -112,19 +112,6 @@ public class GargantuarZombie : BaseZombie
                 }
                 basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             } while (basePlant != null);
-
-            if (Elite)
-            {
-                ScreenShake.Instance.Shake(0.15f, 0.2f);
-                GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosion.name);
-                boomParticle.transform.position = explosionPosition.position;
-                AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
-                InitializedExplosion(DamageType.Physics, 250, explodeRange);
-            }
-        }
-        else if (damageableObject is BaseConstruction construction)
-        {
-            construction.TakeDamage(gameObject, construction.Health, transform.position, DamageType.Physics);
 
             if (Elite)
             {

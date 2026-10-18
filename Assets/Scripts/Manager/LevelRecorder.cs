@@ -198,20 +198,27 @@ public class LevelRecorder : MonoBehaviour
     /// <summary>
     /// 查看是否有哪行进入僵尸靠近的高威胁状态
     /// </summary>
-    /// <returns>第一个值为行数，第二个值为僵尸所在最近的网格 x 坐标</returns>
+    /// <returns>第一个值为行数，第二个值为僵尸所在最近的网格 x 坐标，返回 -1 说明没有僵尸离家很近</returns>
     public (int, int) CheckCloseThreat()
     {
-        foreach(var item in rowInfos)
+        // 遍历行信息
+        foreach(var row in rowInfos)
         {
-            foreach (var zombie in item.Value.zombieList)
+            // 遍历该行的僵尸列表
+            foreach (var zombie in row.Value.zombieList)
             {
+                // 计算僵尸离家的距离
                 float distance = zombie.transform.position.x - transform.position.x;
+                // 计算该僵尸的地图索引
                 int mapIndex = Util.GetRowInMapIndex(zombie.GetComponent<BaseZombie>().Row, levelConfig.gridConfig);
+                // 获取该地图的长度
                 float mapLength = levelConfig.gridConfig.grids[mapIndex].Cols;
+                // 如果离家距离小于临界值
                 if (distance < transform.position.x + mapLength / 4)
                 {
+                    // 获取僵尸在网格中的坐标
                     Vector3Int cellPosition = GridManager.grid.WorldToCell(zombie.transform.position);
-                    return (item.Key, cellPosition.x);
+                    return (row.Key, cellPosition.x);
                 }
             }
         }

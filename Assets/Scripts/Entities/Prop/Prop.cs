@@ -33,14 +33,6 @@ public class Prop : MonoBehaviour
             if (damageableObject is BaseZombie)
                 return;
 
-            if (animator != null)
-            {
-                if (damageableObject is BaseConstruction)
-                    animator.SetBool(focusConstructionHash, true);
-                else
-                    animator.SetBool(focusConstructionHash, false);
-            }
-
             if (currentFocusObject != null && currentFocusObject != damageableObject)
             {
                 currentFocusObject.UpdateLight(1f);

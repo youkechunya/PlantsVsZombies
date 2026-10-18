@@ -18,9 +18,4 @@ public class FactionConfig : ScriptableObject
     /// 可选卡片
     /// </summary>
     public List<SeedData> seedDatas;
-
-    /// <summary>
-    /// 可造建筑
-    /// </summary>
-    public LineupTechnologyList technologies;
 }

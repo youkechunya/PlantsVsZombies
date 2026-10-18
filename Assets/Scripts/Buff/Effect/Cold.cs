@@ -21,6 +21,9 @@ public class Cold : BuffEffectAsset
 
         public void OnAdd(BaseBuff buff)
         {
+            if (buff.caster == null || buff.target == null)
+                return;
+
             if (deceleratedPercent <= 0.01f)
             {
                 buff.target.Frozen();

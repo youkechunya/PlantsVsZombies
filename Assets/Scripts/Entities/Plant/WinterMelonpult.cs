@@ -2,9 +2,7 @@ using UnityEngine;
 
 public class WinterMelonpult : Pult
 {
-    protected int attackCount = 0;
-
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         if (upgradeCount >= 1)
         {
@@ -39,7 +37,6 @@ public class WinterMelonpult : Pult
                 }
             }
         }
-        base.Attack();
-        attackCount++;
+        base.SpawnProjectile();
     }
 }

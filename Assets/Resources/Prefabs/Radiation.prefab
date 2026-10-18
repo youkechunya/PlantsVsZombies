@@ -85,7 +85,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   existTime: 10
   currentTime: 10
-  radiationBuff: {fileID: 11400000, guid: 876387067ea5ddb43bcf924556bcd500, type: 2}
 --- !u!95 &1821837273291117210
 Animator:
   serializedVersion: 5
@@ -264,8 +263,8 @@ SpriteRenderer:
   m_SortingLayerID: -1829208493
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: de13e66c99eea8d4b9ff052be31b77e2, type: 3}
-  m_Color: {r: 0.007843138, g: 1, b: 0.003921569, a: 0.39607844}
+  m_Sprite: {fileID: 21300000, guid: 2f9913633dc32544c9fd5d2d0fe78500, type: 3}
+  m_Color: {r: 0.007843138, g: 1, b: 0.003921569, a: 0.61960787}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

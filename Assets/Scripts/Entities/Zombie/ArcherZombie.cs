@@ -36,13 +36,13 @@ public class ArcherZombie : BaseZombie
 
             GameObject arrow = ObjectPool.Instance.GetFromPool(this.arrow.name);
             arrow.transform.DOKill();
-            arrow.transform.SetPositionAndRotation(shootPoint.position, Quaternion.Euler(0, 0, 180));
-            BaseProjectile projectile = arrow.GetComponentInChildren<BaseProjectile>(true);
+            arrow.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
+            Arrow projectile = arrow.GetComponentInChildren<Arrow>(true);
             if (projectile != null)
             {
-                projectile.InitializedProjectile(Row, gameObject, antiAir: true);
+                projectile.SetInitialAngle(-6.931f);
+                projectile.InitializedProjectile(Row, gameObject, antiAirAndGround: true, startPosition: shootPoint.position, targetObj: targetEnemy, targetPosition: targetEnemy.transform.position);
             }
-
             // 攻击后立即检查植物是否被摧毁
             if (!targetEnemy.activeInHierarchy)
             {

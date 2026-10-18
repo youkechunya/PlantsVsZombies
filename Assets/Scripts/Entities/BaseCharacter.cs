@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class BaseCharacter : DamageableObject
 {
-    [SerializeField] protected CharacterConfig characterConfig;
+    public CharacterConfig characterConfig;
 
     public Action OnBewitched;
     public Action OnIronItemLost;
@@ -62,7 +62,7 @@ public class BaseCharacter : DamageableObject
     /// <summary>
     /// 本体位置
     /// </summary>
-    public Transform mainPoint;
+    [HideInInspector] public Transform mainPoint;
 
     /// <summary>
     /// 是否可被控制
@@ -245,9 +245,7 @@ public class BaseCharacter : DamageableObject
     public void CancelLocked()
     {
         if (locked != null)
-        {
             locked.SetActive(false);
-        }
     }
 
     public void Betrayal()
@@ -292,6 +290,11 @@ public class BaseCharacter : DamageableObject
 
         butter.SetActive(false);
     }
+
+    public virtual void GetPowerBuff() { }
+
+    public virtual void LostPowerBuff() { }
+
     #endregion
 
     [Header("敌人阵营")]
@@ -379,8 +382,14 @@ public class BaseCharacter : DamageableObject
     protected override void Awake()
     {
         base.Awake();
+
         veterancySystem = GetComponent<VeterancySystem>();
+        if (veterancySystem == null)
+            veterancySystem = gameObject.AddComponent<VeterancySystem>();
         buffManager = GetComponent<BuffManager>();
+        if (buffManager == null)
+            buffManager = gameObject.AddComponent<BuffManager>();
+
         iceTrapPosition = transform.Find("IceTrapPosition");
         mainPoint = transform.Find("MainPoint");
         centerPoint = transform.Find("CenterPoint");
@@ -388,6 +397,11 @@ public class BaseCharacter : DamageableObject
         maxHealth.baseValue = characterConfig.maxHealth;
         epicUnit = characterConfig.epicUnit;
         cost = characterConfig.unitValue;
+
+        // 计分板只计玩家方
+        if (ScoreManager.Instance != null)
+            if (Util.GetLayerMaskName(enemyLayer) != LevelManager.Instance.playerFaction.ToString())
+                ScoreManager.Instance.AddNewType(GetType());
 
         if (centerPoint == null && mainPoint == null)
             return;

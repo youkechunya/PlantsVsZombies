@@ -1097,13 +1097,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d64d2ffe86c9ff2449ab0cc144f4fea9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.81
+  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
+  row: 0
   cost: 0
-  armorType: 0
+  onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 15bf86cb99500294a9b4019aa45c45b7, type: 2}
   spawnOffset: {x: 0, y: -0.15, z: 0}
   epicUnit: 0
@@ -1114,8 +1117,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 0}
+  centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
   getArmor: 0
@@ -1136,7 +1138,6 @@ MonoBehaviour:
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: 0af1e78e3a14e5849afe78316fb53169, type: 2}
-  cellPosition: {x: 0, y: 0, z: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 256
   requirePlantType: 0
@@ -1193,7 +1194,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.049490348, y: -0.050777614}
+  m_Offset: {x: -0.025848962, y: -0.050777614}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1204,7 +1205,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.44867554, y: 0.59350556}
+  m_Size: {x: 0.49595833, y: 0.59350556}
   m_EdgeRadius: 0
 --- !u!50 &2858208320407675087
 Rigidbody2D:

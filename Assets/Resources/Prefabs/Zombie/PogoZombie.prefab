@@ -1142,6 +1142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9535e91dde292ec4bbc6fdcf34a9fa43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.81
   health: 0
@@ -1150,7 +1151,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 6542fff227d13664d9bfc23e889e1376, type: 2}
   spawnOffset: {x: 0, y: 0.55, z: 0}
@@ -1162,6 +1162,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
+  centerPoint: {fileID: 0}
   butter: {fileID: 2304176550592790020}
   upgradeCount: 0
   getArmor: 0
@@ -1183,6 +1184,7 @@ MonoBehaviour:
   ironArmor:
   - {fileID: 2957950287756197230}
   zombieType: 18
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: 2b028e2589bec8841a32d28757aaee8b, type: 2}
   detectedPoint: {fileID: 3544495419737608661}
   baseDetectRange: 0.05
   charred: 0
@@ -1202,6 +1204,7 @@ MonoBehaviour:
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
+  groundDetectedPosition: {fileID: 0}
   zombieData: {fileID: 11400000, guid: ed1ffbe822ad5654092fd0939aef70bf, type: 2}
   jumpClip: {fileID: 7400000, guid: bb8d065216050b94a878f70865051258, type: 2}
   pogoSpriteRenderer: {fileID: 8818709262786283766}

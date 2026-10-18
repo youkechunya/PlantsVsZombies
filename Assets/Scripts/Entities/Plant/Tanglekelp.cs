@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class Tanglekelp : BasePlant
 {
@@ -66,7 +65,7 @@ public class Tanglekelp : BasePlant
         }
     }
 
-    public void ReturnToPool()
+    public void Return()
     {
         StopAllCoroutines();
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);

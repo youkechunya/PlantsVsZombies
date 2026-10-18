@@ -4152,6 +4152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef58368125d97a84a9e5f3c684592d26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 1
   health: 0
@@ -4160,7 +4161,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: cc31d502004faa54aae518623c659d42, type: 2}
   spawnOffset: {x: 0, y: 0.5, z: 0}
@@ -4172,6 +4172,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 0
+  centerPoint: {fileID: 0}
   butter: {fileID: 6378809204732645758}
   upgradeCount: 0
   getArmor: 0
@@ -4192,6 +4193,7 @@ MonoBehaviour:
   charredPlants: []
   ironArmor: []
   zombieType: 23
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: 398cb226e1bbf2b45ad6356ff4635b91, type: 2}
   detectedPoint: {fileID: 2922955756369765688}
   baseDetectRange: 0.05
   charred: 0
@@ -4211,6 +4213,7 @@ MonoBehaviour:
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
+  groundDetectedPosition: {fileID: 0}
   zombieData: {fileID: 11400000, guid: 9db0bbfa3eb5e2b4da60b12735b8d2e4, type: 2}
   explosion: {fileID: 7176221975022981163, guid: f348648cc050a2949b1d8a0e5bccd659, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}

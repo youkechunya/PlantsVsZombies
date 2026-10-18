@@ -20,6 +20,7 @@ public class PinkFirePea : FirePea
 
         attackList.Add(beHitObject);
         HitSpecialEffect();
+        int damage = DamageCalculator(beHitObject);
         beHitObject.TakeDamage(shooter, damage, transform.position, DamageType.Penetrate);
         attackCount++;
         if (attackCount < 5)

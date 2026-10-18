@@ -4941,7 +4941,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 27854ed510ae32b44a94bda48c7349a9, type: 2}
+  - {fileID: 2100000, guid: e7dfbe6f53d713f469f14ad6392becb7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5071,7 +5071,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startVFX: {fileID: 0}
-  endVFX: {fileID: 1024046607095000375}
+  endVFX: {fileID: 7837592701966507891}
   line: {fileID: 4756981049383272771}
   originColor: {r: 1, g: 0, b: 0, a: 1}
   transparentSpeed: 2
+  remnantParticle: {fileID: 0}

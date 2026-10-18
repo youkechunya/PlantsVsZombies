@@ -21,18 +21,22 @@ public class FootballZombie : BaseZombie
         if (targetEnemy == null)
             return;
 
+        if (!targetEnemy.TryGetComponent(out DamageableObject damageableObject))
+            return;
+
         // 造成伤害
         if (Elite && firstAttack == 0)
         {
             firstAttack++;
-            targetEnemy.GetComponent<DamageableObject>().TakeDamage(gameObject, 999999999, transform.position, DamageType.Physics);
+            damageableObject.TakeDamage(gameObject, damageableObject.Health, transform.position, DamageType.Physics);
         }
         else
         {
             int actualDamage = (int)attack.GetValue();
             if (LevelManager.Instance.ExistOnlyOneUnit(typeof(BlackFootballZombie)))
                 actualDamage = (int)attack.GetValue() * 2;
-            targetEnemy.GetComponent<DamageableObject>().TakeDamage(gameObject, actualDamage, transform.position, DamageType.Physics);
+            actualDamage = (int)(actualDamage * DamageModifier.GetModifier(damageableObject.armorType));
+            damageableObject.TakeDamage(gameObject, actualDamage, transform.position, DamageType.Physics);
         }
 
         // 攻击后立即检查植物是否被摧毁

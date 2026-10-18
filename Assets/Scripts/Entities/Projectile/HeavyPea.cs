@@ -1,9 +1,12 @@
 public class HeavyPea : BaseProjectile
 {
-    protected override void DamageCalculator()
+    protected override int DamageCalculator(DamageableObject damageableObject)
     {
-        PeaShooter shooter = Shooter.GetComponent<PeaShooter>();
-        damage = baseDamage + (10 * shooter.attackCount);
-        shooter.AttackEvent();
+        int resultDamage = baseDamage;
+        if (!Shooter.TryGetComponent<HeavyAttackTracker>(out var tracker))
+            return resultDamage;
+        resultDamage = baseDamage + (10 * tracker.attackCount);
+        tracker.AttackEvent();
+        return resultDamage;
     }
 }

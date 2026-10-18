@@ -107,7 +107,7 @@ public class ZombieSpawner : MonoBehaviour
                         layer = LayerMask.NameToLayer("Ground")
                     };
                     row.transform.SetParent(mapTransform);
-                    row.transform.localPosition = new Vector3(1.6f, rowY);
+                    row.transform.localPosition = new Vector3(0, rowY);
                     row.AddComponent<GroundRow>().row = j;
                     EdgeCollider2D edge = row.AddComponent<EdgeCollider2D>();
                     edge.isTrigger = true;
@@ -351,13 +351,13 @@ public class ZombieSpawner : MonoBehaviour
             int randomMap = levelConfig.gridConfig.grids.Count;
             if (yetiSpawn <= 0.1f)
             {
-                int randomRow = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x, levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x);
+                int randomRow = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x, levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x + 1);
                 int appearMapIndex = Util.GetRowInMapIndex(randomRow, levelConfig.gridConfig);
                 if (levelConfig.gridConfig.grids[appearMapIndex].poolRows.Contains(randomRow))
                 {
                     do
                     {
-                        randomRow = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x, levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x);
+                        randomRow = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x, levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x + 1);
                     } while (levelConfig.gridConfig.grids[appearMapIndex].poolRows.Contains(randomRow));
                 }
                 float randomSpeedModifier = Random.Range(-0.3f, 0.1f);

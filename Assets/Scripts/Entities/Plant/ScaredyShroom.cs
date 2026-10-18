@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class ScaredyShroom : PeaShooter
+public class ScaredyShroom : StraightShotPlant
 {
     protected override void Update()
     {
@@ -25,34 +25,6 @@ public class ScaredyShroom : PeaShooter
         else
         {
             animator.SetBool("Scared", false);
-        }
-    }
-
-    public override void Attack()
-    {
-        // ∑¢…‰Õ„∂π
-        GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
-        pea.transform.DOKill();
-        pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
-        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-        if (projectile != null)
-        {
-            projectile.InitializedProjectile(Row, gameObject);
-        }
-        // ≤•∑≈…˘“Ù
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        currentShootCount++;
-        // À¢–¬¿‰»¥ ±º‰
-        if (currentShootCount == ShootCount)
-        {
-            if (Elite && DetectedCondition())
-                return;
-
-            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentShootCount = 0;
-            shootCompleted = true;
-            ChangeState(PlantState.Idle);
         }
     }
 

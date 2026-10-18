@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PotatoMine : BasePlant
+public class PotatoMine : BasePlant, IAttackableCharacter
 {
     bool ready;
 
@@ -63,6 +63,9 @@ public class PotatoMine : BasePlant
     private Coroutine growCoroutine;
 
     [SerializeField] private float timer = 0;
+
+    [field: SerializeField]
+    public DamageModifier DamageModifier { get; set; }
 
     protected override void Initialized()
     {

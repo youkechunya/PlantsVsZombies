@@ -12,45 +12,44 @@ public class Ladder : MonoBehaviour
 
     public Vector3Int cellPosition;
 
-    private readonly float roofCenterPosX = 1f;
-
     public void PlaceLadder(Vector3Int position)
     {
+        // 检测地板
         RaycastHit2D hit = Physics2D.Raycast(transform.position, -transform.up, 1f, Util.groundLayer);
         if (hit.collider == null)
             return;
 
+        // 获取地板碰撞体
         affectedGround = hit.collider.GetComponent<EdgeCollider2D>();
+        GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
         if (affectedGround == null)
             return;
 
+        // 获取初始点
         Vector2[] originPoints = affectedGround.points;
         if (originPoints == null || originPoints.Length == 0)
             return;
 
         groundPoints.Clear();
         placePoints.Clear();
+        // 添加初始点
         groundPoints.AddRange(originPoints);
 
-        Vector3 pos = transform.position + new Vector3(-1.7f, 0);
+        Vector3 pos = transform.position;
         Vector2 leftPos = new(pos.x - 0.2f, originPoints[0].y);
+        Vector2 rightPos = new(pos.x + 0.2f, originPoints[0].y);
         Vector2 centerPos = new(pos.x, originPoints[0].y + 0.9f);
-        Vector2 rightPos = new(pos.x + 0.4f, originPoints[0].y);
 
         int mapIndex = Util.GetRowInMapIndex(cellPosition.y, LevelManager.Instance.levelConfig.gridConfig);
-        if (LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof)
+        // 屋顶斜坡判定
+        if (LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof && rightPos.x <= 1.2f)
         {
-            if (transform.position.x < roofCenterPosX)
-            {
-                float topTall = 0;
-                float bottom = originPoints[^1].y;
-                float length = 6.7f;
-
-                leftPos.y = Mathf.Lerp(bottom, topTall, (leftPos.x - originPoints[^1].x) / length);
-                centerPos.y = Mathf.Lerp(bottom, topTall, (centerPos.x - originPoints[^1].x) / length);
-                rightPos.y = Mathf.Lerp(bottom, topTall, (rightPos.x - originPoints[^1].x) / length);
-                centerPos.y += 0.9f;
-            }
+            pos.x -= 0.12f;
+            leftPos.x = pos.x - 0.32f;
+            rightPos.x = pos.x + 0.36f;
+            leftPos.y = 2f / (7f + 1.2f) * leftPos.x - (12f / 41f);
+            rightPos.y = 2f / (7f + 1.2f) * rightPos.x - (12f / 41f);
+            centerPos = new(pos.x, originPoints[0].y + 0.6f - Mathf.Abs(leftPos.y - rightPos.y));
         }
 
         groundPoints.Add(leftPos);
@@ -60,7 +59,7 @@ public class Ladder : MonoBehaviour
         placePoints.Add(centerPos);
         placePoints.Add(rightPos);
 
-        groundPoints.Sort((a, b) => a.x.CompareTo(b.x));
+        groundPoints.Sort((a, b) => b.x.CompareTo(a.x));
 
         cellPosition = position;
         GridManager.Instance.AddLadder(this, cellPosition);

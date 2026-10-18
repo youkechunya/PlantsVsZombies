@@ -1,0 +1,122 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public abstract class FumePlant : AttackerPlant
+{
+    [SerializeField] protected ParticleSystem[] particles;
+
+    protected override void Initialized()
+    {
+        base.Initialized();
+        ParticleManage(false);
+    }
+
+    protected override void OnDisable()
+    {
+        ParticleManage(false);
+        base.OnDisable();
+    }
+
+    protected override bool Detected(Vector2 dir)
+    {
+        var list = DetectFumeTargets();
+        return list != null && list.Count != 0;
+    }
+
+    /// <summary>
+    /// 喷雾植物不生成子弹
+    /// </summary>
+    protected override void SpawnProjectile() { }
+
+    /// <summary>
+    /// 攻击触发：开粒子 + 检测 + 伤害
+    /// </summary>
+    protected override void OnAttackTriggered()
+    {
+        ParticleManage(true);
+        ExecuteFumeDamage();
+    }
+
+    /// <summary>
+    /// 执行范围伤害（流程通用，形状由子类提供）
+    /// </summary>
+    protected virtual void ExecuteFumeDamage()
+    {
+        List<BaseZombie> targets = DetectFumeTargets();
+        if (targets == null || targets.Count == 0) return;
+
+        foreach (var zombie in targets)
+        {
+            if (zombie == null) continue;
+            OnHitZombie(zombie);
+        }
+    }
+
+    /// <summary>
+    /// 检测喷雾范围内的僵尸
+    /// </summary>
+    protected abstract List<BaseZombie> DetectFumeTargets();
+
+    /// <summary>
+    /// 命中单个僵尸的处理（伤害 + buff）
+    /// </summary>
+    protected virtual void OnHitZombie(BaseZombie zombie)
+    {
+        zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
+        if (radiance)
+            Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
+    }
+
+    /// <summary>
+    /// 动画事件：喷雾结束
+    /// </summary>
+    public void AttackCompleted()
+    {
+        ParticleManage(false);
+        ShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        ShootCompleted = true;
+        animator.SetBool("Action", false);
+        ChangeState(PlantState.Idle);
+    }
+
+    protected void ParticleManage(bool open)
+    {
+        if (particles == null) return;
+        foreach (var particle in particles)
+        {
+            if (particle == null) continue;
+            if (open)
+            {
+                particle.gameObject.SetActive(true);
+                particle.Play();
+            }
+            else
+            {
+                particle.Stop();
+                particle.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    protected void ParticleColorChanger(Color color)
+    {
+        if (particles == null) return;
+        foreach (var particle in particles)
+        {
+            if (particle == null) continue;
+            var mainModule = particle.main;
+            mainModule.startColor = color;
+        }
+    }
+
+    protected void ParticleSpeedChanger(float speed)
+    {
+        if (particles == null) return;
+        foreach (var particle in particles)
+        {
+            if (particle == null) continue;
+            var mainModule = particle.main;
+            mainModule.startSpeed = speed;
+        }
+    }
+}

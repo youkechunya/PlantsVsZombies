@@ -23,17 +23,5 @@ public enum ArmorType
     /// <summary>
     /// 重甲（坦克）
     /// </summary>
-    Heavy,
-    /// <summary>
-    /// 木甲（建筑）
-    /// </summary>
-    Wood,
-    /// <summary>
-    /// 钢铁护甲（建筑）
-    /// </summary>
-    Steel,
-    /// <summary>
-    /// 混凝土甲（建筑）
-    /// </summary>
-    Concrete
+    Heavy
 }

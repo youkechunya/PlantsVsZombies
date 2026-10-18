@@ -50,7 +50,7 @@ public static class Util
     {
         return type switch
         {
-            BasePlantType.Repeater => typeof(DoublePeaShooter),
+            BasePlantType.Repeater => typeof(Repeater),
             BasePlantType.SunFlower => typeof(SunFlower),
             BasePlantType.FumeShroom => typeof(FumeShroom),
             BasePlantType.Lilipad => typeof(LilyPad),
@@ -305,6 +305,7 @@ public static class Util
                 return i;
             }
         }
+
         return -1;
     }
 }

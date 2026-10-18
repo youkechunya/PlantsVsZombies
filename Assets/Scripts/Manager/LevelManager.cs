@@ -130,7 +130,6 @@ public class LevelManager : MonoBehaviour
     /// 玩家阵营
     /// </summary>
     public PlayerFaction playerFaction;
-    public LineupTechnologyList technologyList;
     [SerializeField] private GameObject minimap;
     private bool unlockRadar;
     public bool UnlockRadar
@@ -219,8 +218,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TMP_Text levelName;
     private Tween levelNameTween;
 
-    [SerializeField] private OreManager oreManager;
-
     private int houseHealth;
     public int HouseHealth
     {
@@ -279,7 +276,6 @@ public class LevelManager : MonoBehaviour
         SeedManager.Instance.config = levelConfig;
         SeedManager.Instance.Initialized(levelPackage.factionConfig);
 
-        technologyList = levelPackage.factionConfig.technologies;
         playerFaction = levelPackage.factionConfig.playerFaction;
 
         LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
@@ -328,13 +324,6 @@ public class LevelManager : MonoBehaviour
         startButton.levelConfig = levelConfig;
         FindAnyObjectByType<CameraMovement>().Initialized(levelConfig.gridConfig);
 
-        if (technologyList != null)
-        {
-            TechnologyTree technologyTree = FindAnyObjectByType<TechnologyTree>();
-            if (technologyTree != null)
-                technologyTree.Initialized(technologyList);
-        }
-
         reforcementCount = 0;
 
         levelName.text = levelConfig.levelName;
@@ -369,9 +358,6 @@ public class LevelManager : MonoBehaviour
 
         // 生成墓碑
         TombstoneManager.Instance.SpawnTombstone();
-
-        // 生成矿石
-        oreManager.InitializedOre(levelConfig);
 
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
 

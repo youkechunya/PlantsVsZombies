@@ -1,40 +1,15 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class Cattail : PeaShooter
+public class Cattail : StraightShotPlant
 {
-    protected override bool DetectedCondition()
+    protected override bool Detected(Vector2 dir)
     {
-        if (shootDuration > 0)
-            return false;
-
-        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, detectedRange, enemyLayer);
-        if (colls.Length == 0)
-            return false;
-
-        zombies.Clear();
-        foreach (var coll in colls)
-        {
-            if (coll == null) continue;
-            if (coll.TryGetComponent<BaseCharacter>(out var character))
-            {
-                var zombie = character as BaseZombie;
-                if (zombie != null)
-                {
-                    if (zombie.diving)
-                        continue;
-
-                    zombies.Add(zombie);
-                }
-            }
-        }
-        if (zombies.Count == 0)
-            return false;
-
-        return true;
+        var list = detector.DetectInCircle(detectedRange, enemyLayer, belongMap);
+        return list != null && list.Count != 0;
     }
 
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         if (currentShootCount >= 2 && Elite)
             currentProjectile = this.projectile[1];
@@ -47,18 +22,6 @@ public class Cattail : PeaShooter
         if (projectile != null)
         {
             projectile.InitializedProjectile(-1, gameObject, track: true);
-        }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        currentShootCount++;
-        // 刷新冷却时间
-        if (currentShootCount == ShootCount)
-        {
-            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentShootCount = 0;
-            shootCompleted = true;
-            ChangeState(PlantState.Idle);
         }
     }
 

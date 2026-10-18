@@ -5,9 +5,11 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class DamageableObject : MonoBehaviour
+public class DamageableObject : MonoBehaviour, IReturnable
 {
-    public bool objectPoolInitialized;
+    public ArmorType armorType;
+
+    [HideInInspector] public bool objectPoolInitialized;
 
     public float originSize = 1f;
 
@@ -178,13 +180,9 @@ public class DamageableObject : MonoBehaviour
     }
     protected virtual void ChangeRowEvent() { }
 
-    protected GameObject minimapTip;
-
     protected bool initial;
 
     [HideInInspector] public int cost;
-
-    public ArmorType armorType;
 
     /// <summary>
     /// Î¨Ò»ÐÔ
@@ -198,10 +196,6 @@ public class DamageableObject : MonoBehaviour
         animator = GetComponent<Animator>();
         sortingGroup = GetComponent<SortingGroup>();
         propertyBlocks = new MaterialPropertyBlock();
-
-        GameObject minimapTipPrefab = Resources.Load<GameObject>("Prefabs/MinimapTip");
-        minimapTip = Instantiate(minimapTipPrefab, transform);
-        minimapTip.transform.localPosition = Vector3.zero;
     }
 
     protected void OnEnable()
@@ -265,7 +259,8 @@ public class DamageableObject : MonoBehaviour
             return;
 
         OnHealthChanged(attacker);
-        if (Health - DamageCalculate(damage) > 0)
+        int lostHealth = health > DamageCalculate(damage) ? DamageCalculate(damage) : health;
+        if (health - DamageCalculate(damage) > 0)
         {
             if (flashCoroutine != null)
             {
@@ -274,6 +269,10 @@ public class DamageableObject : MonoBehaviour
             if (gameObject.activeInHierarchy)
                 flashCoroutine = StartCoroutine(FlashIEnumerator());
         }
+        if (ScoreManager.Instance != null)
+            if (attacker != null)
+                if (attacker.TryGetComponent(out BaseCharacter character))
+                    ScoreManager.Instance.AddScore(character.GetType(), lostHealth);
     }
 
     protected virtual int DamageCalculate(int damage)
@@ -293,5 +292,10 @@ public class DamageableObject : MonoBehaviour
             veterancySystem.Experiment += (int)(cost);
         }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    public virtual void ReturnToPool()
+    {
+        animator.Rebind();
     }
 }

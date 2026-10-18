@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PuffShroom : PeaShooter
+public class PuffShroom : StraightShotPlant
 {
     protected BaseShroom shroom;
 
@@ -18,8 +18,8 @@ public class PuffShroom : PeaShooter
             return;
 
         base.Update();
-        if (shootCompleted)
-            shootDuration -= Time.deltaTime;
+        if (ShootCompleted)
+            ShootDuration -= Time.deltaTime;
     }
 
     /// <summary>

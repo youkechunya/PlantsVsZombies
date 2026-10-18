@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public class Caltrop : BasePlant
+public class Caltrop : BasePlant, IAttackableCharacter
 {
     protected Vector2 boxSize = new(0.6f, 0.3f);
     protected Vector3 offset = new(0, 0.2f, 0);
     protected readonly float upDistance = 0.2f;
 
     protected int baseDamage = 20;
+
+    [field: SerializeField]
+    public DamageModifier DamageModifier { get; set; }
 
     protected override void Initialized()
     {

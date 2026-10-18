@@ -1,10 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class FumeShroom : PeaShooter
+public class FumeShroom : FumePlant
 {
     protected BaseShroom shroom;
 
-    [SerializeField] protected ParticleSystem[] particles;
     [SerializeField] protected Color normalColor;
     [SerializeField] protected Color snowColor;
 
@@ -19,11 +19,12 @@ public class FumeShroom : PeaShooter
         }
     }
 
-    protected override void AttackableInitialized()
+    protected override void Initialized()
     {
         attack.baseValue = 20;
         ParticleColorChanger(normalColor);
         ParticleManage(false);
+        base.Initialized();
     }
 
     protected override void Update()
@@ -34,91 +35,20 @@ public class FumeShroom : PeaShooter
         base.Update();
     }
 
-    protected override void OnDisable()
+    /// <summary>
+    /// 重写命中逻辑：精英时附带冰冻/减速
+    /// </summary>
+    protected override void OnHitZombie(BaseZombie zombie)
     {
-        ParticleManage(false);
-        base.OnDisable();
-    }
+        base.OnHitZombie(zombie);
 
-    protected void ParticleManage(bool open)
-    {
-        foreach (var particle in particles)
-        {
-            if (open)
-            {
-                particle.gameObject.SetActive(true);
-                particle.Play();
-            }
-            else
-            {
-                particle.Stop();
-                particle.gameObject.SetActive(false);
-            }
-        }
-    }
+        if (!Elite) return;
 
-    protected void ParticleColorChanger(Color color)
-    {
-        foreach (var particle in particles)
-        {
-            var mainModule = particle.main;
-            mainModule.startColor = color;
-        }
-    }
-
-    protected void ParticleSpeedChanger(float speed)
-    {
-        foreach (var particle in particles)
-        {
-            var mainModule = particle.main;
-            mainModule.startSpeed = speed;
-        }
-    }
-
-    public override void Attack()
-    {
-        ParticleManage(true);
-
-        RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position, new Vector2(1f, 4f), 0f, transform.right, detectedRange, enemyLayer);
-
-        bool frozen = false;
-        float random = Random.Range(0.0f, 100.0f);
-        if (random <= 4.0f)
-            frozen = true;
-        foreach (var hit in hits)
-        {
-            if (!hit.collider.TryGetComponent<BaseZombie>(out var zombie))
-                continue;
-            if (zombie.flying)
-                continue;
-            if (zombie.Row != Row)
-                continue;
-
-            if (Elite)
-            {
-                if (frozen)
-                    zombie.buffManager.AddBuff(BuffType.Frozen, this);
-                else
-                    zombie.buffManager.AddBuff(BuffType.Cold, this);
-            }
-            zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
-            if (radiance)
-                Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
-
-            // 播放声音
-            int randomSound = Random.Range(0, shootSound.Length);
-            AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        }
-    }
-
-    public void AttackCompleted()
-    {
-        ParticleManage(false);
-        // 刷新冷却时间
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-        shootCompleted = true;
-        animator.SetBool("Action", false);
-        ChangeState(PlantState.Idle);
+        bool frozen = Random.Range(0f, 100f) <= 4f;
+        if (frozen)
+            zombie.buffManager.AddBuff(BuffType.Frozen, this);
+        else
+            zombie.buffManager.AddBuff(BuffType.Cold, this);
     }
 
     /// <summary>
@@ -143,5 +73,24 @@ public class FumeShroom : PeaShooter
             detectedRange = 8f;
         }
         ParticleSpeedChanger(detectedRange * 2);
+    }
+
+    protected override List<BaseZombie> DetectFumeTargets()
+    {
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position, new Vector2(1f, 4f), 0f, transform.right, detectedRange, enemyLayer);
+        if (hits == null || hits.Length == 0)
+            return null;
+        List<BaseZombie> zombies = new();
+        foreach (var hit in hits)
+        {
+            if (!hit.collider.TryGetComponent<BaseZombie>(out var zombie))
+                continue;
+            if (zombie.flying)
+                continue;
+            if (zombie.Row != Row)
+                continue;
+            zombies.Add(zombie);
+        }
+        return zombies;
     }
 }

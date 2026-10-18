@@ -3,7 +3,8 @@ guid: 4269d63e2f1d0f645867b55bf19d1fe3
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - colorConfig: {fileID: 11400000, guid: 8e438931a8237d240994580b109df3d3, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

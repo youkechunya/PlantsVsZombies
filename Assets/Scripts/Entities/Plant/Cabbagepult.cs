@@ -4,7 +4,7 @@ public class Cabbagepult : Pult
 {
     protected float hotCabbagePercent = 0f;
 
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         if (!Elite)
         {
@@ -18,7 +18,7 @@ public class Cabbagepult : Pult
                 currentProjectile = projectile[0];
             }
         }
-        base.Attack();
+        base.SpawnProjectile();
     }
 
     protected override void SpecialEffect()

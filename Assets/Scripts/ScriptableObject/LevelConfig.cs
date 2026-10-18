@@ -168,18 +168,9 @@ public class LevelConfig : ScriptableObject
     public bool wheelBarrowNoCooling;
 
     [Space(50)]
-    [Header("--------------红警金融配置---------------")]
-    [Header("矿石分布")]
-    public List<OriginOre> originOres;
-
-    [Header("初始资金")]
-    public int originCash;
-
-    [Space(50)]
     [Header("--------------房屋配置---------------")]
     [Header("房屋血量")]
     public int houseHealth = 1;
-
 
     [Space(50)]
     [Header("--------------敌方卡片配置---------------")]

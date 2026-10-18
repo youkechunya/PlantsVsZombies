@@ -217,18 +217,25 @@ public class PlantSpawner : MonoBehaviour
             return;
         }
 
+        // 获取僵尸最靠近家的一行
         (int row, int cellX) = LevelRecorder.Instance.CheckCloseThreat();
+        // 计算该行的地图索引
         int mapIndex = Util.GetRowInMapIndex(row, levelConfig.gridConfig);
         if (row != -1)
         {
+            // 获取灰烬种子
             int charredIndex = FindCharredSeed();
+            // 如果存在灰烬种子
             if (charredIndex != -1)
             {
                 BasePlant prefabPlant = plantSeed[charredIndex].prefab.GetComponent<BasePlant>();
+                // 获取僵尸的网格坐标
                 Vector3Int center = new(cellX, row, 0);
+                // 获取可种植灰烬的坐标
                 bool findCellToPlaceCharred = TryFindCellAroundCenter(prefabPlant, center, out Vector3Int target);
                 if (findCellToPlaceCharred)
                 {
+                    // 种植灰烬植物
                     if (ExecutePlacePlant(mapIndex, charredIndex, target))
                     {
                         nextPlaceTimeRemain = placeDuration;
@@ -254,6 +261,7 @@ public class PlantSpawner : MonoBehaviour
             Debug.Log("无位置可种植，跳过此次种植");
             return;
         }
+        mapIndex = Util.GetRowInMapIndex(cell.y, levelConfig.gridConfig);
         ExecutePlacePlant(mapIndex, seedIndex, cell);
 
         // 重置行动间隔
@@ -261,7 +269,7 @@ public class PlantSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// 在 center 周围 3×3 区域内找一个可种植的格子。
+    /// 在 center 周围 3×3 区域内找到可种植的格子并查找范围内最大僵尸数的格子
     /// 优先顺序：中心 → 上下左右 → 四个角。
     /// </summary>
     private bool TryFindCellAroundCenter(BasePlant prefabPlant, Vector3Int center, out Vector3Int result)
@@ -350,17 +358,26 @@ public class PlantSpawner : MonoBehaviour
     /// </summary>
     private Vector3Int FindPlaceableCell(int seedIndex)
     {
+        // 获取索引对应的植物
         BasePlant prefabPlant = plantSeed[seedIndex].prefab.GetComponent<BasePlant>();
+        // 判断该植物是否为生产类植物
         bool isProducePlant = (seedIndex == producePlantIndex);
-
+        // 随机地图
         int randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
+        // 地图最右侧
         int maxCol = levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y;
+        // 地图最左侧
         int minCol = levelConfig.gridConfig.grids[randomMap].topLeftCorner.y;
 
+        // 如果是生产类植物
         if (isProducePlant)
+        {
+            // 直接随机找一个格子种下去
             return FindRandomCell(randomMap, prefabPlant, spawnerData.GetMinCol(plantSeed[seedIndex].objectType), spawnerData.GetMaxCol(plantSeed[seedIndex].objectType));
+        }
         else
         {
+            // 计算权重最大的行
             int weightedRow = PickWeightedRow(randomMap);
             if (weightedRow >= 0)
             {
@@ -381,17 +398,18 @@ public class PlantSpawner : MonoBehaviour
         if (LevelRecorder.Instance == null)
             return -1;
 
-        int rows = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
-
+        // 计算该地图的总行数（例如第一张地图 顶 0 底 4 则行数为 5）
+        int rows = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x + 1;
+        // 权重数组
         float[] weights = new float[rows];
-
+        // 遍历每一行计算威胁权重
         for (int y = 0; y < rows; y++)
         {
             weights[y] = LevelRecorder.Instance.CalculateThreat(y);
         }
-
+        // 计算总权重
         float totalWeight = weights.Sum();
-
+        // 随机 roll 一个值
         float roll = UnityEngine.Random.Range(0f, totalWeight);
         float cumulative = 0f;
         for (int y = 0; y < rows; y++)
@@ -437,7 +455,7 @@ public class PlantSpawner : MonoBehaviour
         while (tryCount++ < maxTry)
         {
             int col = UnityEngine.Random.Range(minCol, maxCol);
-            int row = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x);
+            int row = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x + 1);
             Vector3Int cell = new(col, row, 0);
 
             if (GridManager.Instance.PlantPlaceable(prefabPlant, cell, true))
@@ -519,7 +537,8 @@ public class PlantSpawner : MonoBehaviour
                 if (baseGroundPlant is LilyPad) position += new Vector3(0, Util.onLilyPadOffset);
                 else if (baseGroundPlant is Pot) position += new Vector3(0, Util.onPotOffset);
             }
-            if (levelConfig.gridConfig.grids[mapIndex].poolRows != null) position += new Vector3(0, 0.1f);
+            if (levelConfig.gridConfig.grids[mapIndex].poolRows != null)
+                position += new Vector3(0, 0.1f);
         }
         return position;
     }

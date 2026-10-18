@@ -1469,6 +1469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33c00b12482f06a42a257b49d37673d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.81
   health: 0
@@ -1477,7 +1478,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 0e9db127ee1a5354db3a98a7a0d29a7a, type: 2}
   spawnOffset: {x: 0, y: 0.5, z: 0}
@@ -1489,6 +1489,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
+  centerPoint: {fileID: 0}
   butter: {fileID: 3458900559768737022}
   upgradeCount: 0
   getArmor: 0
@@ -1510,6 +1511,7 @@ MonoBehaviour:
   ironArmor:
   - {fileID: 8609574178725543592}
   zombieType: 21
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: a75a2af4e9532a048bc51db497adc15b, type: 2}
   detectedPoint: {fileID: 8124482020439323019}
   baseDetectRange: 0.05
   charred: 0
@@ -1529,6 +1531,7 @@ MonoBehaviour:
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
+  groundDetectedPosition: {fileID: 0}
   zombieData: {fileID: 11400000, guid: dd978b3025036e643b1b9f1d8da7f817, type: 2}
   ladderPrefab: {fileID: 7091028169054612985, guid: e5fe9060c3ef1f54b8c10e3b62db4518, type: 3}
   ladderSpriteRenderer: {fileID: 5780517547344517188}

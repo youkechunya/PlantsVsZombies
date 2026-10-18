@@ -1,15 +1,17 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class SplitPea : PeaShooter
+public class SplitPea : StraightShotPlant
 {
     /// <summary>
     /// 下次射击间隔
     /// </summary>
     [SerializeField] protected float splitShootDuration = 1.4f;
+    protected bool splitReadyToShoot = false;
     protected bool splitShootCompleted = true;
     protected int splitShootCount = 2;
     protected int currentSplitShootCount = 0;
+    protected readonly int splitAttackHash = Animator.StringToHash("SplitAttack");
 
     [SerializeField] private Transform splitShootPoint;
 
@@ -24,72 +26,55 @@ public class SplitPea : PeaShooter
     protected override void Update()
     {
         base.Update();
-
-        if (splitShootCompleted)
+        // 攻击冷却计时器
+        if (!splitReadyToShoot && splitShootCompleted && splitShootDuration > 0)
+        {
             splitShootDuration -= Time.deltaTime;
-    }
-
-    protected bool DetectedLeft(Vector2 detectedPoint, bool antiAir, Vector2 dir, bool globalFind = false, int detectedRow = -1)
-    {
-        if (splitShootDuration > 0)
-            return false;
-
-        return Detected(detectedPoint, antiAir, dir, globalFind, detectedRow);
+            return;
+        }
+        if (splitShootDuration <= 0)
+            splitReadyToShoot = true;
     }
 
     protected override void UpdateIdle()
     {
-        bool left = DetectedLeft(transform.position + new Vector3(0, -0.1f), false, -transform.right);
-        bool right = Detected(transform.position + new Vector3(0, -0.1f), false, transform.right);
-
-        animator.SetBool("Left", left);
-        animator.SetBool("Right", right);
+        bool left = Detected(-transform.right);
+        bool right = Detected(transform.right);
         if (!left && !right)
+            return;
+
+        ChangeState(PlantState.Action);
+    }
+    protected override void UpdateAction()
+    {
+        bool left = Detected(-transform.right);
+        bool right = Detected(transform.right);
+        // 如果攻击冷却完成就进行一次攻击
+        if (splitReadyToShoot && left)
         {
-            ChangeState(PlantState.Idle);
+            animator.SetTrigger(splitAttackHash);
+            splitReadyToShoot = false;
+            splitShootCompleted = false;
+            splitShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        }
+        // 如果攻击冷却完成就进行一次攻击
+        if (ReadyToShoot && right)
+        {
+            animator.SetTrigger(attackHash);
+            ReadyToShoot = false;
+            ShootCompleted = false;
+            ShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
             return;
         }
 
-        shootCompleted = false;
-        splitShootCompleted = false;
-        ChangeState(PlantState.Action);
-        if (left)
-        {
-            int attackLayer = animator.GetLayerIndex("LeftAttack");
-            animator.SetLayerWeight(attackLayer, 1);
-        }
-        if (right)
-        {
-            int attackLayer = animator.GetLayerIndex("RightAttack");
-            animator.SetLayerWeight(attackLayer, 1);
-        }
-    }
+        left = Detected(-transform.right);
+        right = Detected(transform.right);
 
-    public override void Attack()
-    {
-        // 发射豌豆
-        GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
-        pea.transform.DOKill();
-        pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
-        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-        if (projectile != null)
-        {
-            projectile.InitializedProjectile(Row, gameObject);
-        }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        currentShootCount++;
-        // 刷新冷却时间
-        if (currentShootCount == ShootCount)
-        {
-            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentShootCount = 0;
-            shootCompleted = true;
-            int attackLayer = animator.GetLayerIndex("RightAttack");
-            animator.SetLayerWeight(attackLayer, 0);
-            ChangeState(PlantState.Idle);
-        }
+        if (left || right)
+            return;
+
+        target = null;
+        ChangeState(PlantState.Idle);
     }
 
     public void SplitAttack()
@@ -103,19 +88,13 @@ public class SplitPea : PeaShooter
         {
             splitProjectile.InitializedProjectile(Row, gameObject);
         }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        PlayShootSound();
         currentSplitShootCount++;
         // 刷新冷却时间
         if (currentSplitShootCount == splitShootCount)
         {
-            splitShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentSplitShootCount = 0;
             splitShootCompleted = true;
-            int attackLayer = animator.GetLayerIndex("LeftAttack");
-            animator.SetLayerWeight(attackLayer, 0);
-            ChangeState(PlantState.Idle);
+            currentSplitShootCount = 0;
         }
     }
 

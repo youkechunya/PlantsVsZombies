@@ -53,7 +53,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 27854ed510ae32b44a94bda48c7349a9, type: 2}
+  - {fileID: 2100000, guid: e7dfbe6f53d713f469f14ad6392becb7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -183,10 +183,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c0e0565812bca4a88d74b158879c95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startVFX: {fileID: 6748276859726390425}
-  endVFX: {fileID: 6723059160981880275}
+  startVFX: {fileID: 4310971454949113981}
+  endVFX: {fileID: 2966373485633675300}
   line: {fileID: 2689886745554148131}
   originColor: {r: 1, g: 1, b: 1, a: 1}
+  transparentSpeed: 1
+  remnantParticle: {fileID: 0}
 --- !u!1 &6723059160981880275
 GameObject:
   m_ObjectHideFlags: 0

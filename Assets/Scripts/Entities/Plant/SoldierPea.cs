@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SoldierPea : PeaShooter
+public class SoldierPea : StraightShotPlant
 {
     [SerializeField] protected GameObject sandbag;
 
@@ -10,11 +10,10 @@ public class SoldierPea : PeaShooter
 
     protected override void Initialized()
     {
-        base.Initialized();
-
         deploy = false;
         movable = true;
         sandbag.SetActive(deploy);
+        base.Initialized();
     }
 
     protected override void Update()

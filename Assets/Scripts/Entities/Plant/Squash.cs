@@ -3,12 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Squash : BasePlant
+public class Squash : BasePlant, IAttackableCharacter
 {
     private Collider2D coll;
     private bool attackTrigger;
     private float resurrectPercent = 0;
     protected float jumpOffset;
+
+    [field: SerializeField]
+    public DamageModifier DamageModifier { get; set; }
 
     protected override void Awake()
     {

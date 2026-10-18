@@ -36349,14 +36349,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34416cddc09fabb4db96e59f89b3eace, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.81
+  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 1
   characterConfig: {fileID: 11400000, guid: 138493fa73744ba4aa7bfe4b2092d081, type: 2}
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -36368,8 +36369,7 @@ MonoBehaviour:
   frozenable: 0
   butteringable: 1
   bewitchedable: 1
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 0}
+  centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
   getArmor: 0
@@ -36390,14 +36390,12 @@ MonoBehaviour:
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: 8642d660a3f598e4eaf451deb6fbda61, type: 2}
-  cellPosition: {x: 0, y: 0, z: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 64
   requirePlantType: 4
   movable: 0
   wateringCan: {fileID: 0}
   projectile: []
-  currentProjectile: {fileID: 0}
   shootPoint: {fileID: 0}
   shootDuration: 1.4
   shootCount: 1
@@ -36407,7 +36405,7 @@ MonoBehaviour:
   shootSound:
   - {fileID: 8300000, guid: d68c075e96693534cbe394b3f5dedc92, type: 3}
   - {fileID: 8300000, guid: 97cc3f0023dbce4468819e85a416e3b3, type: 3}
-  attackCount: 0
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: 9f4af12c693e9ef498394e139058c029, type: 2}
   particles:
   - {fileID: 1825046387168324892}
   - {fileID: 685148879071210407}

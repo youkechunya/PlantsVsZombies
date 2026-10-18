@@ -5,30 +5,10 @@ public class Cornpult : Pult
     protected float butterPercent = 25f;
     protected float cobPercent = 0f;
 
-    protected bool nextBulletReady = false;
-
-    protected override void UpdateAction()
+    protected override void SpawnProjectile()
     {
-        if (shootDuration <= 0 && !nextBulletReady)
-        {
-            RandomBullet();
-        }
-        base.UpdateAction();
-    }
-
-    protected override void UpdateIdle()
-    {
-        if (shootDuration <= 0 && !nextBulletReady)
-        {
-            RandomBullet();
-        }
-        base.UpdateIdle();
-    }
-
-    public override void Attack()
-    {
-        base.Attack();
-        nextBulletReady = false;
+        base.SpawnProjectile();
+        RandomBullet();
     }
 
     protected void RandomBullet()
@@ -49,7 +29,6 @@ public class Cornpult : Pult
             animator.SetBool("Butter", false);
             currentProjectile = projectile[0];
         }
-        nextBulletReady = true;
     }
 
     protected override void SpecialEffect()

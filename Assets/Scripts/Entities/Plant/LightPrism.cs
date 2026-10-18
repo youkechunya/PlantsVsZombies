@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LightPrism : PeaShooter
+public class LightPrism : StraightShotPlant
 {
     [SerializeField] protected GameObject lase;
 
@@ -8,24 +8,15 @@ public class LightPrism : PeaShooter
 
     protected int scatteringTimes = 1;
 
-    protected override void AttackableInitialized()
+    protected override void ProjectileInitialized()
     {
 
     }
 
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         GameObject lase = ObjectPool.Instance.GetFromPool(this.lase.name);
         lase.GetComponent<Laser>().Initialized(shootPoint.position, detectedRange, enemyLayer, row, false, transform.right, gameObject, damage, null, scatteringTimes);
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        currentShootCount++;
-        // 刷新冷却时间
-        if (currentShootCount == ShootCount)
-        {
-            Refresh();
-        }
     }
 
     protected override void ProperityUpgrade()

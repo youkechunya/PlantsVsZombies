@@ -1,9 +1,9 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class GatlingPea : PeaShooter
+public class GatlingPea : StraightShotPlant
 {
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         if (Elite)
         {
@@ -21,24 +21,15 @@ public class GatlingPea : PeaShooter
                 }
                 angle -= 22.5f;
             }
-            // 播放声音
-            int randomSound = Random.Range(0, shootSound.Length);
-            AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-            currentShootCount++;
-            // 刷新冷却时间
-            if (currentShootCount == ShootCount)
-            {
-                Refresh();
-            }
         }
         else
         {
             if (upgradeCount >= 1)
             {
-                int randomPea = Random.Range(0, this.projectile.Length);
-                this.currentProjectile = this.projectile[randomPea];
+                int randomPea = Random.Range(0, projectile.Length);
+                currentProjectile = projectile[randomPea];
             }
-            base.Attack();
+            base.SpawnProjectile();
         }
     }
 

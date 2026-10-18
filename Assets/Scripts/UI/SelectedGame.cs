@@ -41,9 +41,10 @@ public class SelectedGame : MonoBehaviour
         {
             levelConfig = levelConfig,
             Adjutant = adjutants[adjutantDropdown.value],
-            factionConfig = factionConfigs[factionDropdown.value],
-            propType = props[propDropdown.value]
+            factionConfig = factionConfigs[factionDropdown.value]
         };
+        if (propDropdown != null && props != null)
+            levelPackage.propType = props[propDropdown.value];
         GlobalManager.Instance.currentLevelPackage = levelPackage;
         SceneManager.LoadSceneAsync(LoadingManager.GAME);
     }

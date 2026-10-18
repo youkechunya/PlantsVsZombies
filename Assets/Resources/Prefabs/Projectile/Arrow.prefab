@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3838511818171935448}
   - component: {fileID: 6393739412898463588}
-  - component: {fileID: 4679832238288349260}
+  - component: {fileID: 1408702565574345660}
   m_Layer: 0
   m_Name: Arrow
   m_TagString: Untagged
@@ -204,7 +204,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &4679832238288349260
+--- !u!114 &1408702565574345660
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -213,10 +213,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 4952282168946520444}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 324fcad64f512c44d87de6a2d07b12d4, type: 3}
+  m_Script: {fileID: 11500000, guid: 6de592c852d626c4c9499cad48adb5a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseDamage: 100
+  moveSpeed: 5
+  baseDamage: 80
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -236,3 +237,4 @@ MonoBehaviour:
   changeRowPosition: 0
   unchangeable: 0
   turnSpeed: 360
+  initialAngle: 0

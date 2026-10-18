@@ -7,7 +7,7 @@ public class MercuryStrikeIndicator : BaseSkill
     protected override void SkillAction()
     {
         GameObject mercuryStrike = ObjectPool.Instance.GetFromPool(this.mercuryStrike.name);
-        mercuryStrike.GetComponent<MercuryStrike>().enemyLayer = enemyLayer;
+        mercuryStrike.GetComponent<MercuryStrike>().Initialized(null, enemyLayer);
         mercuryStrike.transform.position = transform.position;
     }
 }

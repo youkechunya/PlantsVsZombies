@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Chomper : BasePlant
+public class Chomper : BasePlant, IAttackableCharacter
 {
     private readonly float baseEatingDuration = 44.1f;
     /// <summary>
@@ -27,6 +27,9 @@ public class Chomper : BasePlant
     private bool chomping;
 
     private int swallowGetExp = 0;
+
+    [field: SerializeField]
+    public DamageModifier DamageModifier { get; set; }
 
     protected override void Initialized()
     {

@@ -21,8 +21,10 @@ public class Power : BuffEffectAsset
 
         public void OnAdd(BaseBuff buff)
         {
-            modifier = new AttributeModifier(multipleValue, modifierType, buff.caster.gameObject);
+            modifier = new AttributeModifier(multipleValue, modifierType,
+                buff.caster == null ? null : buff.caster.gameObject);
             buff.target.damageMultiplier.AddModifier(modifier);
+            buff.target.GetPowerBuff();
         }
 
         public void OnLayerIncrease(BaseBuff buff)
@@ -33,6 +35,7 @@ public class Power : BuffEffectAsset
         public void OnRemove(BaseBuff buff)
         {
             buff.target.damageMultiplier.RemoveModifier(modifier);
+            buff.target.LostPowerBuff();
         }
 
         public void OnTick(BaseBuff buff)

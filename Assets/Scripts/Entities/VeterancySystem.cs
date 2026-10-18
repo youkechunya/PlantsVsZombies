@@ -19,13 +19,13 @@ public class VeterancySystem : MonoBehaviour
         }
     }
 
-    public BaseCharacter character;
+    [HideInInspector] public BaseCharacter character;
 
     [SerializeField] private Sprite veteranSprite;
     [SerializeField] private Sprite eliteSprite;
 
-    public float veterancyUpBrightnessI = 1.5f;
-    public float veterancyUpBrightnessII = 4f;
+    [HideInInspector] public float veterancyUpBrightnessI = 1.5f;
+    [HideInInspector] public float veterancyUpBrightnessII = 4f;
 
     private int rank = 1;
     /// <summary>
@@ -121,7 +121,7 @@ public class VeterancySystem : MonoBehaviour
         {
             character.VeterancyUpEvent();
         }
-        if(veterancySpriteRenderer == null)
+        if (veterancySpriteRenderer == null)
             veterancySpriteRenderer = transform.Find("pips_1").GetComponent<SpriteRenderer>();
         if (rank == 2)
             veterancySpriteRenderer.sprite = veteranSprite;

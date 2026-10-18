@@ -109,21 +109,30 @@ public class WheelBarrow : Prop
         // 先用 WorldToCell 获取基础格子坐标
         Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
 
-        // 检查周围 3x3 范围的格子，找到距离鼠标最近的格子中心
+        // 把鼠标世界坐标投影到屏幕空间
+        Vector3 mouseScreenPos = Camera.main.WorldToScreenPoint(worldPos);
+
+        int searchRange = 3;
         Vector3Int nearestCell = baseCell;
         float minDistance = float.MaxValue;
 
-        for (int dx = -1; dx <= 1; dx++)
+        for (int dx = -searchRange; dx <= searchRange; dx++)
         {
-            for (int dy = -1; dy <= 1; dy++)
+            for (int dy = -searchRange; dy <= searchRange; dy++)
             {
                 Vector3Int testCell = new(baseCell.x + dx, baseCell.y + dy, 0);
 
                 // 获取格子中心的世界坐标
                 Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
 
-                // 计算鼠标到格子中心的距离（只考虑 X 和 Y）
-                float distance = Vector2.Distance(worldPos, cellCenter);
+                // 把格子中心也投影到屏幕空间
+                Vector3 cellScreenPos = Camera.main.WorldToScreenPoint(cellCenter);
+
+                // 在屏幕空间比较距离（只考虑 X 和 Y，忽略深度）
+                float distance = Vector2.Distance(
+                    new(mouseScreenPos.x, mouseScreenPos.y),
+                    new(cellScreenPos.x, cellScreenPos.y)
+                );
 
                 if (distance < minDistance)
                 {

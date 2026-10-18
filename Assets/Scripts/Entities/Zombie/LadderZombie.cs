@@ -67,6 +67,30 @@ public class LadderZombie : BaseZombie
         }
     }
 
+    protected override void UpdateAttacking()
+    {
+        if (targetEnemy.TryGetComponent(out BasePlant plant))
+        {
+            if (!place)
+            {
+                // 如果存在梯子就跳过
+                if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
+                {
+                    ChangeState(ZombieState.Walking);
+                    targetEnemy = null;
+                    return;
+                }
+
+                if (plant is WallNut && plant is not Garlic)
+                {
+                    animator.SetBool("Place", true);
+                    animator.SetBool("HasLadder", false);
+                }
+            }
+        }
+        base.UpdateAttacking();
+    }
+
     public void PlaceLadder()
     {
         if (targetEnemy == null) return;

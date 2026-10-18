@@ -26,6 +26,6 @@ public class TanglekelpGrab : MonoBehaviour
         if (random < spawner.alivePercent)
             spawner.ResetState();
         else
-            spawner.ReturnToPool();
+            spawner.Return();
     }
 }

@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class SuperGatlingPea : PeaShooter
+public class SuperGatlingPea : StraightShotPlant
 {
     protected float ultimateMovePercent = 2.0f;
     protected int ultimateMoveShootCount = 500;
@@ -62,12 +62,12 @@ public class SuperGatlingPea : PeaShooter
     }
 
 
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         if (ultimateMoving)
             return;
 
-        base.Attack();
+        base.SpawnProjectile();
     }
 
     protected override void Refresh()
@@ -79,13 +79,12 @@ public class SuperGatlingPea : PeaShooter
             {
                 UltimateMove();
             }
+            ShootCompleted = true;
         }
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
+        ShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
         currentShootCount = 0;
         if (ultimateMoving)
             return;
-        int attackLayer = animator.GetLayerIndex("Attack");
-        animator.SetLayerWeight(attackLayer, 0);
         ChangeState(PlantState.Idle);
     }
 

@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public abstract class BaseZombie : BaseCharacter
+public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
 {
     /// <summary>
     /// 防具损坏事件
@@ -34,6 +34,10 @@ public abstract class BaseZombie : BaseCharacter
             }
         }
     }
+
+    [field: SerializeField]
+    public DamageModifier DamageModifier { get; set; }
+
     protected abstract void WaitingEvent();
     protected virtual void StartEvent()
     {
@@ -131,8 +135,6 @@ public abstract class BaseZombie : BaseCharacter
             _ => 0f,
         };
         groundDetectedPosition = transform.Find("GroundDetectedPosition");
-
-        minimapTip.GetComponent<SpriteRenderer>().color = Color.red;
     }
 
     protected override void Initialized()
@@ -643,6 +645,8 @@ public abstract class BaseZombie : BaseCharacter
         if (targetEnemy == null || damageableObject == null)
             return;
 
+        int damage = (int)(attack.GetValue() * DamageModifier.GetModifier(damageableObject.armorType));
+
         if (damageableObject is BasePlant plant)
         {
             if (plant is not Pumpkin)
@@ -650,14 +654,14 @@ public abstract class BaseZombie : BaseCharacter
                 BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), plant.CellPosition);
                 if (pumpkin != null)
                 {
-                    pumpkin.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Physics);
+                    pumpkin.TakeDamage(gameObject, damage, transform.position, DamageType.Physics);
                     return;
                 }
             }
         }
 
         // 造成伤害
-        damageableObject.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Physics);
+        damageableObject.TakeDamage(gameObject, damage, transform.position, DamageType.Physics);
 
         // 攻击后立即检查植物是否被摧毁
         if (!targetEnemy.activeInHierarchy)

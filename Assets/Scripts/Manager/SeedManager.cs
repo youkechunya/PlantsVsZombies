@@ -95,7 +95,8 @@ public class SeedManager : MonoBehaviour
     [SerializeField] private List<GameObject> blankList;
 
     [Header("原版固定卡组")]
-    [SerializeField] private FactionConfig originSeedDatas;
+    [SerializeField] private FactionConfig originPlantSeedDatas;
+    [SerializeField] private FactionConfig originZombieSeedDatas;
 
     /// <summary>
     /// 阵营卡组生成的选卡槽对象
@@ -258,18 +259,26 @@ public class SeedManager : MonoBehaviour
         if (originCardObjects.Count > 0)
             return;
 
-        for (int i = 0; i < originSeedDatas.seedDatas.Count; i++)
-        {
-            if (originSeedDatas.seedDatas[i] == null)
-                continue;
-
-            SpawnOriginSeedCard(originSeedDatas.seedDatas[i]);
-        }
+        if (LevelManager.Instance.playerFaction == PlayerFaction.Plant)
+            CreateSeedDatas(originPlantSeedDatas);
+        else
+            CreateSeedDatas(originZombieSeedDatas);
 
         foreach (var obj in originCardObjects)
         {
             if (obj != null)
                 obj.SetActive(false);
+        }
+    }
+
+    private void CreateSeedDatas(FactionConfig factionConfig)
+    {
+        for (int i = 0; i < factionConfig.seedDatas.Count; i++)
+        {
+            if (factionConfig.seedDatas[i] == null)
+                continue;
+
+            SpawnOriginSeedCard(factionConfig.seedDatas[i]);
         }
     }
 

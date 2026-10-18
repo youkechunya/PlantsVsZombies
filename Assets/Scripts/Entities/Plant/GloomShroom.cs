@@ -1,76 +1,59 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GloomShroom : FumeShroom
+public class GloomShroom : FumePlant
 {
+    protected BaseShroom shroom;
+
+    [SerializeField] protected Color normalColor;
+    [SerializeField] protected Color snowColor;
+
     [SerializeField] private GameObject explosionTrigger;
     [SerializeField] private GameObject[] explosion;
     [SerializeField] private AudioClip[] explosionSound;
 
-    protected override bool DetectedCondition()
+    protected override void Awake()
     {
-        if (shootDuration > 0)
-            return false;
-
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, detectedRange, transform.right, 0, enemyLayer);
-        if (hits.Length == 0)
-            return false;
-
-        // 剔除特定僵尸
-        zombies.Clear();
-        foreach (var hit in hits)
+        base.Awake();
+        shroom = GetComponent<BaseShroom>();
+        if (shroom == null)
         {
-            if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
-            {
-                var zombie = character as BaseZombie;
-                if (zombie != null)
-                {
-                    if (zombie.flying)
-                        continue;
-
-                    zombies.Add(zombie);
-                }
-            }
+            Debug.LogError("铸币又忘了加脚本啦！");
+            return;
         }
-        if (zombies.Count == 0)
-            return false;
-
-        return true;
     }
 
-    public override void Attack()
+    protected override void Update()
     {
-        ParticleManage(true);
+        if (shroom.IsSleeping)
+            return;
+        base.Update();
+    }
 
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, detectedRange, transform.right, 0, enemyLayer);
+    /// <summary>
+    /// 命中处理：升级1后减速 + 精英爆炸
+    /// </summary>
+    protected override void OnHitZombie(BaseZombie zombie)
+    {
+        base.OnHitZombie(zombie);
 
-        foreach (var hit in hits)
-        {
-            if (!hit.collider.TryGetComponent<BaseZombie>(out var zombie))
-                continue;
-            if (zombie.flying)
-                continue;
+        if (upgradeCount >= 1)
+            zombie.buffManager.AddBuff(BuffType.Cold, this);
+    }
 
-            if (upgradeCount >= 1)
-            {
-                zombie.buffManager.AddBuff(BuffType.Cold, this);
-            }
-            zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
-            if (radiance)
-                Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
-        }
+    /// <summary>
+    /// 喷雾后额外触发精英爆炸
+    /// </summary>
+    protected override void OnAttackTriggered()
+    {
+        base.OnAttackTriggered();
 
-        if (Elite)
-        {
-            if (currentShootCount % 50 == 0 && currentShootCount % 150 != 0)
-                GeneratorHitParticle(explosion[0].name, 1.4f, explosionSound[0].name);
-            else if (currentShootCount % 150 == 0)
-                GeneratorHitParticle(explosion[1].name, 3f, explosionSound[1].name);
-            currentShootCount++;
-        }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        if (!Elite) return;
+
+        if (attackCount % 50 == 0 && attackCount % 150 != 0)
+            GeneratorHitParticle(explosion[0].name, 1.4f, explosionSound[0].name);
+        else if (attackCount % 150 == 0)
+            GeneratorHitParticle(explosion[1].name, 3f, explosionSound[1].name);
     }
 
     protected override void SpecialEffect()
@@ -82,6 +65,7 @@ public class GloomShroom : FumeShroom
             ParticleColorChanger(snowColor);
             return;
         }
+
         if (upgradeCount == 0)
         {
             detectedRange = baseDetectedRange;
@@ -92,6 +76,7 @@ public class GloomShroom : FumeShroom
             detectedRange = baseDetectedRange;
             ParticleColorChanger(snowColor);
         }
+
         ParticleSpeedChanger(detectedRange);
     }
 
@@ -111,5 +96,30 @@ public class GloomShroom : FumeShroom
     {
         base.ProperityUpgrade();
         attack.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
+    }
+
+    protected override List<BaseZombie> DetectFumeTargets()
+    {
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, detectedRange, transform.right, 0, enemyLayer);
+        if (hits == null || hits.Length == 0)
+            return null;
+
+        // 剔除特定僵尸
+        List<BaseZombie> zombies = new();
+        foreach (var hit in hits)
+        {
+            if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
+            {
+                var zombie = character as BaseZombie;
+                if (zombie != null)
+                {
+                    if (zombie.flying)
+                        continue;
+
+                    zombies.Add(zombie);
+                }
+            }
+        }
+        return zombies;
     }
 }

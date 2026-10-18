@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class CharredPlant : BasePlant
+public class CharredPlant : BasePlant, IAttackableCharacter
 {
     [SerializeField] protected float baseExplodeRange = 1.18f;
     /// <summary>
@@ -35,6 +35,9 @@ public class CharredPlant : BasePlant
     /// È·¶¨±¬Õ¨
     /// </summary>
     protected bool readyExplosion;
+
+    [field: SerializeField]
+    public DamageModifier DamageModifier { get; set; }
 
     protected override void Initialized()
     {

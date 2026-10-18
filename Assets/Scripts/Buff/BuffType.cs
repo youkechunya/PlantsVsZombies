@@ -14,4 +14,5 @@ public enum BuffType
     Locked = 11,
     Power = 12,
     EnhanceLocked = 13,
+    MercuryPower = 14,
 }

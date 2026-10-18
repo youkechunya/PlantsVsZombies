@@ -1,63 +1,20 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Pult : BasePlant
+/// <summary>
+/// 投手植物
+/// </summary>
+public class Pult : AttackerPlant
 {
-    /// <summary>
-    /// 可发射子弹
-    /// </summary>
-    [SerializeField] protected GameObject[] projectile;
-    /// <summary>
-    /// 子弹
-    /// </summary>
-    [SerializeField] protected GameObject currentProjectile;
-    /// <summary>
-    /// 发射点
-    /// </summary>
-    [SerializeField] protected Transform shootPoint;
-    /// <summary>
-    /// 下次射击间隔
-    /// </summary>
-    [SerializeField] protected float shootDuration = 2.8f;
-    protected readonly float shootDurationMin = 2.86f;
-    protected readonly float shootDurationMax = 3f;
-    protected bool shootCompleted = true;
-    protected bool readyToShoot = false;
-    protected float shootSpeed = 1.0f;
-
-    [SerializeField] protected AudioClip[] shootSound;
-
+    protected override bool DivingDetect => true;
     protected GameObject targetObj;
 
-    protected readonly int attackHash = Animator.StringToHash("Attack");
-
-    protected override void Initialized()
+    protected override void ProjectileInitialized()
     {
-        Initial();
-        base.Initialized();
-    }
-
-    protected override void Update()
-    {
-        base.Update();
-
-        // 攻击冷却计时器
-        if (!readyToShoot && shootCompleted && shootDuration > 0)
-        {
-            shootDuration -= Time.deltaTime;
-            return;
-        }
-        if (shootDuration <= 0)
-            readyToShoot = true;
-    }
-
-    protected virtual void Initial()
-    {
-        shootSpeed = 1.0f;
         currentProjectile = projectile[0];
     }
 
-    public virtual void Attack()
+    protected override void SpawnProjectile()
     {
         GameObject bullet = ObjectPool.Instance.GetFromPool(currentProjectile.name);
         BaseProjectile projectile = bullet.GetComponentInChildren<BaseProjectile>(true);
@@ -76,115 +33,18 @@ public class Pult : BasePlant
                 throwPosition = shootPoint.position;
             projectile.InitializedProjectile(Row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
         }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        // 刷新冷却时间
-        shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-        shootCompleted = true;
-        ChangeState(PlantState.Idle);
     }
 
-    protected override void UpdateIdle()
+    protected override bool Detected(Vector2 dir)
     {
-        targetObj = Detected(transform.position, false);
-        if (targetObj == null)
-            return;
-
-        ChangeState(PlantState.Action);
-    }
-
-    protected override void UpdateAction()
-    {
-        targetObj = Detected(transform.position, false);
-        if (targetObj != null)
+        List<BaseZombie> detectList = QueryTargets(dir);
+        if (detectList == null || detectList.Count == 0)
         {
-            // 如果攻击冷却完成就进行一次攻击
-            if (readyToShoot)
-            {
-                animator.SetTrigger(attackHash);
-                readyToShoot = false;
-                shootCompleted = false;
-                shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-                return;
-            }
-            return;
+            targetObj = null;
+            return false;
         }
-
-        targetObj = null;
-        ChangeState(PlantState.Idle);
-    }
-
-    protected virtual GameObject Detected(Vector2 detectedPoint, bool antiAir, bool globalFind = false)
-    {
-        // 检测前方是否有僵尸
-        Collider2D[] colls = Physics2D.OverlapBoxAll(detectedPoint, new Vector2(32f, 4f), 0f, enemyLayer);
-        List<GameObject> list = new();
-        if (colls.Length == 0)
-            return null;
-
-        foreach (var coll in colls)
-        {
-            if (coll == null) continue;
-            if (coll.TryGetComponent<BaseCharacter>(out var character))
-            {
-                var zombie = character as BaseZombie;
-                if (zombie != null)
-                {
-                    if (zombie.Row == -1)
-                    {
-                        list.Add(zombie.gameObject);
-                        continue;
-                    }
-
-                    if (zombie.flying)
-                        continue;
-
-                    if (zombie is DiggerZombie digger && digger.digging)
-                        continue;
-
-                    // 如果不需要全局查找则如果僵尸不在当前行就跳过
-                    if (!globalFind && Row != zombie.Row)
-                        continue;
-
-                    list.Add(zombie.gameObject);
-                }
-            }
-        }
-        return GetClosestEnemy(list);
-    }
-
-    protected GameObject GetClosestEnemy(List<GameObject> objs)
-    {
-        if (objs == null || objs.Count == 0) return null;
-
-        GameObject result = null;
-        float minDistance = Mathf.Infinity;
-        Vector2 myPos = transform.position;
-
-        for (int i = 0; i < objs.Count; i++)
-        {
-            if (objs[i] == null) continue;
-
-            Vector2 enemyPos = objs[i].transform.position;
-            float distance = Vector2.Distance(enemyPos, myPos);
-
-            if (enemyPos.x > myPos.x && distance < minDistance)
-            {
-                minDistance = distance;
-                result = objs[i];
-            }
-        }
-        return result;
-    }
-
-    protected override void ProperityUpgrade()
-    {
-        shootSpeed *= 1.4f;
-    }
-
-    protected override void UnitSpeedUpgrade()
-    {
-        shootSpeed *= 1.2f;
+        BaseZombie closest = detector.GetClosest(detectList, dir);
+        targetObj = closest != null ? closest.gameObject : null;
+        return targetObj != null;
     }
 }

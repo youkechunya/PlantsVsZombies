@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Melonpult : Pult
 {
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         if (upgradeCount == 1)
         {
@@ -12,7 +12,7 @@ public class Melonpult : Pult
             else
                 currentProjectile = projectile[1];
         }
-        base.Attack();
+        base.SpawnProjectile();
     }
 
     protected override void SpecialEffect()

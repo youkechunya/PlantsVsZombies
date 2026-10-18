@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -17,6 +18,12 @@ public class SeedData : ScriptableObject
     [Header("预制体")]
     [FormerlySerializedAs("plant")]
     public GameObject prefab;
+    [ContextMenu("同步造价")]
+    private void SyncCost()
+    {
+        if (prefab.TryGetComponent(out BaseCharacter character))
+            cost = character.characterConfig.unitValue;
+    }
     [Header("造价")]
     public int cost;
     [Header("冷却时长")]
@@ -29,7 +36,4 @@ public class SeedData : ScriptableObject
     public int id;
     [Header("卡片描述")]
     public string description;
-
-    [Header("解锁所需科技")]
-    public List<TechnologyType> requiredTechnology;
 }

@@ -1,4 +1,4 @@
-public class SnowPeaShooter : PeaShooter
+public class SnowPeaShooter : StraightShotPlant
 {
     protected override void SpecialEffect()
     {

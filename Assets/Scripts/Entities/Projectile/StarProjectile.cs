@@ -56,6 +56,7 @@ public class StarProjectile : BaseProjectile
 
     protected override void HitEvent(BaseCharacter beHitObject)
     {
+        int damage = DamageCalculator(beHitObject);
         switch (StarType)
         {
             case StarType.Normal:

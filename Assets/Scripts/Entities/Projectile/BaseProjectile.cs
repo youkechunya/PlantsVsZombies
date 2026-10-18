@@ -13,7 +13,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     [SerializeField] protected float moveSpeed = 5f;
     [SerializeField] protected int baseDamage = 20;
-    protected int damage;
 
     /// <summary>
     /// 敌人层级
@@ -67,6 +66,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     protected bool changingRow;
 
     protected bool antiAir;
+    protected bool antiAirAndGround;
 
     public bool unchangeable;
 
@@ -294,12 +294,21 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             return null;
     }
 
-    protected virtual void DamageCalculator()
+    protected virtual int DamageCalculator(DamageableObject beHitObject)
     {
+        int resultDamage = baseDamage;
+        // 攻击者的独立伤害乘区
         if (shooter != null)
-            damage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().damageMultiplier.GetValue());
-        else
-            damage = baseDamage;
+            resultDamage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().damageMultiplier.GetValue());
+
+        // 伤害修正比
+        if (shooter.TryGetComponent<IAttackableCharacter>(out var attacker))
+            if (attacker.DamageModifier != null)
+            {
+                resultDamage = (int)(resultDamage * attacker.DamageModifier.GetModifier(beHitObject.armorType));
+            }
+
+        return resultDamage;
     }
 
     protected void TryHit(BaseCharacter beHitObject)
@@ -307,12 +316,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (beHitObject == null)
             return;
 
-        // 如果不能对空但判定者在空中就跳过
-        if (!antiAir && beHitObject.flying)
-            return;
-
-        // 如果对空但判定者在地上也要跳过
-        if (antiAir && !beHitObject.flying)
+        if (!(antiAirAndGround || (antiAir && beHitObject.flying) || (!antiAir && !beHitObject.flying)))
             return;
 
         // 潜水的也打不到
@@ -333,6 +337,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual void HitEvent(BaseCharacter beHitObject)
     {
+        int damage = DamageCalculator(beHitObject);
         beHitObject.TakeDamage(shooter, damage, transform.position, damageType);
         HitSpecialEffect();
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
@@ -340,6 +345,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual void HitEvent(Bobsled bobsled)
     {
+        int damage = baseDamage;
         bobsled.TakeDamage(damage);
         HitSpecialEffect();
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
@@ -407,7 +413,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             HitSpecialEffect();
             if (targetObj != null)
             {
-                targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, damageType);
+                DamageableObject target = targetObj.GetComponent<BaseCharacter>();
+                int damage = DamageCalculator(target);
+                target.TakeDamage(shooter, damage, transform.position, damageType);
             }
             GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
             yield break;
@@ -434,12 +442,14 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         HitSpecialEffect();
         if (targetObj != null)
         {
-            targetObj.GetComponent<BaseCharacter>().TakeDamage(shooter, damage, transform.position, damageType);
+            DamageableObject damageableObject = targetObj.GetComponent<DamageableObject>();
+            int damage = DamageCalculator(damageableObject);
+            damageableObject.TakeDamage(shooter, damage, transform.position, damageType);
         }
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 
-    public void ReturnToPool()
+    public virtual void ReturnToPool()
     {
         transform.DOKill();
         OnReturnToPool?.Invoke(this);
@@ -447,7 +457,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     }
 
     public virtual void InitializedProjectile(int row, GameObject shooter,
-        bool throwable = false, bool antiAir = false, DamageType damageType = DamageType.Physics, bool needRotate = false, float rotation = 0, bool spike = false,
+        bool throwable = false, bool antiAir = false, bool antiAirAndGround = false,
+        DamageType damageType = DamageType.Physics, bool needRotate = false, float rotation = 0, bool spike = false,
         Vector3 startPosition = new(), GameObject targetObj = null, Vector3 targetPosition = new(), bool track = false,
         bool needChangeRow = false, float changeRowY = 0, float changeRowPosition = 0)
     {
@@ -457,6 +468,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         this.throwable = throwable;
         this.radiance = shooter.GetComponent<BaseCharacter>().radiance;
         this.antiAir = antiAir;
+        this.antiAirAndGround = antiAirAndGround;
         this.needChangeRow = needChangeRow;
         this.damageType = damageType;
         this.needRotate = needRotate;
@@ -477,7 +489,6 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             changingRow = false;
 
         enemyLayer = shooter.GetComponent<BaseCharacter>().enemyLayer;
-        DamageCalculator();
 
         if (hitParticle != null)
             hitParticle.SetActive(true);

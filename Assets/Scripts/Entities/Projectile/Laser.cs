@@ -5,8 +5,8 @@ public class Laser : MonoBehaviour
 {
     protected GameObject shooter;
 
-    [SerializeField] protected GameObject startVFX;
-    [SerializeField] protected GameObject endVFX;
+    [SerializeField] protected ParticleSystem startVFX;
+    [SerializeField] protected ParticleSystem endVFX;
 
     [SerializeField] protected LineRenderer line;
 
@@ -30,9 +30,7 @@ public class Laser : MonoBehaviour
         this.damage = damage;
         this.enemyLayer = enemyLayer;
         transform.position = Vector2.zero;
-        startVFX.transform.position = startPosition;
         Vector2 endPosition = Detected(startPosition, detectedRange, row, antiAir, dir, beAttackObjects: beAttackObjects);
-        endVFX.transform.position = endPosition;
         line.SetPosition(0, startPosition);
         line.SetPosition(1, endPosition);
 
@@ -64,8 +62,18 @@ public class Laser : MonoBehaviour
 
         int sortingOrder = shooter.GetComponent<DamageableObject>().sortingGroup.sortingOrder + Util.eachRowSortingOrder;
         line.sortingOrder = sortingOrder;
-        startVFX.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingOrder;
-        endVFX.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingOrder;
+        if (startVFX != null)
+        {
+            startVFX.transform.position = startPosition;
+            startVFX.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingOrder;
+            startVFX.Play();
+        }
+        if (endVFX != null)
+        {
+            endVFX.transform.position = endPosition;
+            endVFX.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingOrder;
+            endVFX.Play();
+        }
         a = 1f;
         init = true;
     }
@@ -116,6 +124,8 @@ public class Laser : MonoBehaviour
                     // 排除刚刚打中的敌人
                     if (beAttackObjects.Contains(zombie.gameObject))
                         continue;
+                    if (zombie.IsDead)
+                        continue;
                     // 如果不需要全局查找则如果僵尸不在当前行就跳过
                     if (!globalFind && row != zombie.Row)
                         continue;
@@ -143,7 +153,7 @@ public class Laser : MonoBehaviour
         if (target != null)
         {
             DetectedEvent();
-            return target.centerPoint.transform.position;
+            return target.centerPoint.position;
         }
         return detectedPoint;
     }

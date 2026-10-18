@@ -31,6 +31,7 @@ public class FrameProjectile : BaseProjectile
             attacking = true;
             currentTime = existTime;
         }
+        int damage = DamageCalculator(beHitObject);
         beHitObject.TakeDamage(shooter, damage, transform.position, damageType);
         HitSpecialEffect();
     }

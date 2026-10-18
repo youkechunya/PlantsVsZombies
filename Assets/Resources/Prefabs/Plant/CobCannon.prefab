@@ -118,14 +118,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10b95f440bde05c4fb84a753b15c2cd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.88
+  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 1
   characterConfig: {fileID: 11400000, guid: 08ce6a9a1df1c134ab989b76a619258c, type: 2}
   spawnOffset: {x: 0.3, y: 0.12, z: 0}
@@ -137,8 +138,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 0}
+  centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
   getArmor: 0
@@ -159,7 +159,6 @@ MonoBehaviour:
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: 9ebb6224e1fbc4a44b0d82c0e8612236, type: 2}
-  cellPosition: {x: 0, y: 0, z: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 64
   requirePlantType: 8
@@ -168,6 +167,7 @@ MonoBehaviour:
   shootPoint: {fileID: 137420420765480009}
   targetPrefab: {fileID: 5477750603555763729, guid: feac903e67d50594bac4e7a1a8ceafd1, type: 3}
   cobPrefab: {fileID: 8313251571747478464, guid: 29dd7cba1ce80094cb77891300c0fa2c, type: 3}
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: 4db3182a748d0574fa459b5aedf0ab7e, type: 2}
 --- !u!114 &3142648177827559725
 MonoBehaviour:
   m_ObjectHideFlags: 0

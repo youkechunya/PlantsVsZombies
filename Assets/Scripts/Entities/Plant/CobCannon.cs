@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CobCannon : BasePlant
+public class CobCannon : BasePlant, IAttackableCharacter
 {
     /// <summary>
     /// ×°Ìî¼ä¸ô
@@ -21,6 +21,9 @@ public class CobCannon : BasePlant
     protected Vector3 targetPosition;
 
     protected float explosionRange = 1.1f;
+
+    [field: SerializeField]
+    public DamageModifier DamageModifier { get; set; }
 
     protected override void Initialized()
     {

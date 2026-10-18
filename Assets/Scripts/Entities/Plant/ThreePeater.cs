@@ -1,6 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class ThreePeater : PeaShooter
+public class ThreePeater : StraightShotPlant
 {
     /// <summary>
     /// 发射点
@@ -18,6 +19,16 @@ public class ThreePeater : PeaShooter
     protected bool mouseFocus;
 
     protected int edgeRowIndex;
+
+    protected HeavyAttackTracker heavyAttackTracker;
+
+    protected override void Awake()
+    {
+        heavyAttackTracker = GetComponent<HeavyAttackTracker>();
+        if (heavyAttackTracker == null)
+            heavyAttackTracker = gameObject.AddComponent<HeavyAttackTracker>();
+        base.Awake();
+    }
 
     protected override void Initialized()
     {
@@ -51,14 +62,29 @@ public class ThreePeater : PeaShooter
         }
     }
 
-    protected override bool DetectedCondition()
+    protected override bool Detected(Vector2 dir)
     {
-        return Detected(transform.position, false, transform.right, false) ||
-            Detected(transform.position + new Vector3(0, eachRowYOffset, 0), false, transform.right, true, Row - 1) ||
-            Detected(transform.position + new Vector3(0, -eachRowYOffset, 0), false, transform.right, true, Row + 1);
+        var center = QueryTargets(transform.position, dir, row);
+        if (center != null && center.Count != 0)
+            return true;
+
+        var up = QueryTargets(transform.position + new Vector3(0, eachRowYOffset, 0), dir, row - 1);
+        if (up != null && up.Count != 0)
+            return true;
+
+        var down = QueryTargets(transform.position + new Vector3(0, -eachRowYOffset, 0), dir, row + 1);
+        if (down != null && down.Count != 0)
+            return true;
+
+        return false;
     }
 
-    public override void Attack()
+    protected List<BaseZombie> QueryTargets(Vector2 center, Vector2 dir, int row)
+    {
+        return detector.DetectInBox(new DetectParams(center, dir, detectedRange, row, enemyLayer, onlyAntiAir, DivingDetect));
+    }
+
+    protected override void SpawnProjectile()
     {
         for (int j = 0; j < 3; j++)
         {
@@ -118,15 +144,6 @@ public class ThreePeater : PeaShooter
             }
             projectile.InitializedProjectile(projectileRow, gameObject,
                 needChangeRow: needChangeRow, changeRowY: projectileChangeRowY, changeRowPosition: projectileChangeRowY);
-        }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        currentShootCount++;
-        // 刷新冷却时间
-        if (currentShootCount == ShootCount)
-        {
-            Refresh();
         }
     }
 

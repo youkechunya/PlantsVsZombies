@@ -260,6 +260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35a343c4e3a5aca44af26ef67b6e4762, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.8
   health: 0
@@ -268,7 +269,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 057402b7de16a8f4997fef8791a2cbb0, type: 2}
   spawnOffset: {x: 0, y: 0, z: 0}
@@ -280,6 +280,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
+  centerPoint: {fileID: 0}
   butter: {fileID: 1554005495333149132}
   upgradeCount: 0
   getArmor: 0
@@ -300,6 +301,7 @@ MonoBehaviour:
   charredPlants: []
   ironArmor: []
   zombieType: 13
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: a9dc38ad2e2fd194e9e673921d6b5d5f, type: 2}
   detectedPoint: {fileID: 3610208901292014000}
   baseDetectRange: 0.05
   charred: 0
@@ -319,6 +321,7 @@ MonoBehaviour:
   rotate: 0
   needTurnRowAnimation: 0
   roofExtraOffset: 0
+  groundDetectedPosition: {fileID: 0}
   zombieData: {fileID: 11400000, guid: 719596aa3d60f3b4bb3e8911a321237e, type: 2}
   bobsled: {fileID: 0}
 --- !u!114 &6686347452442957704

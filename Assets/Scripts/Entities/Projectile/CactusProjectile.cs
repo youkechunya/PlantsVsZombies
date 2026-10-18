@@ -19,6 +19,7 @@ public class CactusProjectile : BaseProjectile
         if (attackList.Contains(beHitObject))
             return;
 
+        int damage = DamageCalculator(beHitObject);
         attackList.Add(beHitObject);
         HitSpecialEffect();
         if (spike && beHitObject is ZamboniZombie)

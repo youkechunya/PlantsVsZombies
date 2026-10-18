@@ -8,13 +8,6 @@ public class Shovel : Prop
     /// </summary>
     [SerializeField] private GameObject sun;
 
-    private TechnologyTree technologyTree;
-
-    private void Awake()
-    {
-        technologyTree = FindAnyObjectByType<TechnologyTree>();
-    }
-
     private void OnEnable()
     {
         InputManager.Instance.SwitchToShovel();
@@ -54,13 +47,6 @@ public class Shovel : Prop
                 }
 
                 Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, plant.cost / 2);
-            }
-            else if (currentFocusObject is BaseConstruction construction)
-            {
-                technologyTree.RemoveTechnology(construction.technologyType);
-                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.StructureSold);
-                CashManager.Instance.AddCash(construction.cost / 2);
-                construction.StructureSold();
             }
         }
         CancelEvent();

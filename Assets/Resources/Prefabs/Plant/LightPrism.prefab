@@ -168,6 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f007cf03cf326d44962a23b16ab45d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.64
   health: 0
@@ -176,10 +177,9 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 0faa5722be4aaa240ad2696e65ee844f, type: 2}
-  spawnOffset: {x: 0, y: 0.15, z: 0}
+  spawnOffset: {x: 0, y: 0.35, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
   controllable: 1
@@ -215,7 +215,6 @@ MonoBehaviour:
   movable: 0
   wateringCan: {fileID: 0}
   projectile: []
-  currentProjectile: {fileID: 0}
   shootPoint: {fileID: 2633815683618142260}
   shootDuration: 1.4
   shootCount: 1
@@ -224,7 +223,7 @@ MonoBehaviour:
   detectedRange: 0
   shootSound:
   - {fileID: 8300000, guid: b38fd3885c447bf4e881ab3456040542, type: 3}
-  attackCount: 0
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: 5fcec0d0c55cce54298f8fdc1b1531b0, type: 2}
   lase: {fileID: 5045738590717376244, guid: d725c42932916e4499a6d37b3839cfe8, type: 3}
 --- !u!114 &3838088493422801264
 MonoBehaviour:

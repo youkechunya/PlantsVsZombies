@@ -1,11 +1,11 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class Starfruit : PeaShooter
+public class Starfruit : StraightShotPlant
 {
     [SerializeField] private Transform[] shootPointList;
 
-    public override void Attack()
+    protected override void SpawnProjectile()
     {
         for (int i = 0; i < 5; i++)
         {
@@ -26,27 +26,18 @@ public class Starfruit : PeaShooter
                 projectile.InitializedProjectile(-1, gameObject);
             }
         }
-        // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
-        currentShootCount++;
-        // 刷新冷却时间
-        if (currentShootCount == ShootCount)
-        {
-            shootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
-            currentShootCount = 0;
-            shootCompleted = true;
-            ChangeState(PlantState.Idle);
-        }
     }
 
-    protected override bool DetectedCondition()
+    protected override bool Detected(Vector2 dir)
     {
-        return Detected(centerPoint.position, false, (shootPointList[0].position - centerPoint.position).normalized, true) ||
-            Detected(centerPoint.position, false, (shootPointList[1].position - centerPoint.position).normalized, true) ||
-            Detected(centerPoint.position, false, (shootPointList[2].position - centerPoint.position).normalized, true) ||
-            Detected(centerPoint.position, false, (shootPointList[3].position - centerPoint.position).normalized, true) ||
-            Detected(centerPoint.position, false, (shootPointList[4].position - centerPoint.position).normalized, true);
+        for(int i = 0; i < 5; i++)
+        {
+            Vector2 direction = (shootPointList[i].position - centerPoint.position).normalized;
+            var list = QueryTargets(direction);
+            if (list != null && list.Count != 0)
+                return true;
+        }
+        return false;
     }
 
     protected override void SpecialEffect()
@@ -63,30 +54,6 @@ public class Starfruit : PeaShooter
         else if (upgradeCount == 1)
         {
             ShootCount = 2;
-        }
-    }
-
-    private void OnDrawGizmos()
-    {
-        if (centerPoint == null || shootPointList == null)
-            return;
-
-        for (int i = 0; i < shootPointList.Length; i++)
-        {
-            if (shootPointList[i] == null)
-                continue;
-
-            Vector3 dir = (shootPointList[i].position - centerPoint.position).normalized;
-
-            // 检测该方向是否有僵尸
-            bool hasZombie = Detected(centerPoint.position, false, dir);
-
-            // 根据检测结果设置颜色
-            Gizmos.color = hasZombie ? Color.red : Color.yellow;
-
-            // 绘制无限延长线（绘制100单位长度）
-            Vector3 endPoint = centerPoint.position + dir * 100f;
-            Gizmos.DrawLine(centerPoint.position, endPoint);
         }
     }
 }

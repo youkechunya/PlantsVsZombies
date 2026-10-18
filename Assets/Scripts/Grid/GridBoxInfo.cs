@@ -58,14 +58,4 @@ public class GridBoxInfo
     /// 是否存在弹坑
     /// </summary>
     public bool hasCrater;
-
-    /// <summary>
-    /// 矿石
-    /// </summary>
-    public Ore ore = null;
-
-    /// <summary>
-    /// 建筑
-    /// </summary>
-    public BaseConstruction construction;
 }

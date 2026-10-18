@@ -666,6 +666,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c138aa97998b59d4d8913c82c8e1d17e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.81
   health: 0
@@ -674,7 +675,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 61cde9512f0a5b942867e5f603221440, type: 2}
   spawnOffset: {x: 0, y: 0.05, z: 0}
@@ -714,7 +714,6 @@ MonoBehaviour:
   wateringCan: {fileID: 0}
   projectile:
   - {fileID: 6517898498811037162, guid: 5b3c1068c6bfc7f43b47144f5b3410a9, type: 3}
-  currentProjectile: {fileID: 0}
   shootPoint: {fileID: 0}
   shootDuration: 1.4
   shootCount: 1
@@ -724,7 +723,7 @@ MonoBehaviour:
   shootSound:
   - {fileID: 8300000, guid: 75ce5efa035ccc94abfb0ad0458230e8, type: 3}
   - {fileID: 8300000, guid: de29ca1e6cc303241b078c7394b1dad7, type: 3}
-  attackCount: 0
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: e570273b7994a154baf6a819d8695a74, type: 2}
   shootPointList:
   - {fileID: 5272041835093745856}
   - {fileID: 5949102928752626665}

@@ -36,20 +36,13 @@ public abstract class BasePlant : BaseCharacter
 
     [HideInInspector] public bool movable;
 
-    public WateringCanItem wateringCan;
+    [HideInInspector] public WateringCanItem wateringCan;
 
     protected override void Initialized()
     {
         ChangeState(PlantState.Idle);
         movable = true;
         base.Initialized();
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-
-        minimapTip.GetComponent<SpriteRenderer>().color = Color.green;
     }
 
     protected override void Update()
