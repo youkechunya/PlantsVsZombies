@@ -1,672 +1,672 @@
-public enum AdjutantSound
+ï»¿public enum AdjutantSound
 {
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½ºËµ¯·¢Éä¾®
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°æ ¸å¼¹å‘å°„äº•
     /// <para>Warning:Nuclear Silo detected.</para>
     /// </summary>
     NuclearDetected = 1,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½ºËµ¯·¢Éä
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°æ ¸å¼¹å‘å°„
     /// <para>Warning:Nuclear Missile launched.</para>
     /// </summary>
     NuclearLaunch = 2,
     /// <summary>
-    /// ºËµ¯¹¥»÷ÒÑ¾ÍĞ÷
+    /// æ ¸å¼¹æ”»å‡»å·²å°±ç»ª
     /// <para>Nuclear Missile ready.</para>
     /// </summary>
     NuclearReady = 3,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½ÌúÄ»»¤ÕÖ
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°é“å¹•æŠ¤ç½©
     /// <para>Warning:Iron Curtain detected.</para>
     /// </summary>
     IronCurtainDetected = 4,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½ÌúÄ»ÉúĞ§
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°é“å¹•ç”Ÿæ•ˆ
     /// <para>Warning:Iron Curtain activated.</para>
     /// </summary>
     IronCurtainActive = 5,
     /// <summary>
-    /// ÌúÄ»»¤ÕÖÒÑ¾ÍĞ÷
+    /// é“å¹•æŠ¤ç½©å·²å°±ç»ª
     /// <para>Iron Curtain ready.</para>
     /// </summary>
     IronCurtainReady = 6,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½³¬Ê±¿Õ´«ËÍ×°ÖÃ
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°è¶…æ—¶ç©ºä¼ é€è£…ç½®
     /// <para>Warning:Chronosphere detected.</para>
     /// </summary>
     ChronosphereDetected = 7,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½³¬Ê±¿Õ²¨¶¯
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°è¶…æ—¶ç©ºæ³¢åŠ¨
     /// <para>Warning:Chronosphere activated.</para>
     /// </summary>
     ChronosphereActive = 8,
     /// <summary>
-    /// ³¬Ê±¿Õ´«ËÍÒÑ¾ÍĞ÷
+    /// è¶…æ—¶ç©ºä¼ é€å·²å°±ç»ª
     /// <para>Chronosphere ready.</para>
     /// </summary>
     ChronosphereReady = 9,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½ÌìÆø¿ØÖÆÆ÷
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°å¤©æ°”æ§åˆ¶å™¨
     /// <para>Warning:Weather Control Device detected.</para>
     /// </summary>
     WeatherControlDetected = 10,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½ÉÁµç·ç±©Éú³É
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°é—ªç”µé£æš´ç”Ÿæˆ
     /// <para>Warning:Lighting Storm created.</para>
     /// </summary>
     LightningStormCreated = 11,
     /// <summary>
-    /// ÉÁµç·ç±©ÒÑ¾ÍĞ÷
+    /// é—ªç”µé£æš´å·²å°±ç»ª
     /// <para>Lightning Storm ready.</para>
     /// </summary>
     LightningStormReady = 12,
     /// <summary>
-    /// ÈÎÎñÍê³É
+    /// ä»»åŠ¡å®Œæˆ
     /// <para>Mission accomplished.</para>
     /// </summary>
     MissionAccomplished = 13,
     /// <summary>
-    /// ÈÎÎñÊ§°Ü
+    /// ä»»åŠ¡å¤±è´¥
     /// <para>Mission failed.</para>
     /// </summary>
     MissionFailed = 14,
     /// <summary>
-    /// ×÷Õ½¿ØÖÆÒÑÖÕÖ¹
+    /// ä½œæˆ˜æ§åˆ¶å·²ç»ˆæ­¢
     /// <para>Battle control terminated.</para>
     /// </summary>
     BattleControlTerminated = 15,
     /// <summary>
-    /// ½¨Á¢Õ½³¡¿ØÖÆ
+    /// å»ºç«‹æˆ˜åœºæ§åˆ¶
     /// <para>Establishing battlefield control, stand by.</para>
     /// </summary>
     EstablishingBattleFieldControl = 16,
     /// <summary>
-    /// Ê×ÒªÄ¿±êÍê³É
+    /// é¦–è¦ç›®æ ‡å®Œæˆ
     /// <para>Primary objective achieved.</para>
     /// </summary>
     PrimaryObjectiveAchieved = 17,
     /// <summary>
-    /// µÚ¶şÄ¿±êÍê³É
+    /// ç¬¬äºŒç›®æ ‡å®Œæˆ
     /// <para>Secondary objective achieved.</para>
     /// </summary>
     SecondaryObjectiveAchieved = 18,
     /// <summary>
-    /// µÚÈıÄ¿±êÍê³É
+    /// ç¬¬ä¸‰ç›®æ ‡å®Œæˆ
     /// <para>Tertiary objective achieved.</para>
     /// </summary>
     TertiaryObjectiveAchieved = 19,
     /// <summary>
-    /// ÖØÒªµ¥Î»ËğÊ§
+    /// é‡è¦å•ä½æŸå¤±
     /// <para>Critical unit lost.</para>
     /// </summary>
     CriticalUnitLost = 20,
     /// <summary>
-    /// ÖØÒª½¨ÖşËğÊ§
+    /// é‡è¦å»ºç­‘æŸå¤±
     /// <para>Critical structure lost.</para>
     /// </summary>
     CriticalStructureLost = 21,
     /// <summary>
-    /// Äã»ñÊ¤ÁË
+    /// ä½ è·èƒœäº†
     /// <para>You are victorious.</para>
     /// </summary>
     Victory = 22,
     /// <summary>
-    /// ÄãÊ§°ÜÁË
+    /// ä½ å¤±è´¥äº†
     /// <para>You have lost.</para>
     /// </summary>
     Lost = 23,
     /// <summary>
-    /// ÄãÍ¶½µÁË
+    /// ä½ æŠ•é™äº†
     /// <para>You have resigned.</para>
     /// </summary>
     Resigned = 24,
     /// <summary>
-    /// Íæ¼ÒÍ¶½µ
+    /// ç©å®¶æŠ•é™
     /// <para>Player resigned.</para>
     /// </summary>
     PlayerResigned = 25,
     /// <summary>
-    /// Íæ¼Ò±»»÷°ÜÁË
+    /// ç©å®¶è¢«å‡»è´¥äº†
     /// <para>Player defeated.</para>
     /// </summary>
     PlayerDefeated = 26,
     /// <summary>
-    /// »¹Ê£ 20 ·ÖÖÓ
+    /// è¿˜å‰© 20 åˆ†é’Ÿ
     /// <para>20 minutes remaining.</para>
     /// </summary>
     TwentyMinutesRemaining = 27,
     /// <summary>
-    /// »¹Ê£ 10 ·ÖÖÓ
+    /// è¿˜å‰© 10 åˆ†é’Ÿ
     /// <para>10 minutes remaining.</para>
     /// </summary>
     TenMinutesRemaining = 28,
     /// <summary>
-    /// »¹Ê£ 5 ·ÖÖÓ
+    /// è¿˜å‰© 5 åˆ†é’Ÿ
     /// <para>5 minutes remaining.</para>
     /// </summary>
     FiveMinutesRemaining = 29,
     /// <summary>
-    /// »¹Ê£ 4 ·ÖÖÓ
+    /// è¿˜å‰© 4 åˆ†é’Ÿ
     /// <para>4 minutes remaining.</para>
     /// </summary>
     FourMinutesRemaining = 30,
     /// <summary>
-    /// »¹Ê£ 3 ·ÖÖÓ
+    /// è¿˜å‰© 3 åˆ†é’Ÿ
     /// <para>3 minutes remaining.</para>
     /// </summary>
     ThreeMinutesRemianing = 31,
     /// <summary>
-    /// »¹Ê£ 2 ·ÖÖÓ
+    /// è¿˜å‰© 2 åˆ†é’Ÿ
     /// <para>2 minutes remaining.</para>
     /// </summary>
     TwoMinutesRemaining = 32,
     /// <summary>
-    /// »¹Ê£ 1 ·ÖÖÓ
+    /// è¿˜å‰© 1 åˆ†é’Ÿ
     /// <para>1 minute remaining.</para>
     /// </summary>
     OneMinuteRemaining = 33,
     /// <summary>
-    /// ¼ÆÊ±Æ÷¿ªÊ¼
+    /// è®¡æ—¶å™¨å¼€å§‹
     /// <para>Timer started.</para>
     /// </summary>
     TimerStarted = 35,
     /// <summary>
-    /// ¼ÆÊ±Æ÷Í£Ö¹
+    /// è®¡æ—¶å™¨åœæ­¢
     /// <para>Timer stopped.</para>
     /// </summary>
     TimerStopped = 36,
     /// <summary>
-    /// ¿ó³µÔâµ½¹¥»÷
+    /// çŸ¿è½¦é­åˆ°æ”»å‡»
     /// <para>Ore miner under attack.</para>
     /// </summary>
     OreMinerUnderAttack = 37,
     /// <summary>
-    /// Ö§Ô®²¿¶ÓÒÑµÖ´ï
+    /// æ”¯æ´éƒ¨é˜Ÿå·²æŠµè¾¾
     /// <para>Reinforcements have arrived.</para>
     /// </summary>
     ReinforcementsHaveArrived = 38,
     /// <summary>
-    /// ĞÂµØĞÎÒÑ·¢ÏÖ
+    /// æ–°åœ°å½¢å·²å‘ç°
     /// <para>New terrain discovered.</para>
     /// </summary>
     NewTerrainDiscovered = 39,
     /// <summary>
-    /// À´µç´«Êä
+    /// æ¥ç”µä¼ è¾“
     /// <para>Incoming transmission.</para>
     /// </summary>
     IncomingTransmission = 40,
     /// <summary>
-    /// ·¢ÏÖĞÅ±ê
+    /// å‘ç°ä¿¡æ ‡
     /// <para>Beacon detected.</para>
     /// </summary>
     BeaconDetected = 41,
     /// <summary>
-    /// ·ÅÖÃĞÅ±ê
+    /// æ”¾ç½®ä¿¡æ ‡
     /// <para>Beacon placed.</para>
     /// </summary>
     BeaconPlaced = 42,
     /// <summary>
-    /// ½¨Á¢ÃËÓÑ¹ØÏµ
+    /// å»ºç«‹ç›Ÿå‹å…³ç³»
     /// <para>Alliance formed.</para>
     /// </summary>
     AllianceFormed = 43,
     /// <summary>
-    /// ÆÆ»µÃËÓÑ¹ØÏµ
+    /// ç ´åç›Ÿå‹å…³ç³»
     /// <para>Alliance broken.</para>
     /// </summary>
     AllianceBroken = 44,
     /// <summary>
-    /// ÎÒÃÇµÄÃËÓÑÕıÔÚÔâÊÜ¹¥»÷
+    /// æˆ‘ä»¬çš„ç›Ÿå‹æ­£åœ¨é­å—æ”»å‡»
     /// <para>Our ally is under attack.</para>
     /// </summary>
     OurAllyIsUnderAttack = 45,
     /// <summary>
-    /// ĞŞ¸´ÇÅÁº
+    /// ä¿®å¤æ¡¥æ¢
     /// <para>Bridge repaired.</para>
     /// </summary>
     BridgeRepaired = 46,
     /// <summary>
-    /// ÕıÔÚ½¨Ôì
+    /// æ­£åœ¨å»ºé€ 
     /// <para>Unable to comply, building in progress.</para>
     /// </summary>
     BuildingInProgress = 47,
     /// <summary>
-    /// ½¨ÔìÍê³É
+    /// å»ºé€ å®Œæˆ
     /// <para>Construction Complete.</para>
     /// </summary>
     ConstructionComplete = 48,
     /// <summary>
-    /// ÓĞĞÂµÄ½¨ÔìÑ¡Ïî
+    /// æœ‰æ–°çš„å»ºé€ é€‰é¡¹
     /// <para>New construction options.</para>
     /// </summary>
     NewConstructionOptions = 49,
     /// <summary>
-    /// ×Ê½ğ²»×ã
+    /// èµ„é‡‘ä¸è¶³
     /// <para>Insufficient funds.</para>
     /// </summary>
     InsufficientFunds = 50,
     /// <summary>
-    /// È¡Ïû
+    /// å–æ¶ˆ
     /// <para>Cancel.</para>
     /// </summary>
     Cancel = 51,
     /// <summary>
-    /// ½¨ÔìÖĞ
+    /// å»ºé€ ä¸­
     /// <para>Building.</para>
     /// </summary>
     Building = 52,
     /// <summary>
-    /// Ã»µçÁË
+    /// æ²¡ç”µäº†
     /// <para>Low power.</para>
     /// </summary>
     LowPower = 53,
     /// <summary>
-    /// ÎÒÃÇµÄ»ùµØÕıÔÚÔâÊÜ¹¥»÷
+    /// æˆ‘ä»¬çš„åŸºåœ°æ­£åœ¨é­å—æ”»å‡»
     /// <para>Our base is under attack.</para>
     /// </summary>
     OurBaseIsUnderAttack = 54,
     /// <summary>
-    /// Ö÷Òª½¨ÖşÒÑÑ¡ÖĞ
+    /// ä¸»è¦å»ºç­‘å·²é€‰ä¸­
     /// <para>Primary building selected.</para>
     /// </summary>
     PrimaryBuildingSelected = 55,
     /// <summary>
-    /// ÉÔµÈ
+    /// ç¨ç­‰
     /// <para>On hold.</para>
     /// </summary>
     OnHold = 56,
     /// <summary>
-    /// Î¬ĞŞÖĞ
+    /// ç»´ä¿®ä¸­
     /// <para>Repairing.</para>
     /// </summary>
     Repairing = 57,
     /// <summary>
-    /// Âôµô½¨Öş
+    /// å–æ‰å»ºç­‘
     /// <para>Structure sold.</para>
     /// </summary>
     StructureSold = 58,
     /// <summary>
-    /// »ùµØ·ÀÓùÀëÏß
+    /// åŸºåœ°é˜²å¾¡ç¦»çº¿
     /// <para>Base defenses offline.</para>
     /// </summary>
     BaseDefensesOffline = 59,
     /// <summary>
-    /// ½¨ÖşÀëÏß
+    /// å»ºç­‘ç¦»çº¿
     /// <para>Building offline.</para>
     /// </summary>
     BuildingOffline = 60,
     /// <summary>
-    /// ½¨ÖşÔÚÏß
+    /// å»ºç­‘åœ¨çº¿
     /// <para>Building online.</para>
     /// </summary>
     BuildingOnline = 61,
     /// <summary>
-    /// µ¥Î»¾ÍĞ÷
+    /// å•ä½å°±ç»ª
     /// <para>Unit ready.</para>
     /// </summary>
     UnitReady = 62,
     /// <summary>
-    /// ÎŞ·¨·ÅÖÃÔÚÕâÀï
+    /// æ— æ³•æ”¾ç½®åœ¨è¿™é‡Œ
     /// <para>Cannot deploy here.</para>
     /// </summary>
     CannotDeployHere = 63,
     /// <summary>
-    /// µ¥Î»ËğÊ§
+    /// å•ä½æŸå¤±
     /// <para>Unit lost.</para>
     /// </summary>
     UnitLost = 64,
     /// <summary>
-    /// Ñ¡ÔñÄ¿µÄµØ
+    /// é€‰æ‹©ç›®çš„åœ°
     /// <para>Selected target.</para>
     /// </summary>
     SelectedTarget = 65,
     /// <summary>
-    /// ÑµÁ·ÖĞ
+    /// è®­ç»ƒä¸­
     /// <para>Training.</para>
     /// </summary>
     Training = 66,
     /// <summary>
-    /// »¤¼×Éı¼¶
+    /// æŠ¤ç”²å‡çº§
     /// <para>Armor upgraded.</para>
     /// </summary>
     ArmorUpgraded = 67,
     /// <summary>
-    /// »ğÁ¦Éı¼¶
+    /// ç«åŠ›å‡çº§
     /// <para>Fire power upgraded.</para>
     /// </summary>
     FirePowerUpgraded = 68,
     /// <summary>
-    /// ËÙ¶ÈÉı¼¶
+    /// é€Ÿåº¦å‡çº§
     /// <para>Speed upgraded.</para>
     /// </summary>
     SpeedUpgraded = 69,
     /// <summary>
-    /// Î¬ĞŞµ¥Î»
+    /// ç»´ä¿®å•ä½
     /// <para>Unit repaired.</para>
     /// </summary>
     UnitRepaired = 70,
     /// <summary>
-    /// ³öÊÛµ¥Î»
+    /// å‡ºå”®å•ä½
     /// <para>Unit sold.</para>
     /// </summary>
     UnitSold = 71,
     /// <summary>
-    /// ½¨ÖşÕ¼Áì
+    /// å»ºç­‘å é¢†
     /// <para>Building captured.</para>
     /// </summary>
     BuildingCaptured = 72,
     /// <summary>
-    /// ½¨ÖşÉøÍ¸
+    /// å»ºç­‘æ¸—é€
     /// <para>Building infiltrated.</para>
     /// </summary>
     BuildingInfiltrated = 73,
     /// <summary>
-    /// ĞÂ¿Æ¼¼ÒÑ»ñÈ¡
+    /// æ–°ç§‘æŠ€å·²è·å–
     /// <para>New technology acquired.</para>
     /// </summary>
     NewTechnologyAcquired = 74,
     /// <summary>
-    /// µĞÈË»ùµØµçÁ¦²»×ã
+    /// æ•ŒäººåŸºåœ°ç”µåŠ›ä¸è¶³
     /// <para>Enemy base power down.</para>
     /// </summary>
     EnemyBasePowerDown = 75,
     /// <summary>
-    /// µ¥Î»»ğÁ¦Éı¼¶
+    /// å•ä½ç«åŠ›å‡çº§
     /// <para>Unit fire power upgraded.</para>
     /// </summary>
     UnitFirePowerUpgraded = 76,
     /// <summary>
-    /// µ¥Î»»¤¼×Éı¼¶
+    /// å•ä½æŠ¤ç”²å‡çº§
     /// <para>Unit armor upgraded.</para>
     /// </summary>
     UnitArmorUpgraded = 77,
     /// <summary>
-    /// µ¥Î»ËÙ¶ÈÉı¼¶
+    /// å•ä½é€Ÿåº¦å‡çº§
     /// <para>Unit speed upgraded.</para>
     /// </summary>
     UnitSpeedUpgraded = 78,
     /// <summary>
-    /// µ¥Î»Éı¼¶
+    /// å•ä½å‡çº§
     /// <para>Unit promoted.</para>
     /// </summary>
     UnitPromoted = 79,
     /// <summary>
-    /// µ¥Î»Éı¼¶
+    /// å•ä½å‡çº§
     /// <para>Unit upgraded.</para>
     /// </summary>
     UnitUpgraded = 80,
     /// <summary>
-    /// »ğÁ¦¿Æ¼¼ÒÑÍµÈ¡£¬ËùÓĞµ¥Î»»ñµÃ»ğÁ¦Éı¼¶
+    /// ç«åŠ›ç§‘æŠ€å·²å·å–ï¼Œæ‰€æœ‰å•ä½è·å¾—ç«åŠ›å‡çº§
     /// <para>Fire power technology stolen, all units gain fire power upgrade.</para>
     /// </summary>
     FirePowerTechnologyStolen = 81,
     /// <summary>
-    /// »¤¼×¿Æ¼¼ÒÑÍµÈ¡£¬ËùÓĞµ¥Î»»ñµÃ»¤¼×Éı¼¶
+    /// æŠ¤ç”²ç§‘æŠ€å·²å·å–ï¼Œæ‰€æœ‰å•ä½è·å¾—æŠ¤ç”²å‡çº§
     /// <para>Armor technology stolen, all units gain armor upgrade.</para>
     /// </summary>
     ArmorTechnologyStolen = 82,
     /// <summary>
-    /// ĞÂµÄÈÎÎñÄ¿±êÒÑ»ñÈ¡
+    /// æ–°çš„ä»»åŠ¡ç›®æ ‡å·²è·å–
     /// <para>New mission objective received.</para>
     /// </summary>
     NewMissionObjectiveReceived = 83,
     /// <summary>
-    /// Éı¼¶½øĞĞÖĞ
+    /// å‡çº§è¿›è¡Œä¸­
     /// <para>Upgrade in progress.</para>
     /// </summary>
     UpgradeInProgress = 84,
     /// <summary>
-    /// Éı¼¶Íê³É
+    /// å‡çº§å®Œæˆ
     /// <para>Upgrade complete.</para>
     /// </summary>
     UpgradeComplete = 85,
     /// <summary>
-    /// ¿ó³µÊ§È¥ÁªÏµ
+    /// çŸ¿è½¦å¤±å»è”ç³»
     /// <para>Ore miner offline.</para>
     /// </summary>
     OreMinerOffline = 86,
     /// <summary>
-    /// µĞÈËµçÁ¦»Ö¸´
+    /// æ•Œäººç”µåŠ›æ¢å¤
     /// <para>Enemy power restored.</para>
     /// </summary>
     EnemyPowerRestored = 87,
     /// <summary>
-    /// ½¨ÖşÉøÍ¸¡ª¡ª¿Æ¼¼ÍµÈ¡
+    /// å»ºç­‘æ¸—é€â€”â€”ç§‘æŠ€å·å–
     /// <para>Building infiltrated technology stolen.</para>
     /// </summary>
     BuildingInfiltratedTechnologyStolen = 88,
     /// <summary>
-    /// ½¨ÖşÉøÍ¸¡ª¡ªÀ×´ïÆÆ»µ
+    /// å»ºç­‘æ¸—é€â€”â€”é›·è¾¾ç ´å
     /// <para>Building infiltrated radar sabotaged.</para>
     /// </summary>
     BuildingInfiltratedRadarSabotaged = 89,
     /// <summary>
-    /// ½¨ÖşÉøÍ¸¡ª¡ªÍµÈ¡½ğÇ®
+    /// å»ºç­‘æ¸—é€â€”â€”å·å–é‡‘é’±
     /// <para>Building infiltrated cash stolen.</para>
     /// </summary>
     BuildingInfiltratedCashStolen = 90,
     /// <summary>
-    /// ½¨ÖşÉøÍ¸¡ª¡ªµçÁ¦ÆÆ»µ
+    /// å»ºç­‘æ¸—é€â€”â€”ç”µåŠ›ç ´å
     /// <para>Building infiltrated power sabotaged.</para>
     /// </summary>
     BuildingInfiltratedPowerSabotaged = 91,
     /// <summary>
-    /// ¿Æ¼¼±»ÍµÈ¡
+    /// ç§‘æŠ€è¢«å·å–
     /// <para>Technology stolen.</para>
     /// </summary>
     TechnologyStolen = 92,
     /// <summary>
-    /// À×´ï±»ÆÆ»µ
+    /// é›·è¾¾è¢«ç ´å
     /// <para>Radar sabotaged.</para>
     /// </summary>
     RadarSabotaged = 93,
     /// <summary>
-    /// ½ğÇ®±»ÍµÈ¡
+    /// é‡‘é’±è¢«å·å–
     /// <para>Cash stolen.</para>
     /// </summary>
     CashStolen = 94,
     /// <summary>
-    /// µçÁ¦±»ÆÆ»µ
+    /// ç”µåŠ›è¢«ç ´å
     /// <para>Power sabotaged.</para>
     /// </summary>
     PowerSabotaged = 95,
     /// <summary>
-    /// ¾¯¸æ£º·¢ÏÖµĞ·½¿Õ¾ü½¢¶Ó
+    /// è­¦å‘Šï¼šå‘ç°æ•Œæ–¹ç©ºå†›èˆ°é˜Ÿ
     /// <para>Warning:Enemy air armada detected.</para>
     /// </summary>
     EnemyAirArmadaDetected = 96,
     /// <summary>
-    /// ¾¯¸æ£º·¢ÏÖµĞ·½²¿¶Ó
+    /// è­¦å‘Šï¼šå‘ç°æ•Œæ–¹éƒ¨é˜Ÿ
     /// <para>Warning:Enemy fleet detected.</para>
     /// </summary>
     EnemyFleetDetected = 97,
     /// <summary>
-    /// ¾¯¸æ£º·¢ÏÖµĞ·½×°¼×²¿¶Ó
+    /// è­¦å‘Šï¼šå‘ç°æ•Œæ–¹è£…ç”²éƒ¨é˜Ÿ
     /// <para>Warning:Enemy armor battalion detected.</para>
     /// </summary>
     EnemyArmorBattalionDetected = 98,
     /// <summary>
-    /// ¾¯¸æ£º·¢ÏÖµĞ·½²½±ø²¿¶Ó
+    /// è­¦å‘Šï¼šå‘ç°æ•Œæ–¹æ­¥å…µéƒ¨é˜Ÿ
     /// <para>Warning:Enemy infantry battalion detected.</para>
     /// </summary>
     EnemyInfantryBattalionDetected = 99,
     /// <summary>
-    /// ½¨Á¢ĞÂµÄ¼¯½áµã
+    /// å»ºç«‹æ–°çš„é›†ç»“ç‚¹
     /// <para>New rally point established.</para>
     /// </summary>
     NewRallyPointEstablished = 100,
     /// <summary>
-    /// ÃËÓÑÇëÇó£¨ÏÈ£©
+    /// ç›Ÿå‹è¯·æ±‚ï¼ˆå…ˆï¼‰
     /// <para>Alliance requested.</para>
     /// </summary>
     AllianceRequested = 101,
     /// <summary>
-    /// ÃËÓÑÇëÇó£¨ºó£©
+    /// ç›Ÿå‹è¯·æ±‚ï¼ˆåï¼‰
     /// <para>Requesting alliance.</para>
     /// </summary>
     RequestingAlliance = 102,
     /// <summary>
-    /// µĞÈËÃËÓÑ½¨Á¢
+    /// æ•Œäººç›Ÿå‹å»ºç«‹
     /// <para>Enemy alliance formed.</para>
     /// </summary>
     EnemyAllianceFormed = 103,
     /// <summary>
-    /// ĞÂµÄÈÎÎñÒÑ»ñÈ¡
+    /// æ–°çš„ä»»åŠ¡å·²è·å–
     /// <para>New objective received.</para>
     /// </summary>
     NewObjectiveReceived = 104,
     /// <summary>
-    /// ¿Æ¼¼½¨ÖşÒÑ»ñÈ¡
+    /// ç§‘æŠ€å»ºç­‘å·²è·å–
     /// <para>Tech building captured.</para>
     /// </summary>
     TechBuildingCaptured = 105,
     /// <summary>
-    /// Ê§È¥¿Æ¼¼½¨Öş
+    /// å¤±å»ç§‘æŠ€å»ºç­‘
     /// <para>Tech building lost.</para>
     /// </summary>
     TechBuildingLost = 106,
     /// <summary>
-    /// ÉèÁ¢×¤¾ü
+    /// è®¾ç«‹é©»å†›
     /// <para>Structure garrison.</para>
     /// </summary>
     StructureGarrison = 107,
     /// <summary>
-    /// ½¨Öş×¤¾ü³·³ö
+    /// å»ºç­‘é©»å†›æ’¤å‡º
     /// <para>Structure abandoned.</para>
     /// </summary>
     StructureAbandoned = 108,
     /// <summary>
-    /// ³¬Ê±¿Õ¿ó³µÀëÏß
+    /// è¶…æ—¶ç©ºçŸ¿è½¦ç¦»çº¿
     /// <para>Chrono miner offline.</para>
     /// </summary>
     ChronoMinerOffline = 109,
     /// <summary>
-    /// ÔÚÏß×÷Õ½¿ØÖÆ
+    /// åœ¨çº¿ä½œæˆ˜æ§åˆ¶
     /// <para>Battle control online.</para>
     /// </summary>
     BattleControlOnline = 120,
     /// <summary>
-    /// ÔöÔ®²¿¶Ó¾ÍĞ÷
+    /// å¢æ´éƒ¨é˜Ÿå°±ç»ª
     /// <para>Reinforcements ready.</para>
     /// </summary>
     ReinforcementsReady = 121,
     /// <summary>
-    /// ÌìÆø¿ØÖÆÆ÷ÀëÏß
+    /// å¤©æ°”æ§åˆ¶å™¨ç¦»çº¿
     /// <para>Weather control device offline.</para>
     /// </summary>
     WeatherControlDeviceOffline = 122,
     /// <summary>
-    /// Î¬ĞŞ×¤¾ü½¨Öş
+    /// ç»´ä¿®é©»å†›å»ºç­‘
     /// <para>Structure repaired.</para>
     /// </summary>
     StructureRepaired = 123,
     /// <summary>
-    /// ÈÎÎñÍê³É
+    /// ä»»åŠ¡å®Œæˆ
     /// <para>Objective completed.</para>
     /// </summary>
     ObjectiveCompleted = 124,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½ĞÄÁé¿ØÖÆÆ÷
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°å¿ƒçµæ§åˆ¶å™¨
     /// <para>Warning:Psychic Dominator detected.</para>
     /// </summary>
     PsychicDominatorDetected = 125,
     /// <summary>
-    /// ĞÄÁé¿ØÖÆÒÑ¾ÍĞ÷
+    /// å¿ƒçµæ§åˆ¶å·²å°±ç»ª
     /// <para>Psychic Dominator ready.</para>
     /// </summary>
     PsychicDominatorReady = 127,
     /// <summary>
-    /// ¾¯¸æ£º¼ì²âµ½»ùÒòÍ»±äÆ÷
+    /// è­¦å‘Šï¼šæ£€æµ‹åˆ°åŸºå› çªå˜å™¨
     /// <para>Warning:Genetic Mutator detected.</para>
     /// </summary>
     GeneticMutatorDetected = 128,
     /// <summary>
-    /// »ùÒòÍ»±äÆ÷ÒÑ¼¤»î
+    /// åŸºå› çªå˜å™¨å·²æ¿€æ´»
     /// <para>Genetic Mutator activated.</para>
     /// </summary>
     GeneticMutatorActivated = 129,
     /// <summary>
-    /// »ùÒòÍ»±äÒÑ¾ÍĞ÷
+    /// åŸºå› çªå˜å·²å°±ç»ª
     /// <para>Genetic Mutator ready.</para>
     /// </summary>
     GeneticMutatorReady = 130,
     /// <summary>
-    /// ¿ÕÏ®ÒÑ·¢Æğ
+    /// ç©ºè¢­å·²å‘èµ·
     /// <para>Airstrike initiated.</para>
     /// </summary>
     AirstrikeInitiated = 131,
     /// <summary>
-    /// Á¦³¡»¤¶ÜÒÑ¾ÍĞ÷
+    /// åŠ›åœºæŠ¤ç›¾å·²å°±ç»ª
     /// <para>Force shield ready.</para>
     /// </summary>
     ForceShieldReady = 132,
     /// <summary>
-    /// Á¦³¡»¤¶ÜÒÑ¼¤»î
+    /// åŠ›åœºæŠ¤ç›¾å·²æ¿€æ´»
     /// <para>Force shield activated.</para>
     /// </summary>
     ForceShieldActivated = 133,
     /// <summary>
-    /// Ò½Ôº»ñÈ¡£¬ËùÓĞµÄ²½±øµ¥Î»½«»á×Ô¶¯»ØÑª
+    /// åŒ»é™¢è·å–ï¼Œæ‰€æœ‰çš„æ­¥å…µå•ä½å°†ä¼šè‡ªåŠ¨å›è¡€
     /// <para>Hospital captured, all infantry units will now auto heal.</para>
     /// </summary>
     HospitalCaptured = 134,
     /// <summary>
-    /// »úĞµÉÌµê»ñÈ¡£¬ËùÓĞµÄÔØ¾ß½«»á×Ô¶¯Î¬ĞŞ
+    /// æœºæ¢°å•†åº—è·å–ï¼Œæ‰€æœ‰çš„è½½å…·å°†ä¼šè‡ªåŠ¨ç»´ä¿®
     /// <para>Machine shop captured, all vehicles will now auto repair.</para>
     /// </summary>
     MachineShopCaptured = 135,
     /// <summary>
-    /// ¿Õ¾ü»ùµØ»ñÈ¡£¬ÎÒÃÇ¿ÉÒÔÕĞÄ¼É¡±øÁË
+    /// ç©ºå†›åŸºåœ°è·å–ï¼Œæˆ‘ä»¬å¯ä»¥æ‹›å‹Ÿä¼å…µäº†
     /// <para>Airfield captured, we can recruit paratroopers.</para>
     /// </summary>
     AirFieldCaptured = 136,
     /// <summary>
-    /// ÃØÃÜÊµÑéÊÒ»ñÈ¡£¬ĞÂ¿Æ¼¼¿ÉÊ¹ÓÃ
+    /// ç§˜å¯†å®éªŒå®¤è·å–ï¼Œæ–°ç§‘æŠ€å¯ä½¿ç”¨
     /// <para>Secret lab captured, new technology available.</para>
     /// </summary>
     SecretLabCaptured = 137,
     /// <summary>
-    /// ¿Æ¼¼×êÓÍ¾®»ñÈ¡£¬¿ÉÒÔ»ñÈ¡¶îÍâµÄ×ÊÔ´
+    /// ç§‘æŠ€é’»æ²¹äº•è·å–ï¼Œå¯ä»¥è·å–é¢å¤–çš„èµ„æº
     /// <para>Oil refinery captured, acquiring additional resources.</para>
     /// </summary>
     OilRefineryCaptured = 138,
     /// <summary>
-    /// Î¬ĞŞÉèÊ©±»Õ¼Áì
+    /// ç»´ä¿®è®¾æ–½è¢«å é¢†
     /// <para>Repair facility captured.</para>
     /// </summary>
     RepairFacilityCaptured = 139,
     /// <summary>
-    /// »úÆ÷Ì¹¿ËÀëÏß
+    /// æœºå™¨å¦å…‹ç¦»çº¿
     /// <para>Robot tanks offline.</para>
     /// </summary>
     RobotTanksOffline = 140,
     /// <summary>
-    /// »úÆ÷Ì¹¿ËÖØĞÂÉÏÏßÁË
+    /// æœºå™¨å¦å…‹é‡æ–°ä¸Šçº¿äº†
     /// <para>Robot tanks back online.</para>
     /// </summary>
     RobotTanksBackOnline = 141,
     /// <summary>
-    /// Õì²ì»úÔÚÂ·ÉÏ
+    /// ä¾¦å¯Ÿæœºåœ¨è·¯ä¸Š
     /// <para>Spy plane on route.</para>
     /// </summary>
     SpyPlaneOnRoute = 142,
     /// <summary>
-    /// ×÷Õ½¿ØÖÆÀëÏß
+    /// ä½œæˆ˜æ§åˆ¶ç¦»çº¿
     /// <para>Battle control offline.</para>
     /// </summary>
     BattleControlOffline = 143,
     /// <summary>
-    /// É¡±ø×¼±¸¾ÍĞ÷
+    /// ä¼å…µå‡†å¤‡å°±ç»ª
     /// <para>Paratroopers ready.</para>
     /// </summary>
     ParatroopersReady = 150,
     /// <summary>
-    /// ÌìÆø¿ØÖÆÆ÷ÁÙÊ±Ê§Ğ§
+    /// å¤©æ°”æ§åˆ¶å™¨ä¸´æ—¶å¤±æ•ˆ
     /// <para>Weather Control Device temporarily unavailable.</para>
     /// </summary>
     WeatherControlDeviceTemporarilyUnavailable = 151,
     /// <summary>
-    /// Õì²ì»úÒÑ¾ÍĞ÷
+    /// ä¾¦å¯Ÿæœºå·²å°±ç»ª
     /// <para>Spy plane ready.</para>
     /// </summary>
     SpyPlaneReady = 153

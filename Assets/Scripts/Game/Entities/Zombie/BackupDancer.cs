@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class BackupDancer : BaseZombie
 {
@@ -141,7 +141,7 @@ public class BackupDancer : BaseZombie
     }
 
     /// <summary>
-    /// °éÎè×ÔÉíĞı×ª
+    /// ä¼´èˆè‡ªèº«æ—‹è½¬
     /// </summary>
     public void RotationMyself()
     {

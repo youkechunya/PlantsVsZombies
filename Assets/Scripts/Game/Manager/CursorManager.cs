@@ -1,22 +1,22 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Êó±ê¹ÜÀíÆ÷
+/// é¼ æ ‡ç®¡ç†å™¨
 /// </summary>
 public class CursorManager : MonoBehaviour
 {
-    // ÊÂ¼şÏµÍ³
+    // äº‹ä»¶ç³»ç»Ÿ
     private EventSystem eventSystem;
-    // ÊÂ¼şÊı¾İ
+    // äº‹ä»¶æ•°æ®
     private PointerEventData pointerData;
-    // Í¼Æ¬×é¼ş
+    // å›¾ç‰‡ç»„ä»¶
     Image image;
-    // Ä¬ÈÏÍâ¹Û
+    // é»˜è®¤å¤–è§‚
     [SerializeField] private Sprite defaultSprite;
-    // Ğü¸¡Íâ¹Û
+    // æ‚¬æµ®å¤–è§‚
     [SerializeField] private Sprite hoverSprite;
 
     private void Awake()
@@ -28,22 +28,22 @@ public class CursorManager : MonoBehaviour
 
     private void Update()
     {
-        // ½«ÏµÍ³Êó±êÒş²Ø
+        // å°†ç³»ç»Ÿé¼ æ ‡éšè—
         Cursor.visible = false;
-        // Êó±êÆ«ÒÆ
+        // é¼ æ ‡åç§»
         Vector3 mousePosition = Input.mousePosition + new Vector3(58.5f * transform.localScale.x, -95.5f * transform.localScale.x);
         transform.position = mousePosition;
-        // Ğü¸¡¼ì²â
+        // æ‚¬æµ®æ£€æµ‹
         DetectHover();
     }
 
     private void DetectHover()
     {
-        // ¸üĞÂÉäÏß¼ì²âµÄÆğµãÎ»ÖÃ
+        // æ›´æ–°å°„çº¿æ£€æµ‹çš„èµ·ç‚¹ä½ç½®
         pointerData.position = Input.mousePosition;
 
         var results = new List<RaycastResult>();
-        // ÉäÏß¼ì²â£¨´«Èë pointerData ²¢½«½á¹ûÊä³öµ½ results£©
+        // å°„çº¿æ£€æµ‹ï¼ˆä¼ å…¥ pointerData å¹¶å°†ç»“æœè¾“å‡ºåˆ° resultsï¼‰
         eventSystem.RaycastAll(pointerData, results);
 
         bool foundButton = false;
@@ -52,17 +52,17 @@ public class CursorManager : MonoBehaviour
 
         if (results.Count > 0)
         {
-            // »ñÈ¡×îÉÏ²ãµÄUIÔªËØ£¨µÚÒ»¸ö½á¹û£©
+            // è·å–æœ€ä¸Šå±‚çš„UIå…ƒç´ ï¼ˆç¬¬ä¸€ä¸ªç»“æœï¼‰
             var topmostResult = results[0];
 
-            // ¼ì²â×îÉÏ²ãÔªËØÊÇ·ñÊÇ°´Å¥
+            // æ£€æµ‹æœ€ä¸Šå±‚å…ƒç´ æ˜¯å¦æ˜¯æŒ‰é’®
             if (topmostResult.gameObject.CompareTag("Button"))
             {
                 foundButton = true;
             }
         }
 
-        // ÇĞ»»¹â±êÑùÊ½
+        // åˆ‡æ¢å…‰æ ‡æ ·å¼
         image.sprite = foundButton ? hoverSprite : defaultSprite;
     }
 }

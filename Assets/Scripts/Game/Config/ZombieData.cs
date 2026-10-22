@@ -1,27 +1,27 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewZombieData",menuName = "PVZ/ZombieData")]
 public class ZombieData : ScriptableObject
 {
-    [Header("½©Ê¬ÀàĞÍ")]
+    [Header("åƒµå°¸ç±»å‹")]
     public ZombieType type;
-    [Header("Õ½Á¦Öµ")]
+    [Header("æˆ˜åŠ›å€¼")]
     public int powerValue;
-    [Header("»ù´¡È¨ÖØ")]
+    [Header("åŸºç¡€æƒé‡")]
     public int baseWeight;
-    [Header("Ô¤ÖÆÌå")]
+    [Header("é¢„åˆ¶ä½“")]
     public GameObject prefab;
-    [Header("ÍşĞ²È¨ÖØ")]
+    [Header("å¨èƒæƒé‡")]
     public float threatWeight;
 
     /// <summary>
-    /// ¶¯Ì¬»ñÈ¡È¨ÖØ
+    /// åŠ¨æ€è·å–æƒé‡
     /// </summary>
     /// <param name="wave"></param>
     /// <returns></returns>
     public int GetWeight(int wave)
     {
-        // ÒÔÃ¿Ò»´ó²¨Ç°¹² 20 Ğ¡²¨Îª×¼¹éÒ»»¯
+        // ä»¥æ¯ä¸€å¤§æ³¢å‰å…± 20 å°æ³¢ä¸ºå‡†å½’ä¸€åŒ–
         float t = Mathf.Min(wave / 20f, 1f);
         return type switch
         {

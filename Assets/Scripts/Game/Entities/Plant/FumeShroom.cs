@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class FumeShroom : FumePlant
@@ -14,7 +14,7 @@ public class FumeShroom : FumePlant
         shroom = GetComponent<BaseShroom>();
         if (shroom == null)
         {
-            Debug.LogError("Öı±ÒÓÖÍüÁË¼Ó½Å±¾À²£¡");
+            Debug.LogError("é“¸å¸åˆå¿˜äº†åŠ è„šæœ¬å•¦ï¼");
             return;
         }
     }
@@ -36,7 +36,7 @@ public class FumeShroom : FumePlant
     }
 
     /// <summary>
-    /// ÖØĞ´ÃüÖĞÂß¼­£º¾«Ó¢Ê±¸½´ø±ù¶³/¼õËÙ
+    /// é‡å†™å‘½ä¸­é€»è¾‘ï¼šç²¾è‹±æ—¶é™„å¸¦å†°å†»/å‡é€Ÿ
     /// </summary>
     protected override void OnHitZombie(BaseZombie zombie)
     {
@@ -52,7 +52,7 @@ public class FumeShroom : FumePlant
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÌØÊâ±ä»¯
+    /// èµ„å†æå‡çš„ç‰¹æ®Šå˜åŒ–
     /// </summary>
     protected override void SpecialEffect()
     {

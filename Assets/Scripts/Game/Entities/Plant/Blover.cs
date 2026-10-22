@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using UnityEngine;
 
 public class Blover : BasePlant
@@ -51,10 +51,10 @@ public class Blover : BasePlant
         {
             baseGroundPlant.RemoveFromBaseGroundPlant();
         }
-        // Í£Ö¹µ±Ç°ËùÓĞĞ­³Ì
+        // åœæ­¢å½“å‰æ‰€æœ‰åç¨‹
         StopAllCoroutines();
 
-        // ÔÚËÀÍöÊ±Á¢¼´¸üĞÂ¸ñ×Ó×´Ì¬
+        // åœ¨æ­»äº¡æ—¶ç«‹å³æ›´æ–°æ ¼å­çŠ¶æ€
         if (LevelManager.Instance != null && CellPosition != null)
         {
             GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);

@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,12 +6,12 @@ public class MagnetShroom : BasePlant
 {
     protected float baseDetectedRadius = 2.5f;
     /// <summary>
-    /// Ì½²â·¶Î§
+    /// æ¢æµ‹èŒƒå›´
     /// </summary>
     protected float detectedRadius;
     [SerializeField] protected bool detected;
     /// <summary>
-    /// µ±Ç°ÌúÆ÷Íâ¹Û
+    /// å½“å‰é“å™¨å¤–è§‚
     /// </summary>
     protected SpriteRenderer[] currentIrons = new SpriteRenderer[3];
     protected float baseCooldown = 15f;
@@ -29,7 +29,7 @@ public class MagnetShroom : BasePlant
         shroom = GetComponent<BaseShroom>();
         for (int i = 0; i < currentIrons.Length; i++)
         {
-            // ³õÊ¼»¯ÌúÆ÷Íâ¹Û£¨¿ÉÑ­»·ÀûÓÃ£©
+            // åˆå§‹åŒ–é“å™¨å¤–è§‚ï¼ˆå¯å¾ªç¯åˆ©ç”¨ï¼‰
             currentIrons[i] = new GameObject().AddComponent<SpriteRenderer>();
             currentIrons[i].sortingLayerName = "Character";
             currentIrons[i].sortingOrder = 99;
@@ -54,7 +54,7 @@ public class MagnetShroom : BasePlant
         {
             for (int i = 0; i < currentIrons.Length; i++)
             {
-                currentIrons[i].transform.DOKill(); // Í£Ö¹ËùÓĞ¶¯»­
+                currentIrons[i].transform.DOKill(); // åœæ­¢æ‰€æœ‰åŠ¨ç”»
                 Destroy(currentIrons[i].gameObject);
             }
         }
@@ -77,22 +77,22 @@ public class MagnetShroom : BasePlant
         }
         for (int i = 0; i < currentIrons.Length; i++)
         {
-            // Çå³ıÌúÆ÷Íâ¹Û
+            // æ¸…é™¤é“å™¨å¤–è§‚
             currentIrons[i].sprite = null;
             veterancySystem.Experiment += 25;
         }
-        // Çå³ı²éÕÒ±ê¼Ç
+        // æ¸…é™¤æŸ¥æ‰¾æ ‡è®°
         detected = false;
-        // ½øĞĞÒ»´Î¼ì²â
+        // è¿›è¡Œä¸€æ¬¡æ£€æµ‹
         UpdateIdle();
-        // Èç¹û¼ì²â³É¹¦
+        // å¦‚æœæ£€æµ‹æˆåŠŸ
         if (detected)
         {
-            // ¼ÌĞøÎüÈ¡ÌúÆ÷
+            // ç»§ç»­å¸å–é“å™¨
             Absort();
             return;
         }
-        // ·ñÔò»Ö¸´ÏĞÖÃ
+        // å¦åˆ™æ¢å¤é—²ç½®
         ChangeState(PlantState.Idle);
     }
 
@@ -104,7 +104,7 @@ public class MagnetShroom : BasePlant
 
     private void HandleEnemy()
     {
-        // ¼ì²â·¶Î§ÄÚÊÇ·ñ´æÔÚµĞÈË
+        // æ£€æµ‹èŒƒå›´å†…æ˜¯å¦å­˜åœ¨æ•Œäºº
         GameObject enemy = FindClostestEnemy();
         if (enemy == null)
             return;
@@ -116,9 +116,9 @@ public class MagnetShroom : BasePlant
         if (!CheckExistIron(character))
             return;
 
-        // ¸üĞÂ¼ì²â±ê¼Ç
+        // æ›´æ–°æ£€æµ‹æ ‡è®°
         detected = true;
-        // Ë¢ĞÂÀäÈ´
+        // åˆ·æ–°å†·å´
         currentTime = cooldown;
         ChangeState(PlantState.Action);
     }
@@ -129,9 +129,9 @@ public class MagnetShroom : BasePlant
         if (ladders[0] == null)
             return;
 
-        // ¸üĞÂ¼ì²â±ê¼Ç
+        // æ›´æ–°æ£€æµ‹æ ‡è®°
         detected = true;
-        // Ë¢ĞÂÀäÈ´
+        // åˆ·æ–°å†·å´
         currentTime = cooldown;
         ChangeState(PlantState.Action);
     }
@@ -140,7 +140,7 @@ public class MagnetShroom : BasePlant
     {
         for (int i = 0; i < absortCount; i++)
         {
-            // »ñÈ¡×î½üµÄµĞÈË
+            // è·å–æœ€è¿‘çš„æ•Œäºº
             GameObject enemy = FindClostestEnemy();
             Ladder[] ladders = FindClostestLadder();
             if (enemy == null && ladders[0] == null)
@@ -164,7 +164,7 @@ public class MagnetShroom : BasePlant
                     if (currentIrons[j].sprite != null)
                         continue;
 
-                    // ²¥·ÅÎüÊÕ¶¯»­
+                    // æ’­æ”¾å¸æ”¶åŠ¨ç”»
                     currentIrons[j].sprite = ironSprite;
                     currentIrons[j].transform.localScale = scale;
                     currentIrons[j].transform.position = position;
@@ -193,7 +193,7 @@ public class MagnetShroom : BasePlant
                     Vector3 offset = new(Random.Range(-0.2f, 0.5f), 0);
                     currentIrons[j].transform.DOMove(transform.position + offset, 1f).SetLink(gameObject);
 
-                    // Ïú»Ù»ò½ûÓÃÌİ×Ó
+                    // é”€æ¯æˆ–ç¦ç”¨æ¢¯å­
                     GameEvents.OnReturnToPool(ladders[ladderIndex].name, ladders[ladderIndex].gameObject);
                     ladderIndex++;
                 }
@@ -203,7 +203,7 @@ public class MagnetShroom : BasePlant
     }
 
     /// <summary>
-    /// »ñÈ¡×î½üº¬ÓĞÌúÆ÷µÄµĞÈË
+    /// è·å–æœ€è¿‘å«æœ‰é“å™¨çš„æ•Œäºº
     /// </summary>
     /// <returns></returns>
     private GameObject FindClostestEnemy()
@@ -241,7 +241,7 @@ public class MagnetShroom : BasePlant
     }
 
     /// <summary>
-    /// ¼ì²éÊÇ·ñ´æÔÚÌúÆ÷
+    /// æ£€æŸ¥æ˜¯å¦å­˜åœ¨é“å™¨
     /// </summary>
     /// <param name="character"></param>
     /// <returns></returns>
@@ -261,7 +261,7 @@ public class MagnetShroom : BasePlant
     }
 
     /// <summary>
-    /// ²éÕÒ²¢ÒÆ³ıÌúÆ÷
+    /// æŸ¥æ‰¾å¹¶ç§»é™¤é“å™¨
     /// </summary>
     /// <param name="character"></param>
     /// <returns></returns>
@@ -269,7 +269,7 @@ public class MagnetShroom : BasePlant
     {
         float baseScale = character.originSize / transform.localScale.x;
 
-        // ³¢ÊÔ´Ó·À¾ß×é¼ş²éÕÒ
+        // å°è¯•ä»é˜²å…·ç»„ä»¶æŸ¥æ‰¾
         if (character.TryGetComponent(out Armor armor))
         {
             for (int i = 0; i < character.ironArmor.Length; i++)
@@ -289,7 +289,7 @@ public class MagnetShroom : BasePlant
             }
         }
 
-        // Ö±½Ó´Ó SpriteRenderer ²éÕÒ
+        // ç›´æ¥ä» SpriteRenderer æŸ¥æ‰¾
         for (int i = 0; i < character.ironArmor.Length; i++)
         {
             if (character.ironArmor[i] == null) continue;
@@ -304,7 +304,7 @@ public class MagnetShroom : BasePlant
                 size = Mathf.Max(size, 1f);
                 scale = new Vector3(size, size, size);
 
-                // ´¥·¢ÊÂ¼ş²¢Çå³ıÌúÆ÷
+                // è§¦å‘äº‹ä»¶å¹¶æ¸…é™¤é“å™¨
                 character.OnIronItemLost?.Invoke();
                 renderer.sprite = null;
 
@@ -389,7 +389,7 @@ public class MagnetShroom : BasePlant
     }
 
     /// <summary>
-    /// ¼ì²éÊÇ·ñÎüµ½ÌúÆ÷
+    /// æ£€æŸ¥æ˜¯å¦å¸åˆ°é“å™¨
     /// </summary>
     public void CheckIron()
     {

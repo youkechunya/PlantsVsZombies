@@ -1,61 +1,61 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class GridBoxInfo
 {
     /// <summary>
-    /// Íø¸ñµØ°åÀàĞÍ
+    /// ç½‘æ ¼åœ°æ¿ç±»å‹
     /// </summary>
     public MapCellType groundType;
 
     /// <summary>
-    /// ¸ñ×ÓÖ÷ÒªÖ²Îï
+    /// æ ¼å­ä¸»è¦æ¤ç‰©
     /// </summary>
     public BasePlant mainPlant;
     /// <summary>
-    /// ¸ñ×ÓÄÚ¿ÉµşÖÖÖ²Îï
+    /// æ ¼å­å†…å¯å ç§æ¤ç‰©
     /// </summary>
     public List<BasePlant> stackablePlants = new();
     /// <summary>
-    /// ¸ñ×ÓÏÂµ××ùÖ²Îï
+    /// æ ¼å­ä¸‹åº•åº§æ¤ç‰©
     /// </summary>
     public BaseGroundPlant baseGroundPlant;
     /// <summary>
-    /// µÍ¿Õ·ÉĞĞÖ²Îï
+    /// ä½ç©ºé£è¡Œæ¤ç‰©
     /// </summary>
     public BasePlant lowFlyPlant;
     /// <summary>
-    /// ¸ß¿Õ·ÉĞĞÖ²Îï
+    /// é«˜ç©ºé£è¡Œæ¤ç‰©
     /// </summary>
     public BasePlant highFlyPlant;
 
     /// <summary>
-    /// Ä¹±®
+    /// å¢“ç¢‘
     /// </summary>
     public Tombstone tombstone = null;
 
     /// <summary>
-    /// Ïä×Ó
+    /// ç®±å­
     /// </summary>
     public bool hasCrate;
 
     /// <summary>
-    /// Æ¯¸¡Îï
+    /// æ¼‚æµ®ç‰©
     /// </summary>
     public GameObject floatObj = null;
 
     /// <summary>
-    /// Ìİ×Ó
+    /// æ¢¯å­
     /// </summary>
     public Ladder ladder = null;
 
     /// <summary>
-    /// ÊÇ·ñ¸²±ù
+    /// æ˜¯å¦è¦†å†°
     /// </summary>
     public bool hasIce;
 
     /// <summary>
-    /// ÊÇ·ñ´æÔÚµ¯¿Ó
+    /// æ˜¯å¦å­˜åœ¨å¼¹å‘
     /// </summary>
     public bool hasCrater;
 }

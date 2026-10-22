@@ -1,14 +1,14 @@
-using UnityEngine;
+锘縰sing UnityEngine;
 
 public class CobCannon : BasePlant, IAttackableCharacter
 {
     /// <summary>
-    /// 装填间隔
+    /// 瑁呭～闂撮殧
     /// </summary>
     protected float loadingDuration = 34.75f;
     protected float currentTime = 0;
     /// <summary>
-    /// 是否已经装填
+    /// 鏄惁宸茬粡瑁呭～
     /// </summary>
     protected bool loaded;
 

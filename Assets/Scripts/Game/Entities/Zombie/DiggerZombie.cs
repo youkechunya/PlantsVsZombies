@@ -1,4 +1,4 @@
-using UnityEngine;
+锘縰sing UnityEngine;
 
 public class DiggerZombie : BaseZombie
 {
@@ -107,7 +107,7 @@ public class DiggerZombie : BaseZombie
         }
         else
         {
-            // 检查前方是否有敌人
+            // 妫�鏌ュ墠鏂规槸鍚︽湁鏁屼汉
             RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
             if (detectedTarget)
             {

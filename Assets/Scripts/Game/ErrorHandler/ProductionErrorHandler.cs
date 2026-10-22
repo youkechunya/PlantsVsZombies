@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.IO;
 using TMPro;
 using UnityEngine;
@@ -9,7 +9,7 @@ using System.Reflection;
 public class ProductionErrorHandler : MonoBehaviour
 {
     [SerializeField] private GameObject errorPopupPrefab;
-    [SerializeField] private TMP_Text errorText; // ´íÎóµ¯´°µÄÎÄ±¾×é¼ş
+    [SerializeField] private TMP_Text errorText; // é”™è¯¯å¼¹çª—çš„æ–‡æœ¬ç»„ä»¶
 
     private string savePath;
     private const string errorFileName = "error.log";
@@ -19,17 +19,17 @@ public class ProductionErrorHandler : MonoBehaviour
 
     private void Start()
     {
-        // ³õÊ¼»¯Â·¾¶
+        // åˆå§‹åŒ–è·¯å¾„
         savePath = Application.persistentDataPath;
 
-        // È·±£Ä¿Â¼´æÔÚ
+        // ç¡®ä¿ç›®å½•å­˜åœ¨
         EnsureDirectoryExists();
 
-        // ÉèÖÃ¶ÑÕ»¸ú×ÙÀàĞÍÎªÍêÕû
+        // è®¾ç½®å †æ ˆè·Ÿè¸ªç±»å‹ä¸ºå®Œæ•´
         Application.SetStackTraceLogType(LogType.Error, StackTraceLogType.Full);
         Application.SetStackTraceLogType(LogType.Exception, StackTraceLogType.Full);
 
-        // ¶©ÔÄÈÕÖ¾ÊÂ¼ş£¨Ö»¶©ÔÄÖ÷Ïß³ÌµÄ£¬±ÜÃâÖØ¸´£©
+        // è®¢é˜…æ—¥å¿—äº‹ä»¶ï¼ˆåªè®¢é˜…ä¸»çº¿ç¨‹çš„ï¼Œé¿å…é‡å¤ï¼‰
         Application.logMessageReceived += OnProductionError;
     }
 
@@ -50,13 +50,13 @@ public class ProductionErrorHandler : MonoBehaviour
         }
         catch (Exception e)
         {
-            UnityEngine.Debug.LogError($"´´½¨ÈÕÖ¾Ä¿Â¼Ê§°Ü: {e.Message}");
+            UnityEngine.Debug.LogError($"åˆ›å»ºæ—¥å¿—ç›®å½•å¤±è´¥: {e.Message}");
         }
     }
 
     private void OnProductionError(string logString, string stackTrace, LogType type)
     {
-        // ·ÀÖ¹ÖØ¸´´¦Àí
+        // é˜²æ­¢é‡å¤å¤„ç†
         if (isRestarting || hasError) return;
 
         if (type == LogType.Error || type == LogType.Exception)
@@ -64,10 +64,10 @@ public class ProductionErrorHandler : MonoBehaviour
             hasError = true;
             isRestarting = true;
 
-            // ±£´æ´íÎóÈÕÖ¾£¨Ö»±£´æÒ»´Î£©
+            // ä¿å­˜é”™è¯¯æ—¥å¿—ï¼ˆåªä¿å­˜ä¸€æ¬¡ï¼‰
             SaveErrorLog(logString, stackTrace, type);
 
-            // ÏÔÊ¾´íÎóµ¯´°
+            // æ˜¾ç¤ºé”™è¯¯å¼¹çª—
             ShowPopup();
         }
     }
@@ -79,25 +79,25 @@ public class ProductionErrorHandler : MonoBehaviour
     }
 
     /// <summary>
-    /// ÓÃ»§µã»÷¹Ø±Õ°´Å¥Ê±µ÷ÓÃ£¨Èç¹û²»ÏëÖØÆô£©
+    /// ç”¨æˆ·ç‚¹å‡»å…³é—­æŒ‰é’®æ—¶è°ƒç”¨ï¼ˆå¦‚æœä¸æƒ³é‡å¯ï¼‰
     /// </summary>
     public void OnCloseButtonClick()
     {
         if (errorPopupPrefab != null)
             errorPopupPrefab.SetActive(false);
 
-        // ÖØÖÃ×´Ì¬£¬ÔÊĞí¼ÌĞøÓÎÏ·
+        // é‡ç½®çŠ¶æ€ï¼Œå…è®¸ç»§ç»­æ¸¸æˆ
         isRestarting = false;
         hasError = false;
     }
 
     /// <summary>
-    /// »ñÈ¡µ±Ç°µ÷ÓÃ¶ÑÕ»£¬²¢³¢ÊÔ¶¨Î»µ½¾ßÌåµÄ½Å±¾ºÍĞĞºÅ
+    /// è·å–å½“å‰è°ƒç”¨å †æ ˆï¼Œå¹¶å°è¯•å®šä½åˆ°å…·ä½“çš„è„šæœ¬å’Œè¡Œå·
     /// </summary>
     private string GetDetailedStackTrace()
     {
         StringBuilder sb = new();
-        sb.AppendLine("¡¾ÏêÏ¸¶ÑÕ»ĞÅÏ¢¡¿");
+        sb.AppendLine("ã€è¯¦ç»†å †æ ˆä¿¡æ¯ã€‘");
 
         try
         {
@@ -145,13 +145,13 @@ public class ProductionErrorHandler : MonoBehaviour
             }
             else
             {
-                sb.AppendLine("   [ÎŞ·¨»ñÈ¡ÏêÏ¸¶ÑÕ»£¬Ê¹ÓÃ»·¾³¶ÑÕ»:]");
+                sb.AppendLine("   [æ— æ³•è·å–è¯¦ç»†å †æ ˆï¼Œä½¿ç”¨ç¯å¢ƒå †æ ˆ:]");
                 sb.AppendLine(Environment.StackTrace);
             }
         }
         catch (Exception e)
         {
-            sb.AppendLine($"   [»ñÈ¡¶ÑÕ»ĞÅÏ¢Ê±³ö´í: {e.Message}]");
+            sb.AppendLine($"   [è·å–å †æ ˆä¿¡æ¯æ—¶å‡ºé”™: {e.Message}]");
             try
             {
                 sb.AppendLine(Environment.StackTrace);
@@ -163,7 +163,7 @@ public class ProductionErrorHandler : MonoBehaviour
     }
 
     /// <summary>
-    /// ³¢ÊÔ´Ó´íÎóĞÅÏ¢ÖĞÌáÈ¡½Å±¾Ãû³Æ
+    /// å°è¯•ä»é”™è¯¯ä¿¡æ¯ä¸­æå–è„šæœ¬åç§°
     /// </summary>
     private string ExtractScriptName(string logString)
     {
@@ -179,7 +179,7 @@ public class ProductionErrorHandler : MonoBehaviour
                 string fileName = Path.GetFileName(match.Groups[3].Value);
                 string lineNumber = match.Groups[4].Value;
 
-                return $"½Å±¾: {fileName}, Àà: {className}, ·½·¨: {methodName}, ĞĞºÅ: {lineNumber}";
+                return $"è„šæœ¬: {fileName}, ç±»: {className}, æ–¹æ³•: {methodName}, è¡Œå·: {lineNumber}";
             }
 
             pattern = @"\(at\s+Assets/(.+?\.cs):(\d+)\)";
@@ -189,19 +189,19 @@ public class ProductionErrorHandler : MonoBehaviour
             {
                 string fileName = Path.GetFileName(match.Groups[1].Value);
                 string lineNumber = match.Groups[2].Value;
-                return $"½Å±¾: {fileName}, ĞĞºÅ: {lineNumber}";
+                return $"è„šæœ¬: {fileName}, è¡Œå·: {lineNumber}";
             }
 
-            return "ÎŞ·¨´Ó´íÎóĞÅÏ¢ÖĞÌáÈ¡½Å±¾Î»ÖÃ";
+            return "æ— æ³•ä»é”™è¯¯ä¿¡æ¯ä¸­æå–è„šæœ¬ä½ç½®";
         }
         catch
         {
-            return "ÌáÈ¡½Å±¾ĞÅÏ¢Ê§°Ü";
+            return "æå–è„šæœ¬ä¿¡æ¯å¤±è´¥";
         }
     }
 
     /// <summary>
-    /// »ñÈ¡µ±Ç°¼¤»îµÄGameObjectĞÅÏ¢
+    /// è·å–å½“å‰æ¿€æ´»çš„GameObjectä¿¡æ¯
     /// </summary>
     private string GetActiveGameObjectInfo()
     {
@@ -223,18 +223,18 @@ public class ProductionErrorHandler : MonoBehaviour
                             string compName = comp.GetType().Name;
                             if (compName.Contains("Plant") || compName.Contains("Place") || compName.Contains("Zombie"))
                             {
-                                return $"Ïà¹Ø¶ÔÏó: {obj.name}, ×é¼ş: {compName}";
+                                return $"ç›¸å…³å¯¹è±¡: {obj.name}, ç»„ä»¶: {compName}";
                             }
                         }
                     }
                 }
             }
 
-            return $"³¡¾°ÖĞ¼¤»î¶ÔÏóÊıÁ¿: {activeCount}";
+            return $"åœºæ™¯ä¸­æ¿€æ´»å¯¹è±¡æ•°é‡: {activeCount}";
         }
         catch
         {
-            return "ÎŞ·¨»ñÈ¡¶ÔÏóĞÅÏ¢";
+            return "æ— æ³•è·å–å¯¹è±¡ä¿¡æ¯";
         }
     }
 
@@ -246,56 +246,56 @@ public class ProductionErrorHandler : MonoBehaviour
 
             StringBuilder sb = new();
 
-            // Ìí¼Ó·Ö¸ôÏßºÍ±êÌâ
+            // æ·»åŠ åˆ†éš”çº¿å’Œæ ‡é¢˜
             sb.AppendLine(new string('=', 100));
             sb.AppendLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}]");
-            sb.AppendLine($"ÈÕÖ¾ÀàĞÍ: {type}");
-            sb.AppendLine($"´íÎóÄÚÈİ: {logString}");
+            sb.AppendLine($"æ—¥å¿—ç±»å‹: {type}");
+            sb.AppendLine($"é”™è¯¯å†…å®¹: {logString}");
 
-            // ¼ì²éÊÇ·ñÓĞ¶ÑÕ»ĞÅÏ¢
+            // æ£€æŸ¥æ˜¯å¦æœ‰å †æ ˆä¿¡æ¯
             if (string.IsNullOrEmpty(stackTrace) || stackTrace.Trim() == "")
             {
-                sb.AppendLine("¡¾¾¯¸æ¡¿¶ÑÕ»ĞÅÏ¢Îª¿Õ£¡ÕıÔÚ³¢ÊÔÖ÷¶¯»ñÈ¡...");
+                sb.AppendLine("ã€è­¦å‘Šã€‘å †æ ˆä¿¡æ¯ä¸ºç©ºï¼æ­£åœ¨å°è¯•ä¸»åŠ¨è·å–...");
                 sb.AppendLine();
 
-                // ³¢ÊÔ´Ó´íÎóĞÅÏ¢ÖĞÌáÈ¡½Å±¾Î»ÖÃ
+                // å°è¯•ä»é”™è¯¯ä¿¡æ¯ä¸­æå–è„šæœ¬ä½ç½®
                 string scriptInfo = ExtractScriptName(logString);
-                sb.AppendLine($"´Ó´íÎóĞÅÏ¢ÌáÈ¡: {scriptInfo}");
+                sb.AppendLine($"ä»é”™è¯¯ä¿¡æ¯æå–: {scriptInfo}");
                 sb.AppendLine();
 
-                // »ñÈ¡ÏêÏ¸µÄ¶ÑÕ»ĞÅÏ¢
+                // è·å–è¯¦ç»†çš„å †æ ˆä¿¡æ¯
                 string detailedStack = GetDetailedStackTrace();
                 sb.AppendLine(detailedStack);
                 sb.AppendLine();
 
-                // »ñÈ¡¶ÔÏóĞÅÏ¢
-                sb.AppendLine($"¶ÔÏóĞÅÏ¢: {GetActiveGameObjectInfo()}");
+                // è·å–å¯¹è±¡ä¿¡æ¯
+                sb.AppendLine($"å¯¹è±¡ä¿¡æ¯: {GetActiveGameObjectInfo()}");
                 sb.AppendLine();
 
-                // Ìí¼Ó¿ÉÄÜµÄ¹ØÁªĞÅÏ¢
-                sb.AppendLine("¡¾¿ÉÄÜÏà¹ØµÄ½Å±¾ĞÅÏ¢¡¿");
+                // æ·»åŠ å¯èƒ½çš„å…³è”ä¿¡æ¯
+                sb.AppendLine("ã€å¯èƒ½ç›¸å…³çš„è„šæœ¬ä¿¡æ¯ã€‘");
 
                 string[] commonScripts = { "BeforePlace", "BasePlant", "Seed", "GridManager", "LevelManager", "BaseZombie" };
                 foreach (string scriptName in commonScripts)
                 {
                     if (logString.Contains(scriptName))
                     {
-                        sb.AppendLine($"   - ´íÎó¿ÉÄÜÉæ¼°½Å±¾: {scriptName}");
+                        sb.AppendLine($"   - é”™è¯¯å¯èƒ½æ¶‰åŠè„šæœ¬: {scriptName}");
                     }
                 }
 
-                // »ñÈ¡µ±Ç°ËùÓĞ¼¤»îµÄ BeforePlace ¶ÔÏó£¨Èç¹ûÓĞ£©
+                // è·å–å½“å‰æ‰€æœ‰æ¿€æ´»çš„ BeforePlace å¯¹è±¡ï¼ˆå¦‚æœæœ‰ï¼‰
                 try
                 {
                     var beforePlaces = UnityEngine.Object.FindObjectsOfType<BaseTip>();
                     if (beforePlaces.Length > 0)
                     {
-                        sb.AppendLine($"   - µ±Ç°¼¤»îµÄ BeforePlace ¶ÔÏóÊıÁ¿: {beforePlaces.Length}");
+                        sb.AppendLine($"   - å½“å‰æ¿€æ´»çš„ BeforePlace å¯¹è±¡æ•°é‡: {beforePlaces.Length}");
                         foreach (var bp in beforePlaces)
                         {
                             if (bp != null && bp.gameObject.activeInHierarchy)
                             {
-                                sb.AppendLine($"     * {bp.gameObject.name} (Î»ÖÃ: {bp.transform.position})");
+                                sb.AppendLine($"     * {bp.gameObject.name} (ä½ç½®: {bp.transform.position})");
                             }
                         }
                     }
@@ -304,35 +304,35 @@ public class ProductionErrorHandler : MonoBehaviour
             }
             else
             {
-                sb.AppendLine($"¶ÑÕ»ĞÅÏ¢: {stackTrace}");
+                sb.AppendLine($"å †æ ˆä¿¡æ¯: {stackTrace}");
 
-                // ¼´Ê¹ÓĞ¶ÑÕ»£¬Ò²³¢ÊÔÌáÈ¡½Å±¾ĞÅÏ¢×÷Îª²¹³ä
+                // å³ä½¿æœ‰å †æ ˆï¼Œä¹Ÿå°è¯•æå–è„šæœ¬ä¿¡æ¯ä½œä¸ºè¡¥å……
                 string scriptInfo = ExtractScriptName(logString);
                 if (!string.IsNullOrEmpty(scriptInfo))
                 {
-                    sb.AppendLine($"´Ó´íÎóĞÅÏ¢ÌáÈ¡: {scriptInfo}");
+                    sb.AppendLine($"ä»é”™è¯¯ä¿¡æ¯æå–: {scriptInfo}");
                 }
             }
 
-            // Ìí¼ÓÏµÍ³ĞÅÏ¢
+            // æ·»åŠ ç³»ç»Ÿä¿¡æ¯
             sb.AppendLine();
-            sb.AppendLine("¡¾ÏµÍ³ĞÅÏ¢¡¿");
-            sb.AppendLine($"³¡¾°: {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}");
-            sb.AppendLine($"ÔËĞĞÊ±¼ä: {Time.realtimeSinceStartup:F2}Ãë");
+            sb.AppendLine("ã€ç³»ç»Ÿä¿¡æ¯ã€‘");
+            sb.AppendLine($"åœºæ™¯: {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}");
+            sb.AppendLine($"è¿è¡Œæ—¶é—´: {Time.realtimeSinceStartup:F2}ç§’");
             sb.AppendLine(new string('-', 100));
             sb.AppendLine();
 
-            // Ö»Ğ´ÈëÒ»¸öÎÄ¼ş
+            // åªå†™å…¥ä¸€ä¸ªæ–‡ä»¶
             File.AppendAllText(savePath + errorFileName, sb.ToString());
 
-            // ¿ØÖÆÌ¨Êä³ö
-            UnityEngine.Debug.Log($"´íÎóÒÑ¼ÇÂ¼µ½: {savePath + errorFileName}");
+            // æ§åˆ¶å°è¾“å‡º
+            UnityEngine.Debug.Log($"é”™è¯¯å·²è®°å½•åˆ°: {savePath + errorFileName}");
         }
         catch (Exception e)
         {
-            UnityEngine.Debug.LogError($"±£´æ´íÎóÈÕÖ¾Ê§°Ü: {e.Message}");
+            UnityEngine.Debug.LogError($"ä¿å­˜é”™è¯¯æ—¥å¿—å¤±è´¥: {e.Message}");
 
-            // ³¢ÊÔ±£´æµ½ÁÙÊ±Ä¿Â¼
+            // å°è¯•ä¿å­˜åˆ°ä¸´æ—¶ç›®å½•
             try
             {
                 string tempPath = Path.GetTempPath();

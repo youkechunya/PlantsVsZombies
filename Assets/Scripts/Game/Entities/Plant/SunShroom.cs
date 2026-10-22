@@ -1,4 +1,4 @@
-using DG.Tweening;
+锘縰sing DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
@@ -28,7 +28,7 @@ public class SunShroom : SunFlower
         shroom = GetComponent<BaseShroom>();
         if (shroom == null)
         {
-            Debug.LogError("铸币又忘了加脚本啦！");
+            Debug.LogError("閾稿竵鍙堝繕浜嗗姞鑴氭湰鍟︼紒");
             return;
         }
         base.Awake();

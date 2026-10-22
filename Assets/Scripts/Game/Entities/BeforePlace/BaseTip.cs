@@ -1,53 +1,53 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// ·ÅÖÃÖ²ÎïÇ°µÄ½Å±¾
+/// æ”¾ç½®æ¤ç‰©å‰çš„è„šæœ¬
 /// </summary>
 public class BaseTip : MonoBehaviour, IReturnable
 {
     protected SpriteRenderer spriteRenderer;
 
     /// <summary>
-    /// ×î´óÊó±êÆ«ÒÆÎ»ÖÃ£¨ÅĞ¶ÏÊÇ·ñÔÚÆÁÄ»ÄÚ£©
+    /// æœ€å¤§é¼ æ ‡åç§»ä½ç½®ï¼ˆåˆ¤æ–­æ˜¯å¦åœ¨å±å¹•å†…ï¼‰
     /// </summary>
     protected const float MAX_POSITION_MAGNITUDE = 100f;
 
     /// <summary>
-    /// ÊÇ·ñÒÑ¾­·ÅÖÃ
+    /// æ˜¯å¦å·²ç»æ”¾ç½®
     /// </summary>
     protected bool place;
     /// <summary>
-    /// Êó±êÎ»ÖÃ
+    /// é¼ æ ‡ä½ç½®
     /// </summary>
     protected Vector3 mousePos;
 
     /// <summary>
-    /// Ô¤·ÅÖÃÌå
+    /// é¢„æ”¾ç½®ä½“
     /// </summary>
     protected List<GameObject> tips = new();
 
     /// <summary>
-    /// ¸ñ×Ó×ø±ê£¨ÕûÊı£¬ÓÃÓÚÂß¼­ÅĞ¶¨£©
+    /// æ ¼å­åæ ‡ï¼ˆæ•´æ•°ï¼Œç”¨äºé€»è¾‘åˆ¤å®šï¼‰
     /// </summary>
     protected Vector3Int cellPosition;
 
     /// <summary>
-    /// Ô¤ÖÆÌå
+    /// é¢„åˆ¶ä½“
     /// </summary>
     protected GameObject character;
     /// <summary>
-    /// ÎïÌå½Å±¾
+    /// ç‰©ä½“è„šæœ¬
     /// </summary>
     protected DamageableObject DamageableObject { get; private set; }
     /// <summary>
-    /// ·ÑÓÃ
+    /// è´¹ç”¨
     /// </summary>
     protected int cost;
 
     /// <summary>
-    /// Ä¿±êÎ»ÖÃ
+    /// ç›®æ ‡ä½ç½®
     /// </summary>
     protected Vector3 targetPosition;
 
@@ -64,13 +64,13 @@ public class BaseTip : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ³õÊ¼»¯
+    /// åˆå§‹åŒ–
     /// </summary>
     public virtual void Initialized()
     {
-        // ³õÊ¼»¯¼´µã»÷ÖÖ×Óºó²úÉúµÄÖ²ÎïÔ¤ÖÆÌå£¬´ËÊ±±Ø¶¨Ã»±»ÖÖÖ²ÔÚ²İÆºÉÏ
+        // åˆå§‹åŒ–å³ç‚¹å‡»ç§å­åäº§ç”Ÿçš„æ¤ç‰©é¢„åˆ¶ä½“ï¼Œæ­¤æ—¶å¿…å®šæ²¡è¢«ç§æ¤åœ¨è‰åªä¸Š
         place = false;
-        // ¶©ÔÄÊÂ¼ş
+        // è®¢é˜…äº‹ä»¶
         SubscribeEvents();
 
         onRoof = LevelManager.Instance.levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof;
@@ -78,7 +78,7 @@ public class BaseTip : MonoBehaviour, IReturnable
 
     protected void InitializedTip()
     {
-        // ´Ó¶ÔÏó³ØÖĞ»ñÈ¡¶ÔÓ¦ÌáÊ¾Ìå
+        // ä»å¯¹è±¡æ± ä¸­è·å–å¯¹åº”æç¤ºä½“
         GameObject tip = ObjectPool.Instance.GetFromPool(name.Replace("(Clone)", "").Trim());
         tip.GetComponent<SpriteRenderer>().sortingOrder = 0;
         tip.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
@@ -88,11 +88,11 @@ public class BaseTip : MonoBehaviour, IReturnable
 
     void Update()
     {
-        // Èç¹ûÒÑ¾­ÖÖÖ²ÔòÖ±½ÓÌø³ö
+        // å¦‚æœå·²ç»ç§æ¤åˆ™ç›´æ¥è·³å‡º
         if (place)
             return;
 
-        // »ñÈ¡Êó±êµÄÊÀ½ç×ø±ê
+        // è·å–é¼ æ ‡çš„ä¸–ç•Œåæ ‡
         mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
         if (onRoof)
@@ -103,10 +103,10 @@ public class BaseTip : MonoBehaviour, IReturnable
                 GridManager.Instance.RoofRightGrid(LevelRecorder.Instance.CurrentMap);
         }
 
-        // ¸üĞÂµ±Ç°Î»ÖÃ
+        // æ›´æ–°å½“å‰ä½ç½®
         transform.position = mousePos;
 
-        // »ñÈ¡¾«È·µÄ¸ñ×Ó×ø±ê£¨»ùÓÚ¾àÀë¼ì²â£©
+        // è·å–ç²¾ç¡®çš„æ ¼å­åæ ‡ï¼ˆåŸºäºè·ç¦»æ£€æµ‹ï¼‰
         cellPosition = GetPreciseCellPosition(mousePos);
 
         bool canPlace = TipShowableCondition();
@@ -124,14 +124,14 @@ public class BaseTip : MonoBehaviour, IReturnable
     protected virtual bool TipShowableCondition() { return true; }
 
     /// <summary>
-    /// ¾«È·»ñÈ¡µÈ¾àÍø¸ñµÄ¸ñ×Ó×ø±ê£¨»ùÓÚ¾àÀë¼ì²â£©
+    /// ç²¾ç¡®è·å–ç­‰è·ç½‘æ ¼çš„æ ¼å­åæ ‡ï¼ˆåŸºäºè·ç¦»æ£€æµ‹ï¼‰
     /// </summary>
     private Vector3Int GetPreciseCellPosition(Vector3 worldPos)
     {
-        // ÏÈÓÃ WorldToCell »ñÈ¡»ù´¡¸ñ×Ó×ø±ê
+        // å…ˆç”¨ WorldToCell è·å–åŸºç¡€æ ¼å­åæ ‡
         Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
 
-        // °ÑÊó±êÊÀ½ç×ø±êÍ¶Ó°µ½ÆÁÄ»¿Õ¼ä
+        // æŠŠé¼ æ ‡ä¸–ç•Œåæ ‡æŠ•å½±åˆ°å±å¹•ç©ºé—´
         Vector3 mouseScreenPos = mainCamera.WorldToScreenPoint(worldPos);
 
         int searchRange = 3;
@@ -144,13 +144,13 @@ public class BaseTip : MonoBehaviour, IReturnable
             {
                 Vector3Int testCell = new(baseCell.x + dx, baseCell.y + dy, 0);
 
-                // »ñÈ¡¸ñ×ÓÖĞĞÄµÄÊÀ½ç×ø±ê
+                // è·å–æ ¼å­ä¸­å¿ƒçš„ä¸–ç•Œåæ ‡
                 Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
 
-                // °Ñ¸ñ×ÓÖĞĞÄÒ²Í¶Ó°µ½ÆÁÄ»¿Õ¼ä
+                // æŠŠæ ¼å­ä¸­å¿ƒä¹ŸæŠ•å½±åˆ°å±å¹•ç©ºé—´
                 Vector3 cellScreenPos = mainCamera.WorldToScreenPoint(cellCenter);
 
-                // ÔÚÆÁÄ»¿Õ¼ä±È½Ï¾àÀë£¨Ö»¿¼ÂÇ X ºÍ Y£¬ºöÂÔÉî¶È£©
+                // åœ¨å±å¹•ç©ºé—´æ¯”è¾ƒè·ç¦»ï¼ˆåªè€ƒè™‘ X å’Œ Yï¼Œå¿½ç•¥æ·±åº¦ï¼‰
                 float distance = Vector2.Distance(
                     new(mouseScreenPos.x, mouseScreenPos.y),
                     new(cellScreenPos.x, cellScreenPos.y)
@@ -168,7 +168,7 @@ public class BaseTip : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ¸üĞÂµ±Ç° Tip µÄÎ»ÖÃ
+    /// æ›´æ–°å½“å‰ Tip çš„ä½ç½®
     /// </summary>
     protected virtual void UpdateTipPosition()
     {
@@ -176,7 +176,7 @@ public class BaseTip : MonoBehaviour, IReturnable
             return;
 
         Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
-        // Ê¹ÓÃ¾«È·µÄ¸¡µãÊıÖĞĞÄÎ»ÖÃ
+        // ä½¿ç”¨ç²¾ç¡®çš„æµ®ç‚¹æ•°ä¸­å¿ƒä½ç½®
         Vector3 targetPos = cellCenterWorldPos;
         if (DamageableObject is BaseCharacter character)
             targetPos += character.spawnOffset;
@@ -197,20 +197,20 @@ public class BaseTip : MonoBehaviour, IReturnable
     {
         if (this == null || gameObject == null || !gameObject.activeInHierarchy)
         {
-            Debug.LogWarning("BeforePlace ¶ÔÏóÒÑÏú»Ù»òÎ´¼¤»î£¬ºöÂÔ·ÅÖÃÊÂ¼ş");
+            Debug.LogWarning("BeforePlace å¯¹è±¡å·²é”€æ¯æˆ–æœªæ¿€æ´»ï¼Œå¿½ç•¥æ”¾ç½®äº‹ä»¶");
             return;
         }
 
-        // ¼ì²éÖ²ÎïÊÇ·ñÔÚÆÁÄ»ÄÚ£¨Ã»ÓĞ±»ÒÆ³öÆÁÄ»£©
+        // æ£€æŸ¥æ¤ç‰©æ˜¯å¦åœ¨å±å¹•å†…ï¼ˆæ²¡æœ‰è¢«ç§»å‡ºå±å¹•ï¼‰
         if (Mathf.Abs(transform.position.x) > MAX_POSITION_MAGNITUDE || Mathf.Abs(transform.position.y) > MAX_POSITION_MAGNITUDE)
         {
-            Debug.LogWarning("Ö²ÎïÎ»ÖÃÒì³££¬ºöÂÔ·ÅÖÃ");
+            Debug.LogWarning("æ¤ç‰©ä½ç½®å¼‚å¸¸ï¼Œå¿½ç•¥æ”¾ç½®");
             return;
         }
 
         if (cellPosition == Vector3Int.zero && transform.position != Vector3.zero)
         {
-            Debug.LogWarning("¸ñ×Ó×ø±êÎ´¸üĞÂ£¬ÖØĞÂ¼ÆËã");
+            Debug.LogWarning("æ ¼å­åæ ‡æœªæ›´æ–°ï¼Œé‡æ–°è®¡ç®—");
             cellPosition = GetPreciseCellPosition(transform.position);
         }
         bool canPlace = PlaceCondition();
@@ -230,7 +230,7 @@ public class BaseTip : MonoBehaviour, IReturnable
 
     protected virtual void ExecutePlaceTip()
     {
-        // Èç¹ûÓĞÌáÊ¾ÌåÔò½«ÌáÊ¾Ìå¶ª»Ø¶ÔÏó³Ø
+        // å¦‚æœæœ‰æç¤ºä½“åˆ™å°†æç¤ºä½“ä¸¢å›å¯¹è±¡æ± 
         if (tips.Count != 0)
         {
             foreach (var tip in tips)
@@ -242,7 +242,7 @@ public class BaseTip : MonoBehaviour, IReturnable
 
     public virtual void Cancel()
     {
-        // Èç¹ûÓĞÌáÊ¾ÌåÔò½«ÌáÊ¾Ìå¶ª»Ø¶ÔÏó³Ø
+        // å¦‚æœæœ‰æç¤ºä½“åˆ™å°†æç¤ºä½“ä¸¢å›å¯¹è±¡æ± 
         if (tips.Count != 0)
         {
             foreach (var tip in tips)

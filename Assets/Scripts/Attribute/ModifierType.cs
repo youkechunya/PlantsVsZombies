@@ -1,18 +1,18 @@
-/// <summary>
-/// ¼ÆËãÀàĞÍ
+ï»¿/// <summary>
+/// è®¡ç®—ç±»å‹
 /// </summary>
 public enum ModifierType
 {
     /// <summary>
-    /// Ïà¼Ó
+    /// ç›¸åŠ 
     /// </summary>
     Add,
     /// <summary>
-    /// °Ù·Ö±È
+    /// ç™¾åˆ†æ¯”
     /// </summary>
     Percent,
     /// <summary>
-    /// ±¶Êı
+    /// å€æ•°
     /// </summary>
     Mutiple
 }

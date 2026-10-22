@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,30 +8,30 @@ public class MapConfig : ScriptableObject
     [Serializable]
     public class Map
     {
-        [Header("µØ¿éÅäÖÃ")]
+        [Header("åœ°å—é…ç½®")]
         public Sprite mapSprite;
         public Vector3 mapPosition = new(1.6f, 0, 0);
         public float mapScale = 1;
 
-        [Header("Ë®³ØÅäÖÃ")]
+        [Header("æ°´æ± é…ç½®")]
         public bool hasPool;
         public Vector3 poolPosition = new(0.726f, -0.6125f, 0);
         public Vector3 poolScale = new(7.2f, 1.5f);
 
-        [Header("Îİ¶¥ÅäÖÃ")]
+        [Header("å±‹é¡¶é…ç½®")]
         public bool onRoof;
 
-        [Header("Ïà»ú×ø±ê")]
+        [Header("ç›¸æœºåæ ‡")]
         public Vector2 cameraPosition;
 
-        [Header("±ß½çÉèÖÃ")]
+        [Header("è¾¹ç•Œè®¾ç½®")]
         public float top;
         public float bottom;
         public float left;
         public float right;
     }
 
-    [Header("µØÍ¼ÅäÖÃ")]
+    [Header("åœ°å›¾é…ç½®")]
     public List<Map> maps;
     public bool spawnSun;
 }

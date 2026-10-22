@@ -1,7 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// ÓÃÓÚ¹ÜÀí Sprite µÄÅö×²
+/// ç”¨äºç®¡ç† Sprite çš„ç¢°æ’
 /// </summary>
 public class CursorTrigger : MonoBehaviour
 {

@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -34,7 +34,7 @@ public class Squash : BasePlant, IAttackableCharacter
 
     protected override void UpdateIdle()
     {
-        // »ñÈ¡·¶Î§ÄÚµÄ½©Ê¬
+        // è·å–èŒƒå›´å†…çš„åƒµå°¸
         RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, 1.2f, enemyLayer);
 
         if (hit.collider == null)
@@ -129,10 +129,10 @@ public class Squash : BasePlant, IAttackableCharacter
         {
             baseGroundPlant.RemoveFromBaseGroundPlant();
         }
-        // Í£Ö¹µ±Ç°ËùÓĞĞ­³Ì
+        // åœæ­¢å½“å‰æ‰€æœ‰åç¨‹
         StopAllCoroutines();
 
-        // ÔÚËÀÍöÊ±Á¢¼´¸üĞÂ¸ñ×Ó×´Ì¬
+        // åœ¨æ­»äº¡æ—¶ç«‹å³æ›´æ–°æ ¼å­çŠ¶æ€
         if (LevelManager.Instance != null && CellPosition != null)
         {
             GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class ConveyorbeltSeed : Seed
@@ -30,10 +30,10 @@ public class ConveyorbeltSeed : Seed
 
         if (distanceToLeftSeed < 50f)
         {
-            // Èç¹û¿¿µÃÌ«½ü£¬Ö±½ÓÉèÖÃµ½ÕıÈ·Î»ÖÃ£¨¶ø²»ÊÇÀÛ¼ÓÎ»ÒÆ£©
+            // å¦‚æœé å¾—å¤ªè¿‘ï¼Œç›´æ¥è®¾ç½®åˆ°æ­£ç¡®ä½ç½®ï¼ˆè€Œä¸æ˜¯ç´¯åŠ ä½ç§»ï¼‰
             if (distanceToLeftSeed < 40f && distanceToLeftSeed > 0)
             {
-                // »ñÈ¡×ó±ß×î½üµÄÖÖ×ÓµÄÊµ¼ÊÎ»ÖÃ
+                // è·å–å·¦è¾¹æœ€è¿‘çš„ç§å­çš„å®é™…ä½ç½®
                 GameObject leftSeed = GetLeftNearestSeed();
                 if (leftSeed != null)
                 {
@@ -102,7 +102,7 @@ public class ConveyorbeltSeed : Seed
     }
 
     /// <summary>
-    /// »ñÈ¡Óë×ó±ß×î½üÖÖ×ÓµÄ¾àÀë
+    /// è·å–ä¸å·¦è¾¹æœ€è¿‘ç§å­çš„è·ç¦»
     /// </summary>
     private float GetDistanceToLeftSeed()
     {
@@ -118,7 +118,7 @@ public class ConveyorbeltSeed : Seed
 
             Vector2 otherPos = otherRect.anchoredPosition;
 
-            // ¼ì²éÊÇ·ñÔÚ×ó±ß
+            // æ£€æŸ¥æ˜¯å¦åœ¨å·¦è¾¹
             if (otherPos.x < myPos.x)
             {
                 float distance = myPos.x - otherPos.x;

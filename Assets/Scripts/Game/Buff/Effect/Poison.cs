@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [CreateAssetMenu(menuName = "PVZ/Buff/Poison")]
 public class Poison : BuffEffectAsset
@@ -13,12 +13,12 @@ public class Poison : BuffEffectAsset
     }
 
     /// <summary>
-    /// °Ù·Ö±ÈÉËº¦
+    /// ç™¾åˆ†æ¯”ä¼¤å®³
     /// </summary>
     private class PercentDamage : IBuffEffect
     {
         /// <summary>
-        /// °Ù·Ö±È
+        /// ç™¾åˆ†æ¯”
         /// </summary>
         public float percent;
         public DamageType damageType;
@@ -42,12 +42,12 @@ public class Poison : BuffEffectAsset
         {
             if (buff == null)
             {
-                Debug.LogWarning("[Poison] ¾¯¸æ£ºPoison ´«ÈëµÄ Buff Îª¿Õ£¡");
+                Debug.LogWarning("[Poison] è­¦å‘Šï¼šPoison ä¼ å…¥çš„ Buff ä¸ºç©ºï¼");
                 return;
             }
             if (buff.target == null)
             {
-                Debug.LogWarning("[Poison] ¾¯¸æ£ºPoison ´«ÈëµÄ Buff.target Îª¿Õ£¡");
+                Debug.LogWarning("[Poison] è­¦å‘Šï¼šPoison ä¼ å…¥çš„ Buff.target ä¸ºç©ºï¼");
                 return;
             }
 

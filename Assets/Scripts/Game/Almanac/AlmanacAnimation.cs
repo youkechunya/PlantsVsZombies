@@ -1,4 +1,4 @@
-using UnityEngine;
+锘縰sing UnityEngine;
 
 public class AlmanacAnimation : MonoBehaviour
 {
@@ -11,7 +11,7 @@ public class AlmanacAnimation : MonoBehaviour
 
     private void OnEnable()
     {
-        // 查看 Animator 里是否有 almanac 参数
+        // 鏌ョ湅 Animator 閲屾槸鍚︽湁 almanac 鍙傛暟
         if (Util.HasParameter(anim, "Almanac"))
             anim.SetTrigger("Almanac");
         else

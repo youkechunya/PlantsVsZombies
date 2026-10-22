@@ -1,23 +1,23 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class GargantuarZombie : BaseZombie
 {
     /// <summary>
-    /// ±¬Õ¨Îï
+    /// çˆ†ç‚¸ç‰©
     /// </summary>
     [SerializeField] protected GameObject explosion;
     /// <summary>
-    /// ±¬Õ¨´¥·¢Æ÷
+    /// çˆ†ç‚¸è§¦å‘å™¨
     /// </summary>
     [SerializeField] protected GameObject explosionTrigger;
     /// <summary>
-    /// ±¬Õ¨ÉùÒô
+    /// çˆ†ç‚¸å£°éŸ³
     /// </summary>
     [SerializeField] protected AudioClip explosionSound;
     /// <summary>
-    /// ±¬Õ¨·¶Î§
+    /// çˆ†ç‚¸èŒƒå›´
     /// </summary>
     [SerializeField] protected float explodeRange = 1f;
     [SerializeField] protected Transform explosionPosition;
@@ -64,7 +64,7 @@ public class GargantuarZombie : BaseZombie
     protected override void DeadEvent()
     {
         animator.speed = 1;
-        // Èç¹ûÊÇ±»»Ò½ıÖ²ÎïÃëÉ±
+        // å¦‚æœæ˜¯è¢«ç°çƒ¬æ¤ç‰©ç§’æ€
         if (charred)
         {
             int nauseousLayer = animator.GetLayerIndex("Imp");
@@ -91,7 +91,7 @@ public class GargantuarZombie : BaseZombie
 
         if (damageableObject is BasePlant plant)
         {
-            // ¶Ô¸ñ×ÓËùÓĞÖ²ÎïµÄÉËº¦ÅĞ¶¨
+            // å¯¹æ ¼å­æ‰€æœ‰æ¤ç‰©çš„ä¼¤å®³åˆ¤å®š
             BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             do
             {
@@ -123,7 +123,7 @@ public class GargantuarZombie : BaseZombie
             }
         }
 
-        // ¹¥»÷ºóÁ¢¼´¼ì²éÖ²ÎïÊÇ·ñ±»´İ»Ù
+        // æ”»å‡»åç«‹å³æ£€æŸ¥æ¤ç‰©æ˜¯å¦è¢«æ‘§æ¯
         if (!targetEnemy.activeInHierarchy)
         {
             targetEnemy = null;

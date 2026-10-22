@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Í¶ÊÖÖ²Îï
+/// æŠ•æ‰‹æ¤ç‰©
 /// </summary>
 public class Pult : AttackerPlant
 {

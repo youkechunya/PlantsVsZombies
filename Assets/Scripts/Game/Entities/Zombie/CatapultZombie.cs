@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class CatapultZombie : BaseZombie
@@ -10,11 +10,11 @@ public class CatapultZombie : BaseZombie
     [SerializeField] private int basketballRemain = 20;
 
     /// <summary>
-    /// ¿É·¢Éä×Óµ¯
+    /// å¯å‘å°„å­å¼¹
     /// </summary>
     [SerializeField] protected GameObject[] projectile;
     /// <summary>
-    /// ×Óµ¯
+    /// å­å¼¹
     /// </summary>
     [SerializeField] protected GameObject currentProjectile;
 
@@ -42,10 +42,10 @@ public class CatapultZombie : BaseZombie
             Dead(null);
         }
 
-        // ½üÕ½¼ì²â
+        // è¿‘æˆ˜æ£€æµ‹
         MeleeCheck();
 
-        // Ô¶³Ì¹¥»÷¼ì²â
+        // è¿œç¨‹æ”»å‡»æ£€æµ‹
         BasketballCheck();
     }
 
@@ -121,7 +121,7 @@ public class CatapultZombie : BaseZombie
         {
             animator.SetTrigger("Dead");
         }
-        // Èç¹ûÊÇ±»»Ò½ıÉÕËÀ
+        // å¦‚æœæ˜¯è¢«ç°çƒ¬çƒ§æ­»
         else
         {
             animator.SetTrigger("BeCharred");

@@ -1,4 +1,4 @@
-using DG.Tweening;
+Ôªøusing DG.Tweening;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -18,7 +18,7 @@ public class SelectedGame : MonoBehaviour
     [SerializeField] private List<PropType> props;
 
     /// <summary>
-    /// πÿø®≈‰÷√
+    /// ÂÖ≥Âç°ÈÖçÁΩÆ
     /// </summary>
     public LevelConfig levelConfig;
 

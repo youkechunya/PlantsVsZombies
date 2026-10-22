@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -46,7 +46,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        // ½«ËùÓĞÑ¡ÖĞÖ²ÎïµÄ²»¿ÉÑ¡ÖĞÕÚÕÖÆôÓÃ
+        // å°†æ‰€æœ‰é€‰ä¸­æ¤ç‰©çš„ä¸å¯é€‰ä¸­é®ç½©å¯ç”¨
         for (int i = 0; i < SeedManager.Instance.selectedSeedList.Count; i++)
         {
             SeedManager.Instance.selectedSeedList[i].GetComponent<Seed>().disable.SetActive(true);
@@ -57,16 +57,16 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public IEnumerator StartGameIEnumerator()
     {
         SeedManager.Instance.StoreSelectedCardList();
-        // ¼ÇÂ¼ÓÎÏ·×´Ì¬
+        // è®°å½•æ¸¸æˆçŠ¶æ€
         LevelManager.Instance.IsStart = true;
         LevelManager.Instance.inStartAnimating = true;
         seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f).SetLink(gameObject);
         yield return new WaitForSeconds(0.5f);
-        // ÒÆ¶¯Ïà»ú
+        // ç§»åŠ¨ç›¸æœº
         CameraEvents.OnReturnToOriginPosition?.Invoke();
         yield return new WaitForSeconds(1.5f);
         if (levelConfig.hasLawnMover)
-            // Éú³ÉĞ¡ÍÆ³µ
+            // ç”Ÿæˆå°æ¨è½¦
             SpawnCleaner();
 
         yield return new WaitForSeconds(0.5f);
@@ -81,13 +81,13 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         }
         buttons.SetActive(true);
         zombieRemainText.SetActive(true);
-        // ½«ËùÓĞÎïÌå·µ»Ø¶ÔÏó³Ø
+        // å°†æ‰€æœ‰ç‰©ä½“è¿”å›å¯¹è±¡æ± 
         ObjectPool.Instance.ReturnAllPreviewObject();
         GlobalManager.Instance.InTheGame = true;
-        // ²¥·ÅBGM
+        // æ’­æ”¾BGM
         GameEvents.OnBGMPlay(LevelManager.Instance.levelConfig.bgm);
 
-        // ³õÊ¼»¯Ñô¹â
+        // åˆå§‹åŒ–é˜³å…‰
         GameEvents.OnSunManagerInitial?.Invoke();
 
         if (levelConfig.generateFog)
@@ -103,7 +103,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     }
 
     /// <summary>
-    /// Éú³ÉĞ¡ÍÆ³µ
+    /// ç”Ÿæˆå°æ¨è½¦
     /// </summary>
     private void SpawnCleaner()
     {

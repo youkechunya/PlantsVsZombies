@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class DifficultManager : MonoBehaviour
 {
@@ -19,27 +19,27 @@ public class DifficultManager : MonoBehaviour
     public static int currentDifficult = 1;
 
     /// <summary>
-    /// ³õÊ¼Ñô¹â±¶ÂÊ
+    /// åˆå§‹é˜³å…‰å€ç‡
     /// </summary>
     public static float OriginSunMagnification { get; private set; }
     /// <summary>
-    /// ½©Ê¬¼¶±ğÉÏÏŞ±¶ÂÊ
+    /// åƒµå°¸çº§åˆ«ä¸Šé™å€ç‡
     /// </summary>
     public static float LevelCapMagnification { get; private set; }
     /// <summary>
-    /// ÊÖÍÆ³µÀäÈ´Ê±¼ä
+    /// æ‰‹æ¨è½¦å†·å´æ—¶é—´
     /// </summary>
     public static float WheelbarrowCooldown { get; private set; }
     /// <summary>
-    /// ÆìÖÄÊıÁ¿±¶ÂÊ
+    /// æ——å¸œæ•°é‡å€ç‡
     /// </summary>
     public static float FlagMagnification { get; private set; }
     /// <summary>
-    /// ÄÑ¶ÈÃû³Æ
+    /// éš¾åº¦åç§°
     /// </summary>
     public static string DifficultName { get; private set; }
     /// <summary>
-    /// ÑÕÉ«
+    /// é¢œè‰²
     /// </summary>
     public static Color Color { get; private set; }
 
@@ -48,35 +48,35 @@ public class DifficultManager : MonoBehaviour
         switch (value)
         {
             case 1:
-                DifficultName = "ĞİÏĞ";
+                DifficultName = "ä¼‘é—²";
                 OriginSunMagnification = 10;
                 LevelCapMagnification = 0.8f;
                 WheelbarrowCooldown = 0f;
                 Color = Color.green;
                 break;
             case 2:
-                DifficultName = "ÆÕÍ¨";
+                DifficultName = "æ™®é€š";
                 OriginSunMagnification = 5;
                 LevelCapMagnification = 1f;
                 WheelbarrowCooldown = 5f;
                 Color = Color.grey;
                 break;
             case 3:
-                DifficultName = "À§ÄÑ";
+                DifficultName = "å›°éš¾";
                 OriginSunMagnification = 3;
                 LevelCapMagnification = 1.15f;
                 WheelbarrowCooldown = 10f;
                 Color = Color.blue;
                 break;
             case 4:
-                DifficultName = "Ø¬ÃÎ";
+                DifficultName = "å™©æ¢¦";
                 OriginSunMagnification = 2;
                 LevelCapMagnification = 1.3f;
                 WheelbarrowCooldown = 5f;
                 Color = Color.red;
                 break;
             case 5:
-                DifficultName = "ÖÕ½á";
+                DifficultName = "ç»ˆç»“";
                 OriginSunMagnification = 1;
                 LevelCapMagnification = 1.5f;
                 WheelbarrowCooldown = 3f;
@@ -87,27 +87,27 @@ public class DifficultManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ÆËãµ±Ç°²¨µÄ½©Ê¬³õÊ¼µÈ¼¶
+    /// è®¡ç®—å½“å‰æ³¢çš„åƒµå°¸åˆå§‹ç­‰çº§
     /// </summary>
-    /// <param name="currentWave">µ±Ç°²¨</param>
-    /// <param name="totalWave">×Ü²¨</param>
-    /// <param name="currentRank">µ±Ç°½©Ê¬µÄ³õÊ¼µÈ¼¶</param>
+    /// <param name="currentWave">å½“å‰æ³¢</param>
+    /// <param name="totalWave">æ€»æ³¢</param>
+    /// <param name="currentRank">å½“å‰åƒµå°¸çš„åˆå§‹ç­‰çº§</param>
     /// <returns></returns>
     public static int CalculateZombieSpawnerOriginRank(int currentWave, int totalWave, int currentRank)
     {
         int resultRank = currentRank;
         switch (currentDifficult)
         {
-            // ĞİÏĞ
+            // ä¼‘é—²
             case 1:
                 break;
-            // ÆÕÍ¨
+            // æ™®é€š
             case 2:
                 if (currentWave >= totalWave * 3 / 4)
                     if (resultRank < 2)
                         resultRank = 2;
                 break;
-            // À§ÄÑ
+            // å›°éš¾
             case 3:
                 if (currentWave == totalWave)
                     resultRank = 3;
@@ -115,7 +115,7 @@ public class DifficultManager : MonoBehaviour
                     if (resultRank < 2)
                         resultRank = 2;
                 break;
-            // Ø¬ÃÎ
+            // å™©æ¢¦
             case 4:
                 if (currentWave == totalWave)
                     resultRank = 3;
@@ -123,7 +123,7 @@ public class DifficultManager : MonoBehaviour
                     if (resultRank < 2)
                         resultRank = 2;
                 break;
-            // ÖÕ½á
+            // ç»ˆç»“
             case 5:
                 if (currentWave >= totalWave / 4)
                     if (resultRank < 2)

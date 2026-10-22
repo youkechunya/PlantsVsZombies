@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using UnityEngine;
 
@@ -16,7 +16,7 @@ public class Tombstone : MonoBehaviour
     public int row;
 
     /// <summary>
-    /// Éú³É½©Ê¬£¨ÊÇ·ñÎª÷È»ó½©Ê¬£©
+    /// ç”Ÿæˆåƒµå°¸ï¼ˆæ˜¯å¦ä¸ºé­…æƒ‘åƒµå°¸ï¼‰
     /// </summary>
     public Action<bool> OnSpawnZombie;
 
@@ -38,9 +38,9 @@ public class Tombstone : MonoBehaviour
 
     private IEnumerator SpawnAnimation(bool bewitched)
     {
-        // ³öÍÁÁ£×Ó
+        // å‡ºåœŸç²’å­
         dirtRise.Play();
-        // ÊÖ±ÛÑ¡Ôñ
+        // æ‰‹è‡‚é€‰æ‹©
         Quaternion rotation = Quaternion.Euler(0, 0, -170f);
         hand.transform.rotation = rotation;
         yield return new WaitForSeconds(0.5f);
@@ -48,13 +48,13 @@ public class Tombstone : MonoBehaviour
         dirtRise.Stop();
         hand.transform.rotation = Quaternion.Euler(90, 0, 0);
         rotation.z = 0f;
-        // Ëæ»ú´Ó½©Ê¬ÁĞ±íÖĞÌôÑ¡ĞÒÔË¶ù
+        // éšæœºä»åƒµå°¸åˆ—è¡¨ä¸­æŒ‘é€‰å¹¸è¿å„¿
         int random = UnityEngine.Random.Range(0, zombies.Length);
         GameObject zombie = ObjectPool.Instance.GetFromPool(zombies[random].name);
         Vector3 spawnPoint = transform.position;
         spawnPoint += new Vector3(0.2f, -0.3f);
         spawner.OnSpawnNewZombie(zombie);
-        // Ëæ»úµÈ¼¶
+        // éšæœºç­‰çº§
         int randomRank = UnityEngine.Random.Range(1, 4);
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
         zombieConfig.UpdateSortingLayer();

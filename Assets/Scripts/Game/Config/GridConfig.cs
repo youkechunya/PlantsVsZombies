@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,22 +14,22 @@ public class GridConfig : ScriptableObject
     [Serializable]
     public class Grid
     {
-        [Header("×óÉÏ½Ç×ø±ê£¨ĞĞ£¬ÁĞ£©")]
+        [Header("å·¦ä¸Šè§’åæ ‡ï¼ˆè¡Œï¼Œåˆ—ï¼‰")]
         public Vector2Int topLeftCorner;
-        [Header("ÓÒÏÂ½Ç×ø±ê£¨ĞĞ£¬ÁĞ£©")]
+        [Header("å³ä¸‹è§’åæ ‡ï¼ˆè¡Œï¼Œåˆ—ï¼‰")]
         public Vector2Int bottomRightCorner;
 
-        [Header("Ó¾³ØĞĞ")]
+        [Header("æ³³æ± è¡Œ")]
         public List<int> poolRows;
 
         public LineCell[] cells;
 
-        [Header("Grid ×ø±êĞÅÏ¢")]
+        [Header("Grid åæ ‡ä¿¡æ¯")]
         public Vector2 gridPosition = new(0.35f, 0.24f);
         public Vector2 gridCellSize = new(0.8f, 1f);
         public Vector2 gridCellGap = new(0, 0);
 
-        [Header("µØÍ¼ĞĞĞÅÏ¢")]
+        [Header("åœ°å›¾è¡Œä¿¡æ¯")]
         [SerializeField] private float topRowY = 1.4f;
         [SerializeField] private float eachRowOffset = 1f;
 
@@ -43,6 +43,6 @@ public class GridConfig : ScriptableObject
 
     public float zombieSpawnOffset;
 
-    [Header("Ïà»úÅäÖÃ")]
+    [Header("ç›¸æœºé…ç½®")]
     public bool cameraMovable;
 }

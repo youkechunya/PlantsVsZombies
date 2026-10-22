@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
@@ -57,10 +57,10 @@ public class RegularZombie : BaseZombie
         else
             duckytube.SetActive(false);
         RaycastHit2D hit = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, currentDetectRange, poolLayer);
-        // Èç¹ûÇ°·½ÓĞË®³Ø
+        // å¦‚æœå‰æ–¹æœ‰æ°´æ± 
         if (hit.collider != null && (LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].poolRows.Contains(row)))
         {
-            // Èç¹ûµ±Ç°²»ÔÚË®³ØÖĞ
+            // å¦‚æœå½“å‰ä¸åœ¨æ°´æ± ä¸­
             if (!inPool)
             {
                 detecting = false;
@@ -77,10 +77,10 @@ public class RegularZombie : BaseZombie
             poolMask.transform.localScale = new Vector3(2.16f, 1.18f);
             animator.SetBool("Swimming", true);
         }
-        // Èç¹ûÇ°·½ÎŞË®³Ø
+        // å¦‚æœå‰æ–¹æ— æ°´æ± 
         else
         {
-            // Èç¹û´ËÊ±ÔÚË®³ØÖĞ
+            // å¦‚æœæ­¤æ—¶åœ¨æ°´æ± ä¸­
             if (inPool)
             {
                 inPool = false;

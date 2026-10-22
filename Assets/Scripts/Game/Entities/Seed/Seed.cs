@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -6,10 +6,10 @@ using UnityEngine.UI;
 public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
 {
     [HideInInspector] public SeedData seedData;
-    [Header("¶ÔÓ¦µ¥Î»")]
+    [Header("å¯¹åº”å•ä½")]
     public GameObject unit;
     protected BaseCharacter characterConfig;
-    [Header("¼Û¸ñ")]
+    [Header("ä»·æ ¼")]
     public int cost;
 
     public GameObject disable;
@@ -19,7 +19,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     public Image coolDownImage;
     public float cooldown;
     /// <summary>
-    /// µ±Ç°ÀäÈ´Ê£ÓàÊ±¼ä
+    /// å½“å‰å†·å´å‰©ä½™æ—¶é—´
     /// </summary>
     [SerializeField] protected float currentCooldown = 0;
     [SerializeField] protected TMP_Text cooldownRemain;
@@ -81,7 +81,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         if (!GlobalManager.Instance.InTheGame)
             return;
 
-        // Ö²Îï²»¿Éµã»÷µÄÕÚÕÖ
+        // æ¤ç‰©ä¸å¯ç‚¹å‡»çš„é®ç½©
         disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown || !unlock);
 
         if (PauseManager.Instance.isPause)
@@ -99,7 +99,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         if (currentCooldown > 0)
         {
             currentCooldown -= Time.deltaTime;
-            // ¸üĞÂÀäÈ´Í¼Æ¬
+            // æ›´æ–°å†·å´å›¾ç‰‡
             coolDownImage.fillAmount = currentCooldown / cooldown;
             cooldownRemain.text = $"{(int)((1 - currentCooldown / cooldown) * 100)}%";
             return;
@@ -129,21 +129,21 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
             return;
         }
 
-        // ¼¼ÄÜ¿¨
+        // æŠ€èƒ½å¡
         if (skillName != "" && skillName.Trim() != "")
         {
             LevelManager.Instance.selectedSeed = true;
-            // Éú³ÉÖ²Îï
+            // ç”Ÿæˆæ¤ç‰©
             GameObject spawnedSkill = ObjectPool.Instance.GetFromPool(skillName);
             if (spawnedSkill == null)
             {
-                Debug.LogError($"Éú³É¼¼ÄÜÊ§°Ü: {skillName}");
+                Debug.LogError($"ç”ŸæˆæŠ€èƒ½å¤±è´¥: {skillName}");
                 return;
             }
 
             if (!spawnedSkill.TryGetComponent(out BaseSkill baseSkill))
             {
-                Debug.LogError($"¼¼ÄÜÃ»¼Ó½Å±¾£¡{skillName}");
+                Debug.LogError($"æŠ€èƒ½æ²¡åŠ è„šæœ¬ï¼{skillName}");
                 return;
             }
 
@@ -154,17 +154,17 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         else if (seedChooseName != "" && seedChooseName.Trim() != "")
         {
             LevelManager.Instance.selectedSeed = true;
-            // Éú³ÉÖ²Îï
+            // ç”Ÿæˆæ¤ç‰©
             GameObject spawnedPlant = ObjectPool.Instance.GetFromPool($"{seedChooseName}Tip");
             if (spawnedPlant == null)
             {
-                Debug.LogError($"Éú³ÉÖ²ÎïÊ§°Ü: {seedChooseName}");
+                Debug.LogError($"ç”Ÿæˆæ¤ç‰©å¤±è´¥: {seedChooseName}");
                 return;
             }
 
             if (!spawnedPlant.TryGetComponent<BaseTip>(out var tip))
             {
-                Debug.LogError($"Éú³ÉµÄ{spawnedPlant}È±ÉÙ BaseTip ½Å±¾£¡Öí±Ê: {seedChooseName}");
+                Debug.LogError($"ç”Ÿæˆçš„{spawnedPlant}ç¼ºå°‘ BaseTip è„šæœ¬ï¼çŒªç¬”: {seedChooseName}");
                 GameEvents.OnReturnToPool(seedChooseName, spawnedPlant);
                 return;
             }
@@ -184,7 +184,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     }
 
     /// <summary>
-    /// ²»Ñ¡ÖĞ
+    /// ä¸é€‰ä¸­
     /// </summary>
     public virtual void FinishSelected()
     {

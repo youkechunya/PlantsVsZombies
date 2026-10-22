@@ -1,9 +1,9 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System;
 using UnityEngine;
 
 /// <summary>
-/// ÓÎÏ·¹¤¾ß°ü
+/// æ¸¸æˆå·¥å…·åŒ…
 /// </summary>
 public static class Util
 {
@@ -21,12 +21,12 @@ public static class Util
     public static int eachRowSortingOrder = 100;
 
     /// <summary>
-    /// Ñ©ÈËÕ½Á¦Öµ
+    /// é›ªäººæˆ˜åŠ›å€¼
     /// </summary>
     public static int yetiValueCap = 4;
 
     /// <summary>
-    /// Í¨¹ı LayerMask »ñÈ¡¶ÔÓ¦ÑÚÂë
+    /// é€šè¿‡ LayerMask è·å–å¯¹åº”æ©ç 
     /// </summary>
     /// <param name="layerMask"></param>
     /// <returns></returns>
@@ -41,7 +41,7 @@ public static class Util
     }
 
     /// <summary>
-    /// »ñÈ¡ LayerMask µÄÃû³Æ
+    /// è·å– LayerMask çš„åç§°
     /// </summary>
     /// <param name="layerMask"></param>
     /// <returns></returns>
@@ -68,7 +68,7 @@ public static class Util
     }
 
     /// <summary>
-    /// Å×ÎïÏßÔË¶¯£¨µÚÒ»¸ö´«ÈëÒªÔË¶¯µÄÎïÌå Transform £¬µÚ¶ş¸öÎªÆğµã£¬µÚÈı¸öÎªÖÕµã£¬µÚËÄ¸ö¿ÉÑ¡ Y ÖáÆ«ÒÆÁ¿£©
+    /// æŠ›ç‰©çº¿è¿åŠ¨ï¼ˆç¬¬ä¸€ä¸ªä¼ å…¥è¦è¿åŠ¨çš„ç‰©ä½“ Transform ï¼Œç¬¬äºŒä¸ªä¸ºèµ·ç‚¹ï¼Œç¬¬ä¸‰ä¸ªä¸ºç»ˆç‚¹ï¼Œç¬¬å››ä¸ªå¯é€‰ Y è½´åç§»é‡ï¼‰
     /// </summary>
     /// <param name="transform"></param>
     /// <param name="startPosition"></param>
@@ -77,7 +77,7 @@ public static class Util
     {
         transform.position = startPosition;
 
-        // ¼ÆËãÅ×ÎïÏßÖĞµã£¨ÉÏ·½Æ«ÒÆ£©
+        // è®¡ç®—æŠ›ç‰©çº¿ä¸­ç‚¹ï¼ˆä¸Šæ–¹åç§»ï¼‰
         Vector3 midPoint = (startPosition + endPosition) / 2;
         if (yOffset == 0f)
         {
@@ -85,10 +85,10 @@ public static class Util
         }
         midPoint.y += yOffset;
 
-        // ´´½¨ÇúÏßÂ·¾¶
+        // åˆ›å»ºæ›²çº¿è·¯å¾„
         Vector3[] path = new Vector3[] { startPosition, midPoint, endPosition };
 
-        // Å×ÎïÏß·É³ö
+        // æŠ›ç‰©çº¿é£å‡º
         transform.DOPath(path, duration, PathType.CatmullRom)
             .SetEase(Ease.OutQuad)
             .SetLink(transform.gameObject);
@@ -96,14 +96,14 @@ public static class Util
 
     public static GameObject SpawnSunOrBrain(string name, Vector3 spawnPoint, int value)
     {
-        // »ñÈ¡Ñô¹â
+        // è·å–é˜³å…‰
         GameObject obj = ObjectPool.Instance.GetFromPool(name);
 
         if (obj == null)
             return null;
 
         obj.transform.position = spawnPoint;
-        // Ëæ»úÆ«ÒÆ
+        // éšæœºåç§»
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
         if (obj.TryGetComponent(out Sun sunScript))
             sunScript.SunValue = value;
@@ -114,7 +114,7 @@ public static class Util
     }
 
     /// <summary>
-    /// Ö±½Ó·ÅÖÃ
+    /// ç›´æ¥æ”¾ç½®
     /// </summary>
     /// <param name="plant"></param>
     /// <param name="cellPosition"></param>
@@ -154,7 +154,7 @@ public static class Util
 
         LevelManager.Instance.selectedSeed = false;
 
-        // ½«µ±Ç°ĞÅÏ¢¸³¸ø cellPosition ½Å±¾
+        // å°†å½“å‰ä¿¡æ¯èµ‹ç»™ cellPosition è„šæœ¬
         basePlant.CellPosition = cellPosition;
         basePlant.Row = cellPosition.y;
         basePlant.UpdateSortingLayer();
@@ -165,23 +165,23 @@ public static class Util
             Vector3 ground = targetPosition;
             ground.y -= 0.3f;
             water.transform.position = ground;
-            // ²¥·ÅÖÖÖ²ÉùÒô
+            // æ’­æ”¾ç§æ¤å£°éŸ³
             AudioManager.Instance.sfxPool.PlaySFX("plant_water");
 
-            // Èç¹ûµ±Ç°¸ñ´æÔÚÆ¯¸¡Îï
+            // å¦‚æœå½“å‰æ ¼å­˜åœ¨æ¼‚æµ®ç‰©
             GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
-            // ÉèÖÃÎª¸¸ÎïÌå
+            // è®¾ç½®ä¸ºçˆ¶ç‰©ä½“
             basePlant.transform.SetParent(floatObj.transform);
         }
         else
         {
-            // »ñÈ¡ÖÖÖ²ÍÁÌØĞ§
+            // è·å–ç§æ¤åœŸç‰¹æ•ˆ
             GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
-            // »ñÈ¡ÖÖÖ²ÍÁÌØĞ§µÄÎ»ÖÃ
+            // è·å–ç§æ¤åœŸç‰¹æ•ˆçš„ä½ç½®
             Vector3 ground = targetPosition;
             ground.y -= 0.3f;
             dirt.transform.position = ground;
-            // ²¥·ÅÖÖÖ²ÉùÒô
+            // æ’­æ”¾ç§æ¤å£°éŸ³
             AudioManager.Instance.sfxPool.PlaySFX("plant1");
         }
         if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot)))
@@ -199,7 +199,7 @@ public static class Util
     }
 
     /// <summary>
-    /// ¼ÆËãÎİ¶¥Æ«ÒÆÁ¿
+    /// è®¡ç®—å±‹é¡¶åç§»é‡
     /// </summary>
     /// <param name="originPosition"></param>
     /// <param name="row"></param>
@@ -212,7 +212,7 @@ public static class Util
     }
 
     /// <summary>
-    /// ²é¿´¶¯»­»úÖĞÊÇ·ñÓĞÄ³¸ö±äÁ¿
+    /// æŸ¥çœ‹åŠ¨ç”»æœºä¸­æ˜¯å¦æœ‰æŸä¸ªå˜é‡
     /// </summary>
     /// <param name="animator"></param>
     /// <param name="paramName"></param>
@@ -221,7 +221,7 @@ public static class Util
     {
         if (animator == null) return false;
 
-        // ±éÀúËùÓĞ²ÎÊı
+        // éå†æ‰€æœ‰å‚æ•°
         foreach (AnimatorControllerParameter param in animator.parameters)
         {
             if (param.name == paramName)
@@ -266,7 +266,7 @@ public static class Util
     }
 
     /// <summary>
-    /// Éú³ÉĞ¡ÍÆ³µ
+    /// ç”Ÿæˆå°æ¨è½¦
     /// </summary>
     /// <param name="row"></param>
     /// <param name="levelConfig"></param>
@@ -317,19 +317,19 @@ public static class Util
 
     public static string IntToChinese(int num)
     {
-        if (num == 0) return "Áã";
-        if (num < 0) return "¸º" + IntToChinese(-num);
+        if (num == 0) return "é›¶";
+        if (num < 0) return "è´Ÿ" + IntToChinese(-num);
 
-        string[] digits = { "Áã", "Ò»", "¶ş", "Èı", "ËÄ", "Îå", "Áù", "Æß", "°Ë", "¾Å" };
-        string[] units = { "", "Ê®", "°Ù", "Ç§" };
-        string[] bigUnits = { "", "Íò", "ÒÚ", "Õ×" };
+        string[] digits = { "é›¶", "ä¸€", "äºŒ", "ä¸‰", "å››", "äº”", "å…­", "ä¸ƒ", "å…«", "ä¹" };
+        string[] units = { "", "å", "ç™¾", "åƒ" };
+        string[] bigUnits = { "", "ä¸‡", "äº¿", "å…†" };
 
         string result = "";
         int groupIndex = 0;
 
         while (num > 0)
         {
-            int group = num % 10000;      // Ã¿ËÄÎ»Ò»×é
+            int group = num % 10000;      // æ¯å››ä½ä¸€ç»„
             num /= 10000;
 
             if (group > 0)
@@ -348,28 +348,28 @@ public static class Util
                     }
                     else
                     {
-                        if (zeroFlag) { groupStr = "Áã" + groupStr; zeroFlag = false; }
+                        if (zeroFlag) { groupStr = "é›¶" + groupStr; zeroFlag = false; }
                         groupStr = digits[d] + units[unitPos] + groupStr;
                     }
                     g /= 10;
                     unitPos++;
                 }
 
-                // ´¦Àí"Ò»Ê®"¡ú"Ê®"£¨½ö×î¸ßÎ»Îª1ÇÒÊÇÊ®Î»Ê±£©
-                if (groupStr.StartsWith("Ò»Ê®")) groupStr = groupStr[1..];
+                // å¤„ç†"ä¸€å"â†’"å"ï¼ˆä»…æœ€é«˜ä½ä¸º1ä¸”æ˜¯åä½æ—¶ï¼‰
+                if (groupStr.StartsWith("ä¸€å")) groupStr = groupStr[1..];
 
                 result = groupStr + bigUnits[groupIndex] + result;
             }
-            else if (result != "" && !result.StartsWith("Áã"))
+            else if (result != "" && !result.StartsWith("é›¶"))
             {
-                result = "Áã" + result;
+                result = "é›¶" + result;
             }
 
             groupIndex++;
         }
 
-        // ÇåÀí½áÎ²¶àÓàµÄÁã
-        result = result.TrimEnd('Áã');
+        // æ¸…ç†ç»“å°¾å¤šä½™çš„é›¶
+        result = result.TrimEnd('é›¶');
         return result;
     }
 }

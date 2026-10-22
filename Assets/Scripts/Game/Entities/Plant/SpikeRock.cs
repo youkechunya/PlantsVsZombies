@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -79,7 +79,7 @@ public class SpikeRock : Caltrop
         {
             if (collider.TryGetComponent(out BaseCharacter character))
             {
-                // ¾ø¶ÔÃâÒßÅĞ¶¨
+                // ç»å¯¹å…ç–«åˆ¤å®š
                 if (collider.CompareTag("AbsoluteImmunity"))
                     continue;
 
@@ -92,7 +92,7 @@ public class SpikeRock : Caltrop
         {
             if (obj.transform.position.x < 1.28f)
             {
-                // Àë¼ÒÃÅµÄ¾àÀë
+                // ç¦»å®¶é—¨çš„è·ç¦»
                 float doorDistance = obj.transform.position.x + 3.5f;
                 if (doorDistance < minDoorDistance)
                 {

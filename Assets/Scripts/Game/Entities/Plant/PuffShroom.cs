@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class PuffShroom : StraightShotPlant
 {
@@ -23,7 +23,7 @@ public class PuffShroom : StraightShotPlant
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÌØÊâ±ä»¯
+    /// èµ„å†æå‡çš„ç‰¹æ®Šå˜åŒ–
     /// </summary>
     protected override void SpecialEffect()
     {

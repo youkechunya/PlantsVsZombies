@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -15,12 +15,12 @@ public class PauseManager : MonoBehaviour
 
         if (speedSlider == null)
         {
-            Debug.LogError("Íü¼Ç¹Ò speedSlider ×é¼şÀ²£¡");
+            Debug.LogError("å¿˜è®°æŒ‚ speedSlider ç»„ä»¶å•¦ï¼");
             return;
         }
         if (speedKnob == null)
         {
-            Debug.LogError("Íü¼Ç¹Ò speedKnob ×é¼şÀ²£¡");
+            Debug.LogError("å¿˜è®°æŒ‚ speedKnob ç»„ä»¶å•¦ï¼");
             return;
         }
     }
@@ -33,7 +33,7 @@ public class PauseManager : MonoBehaviour
         {
             gameSpeed = value;
 
-            // ·ÇÔİÍ£×´Ì¬²Å¸üĞÂËÙ¶È
+            // éæš‚åœçŠ¶æ€æ‰æ›´æ–°é€Ÿåº¦
             if (isPause)
                 return;
 
@@ -44,7 +44,7 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private RectTransform speedKnob;
 
     /// <summary>
-    /// Ê±¼ä×´Ì¬£º1Îª¼õËÙ£¬2ÎªÕı³££¬3ÎªÖĞËÙ£¬4Îª¿ìËÙ
+    /// æ—¶é—´çŠ¶æ€ï¼š1ä¸ºå‡é€Ÿï¼Œ2ä¸ºæ­£å¸¸ï¼Œ3ä¸ºä¸­é€Ÿï¼Œ4ä¸ºå¿«é€Ÿ
     /// </summary>
     [SerializeField] private TimeState currentState;
     public TimeState CurrentState
@@ -66,7 +66,7 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private float[] speedValues = { 0.3f, 1f, 2f, 3f };
 
     /// <summary>
-    /// ÅĞ¶Ïµ±Ç°ÊÇ·ñÔİÍ£
+    /// åˆ¤æ–­å½“å‰æ˜¯å¦æš‚åœ
     /// </summary>
     public bool isPause;
 
@@ -110,31 +110,31 @@ public class PauseManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÉèÖÃµ±Ç°ËÙ¶È
+    /// è®¾ç½®å½“å‰é€Ÿåº¦
     /// </summary>
     /// <param name="newState"></param>
     private void SetTimeState(TimeState newState)
     {
         if (newState == TimeState.Decelerated)
         {
-            // ¼ÇÂ¼µ±Ç°ËÙ¶È×´Ì¬
+            // è®°å½•å½“å‰é€Ÿåº¦çŠ¶æ€
             lastState = CurrentState;
         }
-        // ¸üĞÂµ±Ç°ËÙ¶È×´Ì¬
+        // æ›´æ–°å½“å‰é€Ÿåº¦çŠ¶æ€
         CurrentState = newState;
-        // »ñÈ¡µ±Ç°ËÙ¶È×´Ì¬µÄÖµ
+        // è·å–å½“å‰é€Ÿåº¦çŠ¶æ€çš„å€¼
         float newSpeed = speedValues[(int)newState - 1];
-        // Èç¹ûµ±Ç°×´Ì¬ÊÇÊ±»º
+        // å¦‚æœå½“å‰çŠ¶æ€æ˜¯æ—¶ç¼“
         if (newState == TimeState.Decelerated)
         {
-            // Ö±½ÓÉèÖÃËÙ¶È¶ø²»ĞèÒª¸üĞÂ UI
+            // ç›´æ¥è®¾ç½®é€Ÿåº¦è€Œä¸éœ€è¦æ›´æ–° UI
             Time.timeScale = newSpeed;
             if (timeDecelerationText != null)
                 timeDecelerationText.color = Color.blue;
         }
         else
         {
-            // ÉèÖÃËÙ¶ÈÇÒ¸üĞÂ UI
+            // è®¾ç½®é€Ÿåº¦ä¸”æ›´æ–° UI
             GameSpeed = newSpeed;
             if (timeDecelerationText != null)
                 timeDecelerationText.color = Color.green;
@@ -143,7 +143,7 @@ public class PauseManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Í¨¹ı UI ĞŞ¸ÄÓÎÏ·ËÙ¶È
+    /// é€šè¿‡ UI ä¿®æ”¹æ¸¸æˆé€Ÿåº¦
     /// </summary>
     public void OnChangeGameSpeed()
     {
@@ -151,7 +151,7 @@ public class PauseManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸üĞÂ»¬¿é UI
+    /// æ›´æ–°æ»‘å— UI
     /// </summary>
     private void UpdateSpeedUI()
     {
@@ -160,17 +160,17 @@ public class PauseManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¶ÔÓÚÊ±»ºµÄ´¦Àí
+    /// å¯¹äºæ—¶ç¼“çš„å¤„ç†
     /// </summary>
     public void ToggleTimeDeceleration()
     {
         if (!GlobalManager.Instance.InTheGame || isPause)
             return;
 
-        // Èç¹ûµ±Ç°ÎªÊ±»º×´Ì¬¾ÍÇĞ»ØÕı³£×´Ì¬
+        // å¦‚æœå½“å‰ä¸ºæ—¶ç¼“çŠ¶æ€å°±åˆ‡å›æ­£å¸¸çŠ¶æ€
         if (CurrentState == TimeState.Decelerated)
             SetTimeState(lastState);
-        // ·ñÔò¾Í½øÈëÊ±»º×´Ì¬
+        // å¦åˆ™å°±è¿›å…¥æ—¶ç¼“çŠ¶æ€
         else
             SetTimeState(TimeState.Decelerated);
     }

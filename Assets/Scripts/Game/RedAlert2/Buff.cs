@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +7,7 @@ public class Buff : MonoBehaviour
     [SerializeField] private AnimationClip animate;
 
     /// <summary>
-    /// µÃbuffÕß
+    /// å¾—buffè€…
     /// </summary>
     public BaseCharacter getBuffObj;
     [SerializeField] private PrizeType buffType;

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class FootballZombie : BaseZombie
 {
@@ -13,7 +13,7 @@ public class FootballZombie : BaseZombie
         animator.SetBool("Moving", true);
     }
 
-    // ÔÚ¶¯»­Æ÷ÉÏµ÷ÓÃ
+    // åœ¨åŠ¨ç”»å™¨ä¸Šè°ƒç”¨
     public override void Attack()
     {
         AudioManager.Instance.sfxPool.PlaySFX("chomp" + randomEatingSound);
@@ -24,7 +24,7 @@ public class FootballZombie : BaseZombie
         if (!targetEnemy.TryGetComponent(out DamageableObject damageableObject))
             return;
 
-        // Ôì³ÉÉËº¦
+        // é€ æˆä¼¤å®³
         if (Elite && firstAttack == 0)
         {
             firstAttack++;
@@ -39,7 +39,7 @@ public class FootballZombie : BaseZombie
             damageableObject.TakeDamage(gameObject, actualDamage, transform.position, DamageType.Physics);
         }
 
-        // ¹¥»÷ºóÁ¢¼´¼ì²éÖ²ÎïÊÇ·ñ±»´İ»Ù
+        // æ”»å‡»åç«‹å³æ£€æŸ¥æ¤ç‰©æ˜¯å¦è¢«æ‘§æ¯
         if (!targetEnemy.activeInHierarchy)
         {
             targetEnemy = null;

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +18,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
     public Action OnHealthBarUpdate;
 
     /// <summary>
-    /// Ê£ÓàÑªÁ¿
+    /// å‰©ä½™è¡€é‡
     /// </summary>
     [SerializeField] protected int health;
     public int Health
@@ -36,19 +36,19 @@ public class DamageableObject : MonoBehaviour, IReturnable
     protected virtual void OnHealthChanged() { }
     protected virtual void OnHealthChanged(GameObject attacker) { }
 
-    #region äÖÈ¾Æ÷
+    #region æ¸²æŸ“å™¨
     /// <summary>
-    /// ÁÁ¶È
+    /// äº®åº¦
     /// </summary>
     [HideInInspector] public float brightness = 1f;
 
-    // PropertyBlockÖ»ÔÚäÖÈ¾Ê±ÁÙÊ±ĞŞ¸Ä£¬²»Õ¼ÓÃ¶îÍâÏÔ´æ
+    // PropertyBlockåªåœ¨æ¸²æŸ“æ—¶ä¸´æ—¶ä¿®æ”¹ï¼Œä¸å ç”¨é¢å¤–æ˜¾å­˜
     /// <summary>
-    /// ²ÄÖÊÊôĞÔ¿é£¬Ã¿¸öÎïÌå¶¼ÓĞÒ»¸ö¶ÀÁ¢µÄÊôĞÔ¿é£¬»¥²»Ó°Ïì
+    /// æè´¨å±æ€§å—ï¼Œæ¯ä¸ªç‰©ä½“éƒ½æœ‰ä¸€ä¸ªç‹¬ç«‹çš„å±æ€§å—ï¼Œäº’ä¸å½±å“
     /// </summary>
     protected MaterialPropertyBlock propertyBlocks;
     /// <summary>
-    /// äÖÈ¾Æ÷
+    /// æ¸²æŸ“å™¨
     /// </summary>
     [HideInInspector] public List<SpriteRenderer> spriteList;
     protected static readonly int BrightnessID = Shader.PropertyToID("_Brightness");
@@ -58,12 +58,12 @@ public class DamageableObject : MonoBehaviour, IReturnable
     protected readonly float flashSpeed = 2f;
 
     /// <summary>
-    /// ÉÁË¸Ğ­³Ì
+    /// é—ªçƒåç¨‹
     /// </summary>
     protected Coroutine flashCoroutine;
 
     /// <summary>
-    /// ÉÁË¸Ğ­³Ì
+    /// é—ªçƒåç¨‹
     /// </summary>
     /// <returns></returns>
     protected IEnumerator FlashIEnumerator()
@@ -80,24 +80,24 @@ public class DamageableObject : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ÉèÖÃ²ÄÖÊÊôĞÔ¿é
+    /// è®¾ç½®æè´¨å±æ€§å—
     /// </summary>
     /// <param name="setter"></param>
     private void SetPropertyBlock(Action<MaterialPropertyBlock> setter)
     {
         for (int i = 0; i < spriteList.Count; i++)
         {
-            // ±ØĞëÏÈ»ñÈ¡ PropertyBlock
+            // å¿…é¡»å…ˆè·å– PropertyBlock
             spriteList[i].GetPropertyBlock(propertyBlocks);
-            // ĞŞ¸Ä¶ÔÓ¦ÊıÖµ
+            // ä¿®æ”¹å¯¹åº”æ•°å€¼
             setter(propertyBlocks);
-            // ÔÙ½øĞĞÓ¦ÓÃ
+            // å†è¿›è¡Œåº”ç”¨
             spriteList[i].SetPropertyBlock(propertyBlocks);
         }
     }
 
     /// <summary>
-    /// ¸üĞÂµÆ¹â
+    /// æ›´æ–°ç¯å…‰
     /// </summary>
     /// <param name="brightness"></param>
     public void UpdateLight(float brightness)
@@ -106,7 +106,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ¸üĞÂÑÕÉ«
+    /// æ›´æ–°é¢œè‰²
     /// </summary>
     /// <param name="color"></param>
     public void UpdateColor(Color color)
@@ -115,19 +115,19 @@ public class DamageableObject : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// »º´æËùÓĞ SpriteRenderer ºÍ¶ÔÓ¦µÄ PropertyBlock
+    /// ç¼“å­˜æ‰€æœ‰ SpriteRenderer å’Œå¯¹åº”çš„ PropertyBlock
     /// </summary>
     protected virtual void CacheRenderers()
     {
         spriteList.Clear();
-        // °üº¬ inactive
+        // åŒ…å« inactive
         SpriteRenderer[] spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true)
         .Where(sr => sr.name != "pips_1")
         .ToArray();
 
         if (spriteRenderers.Length == 0)
         {
-            Debug.LogWarning($"[{nameof(BaseCharacter)}] {gameObject.name} ÉÏÕÒ²»µ½ÈÎºÎ SpriteRender ×é¼ş");
+            Debug.LogWarning($"[{nameof(BaseCharacter)}] {gameObject.name} ä¸Šæ‰¾ä¸åˆ°ä»»ä½• SpriteRender ç»„ä»¶");
             return;
         }
 
@@ -138,7 +138,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ÖØÖÃÊÓ¾õ×´Ì¬£¨ÑªÁ¿Âú¡¢ÁÁ¶ÈÕı³£¡¢ÑÕÉ«Ä¬ÈÏ£©
+    /// é‡ç½®è§†è§‰çŠ¶æ€ï¼ˆè¡€é‡æ»¡ã€äº®åº¦æ­£å¸¸ã€é¢œè‰²é»˜è®¤ï¼‰
     /// </summary>
     protected virtual void ResetVisuals()
     {
@@ -149,14 +149,14 @@ public class DamageableObject : MonoBehaviour, IReturnable
     #endregion
 
     /// <summary>
-    /// ¶¯»­»ú
+    /// åŠ¨ç”»æœº
     /// </summary>
     protected Animator animator;
 
     [HideInInspector] public SortingGroup sortingGroup;
 
     /// <summary>
-    /// ×ÔÉÏÍùÏÂÊı
+    /// è‡ªä¸Šå¾€ä¸‹æ•°
     /// </summary>
     [SerializeField] protected int row;
     public int Row
@@ -185,7 +185,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
     [HideInInspector] public int cost;
 
     /// <summary>
-    /// Î¨Ò»ĞÔ
+    /// å”¯ä¸€æ€§
     /// </summary>
     public bool onlyOne;
 
@@ -209,12 +209,12 @@ public class DamageableObject : MonoBehaviour, IReturnable
         transform.localScale = originSize * Vector3.one;
         CacheRenderers();
 
-        // ÖØÖÃÑªÁ¿
+        // é‡ç½®è¡€é‡
         maxHealth.ResetValue();
         Health = (int)maxHealth.GetValue();
         OnHealthBarUpdate?.Invoke();
 
-        // »Ö¸´ÉÁ¹â
+        // æ¢å¤é—ªå…‰
         UpdateLight(1);
 
         initial = true;
@@ -236,13 +236,13 @@ public class DamageableObject : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// Í¼²ãË³ĞòÒÀ´ÎÎªµ××ùÖ²Îï£¬°üÎ§Ö²Îïºó²ã£¬Ö²Îï£¬°üÎ§Ö²ÎïÇ°²ã£¬½©Ê¬ºó²ã£¨´ó²¿·Ö½©Ê¬£©£¬Ñ©ÇÁ³µºó²ã£¬½©Ê¬ÖĞ²ã£¬Ñ©ÇÁ³µÇ°²ã£¬½©Ê¬Ç°²ã
+    /// å›¾å±‚é¡ºåºä¾æ¬¡ä¸ºåº•åº§æ¤ç‰©ï¼ŒåŒ…å›´æ¤ç‰©åå±‚ï¼Œæ¤ç‰©ï¼ŒåŒ…å›´æ¤ç‰©å‰å±‚ï¼Œåƒµå°¸åå±‚ï¼ˆå¤§éƒ¨åˆ†åƒµå°¸ï¼‰ï¼Œé›ªæ©‡è½¦åå±‚ï¼Œåƒµå°¸ä¸­å±‚ï¼Œé›ªæ©‡è½¦å‰å±‚ï¼Œåƒµå°¸å‰å±‚
     /// </summary>
     public virtual void UpdateSortingLayer() { }
 
 
     /// <summary>
-    /// ÊÜµ½ÉËº¦
+    /// å—åˆ°ä¼¤å®³
     /// </summary>
     /// <param name="attacker"></param>
     /// <param name="damage"></param>
@@ -272,7 +272,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
 
     protected virtual int DamageCalculate(int damage)
     {
-        // ±£µ× 1 µãÉËº¦
+        // ä¿åº• 1 ç‚¹ä¼¤å®³
         damage = damage == 0 ? 1 : damage;
         return damage;
     }

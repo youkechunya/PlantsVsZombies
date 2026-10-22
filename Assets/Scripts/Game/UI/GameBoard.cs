@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
@@ -14,14 +14,14 @@ public class GameBoard : MonoBehaviour
         get { return currentPage; }
         set
         {
-            // ÅĞ¶Ï×óÓÒ±ß½ç
+            // åˆ¤æ–­å·¦å³è¾¹ç•Œ
             if (value < 0 || value > Mathf.FloorToInt((levelList.Count - 1) / 18))
                 return;
 
-            // Èç¹ûÊÇÃ°ÏÕ´°¿Ú
+            // å¦‚æœæ˜¯å†’é™©çª—å£
             if (boardType == BoardType.Advantage)
             {
-                // Èç¹û³¬¹ı½âËø¹Ø¿¨×ÜÊıµÄÖµÔòÌø¹ı
+                // å¦‚æœè¶…è¿‡è§£é”å…³å¡æ€»æ•°çš„å€¼åˆ™è·³è¿‡
                 if (value > Mathf.FloorToInt((GlobalManager.Instance.unlockAdvantageLevel - 1) / 18))
                     return;
             }
@@ -40,7 +40,7 @@ public class GameBoard : MonoBehaviour
                     nextPageButton.SetActive(true);
             }
 
-            // ±éÀú¹Ø¿¨ÁĞ±íÏÈÒş²ØËùÓĞ¹Ø¿¨
+            // éå†å…³å¡åˆ—è¡¨å…ˆéšè—æ‰€æœ‰å…³å¡
             for (int i = 0; i < levelList.Count; i++)
                 {
                     if (levelList[i] != null)
@@ -49,7 +49,7 @@ public class GameBoard : MonoBehaviour
                     }
                 }
 
-            // µ¥¶ÀÏÔÊ¾µ±Ç°Ò³ÃæµÄ 18 ¸ö¹Ø¿¨
+            // å•ç‹¬æ˜¾ç¤ºå½“å‰é¡µé¢çš„ 18 ä¸ªå…³å¡
             for (int i = 0; i < 18; i++)
             {
                 int index = i + currentPage * 18;
@@ -57,11 +57,11 @@ public class GameBoard : MonoBehaviour
                 if (index >= levelList.Count)
                     return;
 
-                // Ìø¹ı²»´æÔÚµÄ¹Ø¿¨
+                // è·³è¿‡ä¸å­˜åœ¨çš„å…³å¡
                 if (levelList[index] == null)
                     return;
 
-                // Ö»ÏÔÊ¾Ã°ÏÕÖĞÒÑ½âËøµÄ¹Ø¿¨
+                // åªæ˜¾ç¤ºå†’é™©ä¸­å·²è§£é”çš„å…³å¡
                 if (boardType == BoardType.Advantage)
                 {
                     if (index < GlobalManager.Instance.unlockAdvantageLevel)

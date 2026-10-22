@@ -1,10 +1,10 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class Attribute
 {
     /// <summary>
-    /// �̶�ֵ
+    /// 固定值
     /// </summary>
     public float baseValue;
     private readonly List<AttributeModifier> modifiers = new();

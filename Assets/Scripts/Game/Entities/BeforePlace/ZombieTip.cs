@@ -1,10 +1,10 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 public class ZombieTip : BaseTip
 {
     /// <summary>
-    /// ÖÖ×Ó½Å±¾
+    /// ç§å­è„šæœ¬
     /// </summary>
     private Seed seed;
 
@@ -48,7 +48,7 @@ public class ZombieTip : BaseTip
 
     protected override void ExecutePlaceTip()
     {
-        // ¸üĞÂÖÖÖ²²ÎÊı
+        // æ›´æ–°ç§æ¤å‚æ•°
         place = true;
         LevelManager.Instance.selectedSeed = false;
 
@@ -92,14 +92,14 @@ public class ZombieTip : BaseTip
             }
             else
             {
-                // ¸üĞÂÖÖ×Ó½Å±¾ÖĞÉú³ÉÖ²ÎïµÄ²ÎÊı
+                // æ›´æ–°ç§å­è„šæœ¬ä¸­ç”Ÿæˆæ¤ç‰©çš„å‚æ•°
                 seed.isSpawning = false;
-                // Ê¹ÖÖ×Ó¿ªÊ¼ÀäÈ´
+                // ä½¿ç§å­å¼€å§‹å†·å´
                 seed.StartCooldown();
             }
         }
         ExecutePlaceTip();
-        // ¸üĞÂÑô¹â
+        // æ›´æ–°é˜³å…‰
         SunManager.Instance.Sun -= cost;
     }
 
@@ -125,7 +125,7 @@ public class ZombieTip : BaseTip
         }
         else
         {
-            Debug.LogWarning("LevelManager.Instance Îª null£¬ÎŞ·¨ÉèÖÃ selectedSeed");
+            Debug.LogWarning("LevelManager.Instance ä¸º nullï¼Œæ— æ³•è®¾ç½® selectedSeed");
             var levelManager = FindObjectOfType<LevelManager>();
             if (levelManager != null)
             {
@@ -148,7 +148,7 @@ public class ZombieTip : BaseTip
         }
         catch (Exception e)
         {
-            Debug.LogWarning($"SeedFinishSelected Ö´ĞĞÊ§°Ü: {e.Message}");
+            Debug.LogWarning($"SeedFinishSelected æ‰§è¡Œå¤±è´¥: {e.Message}");
         }
 
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
@@ -158,12 +158,12 @@ public class ZombieTip : BaseTip
 
     protected override void UpdateTipPosition()
     {
-        // »ñÈ¡µ±Ç°µØÍ¼Ë÷Òı
+        // è·å–å½“å‰åœ°å›¾ç´¢å¼•
         int mapIndex = LevelRecorder.Instance.CurrentMap;
-        // ¼ÆËãÁĞÊı
+        // è®¡ç®—åˆ—æ•°
         int cols = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y - levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x + 1;
 
-        // Öù×ÓÄ£Ê½
+        // æŸ±å­æ¨¡å¼
         if (LevelManager.Instance.levelConfig.enableColumnLikeYouSeeEm)
         {
             if (tips.Count == 0)
@@ -190,9 +190,9 @@ public class ZombieTip : BaseTip
         }
         else
         {
-            // »ñÈ¡µ×Ïß×ø±ê
+            // è·å–åº•çº¿åæ ‡
             Vector3Int cellPosition = new(cols, this.cellPosition.y);
-            // ±Ä¼«½©Ê¬ÔòÖ±½Ó»ñÈ¡µ±Ç°×ø±ê
+            // è¹¦æåƒµå°¸åˆ™ç›´æ¥è·å–å½“å‰åæ ‡
             if (zombieType == ZombieType.BungiZombie)
             {
                 cellPosition = this.cellPosition;

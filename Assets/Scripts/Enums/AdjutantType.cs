@@ -1,19 +1,19 @@
-public enum AdjutantType
+ï»¿public enum AdjutantType
 {
     /// <summary>
-    /// ÎŞ¸±¹Ù
+    /// æ— å‰¯å®˜
     /// </summary>
     None,
     /// <summary>
-    /// ÒÁÍŞ£¨ÃË¾ü£©
+    /// ä¼Šå¨ƒï¼ˆç›Ÿå†›ï¼‰
     /// </summary>
     Eva,
     /// <summary>
-    /// Ë÷·Ææ«£¨ËÕ¾ü£©
+    /// ç´¢è²å¨…ï¼ˆè‹å†›ï¼‰
     /// </summary>
     Sofia,
     /// <summary>
-    /// ÓÈÀï£¨½©Ê¬£©
+    /// å°¤é‡Œï¼ˆåƒµå°¸ï¼‰
     /// </summary>
     Yuri
 }

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using DG.Tweening;
@@ -20,7 +20,7 @@ public class StartMenu : MonoBehaviour
     public GameObject selectedPlantGameBoard;
     public GameObject selectedZombieGameBoard;
 
-    // ÊµÏÖ°´ÈÎÒâ¼ü½øĞĞ²Ù×÷µÄ InputAction
+    // å®ç°æŒ‰ä»»æ„é”®è¿›è¡Œæ“ä½œçš„ InputAction
     private InputAction anyInputAction;
 
     [SerializeField] private RectTransform tree;

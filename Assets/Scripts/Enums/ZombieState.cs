@@ -1,5 +1,5 @@
-public enum ZombieState
+ï»¿public enum ZombieState
 {
-    Walking,    // ÐÐ×ß
-    Attacking,  // ¹¥»÷£¨¿ÐÊ³£©
+    Walking,    // è¡Œèµ°
+    Attacking,  // æ”»å‡»ï¼ˆå•ƒé£Ÿï¼‰
 }

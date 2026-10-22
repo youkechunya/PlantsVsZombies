@@ -1,40 +1,40 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewAlmanacPlant", menuName = "PVZ/AlmanacPlant")]
 public class AlmanacInformation : ScriptableObject
 {
-    [Header("¿¨Æ¬±ê¼Ç")]
+    [Header("å¡ç‰‡æ ‡è®°")]
     public AlmanacCardType type;
-    [Header("²İÆºÍ¼Æ¬")]
+    [Header("è‰åªå›¾ç‰‡")]
     public Sprite groundSprite;
-    [Header("¿¨Æ¬Í¼Æ¬")]
+    [Header("å¡ç‰‡å›¾ç‰‡")]
     public Sprite backgroundSprite;
-    [Header("¶ÔÓ¦ÎïÌåÍ¼Æ¬")]
+    [Header("å¯¹åº”ç‰©ä½“å›¾ç‰‡")]
     [FormerlySerializedAs("plantImage")]
     public Sprite image;
-    [Header("ÎïÌå¼Û¸ñ")]
+    [Header("ç‰©ä½“ä»·æ ¼")]
     [FormerlySerializedAs("plantCost")]
     public int cost;
-    [Header("Ô¤ÖÆÌå")]
+    [Header("é¢„åˆ¶ä½“")]
     [FormerlySerializedAs("plant")]
     public GameObject prefab;
-    [Header("ÎïÌåÃû³Æ")]
+    [Header("ç‰©ä½“åç§°")]
     [FormerlySerializedAs("plantName")]
     public string prefabName;
-    [Header("ÃèÊö")]
+    [Header("æè¿°")]
     [TextArea(3,5)]
     [FormerlySerializedAs("plantDescription")]
     public string objDescription;
-    [Header("Êı¾İ")]
+    [Header("æ•°æ®")]
     [TextArea(2, 4)]
     [FormerlySerializedAs("plantData")]
     public string objectData;
-    [Header("¶îÍâÊı¾İ")]
+    [Header("é¢å¤–æ•°æ®")]
     [TextArea(2, 4)]
     [FormerlySerializedAs("plantExtraData")]
     public string objectExtraData;
-    [Header("±¦¿ªÓï")]
+    [Header("å®å¼€è¯­")]
     [TextArea(5, 8)]
     [FormerlySerializedAs("baokaiLanguage")]
     public string objectPopCapQuote;

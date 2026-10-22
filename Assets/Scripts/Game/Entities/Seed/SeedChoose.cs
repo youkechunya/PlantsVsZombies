@@ -1,4 +1,4 @@
-using TMPro;
+锘縰sing TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -29,7 +29,7 @@ public class SeedChoose : MonoBehaviour, IPointerClickHandler, IPointerEnterHand
     }
 
     /// <summary>
-    /// 种子信息
+    /// 绉嶅瓙淇℃伅
     /// </summary>
     public SeedData seedData;
 

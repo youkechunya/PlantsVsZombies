@@ -1,40 +1,40 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class JackboxZombie : BaseZombie
 {
     /// <summary>
-    /// Ôç±¬(1)»¹ÊÇÍí±¬(2)
+    /// æ—©çˆ†(1)è¿˜æ˜¯æ™šçˆ†(2)
     /// </summary>
     protected int explosionIndex;
     /// <summary>
-    /// ±¬Õ¨Ê±¼ä
+    /// çˆ†ç‚¸æ—¶é—´
     /// </summary>
     public float explosionTime;
-    // ¶îÍâÊÊÅäÖµ£¨ÒòÎª³ö³¡Î»ÖÃµÄÎÊÌâ£¬±ØĞëÔÚÔ­°æ»ù´¡ÉÏ¼ÓµãÊÊÅäÖµ£¬²»È»»¹Ã»½ø³¡¾Í±¬ÁË£©
+    // é¢å¤–é€‚é…å€¼ï¼ˆå› ä¸ºå‡ºåœºä½ç½®çš„é—®é¢˜ï¼Œå¿…é¡»åœ¨åŸç‰ˆåŸºç¡€ä¸ŠåŠ ç‚¹é€‚é…å€¼ï¼Œä¸ç„¶è¿˜æ²¡è¿›åœºå°±çˆ†äº†ï¼‰
     private readonly float adjustedValue = 4f;
 
     [SerializeField] protected float baseExplodeRange = 1.18f;
     /// <summary>
-    /// ±¬Õ¨·¶Î§
+    /// çˆ†ç‚¸èŒƒå›´
     /// </summary>
     [SerializeField] protected float explodeRange;
     protected float hugeExplodeRange = 3.25f;
 
     /// <summary>
-    /// ±¬Õ¨Îï
+    /// çˆ†ç‚¸ç‰©
     /// </summary>
     [SerializeField] protected GameObject explosion;
     /// <summary>
-    /// ±¬Õ¨´¥·¢Æ÷
+    /// çˆ†ç‚¸è§¦å‘å™¨
     /// </summary>
     [SerializeField] protected GameObject explosionTrigger;
     /// <summary>
-    /// ±¬Õ¨ÉùÒô
+    /// çˆ†ç‚¸å£°éŸ³
     /// </summary>
     [SerializeField] protected AudioClip explosionSound;
     /// <summary>
-    /// ¾ªÏÅÉùÒô
+    /// æƒŠå“å£°éŸ³
     /// </summary>
     [SerializeField] protected AudioClip[] surpriseSound;
     [SerializeField] protected AudioClip startSound;

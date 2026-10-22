@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class ParticlePool : MonoBehaviour
@@ -25,13 +25,13 @@ public class ParticlePool : MonoBehaviour
     private readonly Dictionary<string, Queue<GameObject>> poolDict = new();
 
     /// <summary>
-    /// »ñÈ¡Á£×Ó
+    /// è·å–ç²’å­
     /// </summary>
     /// <param name="key"></param>
     /// <returns></returns>
     public GameObject GetFromPool(string key)
     {
-        // ³¢ÊÔ´Ó×ÖµäÖĞ»ñÈ¡¶ÔÏó
+        // å°è¯•ä»å­—å…¸ä¸­è·å–å¯¹è±¡
         if (poolDict.TryGetValue(key, out Queue<GameObject> pool))
         {
             if (pool.Count > 0)
@@ -42,7 +42,7 @@ public class ParticlePool : MonoBehaviour
             }
             else
             {
-                // ´´½¨ĞÂ¶ÔÏó
+                // åˆ›å»ºæ–°å¯¹è±¡
                 GameObject particle = GetPrefabByKey(key);
                 if (particle != null)
                 {
@@ -54,20 +54,20 @@ public class ParticlePool : MonoBehaviour
         else
         {
             var tempParticles = new List<GameObject>();
-            // ĞÂ½¨Ò»¸ö¶ÔÏó³Ø
+            // æ–°å»ºä¸€ä¸ªå¯¹è±¡æ± 
             Queue<GameObject> newPool = new();
-            // Ä¬ÈÏĞÂ½¨ 5 ¸ö½ø³Ø
+            // é»˜è®¤æ–°å»º 5 ä¸ªè¿›æ± 
             for (int i = 0; i < 5; i++)
             {
                 GameObject prefab = GetPrefabByKey(key);
                 if (prefab == null)
                     return null;
-                // ĞÂ½¨¶ÔÏó
+                // æ–°å»ºå¯¹è±¡
                 GameObject obj = Instantiate(prefab, transform);
                 tempParticles.Add(obj);
                 newPool.Enqueue(obj);
             }
-            // ½«¸Ã¶ÔÏó³Ø´æÈë×Öµä
+            // å°†è¯¥å¯¹è±¡æ± å­˜å…¥å­—å…¸
             poolDict[key] = newPool;
             foreach (var obj in tempParticles)
             {
@@ -81,7 +81,7 @@ public class ParticlePool : MonoBehaviour
     }
 
     /// <summary>
-    /// ¶ª»ØÁ£×Ó³Ø
+    /// ä¸¢å›ç²’å­æ± 
     /// </summary>
     /// <param name="key"></param>
     /// <param name="obj"></param>
@@ -89,23 +89,23 @@ public class ParticlePool : MonoBehaviour
     {
         if (obj == null)
         {
-            //Debug.LogWarning("¾¯¸æ£ºµ÷ÓÃ·µ»ØÁ£×Ó³Ø·½·¨Ê±´«ÈëµÄ¶ÔÏóÎª¿Õ£¡");
+            //Debug.LogWarning("è­¦å‘Šï¼šè°ƒç”¨è¿”å›ç²’å­æ± æ–¹æ³•æ—¶ä¼ å…¥çš„å¯¹è±¡ä¸ºç©ºï¼");
             return;
         }
 
         key = key.Replace("(Clone)", "").Trim();
         if (!poolDict.TryGetValue(key, out Queue<GameObject> pool))
         {
-            //Debug.LogWarning($"¾¯¸æ£ºÁ£×Ó³Ø×ÖµäÖĞ²»´æÔÚ¶ÔÏó {key}");
+            //Debug.LogWarning($"è­¦å‘Šï¼šç²’å­æ± å­—å…¸ä¸­ä¸å­˜åœ¨å¯¹è±¡ {key}");
             return;
         }
 
-        // ×¢Òâ£¬ÓĞ¿ÉÄÜ³öÏÖÍ¬Ò»¸öÊµÀı±»ÖØ¸´ÒıÓÃ£¬±ØĞë½øĞĞ¼ì²â£¬²»È»»á³öÏÖÎÊÌâ£¡£¡£¡
+        // æ³¨æ„ï¼Œæœ‰å¯èƒ½å‡ºç°åŒä¸€ä¸ªå®ä¾‹è¢«é‡å¤å¼•ç”¨ï¼Œå¿…é¡»è¿›è¡Œæ£€æµ‹ï¼Œä¸ç„¶ä¼šå‡ºç°é—®é¢˜ï¼ï¼ï¼
         foreach (var item in pool)
         {
             if (ReferenceEquals(item, obj))
             {
-                //Debug.LogWarning($"[Pool] ÊµÀı {obj.name} {obj.GetInstanceID()} ÒÑÔÚ³ØÖĞ£¬¾Ü¾øÖØ¸´Èë³Ø");
+                //Debug.LogWarning($"[Pool] å®ä¾‹ {obj.name} {obj.GetInstanceID()} å·²åœ¨æ± ä¸­ï¼Œæ‹’ç»é‡å¤å…¥æ± ");
                 return;
             }
         }
@@ -114,7 +114,7 @@ public class ParticlePool : MonoBehaviour
     }
 
     /// <summary>
-    /// Í¨¹ı¹Ø¼ü×Ö´Ó¶ÔÏó³ØÁĞ±í»ñÈ¡Ô¤ÖÆÌå£¬ÓÃÓÚÔÚ¶ÔÏó³Ø¿ÕÁËÊ±ÁÙÊ±ĞÂ½¨Ò»¸öÎïÌå¡£
+    /// é€šè¿‡å…³é”®å­—ä»å¯¹è±¡æ± åˆ—è¡¨è·å–é¢„åˆ¶ä½“ï¼Œç”¨äºåœ¨å¯¹è±¡æ± ç©ºäº†æ—¶ä¸´æ—¶æ–°å»ºä¸€ä¸ªç‰©ä½“ã€‚
     /// </summary>
     /// <param name="key"></param>
     /// <returns></returns>

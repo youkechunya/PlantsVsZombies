@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class PoisonSun : SpecialSun
@@ -13,7 +13,7 @@ public class PoisonSun : SpecialSun
     {
         float timer = 0;
 
-        // ³õÊ¼»ñÈ¡ËùÓĞ½©Ê¬
+        // åˆå§‹è·å–æ‰€æœ‰åƒµå°¸
         affectedZombies.Clear();
         foreach (var zombie in FindObjectsOfType<BaseZombie>())
             affectedZombies.Add(zombie);
@@ -29,12 +29,12 @@ public class PoisonSun : SpecialSun
             }
         }
 
-        // ³ÖĞøĞ§¹ûÆÚ¼ä
+        // æŒç»­æ•ˆæœæœŸé—´
         while (timer < effectTime)
         {
             timer += Time.deltaTime;
 
-            // ¼ì²é²¢Ìí¼ÓĞÂÉú³ÉµÄ½©Ê¬
+            // æ£€æŸ¥å¹¶æ·»åŠ æ–°ç”Ÿæˆçš„åƒµå°¸
             foreach (var zombie in FindObjectsOfType<BaseZombie>())
             {
                 if (!affectedZombies.Contains(zombie) && LayerMask.LayerToName(zombie.gameObject.layer) == "Zombie")

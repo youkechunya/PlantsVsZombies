@@ -1,35 +1,35 @@
-public enum PlantCategory
+ï»¿public enum PlantCategory
 {
     /// <summary>
-    /// Éú²ú
+    /// ç”Ÿäº§
     /// </summary>
     Produce,
     /// <summary>
-    /// Ç°ÖÃĞÍ¹¥»÷£¨µØ´ÌµÈ£©
+    /// å‰ç½®å‹æ”»å‡»ï¼ˆåœ°åˆºç­‰ï¼‰
     /// </summary>
     FrontAttack,
     /// <summary>
-    /// ÖĞÖÃĞÍ¹¥»÷£¨´ó×ì»¨µÈ£©
+    /// ä¸­ç½®å‹æ”»å‡»ï¼ˆå¤§å˜´èŠ±ç­‰ï¼‰
     /// </summary>
     CenterAttack,
     /// <summary>
-    /// ºóÖÃĞÍ¹¥»÷£¨Íã¶¹ÉäÊÖµÈ£©
+    /// åç½®å‹æ”»å‡»ï¼ˆè±Œè±†å°„æ‰‹ç­‰ï¼‰
     /// </summary>
     RearAttack,
     /// <summary>
-    /// ·ÀÓù
+    /// é˜²å¾¡
     /// </summary>
     Defence,
     /// <summary>
-    /// »Ò½ı
+    /// ç°çƒ¬
     /// </summary>
     Charred,
     /// <summary>
-    /// ¹¥»÷ĞÍ¸¨Öú£¨ÍÁ¶¹À×µÈ£©
+    /// æ”»å‡»å‹è¾…åŠ©ï¼ˆåœŸè±†é›·ç­‰ï¼‰
     /// </summary>
     AttackAssist,
     /// <summary>
-    /// ÌØÊâĞÍ¸¨Öú£¨ÄÏ¹Ï£¬¿§·È¶¹µÈ£©
+    /// ç‰¹æ®Šå‹è¾…åŠ©ï¼ˆå—ç“œï¼Œå’–å•¡è±†ç­‰ï¼‰
     /// </summary>
     SpecialAssist,
 }

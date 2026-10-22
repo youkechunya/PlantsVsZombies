@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class FireSun : SpecialSun
@@ -19,7 +19,7 @@ public class FireSun : SpecialSun
         float timer = 0;
         while (timer < effectTime)
         {
-            // Éú³É»ðÑæÍã¶¹
+            // ç”Ÿæˆç«ç„°è±Œè±†
             float ranX = Random.Range(xRange.x, xRange.y);
             float ranRotate = Random.Range(rotationRange.x, rotationRange.y);
 

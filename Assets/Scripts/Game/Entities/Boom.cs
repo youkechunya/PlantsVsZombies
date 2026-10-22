@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,11 +7,11 @@ public class Boom : MonoBehaviour
     public LayerMask EnemyLayer { get; private set; }
 
     /// <summary>
-    /// ÉËº¦ÀàĞÍ
+    /// ä¼¤å®³ç±»å‹
     /// </summary>
     public DamageType DamageType { get; private set; }
     /// <summary>
-    /// ÊÇ·ñÎªÀ±½·
+    /// æ˜¯å¦ä¸ºè¾£æ¤’
     /// </summary>
     public bool IsJalapeno { get; private set; }
     public int Damage { get; private set; }
@@ -22,12 +22,12 @@ public class Boom : MonoBehaviour
     public GameObject Owner { get; private set; }
 
     /// <summary>
-    /// ÊÇ·ñ¿É±»ÄÏ¹Ï¿ÇÎüÊÕ
+    /// æ˜¯å¦å¯è¢«å—ç“œå£³å¸æ”¶
     /// </summary>
     public bool Blockable { get; private set; }
 
     /// <summary>
-    /// ÉËº¦·¶Î§
+    /// ä¼¤å®³èŒƒå›´
     /// </summary>
     public float BoomRadius { get; private set; }
 

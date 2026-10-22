@@ -1,53 +1,53 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 /// <summary>
-/// ÊÂ¼ş¹ÜÀíÆ÷
+/// äº‹ä»¶ç®¡ç†å™¨
 /// </summary>
 public static class GameEvents
 {
     /// <summary>
-    /// ÓÎÏ·ÔİÍ£ÊÂ¼ş
+    /// æ¸¸æˆæš‚åœäº‹ä»¶
     /// </summary>
     public static Action OnGamePause;
 
     /// <summary>
-    /// ÓÎÏ·¼ÌĞøÊÂ¼ş
+    /// æ¸¸æˆç»§ç»­äº‹ä»¶
     /// </summary>
     public static Action OnGameUnPause;
 
     /// <summary>
-    /// ÒôÀÖ²¥·ÅÊÂ¼ş
+    /// éŸ³ä¹æ’­æ”¾äº‹ä»¶
     /// </summary>
     public static Action<AudioClip[]> OnBGMPlay;
 
     /// <summary>
-    /// ·µ»Ø´óÌüÊÂ¼ş
+    /// è¿”å›å¤§å…äº‹ä»¶
     /// </summary>
     public static Action OnReturnToMenu;
 
     /// <summary>
-    /// Ñ¡¿¨ÊÂ¼ş
+    /// é€‰å¡äº‹ä»¶
     /// </summary>
     public static Action OnSelectedSeed;
     
     /// <summary>
-    /// ·µ»Ø¶ÔÏó/Á£×Ó³ØÊÂ¼ş
+    /// è¿”å›å¯¹è±¡/ç²’å­æ± äº‹ä»¶
     /// </summary>
     public static Action<string, GameObject> OnReturnToPool;
 
     /// <summary>
-    /// ¿ªÊ¼ÓÎÏ·ºóµÄÑô¹â³õÊ¼»¯
+    /// å¼€å§‹æ¸¸æˆåçš„é˜³å…‰åˆå§‹åŒ–
     /// </summary>
     public static Action OnSunManagerInitial;
 
     /// <summary>
-    /// ÓÎÏ·¿ªÊ¼ÊÂ¼ş
+    /// æ¸¸æˆå¼€å§‹äº‹ä»¶
     /// </summary>
     public static Action OnGameStart;
 
     /// <summary>
-    /// ÓÎÏ·Ê§°ÜÊÂ¼ş
+    /// æ¸¸æˆå¤±è´¥äº‹ä»¶
     /// </summary>
     public static Action OnGameOver;
 

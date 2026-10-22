@@ -1,11 +1,11 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlantTip : BaseTip
 {
     /// <summary>
-    /// ÖÖ×Ó½Å±¾
+    /// ç§å­è„šæœ¬
     /// </summary>
     private Seed seed;
 
@@ -79,7 +79,7 @@ public class PlantTip : BaseTip
 
     protected override Vector3 CalculateTargetPositionOffset(Vector3 position)
     {
-        // Èç¹ûÊÇÆÕÍ¨Ö²Îï
+        // å¦‚æœæ˜¯æ™®é€šæ¤ç‰©
         if (!plantType.HasFlag(PlantType.LilyPad) && !plantType.HasFlag(PlantType.Pot))
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
@@ -119,20 +119,20 @@ public class PlantTip : BaseTip
             }
             else
             {
-                // ¸üĞÂÖÖ×Ó½Å±¾ÖĞÉú³ÉÖ²ÎïµÄ²ÎÊı
+                // æ›´æ–°ç§å­è„šæœ¬ä¸­ç”Ÿæˆæ¤ç‰©çš„å‚æ•°
                 seed.isSpawning = false;
-                // Ê¹ÖÖ×Ó¿ªÊ¼ÀäÈ´
+                // ä½¿ç§å­å¼€å§‹å†·å´
                 seed.StartCooldown();
             }
         }
         ExecutePlaceTip();
-        // ¸üĞÂÑô¹â
+        // æ›´æ–°é˜³å…‰
         SunManager.Instance.Sun -= cost;
     }
 
     protected override void ExecutePlaceTip()
     {
-        // ¸üĞÂÖÖÖ²²ÎÊı
+        // æ›´æ–°ç§æ¤å‚æ•°
         place = true;
         LevelManager.Instance.selectedSeed = false;
 
@@ -158,7 +158,7 @@ public class PlantTip : BaseTip
 
     private void PlacePlant(Vector3Int cellPosition)
     {
-        // »ñÈ¡Íø¸ñÔÚÊÀ½ç×ø±êµÄÖĞĞÄÎ»ÖÃ
+        // è·å–ç½‘æ ¼åœ¨ä¸–ç•Œåæ ‡çš„ä¸­å¿ƒä½ç½®
         Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
         GameObject characterObj = ObjectPool.Instance.GetFromPool(character.name);
 
@@ -168,14 +168,14 @@ public class PlantTip : BaseTip
         baseCharacter.UpdateSortingLayer();
         SetPlantFinalPosition(characterObj, cellCenterWorldPos);
 
-        // ½«µ±Ç°ĞÅÏ¢¸³¸ø cellPosition ½Å±¾
+        // å°†å½“å‰ä¿¡æ¯èµ‹ç»™ cellPosition è„šæœ¬
         baseCharacter.CellPosition = cellPosition;
         baseCharacter.OriginRank = originRank;
         if (baseCharacter.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
             baseCharacter.OriginRank = 3;
         HandlePlaceSpecialEffect(baseCharacter);
         GridManager.Instance.UpdateGridAfterPlacePlant(baseCharacter, cellPosition, false);
-        // ´¦ÀíË¯Á«¹ØÏµ
+        // å¤„ç†ç¡è²å…³ç³»
         if (!(baseCharacter.plantType.HasFlag(PlantType.LilyPad) || baseCharacter.plantType.HasFlag(PlantType.Pot)))
         {
             AttachToBaseGroundPlant(baseCharacter);
@@ -183,11 +183,11 @@ public class PlantTip : BaseTip
     }
 
     /// <summary>
-    /// ÉèÖÃÖ²ÎïµÄ×îÖÕÎ»ÖÃ
+    /// è®¾ç½®æ¤ç‰©çš„æœ€ç»ˆä½ç½®
     /// </summary>
     private void SetPlantFinalPosition(GameObject character,Vector3 cellCenterWorldPos)
     {
-        // Ê¹ÓÃ¾«È·µÄ¸¡µãÊıÖĞĞÄÎ»ÖÃ
+        // ä½¿ç”¨ç²¾ç¡®çš„æµ®ç‚¹æ•°ä¸­å¿ƒä½ç½®
         Vector3 placePos = cellCenterWorldPos + basePlant.spawnOffset;
 
         placePos = CalculateTargetPositionOffset(placePos);
@@ -199,7 +199,7 @@ public class PlantTip : BaseTip
     }
 
     /// <summary>
-    /// ´¦ÀíÖÖÖ²ÌØĞ§
+    /// å¤„ç†ç§æ¤ç‰¹æ•ˆ
     /// </summary>
     private void HandlePlaceSpecialEffect(BasePlant plant)
     {
@@ -214,26 +214,26 @@ public class PlantTip : BaseTip
     }
 
     /// <summary>
-    /// ´¦ÀíÂ½µØÖÖÖ²
+    /// å¤„ç†é™†åœ°ç§æ¤
     /// </summary>
     private void HandleLandPlacement(BasePlant plant)
     {
-        // »ñÈ¡ÖÖÖ²ÍÁÌØĞ§
+        // è·å–ç§æ¤åœŸç‰¹æ•ˆ
         GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
         Vector3 ground = plant.transform.position;
         ground.y -= 0.3f;
         dirt.transform.position = ground;
 
-        // ²¥·ÅÖÖÖ²ÉùÒô
+        // æ’­æ”¾ç§æ¤å£°éŸ³
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
     }
 
     /// <summary>
-    /// ´¦ÀíË®³ØÖÖÖ²
+    /// å¤„ç†æ°´æ± ç§æ¤
     /// </summary>
     private void HandleWaterPlacement(BasePlant plant)
     {
-        // Ë®³ØÌØĞ§
+        // æ°´æ± ç‰¹æ•ˆ
         GameObject water = ParticlePool.Instance.GetFromPool("Water");
         Vector3 ground = plant.transform.position;
         ground.y -= 0.3f;
@@ -241,14 +241,14 @@ public class PlantTip : BaseTip
 
         AudioManager.Instance.sfxPool.PlaySFX("plant_water");
 
-        // Èç¹ûµ±Ç°¸ñ´æÔÚÆ¯¸¡Îï
+        // å¦‚æœå½“å‰æ ¼å­˜åœ¨æ¼‚æµ®ç‰©
         GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
-        // ÉèÖÃÎª¸¸ÎïÌå
+        // è®¾ç½®ä¸ºçˆ¶ç‰©ä½“
         plant.transform.SetParent(floatObj.transform);
     }
 
     /// <summary>
-    /// ¸½×Åµ½µ×ÅÌÖ²ÎïÉÏ
+    /// é™„ç€åˆ°åº•ç›˜æ¤ç‰©ä¸Š
     /// </summary>
     private void AttachToBaseGroundPlant(BasePlant plant)
     {
@@ -274,7 +274,7 @@ public class PlantTip : BaseTip
         }
         else
         {
-            Debug.LogWarning("LevelManager.Instance Îª null£¬ÎŞ·¨ÉèÖÃ selectedSeed");
+            Debug.LogWarning("LevelManager.Instance ä¸º nullï¼Œæ— æ³•è®¾ç½® selectedSeed");
             var levelManager = FindObjectOfType<LevelManager>();
             if (levelManager != null)
             {
@@ -297,7 +297,7 @@ public class PlantTip : BaseTip
         }
         catch (Exception e)
         {
-            Debug.LogWarning($"SeedFinishSelected Ö´ĞĞÊ§°Ü: {e.Message}");
+            Debug.LogWarning($"SeedFinishSelected æ‰§è¡Œå¤±è´¥: {e.Message}");
         }
 
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
@@ -326,7 +326,7 @@ public class PlantTip : BaseTip
                     tips[i].SetActive(false);
                     continue;
                 }
-                // Ê¹ÓÃ¾«È·µÄ¸¡µãÊıÖĞĞÄÎ»ÖÃ
+                // ä½¿ç”¨ç²¾ç¡®çš„æµ®ç‚¹æ•°ä¸­å¿ƒä½ç½®
                 Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
                 Vector3 targetPos = cellCenterWorldPos;
                 if (DamageableObject is BaseCharacter character)

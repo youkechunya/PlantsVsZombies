@@ -1,4 +1,4 @@
-// BuffColorConfig.cs
+О╩©// BuffColorConfig.cs
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,7 +19,7 @@ public class BuffColorConfig : ScriptableObject
 
     public Color GetColor(System.Func<BuffType, bool> hasBuffFunc)
     {
-        // ╟╢сеох╪╤╢с╦ъ╣╫╣меепР
+        // Ф▄┴Д╪≤Е┘┬Г╨╖Д╩▌И╚≤Е┬╟Д╫▌Ф▌▓Е╨▐
         var sortedRules = new List<BuffColorRule>(rules);
         sortedRules.Sort((a, b) => b.priority.CompareTo(a.priority));
 

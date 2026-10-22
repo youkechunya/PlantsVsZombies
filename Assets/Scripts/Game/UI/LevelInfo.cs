@@ -1,11 +1,11 @@
-using System.Text;
+锘縰sing System.Text;
 using TMPro;
 using UnityEngine;
 
 public class LevelInfo : MonoBehaviour
 {
     [SerializeField] private GameObject board;
-    // 内容
+    // 鍐呭
     [SerializeField] private TMP_Text content;
 
     public void InitializedContent(TaskBrief taskBrief)
@@ -20,12 +20,12 @@ public class LevelInfo : MonoBehaviour
         {
             for (int i = 0; i < taskBrief.tasks.Count; i++)
             {
-                stringBuilder.Append($"\n任务目标{Util.IntToChinese(i + 1)}：{taskBrief.tasks[i]}");
+                stringBuilder.Append($"\n浠诲姟鐩爣{Util.IntToChinese(i + 1)}锛歿taskBrief.tasks[i]}");
             }
         }
         else
         {
-            stringBuilder.Append($"\n任务目标：{taskBrief.tasks[0]}");
+            stringBuilder.Append($"\n浠诲姟鐩爣锛歿taskBrief.tasks[0]}");
         }
         content.text = stringBuilder.ToString();
     }

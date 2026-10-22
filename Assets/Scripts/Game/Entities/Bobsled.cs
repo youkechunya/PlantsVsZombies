@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -24,15 +24,15 @@ public class Bobsled : MonoBehaviour
     private readonly List<BobsledZombie> bobsledZombies = new();
 
     /// <summary>
-    /// ÁÁ¶È
+    /// äº®åº¦
     /// </summary>
     public float brightness = 1f;
     /// <summary>
-    /// ²ÄÖÊÊôĞÔ¿é£¬Ã¿¸öÎïÌå¶¼ÓĞÒ»¸ö¶ÀÁ¢µÄÊôĞÔ¿é£¬»¥²»Ó°Ïì
+    /// æè´¨å±æ€§å—ï¼Œæ¯ä¸ªç‰©ä½“éƒ½æœ‰ä¸€ä¸ªç‹¬ç«‹çš„å±æ€§å—ï¼Œäº’ä¸å½±å“
     /// </summary>
     protected MaterialPropertyBlock propertyBlocks;
     /// <summary>
-    /// äÖÈ¾Æ÷
+    /// æ¸²æŸ“å™¨
     /// </summary>
     public List<SpriteRenderer> spriteList;
     private static readonly int BrightnessID = Shader.PropertyToID("_Brightness");
@@ -61,7 +61,7 @@ public class Bobsled : MonoBehaviour
                 BaseZombie zombie = bobsledZombie.GetComponent<BaseZombie>();
                 spawner.OnSpawnNewZombie(bobsledZombie);
                 zombie.Row = row;
-                // Í¼²ãË³ĞòÒÀ´ÎÎªµ××ùÖ²Îï£¬Ö²Îï£¬°üÎ§Ö²Îï£¬½©Ê¬ºó²ã£¨´ó²¿·Ö½©Ê¬£©£¬Ñ©ÇÁ³µºó²ã£¬½©Ê¬ÖĞ²ã£¬Ñ©ÇÁ³µÇ°²ã£¬½©Ê¬Ç°²ã
+                // å›¾å±‚é¡ºåºä¾æ¬¡ä¸ºåº•åº§æ¤ç‰©ï¼Œæ¤ç‰©ï¼ŒåŒ…å›´æ¤ç‰©ï¼Œåƒµå°¸åå±‚ï¼ˆå¤§éƒ¨åˆ†åƒµå°¸ï¼‰ï¼Œé›ªæ©‡è½¦åå±‚ï¼Œåƒµå°¸ä¸­å±‚ï¼Œé›ªæ©‡è½¦å‰å±‚ï¼Œåƒµå°¸å‰å±‚
                 var sortingOrder = i switch
                 {
                     0 or 2 => row * 9 + 8,
@@ -92,7 +92,7 @@ public class Bobsled : MonoBehaviour
         .ToArray();
         if (spriteRenderers.Length == 0)
         {
-            Debug.LogWarning($"[{nameof(BaseCharacter)}] {gameObject.name} ÉÏÕÒ²»µ½ÈÎºÎ SpriteRender ×é¼ş");
+            Debug.LogWarning($"[{nameof(BaseCharacter)}] {gameObject.name} ä¸Šæ‰¾ä¸åˆ°ä»»ä½• SpriteRender ç»„ä»¶");
             return;
         }
         foreach (var sprite in spriteRenderers)
@@ -173,7 +173,7 @@ public class Bobsled : MonoBehaviour
     }
 
     /// <summary>
-    /// ÉÁË¸Ğ­³Ì
+    /// é—ªçƒåç¨‹
     /// </summary>
     /// <returns></returns>
     protected IEnumerator FlashIEnumerator()
@@ -190,24 +190,24 @@ public class Bobsled : MonoBehaviour
     }
 
     /// <summary>
-    /// ÉèÖÃ²ÄÖÊÊôĞÔ¿é
+    /// è®¾ç½®æè´¨å±æ€§å—
     /// </summary>
     /// <param name="brightness"></param>
     private void SetPropertyBlock(float brightness)
     {
         for (int i = 0; i < spriteList.Count; i++)
         {
-            // ±ØĞëÏÈ»ñÈ¡ PropertyBlock
+            // å¿…é¡»å…ˆè·å– PropertyBlock
             spriteList[i].GetPropertyBlock(propertyBlocks);
-            // ĞŞ¸Ä¶ÔÓ¦ÊıÖµ
+            // ä¿®æ”¹å¯¹åº”æ•°å€¼
             propertyBlocks.SetFloat(BrightnessID, brightness);
-            // ÔÙ½øĞĞÓ¦ÓÃ
+            // å†è¿›è¡Œåº”ç”¨
             spriteList[i].SetPropertyBlock(propertyBlocks);
         }
     }
 
     /// <summary>
-    /// ¸üĞÂµÆ¹â
+    /// æ›´æ–°ç¯å…‰
     /// </summary>
     /// <param name="brightness"></param>
     public void UpdateLight(float brightness) => SetPropertyBlock(brightness);

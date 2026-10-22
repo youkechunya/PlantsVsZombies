@@ -1,4 +1,4 @@
-using DG.Tweening;
+锘縰sing DG.Tweening;
 using System;
 using System.Collections;
 using TMPro;
@@ -50,7 +50,7 @@ public class SunManager : MonoBehaviour
 
     private bool naturalSun;
     /// <summary>
-    /// 自然阳光产出
+    /// 鑷劧闃冲厜浜у嚭
     /// </summary>
     public bool NaturalSun
     {
@@ -62,11 +62,11 @@ public class SunManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 本关已生产阳光数
+    /// 鏈叧宸茬敓浜ч槼鍏夋暟
     /// </summary>
     private int numberOfSunshineProduced;
     /// <summary>
-    /// 下个自然阳光产生间隔
+    /// 涓嬩釜鑷劧闃冲厜浜х敓闂撮殧
     /// </summary>
     private float nextSunDuration;
 

@@ -1,40 +1,40 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// Ö²ÎïÉú³ÉÕßµÄ¹ßÓÃÖÖÖ²Ï°¹ß
+/// æ¤ç‰©ç”Ÿæˆè€…çš„æƒ¯ç”¨ç§æ¤ä¹ æƒ¯
 /// </summary>
 [CreateAssetMenu(menuName = "PVZ/PlantSpawnerData")]
 public class PlantSpawnerData : ScriptableObject
 {
-    [Header("³õÊ¼Ñô¹âÊı")]
+    [Header("åˆå§‹é˜³å…‰æ•°")]
     public int originSun = 50;
 
-    [Header("½ø·¿·´»÷Ñô¹âÊı")]
+    [Header("è¿›æˆ¿åå‡»é˜³å…‰æ•°")]
     public int enterHouseDefentSun = 500;
 
-    [Header("Ï°¹ßÖÖÖ²·¶Î§£¨ÁĞË÷ÒıÇø¼ä£¬x=×îĞ¡ÁĞ, y=×î´óÁĞ£©")]
+    [Header("ä¹ æƒ¯ç§æ¤èŒƒå›´ï¼ˆåˆ—ç´¢å¼•åŒºé—´ï¼Œx=æœ€å°åˆ—, y=æœ€å¤§åˆ—ï¼‰")]
 
-    [Tooltip("Éú²úĞÍÖ²Îï£¨ÏòÈÕ¿û£©µÄÖÖÖ²ÁĞ·¶Î§")]
+    [Tooltip("ç”Ÿäº§å‹æ¤ç‰©ï¼ˆå‘æ—¥è‘µï¼‰çš„ç§æ¤åˆ—èŒƒå›´")]
     public Vector2 producePlant = new(0, 3);
 
-    [Tooltip("¹¥»÷ĞÍÖ²ÎïµÄÖÖÖ²ÁĞ·¶Î§")]
+    [Tooltip("æ”»å‡»å‹æ¤ç‰©çš„ç§æ¤åˆ—èŒƒå›´")]
     public Vector2 frontAttackPlant = new(0, 6);
     public Vector2 centerAttackPlant = new(0, 6);
     public Vector2 rearAttackPlant = new(0, 6);
 
-    [Tooltip("·ÀÓùĞÍÖ²ÎïµÄÖÖÖ²ÁĞ·¶Î§")]
+    [Tooltip("é˜²å¾¡å‹æ¤ç‰©çš„ç§æ¤åˆ—èŒƒå›´")]
     public Vector2 defencePlant = new(3, 6);
 
-    [Tooltip("¸¨ÖúĞÍÖ²ÎïµÄÖÖÖ²ÁĞ·¶Î§")]
+    [Tooltip("è¾…åŠ©å‹æ¤ç‰©çš„ç§æ¤åˆ—èŒƒå›´")]
     public Vector2 attackAssistPlant = new(3, 6);
     public Vector2 specialAssistPlant = new(0, 9);
 
-    [Header("ĞĞ¶¯½Ú×à")]
-    [Tooltip("AI Ã¿´ÎĞĞ¶¯µÄ×îĞ¡¼ä¸ô£¨Ãë£©")]
+    [Header("è¡ŒåŠ¨èŠ‚å¥")]
+    [Tooltip("AI æ¯æ¬¡è¡ŒåŠ¨çš„æœ€å°é—´éš”ï¼ˆç§’ï¼‰")]
     public float actionDuration = 5f;
-    [Tooltip("AI ÒÆ³ıÎŞÓÃÖ²ÎïµÄ¼ä¸ô£¨Ãë£©")]
+    [Tooltip("AI ç§»é™¤æ— ç”¨æ¤ç‰©çš„é—´éš”ï¼ˆç§’ï¼‰")]
     public float updateUselessPlantDuration = 120;
-    [Tooltip("AI ½ø·¿·´»÷ĞĞ¶¯¼ä¸ô£¨Ãë£©")]
+    [Tooltip("AI è¿›æˆ¿åå‡»è¡ŒåŠ¨é—´éš”ï¼ˆç§’ï¼‰")]
     public float enterHouseDefentDuration = 1f;
 
 

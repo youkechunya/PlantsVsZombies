@@ -1,11 +1,11 @@
-using System.Collections.Generic;
+锘縰sing System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class TwinSunFlower : SunFlower
 {
     /// <summary>
-    /// 光芒效果影响范围
+    /// 鍏夎姃鏁堟灉褰卞搷鑼冨洿
     /// </summary>
     protected float effectRange = 1f;
 
@@ -26,7 +26,7 @@ public class TwinSunFlower : SunFlower
         {
             newUnits = Physics2D.OverlapCircleAll(transform.position, effectRange, Util.plantLayer).ToList();
 
-            // 添加新加入的物体
+            // 娣诲姞鏂板姞鍏ョ殑鐗╀綋
             foreach (var coll in newUnits)
             {
                 if (!units.Contains(coll))
@@ -38,7 +38,7 @@ public class TwinSunFlower : SunFlower
             }
 
             List<Collider2D> temp = units.ToList();
-            // 移除出范围的物体
+            // 绉婚櫎鍑鸿寖鍥寸殑鐗╀綋
             foreach (var coll in temp)
             {
                 if (!newUnits.Contains(coll))
@@ -59,7 +59,7 @@ public class TwinSunFlower : SunFlower
     protected void RemoveAllEffect()
     {
         List<Collider2D> temp = units.ToList();
-        // 移除出范围的物体
+        // 绉婚櫎鍑鸿寖鍥寸殑鐗╀綋
         foreach (var coll in temp)
         {
             units.Remove(coll);

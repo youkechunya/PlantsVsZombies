@@ -1,4 +1,4 @@
-using UnityEngine;
+锘縰sing UnityEngine;
 
 public class SnorkelZombie : BaseZombie
 {
@@ -23,7 +23,7 @@ public class SnorkelZombie : BaseZombie
         if (!isJump)
         {
             diving = false;
-            // 检查前方是否有水池
+            // 妫�鏌ュ墠鏂规槸鍚︽湁姘存睜
             RaycastHit2D hit = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, currentDetectRange, poolLayer);
             if (hit.collider != null)
             {
@@ -35,7 +35,7 @@ public class SnorkelZombie : BaseZombie
         }
         else
         {
-            // 检查前方是否有敌人
+            // 妫�鏌ュ墠鏂规槸鍚︽湁鏁屼汉
             RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
             if (hit.collider != null && hit.collider.GetComponent<BaseCharacter>().Row == Row && !hit.collider.CompareTag("ZombieIgnore"))
             {

@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using UnityEngine;
 
 public class GoldMagnet : BasePlant
@@ -49,7 +49,7 @@ public class GoldMagnet : BasePlant
     }
 
     /// <summary>
-    /// ÎüÈ¡¿¨Æ¬£¨ÔÚ¶¯»­»úÉÏµ÷ÓÃ£©
+    /// å¸å–å¡ç‰‡ï¼ˆåœ¨åŠ¨ç”»æœºä¸Šè°ƒç”¨ï¼‰
     /// </summary>
     private void MagnetCard()
     {
@@ -68,7 +68,7 @@ public class GoldMagnet : BasePlant
     }
 
     /// <summary>
-    /// Éú³ÉĞÂ¿¨Æ¬£¨ÔÚ¶¯»­»úÉÏµ÷ÓÃ£©
+    /// ç”Ÿæˆæ–°å¡ç‰‡ï¼ˆåœ¨åŠ¨ç”»æœºä¸Šè°ƒç”¨ï¼‰
     /// </summary>
     private void SpawnNewSeed()
     {

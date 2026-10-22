@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
@@ -15,23 +15,23 @@ public class AudioManager : MonoBehaviour
 
         if (bgmPlayer == null)
         {
-            Debug.LogError("BGMPlayer Î´¸³Öµ£¡£¡£¡Õâ¸öÒª×Ô¼ºÊÖ¶¯¸³ÖµµÄ£¡");
+            Debug.LogError("BGMPlayer æœªèµ‹å€¼ï¼ï¼ï¼è¿™ä¸ªè¦è‡ªå·±æ‰‹åŠ¨èµ‹å€¼çš„ï¼");
             return;
         }
         if (sfxPool == null)
         {
-            Debug.LogError("SFXPool Î´¸³Öµ£¡£¡£¡Õâ¸öÒª×Ô¼ºÊÖ¶¯¸³ÖµµÄ£¡");
+            Debug.LogError("SFXPool æœªèµ‹å€¼ï¼ï¼ï¼è¿™ä¸ªè¦è‡ªå·±æ‰‹åŠ¨èµ‹å€¼çš„ï¼");
             return;
         }
         if (adjutant == null)
         {
-            Debug.LogError("ÄãµÄ¸±¹ÙÓïÑÔÎ´¸³Öµ£¡£¡£¡Õâ¸öÒª×Ô¼ºÊÖ¶¯¸³ÖµµÄ£¡");
+            Debug.LogError("ä½ çš„å‰¯å®˜è¯­è¨€æœªèµ‹å€¼ï¼ï¼ï¼è¿™ä¸ªè¦è‡ªå·±æ‰‹åŠ¨èµ‹å€¼çš„ï¼");
             return;
         }
     }
 
     /// <summary>
-    /// ÒôÀÖ´óĞ¡
+    /// éŸ³ä¹å¤§å°
     /// </summary>
     [Range(0, 1)][SerializeField] private float bgmVolume = 1f;
     public float BGMVolume
@@ -45,7 +45,7 @@ public class AudioManager : MonoBehaviour
         }
     }
     /// <summary>
-    /// ÒôĞ§´óĞ¡
+    /// éŸ³æ•ˆå¤§å°
     /// </summary>
     [Range(0, 1)][SerializeField] private float sfxVolume = 1f;
     public float SFXVolume
@@ -62,7 +62,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private Slider bgmSlider;
     [SerializeField] private Slider sfxSlider;
 
-    // »¬¿é
+    // æ»‘å—
     [SerializeField] private RectTransform bgmKnob;
     [SerializeField] private RectTransform sfxKnob;
 
@@ -76,7 +76,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// µ±ÒôÀÖ»¬¿é±»»¬¶¯Ê±
+    /// å½“éŸ³ä¹æ»‘å—è¢«æ»‘åŠ¨æ—¶
     /// </summary>
     public void OnBGMSoundChanged()
     {
@@ -84,7 +84,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// µ±ÒôĞ§»¬¿é±»»¬¶¯Ê±
+    /// å½“éŸ³æ•ˆæ»‘å—è¢«æ»‘åŠ¨æ—¶
     /// </summary>
     public void OnSFXSoundChanged()
     {

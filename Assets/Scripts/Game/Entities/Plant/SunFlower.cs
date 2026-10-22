@@ -1,32 +1,32 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class SunFlower : BasePlant
 {
     /// <summary>
-    /// ÀäÈ´Ê±¼ä
+    /// å†·å´æ—¶é—´
     /// </summary>
     [SerializeField] private float cooldown = 24f;
     /// <summary>
-    /// ×î¿ìÀäÈ´Ê±¼ä
+    /// æœ€å¿«å†·å´æ—¶é—´
     /// </summary>
     protected float cooldownMin = 23.5f;
     /// <summary>
-    /// ×îÂıÀäÈ´Ê±¼ä
+    /// æœ€æ…¢å†·å´æ—¶é—´
     /// </summary>
     protected float cooldownMax = 25f;
     /// <summary>
-    /// Éú²úÊ±µÄÁÁ¶È
+    /// ç”Ÿäº§æ—¶çš„äº®åº¦
     /// </summary>
     private readonly float processBrightness = 4;
 
     /// <summary>
-    /// Ñô¹âÔ¤ÖÆÌå
+    /// é˜³å…‰é¢„åˆ¶ä½“
     /// </summary>
     [SerializeField] private GameObject sun;
 
     /// <summary>
-    /// Ò»´Î²úÉúµÄÊıÁ¿
+    /// ä¸€æ¬¡äº§ç”Ÿçš„æ•°é‡
     /// </summary>
     protected int produceCount = 1;
 
@@ -56,14 +56,14 @@ public class SunFlower : BasePlant
     }
 
     /// <summary>
-    /// Éú²úÑô¹â
+    /// ç”Ÿäº§é˜³å…‰
     /// </summary>
     /// <returns></returns>
     protected virtual IEnumerator ProcessSun()
     {
         brightness = 1;
         cooldown = Random.Range(cooldownMin, cooldownMax) / produceSpeed;
-        // ¸üĞÂÁÁ¶È
+        // æ›´æ–°äº®åº¦
         while (brightness < processBrightness)
         {
             UpdateLight(brightness);
@@ -73,7 +73,7 @@ public class SunFlower : BasePlant
 
         ProduceSun();
 
-        // »Ö¸´ÁÁ¶È
+        // æ¢å¤äº®åº¦
         while (brightness > 1f)
         {
             brightness = Mathf.Clamp(brightness -= Time.deltaTime * 4, 1, 5);
@@ -89,7 +89,7 @@ public class SunFlower : BasePlant
             Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, eachSunCost);
             veterancySystem.Experiment += (int)(eachSunCost * 0.6f);
 
-            // Èç¹ûÍæ¼ÒÊÇ½©Ê¬ÕóÈİ
+            // å¦‚æœç©å®¶æ˜¯åƒµå°¸é˜µå®¹
             if (LevelManager.Instance.levelConfig.zombieFaction)
             {
                 LevelRecorder.Instance.plantSpawner.PlantGetContribution(CellPosition, eachSunCost);

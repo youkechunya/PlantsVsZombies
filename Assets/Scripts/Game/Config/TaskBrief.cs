@@ -1,13 +1,13 @@
-using System.Collections.Generic;
+锘縰sing System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "PVZ/RedAlert2/TaskBrief")]
 public class TaskBrief : ScriptableObject
 {
-    [Header("剧情")]
+    [Header("鍓ф儏")]
     [TextArea(4, 8)]
     public string mainText;
 
-    [Header("任务目标")]
+    [Header("浠诲姟鐩爣")]
     public List<string> tasks;
 }

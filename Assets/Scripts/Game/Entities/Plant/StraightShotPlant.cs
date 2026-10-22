@@ -1,8 +1,8 @@
-using DG.Tweening;
+Ôªøusing DG.Tweening;
 using UnityEngine;
 
 /// <summary>
-/// ∆Ω…‰÷≤ŒÔ
+/// Âπ≥Â∞ÑÊ§çÁâ©
 /// </summary>
 public class StraightShotPlant : AttackerPlant
 {

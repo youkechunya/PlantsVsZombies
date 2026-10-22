@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
@@ -22,25 +22,25 @@ public class ObjectPool : MonoBehaviour
         GameEvents.OnReturnToPool -= ReturnToPool;
     }
 
-    // ×Öµä´æ´¢ÎïÌå¶ÓÁĞ
+    // å­—å…¸å­˜å‚¨ç‰©ä½“é˜Ÿåˆ—
     private readonly Dictionary<string, Queue<GameObject>> poolDict = new();
     private readonly List<GameObject> activeObject = new();
 
     /// <summary>
-    /// Ô¤ÖÆÌå»º´æ
+    /// é¢„åˆ¶ä½“ç¼“å­˜
     /// </summary>
     private readonly Dictionary<string, GameObject> prefabCache = new();
 
     /// <summary>
-    /// ´Ó¶ÔÏó³ØÀï»ñÈ¡Ö¸¶¨ key ¶ÔÏó
+    /// ä»å¯¹è±¡æ± é‡Œè·å–æŒ‡å®š key å¯¹è±¡
     /// </summary>
-    /// <param name="key">Ô¤ÖÆÌåÃû³Æ</param>
-    /// <param name="path">Ô¤ÖÆÌåÂ·¾¶£¨²»Ìî¾ÍÊ¹ÓÃÄÚÖÃÂ·¾¶¿â£©</param>
+    /// <param name="key">é¢„åˆ¶ä½“åç§°</param>
+    /// <param name="path">é¢„åˆ¶ä½“è·¯å¾„ï¼ˆä¸å¡«å°±ä½¿ç”¨å†…ç½®è·¯å¾„åº“ï¼‰</param>
     /// <returns></returns>
     public GameObject GetFromPool(string key)
     {
-        //Debug.Log($"[ObjectPool] ³¢ÊÔ´Ó×ÖµäÖĞ»ñÈ¡¶ÔÏó: {key}");
-        // ³¢ÊÔ´Ó×ÖµäÖĞ»ñÈ¡¶ÔÏó
+        //Debug.Log($"[ObjectPool] å°è¯•ä»å­—å…¸ä¸­è·å–å¯¹è±¡: {key}");
+        // å°è¯•ä»å­—å…¸ä¸­è·å–å¯¹è±¡
         if (poolDict.TryGetValue(key, out Queue<GameObject> pool))
         {
             if (pool.Count > 0)
@@ -53,8 +53,8 @@ public class ObjectPool : MonoBehaviour
             }
             else
             {
-                //Debug.LogWarning($"[{key}] ³Ø×Ó¿ÕÁË£¬ÏÖ³¡´´½¨");
-                // ´´½¨ĞÂ¶ÔÏó
+                //Debug.LogWarning($"[{key}] æ± å­ç©ºäº†ï¼Œç°åœºåˆ›å»º");
+                // åˆ›å»ºæ–°å¯¹è±¡
                 GameObject prefab = GetPrefabByKey(key);
                 if (prefab != null)
                 {
@@ -68,20 +68,20 @@ public class ObjectPool : MonoBehaviour
         }
         else
         {
-            // ĞÂ½¨Ò»¸ö¶ÔÏó³Ø
+            // æ–°å»ºä¸€ä¸ªå¯¹è±¡æ± 
             Queue<GameObject> newPool = new();
-            // Ä¬ÈÏĞÂ½¨ 5 ¸ö½ø³Ø
+            // é»˜è®¤æ–°å»º 5 ä¸ªè¿›æ± 
             for (int i = 0; i < 5; i++)
             {
                 GameObject prefab = GetPrefabByKey(key);
                 if (prefab == null)
                     return null;
-                // ĞÂ½¨¶ÔÏó
+                // æ–°å»ºå¯¹è±¡
                 GameObject obj = Instantiate(prefab, transform);
                 obj.SetActive(false);
                 newPool.Enqueue(obj);
             }
-            // ½«¸Ã¶ÔÏó³Ø´æÈë×Öµä
+            // å°†è¯¥å¯¹è±¡æ± å­˜å…¥å­—å…¸
             poolDict[key] = newPool;
             GameObject returnObj = newPool.Dequeue();
             returnObj.transform.position = new Vector3(9999, 9999);
@@ -93,32 +93,32 @@ public class ObjectPool : MonoBehaviour
     }
 
     /// <summary>
-    /// ¶ª»Ø¶ÔÏó³Ø
+    /// ä¸¢å›å¯¹è±¡æ± 
     /// </summary>
     /// <param name="key"></param>
     /// <param name="obj"></param>
     private void ReturnToPool(string key, GameObject obj)
     {
-        //Debug.Log($"{obj.name} {obj.GetInstanceID()} ×¼±¸·µ»Ø¶ÔÏó³Ø");
+        //Debug.Log($"{obj.name} {obj.GetInstanceID()} å‡†å¤‡è¿”å›å¯¹è±¡æ± ");
         if (obj == null)
         {
-            Debug.LogWarning("¾¯¸æ£ºµ÷ÓÃ·µ»Ø¶ÔÏó³Ø·½·¨Ê±´«ÈëµÄ¶ÔÏóÎª¿Õ£¡");
+            Debug.LogWarning("è­¦å‘Šï¼šè°ƒç”¨è¿”å›å¯¹è±¡æ± æ–¹æ³•æ—¶ä¼ å…¥çš„å¯¹è±¡ä¸ºç©ºï¼");
             return;
         }
 
         key = key.Replace("(Clone)", "").Trim();
         if (!poolDict.TryGetValue(key, out Queue<GameObject> pool))
         {
-            Debug.LogWarning($"¾¯¸æ£º¶ÔÏó³Ø×ÖµäÖĞ²»´æÔÚ¶ÔÏó {key}");
+            Debug.LogWarning($"è­¦å‘Šï¼šå¯¹è±¡æ± å­—å…¸ä¸­ä¸å­˜åœ¨å¯¹è±¡ {key}");
             return;
         }
 
-        // ×¢Òâ£¬ÓĞ¿ÉÄÜ³öÏÖÍ¬Ò»¸öÊµÀı±»ÖØ¸´ÒıÓÃ£¬±ØĞë½øĞĞ¼ì²â£¬²»È»»á³öÏÖÎÊÌâ£¡£¡£¡
+        // æ³¨æ„ï¼Œæœ‰å¯èƒ½å‡ºç°åŒä¸€ä¸ªå®ä¾‹è¢«é‡å¤å¼•ç”¨ï¼Œå¿…é¡»è¿›è¡Œæ£€æµ‹ï¼Œä¸ç„¶ä¼šå‡ºç°é—®é¢˜ï¼ï¼ï¼
         foreach (var item in pool)
         {
             if (ReferenceEquals(item, obj))
             {
-                Debug.LogWarning($"[Pool] ÊµÀı {obj.name} {obj.GetInstanceID()} ÒÑÔÚ³ØÖĞ£¬¾Ü¾øÖØ¸´Èë³Ø");
+                Debug.LogWarning($"[Pool] å®ä¾‹ {obj.name} {obj.GetInstanceID()} å·²åœ¨æ± ä¸­ï¼Œæ‹’ç»é‡å¤å…¥æ± ");
                 return;
             }
         }
@@ -137,14 +137,14 @@ public class ObjectPool : MonoBehaviour
         pool.Enqueue(obj);
         if (activeObject.Contains(obj))
             activeObject.Remove(obj);
-        //Debug.Log($"{obj.name} {obj.GetInstanceID()} ·µ»Ø¶ÔÏó³Ø³É¹¦");
+        //Debug.Log($"{obj.name} {obj.GetInstanceID()} è¿”å›å¯¹è±¡æ± æˆåŠŸ");
     }
 
     /// <summary>
-    /// Í¨¹ı¹Ø¼ü×Ö´Ó¶ÔÏó³ØÁĞ±í»ñÈ¡Ô¤ÖÆÌå£¬ÓÃÓÚÔÚ¶ÔÏó³Ø¿ÕÁËÊ±ÁÙÊ±ĞÂ½¨Ò»¸öÎïÌå¡£
+    /// é€šè¿‡å…³é”®å­—ä»å¯¹è±¡æ± åˆ—è¡¨è·å–é¢„åˆ¶ä½“ï¼Œç”¨äºåœ¨å¯¹è±¡æ± ç©ºäº†æ—¶ä¸´æ—¶æ–°å»ºä¸€ä¸ªç‰©ä½“ã€‚
     /// </summary>
-    /// <param name="key">Ô¤ÖÆÌåÃû³Æ</param>
-    /// <param name="path">Ô¤ÖÆÌåÂ·¾¶£¨²»Ìî¾ÍÊ¹ÓÃÄÚÖÃÂ·¾¶¿â£©</param>
+    /// <param name="key">é¢„åˆ¶ä½“åç§°</param>
+    /// <param name="path">é¢„åˆ¶ä½“è·¯å¾„ï¼ˆä¸å¡«å°±ä½¿ç”¨å†…ç½®è·¯å¾„åº“ï¼‰</param>
     /// <returns></returns>
     private GameObject GetPrefabByKey(string key, string path = null)
     {
@@ -184,7 +184,7 @@ public class ObjectPool : MonoBehaviour
         }
 
         if (gameObject == null)
-            Debug.LogError($"Î´ÕÒµ½Ô¤ÖÆÌå: {normalizedKey}");
+            Debug.LogError($"æœªæ‰¾åˆ°é¢„åˆ¶ä½“: {normalizedKey}");
 
         prefabCache[normalizedKey] = gameObject;
 
@@ -192,7 +192,7 @@ public class ObjectPool : MonoBehaviour
     }
 
     /// <summary>
-    /// ½«ËùÓĞÈ¡³öµÄ¶ÔÏó·µ»Ø¶ÔÏó³Ø
+    /// å°†æ‰€æœ‰å–å‡ºçš„å¯¹è±¡è¿”å›å¯¹è±¡æ± 
     /// </summary>
     public void ReturnAll()
     {
@@ -204,7 +204,7 @@ public class ObjectPool : MonoBehaviour
     }
 
     /// <summary>
-    /// ½«Ô¤ÀÀµÄÎïÌå·µ»Ø¶ÔÏó³Ø
+    /// å°†é¢„è§ˆçš„ç‰©ä½“è¿”å›å¯¹è±¡æ± 
     /// </summary>
     public void ReturnAllPreviewObject()
     {

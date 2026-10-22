@@ -1,21 +1,21 @@
-using TMPro;
+锘縰sing TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class OptionMenu : MonoBehaviour
 {
     /// <summary>
-    /// 中间三个按钮
+    /// 涓棿涓変釜鎸夐挳
     /// </summary>
     public GameObject InternalOptions;
     public TMP_Text bottomButtonText;
 
     /// <summary>
-    /// 重开二次提示
+    /// 閲嶅紑浜屾鎻愮ず
     /// </summary>
     [SerializeField] private GameObject confirmRestart;
     /// <summary>
-    /// 返回大厅二次提示
+    /// 杩斿洖澶у巺浜屾鎻愮ず
     /// </summary>
     [SerializeField] private GameObject confirmReturnToMenu;
 

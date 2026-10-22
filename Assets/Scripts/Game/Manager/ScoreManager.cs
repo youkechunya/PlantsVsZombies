@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -26,9 +26,9 @@ public class ScoreManager : MonoBehaviour
 
     private readonly Dictionary<Type, TMP_Text> scoreTextDict = new();
     private readonly Dictionary<Type, int> scoreDict = new();
-    // Õ¹Ê¾¿ò
+    // å±•ç¤ºæ¡†
     [SerializeField] private GameObject content;
-    // Õ¹Ê¾ÌõÔ¤ÖÆÌå
+    // å±•ç¤ºæ¡é¢„åˆ¶ä½“
     [SerializeField] private GameObject listObj;
 
     [SerializeField] private GameObject board;
@@ -57,7 +57,7 @@ public class ScoreManager : MonoBehaviour
         if (scoreDict.ContainsKey(type))
         {
             scoreDict[type] += score;
-            scoreTextDict[type].text = $"Êä³ö£º{scoreDict[type]}";
+            scoreTextDict[type].text = $"è¾“å‡ºï¼š{scoreDict[type]}";
         }
     }
 

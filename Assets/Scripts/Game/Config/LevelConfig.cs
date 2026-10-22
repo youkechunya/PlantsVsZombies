@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewLevelConfig", menuName = "PVZ/LevelConfig")]
@@ -36,159 +36,159 @@ public class LevelConfig : ScriptableObject
         public ZombieData zombieData;
     }
 
-    [Header("--------------¹Ø¿¨»ù±¾ÅäÖÃ---------------")]
-    [Header("¹Ø¿¨ÀàĞÍ")]
+    [Header("--------------å…³å¡åŸºæœ¬é…ç½®---------------")]
+    [Header("å…³å¡ç±»å‹")]
     public LevelType type;
 
-    [Header("¹Ø¿¨ID")]
+    [Header("å…³å¡ID")]
     public int levelID;
 
-    [Header("¹Ø¿¨Ãû³Æ")]
+    [Header("å…³å¡åç§°")]
     public string levelName;
 
-    [Header("µØÍ¼")]
+    [Header("åœ°å›¾")]
     public MapConfig mapConfig;
     public GridConfig gridConfig;
 
-    [Header("Ä¹±®Éú³ÉÇé¿ö")]
+    [Header("å¢“ç¢‘ç”Ÿæˆæƒ…å†µ")]
     public int[] tombstoneData = new int[9];
 
-    [Header("ÊÇ·ñÉú³ÉĞ¡ÍÆ³µ")]
+    [Header("æ˜¯å¦ç”Ÿæˆå°æ¨è½¦")]
     public bool hasLawnMover = true;
 
-    [Header("¹Ø¿¨·ÕÎ§µÆ")]
+    [Header("å…³å¡æ°›å›´ç¯")]
     public Color lightColor = new(1, 1, 1, 1);
 
-    [Header("¹Ø¿¨³õÊ¼Ñô¹â")]
+    [Header("å…³å¡åˆå§‹é˜³å…‰")]
     public int originSun = 50;
 
-    [Header("ÅÅÉ½µ¹º£Ä£Ê½")]
+    [Header("æ’å±±å€’æµ·æ¨¡å¼")]
     public bool enableColumnLikeYouSeeEm = false;
 
-    [Header("µÚÒ»²¨½©Ê¬³öÏÖÊ±¼ä")]
+    [Header("ç¬¬ä¸€æ³¢åƒµå°¸å‡ºç°æ—¶é—´")]
     public float firstWaveAppearTime = 18f;
 
-    [Header("±³¾°ÒôÀÖ")]
+    [Header("èƒŒæ™¯éŸ³ä¹")]
     public AudioClip[] bgm;
 
-    [Header("ÏÂÒ»¹ØÅäÖÃ£¨Ã»ÓĞ»á·µ»Ø´óÌü£©")]
+    [Header("ä¸‹ä¸€å…³é…ç½®ï¼ˆæ²¡æœ‰ä¼šè¿”å›å¤§å…ï¼‰")]
     public LevelConfig nextLevelConfig;
 
-    [Header("¹Ø¿¨ÕóÓªÅäÖÃ")]
+    [Header("å…³å¡é˜µè¥é…ç½®")]
     public FactionConfig factionConfig;
 
-    [Header("ÈÎÎñ¼ò±¨")]
+    [Header("ä»»åŠ¡ç®€æŠ¥")]
     public TaskBrief taskBrief;
 
     [Space(50)]
-    [Header("--------------½©Ê¬³ö¹ÖÅäÖÃ---------------")]
-    [Header("×Ü²¨Êı")]
+    [Header("--------------åƒµå°¸å‡ºæ€ªé…ç½®---------------")]
+    [Header("æ€»æ³¢æ•°")]
     public int totalWave;
 
-    [Header("ÆìÖÄ²¨Êı")]
+    [Header("æ——å¸œæ³¢æ•°")]
     public int flagWave;
 
-    [Header("½©Ê¬ÒÆËÙ±¶ÂÊ")]
+    [Header("åƒµå°¸ç§»é€Ÿå€ç‡")]
     public float zombieSpeedMagnification = 0.2f;
 
-    [Header("³ö¹Ö±¶ÂÊ")]
+    [Header("å‡ºæ€ªå€ç‡")]
     public float spawnMagnification = 1;
 
-    [Header("½©Ê¬Ã¿²¨µÄ±£µ×Õ½Á¦Öµ")]
+    [Header("åƒµå°¸æ¯æ³¢çš„ä¿åº•æˆ˜åŠ›å€¼")]
     public int originLevelCap = 0;
 
-    [Header("±¾¹Ø½©Ê¬ÁĞ±í")]
+    [Header("æœ¬å…³åƒµå°¸åˆ—è¡¨")]
     public List<ZombieData> zombieList;
 
-    [Header("±¾¹ØBoss")]
+    [Header("æœ¬å…³Boss")]
     public List<Boss> bossList;
 
-    [Header("±£»¤²¨Êı£¨¼´²»ÊÜ³ö¹Ö±¶ÂÊÓ°ÏìµÄ²¨Êı£©")]
+    [Header("ä¿æŠ¤æ³¢æ•°ï¼ˆå³ä¸å—å‡ºæ€ªå€ç‡å½±å“çš„æ³¢æ•°ï¼‰")]
     public int protectWaveNumber = 5;
 
-    [Header("½©Ê¬³õÊ¼ĞÇ¼¶")]
+    [Header("åƒµå°¸åˆå§‹æ˜Ÿçº§")]
     public int originZombieRank = 1;
 
     [Space(50)]
-    [Header("--------------Íæ¼Ò¿¨Æ¬ÅäÖÃ---------------")]
-    [Header("¿É·ñÑ¡¿¨")]
+    [Header("--------------ç©å®¶å¡ç‰‡é…ç½®---------------")]
+    [Header("å¯å¦é€‰å¡")]
     public bool selectable = true;
 
-    [Header("Ëø¿¨²Û")]
+    [Header("é”å¡æ§½")]
     public int[] originSeedID;
 
-    [Header("³õÊ¼Ö²Îï¡¾(0£¬0)Îª×óÏÂµÚÒ»¸ñ¡¿")]
+    [Header("åˆå§‹æ¤ç‰©ã€(0ï¼Œ0)ä¸ºå·¦ä¸‹ç¬¬ä¸€æ ¼ã€‘")]
     public List<OriginPlant> originPlants;
 
-    [Header("Ö²ÎïÀäÈ´±¶ÂÊ")]
+    [Header("æ¤ç‰©å†·å´å€ç‡")]
     public float cooldownMagnification = 1f;
 
-    [Header("´«ËÍ´øÖÖ×Ó")]
+    [Header("ä¼ é€å¸¦ç§å­")]
     public List<DisposableSeedWithWeight> conveyorBeltPlants;
 
-    [Header("´«ËÍ´øÖÖ×ÓÉú³ÉÊ±¼ä")]
+    [Header("ä¼ é€å¸¦ç§å­ç”Ÿæˆæ—¶é—´")]
     public float conveyorBeltSeedSpawnDuration = 4;
 
-    [Header("Ò»´ÎĞÔÖÖ×Ó")]
+    [Header("ä¸€æ¬¡æ€§ç§å­")]
     public List<DisposableSeedWithWeight> disposableSeeds;
 
-    [Header("Ò»´ÎĞÔÖÖ×ÓÉú³ÉÊ±¼ä")]
+    [Header("ä¸€æ¬¡æ€§ç§å­ç”Ÿæˆæ—¶é—´")]
     public float disposableSeedSpawnDuration = 60;
 
-    [Header("Ö²Îï³õÊ¼ĞÇ¼¶")]
+    [Header("æ¤ç‰©åˆå§‹æ˜Ÿçº§")]
     public int originPlantRank = 1;
 
-    [Header("ÔöÔ®Ö²Îï¡¾(0£¬0)Îª×óÏÂµÚÒ»¸ñ¡¿")]
+    [Header("å¢æ´æ¤ç‰©ã€(0ï¼Œ0)ä¸ºå·¦ä¸‹ç¬¬ä¸€æ ¼ã€‘")]
     public List<ReforcementPlants> reinforcementPlants;
 
     [Space(50)]
-    [Header("--------------Ïä×ÓÅäÖÃ---------------")]
-    [Header("ÊÇ·ñÉú³ÉÏä×Ó")]
+    [Header("--------------ç®±å­é…ç½®---------------")]
+    [Header("æ˜¯å¦ç”Ÿæˆç®±å­")]
     public bool spawnCrate = true;
 
-    [Header("Ã¿¸öÏä×ÓÉú³ÉµÄÊ±¼ä¼ä¸ô")]
+    [Header("æ¯ä¸ªç®±å­ç”Ÿæˆçš„æ—¶é—´é—´éš”")]
     public float spawnCrateDuration = 150;
 
-    [Header("³õÊ¼Ïä×Ó")]
+    [Header("åˆå§‹ç®±å­")]
     public List<OriginCrate> originCrates;
 
     [Space(50)]
-    [Header("--------------Í¨¹ØÅäÖÃ---------------")]
-    [Header("½âËøÖ²ÎïID")]
+    [Header("--------------é€šå…³é…ç½®---------------")]
+    [Header("è§£é”æ¤ç‰©ID")]
     public int[] unLockPlantsID;
 
-    [Header("Óö¼ûµÄĞÂ½©Ê¬ID")]
+    [Header("é‡è§çš„æ–°åƒµå°¸ID")]
     public int[] encounteredZombiesId;
 
     [Space(50)]
-    [Header("--------------ÃÔÎíÅäÖÃ---------------")]
-    [Header("ÊÇ·ñÉú³ÉÃÔÎí")]
+    [Header("--------------è¿·é›¾é…ç½®---------------")]
+    [Header("æ˜¯å¦ç”Ÿæˆè¿·é›¾")]
     public bool generateFog;
 
-    [Header("ÃÔÎíÍ¼Æ¬¼¯")]
+    [Header("è¿·é›¾å›¾ç‰‡é›†")]
     public Sprite[] fogSprites;
 
-    [Header("ÃÔÎí·¶Î§")]
+    [Header("è¿·é›¾èŒƒå›´")]
     public Vector2Int fogXRange;
     public Vector2Int fogYRange;
 
     [Space(50)]
-    [Header("--------------ÊÖÍÆ³µÅäÖÃ---------------")]
-    [Header("ÊÖÍÆ³µÊÇ·ñ¿ÉÓÃ")]
+    [Header("--------------æ‰‹æ¨è½¦é…ç½®---------------")]
+    [Header("æ‰‹æ¨è½¦æ˜¯å¦å¯ç”¨")]
     public bool wheelBarrowUseable = true;
 
-    [Header("ÊÖÍÆ³µÎŞÀäÈ´Ä£Ê½")]
+    [Header("æ‰‹æ¨è½¦æ— å†·å´æ¨¡å¼")]
     public bool wheelBarrowNoCooling;
 
     [Space(50)]
-    [Header("--------------·¿ÎİÅäÖÃ---------------")]
-    [Header("·¿ÎİÑªÁ¿")]
+    [Header("--------------æˆ¿å±‹é…ç½®---------------")]
+    [Header("æˆ¿å±‹è¡€é‡")]
     public int houseHealth = 1;
 
     [Space(50)]
-    [Header("--------------µĞ·½¿¨Æ¬ÅäÖÃ---------------")]
-    [Header("±¾¹Ø¿¨ÊÇ·ñÎª½©Ê¬·½")]
+    [Header("--------------æ•Œæ–¹å¡ç‰‡é…ç½®---------------")]
+    [Header("æœ¬å…³å¡æ˜¯å¦ä¸ºåƒµå°¸æ–¹")]
     public bool zombieFaction;
-    [Header("µĞ·½Ö²Îï¿¨Æ¬")]
+    [Header("æ•Œæ–¹æ¤ç‰©å¡ç‰‡")]
     public List<SeedData> plantSeeds;
 }

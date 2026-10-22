@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
@@ -21,14 +21,14 @@ public class BaseSkill : MonoBehaviour
 
     protected virtual void Update()
     {
-        // Èç¹ûÒÑ¾­ÖÖÖ²ÔòÖ±½ÓÌø³ö
+        // å¦‚æœå·²ç»ç§æ¤åˆ™ç›´æ¥è·³å‡º
         if (place)
             return;
 
-        // »ñÈ¡Êó±êµÄÊÀ½ç×ø±ê
+        // è·å–é¼ æ ‡çš„ä¸–ç•Œåæ ‡
         mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
-        // ¸üĞÂµ±Ç°Î»ÖÃ
+        // æ›´æ–°å½“å‰ä½ç½®
         transform.position = mousePos;
     }
 
@@ -49,7 +49,7 @@ public class BaseSkill : MonoBehaviour
     protected virtual void Initialized()
     {
         place = false;
-        // ¶©ÔÄÊÂ¼ş
+        // è®¢é˜…äº‹ä»¶
         SubscribeEvents();
     }
 
@@ -57,14 +57,14 @@ public class BaseSkill : MonoBehaviour
     {
         if (seed != null)
         {
-            // ¸üĞÂÖÖ×Ó½Å±¾ÖĞÉú³ÉÖ²ÎïµÄ²ÎÊı
+            // æ›´æ–°ç§å­è„šæœ¬ä¸­ç”Ÿæˆæ¤ç‰©çš„å‚æ•°
             seed.isSpawning = false;
-            // Ê¹ÖÖ×Ó¿ªÊ¼ÀäÈ´
+            // ä½¿ç§å­å¼€å§‹å†·å´
             seed.StartCooldown();
             seed.FinishSelected();
         }
         place = true;
-        // È¡Ïû¶©ÔÄÊÂ¼ş
+        // å–æ¶ˆè®¢é˜…äº‹ä»¶
         UnSubscribeEvents();
         LevelManager.Instance.selectedSeed = false;
         SkillAction();
@@ -79,12 +79,12 @@ public class BaseSkill : MonoBehaviour
 
     protected virtual void Cancel()
     {
-        // »Ö¸´×ÓÍ¼Ïñ²ã¼¶
+        // æ¢å¤å­å›¾åƒå±‚çº§
         if (TryGetComponent(out SortingGroup sortingGroup))
             sortingGroup.sortingLayerName = "Character";
         if (seed != null)
         {
-            // ¸üĞÂÖÖ×Ó½Å±¾
+            // æ›´æ–°ç§å­è„šæœ¬
             seed.FinishSelected();
             seed = null;
         }

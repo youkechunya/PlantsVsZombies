@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,15 +10,15 @@ public class TorchWood : BasePlant
     private readonly HashSet<SpriteRenderer> currentHitsBuffer = new();
     private readonly List<SpriteRenderer> toRemoveList = new();
     /// <summary>
-    /// ÎŞÇ¿»¯
+    /// æ— å¼ºåŒ–
     /// </summary>
     [SerializeField] private GameObject level0Enhancement;
     /// <summary>
-    /// Ò»¼¶Ç¿»¯
+    /// ä¸€çº§å¼ºåŒ–
     /// </summary>
     [SerializeField] private GameObject level1Enhancement;
     /// <summary>
-    /// ¶ş¼¶Ç¿»¯
+    /// äºŒçº§å¼ºåŒ–
     /// </summary>
     [SerializeField] private GameObject level2Enhancement;
 
@@ -88,7 +88,7 @@ public class TorchWood : BasePlant
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        // »ñÈ¡×Óµ¯×é¼ş
+        // è·å–å­å¼¹ç»„ä»¶
         BaseProjectile projectile = collision.GetComponentInChildren<BaseProjectile>();
         if (projectile == null)
             return;
@@ -96,21 +96,21 @@ public class TorchWood : BasePlant
         if (projectile.unchangeable)
             return;
 
-        // ¼ì²éÊÇ·ñÒÑ´¦Àí¹ı
+        // æ£€æŸ¥æ˜¯å¦å·²å¤„ç†è¿‡
         if (peas.Contains(projectile))
         {
             return;
         }
 
-        // ¸ù¾İ×Óµ¯ÀàĞÍ¾ö¶¨×ª»»Ä¿±ê
+        // æ ¹æ®å­å¼¹ç±»å‹å†³å®šè½¬æ¢ç›®æ ‡
         GameObject targetPrefab = null;
 
-        // Èç¹ûÊÇ»ğÑæÍã¶¹
+        // å¦‚æœæ˜¯ç«ç„°è±Œè±†
         if (projectile is FirePea && veterancySystem.Rank >= 2)
         {
             targetPrefab = level2Enhancement;
         }
-        // Èç¹ûÊÇÆÕÍ¨Íã¶¹
+        // å¦‚æœæ˜¯æ™®é€šè±Œè±†
         else if (projectile is Pea)
         {
             if (Elite)
@@ -118,7 +118,7 @@ public class TorchWood : BasePlant
             else
                 targetPrefab = level1Enhancement;
         }
-        // Èç¹ûÊÇº®±ùÍã¶¹
+        // å¦‚æœæ˜¯å¯’å†°è±Œè±†
         else if (projectile is SnowPea)
         {
             targetPrefab = level0Enhancement;
@@ -130,24 +130,24 @@ public class TorchWood : BasePlant
 
     private void ConvertProjectile(BaseProjectile original, GameObject originalObj, GameObject targetPrefab)
     {
-        // »ñÈ¡¾­Ñé
+        // è·å–ç»éªŒ
         veterancySystem.Experiment += 20;
-        // »ñÈ¡³õÊ¼×ø±êºÍĞı×ª½Ç
+        // è·å–åˆå§‹åæ ‡å’Œæ—‹è½¬è§’
         originalObj.transform.GetPositionAndRotation(out Vector3 spawnPoint, out Quaternion spawnRotate);
-        // Éú³ÉĞÂ×Óµ¯
+        // ç”Ÿæˆæ–°å­å¼¹
         GameObject newProjectile = ObjectPool.Instance.GetFromPool(targetPrefab.name);
-        // ÉèÖÃĞÂ×Óµ¯µÄ×ø±êºÍĞı×ª½Ç
+        // è®¾ç½®æ–°å­å¼¹çš„åæ ‡å’Œæ—‹è½¬è§’
         newProjectile.transform.SetPositionAndRotation(spawnPoint, spawnRotate);
-        // »ñÈ¡ĞÂ×Óµ¯µÄ×Óµ¯½Å±¾
+        // è·å–æ–°å­å¼¹çš„å­å¼¹è„šæœ¬
         BaseProjectile newConfig = newProjectile.GetComponentInChildren<BaseProjectile>(true);
-        // ÅäÖÃ×Óµ¯
+        // é…ç½®å­å¼¹
         newConfig.InitializedProjectile(original.Row, original.Shooter,
             needChangeRow: original.needChangeRow, changeRowY: original.changeRowY, changeRowPosition: original.changeRowPosition);
-        // ×¢²áÊÂ¼ş
+        // æ³¨å†Œäº‹ä»¶
         newConfig.OnReturnToPool += ProjectileReturnToPool;
-        // ½«Ô­×Óµ¯·µ»Ø¶ÔÏó³Ø
+        // å°†åŸå­å¼¹è¿”å›å¯¹è±¡æ± 
         GameEvents.OnReturnToPool(originalObj.name, originalObj);
-        // Ìí¼Ó¹ı»ğ±ê¼Ç
+        // æ·»åŠ è¿‡ç«æ ‡è®°
         peas.Add(newConfig);
     }
 

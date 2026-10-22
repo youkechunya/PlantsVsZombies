@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -51,21 +51,21 @@ public class SpecialSun : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿ªÊ¼²ú³ö¶¯»­ - ´ÓÖ²ÎïÎ»ÖÃÅ×ÎïÏß·É³ö
+    /// å¼€å§‹äº§å‡ºåŠ¨ç”» - ä»æ¤ç‰©ä½ç½®æŠ›ç‰©çº¿é£å‡º
     /// </summary>
     public void StartSpawn(Vector3 plantPosition, Vector3 targetPosition)
     {
         transform.position = plantPosition;
 
-        // ¼ÆËãÅ×ÎïÏßÖĞµã£¨ÉÏ·½Æ«ÒÆ£©
+        // è®¡ç®—æŠ›ç‰©çº¿ä¸­ç‚¹ï¼ˆä¸Šæ–¹åç§»ï¼‰
         Vector3 midPoint = (plantPosition + targetPosition) / 2;
         float yOffset = Random.Range(0.2f, 0.5f);
         midPoint.y += yOffset;
 
-        // ´´½¨ÇúÏßÂ·¾¶
+        // åˆ›å»ºæ›²çº¿è·¯å¾„
         Vector3[] path = new Vector3[] { plantPosition, midPoint, targetPosition };
 
-        // Å×ÎïÏß·É³ö
+        // æŠ›ç‰©çº¿é£å‡º
         transform.DOPath(path, 0.75f, PathType.CatmullRom)
             .SetEase(Ease.OutQuad);
     }

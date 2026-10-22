@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+锘縰sing System.Collections.Generic;
 using UnityEngine;
 
 public static class BuffLibrary
@@ -17,7 +17,7 @@ public static class BuffLibrary
             if (!buffDict.ContainsKey(type))
                 buffDict.Add(type, data);
             else
-                Debug.LogError($"重复的Buff ID: {data.buffId}");
+                Debug.LogError($"閲嶅鐨凚uff ID: {data.buffId}");
         }
         isInitialized = true;
     }
@@ -26,7 +26,7 @@ public static class BuffLibrary
     {
         if (!isInitialized)
         {
-            Debug.LogError("BuffLibrary未初始化！请在游戏启动时调用 Initialize()");
+            Debug.LogError("BuffLibrary鏈垵濮嬪寲锛佽鍦ㄦ父鎴忓惎鍔ㄦ椂璋冪敤 Initialize()");
             return null;
         }
         return buffDict.TryGetValue(type, out var data) ? data : null;

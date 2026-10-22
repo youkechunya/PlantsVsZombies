@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
@@ -7,22 +7,22 @@ using UnityEngine;
 public class Adjutant : MonoBehaviour
 {
     /// <summary>
-    /// ²¥·ÅÔ´
+    /// æ’­æ”¾æº
     /// </summary>
     [SerializeField] private AudioSource adjutant;
 
     /// <summary>
-    /// ¸±¹Ù
+    /// å‰¯å®˜
     /// </summary>
     public AdjutantType adjutantIndex;
 
     /// <summary>
-    /// ÒôĞ§¿â
+    /// éŸ³æ•ˆåº“
     /// </summary>
     [SerializeField] private List<AudioClip> allClips = new();
 
     /// <summary>
-    /// ÒôĞ§×Öµä£¨ÓÃÓÚÍ¨¹ıÃû×Ö¿ìËÙ²éÕÒ¶ÔÓ¦ÒôĞ§£©
+    /// éŸ³æ•ˆå­—å…¸ï¼ˆç”¨äºé€šè¿‡åå­—å¿«é€ŸæŸ¥æ‰¾å¯¹åº”éŸ³æ•ˆï¼‰
     /// </summary>
     private readonly Dictionary<string, AudioClip> audioDict = new();
 
@@ -38,30 +38,30 @@ public class Adjutant : MonoBehaviour
 
     private void Start()
     {
-        // ½«ËùÓĞÒôĞ§´æÈë×Öµä
+        // å°†æ‰€æœ‰éŸ³æ•ˆå­˜å…¥å­—å…¸
         for (int i = 0; i < allClips.Count; i++)
         {
             if (!audioDict.TryAdd(allClips[i].name, allClips[i]))
             {
-                Debug.LogWarning($"ÖØ¸´ÒôĞ§Ãû³Æ: {allClips[i].name}");
+                Debug.LogWarning($"é‡å¤éŸ³æ•ˆåç§°: {allClips[i].name}");
             }
         }
     }
 
     /// <summary>
-    /// ²¥·ÅÒôĞ§
+    /// æ’­æ”¾éŸ³æ•ˆ
     /// </summary>
     /// <param name="sound"></param>
     public void PlaySound(AdjutantSound sound)
     {
         StringBuilder TheWholeSound = new();
-        // ÃË¾ü
+        // ç›Ÿå†›
         if (adjutantIndex == AdjutantType.Eva) TheWholeSound.Append("ceva");
-        // ËÕ¾ü
+        // è‹å†›
         else if (adjutantIndex == AdjutantType.Sofia) TheWholeSound.Append("csof");
-        // ÓÈÀï
+        // å°¤é‡Œ
         else if (adjutantIndex == AdjutantType.Yuri) TheWholeSound.Append("cyur");
-        // ÎŞ¸±¹Ù
+        // æ— å‰¯å®˜
         else return;
 
         int soundToInt = (int)sound;
@@ -70,7 +70,7 @@ public class Adjutant : MonoBehaviour
 
         if (!audioDict.TryGetValue(TheWholeSound.ToString(), out var clip))
         {
-            Debug.LogError($"Î´ÕÒµ½ÒôĞ§: {TheWholeSound}");
+            Debug.LogError($"æœªæ‰¾åˆ°éŸ³æ•ˆ: {TheWholeSound}");
             return;
         }
         if (adjutant.isPlaying)

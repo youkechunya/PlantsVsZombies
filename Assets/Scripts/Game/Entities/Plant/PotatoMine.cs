@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,56 +6,56 @@ public class PotatoMine : BasePlant, IAttackableCharacter
 {
     bool ready;
 
-    // »ñÈ¡µÆµÄÍ¼Æ¬×é¼ş
+    // è·å–ç¯çš„å›¾ç‰‡ç»„ä»¶
     [SerializeField] private SpriteRenderer lightSpriteRender;
-    // ÉÁË¸Ç°Í¼Æ¬
+    // é—ªçƒå‰å›¾ç‰‡
     [SerializeField] private Sprite originLight;
-    // ÉÁË¸ºóÍ¼Æ¬
+    // é—ªçƒåå›¾ç‰‡
     [SerializeField] private Sprite detectedLight;
     /// <summary>
-    /// ×î³¤µÈ´ıÉÁË¸¼ä¸ô
+    /// æœ€é•¿ç­‰å¾…é—ªçƒé—´éš”
     /// </summary>
     private const float MAX_FLICKER_INTERVAL = 3;
     /// <summary>
-    /// ×î¶ÌµÈ´ıÉÁË¸¼ä¸ô
+    /// æœ€çŸ­ç­‰å¾…é—ªçƒé—´éš”
     /// </summary>
     private const float MIN_FLICKER_INTERVAL = 0.4f;
     /// <summary>
-    /// ÉÁË¸¼ä¸ô£¨¼´ÁÁÓë°µÖ®¼äµÄ¼ä¸ô£©
+    /// é—ªçƒé—´éš”ï¼ˆå³äº®ä¸æš—ä¹‹é—´çš„é—´éš”ï¼‰
     /// </summary>
     private const float FLICKER_DURATION = 0.25f;
     /// <summary>
-    /// ÏÂ´ÎµÈ´ıÉÁË¸¼ä¸ô
+    /// ä¸‹æ¬¡ç­‰å¾…é—ªçƒé—´éš”
     /// </summary>
     [SerializeField] private float nextFlickerInterval;
     /// <summary>
-    /// ¾àÀëÏÂ´ÎÉÁË¸¼ä¸ô
+    /// è·ç¦»ä¸‹æ¬¡é—ªçƒé—´éš”
     /// </summary>
     [SerializeField] private float currentFlickerInterval = 1f;
     /// <summary>
-    /// ÊÇ·ñÕıÔÚÉÁË¸
+    /// æ˜¯å¦æ­£åœ¨é—ªçƒ
     /// </summary>
     [SerializeField] private bool isFlickering;
     /// <summary>
-    /// Ì½²â·¶Î§
+    /// æ¢æµ‹èŒƒå›´
     /// </summary>
     [SerializeField] private float detectRadius = 8f;
     private readonly float baseGrowTime = 15f;
     /// <summary>
-    /// ³öÍÁÊ±¼ä
+    /// å‡ºåœŸæ—¶é—´
     /// </summary>
     [SerializeField] private float growTime = 15f;
     /// <summary>
-    /// ³öÍÁ¶¯»­
+    /// å‡ºåœŸåŠ¨ç”»
     /// </summary>
     [SerializeField] private AnimationClip growAnimation;
     /// <summary>
-    /// ÊÇ·ñ±¬Õ¨
+    /// æ˜¯å¦çˆ†ç‚¸
     /// </summary>
     private bool hasExploded;
     private readonly float baseExplodeRange = 0.4f;
     /// <summary>
-    /// ±¬Õ¨¾àÀë
+    /// çˆ†ç‚¸è·ç¦»
     /// </summary>
     private float explodeRange = 0.4f;
 
@@ -95,7 +95,7 @@ public class PotatoMine : BasePlant, IAttackableCharacter
     }
 
     /// <summary>
-    /// ÖØÖÃËùÓĞ×´Ì¬£¨¶ÔÏó³Ø»ØÊÕºóÖØÓÃ£©
+    /// é‡ç½®æ‰€æœ‰çŠ¶æ€ï¼ˆå¯¹è±¡æ± å›æ”¶åé‡ç”¨ï¼‰
     /// </summary>
     private void ResetState()
     {
@@ -107,24 +107,24 @@ public class PotatoMine : BasePlant, IAttackableCharacter
         growTime = baseGrowTime;
         explodeRange = baseExplodeRange;
 
-        // È·±£µÆ¹â³õÊ¼×´Ì¬
+        // ç¡®ä¿ç¯å…‰åˆå§‹çŠ¶æ€
         if (lightSpriteRender != null)
             lightSpriteRender.sprite = originLight;
     }
 
     /// <summary>
-    /// ¸üĞÂÉÁË¸Âß¼­
+    /// æ›´æ–°é—ªçƒé€»è¾‘
     /// </summary>
     private void UpdateFlickerLogic()
     {
-        // ¼ì²â×î½ü½©Ê¬¾àÀë
+        // æ£€æµ‹æœ€è¿‘åƒµå°¸è·ç¦»
         float nearestDistance = DetectNearestZombie();
 
-        // ¸ù¾İ¾àÀë¼ÆËãÉÁË¸¼ä¸ô£¨Ô½½üÔ½¿ì£©
+        // æ ¹æ®è·ç¦»è®¡ç®—é—ªçƒé—´éš”ï¼ˆè¶Šè¿‘è¶Šå¿«ï¼‰
         float t = Mathf.Clamp01(nearestDistance / detectRadius);
         nextFlickerInterval = Mathf.Lerp(MIN_FLICKER_INTERVAL, MAX_FLICKER_INTERVAL, t);
 
-        // ¸üĞÂ¼ÆÊ±
+        // æ›´æ–°è®¡æ—¶
         currentFlickerInterval -= Time.deltaTime;
 
         if (currentFlickerInterval <= 0 && !isFlickering)
@@ -134,13 +134,13 @@ public class PotatoMine : BasePlant, IAttackableCharacter
     }
 
     /// <summary>
-    /// ¼ì²â×î½ü½©Ê¬µÄ¾àÀë£¨Ô²ĞÎ·¶Î§£©
+    /// æ£€æµ‹æœ€è¿‘åƒµå°¸çš„è·ç¦»ï¼ˆåœ†å½¢èŒƒå›´ï¼‰
     /// </summary>
     private float DetectNearestZombie()
     {
-        // Ê¹ÓÃ OverlapCircle ¼ì²âÖÜÎ§ËùÓĞ½©Ê¬
+        // ä½¿ç”¨ OverlapCircle æ£€æµ‹å‘¨å›´æ‰€æœ‰åƒµå°¸
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectRadius, enemyLayer);
-        // Ä¬ÈÏ×î´ó¾àÀë
+        // é»˜è®¤æœ€å¤§è·ç¦»
         float minDist = detectRadius;
 
         foreach (var hit in hits)
@@ -159,15 +159,15 @@ public class PotatoMine : BasePlant, IAttackableCharacter
     }
 
     /// <summary>
-    /// ÉÁË¸Ğ­³Ì
+    /// é—ªçƒåç¨‹
     /// </summary>
     private IEnumerator FlickerRoutine()
     {
-        // ÁÁÆğ
+        // äº®èµ·
         lightSpriteRender.sprite = detectedLight;
         yield return new WaitForSeconds(FLICKER_DURATION);
 
-        // Ï¨Ãğ
+        // ç†„ç­
         lightSpriteRender.sprite = originLight;
 
         currentFlickerInterval = nextFlickerInterval;
@@ -281,7 +281,7 @@ public class PotatoMine : BasePlant, IAttackableCharacter
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÆÕÍ¨±ä»¯
+    /// èµ„å†æå‡çš„æ™®é€šå˜åŒ–
     /// </summary>
     protected override void ProperityUpgrade()
     {

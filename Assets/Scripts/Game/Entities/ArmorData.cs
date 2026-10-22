@@ -1,9 +1,9 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 [Serializable]
 /// <summary>
-/// ·À¾ßÊı¾İ
+/// é˜²å…·æ•°æ®
 /// </summary>
 public class ArmorData
 {
@@ -13,39 +13,39 @@ public class ArmorData
         II
     }
 
-    [Header("·À¾ß")] public GameObject armor;
-    [Tooltip("·À¾ß×ÜÑªÁ¿")] public int maxHP;
-    [Header("Íâ¹Û½×¶Î")] public Sprite[] appearances;
-    [Header("ÊÜ»÷ÒôĞ§")] public AudioClip[] hitSounds;
-    [Header("¶şÀà·À¾ßÅĞ¶¨µã")] public Transform checkPoint;
-    [Header("·À¾ßÖĞĞÄµã")] public Transform centerPoint;
-    [Header("µôÂä´óĞ¡")] public float dropSize;
-    [Header("·À»¤½Ç¶È·¶Î§")] public Vector2 defenseAngleRange = new(135, 225);
-    [Header("·À¾ßÀàĞÍ")] public ArmorType type;
+    [Header("é˜²å…·")] public GameObject armor;
+    [Tooltip("é˜²å…·æ€»è¡€é‡")] public int maxHP;
+    [Header("å¤–è§‚é˜¶æ®µ")] public Sprite[] appearances;
+    [Header("å—å‡»éŸ³æ•ˆ")] public AudioClip[] hitSounds;
+    [Header("äºŒç±»é˜²å…·åˆ¤å®šç‚¹")] public Transform checkPoint;
+    [Header("é˜²å…·ä¸­å¿ƒç‚¹")] public Transform centerPoint;
+    [Header("æ‰è½å¤§å°")] public float dropSize;
+    [Header("é˜²æŠ¤è§’åº¦èŒƒå›´")] public Vector2 defenseAngleRange = new(135, 225);
+    [Header("é˜²å…·ç±»å‹")] public ArmorType type;
     /// <summary>
-    /// ¸Ä±äÍâ¹ÛµÄÁÙ½çÑªÁ¿
+    /// æ”¹å˜å¤–è§‚çš„ä¸´ç•Œè¡€é‡
     /// </summary>
     public int[] criticalHps;
     /// <summary>
-    /// µ±Ç°ÑªÁ¿
+    /// å½“å‰è¡€é‡
     /// </summary>
     public int currentHP;
 
     /// <summary>
-    /// ³õÊ¼»¯·À¾ß
+    /// åˆå§‹åŒ–é˜²å…·
     /// </summary>
     public void Initialize()
     {
-        if (maxHP == 0) Debug.LogError("Ë­¼Ò»ÊµÛµÄ·À¾ß");
-        if (checkPoint == null && type == ArmorType.II) Debug.LogError("Äã¼Ò¶şÀà·À¾ßÖĞĞÄµãÄØ£¿");
-        if (appearances == null) Debug.LogWarning("Õâ¸ö·À¾ß²»»áËğ»µ£¨£©");
-        if (hitSounds == null) Debug.LogWarning("Õâ¸ö·À¾ßÃ»ÓĞÊÜ»÷ÒôĞ§£¨£©");
+        if (maxHP == 0) Debug.LogError("è°å®¶çš‡å¸çš„é˜²å…·");
+        if (checkPoint == null && type == ArmorType.II) Debug.LogError("ä½ å®¶äºŒç±»é˜²å…·ä¸­å¿ƒç‚¹å‘¢ï¼Ÿ");
+        if (appearances == null) Debug.LogWarning("è¿™ä¸ªé˜²å…·ä¸ä¼šæŸåï¼ˆï¼‰");
+        if (hitSounds == null) Debug.LogWarning("è¿™ä¸ªé˜²å…·æ²¡æœ‰å—å‡»éŸ³æ•ˆï¼ˆï¼‰");
 
         currentHP = maxHP;
-        // »ñÈ¡Íâ¹ÛÊıÁ¿
+        // è·å–å¤–è§‚æ•°é‡
         int length = appearances.Length;
         criticalHps = new int[length];
-        // ³õÊ¼»¯ÁÙ½çÑªÁ¿
+        // åˆå§‹åŒ–ä¸´ç•Œè¡€é‡
         for (int i = 0; i < length - 1; i++)
         {
             criticalHps[i] = maxHP * (length - 1 - i) / 3;
@@ -55,19 +55,19 @@ public class ArmorData
     }
 
     /// <summary>
-    /// ÊÇ·ñÔÚ¿É·ÀÓù·¶Î§ÄÚ
+    /// æ˜¯å¦åœ¨å¯é˜²å¾¡èŒƒå›´å†…
     /// </summary>
     /// <param name="angle"></param>
     /// <returns></returns>
     public bool IsInDefenseRange(float angle) => angle > defenseAngleRange.x && angle < defenseAngleRange.y;
 
     /// <summary>
-    /// »ñÈ¡µ±Ç°ÑªÁ¿ÏÂµÄÍâ¹Û
+    /// è·å–å½“å‰è¡€é‡ä¸‹çš„å¤–è§‚
     /// </summary>
     /// <returns></returns>
     public Sprite GetCurrentAppearance()
     {
-        // ´ÓÊÜËğ×îÑÏÖØµÄÍâ¹ÛÍù»Ø¼ì²é
+        // ä»å—æŸæœ€ä¸¥é‡çš„å¤–è§‚å¾€å›æ£€æŸ¥
         for (int i = criticalHps.Length - 1; i >= 0; i--)
         {
             if (currentHP < criticalHps[i])

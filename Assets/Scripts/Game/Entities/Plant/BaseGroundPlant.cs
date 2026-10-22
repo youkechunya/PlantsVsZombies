@@ -1,7 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// µ×ÅÌÖ²Îï£¨Ë¯Á«/»¨ÅèµÈ£©
+/// åº•ç›˜æ¤ç‰©ï¼ˆç¡è²/èŠ±ç›†ç­‰ï¼‰
 /// </summary>
 public class BaseGroundPlant : BasePlant
 {

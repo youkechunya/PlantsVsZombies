@@ -1,26 +1,26 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Chomper : BasePlant, IAttackableCharacter
 {
     private readonly float baseEatingDuration = 44.1f;
     /// <summary>
-    /// ¾×½ÀÊ±¼ä
+    /// å’€åš¼æ—¶é—´
     /// </summary>
     private float eatingDuration = 44.1f;
     /// <summary>
-    /// ¾àÀëÍÌÑÊÊ£ÓàÊ±¼ä
+    /// è·ç¦»åå’½å‰©ä½™æ—¶é—´
     /// </summary>
     [SerializeField] private float eatingRemain = 0;
     /// <summary>
-    /// ¹¥»÷·¶Î§
+    /// æ”»å‡»èŒƒå›´
     /// </summary>
     private float detectedRange = 1.2f;
     /// <summary>
-    /// ¹¥»÷Ä¿±ê
+    /// æ”»å‡»ç›®æ ‡
     /// </summary>
     [SerializeField] private BaseCharacter target;
     /// <summary>
-    /// ÉäÏß¼ì²â
+    /// å°„çº¿æ£€æµ‹
     /// </summary>
     private Collider2D[] hit;
 
@@ -45,7 +45,7 @@ public class Chomper : BasePlant, IAttackableCharacter
 
     protected override void UpdateIdle()
     {
-        // ¼ì²âÇ°·½ÊÇ·ñÓĞ½©Ê¬
+        // æ£€æµ‹å‰æ–¹æ˜¯å¦æœ‰åƒµå°¸
         Vector2 boxCenter = (Vector2)transform.position + Vector2.right * (detectedRange / 2f);
         Vector2 boxSize = new(detectedRange, 2f);
         hit = Physics2D.OverlapBoxAll(boxCenter, boxSize, 0, enemyLayer);
@@ -74,12 +74,12 @@ public class Chomper : BasePlant, IAttackableCharacter
 
     protected override void UpdateAction()
     {
-        // ³ÖĞø¼ì²âÇ°·½ÊÇ·ñÓĞ½©Ê¬
+        // æŒç»­æ£€æµ‹å‰æ–¹æ˜¯å¦æœ‰åƒµå°¸
         Vector2 boxCenter = (Vector2)transform.position + Vector2.right * (detectedRange / 2f);
         Vector2 boxSize = new(detectedRange, 2f);
         hit = Physics2D.OverlapBoxAll(boxCenter, boxSize, 0, enemyLayer);
         target = GetClostestEnemy(hit);
-        // ¼ì²éÄ¿±êÊÇ·ñÓĞĞ§
+        // æ£€æŸ¥ç›®æ ‡æ˜¯å¦æœ‰æ•ˆ
         if (target == null && !chomping)
         {
             hit = default;
@@ -122,7 +122,7 @@ public class Chomper : BasePlant, IAttackableCharacter
     }
 
     /// <summary>
-    /// ¶¯»­»úÉÏ´¥·¢
+    /// åŠ¨ç”»æœºä¸Šè§¦å‘
     /// </summary>
     public void Attack()
     {
@@ -157,7 +157,7 @@ public class Chomper : BasePlant, IAttackableCharacter
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÆÕÍ¨±ä»¯
+    /// èµ„å†æå‡çš„æ™®é€šå˜åŒ–
     /// </summary>
     protected override void ProperityUpgrade()
     {

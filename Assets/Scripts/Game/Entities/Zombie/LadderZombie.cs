@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class LadderZombie : BaseZombie
 {
@@ -34,7 +34,7 @@ public class LadderZombie : BaseZombie
             Dead(null);
         }
 
-        // ¼ì²éÇ°·½ÊÇ·ñÓĞµĞÈË
+        // æ£€æŸ¥å‰æ–¹æ˜¯å¦æœ‰æ•Œäºº
         RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
         if (detectedTarget)
         {
@@ -43,7 +43,7 @@ public class LadderZombie : BaseZombie
             targetEnemy = hit.collider.gameObject;
             if (targetEnemy.TryGetComponent(out BasePlant plant))
             {
-                // Èç¹û´æÔÚÌİ×Ó¾ÍÌø¹ı
+                // å¦‚æœå­˜åœ¨æ¢¯å­å°±è·³è¿‡
                 if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                     return;
 
@@ -74,7 +74,7 @@ public class LadderZombie : BaseZombie
         {
             if (!place)
             {
-                // Èç¹û´æÔÚÌİ×Ó¾ÍÌø¹ı
+                // å¦‚æœå­˜åœ¨æ¢¯å­å°±è·³è¿‡
                 if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                 {
                     ChangeState(ZombieState.Walking);

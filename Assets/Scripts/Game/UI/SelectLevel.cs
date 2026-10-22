@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -39,7 +39,7 @@ public class SelectLevel : MonoBehaviour
 
     public void SelectedGame()
     {
-        // ��Ƭð��
+        // 卡片冒险
         if (parentMenu == null || parentMenu.selectedPlantGameBoard == null || parentMenu.selectedZombieGameBoard == null)
         {
             LevelPackage levelPackage = new()
@@ -51,7 +51,7 @@ public class SelectLevel : MonoBehaviour
             GlobalManager.Instance.currentLevelPackage = levelPackage;
             SceneManager.LoadSceneAsync(LoadingManager.GAME);
         }
-        // ս��ģʽ
+        // 战役模式
         else
         {
             if (levelConfig.factionConfig != null)

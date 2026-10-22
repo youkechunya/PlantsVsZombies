@@ -1,13 +1,13 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// ÒôÀÖ²¥·ÅÆ÷
+/// éŸ³ä¹æ’­æ”¾å™¨
 /// </summary>
 public class BGMPlayer : MonoBehaviour
 {
     /// <summary>
-    /// ²¥·ÅÔ´
+    /// æ’­æ”¾æº
     /// </summary>
     [SerializeField] private AudioSource bgm;
 
@@ -69,22 +69,22 @@ public class BGMPlayer : MonoBehaviour
     }
 
     /// <summary>
-    /// Í£Ö¹²¥·Å
+    /// åœæ­¢æ’­æ”¾
     /// </summary>
     private void StopMusic() => bgm.Stop();
 
     /// <summary>
-    /// ÔİÍ£
+    /// æš‚åœ
     /// </summary>
     private void Pause() => bgm.Pause();
 
     /// <summary>
-    /// ¼ÌĞø²¥·Å
+    /// ç»§ç»­æ’­æ”¾
     /// </summary>
     private void UnPause() => bgm.UnPause();
 
     /// <summary>
-    /// ÉèÖÃÒôÁ¿
+    /// è®¾ç½®éŸ³é‡
     /// </summary>
     /// <param name="volume"></param>
     public void SetVolume(float volume) => bgm.volume = volume;

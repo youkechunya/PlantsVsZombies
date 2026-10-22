@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     [SerializeField] protected int baseDamage = 20;
 
     /// <summary>
-    /// µĞÈË²ã¼¶
+    /// æ•Œäººå±‚çº§
     /// </summary>
     public LayerMask enemyLayer;
 
@@ -71,18 +71,18 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public bool unchangeable;
 
     /// <summary>
-    /// ¹â»ÔĞ§¹û
+    /// å…‰è¾‰æ•ˆæœ
     /// </summary>
     protected bool radiance;
 
     /// <summary>
-    /// ×·×ÙĞ§¹û
+    /// è¿½è¸ªæ•ˆæœ
     /// </summary>
     protected bool track;
-    // Ã¿Ãë×î¶à×ª¶àÉÙ¶È
+    // æ¯ç§’æœ€å¤šè½¬å¤šå°‘åº¦
     public float turnSpeed = 360f;
     /// <summary>
-    /// ×·×ÙÖ±½Ó¹¥»÷
+    /// è¿½è¸ªç›´æ¥æ”»å‡»
     /// </summary>
     protected bool directedAttack;
 
@@ -117,7 +117,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (!initialized)
             return;
 
-        // ±ß½ç¼ì²â
+        // è¾¹ç•Œæ£€æµ‹
         if (transform.position.x > right || transform.position.x < left ||
             transform.position.y > top || transform.position.y < bottom)
         {
@@ -132,15 +132,15 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                 targetObj = DetectedEnemy();
             if (targetObj != null)
             {
-                // »ñÈ¡Ä¿±êÎïÌåÓë×ÔÉíµÄ¾àÀë
+                // è·å–ç›®æ ‡ç‰©ä½“ä¸è‡ªèº«çš„è·ç¦»
                 Vector2 direction = targetObj.transform.position - transform.parent.position;
-                // »ñÈ¡Ä¿±êÎïÌåÓë×ÔÉíµÄ·½Ïò
+                // è·å–ç›®æ ‡ç‰©ä½“ä¸è‡ªèº«çš„æ–¹å‘
                 float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-                // »ñÈ¡µ±Ç°½Ç¶È
+                // è·å–å½“å‰è§’åº¦
                 float currentAngle = transform.parent.eulerAngles.z;
-                // »ñÈ¡Ã¿Ö¡×î´óĞı×ªËÙ¶È
+                // è·å–æ¯å¸§æœ€å¤§æ—‹è½¬é€Ÿåº¦
                 float maxRotate = turnSpeed * Time.deltaTime;
-                // Ğı×ª½Ç¶È
+                // æ—‹è½¬è§’åº¦
                 float newAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, maxRotate);
                 transform.parent.rotation = Quaternion.Euler(0, 0, newAngle);
             }
@@ -174,7 +174,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ¼ì²âÔ²ĞÎ·¶Î§ÄÚµÄµĞÈË
+    /// æ£€æµ‹åœ†å½¢èŒƒå›´å†…çš„æ•Œäºº
     /// </summary>
     protected virtual BaseCharacter CheckEnemyBeHitInRange()
     {
@@ -184,7 +184,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             if (collider == null) continue;
 
-            // Ìø¹ı·¢ÉäÕß×Ô¼º
+            // è·³è¿‡å‘å°„è€…è‡ªå·±
             if (collider.gameObject == shooter) continue;
 
             if (track && targetObj != null && targetObj.activeInHierarchy && !directedAttack)
@@ -193,13 +193,13 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                     continue;
             }
 
-            // ¼ì²éÊÇ·ñÊÇÑ©ÇÁ
+            // æ£€æŸ¥æ˜¯å¦æ˜¯é›ªæ©‡
             if (collider.TryGetComponent(out Bobsled bobsled))
             {
                 if (row == bobsled.row || row == -1)
                 {
                     HitEvent(bobsled);
-                    return null; // ÒÑ¾­´¦ÀíÁËÑ©ÇÁ£¬·µ»Ønull±ÜÃâÖØ¸´´¦Àí
+                    return null; // å·²ç»å¤„ç†äº†é›ªæ©‡ï¼Œè¿”å›nullé¿å…é‡å¤å¤„ç†
                 }
                 else
                 {
@@ -207,7 +207,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                 }
             }
 
-            // ½ÇÉ«ÅĞ¶¨
+            // è§’è‰²åˆ¤å®š
             if (collider.TryGetComponent(out BaseCharacter character))
             {
                 return character;
@@ -218,7 +218,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ¼ì²âµØ°å
+    /// æ£€æµ‹åœ°æ¿
     /// </summary>
     protected virtual GroundRow CheckGroundBeHitInRange()
     {
@@ -228,10 +228,10 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             if (collider == null) continue;
 
-            // ½ÇÉ«ÅĞ¶¨
+            // è§’è‰²åˆ¤å®š
             if (collider.TryGetComponent(out GroundRow groundRow))
             {
-                // ĞĞÊıÅĞ¶¨
+                // è¡Œæ•°åˆ¤å®š
                 if (groundRow.row == row)
                     return groundRow;
             }
@@ -248,11 +248,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             if (collider.TryGetComponent(out BaseCharacter character))
             {
-                // ¾ø¶ÔÃâÒßÅĞ¶¨
+                // ç»å¯¹å…ç–«åˆ¤å®š
                 if (collider.CompareTag("AbsoluteImmunity"))
                     continue;
 
-                // ²»ËøÇ±Ë®ºÍÔÚµØÏÂµÄ¿ó¹¤
+                // ä¸é”æ½œæ°´å’Œåœ¨åœ°ä¸‹çš„çŸ¿å·¥
                 if (character.diving || (character is DiggerZombie digger && digger.digging))
                     continue;
 
@@ -268,7 +268,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             if (obj.transform.position.x < 1.28f)
             {
-                // Àë¼ÒÃÅµÄ¾àÀë
+                // ç¦»å®¶é—¨çš„è·ç¦»
                 float doorDistance = obj.transform.position.x + 3.5f;
                 if (doorDistance < minDoorDistance)
                 {
@@ -297,11 +297,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     protected virtual int DamageCalculator(DamageableObject beHitObject)
     {
         int resultDamage = baseDamage;
-        // ¹¥»÷ÕßµÄ¶ÀÁ¢ÉËº¦³ËÇø
+        // æ”»å‡»è€…çš„ç‹¬ç«‹ä¼¤å®³ä¹˜åŒº
         if (shooter != null)
             resultDamage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().damageMultiplier.GetValue());
 
-        // ÉËº¦ĞŞÕı±È
+        // ä¼¤å®³ä¿®æ­£æ¯”
         if (shooter.TryGetComponent<IAttackableCharacter>(out var attacker))
             if (attacker.DamageModifier != null)
             {
@@ -319,7 +319,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (!(antiAirAndGround || (antiAir && beHitObject.flying) || (!antiAir && !beHitObject.flying)))
             return;
 
-        // Ç±Ë®µÄÒ²´ò²»µ½
+        // æ½œæ°´çš„ä¹Ÿæ‰“ä¸åˆ°
         if (beHitObject.diving)
             return;
 
@@ -352,7 +352,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// ¹¥»÷ÌØĞ§
+    /// æ”»å‡»ç‰¹æ•ˆ
     /// </summary>
     protected virtual void HitSpecialEffect()
     {
@@ -380,18 +380,18 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected IEnumerator ParabolicMotion(Vector3 startPosition, Vector3 endPosition, float height)
     {
-        // ¼ÆËã¿ØÖÆµã£¨Å×ÎïÏß¶¥µã£©
+        // è®¡ç®—æ§åˆ¶ç‚¹ï¼ˆæŠ›ç‰©çº¿é¡¶ç‚¹ï¼‰
         Vector3 peakPoint = new(
             (startPosition.x + endPosition.x) / 2,
             Mathf.Max(startPosition.y, endPosition.y) + height,
             0
         );
 
-        // ¼ÆËã×Ü»¡³¤£¨½üËÆ£©
+        // è®¡ç®—æ€»å¼§é•¿ï¼ˆè¿‘ä¼¼ï¼‰
         float arcLength = 0f;
         Vector3 prevPoint = startPosition;
 
-        // ²ÉÑù¼ÆËã»¡³¤
+        // é‡‡æ ·è®¡ç®—å¼§é•¿
         for (int i = 1; i <= 100; i++)
         {
             float t = i / 100f;
@@ -402,13 +402,13 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             prevPoint = currentPoint;
         }
 
-        // ºã¶¨ËÙ¶È¾ö¶¨×ÜÊ±³¤
+        // æ’å®šé€Ÿåº¦å†³å®šæ€»æ—¶é•¿
         float constantSpeed = moveSpeed * 1.5f;
         float totalDuration = arcLength / constantSpeed;
 
         if (arcLength < 0.01f)
         {
-            // Ö±½ÓÃüÖĞ
+            // ç›´æ¥å‘½ä¸­
             transform.parent.position = endPosition;
             HitSpecialEffect();
             if (targetObj != null)
@@ -429,7 +429,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             float t = elapsedTime / totalDuration;
             t = Mathf.Clamp01(t);
 
-            // ¶ş´Î±´Èû¶ûÇúÏß
+            // äºŒæ¬¡è´å¡å°”æ›²çº¿
             float x = Mathf.Lerp(Mathf.Lerp(startPosition.x, peakPoint.x, t), Mathf.Lerp(peakPoint.x, endPosition.x, t), t);
             float y = Mathf.Lerp(Mathf.Lerp(startPosition.y, peakPoint.y, t), Mathf.Lerp(peakPoint.y, endPosition.y, t), t);
 
@@ -497,7 +497,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             throwTargetObj = targetObj;
             //float distance = targetPosition.x - shooter.transform.position.x;
-            // ½âÊÍ£ºµØÍ¼×Ü³¤¶ÈÎª 7 £¬ºóĞøÈç¹ûÀ©´óµØÍ¼Òª¸ÄÎª±äÁ¿¸³Öµ£¬¾àÀë / ×Ü³¤¶È»ñÈ¡µ½ĞŞÕı±È£¬0.4 ÊÇ×Ô¼ºĞ´µÄ¾àÀëÏŞÖÆ£¬-0.4 ÎªÌùÁ³ĞŞÕı
+            // è§£é‡Šï¼šåœ°å›¾æ€»é•¿åº¦ä¸º 7 ï¼Œåç»­å¦‚æœæ‰©å¤§åœ°å›¾è¦æ”¹ä¸ºå˜é‡èµ‹å€¼ï¼Œè·ç¦» / æ€»é•¿åº¦è·å–åˆ°ä¿®æ­£æ¯”ï¼Œ0.4 æ˜¯è‡ªå·±å†™çš„è·ç¦»é™åˆ¶ï¼Œ-0.4 ä¸ºè´´è„¸ä¿®æ­£
             //float fixedOffset = distance / 7f * 0.4f - 0.4f;
             if (parabolicMotionCoroutine != null)
                 StopCoroutine(parabolicMotionCoroutine);

@@ -1,8 +1,8 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 /// <summary>
-/// µÈ¼¶ÏµÍ³
+/// ç­‰çº§ç³»ç»Ÿ
 /// </summary>
 public class VeterancySystem : MonoBehaviour
 {
@@ -29,7 +29,7 @@ public class VeterancySystem : MonoBehaviour
 
     private int rank = 1;
     /// <summary>
-    /// µ±Ç°µÈ¼¶
+    /// å½“å‰ç­‰çº§
     /// </summary>
     public int Rank
     {
@@ -61,7 +61,7 @@ public class VeterancySystem : MonoBehaviour
     }
 
     /// <summary>
-    ///  ³õÊ¼»¯
+    ///  åˆå§‹åŒ–
     /// </summary>
     private void OnEnable()
     {
@@ -76,7 +76,7 @@ public class VeterancySystem : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸üĞÂµÈ¼¶
+    /// æ›´æ–°ç­‰çº§
     /// </summary>
     private void UpdateVeterancy()
     {
@@ -87,7 +87,7 @@ public class VeterancySystem : MonoBehaviour
     }
 
     /// <summary>
-    /// Ö±½ÓÉı¼¶
+    /// ç›´æ¥å‡çº§
     /// </summary>
     /// <param name="count"></param>
     public void InstantUpgrade(int count)
@@ -108,7 +108,7 @@ public class VeterancySystem : MonoBehaviour
     }
 
     /// <summary>
-    /// ³õÊ¼µÈ¼¶
+    /// åˆå§‹ç­‰çº§
     /// </summary>
     /// <param name="rank"></param>
     public void OriginRank(int rank)

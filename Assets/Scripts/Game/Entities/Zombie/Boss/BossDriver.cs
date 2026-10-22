@@ -1,18 +1,18 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class BossDriver : BaseZombie
 {
     /// <summary>
-    /// Ö´ĞĞÊÂ¼şµÄÊ±¼ä¼ä¸ô
+    /// æ‰§è¡Œäº‹ä»¶çš„æ—¶é—´é—´éš”
     /// </summary>
     [SerializeField] protected float currentTime = 0f;
     protected float minActionDuration = 6f;
     protected float maxActionDuration = 8.5f;
 
     /// <summary>
-    /// ÏÂ´ÎµÍÍ·ËùĞèÊÂ¼şÊı
+    /// ä¸‹æ¬¡ä½å¤´æ‰€éœ€äº‹ä»¶æ•°
     /// </summary>
     protected int nextMoveDownActions;
     [SerializeField] protected int currentActionIndex;
@@ -86,7 +86,7 @@ public class BossDriver : BaseZombie
             currentTime -= Time.deltaTime;
             return;
         }
-        // Èç¹û¸©ÏÂÉíÁË
+        // å¦‚æœä¿¯ä¸‹èº«äº†
         if (moveDown)
             FireBall();
         else
@@ -94,11 +94,11 @@ public class BossDriver : BaseZombie
     }
 
     /// <summary>
-    /// ·¢Éä»ğÇò
+    /// å‘å°„ç«çƒ
     /// </summary>
     protected void FireBall()
     {
-        // Èç¹ûÒÑ¾­·¢ÉäÁË»ğÇò
+        // å¦‚æœå·²ç»å‘å°„äº†ç«çƒ
         if (fireBall)
         {
             controllable = false;
@@ -145,7 +145,7 @@ public class BossDriver : BaseZombie
         {
             spawner.SpawnZombie(bungiZombie.name, 0f, 0);
 
-            // »ñÈ¡¸ÕÉú³ÉµÄ±Ä¼«½©Ê¬²¢Ìí¼Óµ½ÁĞ±í
+            // è·å–åˆšç”Ÿæˆçš„è¹¦æåƒµå°¸å¹¶æ·»åŠ åˆ°åˆ—è¡¨
             foreach (var kvp in spawner.zombieList)
             {
                 BaseZombie zombie = kvp.Value.GetComponent<BaseZombie>();
@@ -219,19 +219,19 @@ public class BossDriver : BaseZombie
             }
         }
 
-        // µÚÒ»¸öÊÂ¼şÓÅÏÈ±Ä¼«»òÔÒ³µ
+        // ç¬¬ä¸€ä¸ªäº‹ä»¶ä¼˜å…ˆè¹¦ææˆ–ç ¸è½¦
         if (currentActionIndex == 0 && unlockActions != 0)
         {
             animator.SetBool("SpawnZombie", false);
             int random = Random.Range(0, unlockActions);
             switch (random)
             {
-                // ±Ä¼«
+                // è¹¦æ
                 case 0:
                     animator.SetBool("Bungi", true);
                     AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
                     break;
-                // ÔÒ³µ
+                // ç ¸è½¦
                 case 1:
                     int randomPositionIndex = Random.Range(0, throwCarPosition.Count);
                     transform.position = throwCarPosition[randomPositionIndex];
@@ -250,7 +250,7 @@ public class BossDriver : BaseZombie
         }
         else
         {
-            // Ëæ»úĞĞÉú³É½©Ê¬
+            // éšæœºè¡Œç”Ÿæˆåƒµå°¸
             effectRow = Random.Range(1, 6);
             animator.SetBool("SpawnZombie", true);
             animator.SetInteger("EffectRow", effectRow);

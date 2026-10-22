@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class Ladder : MonoBehaviour
@@ -14,25 +14,25 @@ public class Ladder : MonoBehaviour
 
     public void PlaceLadder(Vector3Int position)
     {
-        // ¼ì²âµØ°å
+        // æ£€æµ‹åœ°æ¿
         RaycastHit2D hit = Physics2D.Raycast(transform.position, -transform.up, 1f, Util.groundLayer);
         if (hit.collider == null)
             return;
 
-        // »ñÈ¡µØ°åÅö×²Ìå
+        // è·å–åœ°æ¿ç¢°æ’ä½“
         affectedGround = hit.collider.GetComponent<EdgeCollider2D>();
         GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
         if (affectedGround == null)
             return;
 
-        // »ñÈ¡³õÊ¼µã
+        // è·å–åˆå§‹ç‚¹
         Vector2[] originPoints = affectedGround.points;
         if (originPoints == null || originPoints.Length == 0)
             return;
 
         groundPoints.Clear();
         placePoints.Clear();
-        // Ìí¼Ó³õÊ¼µã
+        // æ·»åŠ åˆå§‹ç‚¹
         groundPoints.AddRange(originPoints);
 
         Vector3 pos = transform.position;
@@ -41,7 +41,7 @@ public class Ladder : MonoBehaviour
         Vector2 centerPos = new(pos.x, originPoints[0].y + 0.9f);
 
         int mapIndex = Util.GetRowInMapIndex(cellPosition.y, LevelManager.Instance.levelConfig.gridConfig);
-        // Îİ¶¥Ğ±ÆÂÅĞ¶¨
+        // å±‹é¡¶æ–œå¡åˆ¤å®š
         if (LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof && rightPos.x <= 1.2f)
         {
             pos.x -= 0.12f;

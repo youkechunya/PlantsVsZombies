@@ -1,4 +1,4 @@
-using DG.Tweening;
+锘縰sing DG.Tweening;
 using UnityEngine;
 
 public class ArcherZombie : BaseZombie
@@ -43,7 +43,7 @@ public class ArcherZombie : BaseZombie
                 projectile.SetInitialAngle(-6.931f);
                 projectile.InitializedProjectile(Row, gameObject, antiAirAndGround: true, startPosition: shootPoint.position, targetObj: targetEnemy, targetPosition: targetEnemy.transform.position);
             }
-            // 攻击后立即检查植物是否被摧毁
+            // 鏀诲嚮鍚庣珛鍗虫鏌ユ鐗╂槸鍚﹁鎽ф瘉
             if (!targetEnemy.activeInHierarchy)
             {
                 targetEnemy = null;

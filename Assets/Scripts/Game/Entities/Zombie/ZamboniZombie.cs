@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class ZamboniZombie : BaseZombie
@@ -7,11 +7,11 @@ public class ZamboniZombie : BaseZombie
     [SerializeField] private SpriteRenderer zamboniDownRenderer;
 
     /// <summary>
-    /// ����
+    /// 车顶
     /// </summary>
     [SerializeField] private Sprite[] zamboniUp;
     /// <summary>
-    /// ����
+    /// 车底
     /// </summary>
     [SerializeField] private Sprite[] zamboniDown;
 
@@ -100,7 +100,7 @@ public class ZamboniZombie : BaseZombie
     protected override void Initialized()
     {
         base.Initialized();
-        // ���ñ��
+        // 重置标记
         beDestroyByJalapeno = false;
         caltrop = false;
         startMoving = false;
@@ -179,7 +179,7 @@ public class ZamboniZombie : BaseZombie
         int randomSound = Random.Range(0, hitSounds.Length);
         AudioManager.Instance.sfxPool.PlaySFX(hitSounds[randomSound].name);
 
-        // �Բ�����Ӱ��
+        // 对波长的影响
         if (spawner != null)
         {
             if (belongingWave == spawner.wave)
@@ -189,23 +189,23 @@ public class ZamboniZombie : BaseZombie
             }
         }
         Health -= damage;
-        // ����ǽ�ʬû�б��ҽ���ɱ��δ����
+        // 如果是僵尸没有被灰烬秒杀且未断手
         if (!charred && !lossArm)
         {
-            // ���Ѫ��С�ڶ���Ѫ�����Ѷ���Ѫ�����ɵ�һ���ٽ�ֵ��
+            // 如果血量小于断手血量（把断手血量当成第一个临界值）
             if (Health <= lossArmHP)
             {
                 UpdateZamboniAppearance(1);
             }
         }
-        // ���Ѫ��С������Ѫ�����Ѷ���Ѫ�����ɵڶ����ٽ�ֵ����ʱ��������Ѫ����
+        // 如果血量小于死亡血量（把断手血量当成第二个临界值，此时不是死亡血量）
         if (Health <= deadHP)
         {
             UpdateZamboniAppearance(2);
         }
         if (Health <= 0)
         {
-            // ��������
+            // 触发死亡
             Dead(attacker);
             IceGenerator();
             return;
@@ -226,17 +226,17 @@ public class ZamboniZombie : BaseZombie
         ice.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
         ice.SetPosition(1, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
         currentMoveSpeed = 0;
-        // ����Ǳ��ش̵Ȼ�ɱ
+        // 如果是被地刺等击杀
         if (caltrop)
         {
             animator.SetTrigger("TrapDead");
         }
-        // ����Ǳ�������ɱ 
+        // 如果是被正常击杀 
         else if (!charred)
         {
             animator.SetTrigger("Dead");
         }
-        // ����Ǳ��ҽ�����
+        // 如果是被灰烬烧死
         else
         {
             animator.SetTrigger("BeCharred");

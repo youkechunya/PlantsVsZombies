@@ -1,187 +1,187 @@
-public enum ZombieType
+ï»¿public enum ZombieType
 {
 	/// <summary>
-	/// ÆÕ½©
+	/// æ™®åƒµ
 	/// </summary>
     RegularZombie,
 
 	/// <summary>
-	/// ÆìÖÄ½©Ê¬
+	/// æ——å¸œåƒµå°¸
 	/// </summary>
     FlagZombie,
 
 	/// <summary>
-	/// Â·ÕÏ½©Ê¬
+	/// è·¯éšœåƒµå°¸
 	/// </summary>
     ConeHeadZombie,
 
 	/// <summary>
-	/// ÌúÍ°½©Ê¬
+	/// é“æ¡¶åƒµå°¸
 	/// </summary>
     BucketHeadZombie,
 
 	/// <summary>
-	/// ³Å¸ËÌø½©Ê¬
+	/// æ’‘æ†è·³åƒµå°¸
 	/// </summary>
     PolevaulterZombie,
 
 	/// <summary>
-	/// ÌúÃÅ½©Ê¬
+	/// é“é—¨åƒµå°¸
 	/// </summary>
     ScreenDoorZombie,
 
 	/// <summary>
-	/// ¶Á±¨½©Ê¬
+	/// è¯»æŠ¥åƒµå°¸
 	/// </summary>
     NewspaperZombie,
 
 	/// <summary>
-	/// éÏé­Çò½©Ê¬
+	/// æ©„æ¦„çƒåƒµå°¸
 	/// </summary>
 	FootballZombie,
 
 	/// <summary>
-	/// ÎèÍõ½©Ê¬
+	/// èˆç‹åƒµå°¸
 	/// </summary>
 	DancingZombie,
 
 	/// <summary>
-	/// °éÎè½©Ê¬
+	/// ä¼´èˆåƒµå°¸
 	/// </summary>
 	BackupDancer,
 
     /// <summary>
-    /// Ñ¼×Ó¾ÈÉúÈ¦½©Ê¬
+    /// é¸­å­æ•‘ç”Ÿåœˆåƒµå°¸
     /// </summary>
     DuckyTubeZombie,
 
     /// <summary>
-    /// Ç±Ë®½©Ê¬
+    /// æ½œæ°´åƒµå°¸
     /// </summary>
     SnorkelZombie,
 
     /// <summary>
-    /// Ñ©ÇÁ³µ½©Ê¬
+    /// é›ªæ©‡è½¦åƒµå°¸
     /// </summary>
     Zamboni,
 
     /// <summary>
-    /// Ñ©ÇÁ³µ½©Ê¬Ğ¡¶Ó
+    /// é›ªæ©‡è½¦åƒµå°¸å°é˜Ÿ
     /// </summary>
     Bobsled,
 
     /// <summary>
-    /// º£ëà½©Ê¬ÆïÊ¿
+    /// æµ·è±šåƒµå°¸éª‘å£«
     /// </summary>
     DolphinriderZombie,
 
     /// <summary>
-    /// Ğ¡³ó½©Ê¬
+    /// å°ä¸‘åƒµå°¸
     /// </summary>
     JackboxZombie,
 
     /// <summary>
-    /// ÆøÇò½©Ê¬
+    /// æ°”çƒåƒµå°¸
     /// </summary>
     BalloonZombie,
 
     /// <summary>
-    /// ¿ó¹¤½©Ê¬
+    /// çŸ¿å·¥åƒµå°¸
     /// </summary>
     DiggerZombie,
 
     /// <summary>
-    /// ±Ä±Ä½©Ê¬
+    /// è¹¦è¹¦åƒµå°¸
     /// </summary>
     PogoZombie,
 
     /// <summary>
-    /// Ñ©ÈË½©Ê¬
+    /// é›ªäººåƒµå°¸
     /// </summary>
     YetiZombie,
 
     /// <summary>
-    /// ·ÉÔô½©Ê¬
+    /// é£è´¼åƒµå°¸
     /// </summary>
     BungiZombie,
 
     /// <summary>
-    /// Ìİ×Ó½©Ê¬
+    /// æ¢¯å­åƒµå°¸
     /// </summary>
     LadderZombie,
 
     /// <summary>
-    /// Í¶Ê¯³µ½©Ê¬
+    /// æŠ•çŸ³è½¦åƒµå°¸
     /// </summary>
     CatapultZombie,
 
     /// <summary>
-    /// ¾ŞÈË½©Ê¬
+    /// å·¨äººåƒµå°¸
     /// </summary>
     Gargantuar,
 
     /// <summary>
-    /// Ğ¡¹í½©Ê¬
+    /// å°é¬¼åƒµå°¸
     /// </summary>
     Imp,
 
     /// <summary>
-    /// ½©Ê¬²©Ê¿
+    /// åƒµå°¸åšå£«
     /// </summary>
     DrZomboss,
 
     /// <summary>
-    /// Íã¶¹½©Ê¬
+    /// è±Œè±†åƒµå°¸
     /// </summary>
     PeashooterZombie,
 
     /// <summary>
-    /// ¼á¹û½©Ê¬
+    /// åšæœåƒµå°¸
     /// </summary>
     WallnutZombie,
 
     /// <summary>
-    /// À±½·½©Ê¬
+    /// è¾£æ¤’åƒµå°¸
     /// </summary>
     JalapenoZombie,
 
     /// <summary>
-    /// »úÇ¹½©Ê¬
+    /// æœºæªåƒµå°¸
     /// </summary>
     GatlinPeaZombie,
 
     /// <summary>
-    /// ÎÑ¹Ï½©Ê¬
+    /// çªç“œåƒµå°¸
     /// </summary>
     SquashZombie,
 
     /// <summary>
-    /// ¸ß¼á¹û½©Ê¬
+    /// é«˜åšæœåƒµå°¸
     /// </summary>
     TallNutZombie,
 
     /// <summary>
-    /// ºìÑÛ¾ŞÈË½©Ê¬
+    /// çº¢çœ¼å·¨äººåƒµå°¸
     /// </summary>
     GigaGargantuar,
 
     /// <summary>
-    /// ºÚéÏé­½©Ê¬
+    /// é»‘æ©„æ¦„åƒµå°¸
     /// </summary>
     BlackFootballZombie,
 
     /// <summary>
-    /// Îä×°¾ŞÈË
+    /// æ­¦è£…å·¨äºº
     /// </summary>
     ArmoredGargantuar,
 
     /// <summary>
-    /// ½©ÍõÊÖÉÏµÄ±Ä¼«
+    /// åƒµç‹æ‰‹ä¸Šçš„è¹¦æ
     /// </summary>
     PickedBungiZombie,
 
     /// <summary>
-    /// ¹­¼ıÊÖ½©Ê¬
+    /// å¼“ç®­æ‰‹åƒµå°¸
     /// </summary>
     ArcherZombie
 }

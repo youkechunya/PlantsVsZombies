@@ -1,9 +1,9 @@
-using UnityEngine;
+锘縰sing UnityEngine;
 
 public class CherryBomb : CharredPlant
 {
     /// <summary>
-    /// 附属物（爆炸后产物）
+    /// 闄勫睘鐗╋紙鐖嗙偢鍚庝骇鐗╋級
     /// </summary>
     [SerializeField] private GameObject potatoMine;
     [SerializeField] private GameObject cherryBomb;

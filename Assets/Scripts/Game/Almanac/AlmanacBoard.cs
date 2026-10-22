@@ -1,91 +1,91 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Í¼¼ø½çÃæ£¨ÓÃÀ´¹ÜÀíÏà¹Ø½çÃæµÄÏÔÊ¾£©
+/// å›¾é‰´ç•Œé¢ï¼ˆç”¨æ¥ç®¡ç†ç›¸å…³ç•Œé¢çš„æ˜¾ç¤ºï¼‰
 /// </summary>
 public class AlmanacBoard : MonoBehaviour
 {
-    // Ö÷²Ëµ¥
+    // ä¸»èœå•
     [SerializeField] private GameObject mainMenu;
-    // Ö²Îï½çÃæ
+    // æ¤ç‰©ç•Œé¢
     [SerializeField] private GameObject plantView;
-    // ½©Ê¬½çÃæ
+    // åƒµå°¸ç•Œé¢
     [SerializeField] private GameObject zombieView;
 
     [SerializeField] private GameObject almanacCard;
     [SerializeField] private GameObject blank;
 
-    [Header("Ö²ÎïÍ¼¼ø")]
+    [Header("æ¤ç‰©å›¾é‰´")]
     [SerializeField] private List<AlmanacInformation> plantInfos = new();
     [SerializeField] private Transform plantCardContent;
-    // µÚÒ»¸öÕ¹Ê¾µÄÖ²Îï
+    // ç¬¬ä¸€ä¸ªå±•ç¤ºçš„æ¤ç‰©
     [SerializeField] private AlmanacInformation firstPlant;
-    // Ö²ÎïĞÅÏ¢¿ò£¨ÏÔÊ¾ÎÄ±¾µÄÇøÓò£©
+    // æ¤ç‰©ä¿¡æ¯æ¡†ï¼ˆæ˜¾ç¤ºæ–‡æœ¬çš„åŒºåŸŸï¼‰
     [SerializeField] private Transform plantContent;
     private VerticalLayoutGroup plantContentLayoutGroup;
     private RectTransform plantContentRectTransform;
-    // Ö²Îï²İÆº
+    // æ¤ç‰©è‰åª
     [SerializeField] private Image plantGroundSprite;
-    // ´æ·ÅÖ²ÎïÔ¤ÖÆÌåµÄ¸ù
+    // å­˜æ”¾æ¤ç‰©é¢„åˆ¶ä½“çš„æ ¹
     [SerializeField] private GameObject plantGameObject;
-    // Ö²ÎïÃû
+    // æ¤ç‰©å
     [SerializeField] private TMP_Text plantName;
-    // Ö²ÎïÃèÊö
+    // æ¤ç‰©æè¿°
     [SerializeField] private TMP_Text plantDescription;
     private RectTransform plantDescriptionRectTransform;
-    // Ö²ÎïÊı¾İ
+    // æ¤ç‰©æ•°æ®
     [SerializeField] private TMP_Text plantData;
     private RectTransform plantDataRectTransform;
-    // Ö²ÎïÆäËûÊı¾İ
+    // æ¤ç‰©å…¶ä»–æ•°æ®
     [SerializeField] private TMP_Text plantExtraData;
     private RectTransform plantExtraDataRectTransform;
-    // Ö²Îï¶ÔÓ¦µÄ±¦¿ªÓï£©
+    // æ¤ç‰©å¯¹åº”çš„å®å¼€è¯­ï¼‰
     [SerializeField] private TMP_Text plantPopCapQuote;
     private RectTransform plantPopCapQuoteRectTransform;
     /// <summary>
-    /// µ±Ç°Õ¹Ê¾µÄÖ²Îï
+    /// å½“å‰å±•ç¤ºçš„æ¤ç‰©
     /// </summary>
     private GameObject currentShowPlant;
     [Space(10)]
 
-    [Header("½©Ê¬Í¼¼ø")]
+    [Header("åƒµå°¸å›¾é‰´")]
     [SerializeField] private List<AlmanacInformation> zombieInfos = new();
     [SerializeField] private Transform zombieCardContent;
-    // µÚÒ»¸öÕ¹Ê¾µÄ½©Ê¬
+    // ç¬¬ä¸€ä¸ªå±•ç¤ºçš„åƒµå°¸
     [SerializeField] private AlmanacInformation firstZombie;
-    // ½©Ê¬ĞÅÏ¢¿ò£¨ÏÔÊ¾ÎÄ±¾µÄÇøÓò£©
+    // åƒµå°¸ä¿¡æ¯æ¡†ï¼ˆæ˜¾ç¤ºæ–‡æœ¬çš„åŒºåŸŸï¼‰
     [SerializeField] private Transform zombieContent;
     private VerticalLayoutGroup zombieContentLayoutGroup;
     private RectTransform zombieContentRectTransform;
-    // ½©Ê¬²İÆº
+    // åƒµå°¸è‰åª
     [SerializeField] private Image zombieGroundSprite;
-    // ´æ·Å½©Ê¬Ô¤ÖÆÌåµÄ¸ù
+    // å­˜æ”¾åƒµå°¸é¢„åˆ¶ä½“çš„æ ¹
     [SerializeField] private GameObject zombieGameObject;
-    // ½©Ê¬Ãû
+    // åƒµå°¸å
     [SerializeField] private TMP_Text zombieName;
-    // ½©Ê¬ÃèÊö
+    // åƒµå°¸æè¿°
     [SerializeField] private TMP_Text zombieDescription;
     private RectTransform zombieDescriptionRectTransform;
-    // ½©Ê¬Êı¾İ
+    // åƒµå°¸æ•°æ®
     [SerializeField] private TMP_Text zombieData;
     private RectTransform zombieDataRectTransform;
-    // ½©Ê¬ÆäËûÊı¾İ
+    // åƒµå°¸å…¶ä»–æ•°æ®
     [SerializeField] private TMP_Text zombieExtraData;
     private RectTransform zombieExtraDataRectTransform;
-    // ½©Ê¬¶ÔÓ¦µÄ±¦¿ªÓï£©
+    // åƒµå°¸å¯¹åº”çš„å®å¼€è¯­ï¼‰
     [SerializeField] private TMP_Text zombiePopCapQuote;
     private RectTransform zombiePopCapQuoteRectTransform;
     /// <summary>
-    /// µ±Ç°Õ¹Ê¾µÄ½©Ê¬
+    /// å½“å‰å±•ç¤ºçš„åƒµå°¸
     /// </summary>
     private GameObject currentShowZombie;
 
-    // ÒÑ½øĞĞ¹ıÕ¹Ê¾µÄÖ²Îï£¨Ïàµ±ÓÚÍ¼¼ø¶ÔÏó³Ø£©
+    // å·²è¿›è¡Œè¿‡å±•ç¤ºçš„æ¤ç‰©ï¼ˆç›¸å½“äºå›¾é‰´å¯¹è±¡æ± ï¼‰
     private readonly Dictionary<string, GameObject> plantDatabase = new();
-    // ÒÑ½øĞĞ¹ıÕ¹Ê¾µÄ½©Ê¬£¨Ïàµ±ÓÚÍ¼¼ø¶ÔÏó³Ø£©
+    // å·²è¿›è¡Œè¿‡å±•ç¤ºçš„åƒµå°¸ï¼ˆç›¸å½“äºå›¾é‰´å¯¹è±¡æ± ï¼‰
     private readonly Dictionary<string, GameObject> zombieDatabase = new();
 
     private void Awake()
@@ -193,17 +193,17 @@ public class AlmanacBoard : MonoBehaviour
     private GameObject UpdateDisplay(AlmanacInformation info, Image groundSprite, Dictionary<string, GameObject> dataBase, GameObject currentShow, GameObject gameObject,
         TMP_Text name, TMP_Text description, TMP_Text data, TMP_Text popCapQuote, TMP_Text extraData)
     {
-        // »ñÈ¡²İÆº
+        // è·å–è‰åª
         groundSprite.sprite = info.groundSprite;
-        // Èç¹ûÖ®Ç°ÒÑ¾­µã»÷Õ¹Ê¾¹ı
+        // å¦‚æœä¹‹å‰å·²ç»ç‚¹å‡»å±•ç¤ºè¿‡
         if (dataBase.TryGetValue(info.prefab.name, out GameObject obj))
         {
             if (currentShow != null)
             {
-                // ÏÈ½«Õ¹Ê¾µÄÎïÌå²»¿É¼û
+                // å…ˆå°†å±•ç¤ºçš„ç‰©ä½“ä¸å¯è§
                 currentShow.SetActive(false);
             }
-            // Õ¹Ê¾µã»÷ÎïÌå
+            // å±•ç¤ºç‚¹å‡»ç‰©ä½“
             obj.SetActive(true);
             currentShow = obj;
         }
@@ -211,12 +211,12 @@ public class AlmanacBoard : MonoBehaviour
         {
             if (currentShow != null)
             {
-                // ÏÈ½«Õ¹Ê¾µÄÎïÌå²»¿É¼û
+                // å…ˆå°†å±•ç¤ºçš„ç‰©ä½“ä¸å¯è§
                 currentShow.SetActive(false);
             }
-            // Éú³É¶ÔÓ¦ÎïÌå
+            // ç”Ÿæˆå¯¹åº”ç‰©ä½“
             GameObject newObj = Instantiate(info.prefab, gameObject.transform);
-            // ÉèÖÃÎ»ÖÃ
+            // è®¾ç½®ä½ç½®
             if (info.type == AlmanacCardType.Plant)
             {
                 newObj.transform.localPosition = new Vector3(0, 0, 0);
@@ -225,63 +225,63 @@ public class AlmanacBoard : MonoBehaviour
             {
                 switch (info.prefabName)
                 {
-                    case "ÆÕÍ¨½©Ê¬":
-                    case "Â·ÕÏ½©Ê¬":
-                    case "³Å¸ËÌø½©Ê¬":
-                    case "ÌúÍ°½©Ê¬":
-                    case "ÌúÃÅ½©Ê¬":
+                    case "æ™®é€šåƒµå°¸":
+                    case "è·¯éšœåƒµå°¸":
+                    case "æ’‘æ†è·³åƒµå°¸":
+                    case "é“æ¡¶åƒµå°¸":
+                    case "é“é—¨åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(36, -48, 0);
                         break;
-                    case "¶Á±¨½©Ê¬":
-                    case "ÎèÍõ½©Ê¬":
+                    case "è¯»æŠ¥åƒµå°¸":
+                    case "èˆç‹åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(16, -48, 0);
                         break;
-                    case "éÏé­Çò½©Ê¬":
-                    case "ºÚéÏé­¾«Ó¢½©Ê¬":
+                    case "æ©„æ¦„çƒåƒµå°¸":
+                    case "é»‘æ©„æ¦„ç²¾è‹±åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(5, -48, 0);
                         break;
-                    case "°éÎè½©Ê¬":
+                    case "ä¼´èˆåƒµå°¸":
                         newObj.transform.localPosition = new Vector3(0, -48, 0);
                         break;
-                    case "Ç±Ë®½©Ê¬":
+                    case "æ½œæ°´åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(0, 11, 0);
                         break;
-                    case "Ñ©ÇÁ³µ½©Ê¬":
+                    case "é›ªæ©‡è½¦åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(0, -8, 0);
                         break;
-                    case "Ñ©ÇÁ½©Ê¬Ğ¡¶Ó":
+                    case "é›ªæ©‡åƒµå°¸å°é˜Ÿ":
                         newObj.transform.localPosition = new Vector3(-5, 25, 0);
                         break;
-                    case "º£ëà½©Ê¬":
+                    case "æµ·è±šåƒµå°¸":
                         newObj.transform.localPosition = new Vector3(-2, 17, 0);
                         break;
-                    case "Ğ¡³ó½©Ê¬":
+                    case "å°ä¸‘åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(2, 0, 0);
                         break;
-                    case "Ñ©ÈË½©Ê¬":
+                    case "é›ªäººåƒµå°¸":
                         newObj.transform.localPosition = new Vector3(-5, 22, 0);
                         break;
-                    case "±Ä¼«½©Ê¬":
+                    case "è¹¦æåƒµå°¸":
                         newObj.transform.localPosition = new Vector3(-3, 33, 0);
                         break;
-                    case "Í¶Àº³µ½©Ê¬":
+                    case "æŠ•ç¯®è½¦åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(21, 11, 0);
                         break;
-                    case "Ù¤¸ÕÌØ¶û":
-                    case "ºìÑÛÙ¤¸ÕÌØ¶û":
-                    case "Îä×°¾«Ó¢¾ŞÈË":
+                    case "ä¼½åˆšç‰¹å°”":
+                    case "çº¢çœ¼ä¼½åˆšç‰¹å°”":
+                    case "æ­¦è£…ç²¾è‹±å·¨äºº":
                         newObj.transform.localPosition = new Vector3(-5, 18, 0);
                         break;
-                    case "Ğ¡¹í½©Ê¬":
+                    case "å°é¬¼åƒµå°¸":
                         newObj.transform.localPosition = new Vector3(3, -15, 0);
                         break;
                 }
             }
-            // ¼ÓÈë¶ÔÏó³Ø
+            // åŠ å…¥å¯¹è±¡æ± 
             dataBase.Add(newObj.name.Replace("(Clone)", "").Trim(), newObj);
             currentShow = newObj;
         }
-        // »ñÈ¡ĞÅÏ¢
+        // è·å–ä¿¡æ¯
         name.SetText(info.prefabName);
         description.SetText(info.objDescription);
         data.SetText(info.objectData);
@@ -293,13 +293,13 @@ public class AlmanacBoard : MonoBehaviour
 
     private void RebuildLayout(RectTransform description, RectTransform data, RectTransform popCapQuote, RectTransform extraData, VerticalLayoutGroup group, RectTransform content)
     {
-        // Ë¢ĞÂ²¼¾Ö£¬²»È»×ÖÌåµÄÎ»ÖÃ»á´íÂÒ
+        // åˆ·æ–°å¸ƒå±€ï¼Œä¸ç„¶å­—ä½“çš„ä½ç½®ä¼šé”™ä¹±
         ForceRebuildLayout(description);
         ForceRebuildLayout(data);
         ForceRebuildLayout(popCapQuote);
         ForceRebuildLayout(extraData);
 
-        // ÉèÖÃ¹ö¶¯¿òµÄ´óĞ¡
+        // è®¾ç½®æ»šåŠ¨æ¡†çš„å¤§å°
         float descriptionHeight = description.rect.height;
         float dataHeight = data.rect.height;
         float baokaiLanguageHeight = popCapQuote.rect.height;
@@ -308,12 +308,12 @@ public class AlmanacBoard : MonoBehaviour
         content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, contentHeight);
     }
 
-    // Ç¿ÖÆË¢ĞÂ²¼¾Ö
+    // å¼ºåˆ¶åˆ·æ–°å¸ƒå±€
     private void ForceRebuildLayout(RectTransform rectTransform)
     {
-        // Ç¿ÖÆÖØ½¨²¼¾Ö
+        // å¼ºåˆ¶é‡å»ºå¸ƒå±€
         LayoutRebuilder.ForceRebuildLayoutImmediate(rectTransform);
-        // ¼æÈİÄ³Ğ©°æ±¾µÄ²¼¾ÖË¢ĞÂÑÓ³ÙÎÊÌâ
+        // å…¼å®¹æŸäº›ç‰ˆæœ¬çš„å¸ƒå±€åˆ·æ–°å»¶è¿Ÿé—®é¢˜
         Canvas.ForceUpdateCanvases();
     }
 }

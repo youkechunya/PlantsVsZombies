@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,7 +19,7 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¹Ø¿¨ÅäÖÃ
+    /// å…³å¡é…ç½®
     /// </summary>
     private LevelConfig config;
     public LevelConfig Config
@@ -47,7 +47,7 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÖÖÖ²Íø¸ñ
+    /// ç§æ¤ç½‘æ ¼
     /// </summary>
     public static Grid grid;
 
@@ -58,9 +58,9 @@ public class GridManager : MonoBehaviour
 
         List<GridConfig.Grid> grids = config.gridConfig.grids;
 
-        for (int i = 0; i < cols; i++)      // i ÊÇÁĞ
+        for (int i = 0; i < cols; i++)      // i æ˜¯åˆ—
         {
-            for (int j = 0; j < rows; j++)  // j ÊÇĞĞ
+            for (int j = 0; j < rows; j++)  // j æ˜¯è¡Œ
             {
                 MapCellType cellType = MapCellType.None;
 
@@ -68,7 +68,7 @@ public class GridManager : MonoBehaviour
                 {
                     GridConfig.Grid gridData = grids[g];
 
-                    // topLeftCorner / bottomRightCorner ÊÇ (ĞĞ, ÁĞ)
+                    // topLeftCorner / bottomRightCorner æ˜¯ (è¡Œ, åˆ—)
                     int rowStart = gridData.topLeftCorner.x;
                     int rowEnd = gridData.bottomRightCorner.x;
                     int colStart = gridData.topLeftCorner.y;
@@ -76,7 +76,7 @@ public class GridManager : MonoBehaviour
 
                     if (j >= rowStart && j <= rowEnd && i >= colStart && i <= colEnd)
                     {
-                        // cells °´ÁĞ´æ´¢£ºcells[ÁĞ].cells[ĞĞ]
+                        // cells æŒ‰åˆ—å­˜å‚¨ï¼šcells[åˆ—].cells[è¡Œ]
                         int localCol = i - colStart;
                         int localRow = j - rowStart;
 
@@ -99,7 +99,7 @@ public class GridManager : MonoBehaviour
         }
     }
 
-    #region Îİ¶¥ÅäÖÃ
+    #region å±‹é¡¶é…ç½®
     public void RoofRightGrid(int mapIndex)
     {
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
@@ -116,13 +116,13 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region ¸ñ×Ó
+    #region æ ¼å­
     /// <summary>
-    /// ¼ì²é¸ñ×ÓÊÇ·ñºÏ·¨
+    /// æ£€æŸ¥æ ¼å­æ˜¯å¦åˆæ³•
     /// </summary>
     public bool CheckLegalGrid(Vector3Int cellPosition)
     {
-        // ¼ì²é plantGridInfo ÊÇ·ñÒÑ³õÊ¼»¯
+        // æ£€æŸ¥ plantGridInfo æ˜¯å¦å·²åˆå§‹åŒ–
         if (boxInfos == null) return false;
 
         int cols = boxInfos.GetLength(0);
@@ -134,7 +134,7 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ì²éµ±Ç°¸ñ×Ó
+    /// æ£€æŸ¥å½“å‰æ ¼å­
     /// </summary>
     /// <param name="cellPosition"></param>
     /// <returns></returns>
@@ -151,7 +151,7 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// »ñÈ¡µ±Ç°¸ñ×ÓµÄÍâ¹ÛÀàĞÍ
+    /// è·å–å½“å‰æ ¼å­çš„å¤–è§‚ç±»å‹
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
@@ -181,7 +181,7 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// »ñÈ¡µ±Ç°¸ñ×ÓµÄµØĞÎ
+    /// è·å–å½“å‰æ ¼å­çš„åœ°å½¢
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
@@ -194,9 +194,9 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region ÖÖÖ²ÅĞ¶¨
+    #region ç§æ¤åˆ¤å®š
     /// <summary>
-    /// ÅĞ¶Ï¸Ã¸ñ×ÓÊÇ·ñ¿ÉÖÖÖ²Ö²Îï£¬±ê¼Ç£ºÊÇ·ñÎªÊ×´ÎÖÖÖ²
+    /// åˆ¤æ–­è¯¥æ ¼å­æ˜¯å¦å¯ç§æ¤æ¤ç‰©ï¼Œæ ‡è®°ï¼šæ˜¯å¦ä¸ºé¦–æ¬¡ç§æ¤
     /// </summary>
     /// <param name="plantBeforePlace"></param>
     /// <param name="position"></param>
@@ -213,7 +213,7 @@ public class GridManager : MonoBehaviour
             return false;
 
         bool result = true;
-        // ÏÈÅĞ¶Ï»¥³âµÄ
+        // å…ˆåˆ¤æ–­äº’æ–¥çš„
         if (plant.plantType.HasFlag(PlantType.Gravebuster))
         {
             return HasTombstone(position);
@@ -397,9 +397,9 @@ public class GridManager : MonoBehaviour
         return boxInfos[x, y];
     }
 
-    #region ¸ñ×ÓÖ÷Ö²Îï
+    #region æ ¼å­ä¸»æ¤ç‰©
     /// <summary>
-    /// ²é¿´¸Ã¸ñ×ÓÊÇ·ñ´æÔÚÖ÷Ö²Îï
+    /// æŸ¥çœ‹è¯¥æ ¼å­æ˜¯å¦å­˜åœ¨ä¸»æ¤ç‰©
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
@@ -434,9 +434,9 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region ¸ñ×ÓµşÖÖÖ²Îï
+    #region æ ¼å­å ç§æ¤ç‰©
     /// <summary>
-    /// ²é¿´¸Ã¸ñ×ÓÊÇ·ñ´æÔÚÖ¸¶¨¿ÉµşÖÖÖ²Îï
+    /// æŸ¥çœ‹è¯¥æ ¼å­æ˜¯å¦å­˜åœ¨æŒ‡å®šå¯å ç§æ¤ç‰©
     /// </summary>
     /// <param name="stackablePlant"></param>
     /// <param name="position"></param>
@@ -508,9 +508,9 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region ¸ñ×Óµæ×ÓÖ²Îï
+    #region æ ¼å­å«å­æ¤ç‰©
     /// <summary>
-    /// ²é¿´¸Ã¸ñ×ÓÊÇ·ñ´æÔÚµæ×Ó
+    /// æŸ¥çœ‹è¯¥æ ¼å­æ˜¯å¦å­˜åœ¨å«å­
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
@@ -545,9 +545,9 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region »ñÈ¡Ö²Îï
+    #region è·å–æ¤ç‰©
     /// <summary>
-    /// ²é¿´¸Ã¸ñ×ÓÊÇ·ñ´æÔÚÖ¸¶¨Ö²Îï
+    /// æŸ¥çœ‹è¯¥æ ¼å­æ˜¯å¦å­˜åœ¨æŒ‡å®šæ¤ç‰©
     /// </summary>
     /// <param name="plantType"></param>
     /// <param name="position"></param>
@@ -598,9 +598,9 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region Ä¹±®
+    #region å¢“ç¢‘
     /// <summary>
-    /// ÅĞ¶Ï¸Ã¸ñ×ÓÊÇ·ñÓĞÄ¹±®
+    /// åˆ¤æ–­è¯¥æ ¼å­æ˜¯å¦æœ‰å¢“ç¢‘
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
@@ -637,7 +637,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region Ïä×Ó
+    #region ç®±å­
     public bool CheckCratePlaceable(Vector3Int position)
     {
         bool result = true;
@@ -671,7 +671,7 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ²é¿´µ±Ç°ÊÇ·ñ´æÔÚºÏ·¨¸ñ×ÓÓÃÀ´·ÅÖÃÏä×Ó
+    /// æŸ¥çœ‹å½“å‰æ˜¯å¦å­˜åœ¨åˆæ³•æ ¼å­ç”¨æ¥æ”¾ç½®ç®±å­
     /// </summary>
     /// <returns></returns>
     public bool ExistLegalGridToPlaceCrate()
@@ -690,7 +690,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region Æ¯¸¡Îï
+    #region æ¼‚æµ®ç‰©
     public GameObject GetFloatObj(Vector3Int position)
     {
         var info = GetBoxInfo(position);
@@ -712,9 +712,9 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region µ¯¿Ó
+    #region å¼¹å‘
     /// <summary>
-    /// ÅĞ¶Ï¸Ã¸ñ×ÓÊÇ·ñ´æÔÚµ¯¿Ó
+    /// åˆ¤æ–­è¯¥æ ¼å­æ˜¯å¦å­˜åœ¨å¼¹å‘
     /// </summary>
     /// <param name="position"></param>
     /// <returns></returns>
@@ -743,7 +743,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region »ùµ×Ö²Îï
+    #region åŸºåº•æ¤ç‰©
     public List<GameObject> GetAllBasePlant(BasePlantType plantType)
     {
         var result = new List<GameObject>();
@@ -777,7 +777,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region ÎÒÜ³£¡±ù£¡
+    #region æˆ‘è‰¹ï¼å†°ï¼
     public void AddIce(Vector3Int position)
     {
         var info = GetBoxInfo(position);
@@ -803,7 +803,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region Ìİ×Ó
+    #region æ¢¯å­
     public Ladder GetLadder(Vector3Int position)
     {
         var info = GetBoxInfo(position);
@@ -832,7 +832,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region µÍ¿ÕÖ²Îï
+    #region ä½ç©ºæ¤ç‰©
     public bool HasLowFlyPlant(Vector3Int position)
     {
         var info = GetLowFlyPlant(position);
@@ -864,7 +864,7 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region ¸ß¿ÕÖ²Îï
+    #region é«˜ç©ºæ¤ç‰©
     public bool HasHighFlyPlant(Vector3Int position)
     {
         var info = GetHighFlyPlant(position);
@@ -896,9 +896,9 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region ¸üĞÂ
+    #region æ›´æ–°
     /// <summary>
-    /// ¸üĞÂÖÖÖ²ºóµÄÍø¸ñ£¬±ê¼ÇÎª ÊÇ·ñÎªÒÆ¶¯Ö²Îï
+    /// æ›´æ–°ç§æ¤åçš„ç½‘æ ¼ï¼Œæ ‡è®°ä¸º æ˜¯å¦ä¸ºç§»åŠ¨æ¤ç‰©
     /// </summary>
     /// <param name="plant"></param>
     /// <param name="position"></param>
@@ -960,7 +960,7 @@ public class GridManager : MonoBehaviour
         }
         else if (plant.plantType.HasFlag(PlantType.CoffeeBean))
         {
-            // ¿ÕÖÃ£¬ÎŞĞè²Ù×÷
+            // ç©ºç½®ï¼Œæ— éœ€æ“ä½œ
         }
         else if (plant.plantType.HasFlag(PlantType.LowFly))
         {
@@ -1029,11 +1029,11 @@ public class GridManager : MonoBehaviour
 
         if (grid == null) return;
 
-        // ±£´æÔ­ Gizmos ÑÕÉ«ºÍ¾ØÕó
+        // ä¿å­˜åŸ Gizmos é¢œè‰²å’ŒçŸ©é˜µ
         Color oldColor = Gizmos.color;
         Matrix4x4 oldMatrix = Gizmos.matrix;
 
-        // Ó¦ÓÃ Grid µÄ±ä»»£¬Ê¹ Gizmos Óë¸ñ×Ó¶ÔÆë
+        // åº”ç”¨ Grid çš„å˜æ¢ï¼Œä½¿ Gizmos ä¸æ ¼å­å¯¹é½
         Gizmos.matrix = grid.transform.localToWorldMatrix;
 
         Gizmos.color = Color.green;
@@ -1042,10 +1042,10 @@ public class GridManager : MonoBehaviour
         {
             for (int y = 0; y < rows; y++)
             {
-                // ¼ÆËã¸ñ×ÓÖĞĞÄ£¨Grid ±¾µØ¿Õ¼ä£©
+                // è®¡ç®—æ ¼å­ä¸­å¿ƒï¼ˆGrid æœ¬åœ°ç©ºé—´ï¼‰
                 Vector3 center = grid.GetCellCenterLocal(new Vector3Int(x, y, 0));
 
-                // ¸ù¾İ Grid ²¼¾Ö¼ÆËã¸ñ×Ó´óĞ¡
+                // æ ¹æ® Grid å¸ƒå±€è®¡ç®—æ ¼å­å¤§å°
                 Vector3 size;
                 if (grid.cellLayout == GridLayout.CellLayout.Rectangle)
                 {
@@ -1053,7 +1053,7 @@ public class GridManager : MonoBehaviour
                 }
                 else if (grid.cellLayout == GridLayout.CellLayout.Isometric)
                 {
-                    // µÈ¾à²¼¾ÖÏÂ£¬¸ñ×ÓÊµ¼ÊÕ¼¾İµÄ±¾µØ¿Õ¼ä·¶Î§
+                    // ç­‰è·å¸ƒå±€ä¸‹ï¼Œæ ¼å­å®é™…å æ®çš„æœ¬åœ°ç©ºé—´èŒƒå›´
                     size = new Vector3(grid.cellSize.x, grid.cellSize.y, 0f);
                 }
                 else
@@ -1061,18 +1061,18 @@ public class GridManager : MonoBehaviour
                     size = new Vector3(grid.cellSize.x, grid.cellSize.y, 0f);
                 }
 
-                // »æÖÆ±ß¿ò£¨Ö»»­Ïß¿ò£¬²»Ìî³ä£©
+                // ç»˜åˆ¶è¾¹æ¡†ï¼ˆåªç”»çº¿æ¡†ï¼Œä¸å¡«å……ï¼‰
                 Gizmos.DrawWireCube(center, size);
 
 #if UNITY_EDITOR
-                // ÏÔÊ¾×ø±êÎÄ×Ö
+                // æ˜¾ç¤ºåæ ‡æ–‡å­—
                 Vector3 worldCenter = grid.transform.TransformPoint(center);
                 UnityEditor.Handles.Label(worldCenter, $"({x},{y})");
 #endif
             }
         }
 
-        // »Ö¸´ Gizmos ×´Ì¬
+        // æ¢å¤ Gizmos çŠ¶æ€
         Gizmos.color = oldColor;
         Gizmos.matrix = oldMatrix;
     }

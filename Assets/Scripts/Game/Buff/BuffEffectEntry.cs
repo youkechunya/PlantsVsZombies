@@ -1,11 +1,11 @@
-using System;
+锘縰sing System;
 using UnityEngine;
 
 [Serializable]
 public class BuffEffectEntry
 {
-    [Tooltip("效果逻辑模板")]
+    [Tooltip("鏁堟灉閫昏緫妯℃澘")]
     public BuffEffectAsset asset;
-    [Tooltip("效果参数配置")]
+    [Tooltip("鏁堟灉鍙傛暟閰嶇疆")]
     public BuffEffectParam parameter;
 }

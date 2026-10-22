@@ -1,24 +1,24 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SFXPool : MonoBehaviour
 {
     /// <summary>
-    /// ÒôĞ§³Ø
+    /// éŸ³æ•ˆæ± 
     /// </summary>
     private readonly Queue<AudioSource> audioSourcePool = new();
     /// <summary>
-    /// µ±Ç°ÕıÔÚÊ¹ÓÃµÄÒôĞ§
+    /// å½“å‰æ­£åœ¨ä½¿ç”¨çš„éŸ³æ•ˆ
     /// </summary>
     private readonly List<AudioSource> activeAudioSources = new();
 
     /// <summary>
-    /// ÒôĞ§¿â
+    /// éŸ³æ•ˆåº“
     /// </summary>
     [SerializeField] private List<AudioClip> allClips = new();
     /// <summary>
-    /// ÒôĞ§×Öµä£¨ÓÃÓÚÍ¨¹ıÃû×Ö¿ìËÙ²éÕÒ¶ÔÓ¦ÒôĞ§£©
+    /// éŸ³æ•ˆå­—å…¸ï¼ˆç”¨äºé€šè¿‡åå­—å¿«é€ŸæŸ¥æ‰¾å¯¹åº”éŸ³æ•ˆï¼‰
     /// </summary>
     private readonly Dictionary<string, AudioClip> audioDict = new();
 
@@ -34,16 +34,16 @@ public class SFXPool : MonoBehaviour
 
     private void Start()
     {
-        // ½«ËùÓĞÒôĞ§´æÈë×Öµä
+        // å°†æ‰€æœ‰éŸ³æ•ˆå­˜å…¥å­—å…¸
         for (int i = 0; i < allClips.Count; i++)
         {
             if (!audioDict.TryAdd(allClips[i].name, allClips[i]))
             {
-                Debug.LogWarning($"ÖØ¸´ÒôĞ§Ãû³Æ: {allClips[i].name}");
+                Debug.LogWarning($"é‡å¤éŸ³æ•ˆåç§°: {allClips[i].name}");
             }
         }
 
-        // ³õÊ¼»¯ÒôĞ§³Ø
+        // åˆå§‹åŒ–éŸ³æ•ˆæ± 
         for (int i = 0; i < 20; i++)
         {
             AudioSource audio = gameObject.AddComponent<AudioSource>();
@@ -60,45 +60,45 @@ public class SFXPool : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÒôĞ§
+    /// æ’­æ”¾éŸ³æ•ˆ
     /// </summary>
     /// <param name="clipName"></param>
     /// <param name="pitchVariation"></param>
     public void PlaySFX(string clipName, float pitchVariation = 0)
     {
-        // Èç¹ûµ±Ç°¿ÉÓÃÒôĞ§³ØÎª¿ÕÔòÖ±½ÓÌø¹ı
+        // å¦‚æœå½“å‰å¯ç”¨éŸ³æ•ˆæ± ä¸ºç©ºåˆ™ç›´æ¥è·³è¿‡
         if (audioSourcePool.Count == 0)
             return;
 
         if (!audioDict.TryGetValue(clipName, out var clip))
         {
-            Debug.LogError($"Î´ÕÒµ½ÒôĞ§: {clipName}");
+            Debug.LogError($"æœªæ‰¾åˆ°éŸ³æ•ˆ: {clipName}");
             return;
         }
-        // Èç¹û±»±ê¼ÇÎª²»¿ÉÍ¬Ê±²¥·ÅµÄÒôÆµÇÒµ±Ç°ÕıÔÚ²¥·Å¸ÃÒôÆµ¾ÍÌø¹ı
+        // å¦‚æœè¢«æ ‡è®°ä¸ºä¸å¯åŒæ—¶æ’­æ”¾çš„éŸ³é¢‘ä¸”å½“å‰æ­£åœ¨æ’­æ”¾è¯¥éŸ³é¢‘å°±è·³è¿‡
         if (nonRepeatClips.Exists(item => item.name == clipName) &&
             activeAudioSources.Exists(item => item.clip.name == clipName))
             return;
 
-        // ´ÓÒôĞ§³ØÖĞÈ¡³ö²¥·ÅÆ÷
+        // ä»éŸ³æ•ˆæ± ä¸­å–å‡ºæ’­æ”¾å™¨
         AudioSource audio = audioSourcePool.Dequeue();
         audio.clip = clip;
         audio.volume = AudioManager.Instance.SFXVolume;
 
-        // Èç¹û¸ÃÒôĞ§ĞèÒªĞŞ¸ÄÒôµ÷
+        // å¦‚æœè¯¥éŸ³æ•ˆéœ€è¦ä¿®æ”¹éŸ³è°ƒ
         if (pitchVariation > 0)
         {
-            // Ëæ»úĞŞ¸ÄÒôµ÷
+            // éšæœºä¿®æ”¹éŸ³è°ƒ
             audio.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
         }
         audio.Play();
         activeAudioSources.Add(audio);
-        // µÈÒôĞ§²¥·ÅÍê¾Í·µ»ØÒôĞ§³Ø
+        // ç­‰éŸ³æ•ˆæ’­æ”¾å®Œå°±è¿”å›éŸ³æ•ˆæ± 
         StartCoroutine(ReturnToPool(audio, audio.clip.length));
     }
 
     /// <summary>
-    /// ½«²¥·ÅÆ÷ÑÓ³Ù·µ»ØÒôĞ§³Ø
+    /// å°†æ’­æ”¾å™¨å»¶è¿Ÿè¿”å›éŸ³æ•ˆæ± 
     /// </summary>
     /// <param name="source"></param>
     /// <param name="returnDelay"></param>
@@ -132,7 +132,7 @@ public class SFXPool : MonoBehaviour
     }
 
     /// <summary>
-    /// ÉèÖÃÒôÁ¿
+    /// è®¾ç½®éŸ³é‡
     /// </summary>
     /// <param name="volume"></param>
     public void SetVolume(float volume)

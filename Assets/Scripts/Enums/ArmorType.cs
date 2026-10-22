@@ -1,27 +1,27 @@
-public enum ArmorType
+锘縫ublic enum ArmorType
 {
     /// <summary>
-    /// 无甲（步兵）
+    /// 鏃犵敳锛堟鍏碉級
     /// </summary>
     None,
     /// <summary>
-    /// 布甲（步兵）
+    /// 甯冪敳锛堟鍏碉級
     /// </summary>
     Flak,
     /// <summary>
-    /// 铁甲（步兵）
+    /// 閾佺敳锛堟鍏碉級
     /// </summary>
     Plate,
     /// <summary>
-    /// 轻甲（坦克）
+    /// 杞荤敳锛堝潶鍏嬶級
     /// </summary>
     Light,
     /// <summary>
-    /// 中甲（坦克）
+    /// 涓敳锛堝潶鍏嬶級
     /// </summary>
     Medium,
     /// <summary>
-    /// 重甲（坦克）
+    /// 閲嶇敳锛堝潶鍏嬶級
     /// </summary>
     Heavy
 }

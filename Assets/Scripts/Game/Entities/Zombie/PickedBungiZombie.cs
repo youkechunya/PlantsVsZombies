@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -73,7 +73,7 @@ public class PickedBungiZombie : BaseZombie
         }
         Vector3 targetPosition = moveToPosition + new Vector3(0, 9);
         transform.position = targetPosition;
-        // ±Ä¼«ÏÂÂä
+        // è¹¦æžä¸‹è½
         transform.DOMove(moveToPosition, 2f).OnComplete(() =>
         {
             animator.SetTrigger("Idle");

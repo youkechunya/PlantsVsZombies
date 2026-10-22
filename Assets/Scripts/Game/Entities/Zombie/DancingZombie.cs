@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+锘縰sing System.Collections.Generic;
 using UnityEngine;
 using static MapConfig;
 
@@ -137,13 +137,13 @@ public class DancingZombie : BaseZombie
     }
 
     /// <summary>
-    /// 首次召唤
+    /// 棣栨鍙敜
     /// </summary>
     private void FirstMoving()
     {
         if (transform.position.x > 2f)
         {
-            // 检查前方是否有敌人
+            // 妫�鏌ュ墠鏂规槸鍚︽湁鏁屼汉
             RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
             if (hit.collider != null)
             {
@@ -167,7 +167,7 @@ public class DancingZombie : BaseZombie
     }
 
     /// <summary>
-    /// 舞王自身旋转
+    /// 鑸炵帇鑷韩鏃嬭浆
     /// </summary>
     public void RotationMyself()
     {
@@ -192,7 +192,7 @@ public class DancingZombie : BaseZombie
     }
 
     /// <summary>
-    /// 生成伴舞
+    /// 鐢熸垚浼磋垶
     /// </summary>
     public void Spawn()
     {
@@ -202,19 +202,19 @@ public class DancingZombie : BaseZombie
             int backupRow = 0;
             switch (dancer)
             {
-                // 前方
+                // 鍓嶆柟
                 case 0:
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(-0.8f, 0, 0);
                     backupRow = row;
                     break;
-                // 后方
+                // 鍚庢柟
                 case 1:
                     backup = ObjectPool.Instance.GetFromPool(backupDancer.name);
                     backup.transform.position = transform.position + new Vector3(0.8f, 0, 0);
                     backupRow = row;
                     break;
-                // 上方
+                // 涓婃柟
                 case 2:
                     if (row == levelConfig.gridConfig.grids[belongMap].topLeftCorner.x)
                         continue;
@@ -224,7 +224,7 @@ public class DancingZombie : BaseZombie
                     backup.transform.position = transform.position + new Vector3(0, 1.15f, 0);
                     backupRow = row - 1;
                     break;
-                // 下方
+                // 涓嬫柟
                 case 3:
                     if (row == levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x)
                         continue;

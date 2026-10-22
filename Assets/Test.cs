@@ -1,9 +1,9 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Test : MonoBehaviour
 {
     /// <summary>
-    /// Êó±êÎ»ÖÃ
+    /// é¼ æ ‡ä½ç½®
     /// </summary>
     private Vector3 mousePos;
 
@@ -14,11 +14,11 @@ public class Test : MonoBehaviour
     void Update()
     {
 
-        // »ñÈ¡Êó±êµÄÊÀ½ç×ø±ê
+        // è·å–é¼ æ ‡çš„ä¸–ç•Œåæ ‡
         mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
 
-        // »ñÈ¡¾«È·µÄ¸ñ×Ó×ø±ê£¨»ùÓÚ¾àÀë¼ì²â£©
+        // è·å–ç²¾ç¡®çš„æ ¼å­åæ ‡ï¼ˆåŸºäºè·ç¦»æ£€æµ‹ï¼‰
         cellPosition = grid.WorldToCell(mousePos);
 
         Debug.Log($"mousePos = {mousePos}   cellPosition = {cellPosition}");

@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+ï»¿using System.Runtime.InteropServices;
 using TMPro;
 using UnityEngine;
 
@@ -11,12 +11,12 @@ public class UpdateFrameManager : MonoBehaviour
     public int FPS = 60;
     [SerializeField] private TMP_Text fpsText;
 
-    // FPS Í³¼ÆÏà¹Ø
+    // FPS ç»Ÿè®¡ç›¸å…³
     private int m_FpsAccumulator = 0;
     private float m_FpsNextPeriodOld = 0;
     private int m_CurrentFps;
 
-    [Header("Ö¡ÂÊÏÔÊ¾ÉèÖÃ")]
+    [Header("å¸§ç‡æ˜¾ç¤ºè®¾ç½®")]
     [SerializeField] private bool showFPS = true;
     [SerializeField] private Color normalColor = Color.green;
     [SerializeField] private Color warningColor = Color.yellow;
@@ -47,7 +47,7 @@ public class UpdateFrameManager : MonoBehaviour
 
     private void InitializeFrameRate()
     {
-        // Ç¿ÖÆ¹Ø±Õ´¹Ö±Í¬²½
+        // å¼ºåˆ¶å…³é—­å‚ç›´åŒæ­¥
         QualitySettings.vSyncCount = 0;
 
         Application.targetFrameRate = FPS;
@@ -55,7 +55,7 @@ public class UpdateFrameManager : MonoBehaviour
         m_FpsNextPeriod = Time.realtimeSinceStartup + fpsMeasurePeriod;
         m_FpsNextPeriodOld = m_FpsNextPeriod;
 
-        // ×èÖ¹ÏµÍ³½øÈëÊ¡µçÄ£Ê½
+        // é˜»æ­¢ç³»ç»Ÿè¿›å…¥çœç”µæ¨¡å¼
         SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED);
     }
 
@@ -80,7 +80,7 @@ public class UpdateFrameManager : MonoBehaviour
     {
         fpsText.text = m_CurrentFps.ToString();
 
-        // ¸ù¾İÖ¡ÂÊ¸Ä±äÑÕÉ«
+        // æ ¹æ®å¸§ç‡æ”¹å˜é¢œè‰²
         if (m_CurrentFps >= FPS - 5)
         {
             fpsText.color = normalColor;
@@ -95,20 +95,20 @@ public class UpdateFrameManager : MonoBehaviour
         }
     }
 
-    // ÊÖ¶¯ÉèÖÃÖ¡ÂÊµÄ·½·¨
+    // æ‰‹åŠ¨è®¾ç½®å¸§ç‡çš„æ–¹æ³•
     public void SetTargetFrameRate(int targetFPS)
     {
         FPS = targetFPS;
         Application.targetFrameRate = targetFPS;
     }
 
-    // ÇĞ»»´¹Ö±Í¬²½£¨µ÷ÊÔÓÃ£©
+    // åˆ‡æ¢å‚ç›´åŒæ­¥ï¼ˆè°ƒè¯•ç”¨ï¼‰
     public void ToggleVSync()
     {
         QualitySettings.vSyncCount = QualitySettings.vSyncCount == 0 ? 1 : 0;
     }
 
-    // »ñÈ¡µ±Ç°Ö¡ÂÊ
+    // è·å–å½“å‰å¸§ç‡
     public int GetCurrentFPS()
     {
         return m_CurrentFps;
@@ -116,7 +116,7 @@ public class UpdateFrameManager : MonoBehaviour
 
     void OnDestroy()
     {
-        // »Ö¸´ÏµÍ³Ä¬ÈÏµçÔ´²ßÂÔ
+        // æ¢å¤ç³»ç»Ÿé»˜è®¤ç”µæºç­–ç•¥
         SetThreadExecutionState(ES_CONTINUOUS);
     }
 }

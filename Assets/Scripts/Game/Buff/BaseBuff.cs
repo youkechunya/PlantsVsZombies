@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class BaseBuff
@@ -6,11 +6,11 @@ public class BaseBuff
     public BuffData buffData;
 
     /// <summary>
-    /// Ê©¼ÓÕß
+    /// æ–½åŠ è€…
     /// </summary>
     public BaseCharacter caster;
     /// <summary>
-    /// Ê©¼ÓÄ¿±ê
+    /// æ–½åŠ ç›®æ ‡
     /// </summary>
     public BaseCharacter target;
 
@@ -34,7 +34,7 @@ public class BaseBuff
         {
             if (entry.asset == null)
             {
-                Debug.LogWarning($"[BaseBuff] ¾¯¸æ£º{buffData.buffName} ÖĞ´æÔÚ effect.asset Îª¿ÕµÄÌõÄ¿£¡");
+                Debug.LogWarning($"[BaseBuff] è­¦å‘Šï¼š{buffData.buffName} ä¸­å­˜åœ¨ effect.asset ä¸ºç©ºçš„æ¡ç›®ï¼");
                 continue;
             }
             effects.Add(entry.asset.CreateInstance(entry.parameter));

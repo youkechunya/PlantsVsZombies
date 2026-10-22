@@ -1,4 +1,4 @@
-using UnityEngine;
+锘縰sing UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Prop : MonoBehaviour
@@ -6,11 +6,11 @@ public class Prop : MonoBehaviour
     [SerializeField] protected Animator animator;
 
     /// <summary>
-    /// 是否获取植物焦点
+    /// 鏄惁鑾峰彇妞嶇墿鐒︾偣
     /// </summary>
     [SerializeField] protected bool focus;
     /// <summary>
-    /// 获取到焦点的物体
+    /// 鑾峰彇鍒扮劍鐐圭殑鐗╀綋
     /// </summary>`
     [SerializeField] protected DamageableObject currentFocusObject;
 

@@ -1,15 +1,15 @@
-public enum BuffStackType
+ï»¿public enum BuffStackType
 {
     /// <summary>
-    /// ²»¿Éµş¼Ó
+    /// ä¸å¯å åŠ 
     /// </summary>
     NoStack,
     /// <summary>
-    /// Ë¢ĞÂÊ±¼ä
+    /// åˆ·æ–°æ—¶é—´
     /// </summary>
     RefreshDuration,
     /// <summary>
-    /// ¿Éµş¼Ó²ãÊı
+    /// å¯å åŠ å±‚æ•°
     /// </summary>
     StackLayer
 }

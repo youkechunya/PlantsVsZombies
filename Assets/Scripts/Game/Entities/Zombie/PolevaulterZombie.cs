@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class PolevaulterZombie : BaseZombie
 {
@@ -34,19 +34,19 @@ public class PolevaulterZombie : BaseZombie
 
     protected override void UpdateWalking()
     {
-        // ±ß½ç¼ì²â
+        // è¾¹ç•Œæ£€æµ‹
         if (transform.position.x > deadEdge)
         {
             Dead(null);
             return;
         }
 
-        // ¼ì²âÇ°·½µĞÈË
+        // æ£€æµ‹å‰æ–¹æ•Œäºº
         RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
         if (hit.collider == null || hit.collider.gameObject == null)
             return;
 
-        // »ñÈ¡½ÇÉ«×é¼ş
+        // è·å–è§’è‰²ç»„ä»¶
         if (!hit.collider.TryGetComponent(out BaseCharacter character))
             return;
 
@@ -61,7 +61,7 @@ public class PolevaulterZombie : BaseZombie
             return;
         }
 
-        // ÅĞ¶ÏÊÇ·ñ¿ÉÌøÔ½
+        // åˆ¤æ–­æ˜¯å¦å¯è·³è¶Š
         bool jumpable;
 
         if (plant != null)

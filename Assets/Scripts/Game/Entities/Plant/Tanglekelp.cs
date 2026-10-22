@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Tanglekelp : BasePlant
 {
@@ -120,27 +120,27 @@ public class Tanglekelp : BasePlant
     {
         if (!Application.isPlaying) return;
 
-        // »æÖÆ BoxCast ¼ì²âÇøÓò
+        // ç»˜åˆ¶ BoxCast æ£€æµ‹åŒºåŸŸ
         Vector3 boxCenter = transform.position + offset;
         Vector3 rightEnd = boxCenter + transform.right * rightDistance;
         Vector3 leftEnd = boxCenter - transform.right * leftDistance;
 
-        // ÓÒ²à BoxCast
+        // å³ä¾§ BoxCast
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube(rightEnd, boxSize);
         Gizmos.DrawLine(boxCenter, rightEnd);
 
-        // ×ó²à BoxCast
+        // å·¦ä¾§ BoxCast
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireCube(leftEnd, boxSize);
         Gizmos.DrawLine(boxCenter, leftEnd);
 
-        // »æÖÆÆğµã
+        // ç»˜åˆ¶èµ·ç‚¹
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube(boxCenter, boxSize);
         Gizmos.DrawSphere(boxCenter, 0.05f);
 
-        // »æÖÆÖ²ÎïÖĞĞÄµã
+        // ç»˜åˆ¶æ¤ç‰©ä¸­å¿ƒç‚¹
         Gizmos.color = Color.cyan;
         Gizmos.DrawSphere(transform.position, 0.08f);
     }

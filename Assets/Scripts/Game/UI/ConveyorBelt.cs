@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -47,10 +47,10 @@ public class ConveyorBelt : MonoBehaviour
 
     private void CheckAndResetBelt(RectTransform current, RectTransform other)
     {
-        // Èç¹ûµ±Ç°´«ËÍ´øÍêÈ«ÒÆ³ö×ó²à£¨³¬³öÕÚÕÖ·¶Î§£©
+        // å¦‚æœå½“å‰ä¼ é€å¸¦å®Œå…¨ç§»å‡ºå·¦ä¾§ï¼ˆè¶…å‡ºé®ç½©èŒƒå›´ï¼‰
         if (current.anchoredPosition.x <= -750)
         {
-            // ÖØÖÃµ½ÁíÒ»¸ö´«ËÍ´øµÄÓÒ²à
+            // é‡ç½®åˆ°å¦ä¸€ä¸ªä¼ é€å¸¦çš„å³ä¾§
             current.anchoredPosition = new Vector2(
                 other.anchoredPosition.x + 750,
                 current.anchoredPosition.y
@@ -64,11 +64,11 @@ public class ConveyorBelt : MonoBehaviour
         if (seedInConveyorBelt.Length > 15)
             return;
 
-        // ¸üĞÂ¼ÆÊ±Æ÷
+        // æ›´æ–°è®¡æ—¶å™¨
         if (nextCardDuration > 0)
         {
             nextCardDuration -= Time.deltaTime;
-            return;  // »¹Ã»µ½Ê±¼ä£¬²»Éú³É¿¨Æ¬
+            return;  // è¿˜æ²¡åˆ°æ—¶é—´ï¼Œä¸ç”Ÿæˆå¡ç‰‡
         }
 
         InitialSeed(GetWeightedSeedData());
@@ -88,13 +88,13 @@ public class ConveyorBelt : MonoBehaviour
 
     private SeedData GetWeightedSeedData()
     {
-        // »ñÈ¡µ±Ç°¿ÉÑ¡È¡Ö²ÎïµÄÈ¨ÖØ
+        // è·å–å½“å‰å¯é€‰å–æ¤ç‰©çš„æƒé‡
         List<int> weights = seeds.Select(z => z.weight).ToList();
-        // »ñÈ¡È¨ÖØºÏ
+        // è·å–æƒé‡åˆ
         int sumWeight = weights.Sum();
-        // Ëæ»ú³éÈ¡Ò»¸öÊıÈ»ºó¸ù¾İÕâ¸öÊıÂäÔÚÄÄ¸öÈ¨ÖØÇøÀ´Ñ¡È¡Ö²Îï
+        // éšæœºæŠ½å–ä¸€ä¸ªæ•°ç„¶åæ ¹æ®è¿™ä¸ªæ•°è½åœ¨å“ªä¸ªæƒé‡åŒºæ¥é€‰å–æ¤ç‰©
         int random = Random.Range(0, sumWeight);
-        // µ±Ç°È¨ÖØÇø
+        // å½“å‰æƒé‡åŒº
         int current = 0;
         for (int i = 0; i < seeds.Count; i++)
         {
@@ -104,7 +104,7 @@ public class ConveyorBelt : MonoBehaviour
                 return seeds[i].seed;
             }
         }
-        // ±£µ×£¨Ò»°ã²»»áÖ´ĞĞµ½Õâ£©
+        // ä¿åº•ï¼ˆä¸€èˆ¬ä¸ä¼šæ‰§è¡Œåˆ°è¿™ï¼‰
         return seeds.Last().seed;
     }
 

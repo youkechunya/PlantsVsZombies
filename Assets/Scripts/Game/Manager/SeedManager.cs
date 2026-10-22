@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -21,56 +21,56 @@ public class SeedManager : MonoBehaviour
     public LevelConfig config;
 
     /// <summary>
-    /// µ±Ç°¿¨²ÛµÄ×îºóÒ»¸ñÎ»ÖÃ
+    /// å½“å‰å¡æ§½çš„æœ€åä¸€æ ¼ä½ç½®
     /// </summary>
     private Vector3 currentChoosePos = new(426.45f, -69.15f);
 
     /// <summary>
-    /// ¿¨Æ¬¼ä¸ô
+    /// å¡ç‰‡é—´éš”
     /// </summary>
     private readonly float seedOffset = (1531 - 426) / (14 - 1);
 
     /// <summary>
-    /// Ñ¡¿¨²ÛµÚÒ»¸ñ
+    /// é€‰å¡æ§½ç¬¬ä¸€æ ¼
     /// </summary>
     private readonly Vector3 firstSeedChooseCard = new(331.55f, -292.825f);
 
     /// <summary>
-    /// ¿¨²ÛÆ«ÒÆÁ¿
+    /// å¡æ§½åç§»é‡
     /// </summary>
     private readonly Vector3 seedChooseOffset = new(419.95f - 331.55f, -(-415.225f - -292.825f));
 
-    [Header("¿¨²Û")]
+    [Header("å¡æ§½")]
     public GameObject seedBank;
 
-    [Header("Ñ¡¿¨²Û")]
+    [Header("é€‰å¡æ§½")]
     public GameObject seedChooserBoard;
 
-    [Header("¿Õ²Û")]
+    [Header("ç©ºæ§½")]
     public GameObject blank;
 
     /// <summary>
-    /// ¿¨Æ¬Ô¤ÖÆÌå
+    /// å¡ç‰‡é¢„åˆ¶ä½“
     /// </summary>
     public GameObject defaultSeed;
 
     /// <summary>
-    /// Ñ¡¿¨Ô¤ÖÆÌå
+    /// é€‰å¡é¢„åˆ¶ä½“
     /// </summary>
     public GameObject defaultSeedChooser;
 
     /// <summary>
-    /// ÒÑÑ¡ÁĞ±í
+    /// å·²é€‰åˆ—è¡¨
     /// </summary>
     public List<Seed> selectedSeedList;
 
     /// <summary>
-    /// ¿ÉÑ¡ÖÖ×ÓÊıÁ¿
+    /// å¯é€‰ç§å­æ•°é‡
     /// </summary>
     private readonly int bankSize = 14;
 
     /// <summary>
-    /// µ±Ç°Ñ¡ÖĞµÄÖ²ÎïÊıÁ¿
+    /// å½“å‰é€‰ä¸­çš„æ¤ç‰©æ•°é‡
     /// </summary>
     private int currentSize = 0;
 
@@ -80,36 +80,36 @@ public class SeedManager : MonoBehaviour
     private readonly List<int> selectedCards = new();
 
     /// <summary>
-    /// ¿ÉÑ¡Ö²ÎïÁĞ±í
+    /// å¯é€‰æ¤ç‰©åˆ—è¡¨
     /// </summary>
     private List<SeedData> plantList;
 
     /// <summary>
-    /// ¿¨²Û
+    /// å¡æ§½
     /// </summary>
     public Dictionary<int, SeedChoose> seedChooses = new();
 
     /// <summary>
-    /// ¿Õ²ÛÁĞ±í
+    /// ç©ºæ§½åˆ—è¡¨
     /// </summary>
     [SerializeField] private List<GameObject> blankList;
 
-    [Header("Ô­°æ¹Ì¶¨¿¨×é")]
+    [Header("åŸç‰ˆå›ºå®šå¡ç»„")]
     [SerializeField] private FactionConfig originPlantSeedDatas;
     [SerializeField] private FactionConfig originZombieSeedDatas;
 
     /// <summary>
-    /// ÕóÓª¿¨×éÉú³ÉµÄÑ¡¿¨²Û¶ÔÏó
+    /// é˜µè¥å¡ç»„ç”Ÿæˆçš„é€‰å¡æ§½å¯¹è±¡
     /// </summary>
     private readonly List<GameObject> factionCardObjects = new();
 
     /// <summary>
-    /// Ô­°æ¿¨×éÉú³ÉµÄÑ¡¿¨²Û¶ÔÏó
+    /// åŸç‰ˆå¡ç»„ç”Ÿæˆçš„é€‰å¡æ§½å¯¹è±¡
     /// </summary>
     private readonly List<GameObject> originCardObjects = new();
 
     /// <summary>
-    /// ÊÇ·ñÒÑ¾­³õÊ¼»¯¹ıÕóÓª¿¨×é
+    /// æ˜¯å¦å·²ç»åˆå§‹åŒ–è¿‡é˜µè¥å¡ç»„
     /// </summary>
     private bool factionInitialized = false;
 
@@ -129,7 +129,7 @@ public class SeedManager : MonoBehaviour
         {
             for (int i = 0; i < GlobalManager.Instance.unlockPlant.Length; i++)
             {
-                // Èç¹ûµ±Ç°¿¨Æ¬ÒÑ½âËø
+                // å¦‚æœå½“å‰å¡ç‰‡å·²è§£é”
                 if (GlobalManager.Instance.unlockPlant[i])
                 {
                     SpawnSeedCard(factionConfig, i, true);
@@ -162,7 +162,7 @@ public class SeedManager : MonoBehaviour
         canvas.worldCamera = mainCamera;
         canvas.planeDistance = -mainCamera.transform.position.z;
 
-        // ÎªÍ¼¼ø°´Å¥×¢²áÊÂ¼ş
+        // ä¸ºå›¾é‰´æŒ‰é’®æ³¨å†Œäº‹ä»¶
         EventTrigger.Entry entry = new()
         {
             eventID = EventTriggerType.PointerClick
@@ -173,7 +173,7 @@ public class SeedManager : MonoBehaviour
         });
         checkAlmanac.triggers.Add(entry);
 
-        // Îª»ñÈ¡ÉÏ´Î¿¨Æ¬°´Å¥×¢²áÊÂ¼ş
+        // ä¸ºè·å–ä¸Šæ¬¡å¡ç‰‡æŒ‰é’®æ³¨å†Œäº‹ä»¶
         entry = new()
         {
             eventID = EventTriggerType.PointerClick
@@ -224,7 +224,7 @@ public class SeedManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾Ô­°æ¹Ì¶¨¿¨×é
+    /// æ˜¾ç¤ºåŸç‰ˆå›ºå®šå¡ç»„
     /// </summary>
     public void ShowOriginCardGroup()
     {
@@ -244,7 +244,7 @@ public class SeedManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾ÕóÓª¿¨×é
+    /// æ˜¾ç¤ºé˜µè¥å¡ç»„
     /// </summary>
     public void ShowFactionCardGroup()
     {
@@ -265,7 +265,7 @@ public class SeedManager : MonoBehaviour
     }
 
     /// <summary>
-    /// È·±£Ô­°æ¿¨×é¶ÔÏóÒÑ¾­Éú³É
+    /// ç¡®ä¿åŸç‰ˆå¡ç»„å¯¹è±¡å·²ç»ç”Ÿæˆ
     /// </summary>
     private void EnsureOriginCardsCreated()
     {
@@ -337,14 +337,14 @@ public class SeedManager : MonoBehaviour
         if (seed == null)
             yield break;
 
-        // Ê¹ÖÖ×Ó²»¿ÉÔÙ´Î±»Ñ¡ÖĞ
+        // ä½¿ç§å­ä¸å¯å†æ¬¡è¢«é€‰ä¸­
         seed.Disable = true;
         seed.disableMask.SetActive(seed.Disable);
 
-        // »ñÈ¡ÖÖ×ÓÔÚ¿¨²ÛÖĞµÄÎ»ÖÃ
+        // è·å–ç§å­åœ¨å¡æ§½ä¸­çš„ä½ç½®
         int position = currentSize++;
 
-        // Éú³É¶ÔÓ¦¿¨Æ¬
+        // ç”Ÿæˆå¯¹åº”å¡ç‰‡
         GameObject obj = Instantiate(defaultSeed, transform);
         obj.transform.Find("Background").GetComponent<Image>().sprite = seed.seedData.background;
         obj.transform.Find("Background").GetComponent<Image>().color = seed.seedData.color;
@@ -373,34 +373,34 @@ public class SeedManager : MonoBehaviour
 
         selectedSeedList.Add(objSeed);
 
-        // »ñÈ¡¿¨Æ¬µÄ RectTransform
+        // è·å–å¡ç‰‡çš„ RectTransform
         RectTransform objTransform = obj.GetComponent<RectTransform>();
 
-        // ÉèÖÃ¿¨Æ¬¶¨µã
+        // è®¾ç½®å¡ç‰‡å®šç‚¹
         objTransform.anchorMin = new Vector3(0, 1);
         objTransform.anchorMax = new Vector3(0, 1);
 
-        // »ñÈ¡¿¨Æ¬Î»ÖÃ
+        // è·å–å¡ç‰‡ä½ç½®
         objTransform.position = seed.transform.GetComponent<RectTransform>().position;
         objTransform.localScale = new Vector3(1.7f, 1.7f, 1.7f);
         objTransform.DOAnchorPos(currentChoosePos, 0.1f).SetLink(gameObject);
 
-        // ½«ÏÂÒ»ÕÅ¿¨Æ¬µÄÎ»ÖÃºóÒÆ
+        // å°†ä¸‹ä¸€å¼ å¡ç‰‡çš„ä½ç½®åç§»
         currentChoosePos.x += seedOffset;
 
         yield return new WaitForSeconds(0.1f);
 
-        // ½«¿¨Æ¬·ÅÈë¿¨²Û
+        // å°†å¡ç‰‡æ”¾å…¥å¡æ§½
         obj.transform.SetParent(seedBank.transform);
         objTransform.localScale = new Vector3(1, 1, 1);
 
-        // Ïú»Ù×îºóÃæµÄÒ»¸ö¿Õ²Û£¨Ïàµ±ÓÚÏú»Ùµ±Ç°¸ñ£©
+        // é”€æ¯æœ€åé¢çš„ä¸€ä¸ªç©ºæ§½ï¼ˆç›¸å½“äºé”€æ¯å½“å‰æ ¼ï¼‰
         Destroy(seedBank.transform.GetChild(bankSize - 1).gameObject);
 
-        // ÉèÖÃ¿¨Æ¬µÄÎ»ÖÃ
+        // è®¾ç½®å¡ç‰‡çš„ä½ç½®
         obj.transform.SetSiblingIndex(position);
 
-        // ²¥·ÅÉùÒô
+        // æ’­æ”¾å£°éŸ³
         int randomSound = UnityEngine.Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX("tap" + randomSound);
 
@@ -435,14 +435,14 @@ public class SeedManager : MonoBehaviour
         objSeed.LevelConfig = config;
         objSeed.titleText = seedData.objectName;
 
-        // »ñÈ¡¿¨Æ¬µÄ RectTransform
+        // è·å–å¡ç‰‡çš„ RectTransform
         RectTransform objTransform = obj.GetComponent<RectTransform>();
 
-        // ÉèÖÃ¿¨Æ¬¶¨µã
+        // è®¾ç½®å¡ç‰‡å®šç‚¹
         objTransform.anchorMin = new Vector3(0, 1);
         objTransform.anchorMax = new Vector3(0, 1);
 
-        // ½«ÏÂÒ»ÕÅ¿¨Æ¬µÄÎ»ÖÃºóÒÆ
+        // å°†ä¸‹ä¸€å¼ å¡ç‰‡çš„ä½ç½®åç§»
         currentChoosePos.x += seedOffset;
 
         Destroy(seedBank.transform.GetChild(bankSize - 1).gameObject);
@@ -474,21 +474,21 @@ public class SeedManager : MonoBehaviour
         if (seedCard == null)
             yield break;
 
-        // »ñÈ¡ÖÖ×ÓÔÚÑ¡¿¨²ÛµÄ¿¨Æ¬
+        // è·å–ç§å­åœ¨é€‰å¡æ§½çš„å¡ç‰‡
         SeedChoose seedChoose = seedCard.GetComponent<SeedChoose>();
 
-        // »ñÈ¡¶ÔÓ¦Ñ¡¿¨²Û¿¨Æ¬ÔÚÑ¡¿¨²ÛµÄÏà¶ÔÎ»ÖÃ
+        // è·å–å¯¹åº”é€‰å¡æ§½å¡ç‰‡åœ¨é€‰å¡æ§½çš„ç›¸å¯¹ä½ç½®
         Vector3 returnPos = seedChoose.GetComponent<RectTransform>().anchoredPosition;
 
-        // ×ª»»¿¨Æ¬µÄÏà¶Ô×ø±ê
+        // è½¬æ¢å¡ç‰‡çš„ç›¸å¯¹åæ ‡
         returnPos = AnchoredSwitcher(returnPos);
 
-        // ½«¿¨Æ¬´Ó¿¨²ÛÖĞ³é³ö
+        // å°†å¡ç‰‡ä»å¡æ§½ä¸­æŠ½å‡º
         seed.transform.SetParent(transform);
         selectedSeedList.Remove(seed);
         seed.GetComponent<RectTransform>().DOAnchorPos(returnPos, 0.1f).SetLink(gameObject);
 
-        // Éú³ÉÒ»¸ö¿Õ²Û
+        // ç”Ÿæˆä¸€ä¸ªç©ºæ§½
         GameObject blank = Instantiate(this.blank, seedBank.transform);
         blank.transform.localScale = new Vector3(1, 1, 1);
 
@@ -497,7 +497,7 @@ public class SeedManager : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f);
 
-        // Ê¹Ñ¡¿¨²ÛµÄ¶ÔÓ¦¿¨Æ¬¿É±»Ñ¡ÖĞ
+        // ä½¿é€‰å¡æ§½çš„å¯¹åº”å¡ç‰‡å¯è¢«é€‰ä¸­
         seedChoose.Disable = false;
         seedChoose.disableMask.SetActive(seedChoose.Disable);
 
@@ -508,13 +508,13 @@ public class SeedManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ½«¿¨Æ¬ÔÚÑ¡¿¨²ÛµÄÏà¶Ô×ø±ê×ªÎªÊÀ½ç×ø±ê
+    /// å°†å¡ç‰‡åœ¨é€‰å¡æ§½çš„ç›¸å¯¹åæ ‡è½¬ä¸ºä¸–ç•Œåæ ‡
     /// </summary>
     /// <param name="pos"></param>
     /// <returns></returns>
     private Vector2 AnchoredSwitcher(Vector2 pos)
     {
-        // µÚÒ»ÕÅ¿¨ÔÚ¿¨²ÛÖĞµÄÏà¶ÔÎ»ÖÃ
+        // ç¬¬ä¸€å¼ å¡åœ¨å¡æ§½ä¸­çš„ç›¸å¯¹ä½ç½®
         Vector2Int firstAnchoredPos = new(45, -80);
         int x = ((int)pos.x - firstAnchoredPos.x) / 52;
         int y = ((int)pos.y - firstAnchoredPos.y) / 72;

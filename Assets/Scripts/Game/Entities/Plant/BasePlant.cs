@@ -1,11 +1,11 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 public abstract class BasePlant : BaseCharacter
 {
     public Action OnPlantDeadOnWheelBarrow;
 
-    [Header("¿¨Æ¬ĞÅÏ¢")]
+    [Header("å¡ç‰‡ä¿¡æ¯")]
     public SeedData seedData;
 
     private Vector3Int cellPosition;
@@ -21,12 +21,12 @@ public abstract class BasePlant : BaseCharacter
     protected virtual void ChangeCellEvent() { }
 
     /// <summary>
-    /// µ±Ç°×´Ì¬
+    /// å½“å‰çŠ¶æ€
     /// </summary>
     protected PlantState currentState;
 
     /// <summary>
-    /// ½ÅÏÂµÄµ×ÅÌÖ²Îï
+    /// è„šä¸‹çš„åº•ç›˜æ¤ç‰©
     /// </summary>
     [HideInInspector] public BaseGroundPlant baseGroundPlant;
 
@@ -63,17 +63,17 @@ public abstract class BasePlant : BaseCharacter
     }
 
     /// <summary>
-    /// ÏĞÖÃĞĞÎª£¨Ò»°ãÓÃÓÚ¼ì²â½©Ê¬ÊÇ·ñ´æÔÚ£©
+    /// é—²ç½®è¡Œä¸ºï¼ˆä¸€èˆ¬ç”¨äºæ£€æµ‹åƒµå°¸æ˜¯å¦å­˜åœ¨ï¼‰
     /// </summary>
     protected abstract void UpdateIdle();
 
     /// <summary>
-    /// »ù±¾ĞĞÎª£¨ÀıÈçÏòÈÕ¿ûµÄ²úÑô¹â£¬Íã¶¹µÄ¹¥»÷µÈ£©
+    /// åŸºæœ¬è¡Œä¸ºï¼ˆä¾‹å¦‚å‘æ—¥è‘µçš„äº§é˜³å…‰ï¼Œè±Œè±†çš„æ”»å‡»ç­‰ï¼‰
     /// </summary>
     protected abstract void UpdateAction();
 
     /// <summary>
-    /// ĞŞ¸Ä×´Ì¬
+    /// ä¿®æ”¹çŠ¶æ€
     /// </summary>
     /// <param name="state"></param>
     public void ChangeState(PlantState state)
@@ -103,10 +103,10 @@ public abstract class BasePlant : BaseCharacter
             return;
         }
 
-        // Ö»Òª²»ÊÇÄÏ¹ÏÇÒÊÜµ½·Ç´©Í¸ÉËº¦
+        // åªè¦ä¸æ˜¯å—ç“œä¸”å—åˆ°éç©¿é€ä¼¤å®³
         if (this is not Pumpkin && damageType != DamageType.Penetrate)
         {
-            // ¼ì²â¸Ã¸ñ×ÓÊÇ·ñÓĞÄÏ¹Ï
+            // æ£€æµ‹è¯¥æ ¼å­æ˜¯å¦æœ‰å—ç“œ
             BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), CellPosition);
             if (pumpkin != null && pumpkin.Elite)
             {
@@ -149,15 +149,15 @@ public abstract class BasePlant : BaseCharacter
         {
             baseGroundPlant.RemoveFromBaseGroundPlant();
         }
-        // ÔÚËÀÍöÊ±Á¢¼´¸üĞÂ¸ñ×Ó×´Ì¬
+        // åœ¨æ­»äº¡æ—¶ç«‹å³æ›´æ–°æ ¼å­çŠ¶æ€
         if (LevelManager.Instance != null && CellPosition != null)
         {
             GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         }
 
-        // Í£Ö¹µ±Ç°ËùÓĞĞ­³Ì
+        // åœæ­¢å½“å‰æ‰€æœ‰åç¨‹
         StopAllCoroutines();
-        // ¶ª»Ø¶ÔÏó³Ø
+        // ä¸¢å›å¯¹è±¡æ± 
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -172,7 +172,7 @@ public abstract class BasePlant : BaseCharacter
             LevelRecorder.Instance.LostAttackPlant(Row);
         }
 
-        // Èç¹ûÍæ¼ÒÊÇ½©Ê¬ÕóÈİ
+        // å¦‚æœç©å®¶æ˜¯åƒµå°¸é˜µå®¹
         if (LevelManager.Instance.levelConfig.zombieFaction)
         {
             LevelRecorder.Instance.plantSpawner.PlantDead(CellPosition);
@@ -193,7 +193,7 @@ public abstract class BasePlant : BaseCharacter
         }
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
 
-        // ¶Ô¾«Ó¢¼á¹ûµÄÌØÊâÅĞ¶Ï
+        // å¯¹ç²¾è‹±åšæœçš„ç‰¹æ®Šåˆ¤æ–­
         bool isEliteWallNut = (this is WallNut wallNut && wallNut.Elite && this is not TallNut && this is not Pumpkin);
 
         if (!isEliteWallNut)

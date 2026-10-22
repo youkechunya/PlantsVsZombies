@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,15 +16,15 @@ public class BaseCharacter : DamageableObject
     public Attribute masterSpeed = new(1f);
     public Attribute damageMultiplier = new(1f);
     /// <summary>
-    /// ·ÀÓùÁ¦
+    /// é˜²å¾¡åŠ›
     /// </summary>
     public Attribute defense = new(1);
 
-    [Header("Éú³ÉÊ±µÄÆ«ÒÆÁ¿")]
+    [Header("ç”Ÿæˆæ—¶çš„åç§»é‡")]
     public Vector3 spawnOffset;
 
     /// <summary>
-    /// ËÀÍö±ê¼Ç
+    /// æ­»äº¡æ ‡è®°
     /// </summary>
     protected bool isDead;
     public bool IsDead
@@ -52,21 +52,21 @@ public class BaseCharacter : DamageableObject
 
     protected float currentRecoverTime = 0;
     /// <summary>
-    /// ¾«Ó¢×Ô»ØÑª¼ä¸ô
+    /// ç²¾è‹±è‡ªå›è¡€é—´éš”
     /// </summary>
     protected float eliteRecoverDuration = 1;
     /// <summary>
-    /// ¾«Ó¢×Ô»ØÑªÁ¿
+    /// ç²¾è‹±è‡ªå›è¡€é‡
     /// </summary>
     protected int eliteRecoverPerTime = 1;
 
     /// <summary>
-    /// ±¾ÌåÎ»ÖÃ
+    /// æœ¬ä½“ä½ç½®
     /// </summary>
     [HideInInspector] public Transform mainPoint;
 
     /// <summary>
-    /// ÊÇ·ñ¿É±»¿ØÖÆ
+    /// æ˜¯å¦å¯è¢«æ§åˆ¶
     /// </summary>
     public bool controllable = true;
 
@@ -110,10 +110,10 @@ public class BaseCharacter : DamageableObject
         ForceProtecting = false;
     }
 
-    #region µÈ¼¶
+    #region ç­‰çº§
     protected VeterancySystem veterancySystem;
     /// <summary>
-    /// Éı¼¶´ÎÊı
+    /// å‡çº§æ¬¡æ•°
     /// </summary>
     [HideInInspector] public int upgradeCount = 0;
     protected bool elite;
@@ -225,7 +225,7 @@ public class BaseCharacter : DamageableObject
     {
         if (iceTrap != null)
         {
-            // ²úÉú±ùÆÆËéÌØĞ§
+            // äº§ç”Ÿå†°ç ´ç¢ç‰¹æ•ˆ
             GameObject icePart = ParticlePool.Instance.GetFromPool("IcePart");
             if (icePart != null)
                 icePart.transform.position = iceTrap.transform.position;
@@ -298,7 +298,7 @@ public class BaseCharacter : DamageableObject
 
     #endregion
 
-    [Header("µĞÈËÕóÓª")]
+    [Header("æ•Œäººé˜µè¥")]
     public LayerMask enemyLayer;
 
     private bool pause;
@@ -321,7 +321,7 @@ public class BaseCharacter : DamageableObject
             }
             else
             {
-                // »Ö¸´Åö×²Æ÷
+                // æ¢å¤ç¢°æ’å™¨
                 var colliders = GetComponents<Collider2D>();
                 foreach (var col in colliders)
                 {
@@ -335,45 +335,45 @@ public class BaseCharacter : DamageableObject
     protected virtual void PauseEvent() { }
 
     /// <summary>
-    /// ÊÇ·ñÔÚË®³ØÖĞ
+    /// æ˜¯å¦åœ¨æ°´æ± ä¸­
     /// </summary>
     [HideInInspector] public bool inPool;
     /// <summary>
-    /// ÊÇ·ñ±»Ë®²İ×¥×¡
+    /// æ˜¯å¦è¢«æ°´è‰æŠ“ä½
     /// </summary>
     [HideInInspector] public bool isGrab;
     /// <summary>
-    /// ÊÇ·ñÎª·ÉĞĞÎï
+    /// æ˜¯å¦ä¸ºé£è¡Œç‰©
     /// </summary>
     [HideInInspector] public bool flying;
     /// <summary>
-    /// ÊÇ·ñÔÚÇ±Ë®
+    /// æ˜¯å¦åœ¨æ½œæ°´
     /// </summary>
     [HideInInspector] public bool diving;
     /// <summary>
-    /// ÊÇ·ñ¿É±»Ò¶×Ó±£»¤É¡µ¯×ß
+    /// æ˜¯å¦å¯è¢«å¶å­ä¿æŠ¤ä¼å¼¹èµ°
     /// </summary>
     [HideInInspector] public bool bungi;
     /// <summary>
-    /// ÊÇ·ñÎª´óĞÍÊµÌå£¨ÎŞ·¨±»´ó×ì»¨ÃëÉ±£©
+    /// æ˜¯å¦ä¸ºå¤§å‹å®ä½“ï¼ˆæ— æ³•è¢«å¤§å˜´èŠ±ç§’æ€ï¼‰
     /// </summary>
     public bool giant;
     /// <summary>
-    /// ÊÇ·ñÎª¸ßÇ½Àà£¨ÎŞ·¨±»ÌøÔ¾Ìø¹ı£©
+    /// æ˜¯å¦ä¸ºé«˜å¢™ç±»ï¼ˆæ— æ³•è¢«è·³è·ƒè·³è¿‡ï¼‰
     /// </summary>
     public bool tallWall;
     /// <summary>
-    /// ³£¹æ»ù´¡µ¥Î»£¨¿É±»¾«Ó¢Ô¤±¸¶ÓÓ°Ïì£©
+    /// å¸¸è§„åŸºç¡€å•ä½ï¼ˆå¯è¢«ç²¾è‹±é¢„å¤‡é˜Ÿå½±å“ï¼‰
     /// </summary>
     public bool regularUnit;
 
     /// <summary>
-    /// µ±Ç°ÊÇ·ñÊÜµ½»Ò½ıÉËº¦£¨Ã¿¸ö»Ò½ıÖ»½áËãÒ»´Î£©
+    /// å½“å‰æ˜¯å¦å—åˆ°ç°çƒ¬ä¼¤å®³ï¼ˆæ¯ä¸ªç°çƒ¬åªç»“ç®—ä¸€æ¬¡ï¼‰
     /// </summary>
     [HideInInspector] public List<GameObject> charredPlants = new();
 
     /// <summary>
-    /// ÌúÖÊ·À¾ß
+    /// é“è´¨é˜²å…·
     /// </summary>
     public GameObject[] ironArmor;
 
@@ -399,7 +399,7 @@ public class BaseCharacter : DamageableObject
         epicUnit = characterConfig.epicUnit;
         cost = characterConfig.unitValue;
 
-        // ¼Æ·Ö°åÖ»¼ÆÍæ¼Ò·½
+        // è®¡åˆ†æ¿åªè®¡ç©å®¶æ–¹
         if (ScoreManager.Instance != null)
             if (Util.GetLayerMaskName(enemyLayer) != LevelManager.Instance.playerFaction.ToString())
                 ScoreManager.Instance.AddNewType(GetType());
@@ -459,7 +459,7 @@ public class BaseCharacter : DamageableObject
     protected override void Initialized()
     {
         base.Initialized();
-        // ÖØÖÃ buff ×´Ì¬
+        // é‡ç½® buff çŠ¶æ€
         getArmor = false;
         getFirepower = false;
         getSpeed = false;
@@ -481,26 +481,26 @@ public class BaseCharacter : DamageableObject
 
         Pause = false;
 
-        // ÖØÖÃËÙ¶È
+        // é‡ç½®é€Ÿåº¦
         masterSpeed.ResetValue();
 
-        // ÖØÖÃÉËº¦ 
+        // é‡ç½®ä¼¤å®³ 
         attack.ResetValue();
 
-        // ÖØÖÃ·ÀÓù
+        // é‡ç½®é˜²å¾¡
         defense.ResetValue();
 
-        // ÖØÖÃÉËº¦ĞŞÕı
+        // é‡ç½®ä¼¤å®³ä¿®æ­£
         damageMultiplier.ResetValue();
 
-        // ÆôÓÃ×ÊÀú½Å±¾
+        // å¯ç”¨èµ„å†è„šæœ¬
         veterancySystem.enabled = true;
         upgradeCount = 0;
 
-        // ¿É±»¿ØÖÆ
+        // å¯è¢«æ§åˆ¶
         controllable = !Elite;
 
-        // ×¢²áÊÂ¼ş
+        // æ³¨å†Œäº‹ä»¶
         if (veterancySystem.OnVeterancyUp == null)
         {
             veterancySystem.OnVeterancyUp += VeterancyUp;
@@ -520,7 +520,7 @@ public class BaseCharacter : DamageableObject
     }
 
     /// <summary>
-    /// ÊÜµ½ÉËº¦
+    /// å—åˆ°ä¼¤å®³
     /// </summary>
     /// <param name="attacker"></param>
     /// <param name="damage"></param>
@@ -547,20 +547,20 @@ public class BaseCharacter : DamageableObject
 
     protected override int DamageCalculate(int damage)
     {
-        // »¤¼×¼ÆËã
+        // æŠ¤ç”²è®¡ç®—
         if (getArmor)
             damage = (int)(damage / 1.5f);
-        // ·ÀÓùÖµ¼ÆËã
+        // é˜²å¾¡å€¼è®¡ç®—
         damage = (int)(damage / defense.GetValue());
         if (fragile)
             damage *= 2;
-        // ±£µ× 1 µãÉËº¦
+        // ä¿åº• 1 ç‚¹ä¼¤å®³
         damage = damage == 0 ? 1 : damage;
         return damage;
     }
 
     /// <summary>
-    /// ËÀÍöĞĞÎª£¨¸¸ÀàÎª¾­Ñé»ñÈ¡Ïà¹Ø£©
+    /// æ­»äº¡è¡Œä¸ºï¼ˆçˆ¶ç±»ä¸ºç»éªŒè·å–ç›¸å…³ï¼‰
     /// </summary>
     protected override void Dead(GameObject attacker)
     {
@@ -613,7 +613,7 @@ public class BaseCharacter : DamageableObject
     public virtual void InstantDead(GameObject caster) { }
 
     /// <summary>
-    /// ±»µ¯·É
+    /// è¢«å¼¹é£
     /// </summary>
     /// <param name="caster"></param>
     public virtual void BounceOff(GameObject caster)
@@ -627,9 +627,9 @@ public class BaseCharacter : DamageableObject
             .SetLink(gameObject);
     }
 
-    #region Éı¼¶×ÊÀúÏà¹Ø
+    #region å‡çº§èµ„å†ç›¸å…³
     /// <summary>
-    /// ×ÊÀúÉı¼¶
+    /// èµ„å†å‡çº§
     /// </summary>
     private void VeterancyUp()
     {
@@ -643,7 +643,7 @@ public class BaseCharacter : DamageableObject
     }
 
     /// <summary>
-    /// Éı¼¶ÉÁ¹â
+    /// å‡çº§é—ªå…‰
     /// </summary>
     /// <param name="brightness"></param>
     /// <returns></returns>
@@ -659,7 +659,7 @@ public class BaseCharacter : DamageableObject
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıºóµÄÇ¿»¯
+    /// èµ„å†æå‡åçš„å¼ºåŒ–
     /// </summary>
     public void VeterancyUpEvent()
     {
@@ -669,11 +669,11 @@ public class BaseCharacter : DamageableObject
     }
 
     /// <summary>
-    /// Í¬ÀàÎïÖÖµÄÍ¨ÓÃÉı¼¶Ä£°å£¨ÈçÍã¶¹ÉäËÙ£¬ÏòÈÕ¿û²ú¹âËÙ£¬½©Ê¬ÒÆËÙµÈ£©
+    /// åŒç±»ç‰©ç§çš„é€šç”¨å‡çº§æ¨¡æ¿ï¼ˆå¦‚è±Œè±†å°„é€Ÿï¼Œå‘æ—¥è‘µäº§å…‰é€Ÿï¼Œåƒµå°¸ç§»é€Ÿç­‰ï¼‰
     /// </summary>
     protected virtual void ProperityUpgrade() { }
     /// <summary>
-    /// Éı¼¶µÄÌØÊâ±ä»¯
+    /// å‡çº§çš„ç‰¹æ®Šå˜åŒ–
     /// </summary>
     protected virtual void SpecialUpgrade()
     {
@@ -683,7 +683,7 @@ public class BaseCharacter : DamageableObject
     }
 
     /// <summary>
-    /// Éı¼¶Ğ§¹û
+    /// å‡çº§æ•ˆæœ
     /// </summary>
     protected virtual void SpecialEffect() { }
 

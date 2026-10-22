@@ -1,9 +1,9 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public abstract class BuffEffectAsset : ScriptableObject
 {
     /// <summary>
-    /// ÔËĞĞÊ±´´½¨Ğ§¹ûÊµÀı£¬´«Èë Buff ÅäÖÃµÄ²ÎÊı
+    /// è¿è¡Œæ—¶åˆ›å»ºæ•ˆæœå®ä¾‹ï¼Œä¼ å…¥ Buff é…ç½®çš„å‚æ•°
     /// </summary>
     /// <param name="parameter"></param>
     /// <returns></returns>

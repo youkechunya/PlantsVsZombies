@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class FumePlant : AttackerPlant
@@ -24,12 +24,12 @@ public abstract class FumePlant : AttackerPlant
     }
 
     /// <summary>
-    /// ÅçÎíÖ²Îï²»Éú³É×Óµ¯
+    /// å–·é›¾æ¤ç‰©ä¸ç”Ÿæˆå­å¼¹
     /// </summary>
     protected override void SpawnProjectile() { }
 
     /// <summary>
-    /// ¹¥»÷´¥·¢£º¿ªÁ£×Ó + ¼ì²â + ÉËº¦
+    /// æ”»å‡»è§¦å‘ï¼šå¼€ç²’å­ + æ£€æµ‹ + ä¼¤å®³
     /// </summary>
     protected override void OnAttackTriggered()
     {
@@ -38,7 +38,7 @@ public abstract class FumePlant : AttackerPlant
     }
 
     /// <summary>
-    /// Ö´ĞĞ·¶Î§ÉËº¦£¨Á÷³ÌÍ¨ÓÃ£¬ĞÎ×´ÓÉ×ÓÀàÌá¹©£©
+    /// æ‰§è¡ŒèŒƒå›´ä¼¤å®³ï¼ˆæµç¨‹é€šç”¨ï¼Œå½¢çŠ¶ç”±å­ç±»æä¾›ï¼‰
     /// </summary>
     protected virtual void ExecuteFumeDamage()
     {
@@ -53,12 +53,12 @@ public abstract class FumePlant : AttackerPlant
     }
 
     /// <summary>
-    /// ¼ì²âÅçÎí·¶Î§ÄÚµÄ½©Ê¬
+    /// æ£€æµ‹å–·é›¾èŒƒå›´å†…çš„åƒµå°¸
     /// </summary>
     protected abstract List<BaseZombie> DetectFumeTargets();
 
     /// <summary>
-    /// ÃüÖĞµ¥¸ö½©Ê¬µÄ´¦Àí£¨ÉËº¦ + buff£©
+    /// å‘½ä¸­å•ä¸ªåƒµå°¸çš„å¤„ç†ï¼ˆä¼¤å®³ + buffï¼‰
     /// </summary>
     protected virtual void OnHitZombie(BaseZombie zombie)
     {
@@ -68,7 +68,7 @@ public abstract class FumePlant : AttackerPlant
     }
 
     /// <summary>
-    /// ¶¯»­ÊÂ¼ş£ºÅçÎí½áÊø
+    /// åŠ¨ç”»äº‹ä»¶ï¼šå–·é›¾ç»“æŸ
     /// </summary>
     public void AttackCompleted()
     {

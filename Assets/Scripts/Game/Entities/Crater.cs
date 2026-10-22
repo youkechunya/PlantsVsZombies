@@ -1,8 +1,8 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// »ÙÃğ¹½±¬Õ¨ºóÁôÏÂµÄµ¯¿Ó
+/// æ¯ç­è‡çˆ†ç‚¸åç•™ä¸‹çš„å¼¹å‘
 /// </summary>
 public class Crater : MonoBehaviour
 {
@@ -18,9 +18,9 @@ public class Crater : MonoBehaviour
             spriteRenderer.sprite = OriginSprite;
             if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
             {
-                // Èç¹ûµ±Ç°¸ñ´æÔÚÆ¯¸¡Îï
+                // å¦‚æœå½“å‰æ ¼å­˜åœ¨æ¼‚æµ®ç‰©
                 GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
-                // ÉèÖÃÎª¸¸ÎïÌå
+                // è®¾ç½®ä¸ºçˆ¶ç‰©ä½“
                 transform.SetParent(floatObj.transform);
             }
         }

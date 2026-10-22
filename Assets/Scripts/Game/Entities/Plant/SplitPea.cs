@@ -1,10 +1,10 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using UnityEngine;
 
 public class SplitPea : StraightShotPlant
 {
     /// <summary>
-    /// ÏÂ´ÎÉä»÷¼ä¸ô
+    /// ä¸‹æ¬¡å°„å‡»é—´éš”
     /// </summary>
     [SerializeField] protected float splitShootDuration = 1.4f;
     protected bool splitReadyToShoot = false;
@@ -26,7 +26,7 @@ public class SplitPea : StraightShotPlant
     protected override void Update()
     {
         base.Update();
-        // ¹¥»÷ÀäÈ´¼ÆÊ±Æ÷
+        // æ”»å‡»å†·å´è®¡æ—¶å™¨
         if (!splitReadyToShoot && splitShootCompleted && splitShootDuration > 0)
         {
             splitShootDuration -= Time.deltaTime;
@@ -49,7 +49,7 @@ public class SplitPea : StraightShotPlant
     {
         bool left = Detected(-transform.right);
         bool right = Detected(transform.right);
-        // Èç¹û¹¥»÷ÀäÈ´Íê³É¾Í½øĞĞÒ»´Î¹¥»÷
+        // å¦‚æœæ”»å‡»å†·å´å®Œæˆå°±è¿›è¡Œä¸€æ¬¡æ”»å‡»
         if (splitReadyToShoot && left)
         {
             animator.SetTrigger(splitAttackHash);
@@ -57,7 +57,7 @@ public class SplitPea : StraightShotPlant
             splitShootCompleted = false;
             splitShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
         }
-        // Èç¹û¹¥»÷ÀäÈ´Íê³É¾Í½øĞĞÒ»´Î¹¥»÷
+        // å¦‚æœæ”»å‡»å†·å´å®Œæˆå°±è¿›è¡Œä¸€æ¬¡æ”»å‡»
         if (ReadyToShoot && right)
         {
             animator.SetTrigger(attackHash);
@@ -79,7 +79,7 @@ public class SplitPea : StraightShotPlant
 
     public void SplitAttack()
     {
-        // ·¢ÉäÍã¶¹
+        // å‘å°„è±Œè±†
         GameObject splitPea = ObjectPool.Instance.GetFromPool(this.splitPea.name);
         splitPea.transform.DOKill();
         splitPea.transform.SetPositionAndRotation(splitShootPoint.position, Quaternion.Euler(0, 180, 0));
@@ -90,7 +90,7 @@ public class SplitPea : StraightShotPlant
         }
         PlayShootSound();
         currentSplitShootCount++;
-        // Ë¢ĞÂÀäÈ´Ê±¼ä
+        // åˆ·æ–°å†·å´æ—¶é—´
         if (currentSplitShootCount == splitShootCount)
         {
             splitShootCompleted = true;

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 public class WheelBarrow : Prop
 {
     /// <summary>
-    /// µ±Ç°Ê°È¡µÄÖ²Îï
+    /// å½“å‰æ‹¾å–çš„æ¤ç‰©
     /// </summary>
     [SerializeField] private BasePlant currentPlant;
     private Vector3 originScale;
@@ -18,7 +18,7 @@ public class WheelBarrow : Prop
     Vector3 targetPosition;
 
     /// <summary>
-    /// ÊÇ·ñÊ°È¡ÁËÖ²Îï
+    /// æ˜¯å¦æ‹¾å–äº†æ¤ç‰©
     /// </summary>
     [SerializeField] private bool isPick;
 
@@ -82,14 +82,14 @@ public class WheelBarrow : Prop
 
     private void UpdateCellPosition()
     {
-        // »ñÈ¡Êó±êµÄÊÀ½ç×ø±ê
+        // è·å–é¼ æ ‡çš„ä¸–ç•Œåæ ‡
         mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
 
-        // »ñÈ¡¾«È·µÄ¸ñ×Ó×ø±ê£¨»ùÓÚ¾àÀë¼ì²â£©
+        // è·å–ç²¾ç¡®çš„æ ¼å­åæ ‡ï¼ˆåŸºäºè·ç¦»æ£€æµ‹ï¼‰
         cellPosition = GetPreciseCellPosition(mousePos);
 
-        // »ñÈ¡¸ñ×ÓÖĞĞÄµÄ¾«È·ÊÀ½ç×ø±ê£¨¸¡µãÊı£¬ÓÃÓÚÏÔÊ¾£©
+        // è·å–æ ¼å­ä¸­å¿ƒçš„ç²¾ç¡®ä¸–ç•Œåæ ‡ï¼ˆæµ®ç‚¹æ•°ï¼Œç”¨äºæ˜¾ç¤ºï¼‰
         cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
 
         if (levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof)
@@ -102,14 +102,14 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ¾«È·»ñÈ¡µÈ¾àÍø¸ñµÄ¸ñ×Ó×ø±ê£¨»ùÓÚ¾àÀë¼ì²â£©
+    /// ç²¾ç¡®è·å–ç­‰è·ç½‘æ ¼çš„æ ¼å­åæ ‡ï¼ˆåŸºäºè·ç¦»æ£€æµ‹ï¼‰
     /// </summary>
     private Vector3Int GetPreciseCellPosition(Vector3 worldPos)
     {
-        // ÏÈÓÃ WorldToCell »ñÈ¡»ù´¡¸ñ×Ó×ø±ê
+        // å…ˆç”¨ WorldToCell è·å–åŸºç¡€æ ¼å­åæ ‡
         Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
 
-        // °ÑÊó±êÊÀ½ç×ø±êÍ¶Ó°µ½ÆÁÄ»¿Õ¼ä
+        // æŠŠé¼ æ ‡ä¸–ç•Œåæ ‡æŠ•å½±åˆ°å±å¹•ç©ºé—´
         Vector3 mouseScreenPos = Camera.main.WorldToScreenPoint(worldPos);
 
         int searchRange = 3;
@@ -122,13 +122,13 @@ public class WheelBarrow : Prop
             {
                 Vector3Int testCell = new(baseCell.x + dx, baseCell.y + dy, 0);
 
-                // »ñÈ¡¸ñ×ÓÖĞĞÄµÄÊÀ½ç×ø±ê
+                // è·å–æ ¼å­ä¸­å¿ƒçš„ä¸–ç•Œåæ ‡
                 Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
 
-                // °Ñ¸ñ×ÓÖĞĞÄÒ²Í¶Ó°µ½ÆÁÄ»¿Õ¼ä
+                // æŠŠæ ¼å­ä¸­å¿ƒä¹ŸæŠ•å½±åˆ°å±å¹•ç©ºé—´
                 Vector3 cellScreenPos = Camera.main.WorldToScreenPoint(cellCenter);
 
-                // ÔÚÆÁÄ»¿Õ¼ä±È½Ï¾àÀë£¨Ö»¿¼ÂÇ X ºÍ Y£¬ºöÂÔÉî¶È£©
+                // åœ¨å±å¹•ç©ºé—´æ¯”è¾ƒè·ç¦»ï¼ˆåªè€ƒè™‘ X å’Œ Yï¼Œå¿½ç•¥æ·±åº¦ï¼‰
                 float distance = Vector2.Distance(
                     new(mouseScreenPos.x, mouseScreenPos.y),
                     new(cellScreenPos.x, cellScreenPos.y)
@@ -146,7 +146,7 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ¸üĞÂµ±Ç° Tip µÄÎ»ÖÃ
+    /// æ›´æ–°å½“å‰ Tip çš„ä½ç½®
     /// </summary>
     private void UpdateTipPosition()
     {
@@ -163,7 +163,7 @@ public class WheelBarrow : Prop
 
     private Vector3 CalculateTargetPositionOffset(Vector3 position)
     {
-        // Èç¹ûÊÇÆÕÍ¨Ö²Îï
+        // å¦‚æœæ˜¯æ™®é€šæ¤ç‰©
         if (!currentPlant.plantType.HasFlag(PlantType.LilyPad) && !currentPlant.plantType.HasFlag(PlantType.Pot))
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
@@ -203,11 +203,11 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ¼ì²éÊÇ·ñ¿ÉÒÔÊ°È¡Ö²Îï
+    /// æ£€æŸ¥æ˜¯å¦å¯ä»¥æ‹¾å–æ¤ç‰©
     /// </summary>
     private bool CanPickPlant()
     {
-        // »ù´¡Ìõ¼ş¼ì²é
+        // åŸºç¡€æ¡ä»¶æ£€æŸ¥
         if (!focus || isPick || currentFocusObject == null ||
             !currentFocusObject.gameObject.activeInHierarchy)
         {
@@ -226,19 +226,19 @@ public class WheelBarrow : Prop
             return false;
         }
 
-        // ¿ÉÒÆ¶¯ĞÔ¼ì²é
+        // å¯ç§»åŠ¨æ€§æ£€æŸ¥
         if (!plant.movable)
         {
             return false;
         }
 
-        // ±»´îÌİ×ÓµÄ²»¿ÉÒÆ¶¯
+        // è¢«æ­æ¢¯å­çš„ä¸å¯ç§»åŠ¨
         if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
         {
             return false;
         }
 
-        // ÊÜÁ¦³¡»¤¶Ü±£»¤µÄ²»¿ÉÒÆ¶¯
+        // å—åŠ›åœºæŠ¤ç›¾ä¿æŠ¤çš„ä¸å¯ç§»åŠ¨
         if (plant.ForceProtecting)
         {
             return false;
@@ -248,7 +248,7 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ²¶»ñÖ²Îï
+    /// æ•è·æ¤ç‰©
     /// </summary>
     private void CapturePlant()
     {
@@ -259,18 +259,18 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ÉèÖÃÖ²ÎïÎª±»Ğ¯´ø×´Ì¬
+    /// è®¾ç½®æ¤ç‰©ä¸ºè¢«æºå¸¦çŠ¶æ€
     /// </summary>
     private void SetupPlantForCarry()
     {
-        // ÔİÍ£Ö²ÎïÂß¼­
+        // æš‚åœæ¤ç‰©é€»è¾‘
         currentPlant.Pause = true;
 
-        // ±£´æ²¢ĞŞ¸Ä±êÇ©£¨ÎŞµĞ×´Ì¬£©
+        // ä¿å­˜å¹¶ä¿®æ”¹æ ‡ç­¾ï¼ˆæ— æ•ŒçŠ¶æ€ï¼‰
         beforeTag = currentPlant.tag;
         currentPlant.tag = "AbsoluteImmunity";
 
-        // µ÷Õû´óĞ¡ºÍ²ã¼¶
+        // è°ƒæ•´å¤§å°å’Œå±‚çº§
         originScale = currentPlant.transform.localScale;
         currentPlant.transform.localScale = originScale / 2;
         if (currentPlant.TryGetComponent(out SortingGroup sortingGroup))
@@ -278,11 +278,11 @@ public class WheelBarrow : Prop
             sortingGroup.sortingLayerName = "Tip";
         }
 
-        // ÉèÖÃÎ»ÖÃºÍ¸¸ÎïÌå
+        // è®¾ç½®ä½ç½®å’Œçˆ¶ç‰©ä½“
         currentPlant.transform.position = propMovement.bankPosition.position + new Vector3(0.1f, 0.24f);
         currentPlant.transform.SetParent(objectPool);
 
-        // ¶©ÔÄËÀÍöÊÂ¼ş
+        // è®¢é˜…æ­»äº¡äº‹ä»¶
         currentPlant.OnPlantDeadOnWheelBarrow += PlantDeadOnWheelBarrow;
 
         if (currentPlant.baseGroundPlant != null)
@@ -292,7 +292,7 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ³õÊ¼»¯Ö²ÎïµÄÌáÊ¾Ìå
+    /// åˆå§‹åŒ–æ¤ç‰©çš„æç¤ºä½“
     /// </summary>
     private void InitializePlantTip()
     {
@@ -303,7 +303,7 @@ public class WheelBarrow : Prop
 
         if (tip == null)
         {
-            Debug.LogError($"ÎŞ·¨´Ó¶ÔÏó³Ø»ñÈ¡Tip: {tipName}");
+            Debug.LogError($"æ— æ³•ä»å¯¹è±¡æ± è·å–Tip: {tipName}");
             RevertPlantCapture();
             return;
         }
@@ -312,7 +312,7 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// »Ø¹öÖ²Îï²¶»ñ²Ù×÷
+    /// å›æ»šæ¤ç‰©æ•è·æ“ä½œ
     /// </summary>
     private void RevertPlantCapture()
     {
@@ -347,7 +347,7 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ¼ì²éÊÇ·ñ¿ÉÒÔ·ÅÖÃÖ²Îï
+    /// æ£€æŸ¥æ˜¯å¦å¯ä»¥æ”¾ç½®æ¤ç‰©
     /// </summary>
     private bool CanPlacePlant()
     {
@@ -355,13 +355,13 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// Ö´ĞĞÖ²Îï·ÅÖÃ
+    /// æ‰§è¡Œæ¤ç‰©æ”¾ç½®
     /// </summary>
     private void ExecutePlacePlant()
     {
         GridManager.Instance.UpdateGridAfterPlacePlant(currentPlant, cellPosition, true);
         HandlePlaceSpecialEffect();
-        // ´¦ÀíË¯Á«¹ØÏµ
+        // å¤„ç†ç¡è²å…³ç³»
         if (!(currentPlant.plantType.HasFlag(PlantType.LilyPad) || currentPlant.plantType.HasFlag(PlantType.Pot)))
         {
             AttachToBaseGroundPlant();
@@ -372,7 +372,7 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ´¦ÀíÖÖÖ²ÌØĞ§
+    /// å¤„ç†ç§æ¤ç‰¹æ•ˆ
     /// </summary>
     private void HandlePlaceSpecialEffect()
     {
@@ -386,26 +386,26 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// ´¦ÀíÂ½µØÖÖÖ²
+    /// å¤„ç†é™†åœ°ç§æ¤
     /// </summary>
     private void HandleLandPlacement()
     {
-        // »ñÈ¡ÖÖÖ²ÍÁÌØĞ§
+        // è·å–ç§æ¤åœŸç‰¹æ•ˆ
         GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
         Vector3 ground = targetPosition;
         ground.y -= 0.3f;
         dirt.transform.position = ground;
 
-        // ²¥·ÅÖÖÖ²ÉùÒô
+        // æ’­æ”¾ç§æ¤å£°éŸ³
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
     }
 
     /// <summary>
-    /// ´¦ÀíË®³ØÖÖÖ²
+    /// å¤„ç†æ°´æ± ç§æ¤
     /// </summary>
     private void HandleWaterPlacement()
     {
-        // Ë®³ØÌØĞ§
+        // æ°´æ± ç‰¹æ•ˆ
         GameObject water = ParticlePool.Instance.GetFromPool("Water");
         Vector3 ground = targetPosition;
         ground.y -= 0.3f;
@@ -413,14 +413,14 @@ public class WheelBarrow : Prop
 
         AudioManager.Instance.sfxPool.PlaySFX("plant_water");
 
-        // Èç¹ûµ±Ç°¸ñ´æÔÚÆ¯¸¡Îï
+        // å¦‚æœå½“å‰æ ¼å­˜åœ¨æ¼‚æµ®ç‰©
         GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
-        // ÉèÖÃÎª¸¸ÎïÌå
+        // è®¾ç½®ä¸ºçˆ¶ç‰©ä½“
         currentPlant.transform.SetParent(floatObj.transform);
     }
 
     /// <summary>
-    /// ¸½×Åµ½µ×ÅÌÖ²ÎïÉÏ
+    /// é™„ç€åˆ°åº•ç›˜æ¤ç‰©ä¸Š
     /// </summary>
     private void AttachToBaseGroundPlant()
     {
@@ -433,33 +433,33 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// »Ö¸´Ö²ÎïµÄÊÓ¾õĞ§¹û
+    /// æ¢å¤æ¤ç‰©çš„è§†è§‰æ•ˆæœ
     /// </summary>
     private void RestorePlantVisuals()
     {
-        // »Ö¸´´óĞ¡
+        // æ¢å¤å¤§å°
         currentPlant.transform.localScale = originScale;
 
-        // »Ö¸´²ã¼¶
+        // æ¢å¤å±‚çº§
         if (currentPlant.TryGetComponent(out SortingGroup sortingGroup))
         {
             sortingGroup.sortingLayerName = "Character";
         }
 
-        // »Ö¸´ËÙ¶È
+        // æ¢å¤é€Ÿåº¦
         currentPlant.UpdateSpeed();
 
-        // ÉèÖÃ×îÖÕÎ»ÖÃ
+        // è®¾ç½®æœ€ç»ˆä½ç½®
         SetPlantFinalPosition();
 
-        // ¸üĞÂĞĞĞÅÏ¢
+        // æ›´æ–°è¡Œä¿¡æ¯
         currentPlant.Row = cellPosition.y;
 
         currentPlant.UpdateSortingLayer();
     }
 
     /// <summary>
-    /// ÉèÖÃÖ²ÎïµÄ×îÖÕÎ»ÖÃ
+    /// è®¾ç½®æ¤ç‰©çš„æœ€ç»ˆä½ç½®
     /// </summary>
     private void SetPlantFinalPosition()
     {
@@ -474,30 +474,30 @@ public class WheelBarrow : Prop
     }
 
     /// <summary>
-    /// Íê³ÉÖ²Îï·ÅÖÃµÄºóĞø´¦Àí
+    /// å®Œæˆæ¤ç‰©æ”¾ç½®çš„åç»­å¤„ç†
     /// </summary>
     private void FinalizePlantPlacement()
     {
-        // È¡ÏûÊÂ¼ş¶©ÔÄ
+        // å–æ¶ˆäº‹ä»¶è®¢é˜…
         currentPlant.OnPlantDeadOnWheelBarrow -= PlantDeadOnWheelBarrow;
 
-        // »Ö¸´Ö²ÎïÂß¼­
+        // æ¢å¤æ¤ç‰©é€»è¾‘
         currentPlant.Pause = false;
         StartCoroutine(ReTaggedPlant(currentPlant));
     }
 
     /// <summary>
-    /// ÇåÀí·ÅÖÃºóµÄ×ÊÔ´
+    /// æ¸…ç†æ”¾ç½®åçš„èµ„æº
     /// </summary>
     private void CleanupAfterPlacement()
     {
-        // ½«ÌáÊ¾Ìå¶ª»Ø¶ÔÏó³Ø
+        // å°†æç¤ºä½“ä¸¢å›å¯¹è±¡æ± 
         if (tip != null && tip.activeInHierarchy)
         {
             GameEvents.OnReturnToPool(tip.name, tip);
         }
 
-        // ½øÈëÀäÈ´
+        // è¿›å…¥å†·å´
         if (!levelConfig.wheelBarrowNoCooling)
         {
             StartCoroutine(propMovement.Cooldown());

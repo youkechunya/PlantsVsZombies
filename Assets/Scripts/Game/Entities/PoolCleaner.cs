@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using UnityEngine;
 
 public class PoolCleaner : LawnMover
@@ -50,11 +50,11 @@ public class PoolCleaner : LawnMover
 
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
-        // Èç¹ûÃ»¼ì²âµ½½©Ê¬×é¼þ¾ÍÌø³ö
+        // å¦‚æžœæ²¡æ£€æµ‹åˆ°åƒµå°¸ç»„ä»¶å°±è·³å‡º
         if (!collision.TryGetComponent(out BaseZombie zombie))
             return;
 
-        // ºöÊÓ÷È»ó½©Ê¬
+        // å¿½è§†é­…æƒ‘åƒµå°¸
         if (zombie.bewitched)
             return;
 

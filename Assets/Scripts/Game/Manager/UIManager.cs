@@ -1,16 +1,16 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    // Ñ¡Ïî¿¨
+    // é€‰é¡¹å¡
     [SerializeField] private OptionMenu optionMenu;
-    // Í¼¼ø
+    // å›¾é‰´
     [SerializeField] private GameObject almanac;
 
     private void Awake()
     {
-        if (optionMenu == null) Debug.LogError("Ñ¡Ïî¿¨Ã»¸³Öµ£¡");
-        if (almanac == null) Debug.LogError("Í¼¼øÃ»¸³Öµ£¡");
+        if (optionMenu == null) Debug.LogError("é€‰é¡¹å¡æ²¡èµ‹å€¼ï¼");
+        if (almanac == null) Debug.LogError("å›¾é‰´æ²¡èµ‹å€¼ï¼");
     }
 
     private void OnEnable()
@@ -27,7 +27,7 @@ public class UIManager : MonoBehaviour
     {
         optionMenu.gameObject.SetActive(true);
         optionMenu.InternalOptions.SetActive(true);
-        optionMenu.bottomButtonText.text = "·µ»ØÓÎÏ·";
+        optionMenu.bottomButtonText.text = "è¿”å›æ¸¸æˆ";
     }
 
     private void UnPause()
@@ -40,7 +40,7 @@ public class UIManager : MonoBehaviour
     {
         optionMenu.gameObject.SetActive(true);
         optionMenu.InternalOptions.SetActive(inTheGame);
-        optionMenu.bottomButtonText.text = inTheGame ? "·µ»ØÓÎÏ·" : "È·¶¨";
+        optionMenu.bottomButtonText.text = inTheGame ? "è¿”å›æ¸¸æˆ" : "ç¡®å®š";
     }
 
     public OptionMenu GetOptionMenu() { return optionMenu; }

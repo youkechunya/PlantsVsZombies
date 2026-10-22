@@ -1,15 +1,15 @@
-public enum DamageType
+ï»¿public enum DamageType
 {
     /// <summary>
-    /// ÎïÀíÉËº¦
+    /// ç‰©ç†ä¼¤å®³
     /// </summary>
     Physics,
     /// <summary>
-    /// ÕæÊµÉËº¦
+    /// çœŸå®ä¼¤å®³
     /// </summary>
     True,
     /// <summary>
-    /// ´©Í¸ÉËº¦
+    /// ç©¿é€ä¼¤å®³
     /// </summary>
     Penetrate
 }

@@ -1,10 +1,10 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class BossBall : MonoBehaviour
 {
     [SerializeField] protected Transform groundDetectedPosition;
     protected int row;
-    [Header("ÊÇ·ñÎª»ğÇò£¿£¨·ñÔòÎª±ùÇò£©")]
+    [Header("æ˜¯å¦ä¸ºç«çƒï¼Ÿï¼ˆå¦åˆ™ä¸ºå†°çƒï¼‰")]
     public bool isFireBall;
 
     protected bool initialized;
@@ -52,7 +52,7 @@ public class BossBall : MonoBehaviour
     {
         float moveSpeed = 5f;
 
-        // ÏòÏÂ¼ì²â
+        // å‘ä¸‹æ£€æµ‹
         RaycastHit2D checkDown = GetRowGround(-transform.up);
         if (checkDown.collider != null)
         {
@@ -65,7 +65,7 @@ public class BossBall : MonoBehaviour
             return;
         }
 
-        // ÏòÏÂÃ»¼ì²âµ½£¬ÏòÉÏ¼ì²â£¨ÔÚµØ°åÏÂÃæ£©
+        // å‘ä¸‹æ²¡æ£€æµ‹åˆ°ï¼Œå‘ä¸Šæ£€æµ‹ï¼ˆåœ¨åœ°æ¿ä¸‹é¢ï¼‰
         RaycastHit2D checkUp = GetRowGround(transform.up);
         if (checkUp.collider != null)
         {

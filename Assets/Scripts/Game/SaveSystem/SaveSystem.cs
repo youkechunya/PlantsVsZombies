@@ -1,8 +1,8 @@
-using System;
+ï»¿using System;
 using System.IO;
 using UnityEngine;
 
-[DefaultExecutionOrder(100)] // ÑÓ³ÙÖ´ÐÐ
+[DefaultExecutionOrder(100)] // å»¶è¿Ÿæ‰§è¡Œ
 public class SaveSystem : MonoBehaviour
 {
     public static SaveSystem Instance {  get; private set; }
@@ -84,7 +84,7 @@ public class SaveSystem : MonoBehaviour
         saveData = JsonUtility.FromJson<SaveData>(data);
         if (saveData.advantureCompleted != null)
         {
-            // ¼ÓÔØÃ°ÏÕ½ø¶È
+            // åŠ è½½å†’é™©è¿›åº¦
             for (int i = 0; i < saveData.advantureCompleted.Length; i++)
             {
                 GlobalManager.Instance.advantureCompleted[i] = saveData.advantureCompleted[i];
@@ -92,7 +92,7 @@ public class SaveSystem : MonoBehaviour
         }
         if (saveData.miniGameCompleted != null)
         {
-            // ¼ÓÔØÃÔÄãÓÎÏ·½ø¶È
+            // åŠ è½½è¿·ä½ æ¸¸æˆè¿›åº¦
             for (int i = 0; i < saveData.miniGameCompleted.Length; i++)
             {
                 GlobalManager.Instance.miniGameCompleted[i] = saveData.miniGameCompleted[i];
@@ -100,7 +100,7 @@ public class SaveSystem : MonoBehaviour
         }
         if (saveData.challengeCompleted != null)
         {
-            // ¼ÓÔØÌôÕ½Ä£Ê½½ø¶È
+            // åŠ è½½æŒ‘æˆ˜æ¨¡å¼è¿›åº¦
             for (int i = 0; i < saveData.challengeCompleted.Length; i++)
             {
                 GlobalManager.Instance.challengeCompleted[i] = saveData.challengeCompleted[i];
@@ -108,7 +108,7 @@ public class SaveSystem : MonoBehaviour
         }
         if (saveData.campaignCompleted != null)
         {
-            // ¼ÓÔØÕ½ÒÛ½ø¶È
+            // åŠ è½½æˆ˜å½¹è¿›åº¦
             for (int i = 0; i < saveData.campaignCompleted.Length; i++)
             {
                 GlobalManager.Instance.campaignCompleted[i] = saveData.campaignCompleted[i];
@@ -116,31 +116,31 @@ public class SaveSystem : MonoBehaviour
         }
         if (saveData.unlockPlant != null)
         {
-            // ¼ÓÔØ½âËøÖ²Îï½ø¶È
+            // åŠ è½½è§£é”æ¤ç‰©è¿›åº¦
             for (int i = 0; i < saveData.unlockPlant.Length; i++)
             {
                 GlobalManager.Instance.unlockPlant[i] = saveData.unlockPlant[i];
             }
-            // Ê®Áù¹Ø²¹¶¡£¬Èç¹ûÍ¨¹ýÊ®Áù¹ØÖ±½Ó½âËøË¯Á«
+            // åå…­å…³è¡¥ä¸ï¼Œå¦‚æžœé€šè¿‡åå…­å…³ç›´æŽ¥è§£é”ç¡èŽ²
             if (GlobalManager.Instance.advantureCompleted[15])
                 GlobalManager.Instance.unlockPlant[18] = true;
-            // ¶þÊ®Îå¹Ø²¹¶¡£¬Èç¹ûÍ¨¹ý¶þÊ®Îå¹ØÖ±½Ó½âËøº£Ä¢¹½
+            // äºŒåäº”å…³è¡¥ä¸ï¼Œå¦‚æžœé€šè¿‡äºŒåäº”å…³ç›´æŽ¥è§£é”æµ·è˜‘è‡
             if (GlobalManager.Instance.advantureCompleted[24])
                 GlobalManager.Instance.unlockPlant[27] = true;
-            // ÈýÊ®ËÄ¹Ø²¹¶¡£¬Èç¹ûÍ¨¹ýÈýÊ®ËÄ¹ØÖ±½Ó½âËø¾íÐÄ²ËÍ¶ÊÖ
+            // ä¸‰åå››å…³è¡¥ä¸ï¼Œå¦‚æžœé€šè¿‡ä¸‰åå››å…³ç›´æŽ¥è§£é”å·å¿ƒèœæŠ•æ‰‹
             if (GlobalManager.Instance.advantureCompleted[33])
                 GlobalManager.Instance.unlockPlant[36] = true;
         }
         if (saveData.encounteredZombie != null)
         {
-            // ¼ÓÔØÓö¼ûµÄ½©Ê¬½ø¶È
+            // åŠ è½½é‡è§çš„åƒµå°¸è¿›åº¦
             for (int i = 0; i < saveData.encounteredZombie.Length; i++)
             {
                 GlobalManager.Instance.encounteredZombie[i] = saveData.encounteredZombie[i];
             }
             GlobalManager.Instance.encounteredZombie[1] = true;
         }
-        // ¼ÓÔØÃ°ÏÕ¹Ø¿¨½âËø½ø¶È
+        // åŠ è½½å†’é™©å…³å¡è§£é”è¿›åº¦
         foreach (var completed in GlobalManager.Instance.advantureCompleted)
         {
             if (completed)
@@ -148,19 +148,19 @@ public class SaveSystem : MonoBehaviour
                 GlobalManager.Instance.unlockAdvantageLevel++;
             }
         }
-        // ¼ÓÔØÒôÀÖÒôÁ¿
+        // åŠ è½½éŸ³ä¹éŸ³é‡
         AudioManager.Instance.BGMVolume = saveData.bgmVolume;
-        // ¼ÓÔØÒôÐ§ÒôÁ¿
+        // åŠ è½½éŸ³æ•ˆéŸ³é‡
         AudioManager.Instance.SFXVolume = saveData.sfxVolume;
-        // ¼ÓÔØÓÎÏ·ËÙ¶È
+        // åŠ è½½æ¸¸æˆé€Ÿåº¦
         PauseManager.Instance.CurrentState = saveData.timeState;
-        // ¼ÓÔØÊÖÍÆ³µ½âËø½ø¶È
+        // åŠ è½½æ‰‹æŽ¨è½¦è§£é”è¿›åº¦
         GlobalManager.Instance.unLockWheelBarrow = saveData.unLockWheelBarrow;
-        // ¼ÓÔØÄÑ¶È
+        // åŠ è½½éš¾åº¦
         DifficultManager.ChangeDifficult(saveData.difficult);
-        // ¼ÓÔØ×îºóÒ»´ÎÑ¡¿¨¼ÇÂ¼
+        // åŠ è½½æœ€åŽä¸€æ¬¡é€‰å¡è®°å½•
         GlobalManager.Instance.lastSeedChoosed = saveData.lastSelectedCards;
-        // ¼ÓÔØÈ«ÆÁÉèÖÃ
+        // åŠ è½½å…¨å±è®¾ç½®
         GlobalManager.Instance.fullScreen = saveData.fullScreen;
         Screen.SetResolution(1536, 864, saveData.fullScreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
     }

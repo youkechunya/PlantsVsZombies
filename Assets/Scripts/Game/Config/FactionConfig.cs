@@ -1,21 +1,21 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "PVZ/FactionConfig")]
 public class FactionConfig : ScriptableObject
 {
     /// <summary>
-    /// ´óÕóÓª
+    /// å¤§é˜µè¥
     /// </summary>
     public PlayerFaction playerFaction;
 
     /// <summary>
-    /// Íæ¼Ò¾ßÌåÕóÓª
+    /// ç©å®¶å…·ä½“é˜µè¥
     /// </summary>
     public FactionType playerFactionType;
 
     /// <summary>
-    /// ¿ÉÑ¡¿¨Æ¬
+    /// å¯é€‰å¡ç‰‡
     /// </summary>
     public List<SeedData> seedDatas;
 }

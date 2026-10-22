@@ -1,9 +1,9 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ¹Ø¿¨ÊµÊ±¼ÇÂ¼Æ÷
+/// å…³å¡å®æ—¶è®°å½•å™¨
 /// </summary>
 public class LevelRecorder : MonoBehaviour
 {
@@ -18,38 +18,38 @@ public class LevelRecorder : MonoBehaviour
 
     [Serializable]
     /// <summary>
-    /// Ã¿ĞĞµÄ¾ßÌåĞÅÏ¢
+    /// æ¯è¡Œçš„å…·ä½“ä¿¡æ¯
     /// </summary>
     private class RowInfomation
     {
         /// <summary>
-        /// ´ËĞĞ´æÔÚµÄ¹¥»÷ĞÔÖ²ÎïÊıÁ¿
+        /// æ­¤è¡Œå­˜åœ¨çš„æ”»å‡»æ€§æ¤ç‰©æ•°é‡
         /// </summary>
         public int attackPlantCount = 0;
         /// <summary>
-        /// ³öÏÖ¹ıµÄ½©Ê¬ÖÖÀà£¨ÓÃÓÚ¼ÆËãÈ¨ÖØ£©
+        /// å‡ºç°è¿‡çš„åƒµå°¸ç§ç±»ï¼ˆç”¨äºè®¡ç®—æƒé‡ï¼‰
         /// </summary>
         public List<ZombieType> allZombieType = new();
         /// <summary>
-        /// ¶ÔÃ¿ÖÖ½©Ê¬µÄÊıÁ¿´æ´¢
+        /// å¯¹æ¯ç§åƒµå°¸çš„æ•°é‡å­˜å‚¨
         /// </summary>
         public Dictionary<ZombieType, int> zombieCount = new();
         /// <summary>
-        /// ¶ÔÃ¿ÖÖ½©Ê¬µÄÍşĞ²È¨ÖØ´æ´¢
+        /// å¯¹æ¯ç§åƒµå°¸çš„å¨èƒæƒé‡å­˜å‚¨
         /// </summary>
         public Dictionary<ZombieType, float> threat = new();
         /// <summary>
-        /// ´æÔÚµÄ½©Ê¬ÁĞ±í
+        /// å­˜åœ¨çš„åƒµå°¸åˆ—è¡¨
         /// </summary>
         public List<GameObject> zombieList = new();
 
         /// <summary>
-        /// ÊÇ·ñ´¦ÓÚ×î¸ßÍşĞ²×´Ì¬
+        /// æ˜¯å¦å¤„äºæœ€é«˜å¨èƒçŠ¶æ€
         /// </summary>
         public bool inTopThreat;
 
         /// <summary>
-        /// ×î¸ßÍşĞ²Ê£ÓàÊ±¼ä£¨Ãë£©
+        /// æœ€é«˜å¨èƒå‰©ä½™æ—¶é—´ï¼ˆç§’ï¼‰
         /// </summary>
         public float topThreatRemain;
     }
@@ -64,7 +64,7 @@ public class LevelRecorder : MonoBehaviour
 
     private int currentMap;
     /// <summary>
-    /// Íæ¼Òµ±Ç°¿´µÄµØÍ¼
+    /// ç©å®¶å½“å‰çœ‹çš„åœ°å›¾
     /// </summary>
     public int CurrentMap
     {
@@ -83,7 +83,7 @@ public class LevelRecorder : MonoBehaviour
     }
 
     /// <summary>
-    /// ×î¸ß¼¶ÍşĞ²È¨ÖØ
+    /// æœ€é«˜çº§å¨èƒæƒé‡
     /// </summary>
     private const float MaxThreatWeight = 999f;
 
@@ -196,27 +196,27 @@ public class LevelRecorder : MonoBehaviour
     }
 
     /// <summary>
-    /// ²é¿´ÊÇ·ñÓĞÄÄĞĞ½øÈë½©Ê¬¿¿½üµÄ¸ßÍşĞ²×´Ì¬
+    /// æŸ¥çœ‹æ˜¯å¦æœ‰å“ªè¡Œè¿›å…¥åƒµå°¸é è¿‘çš„é«˜å¨èƒçŠ¶æ€
     /// </summary>
-    /// <returns>µÚÒ»¸öÖµÎªĞĞÊı£¬µÚ¶ş¸öÖµÎª½©Ê¬ËùÔÚ×î½üµÄÍø¸ñ x ×ø±ê£¬·µ»Ø -1 ËµÃ÷Ã»ÓĞ½©Ê¬Àë¼ÒºÜ½ü</returns>
+    /// <returns>ç¬¬ä¸€ä¸ªå€¼ä¸ºè¡Œæ•°ï¼Œç¬¬äºŒä¸ªå€¼ä¸ºåƒµå°¸æ‰€åœ¨æœ€è¿‘çš„ç½‘æ ¼ x åæ ‡ï¼Œè¿”å› -1 è¯´æ˜æ²¡æœ‰åƒµå°¸ç¦»å®¶å¾ˆè¿‘</returns>
     public (int, int) CheckCloseThreat()
     {
-        // ±éÀúĞĞĞÅÏ¢
+        // éå†è¡Œä¿¡æ¯
         foreach(var row in rowInfos)
         {
-            // ±éÀú¸ÃĞĞµÄ½©Ê¬ÁĞ±í
+            // éå†è¯¥è¡Œçš„åƒµå°¸åˆ—è¡¨
             foreach (var zombie in row.Value.zombieList)
             {
-                // ¼ÆËã½©Ê¬Àë¼ÒµÄ¾àÀë
+                // è®¡ç®—åƒµå°¸ç¦»å®¶çš„è·ç¦»
                 float distance = zombie.transform.position.x - transform.position.x;
-                // ¼ÆËã¸Ã½©Ê¬µÄµØÍ¼Ë÷Òı
+                // è®¡ç®—è¯¥åƒµå°¸çš„åœ°å›¾ç´¢å¼•
                 int mapIndex = Util.GetRowInMapIndex(zombie.GetComponent<BaseZombie>().Row, levelConfig.gridConfig);
-                // »ñÈ¡¸ÃµØÍ¼µÄ³¤¶È
+                // è·å–è¯¥åœ°å›¾çš„é•¿åº¦
                 float mapLength = levelConfig.gridConfig.grids[mapIndex].Cols;
-                // Èç¹ûÀë¼Ò¾àÀëĞ¡ÓÚÁÙ½çÖµ
+                // å¦‚æœç¦»å®¶è·ç¦»å°äºä¸´ç•Œå€¼
                 if (distance < transform.position.x + mapLength / 4)
                 {
-                    // »ñÈ¡½©Ê¬ÔÚÍø¸ñÖĞµÄ×ø±ê
+                    // è·å–åƒµå°¸åœ¨ç½‘æ ¼ä¸­çš„åæ ‡
                     Vector3Int cellPosition = GridManager.grid.WorldToCell(zombie.transform.position);
                     return (row.Key, cellPosition.x);
                 }
@@ -238,7 +238,7 @@ public class LevelRecorder : MonoBehaviour
     }
 
     /// <summary>
-    /// Ç¿ÖÆ¸ÃĞĞ½øÈë×î¸ßÍşĞ²×´Ì¬£¬³ÖĞø duration Ãë
+    /// å¼ºåˆ¶è¯¥è¡Œè¿›å…¥æœ€é«˜å¨èƒçŠ¶æ€ï¼ŒæŒç»­ duration ç§’
     /// </summary>
     public void SetRowTopThreat(int row, float duration = 5f)
     {

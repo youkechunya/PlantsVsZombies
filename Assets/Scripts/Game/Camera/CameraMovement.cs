@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class CameraMovement : MonoBehaviour
@@ -28,7 +28,7 @@ public class CameraMovement : MonoBehaviour
         mainCamera = GetComponent<Camera>();
         if (mainCamera == null)
         {
-            Debug.LogError("Çë½«´Ë½Å±¾¹ÒÔØµ½ Camera ×é¼þÉÏ");
+            Debug.LogError("è¯·å°†æ­¤è„šæœ¬æŒ‚è½½åˆ° Camera ç»„ä»¶ä¸Š");
             return;
         }
 

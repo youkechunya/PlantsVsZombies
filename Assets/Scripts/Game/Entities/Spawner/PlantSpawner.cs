@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,15 +9,15 @@ public class PlantSpawner : MonoBehaviour
     private class PlantContribution
     {
         /// <summary>
-        /// Ö²ÎïÀà±ğ
+        /// æ¤ç‰©ç±»åˆ«
         /// </summary>
         public PlantCategory category;
         /// <summary>
-        /// ¹±Ï×µã
+        /// è´¡çŒ®ç‚¹
         /// </summary>
         public float contributePoint;
         /// <summary>
-        /// ÖÖÖ²Ê±¼ä
+        /// ç§æ¤æ—¶é—´
         /// </summary>
         public float placeTime;
 
@@ -66,25 +66,25 @@ public class PlantSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// µ±Ç°ÄÑ¶ÈµÄÏ°¹ß
+    /// å½“å‰éš¾åº¦çš„ä¹ æƒ¯
     /// </summary>
     private PlantSpawnerData spawnerData;
 
     /// <summary>
-    /// ¿ÉÖÖÖ²Ö²Îï¿¨Æ¬
+    /// å¯ç§æ¤æ¤ç‰©å¡ç‰‡
     /// </summary>
     private List<SeedData> plantSeed;
     /// <summary>
-    /// ¿ÉÖÖÖ²Ö²ÎïµÄÀäÈ´
+    /// å¯ç§æ¤æ¤ç‰©çš„å†·å´
     /// </summary>
     private readonly List<float> cooldown = new();
     /// <summary>
-    /// µ±Ç°ÀäÈ´ÁĞ±í
+    /// å½“å‰å†·å´åˆ—è¡¨
     /// </summary>
     [SerializeField] private List<float> currentCooldown = new();
 
     /// <summary>
-    /// ĞĞ¶¯ÆµÂÊ
+    /// è¡ŒåŠ¨é¢‘ç‡
     /// </summary>
     private float placeDuration;
     [SerializeField] private float nextPlaceTimeRemain;
@@ -92,41 +92,41 @@ public class PlantSpawner : MonoBehaviour
     private bool naturalSun;
 
     /// <summary>
-    /// Éú²úĞÍÖ²ÎïÔÚ seed ÁĞ±íÖĞµÄË÷Òı
+    /// ç”Ÿäº§å‹æ¤ç‰©åœ¨ seed åˆ—è¡¨ä¸­çš„ç´¢å¼•
     /// </summary>
     private int producePlantIndex = -1;
 
     /// <summary>
-    /// Ñô¹âµÍÓÚÕâ¸öÖµ¾ÍÓÅÏÈ²¹ÏòÈÕ¿û
+    /// é˜³å…‰ä½äºè¿™ä¸ªå€¼å°±ä¼˜å…ˆè¡¥å‘æ—¥è‘µ
     /// </summary>
     private int lowSunThreshold = 100;
 
     private int producePlantCount = 0;
 
     /// <summary>
-    /// Ö²Îï¹±Ï×±í
+    /// æ¤ç‰©è´¡çŒ®è¡¨
     /// </summary>
     private readonly Dictionary<Vector3Int, PlantContribution> plantContributionDict = new();
     /// <summary>
-    /// ²»ĞèÒª¹±Ï×µãµÄÖ²Îï
+    /// ä¸éœ€è¦è´¡çŒ®ç‚¹çš„æ¤ç‰©
     /// </summary>
     private readonly List<PlantType> noContributeNeeded = new()
     {
         PlantType.LilyPad, PlantType.BaseRequired, PlantType.CoffeeBean, PlantType.Stackable,PlantType.LowFly,PlantType.HighFly
     };
     /// <summary>
-    /// ×î¸ßÓÅÏÈ¼¶±£ÁôÖ²Îï
+    /// æœ€é«˜ä¼˜å…ˆçº§ä¿ç•™æ¤ç‰©
     /// </summary>
     private readonly List<PlantCategory> topPriorityKeepPlant = new()
     {
         PlantCategory.FrontAttack,PlantCategory.CenterAttack, PlantCategory.RearAttack
     };
     /// <summary>
-    /// ÓÅ»¯ÆµÂÊ
+    /// ä¼˜åŒ–é¢‘ç‡
     /// </summary>
     [SerializeField] private float nextRemoveTimeRemain;
     /// <summary>
-    /// Ã¿ÖêÖ²ÎïµÄ×î¶Ì´æÔÚÊ±¼ä
+    /// æ¯æ ªæ¤ç‰©çš„æœ€çŸ­å­˜åœ¨æ—¶é—´
     /// </summary>
     private readonly float minAliveTime = 60f;
     private readonly int removeProduceSunThreshold = 1000;
@@ -135,7 +135,7 @@ public class PlantSpawner : MonoBehaviour
     private readonly int overflowAttackPlant = 20;
 
     /// <summary>
-    /// ÊÇ·ñ´¦ÓÚ·´»÷×´Ì¬
+    /// æ˜¯å¦å¤„äºåå‡»çŠ¶æ€
     /// </summary>
     private bool counter;
     public bool Counter
@@ -217,25 +217,25 @@ public class PlantSpawner : MonoBehaviour
             return;
         }
 
-        // »ñÈ¡½©Ê¬×î¿¿½ü¼ÒµÄÒ»ĞĞ
+        // è·å–åƒµå°¸æœ€é è¿‘å®¶çš„ä¸€è¡Œ
         (int row, int cellX) = LevelRecorder.Instance.CheckCloseThreat();
-        // ¼ÆËã¸ÃĞĞµÄµØÍ¼Ë÷Òı
+        // è®¡ç®—è¯¥è¡Œçš„åœ°å›¾ç´¢å¼•
         int mapIndex = Util.GetRowInMapIndex(row, levelConfig.gridConfig);
         if (row != -1)
         {
-            // »ñÈ¡»Ò½ıÖÖ×Ó
+            // è·å–ç°çƒ¬ç§å­
             int charredIndex = FindCharredSeed();
-            // Èç¹û´æÔÚ»Ò½ıÖÖ×Ó
+            // å¦‚æœå­˜åœ¨ç°çƒ¬ç§å­
             if (charredIndex != -1)
             {
                 BasePlant prefabPlant = plantSeed[charredIndex].prefab.GetComponent<BasePlant>();
-                // »ñÈ¡½©Ê¬µÄÍø¸ñ×ø±ê
+                // è·å–åƒµå°¸çš„ç½‘æ ¼åæ ‡
                 Vector3Int center = new(cellX, row, 0);
-                // »ñÈ¡¿ÉÖÖÖ²»Ò½ıµÄ×ø±ê
+                // è·å–å¯ç§æ¤ç°çƒ¬çš„åæ ‡
                 bool findCellToPlaceCharred = TryFindCellAroundCenter(prefabPlant, center, out Vector3Int target);
                 if (findCellToPlaceCharred)
                 {
-                    // ÖÖÖ²»Ò½ıÖ²Îï
+                    // ç§æ¤ç°çƒ¬æ¤ç‰©
                     if (ExecutePlacePlant(mapIndex, charredIndex, target))
                     {
                         nextPlaceTimeRemain = placeDuration;
@@ -245,11 +245,11 @@ public class PlantSpawner : MonoBehaviour
             }
         }
 
-        // ÏÈÑ¡¿¨£¨Ñ¡¿¨Ê§°Ü¾Í²»ÖØÖÃ¼ÆÊ±Æ÷£¬ÏÂÖ¡¼ÌĞø³¢ÊÔ£¬±ÜÃâ¿Õ×ª 5 Ãë£©
+        // å…ˆé€‰å¡ï¼ˆé€‰å¡å¤±è´¥å°±ä¸é‡ç½®è®¡æ—¶å™¨ï¼Œä¸‹å¸§ç»§ç»­å°è¯•ï¼Œé¿å…ç©ºè½¬ 5 ç§’ï¼‰
         int seedIndex = ChooseSeedIndex();
         if (seedIndex < 0)
         {
-            // ËùÓĞ¿¨¶¼²»¿ÉÓÃ ¡ú ²»ÖØÖÃ¼ÆÊ±£¬ÉÔºóÔÙÊÔ
+            // æ‰€æœ‰å¡éƒ½ä¸å¯ç”¨ â†’ ä¸é‡ç½®è®¡æ—¶ï¼Œç¨åå†è¯•
             return;
         }
 
@@ -258,23 +258,23 @@ public class PlantSpawner : MonoBehaviour
         {
             if (nextRemoveTimeRemain <= 0)
                 RemoveUselessPlant();
-            Debug.Log("ÎŞÎ»ÖÃ¿ÉÖÖÖ²£¬Ìø¹ı´Ë´ÎÖÖÖ²");
+            Debug.Log("æ— ä½ç½®å¯ç§æ¤ï¼Œè·³è¿‡æ­¤æ¬¡ç§æ¤");
             return;
         }
         mapIndex = Util.GetRowInMapIndex(cell.y, levelConfig.gridConfig);
         ExecutePlacePlant(mapIndex, seedIndex, cell);
 
-        // ÖØÖÃĞĞ¶¯¼ä¸ô
+        // é‡ç½®è¡ŒåŠ¨é—´éš”
         nextPlaceTimeRemain = placeDuration;
     }
 
     /// <summary>
-    /// ÔÚ center ÖÜÎ§ 3¡Á3 ÇøÓòÄÚÕÒµ½¿ÉÖÖÖ²µÄ¸ñ×Ó²¢²éÕÒ·¶Î§ÄÚ×î´ó½©Ê¬ÊıµÄ¸ñ×Ó
-    /// ÓÅÏÈË³Ğò£ºÖĞĞÄ ¡ú ÉÏÏÂ×óÓÒ ¡ú ËÄ¸ö½Ç¡£
+    /// åœ¨ center å‘¨å›´ 3Ã—3 åŒºåŸŸå†…æ‰¾åˆ°å¯ç§æ¤çš„æ ¼å­å¹¶æŸ¥æ‰¾èŒƒå›´å†…æœ€å¤§åƒµå°¸æ•°çš„æ ¼å­
+    /// ä¼˜å…ˆé¡ºåºï¼šä¸­å¿ƒ â†’ ä¸Šä¸‹å·¦å³ â†’ å››ä¸ªè§’ã€‚
     /// </summary>
     private bool TryFindCellAroundCenter(BasePlant prefabPlant, Vector3Int center, out Vector3Int result)
     {
-        // ÓÅÏÈË³Ğò£ºÖĞĞÄ¡¢ÉÏÏÂ¡¢×óÓÒ¡¢ËÄ½Ç
+        // ä¼˜å…ˆé¡ºåºï¼šä¸­å¿ƒã€ä¸Šä¸‹ã€å·¦å³ã€å››è§’
         int[] dx = { 0, 0, 0, -1, 1, -1, 1, -1, 1 };
         int[] dy = { 0, 1, -1, 0, 0, 1, 1, -1, -1 };
 
@@ -327,11 +327,11 @@ public class PlantSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Ñ¡¿¨£ºÑô¹â²»×ãÓÅÏÈÏòÈÕ¿û£»·ñÔò´Ó¿ÉÓÃµÄ¹¥»÷¿¨ÀïËæ»ú
+    /// é€‰å¡ï¼šé˜³å…‰ä¸è¶³ä¼˜å…ˆå‘æ—¥è‘µï¼›å¦åˆ™ä»å¯ç”¨çš„æ”»å‡»å¡é‡Œéšæœº
     /// </summary>
     private int ChooseSeedIndex()
     {
-        // Ñô¹â²»×ã£¬ÓÅÏÈÏòÈÕ¿û
+        // é˜³å…‰ä¸è¶³ï¼Œä¼˜å…ˆå‘æ—¥è‘µ
         if (sun < lowSunThreshold && producePlantIndex != -1)
         {
             if (IsCardUsable(producePlantIndex))
@@ -340,7 +340,7 @@ public class PlantSpawner : MonoBehaviour
                 return -1;
         }
 
-        // Ëæ»úÌôÒ»ÕÅ¿ÉÓÃ¿¨£¨ÅÅ³ıÏòÈÕ¿û£¬±ÜÃâÑô¹â³ä×ãÊ±ÂÒÖÖ£©
+        // éšæœºæŒ‘ä¸€å¼ å¯ç”¨å¡ï¼ˆæ’é™¤å‘æ—¥è‘µï¼Œé¿å…é˜³å…‰å……è¶³æ—¶ä¹±ç§ï¼‰
         List<int> candidates = new();
         for (int i = 0; i < plantSeed.Count; i++)
         {
@@ -354,30 +354,30 @@ public class PlantSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ÕÒÒ»¸ö¿ÉÖÖÖ²µÄ¸ñ×Ó¡£
+    /// æ‰¾ä¸€ä¸ªå¯ç§æ¤çš„æ ¼å­ã€‚
     /// </summary>
     private Vector3Int FindPlaceableCell(int seedIndex)
     {
-        // »ñÈ¡Ë÷Òı¶ÔÓ¦µÄÖ²Îï
+        // è·å–ç´¢å¼•å¯¹åº”çš„æ¤ç‰©
         BasePlant prefabPlant = plantSeed[seedIndex].prefab.GetComponent<BasePlant>();
-        // ÅĞ¶Ï¸ÃÖ²ÎïÊÇ·ñÎªÉú²úÀàÖ²Îï
+        // åˆ¤æ–­è¯¥æ¤ç‰©æ˜¯å¦ä¸ºç”Ÿäº§ç±»æ¤ç‰©
         bool isProducePlant = (seedIndex == producePlantIndex);
-        // Ëæ»úµØÍ¼
+        // éšæœºåœ°å›¾
         int randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
-        // µØÍ¼×îÓÒ²à
+        // åœ°å›¾æœ€å³ä¾§
         int maxCol = levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y;
-        // µØÍ¼×î×ó²à
+        // åœ°å›¾æœ€å·¦ä¾§
         int minCol = levelConfig.gridConfig.grids[randomMap].topLeftCorner.y;
 
-        // Èç¹ûÊÇÉú²úÀàÖ²Îï
+        // å¦‚æœæ˜¯ç”Ÿäº§ç±»æ¤ç‰©
         if (isProducePlant)
         {
-            // Ö±½ÓËæ»úÕÒÒ»¸ö¸ñ×ÓÖÖÏÂÈ¥
+            // ç›´æ¥éšæœºæ‰¾ä¸€ä¸ªæ ¼å­ç§ä¸‹å»
             return FindRandomCell(randomMap, prefabPlant, spawnerData.GetMinCol(plantSeed[seedIndex].objectType), spawnerData.GetMaxCol(plantSeed[seedIndex].objectType));
         }
         else
         {
-            // ¼ÆËãÈ¨ÖØ×î´óµÄĞĞ
+            // è®¡ç®—æƒé‡æœ€å¤§çš„è¡Œ
             int weightedRow = PickWeightedRow(randomMap);
             if (weightedRow >= 0)
             {
@@ -390,7 +390,7 @@ public class PlantSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸ù¾İÈ¨ÖØÑ¡ÔñÖÖÖ²ĞĞ
+    /// æ ¹æ®æƒé‡é€‰æ‹©ç§æ¤è¡Œ
     /// </summary>
     /// <returns></returns>
     private int PickWeightedRow(int mapIndex)
@@ -398,18 +398,18 @@ public class PlantSpawner : MonoBehaviour
         if (LevelRecorder.Instance == null)
             return -1;
 
-        // ¼ÆËã¸ÃµØÍ¼µÄ×ÜĞĞÊı£¨ÀıÈçµÚÒ»ÕÅµØÍ¼ ¶¥ 0 µ× 4 ÔòĞĞÊıÎª 5£©
+        // è®¡ç®—è¯¥åœ°å›¾çš„æ€»è¡Œæ•°ï¼ˆä¾‹å¦‚ç¬¬ä¸€å¼ åœ°å›¾ é¡¶ 0 åº• 4 åˆ™è¡Œæ•°ä¸º 5ï¼‰
         int rows = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x + 1;
-        // È¨ÖØÊı×é
+        // æƒé‡æ•°ç»„
         float[] weights = new float[rows];
-        // ±éÀúÃ¿Ò»ĞĞ¼ÆËãÍşĞ²È¨ÖØ
+        // éå†æ¯ä¸€è¡Œè®¡ç®—å¨èƒæƒé‡
         for (int y = 0; y < rows; y++)
         {
             weights[y] = LevelRecorder.Instance.CalculateThreat(y);
         }
-        // ¼ÆËã×ÜÈ¨ÖØ
+        // è®¡ç®—æ€»æƒé‡
         float totalWeight = weights.Sum();
-        // Ëæ»ú roll Ò»¸öÖµ
+        // éšæœº roll ä¸€ä¸ªå€¼
         float roll = UnityEngine.Random.Range(0f, totalWeight);
         float cumulative = 0f;
         for (int y = 0; y < rows; y++)
@@ -417,15 +417,15 @@ public class PlantSpawner : MonoBehaviour
             cumulative += weights[y];
             if (roll <= cumulative) return y;
         }
-        return rows - 1; // ¶µµ×
+        return rows - 1; // å…œåº•
     }
 
     /// <summary>
-    /// ÔÚÖ¸¶¨ĞĞµÄÁĞ·¶Î§ÄÚËæ»úÕÒ¿ÉÖÖÖ²¸ñ
+    /// åœ¨æŒ‡å®šè¡Œçš„åˆ—èŒƒå›´å†…éšæœºæ‰¾å¯ç§æ¤æ ¼
     /// </summary>
     private Vector3Int FindCellInRow(BasePlant prefabPlant, int row, int minCol, int maxCol)
     {
-        // ÊÕ¼¯¸ÃĞĞËùÓĞ¿ÉÖÖÖ²µÄÁĞ
+        // æ”¶é›†è¯¥è¡Œæ‰€æœ‰å¯ç§æ¤çš„åˆ—
         List<int> validCols = new();
         for (int x = minCol; x < maxCol; x++)
         {
@@ -445,7 +445,7 @@ public class PlantSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ·¶Î§ÄÚËæ»úÕÒ¿ÉÖÖÖ²¸ñ
+    /// èŒƒå›´å†…éšæœºæ‰¾å¯ç§æ¤æ ¼
     /// </summary>
     private Vector3Int FindRandomCell(int mapIndex, BasePlant prefabPlant, int minCol, int maxCol)
     {
@@ -595,7 +595,7 @@ public class PlantSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Ö²Îï»ñÈ¡¹±Ï×
+    /// æ¤ç‰©è·å–è´¡çŒ®
     /// </summary>
     /// <param name="cellPosition"></param>
     /// <param name="contribution"></param>
@@ -613,23 +613,23 @@ public class PlantSpawner : MonoBehaviour
         Vector3Int removePosition = Vector3Int.zero;
         bool found = false;
 
-        // Ñô¹â¹ıÊ£
+        // é˜³å…‰è¿‡å‰©
         bool sunOverflow = sun > removeProduceSunThreshold;
-        // ²úÄÜ¹ıÊ£
+        // äº§èƒ½è¿‡å‰©
         bool produceOverflow = producePlantCount > existProducePlantAtLease;
-        // ÎÈ¶¨Êä³ö¹ıÊ£
+        // ç¨³å®šè¾“å‡ºè¿‡å‰©
         bool attackerOverflow = stableAttackPlants > overflowAttackPlant;
 
-        // ÅĞ¶Ïµ±Ç°´¦ÓÚÄÄ¸ö¹æÔò
-        // R1£ºÑô¹â¶à + ÏòÈÕ¿û¶à ¡ú ²ùÏòÈÕ¿û
-        // R2£ºÏòÈÕ¿ûÉÙ + ¹¥»÷¶à ¡ú ²ù¸ß±£Áô¼¶¹¥»÷ĞÍ
-        // R3£ºÆäËü ¡ú ²ù·Ç¸ß±£Áô¼¶
+        // åˆ¤æ–­å½“å‰å¤„äºå“ªä¸ªè§„åˆ™
+        // R1ï¼šé˜³å…‰å¤š + å‘æ—¥è‘µå¤š â†’ é“²å‘æ—¥è‘µ
+        // R2ï¼šå‘æ—¥è‘µå°‘ + æ”»å‡»å¤š â†’ é“²é«˜ä¿ç•™çº§æ”»å‡»å‹
+        // R3ï¼šå…¶å®ƒ â†’ é“²éé«˜ä¿ç•™çº§
         bool ruleR1 = sunOverflow && produceOverflow;
         bool ruleR2 = !produceOverflow && attackerOverflow;
 
         foreach (var item in plantContributionDict)
         {
-            // ĞÂÊÖ±£»¤
+            // æ–°æ‰‹ä¿æŠ¤
             if (Time.time - item.Value.placeTime < minAliveTime)
                 continue;
 
@@ -640,17 +640,17 @@ public class PlantSpawner : MonoBehaviour
 
             if (ruleR1)
             {
-                // R1£ºÖ»²ùÏòÈÕ¿û
+                // R1ï¼šåªé“²å‘æ—¥è‘µ
                 canRemove = isProduce;
             }
             else if (ruleR2)
             {
-                // R2£ºÖ»²ù¸ß±£Áô¼¶¹¥»÷ĞÍ
+                // R2ï¼šåªé“²é«˜ä¿ç•™çº§æ”»å‡»å‹
                 canRemove = isTopKeep;
             }
             else
             {
-                // R3£º²ù·Ç¸ß±£Áô¼¶
+                // R3ï¼šé“²éé«˜ä¿ç•™çº§
                 canRemove = !isTopKeep;
             }
 
@@ -664,7 +664,7 @@ public class PlantSpawner : MonoBehaviour
             }
         }
 
-        // ÎŞÂÛÊÇ·ñÕÒµ½£¬¶¼ÖØÖÃÀäÈ´£¬±ÜÃâÃ¿Ö¡ÖØÊÔ
+        // æ— è®ºæ˜¯å¦æ‰¾åˆ°ï¼Œéƒ½é‡ç½®å†·å´ï¼Œé¿å…æ¯å¸§é‡è¯•
         nextRemoveTimeRemain = spawnerData.updateUselessPlantDuration;
 
         if (found)

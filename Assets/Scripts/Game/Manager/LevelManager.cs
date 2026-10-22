@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -32,15 +32,15 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ´«ËÍ´ø
+    /// ä¼ é€å¸¦
     /// </summary>
     public RectTransform conveyorBelt;
     /// <summary>
-    /// ÖÖ×Ó¿¨²Û
+    /// ç§å­å¡æ§½
     /// </summary>
     public RectTransform seedBank;
     /// <summary>
-    /// ÖÖ×ÓÑ¡È¡²Û
+    /// ç§å­é€‰å–æ§½
     /// </summary>
     public RectTransform seedChooser;
 
@@ -56,33 +56,33 @@ public class LevelManager : MonoBehaviour
     public bool inStartAnimating;
 
     /// <summary>
-    /// Ñ¡¿¨Ê±ÒôÀÖ
+    /// é€‰å¡æ—¶éŸ³ä¹
     /// </summary>
     [SerializeField] private AudioClip selectMusic;
     /// <summary>
-    /// ÓÎÏ·½áÊø½çÃæ
+    /// æ¸¸æˆç»“æŸç•Œé¢
     /// </summary>
     [SerializeField] private GameObject gameOverBoard;
 
     /// <summary>
-    /// ³õÊ¼Ö²ÎïÁĞ±í
+    /// åˆå§‹æ¤ç‰©åˆ—è¡¨
     /// </summary>
     [SerializeField] private GameObject[] originPlantList;
 
     /// <summary>
-    /// ½©Ê¬Éú³ÉÆ÷
+    /// åƒµå°¸ç”Ÿæˆå™¨
     /// </summary>
     public ZombieSpawner zombieSpawner;
     /// <summary>
-    /// Ê¤Àû½±±­
+    /// èƒœåˆ©å¥–æ¯
     /// </summary>
     [SerializeField] private GameObject trophy;
     /// <summary>
-    /// ÊÇ·ñÉú³É½±±­
+    /// æ˜¯å¦ç”Ÿæˆå¥–æ¯
     /// </summary>
     public bool spawnTrophy;
     /// <summary>
-    /// ¹Ø¿¨ÅäÖÃ
+    /// å…³å¡é…ç½®
     /// </summary>
     public LevelConfig levelConfig;
 
@@ -93,9 +93,9 @@ public class LevelManager : MonoBehaviour
         set
         {
             lastWaveSpawn = value;
-            // »ñÈ¡³¡ÉÏËùÓĞ½©Ê¬
+            // è·å–åœºä¸Šæ‰€æœ‰åƒµå°¸
             GameObject[] allZombies = GameObject.FindGameObjectsWithTag("Zombie");
-            // ÎªÃ¿¸ö½©Ê¬×¢²áÊÂ¼ş
+            // ä¸ºæ¯ä¸ªåƒµå°¸æ³¨å†Œäº‹ä»¶
             foreach (var zombie in allZombies)
             {
                 SubscribeForLastWaveZombie(zombie);
@@ -106,11 +106,11 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private Light2D ambientLighting;
 
     /// <summary>
-    /// ¿ªÊ¼°´Å¥
+    /// å¼€å§‹æŒ‰é’®
     /// </summary>
     [SerializeField] private StartButton startButton;
     /// <summary>
-    /// Ê±»º°´Å¥
+    /// æ—¶ç¼“æŒ‰é’®
     /// </summary>
     [SerializeField] private Button timeDecelerationButton;
 
@@ -123,12 +123,12 @@ public class LevelManager : MonoBehaviour
     public bool selectedProp;
 
     /// <summary>
-    /// ¸±¹Ù
+    /// å‰¯å®˜
     /// </summary>
     public AdjutantType adjutant;
     private Color adjutantColor;
     /// <summary>
-    /// Íæ¼ÒÕóÓª
+    /// ç©å®¶é˜µè¥
     /// </summary>
     public PlayerFaction playerFaction;
     [SerializeField] private GameObject minimap;
@@ -159,7 +159,7 @@ public class LevelManager : MonoBehaviour
 
     private int currentWave;
     /// <summary>
-    /// ÓÃÓÚ´¥·¢ÔöÔ®Ö²Îï
+    /// ç”¨äºè§¦å‘å¢æ´æ¤ç‰©
     /// </summary>
     public int CurrentWave
     {
@@ -252,25 +252,25 @@ public class LevelManager : MonoBehaviour
         }
         PauseManager.Instance.timeDecelerationText = timeDecelerationButton.GetComponent<TMP_Text>();
 
-        // ÖØÖÃ±êÖ¾±äÁ¿
+        // é‡ç½®æ ‡å¿—å˜é‡
         gameover = false;
         spawnTrophy = false;
         lastWaveSpawn = false;
         selectedSeed = false;
         isStart = false;
 
-        // »ñÈ¡Ñ¡Ïî¿¨
+        // è·å–é€‰é¡¹å¡
         optionMenu = GlobalManager.Instance.ui.GetOptionMenu();
 
-        // ×¢²áÊÂ¼ş
+        // æ³¨å†Œäº‹ä»¶
         GameEvents.OnSunManagerInitial += NatureSunSpawn;
 
-        // ½«È«¾Ö±äÁ¿ÖĞµÄÓÎÏ·ÖĞÉèÎª false
+        // å°†å…¨å±€å˜é‡ä¸­çš„æ¸¸æˆä¸­è®¾ä¸º false
         GlobalManager.Instance.InTheGame = false;
 
         LevelPackage levelPackage = GlobalManager.Instance.currentLevelPackage;
 
-        // ´ÓÈ«¾Ö¹ÜÀíÖĞ»ñÈ¡µ±Ç°¹Ø¿¨ÅäÖÃ
+        // ä»å…¨å±€ç®¡ç†ä¸­è·å–å½“å‰å…³å¡é…ç½®
         levelConfig = levelPackage.levelConfig;
         AdjutantType adjutantType = levelPackage.Adjutant;
         adjutant = adjutantType;
@@ -344,7 +344,7 @@ public class LevelManager : MonoBehaviour
         levelNameTween?.Kill();
         levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f).SetLink(gameObject);
 
-        // Éú³É½©Ê¬Ô¤ÀÀ
+        // ç”Ÿæˆåƒµå°¸é¢„è§ˆ
         int zombieTypeCount = levelConfig.zombieList.Count;
         float y = UnityEngine.Random.Range(-2.46f, 1.64f);
         int sortLayer = zombieTypeCount;
@@ -369,21 +369,21 @@ public class LevelManager : MonoBehaviour
             zombies[i].GetComponent<SortingGroup>().sortingOrder = i;
         }
 
-        // Éú³ÉÄ¹±®
+        // ç”Ÿæˆå¢“ç¢‘
         TombstoneManager.Instance.SpawnTombstone();
 
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
 
-        // ²¥·ÅÑ¡¿¨ÒôÀÖ
+        // æ’­æ”¾é€‰å¡éŸ³ä¹
         AudioManager.Instance.bgmPlayer.PlayMusic(selectMusic);
         if (selectedSeedCoroutine != null)
             StopCoroutine(selectedSeedCoroutine);
 
-        TextController.Instance.ShowText($"µ±Ç°ÄÑ¶È£º{DifficultManager.DifficultName}", DifficultManager.Color);
+        TextController.Instance.ShowText($"å½“å‰éš¾åº¦ï¼š{DifficultManager.DifficultName}", DifficultManager.Color);
 
         if (levelConfig.selectable)
         {
-            // ¿ªÆôÑ¡¿¨Ğ­³Ì
+            // å¼€å¯é€‰å¡åç¨‹
             selectedSeedCoroutine = StartCoroutine(SelectedSeed());
         }
         else
@@ -406,7 +406,7 @@ public class LevelManager : MonoBehaviour
         spawnTrophy = true;
         GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
         trophy.transform.position = new Vector3(0, 0);
-        // Ëæ»úÆ«ÒÆ
+        // éšæœºåç§»
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
         Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
         Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
@@ -433,7 +433,7 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇåÀí½©Ê¬ÉíÉÏµÄÊÂ¼ş£¨µ±´òµ½×îºóÒ»²¨Ê±£©
+    /// æ¸…ç†åƒµå°¸èº«ä¸Šçš„äº‹ä»¶ï¼ˆå½“æ‰“åˆ°æœ€åä¸€æ³¢æ—¶ï¼‰
     /// </summary>
     private void CleanupZombieEvents()
     {
@@ -455,15 +455,15 @@ public class LevelManager : MonoBehaviour
 
     IEnumerator SelectedSeed()
     {
-        // ²»¿ÉÊÓ²ù×Ó²Û
+        // ä¸å¯è§†é“²å­æ§½
         normalUI.SetActive(false);
 
-        // ×¢Òâ£¡£¡£¡ÕâÀïÒ»¶¨ÒªÖØÖÃÊ±¼ä£¡£¡£¡
+        // æ³¨æ„ï¼ï¼ï¼è¿™é‡Œä¸€å®šè¦é‡ç½®æ—¶é—´ï¼ï¼ï¼
         Time.timeScale = PauseManager.Instance.GameSpeed;
 
         yield return new WaitForSeconds(0.75f);
 
-        // ÒÆ¶¯Ïà»ú
+        // ç§»åŠ¨ç›¸æœº
         CameraEvents.OnSelectSeed?.Invoke();
         yield return new WaitForSeconds(2f);
 
@@ -473,7 +473,7 @@ public class LevelManager : MonoBehaviour
 
     IEnumerator UnSelectedSeed()
     {
-        // ²»¿ÉÊÓ²ù×Ó²Û
+        // ä¸å¯è§†é“²å­æ§½
         normalUI.SetActive(false);
         yield return null;
         if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
@@ -481,11 +481,11 @@ public class LevelManager : MonoBehaviour
             seedChooser.transform.position = new(transform.position.x, -9999);
             SeedManager.Instance.ChooseOriginSeed(levelConfig.originSeedID);
         }
-        // ×¢Òâ£¡£¡£¡ÕâÀïÒ»¶¨ÒªÖØÖÃÊ±¼ä£¡£¡£¡
+        // æ³¨æ„ï¼ï¼ï¼è¿™é‡Œä¸€å®šè¦é‡ç½®æ—¶é—´ï¼ï¼ï¼
         Time.timeScale = PauseManager.Instance.GameSpeed;
 
         yield return new WaitForSeconds(0.75f);
-        // ÒÆ¶¯Ïà»ú
+        // ç§»åŠ¨ç›¸æœº
         CameraEvents.OnSelectSeed?.Invoke();
         yield return new WaitForSeconds(2f);
 
@@ -561,12 +561,12 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// µ±½©Ê¬ÔÚ×îºóÒ»²¨ºóËÀÍö
+    /// å½“åƒµå°¸åœ¨æœ€åä¸€æ³¢åæ­»äº¡
     /// </summary>
     /// <param name="obj"></param>
     public void WhenZombieDieInLastWave(GameObject obj)
     {
-        // Èç¹û³¡ÉÏÃ»ÓĞ½©Ê¬ÇÒÎ´Éú³É½±±­
+        // å¦‚æœåœºä¸Šæ²¡æœ‰åƒµå°¸ä¸”æœªç”Ÿæˆå¥–æ¯
         if (zombieSpawner.zombieList.Count == 0 && !spawnTrophy)
         {
             if (playerFaction == PlayerFaction.Plant)
@@ -583,7 +583,7 @@ public class LevelManager : MonoBehaviour
         spawnTrophy = true;
         GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
         trophy.transform.position = obj.transform.position;
-        // Ëæ»úÆ«ÒÆ
+        // éšæœºåç§»
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
         Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
         if (targetPosition.x > 4.5f)
@@ -612,42 +612,42 @@ public class LevelManager : MonoBehaviour
 
     private void LevelCompleted()
     {
-        // Èç¹ûÊÇÃ°ÏÕÄ£Ê½
+        // å¦‚æœæ˜¯å†’é™©æ¨¡å¼
         if (levelConfig.type == LevelType.Advantage)
         {
-            // ÉèÖÃÍ¨¹ØĞÅÏ¢
+            // è®¾ç½®é€šå…³ä¿¡æ¯
             GlobalManager.Instance.advantureCompleted[levelConfig.levelID - 1] = true;
-            // Èç¹ûÏÂÒ»¹ØÎ´½âËø
+            // å¦‚æœä¸‹ä¸€å…³æœªè§£é”
             if (levelConfig.levelID == GlobalManager.Instance.unlockAdvantageLevel)
             {
                 GlobalManager.Instance.unlockAdvantageLevel++;
             }
-            // µÚÈı¹Ø½áÊø»ñµÃÊÖÍÆ³µ
+            // ç¬¬ä¸‰å…³ç»“æŸè·å¾—æ‰‹æ¨è½¦
             if (levelConfig.levelID == 3)
                 GlobalManager.Instance.unLockWheelBarrow = true;
         }
-        // Èç¹ûÊÇÃÔÄãÓÎÏ·
+        // å¦‚æœæ˜¯è¿·ä½ æ¸¸æˆ
         else if (levelConfig.type == LevelType.MiniGame)
         {
-            // ÉèÖÃÍ¨¹ØĞÅÏ¢
+            // è®¾ç½®é€šå…³ä¿¡æ¯
             GlobalManager.Instance.miniGameCompleted[levelConfig.levelID - 1] = true;
         }
-        // Èç¹ûÊÇÌôÕ½Ä£Ê½
+        // å¦‚æœæ˜¯æŒ‘æˆ˜æ¨¡å¼
         else if (levelConfig.type == LevelType.Challenge)
         {
-            // ÉèÖÃÍ¨¹ØĞÅÏ¢
+            // è®¾ç½®é€šå…³ä¿¡æ¯
             GlobalManager.Instance.challengeCompleted[levelConfig.levelID - 1] = true;
         }
-        // Èç¹ûÊÇÕ½ÒÛÄ£Ê½
+        // å¦‚æœæ˜¯æˆ˜å½¹æ¨¡å¼
         else if (levelConfig.type == LevelType.Campaign)
         {
-            // ÉèÖÃÍ¨¹ØĞÅÏ¢
+            // è®¾ç½®é€šå…³ä¿¡æ¯
             GlobalManager.Instance.campaignCompleted[levelConfig.levelID - 1] = true;
         }
 
         if (levelConfig.unLockPlantsID.Length > 0)
         {
-            // ÉèÖÃÖ²Îï½âËøĞÅÏ¢
+            // è®¾ç½®æ¤ç‰©è§£é”ä¿¡æ¯
             for (int i = 0; i < levelConfig.unLockPlantsID.Length; i++)
             {
                 GlobalManager.Instance.unlockPlant[levelConfig.unLockPlantsID[i]] = true;
@@ -656,7 +656,7 @@ public class LevelManager : MonoBehaviour
         }
         if (levelConfig.encounteredZombiesId.Length > 0)
         {
-            // ÉèÖÃ½©Ê¬½âËøĞÅÏ¢
+            // è®¾ç½®åƒµå°¸è§£é”ä¿¡æ¯
             for (int i = 0; i < levelConfig.encounteredZombiesId.Length; i++)
             {
                 GlobalManager.Instance.encounteredZombie[levelConfig.encounteredZombiesId[i]] = true;
@@ -670,12 +670,12 @@ public class LevelManager : MonoBehaviour
 
     private IEnumerator SpawnCrateIEnumerator()
     {
-        // Ìí¼Ó×î´óÖØÊÔ´ÎÊıÏŞÖÆ
+        // æ·»åŠ æœ€å¤§é‡è¯•æ¬¡æ•°é™åˆ¶
         int MAX_RETRY_COUNT = 100;
 
         while (true)
         {
-            // Èç¹ûÃ»ÓĞºÏ·¨Î»ÖÃ£¬µÈ´ıºóÌø¹ı±¾´ÎÉú³É
+            // å¦‚æœæ²¡æœ‰åˆæ³•ä½ç½®ï¼Œç­‰å¾…åè·³è¿‡æœ¬æ¬¡ç”Ÿæˆ
             if (!GridManager.Instance.ExistLegalGridToPlaceCrate())
             {
                 yield return new WaitForSeconds(levelConfig.spawnCrateDuration);
@@ -687,13 +687,13 @@ public class LevelManager : MonoBehaviour
             int retryCount = 0;
             Vector3Int cellPosition = new(0, 0);
 
-            // Ìí¼ÓÖØÊÔ´ÎÊıÏŞÖÆ
+            // æ·»åŠ é‡è¯•æ¬¡æ•°é™åˆ¶
             do
             {
-                // Èç¹ûÖØÊÔ´ÎÊı¹ı¶à£¬Ö±½ÓÌø³öÑ­»·
+                // å¦‚æœé‡è¯•æ¬¡æ•°è¿‡å¤šï¼Œç›´æ¥è·³å‡ºå¾ªç¯
                 if (retryCount >= MAX_RETRY_COUNT)
                 {
-                    Debug.LogWarning("ÎŞ·¨ÕÒµ½ºÏ·¨Î»ÖÃÉú³ÉÏä×Ó£¬Ìø¹ı±¾´ÎÉú³É");
+                    Debug.LogWarning("æ— æ³•æ‰¾åˆ°åˆæ³•ä½ç½®ç”Ÿæˆç®±å­ï¼Œè·³è¿‡æœ¬æ¬¡ç”Ÿæˆ");
                     break;
                 }
 
@@ -706,7 +706,7 @@ public class LevelManager : MonoBehaviour
                 retryCount++;
             } while (!GridManager.Instance.CheckCratePlaceable(cellPosition));
 
-            // Èç¹ûÕÒµ½ÁËºÏ·¨Î»ÖÃ²ÅÉú³É
+            // å¦‚æœæ‰¾åˆ°äº†åˆæ³•ä½ç½®æ‰ç”Ÿæˆ
             if (retryCount < MAX_RETRY_COUNT)
             {
                 if (levelConfig.mapConfig.maps[randomMap].onRoof)
@@ -730,16 +730,16 @@ public class LevelManager : MonoBehaviour
 
     private void NatureSunSpawn()
     {
-        // Ö»ÓĞ°×Ìì²Å×ÔÈ»Éú³ÉÑô¹â
+        // åªæœ‰ç™½å¤©æ‰è‡ªç„¶ç”Ÿæˆé˜³å…‰
         SunManager.Instance.NaturalSun = levelConfig.mapConfig.spawnSun;
     }
 
     public void GameStart()
     {
         inStartAnimating = false;
-        // ³õÊ¼Ïä×Ó
+        // åˆå§‹ç®±å­
         OriginCrate(levelConfig.originCrates);
-        // ÖÖÖ²³õÊ¼Ö²Îï
+        // ç§æ¤åˆå§‹æ¤ç‰©
         ReforcementPlant(levelConfig.originPlants);
 
         if (!levelConfig.zombieFaction)
@@ -756,7 +756,7 @@ public class LevelManager : MonoBehaviour
                         wateringCanBank.gameObject.SetActive(false);
                     if (wheelBarrowBank != null)
                     {
-                        // ÅĞ¶ÏÊÇ·ñÓĞÊÖÍÆ³µ
+                        // åˆ¤æ–­æ˜¯å¦æœ‰æ‰‹æ¨è½¦
                         if (GlobalManager.Instance.unLockWheelBarrow && levelConfig.wheelBarrowUseable)
                         {
                             wheelBarrowBank.gameObject.SetActive(true);
@@ -777,17 +777,17 @@ public class LevelManager : MonoBehaviour
             }
         }
 
-        // ÅĞ¶ÏÊÇ·ñÉú³ÉÏä×Ó
+        // åˆ¤æ–­æ˜¯å¦ç”Ÿæˆç®±å­
         if (levelConfig.spawnCrate)
             SpawnCrate();
         if (levelConfig.disposableSeeds.Count > 0)
         {
-            // Éú³ÉÒ»´ÎĞÔ¿¨Æ¬
+            // ç”Ÿæˆä¸€æ¬¡æ€§å¡ç‰‡
             StartCoroutine(SpawnDisposableSeed());
         }
         if (levelConfig.conveyorBeltPlants.Count > 0)
         {
-            // Éú³É´«ËÍ´ø¿¨Æ¬
+            // ç”Ÿæˆä¼ é€å¸¦å¡ç‰‡
             StartCoroutine(EnableConveyorBelt());
         }
     }
@@ -894,13 +894,13 @@ public class LevelManager : MonoBehaviour
     private SeedData GetWeightedSeedData()
     {
         List<DisposableSeedWithWeight> seeds = levelConfig.disposableSeeds;
-        // »ñÈ¡µ±Ç°¿ÉÑ¡È¡Ö²ÎïµÄÈ¨ÖØ
+        // è·å–å½“å‰å¯é€‰å–æ¤ç‰©çš„æƒé‡
         List<int> weights = seeds.Select(z => z.weight).ToList();
-        // »ñÈ¡È¨ÖØºÏ
+        // è·å–æƒé‡åˆ
         int sumWeight = weights.Sum();
-        // Ëæ»ú³éÈ¡Ò»¸öÊıÈ»ºó¸ù¾İÕâ¸öÊıÂäÔÚÄÄ¸öÈ¨ÖØÇøÀ´Ñ¡È¡Ö²Îï
+        // éšæœºæŠ½å–ä¸€ä¸ªæ•°ç„¶åæ ¹æ®è¿™ä¸ªæ•°è½åœ¨å“ªä¸ªæƒé‡åŒºæ¥é€‰å–æ¤ç‰©
         int random = UnityEngine.Random.Range(0, sumWeight);
-        // µ±Ç°È¨ÖØÇø
+        // å½“å‰æƒé‡åŒº
         int current = 0;
         for (int i = 0; i < seeds.Count; i++)
         {
@@ -910,7 +910,7 @@ public class LevelManager : MonoBehaviour
                 return seeds[i].seed;
             }
         }
-        // ±£µ×£¨Ò»°ã²»»áÖ´ĞĞµ½Õâ£©
+        // ä¿åº•ï¼ˆä¸€èˆ¬ä¸ä¼šæ‰§è¡Œåˆ°è¿™ï¼‰
         return seeds.Last().seed;
     }
 
@@ -923,7 +923,7 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Îª×îºóÒ»²¨½©Ê¬×¢²áÊÂ¼ş
+    /// ä¸ºæœ€åä¸€æ³¢åƒµå°¸æ³¨å†Œäº‹ä»¶
     /// </summary>
     /// <param name="zombie"></param>
     public void SubscribeForLastWaveZombie(GameObject zombie)

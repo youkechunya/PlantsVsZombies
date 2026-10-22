@@ -1,7 +1,7 @@
-using UnityEngine;
+锘縰sing UnityEngine;
 
 /// <summary>
-/// 有些物体只能靠动画返回对象池
+/// 鏈変簺鐗╀綋鍙兘闈犲姩鐢昏繑鍥炲璞℃睜
 /// </summary>
 public class ReturnToPoolByAnimator : MonoBehaviour
 {

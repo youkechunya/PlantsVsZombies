@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+Ôªøusing System.Collections.Generic;
 using UnityEngine;
 
 public class ExplosionProjectile : Cabbage
@@ -8,7 +8,7 @@ public class ExplosionProjectile : Cabbage
     [SerializeField] protected float explosionRange;
     [SerializeField] protected int explosionDamage;
     /// <summary>
-    /// …À∫¶À•ºı
+    /// ‰º§ÂÆ≥Ë°∞Âáè
     /// </summary>
     [SerializeField] protected bool attenuation;
 

@@ -1,19 +1,19 @@
-using System.Linq;
+ï»¿using System.Linq;
 using UnityEngine;
 
 public class Armor : MonoBehaviour
 {
-    [Header("·À¾ßÅäÖÃ")]
+    [Header("é˜²å…·é…ç½®")]
     [SerializeField] private ArmorData primaryArmor;
     [SerializeField] private ArmorData secondaryArmor;
 
     /// <summary>
-    /// ·À¾ßÁĞ±íÓë·À¾ßÓÅÏÈ¼¶
+    /// é˜²å…·åˆ—è¡¨ä¸é˜²å…·ä¼˜å…ˆçº§
     /// </summary>
     [SerializeField] private ArmorData[] armors;
 
     /// <summary>
-    /// ±¾Ìå
+    /// æœ¬ä½“
     /// </summary>
     private BaseZombie character;
 
@@ -23,7 +23,7 @@ public class Armor : MonoBehaviour
 
         if (primaryArmor == null && secondaryArmor == null)
         {
-            Debug.LogError("Î´ÉèÖÃÈÎºÎ·À¾ß£¡");
+            Debug.LogError("æœªè®¾ç½®ä»»ä½•é˜²å…·ï¼");
             return;
         }
 
@@ -32,11 +32,11 @@ public class Armor : MonoBehaviour
 
         if (!hasPrimary && !hasSecondary)
         {
-            Debug.LogError("ËùÓĞ·À¾ßµÄ armor ÒıÓÃÎª¿Õ£¡");
+            Debug.LogError("æ‰€æœ‰é˜²å…·çš„ armor å¼•ç”¨ä¸ºç©ºï¼");
             return;
         }
 
-        // Ä¬ÈÏ¶şÀà·À¾ßÓÅÏÈ±»¹¥»÷
+        // é»˜è®¤äºŒç±»é˜²å…·ä¼˜å…ˆè¢«æ”»å‡»
         if (!hasSecondary && hasPrimary)
             armors = new[] { primaryArmor };
         else if (hasSecondary && !hasPrimary)
@@ -55,7 +55,7 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// ÊÜµ½ÉËº¦
+    /// å—åˆ°ä¼¤å®³
     /// </summary>
     /// <param name="attacker"></param>
     /// <param name="damage"></param>
@@ -63,42 +63,42 @@ public class Armor : MonoBehaviour
     /// <param name="damageType"></param>
     public void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
-        // ±éÀú·À¾ßÁĞ±í
+        // éå†é˜²å…·åˆ—è¡¨
         if (armors.All(a => a.currentHP <= 0))
         {
             character.TakeDamage(attacker, damage, hitPoint, DamageType.True);
             return;
         }
 
-        // »ñÈ¡µ±Ç°·À¾ß
+        // è·å–å½“å‰é˜²å…·
         var activeArmor = armors.FirstOrDefault(a => a.currentHP > 0);
 
         if (activeArmor == null)
             return;
 
-        // Èç¹ûµ±Ç°Îª¶şÀà·À¾ß
+        // å¦‚æœå½“å‰ä¸ºäºŒç±»é˜²å…·
         if (activeArmor.type == ArmorData.ArmorType.II)
         {
-            // Èç¹ûÊÇ´©Í¸ÉËº¦
+            // å¦‚æœæ˜¯ç©¿é€ä¼¤å®³
             if (damageType == DamageType.Penetrate)
             {
-                // ËÑË÷Ò»Àà·À¾ß
+                // æœç´¢ä¸€ç±»é˜²å…·
                 activeArmor = armors.FirstOrDefault(a => a.type == ArmorData.ArmorType.I && a.currentHP > 0);
-                // Èç¹û´æÔÚÒ»Àà·À¾ß
+                // å¦‚æœå­˜åœ¨ä¸€ç±»é˜²å…·
                 if (activeArmor != null)
                 {
                     ArmorDefend(activeArmor, attacker, damage, hitPoint);
                 }
-                // ±¾Ìå³ĞÊÜÉËº¦
+                // æœ¬ä½“æ‰¿å—ä¼¤å®³
                 else
                 {
                     character.TakeDamage(attacker, damage, hitPoint, DamageType.True);
                 }
             }
-            // Èç¹û²»ÊÇ´©Í¸ÉËº¦ÇÒÎª¶şÀà·À¾ß£¬ÔòÅĞ¶Ï½Ç¶ÈÓÉ¾ö¶¨ÓÉ·À¾ß»¹ÊÇ±¾Ìå³ĞÊÜÉËº¦
+            // å¦‚æœä¸æ˜¯ç©¿é€ä¼¤å®³ä¸”ä¸ºäºŒç±»é˜²å…·ï¼Œåˆ™åˆ¤æ–­è§’åº¦ç”±å†³å®šç”±é˜²å…·è¿˜æ˜¯æœ¬ä½“æ‰¿å—ä¼¤å®³
             else
             {
-                // Èç¹û±»¶şÀà·À¾ßµ²×¡ÔòÃâÒß´Ë´Î¹¥»÷µÄ¼õËÙÖĞ¶¾ºÍ±ù¶³Ğ§¹û
+                // å¦‚æœè¢«äºŒç±»é˜²å…·æŒ¡ä½åˆ™å…ç–«æ­¤æ¬¡æ”»å‡»çš„å‡é€Ÿä¸­æ¯’å’Œå†°å†»æ•ˆæœ
                 if (activeArmor.IsInDefenseRange(GetHitAngle(activeArmor.checkPoint, hitPoint)))
                 {
                     ArmorDefend(activeArmor, attacker, damage, hitPoint);
@@ -109,7 +109,7 @@ public class Armor : MonoBehaviour
                 }
             }
         }
-        // ·ñÔòÖ»Ê£Ò»Àà·À¾ß
+        // å¦åˆ™åªå‰©ä¸€ç±»é˜²å…·
         else
         {
             ArmorDefend(activeArmor, attacker, damage, hitPoint);
@@ -118,19 +118,19 @@ public class Armor : MonoBehaviour
 
     private void ArmorDefend(ArmorData activeArmor, GameObject attacker, int damage, Vector2 hitPoint)
     {
-        // ¼ÆËã·À¾ßÊÜµ½µÄÊµ¼ÊÉËº¦
+        // è®¡ç®—é˜²å…·å—åˆ°çš„å®é™…ä¼¤å®³
         int actualDamage = Mathf.Min(damage, activeArmor.currentHP);
-        // ¼ÆËãÒç³öÉËº¦
+        // è®¡ç®—æº¢å‡ºä¼¤å®³
         int overflow = damage - actualDamage;
         activeArmor.currentHP -= actualDamage;
         character.OnHealthBarUpdate?.Invoke();
-        // ²¥·ÅÊÜ»÷ÒôĞ§
+        // æ’­æ”¾å—å‡»éŸ³æ•ˆ
         PlayHitSound(activeArmor);
-        // ¸üĞÂ·À¾ßÍâ¹Û
+        // æ›´æ–°é˜²å…·å¤–è§‚
         UpdateAppearance(activeArmor);
         if (character.spawner != null)
         {
-            // ¸üĞÂ²¨³¤
+            // æ›´æ–°æ³¢é•¿
             UpdateWaveHP(actualDamage);
         }
 
@@ -157,7 +157,7 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// »ñÈ¡·À¾ßÊ£ÓàÑªÁ¿
+    /// è·å–é˜²å…·å‰©ä½™è¡€é‡
     /// </summary>
     /// <returns></returns>
     public int GetArmorHPRemain()
@@ -171,12 +171,12 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ÆËã¶Ôµ±Ç°²¨µÄÑªÁ¿Ó°Ïì
+    /// è®¡ç®—å¯¹å½“å‰æ³¢çš„è¡€é‡å½±å“
     /// </summary>
     /// <param name="actualDamage"></param>
     private void UpdateWaveHP(int actualDamage)
     {
-        // ÅĞ¶Ïµ±Ç°µĞÈËÊÇ·ñÔÚµ±Ç°²¨
+        // åˆ¤æ–­å½“å‰æ•Œäººæ˜¯å¦åœ¨å½“å‰æ³¢
         if (character.belongingWave != character.spawner.wave)
             return;
 
@@ -184,7 +184,7 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸üĞÂÍâ¹Û
+    /// æ›´æ–°å¤–è§‚
     /// </summary>
     /// <param name="activeArmor"></param>
     private void UpdateAppearance(ArmorData activeArmor)
@@ -193,7 +193,7 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÊÜ»÷ÒôĞ§
+    /// æ’­æ”¾å—å‡»éŸ³æ•ˆ
     /// </summary>
     /// <param name="activeArmor"></param>
     private void PlayHitSound(ArmorData activeArmor)
@@ -208,7 +208,7 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// »ñÈ¡ÊÜ»÷µãµ½·À¾ßµÄ½Ç¶È
+    /// è·å–å—å‡»ç‚¹åˆ°é˜²å…·çš„è§’åº¦
     /// </summary>
     /// <param name="hitPoint"></param>
     /// <returns></returns>
@@ -220,7 +220,7 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// ·À¾ßËğ»µ
+    /// é˜²å…·æŸå
     /// </summary>
     /// <param name="armor"></param>
     private void BreakArmor(ArmorData armor)
@@ -262,7 +262,7 @@ public class Armor : MonoBehaviour
     }
 
     /// <summary>
-    /// ·À¾ßÖ±½ÓÏûÊ§£¨Èç´ÅÁ¦¹½ÎüÈ¡ÌúÆ÷£©
+    /// é˜²å…·ç›´æ¥æ¶ˆå¤±ï¼ˆå¦‚ç£åŠ›è‡å¸å–é“å™¨ï¼‰
     /// </summary>
     /// <param name="name"></param>
     /// <returns></returns>

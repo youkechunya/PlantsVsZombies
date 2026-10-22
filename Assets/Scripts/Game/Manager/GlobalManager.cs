@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -13,7 +13,7 @@ public class GlobalManager : MonoBehaviour
 
         if (ui == null)
         {
-            Debug.Log("×¢Òâ£¡ÄãÃ»¹Ò ui ½Å±¾£¡");
+            Debug.Log("æ³¨æ„ï¼ä½ æ²¡æŒ‚ ui è„šæœ¬ï¼");
         }
 
         if (Instance == null)
@@ -41,13 +41,13 @@ public class GlobalManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ´æ´¢µ±Ç°Ñ¡ÖĞµÄ¹Ø¿¨Êı¾İ
+    /// å­˜å‚¨å½“å‰é€‰ä¸­çš„å…³å¡æ•°æ®
     /// </summary>
     public LevelPackage currentLevelPackage;
 
     [SerializeField] private bool inTheGame;
     /// <summary>
-    /// ÊÇ·ñÔÚ½øĞĞÓÎÏ·
+    /// æ˜¯å¦åœ¨è¿›è¡Œæ¸¸æˆ
     /// </summary>
     public bool InTheGame
     {

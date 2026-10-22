@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class AthenaCannon : StraightShotPlant
 {
@@ -33,7 +33,7 @@ public class AthenaCannon : StraightShotPlant
             {
                 if (obj.transform.position.x < 1.28f)
                 {
-                    // Àë¼ÒÃÅµÄ¾àÀë
+                    // ç¦»å®¶é—¨çš„è·ç¦»
                     float doorDistance = obj.transform.position.x + 3.5f;
                     if (doorDistance < minDoorDistance)
                     {

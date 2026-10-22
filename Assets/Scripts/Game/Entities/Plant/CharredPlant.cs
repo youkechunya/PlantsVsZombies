@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -6,7 +6,7 @@ public class CharredPlant : BasePlant, IAttackableCharacter
 {
     [SerializeField] protected float baseExplodeRange = 1.18f;
     /// <summary>
-    /// ±¬Õ¨·¶Î§
+    /// çˆ†ç‚¸èŒƒå›´
     /// </summary>
     [SerializeField] protected float explodeRange;
     public float ExplodeRange
@@ -17,22 +17,22 @@ public class CharredPlant : BasePlant, IAttackableCharacter
     protected HashSet<int> effectRows = new();
 
     /// <summary>
-    /// ±¬Õ¨Îï
+    /// çˆ†ç‚¸ç‰©
     /// </summary>
     [SerializeField] protected GameObject explosive;
     /// <summary>
-    /// ±¬Õ¨´¥·¢Æ÷
+    /// çˆ†ç‚¸è§¦å‘å™¨
     /// </summary>
     [FormerlySerializedAs("explosion")]
     [SerializeField] protected GameObject explosionTrigger;
     /// <summary>
-    /// ±¬Õ¨ÉùÒô
+    /// çˆ†ç‚¸å£°éŸ³
     /// </summary>
     [FormerlySerializedAs("sound")]
     [SerializeField] protected AudioClip explosionSound;
 
     /// <summary>
-    /// È·¶¨±¬Õ¨
+    /// ç¡®å®šçˆ†ç‚¸
     /// </summary>
     protected bool readyExplosion;
 
@@ -69,7 +69,7 @@ public class CharredPlant : BasePlant, IAttackableCharacter
     protected override void UpdateAction() { }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÌØÊâ±ä»¯
+    /// èµ„å†æå‡çš„ç‰¹æ®Šå˜åŒ–
     /// </summary>
     protected override void SpecialEffect()
     {

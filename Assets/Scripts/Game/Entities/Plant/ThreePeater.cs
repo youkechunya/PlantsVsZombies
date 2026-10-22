@@ -1,16 +1,16 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class ThreePeater : StraightShotPlant
 {
     /// <summary>
-    /// ·¢Éäµã
+    /// å‘å°„ç‚¹
     /// </summary>
     [SerializeField] protected Transform[] shootPointList;
 
     protected LevelConfig levelConfig;
     /// <summary>
-    /// Ã¿Ò»ĞĞµÄÆ«ÒÆ
+    /// æ¯ä¸€è¡Œçš„åç§»
     /// </summary>
     protected float eachRowYOffset;
 
@@ -89,23 +89,23 @@ public class ThreePeater : StraightShotPlant
         for (int j = 0; j < 3; j++)
         {
             float x = shootPoint.position.x;
-            // ·¢ÉäÍã¶¹
+            // å‘å°„è±Œè±†
             GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
-            // ÉèÖÃ³õÊ¼×ø±êºÍĞı×ª½Ç
+            // è®¾ç½®åˆå§‹åæ ‡å’Œæ—‹è½¬è§’
             pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
-            // »ñÈ¡×Óµ¯½Å±¾
+            // è·å–å­å¼¹è„šæœ¬
             BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-            // ×Óµ¯ËùÊôĞĞ
+            // å­å¼¹æ‰€å±è¡Œ
             int projectileRow = 0;
-            // ×Óµ¯ĞèÒª±»ÒÆ¶¯µ½µÄ y ×ø±ê
+            // å­å¼¹éœ€è¦è¢«ç§»åŠ¨åˆ°çš„ y åæ ‡
             float projectileChangeRowY = 0;
-            // ÊÇ·ñĞèÒª¸Ä±äĞĞ
+            // æ˜¯å¦éœ€è¦æ”¹å˜è¡Œ
             bool needChangeRow = false;
             switch (j)
             {
-                // ÉÏÒ»ĞĞ
+                // ä¸Šä¸€è¡Œ
                 case 0:
-                    // Èç¹ûµ±Ç°Îª×îÉÏÃæÒ»ĞĞ
+                    // å¦‚æœå½“å‰ä¸ºæœ€ä¸Šé¢ä¸€è¡Œ
                     if (row == levelConfig.gridConfig.grids[belongMap].topLeftCorner.x)
                     {
                         projectileRow = row;
@@ -119,15 +119,15 @@ public class ThreePeater : StraightShotPlant
                         needChangeRow = true;
                     }
                     break;
-                // ×ÔÉíËùÊôĞĞ
+                // è‡ªèº«æ‰€å±è¡Œ
                 case 1:
                     projectileRow = row;
                     projectileChangeRowY = transform.position.y;
                     needChangeRow = false;
                     break;
-                // ÏÂÒ»ĞĞ
+                // ä¸‹ä¸€è¡Œ
                 case 2:
-                    // Èç¹ûÔÚ×îºóÒ»ĞĞ£¨×îÏÂÃæÒ»ĞĞ£©
+                    // å¦‚æœåœ¨æœ€åä¸€è¡Œï¼ˆæœ€ä¸‹é¢ä¸€è¡Œï¼‰
                     if (row == edgeRowIndex)
                     {
                         projectileRow = row;

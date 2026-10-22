@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [CreateAssetMenu(menuName = "PVZ/Buff/HeatStroke")]
 public class HeatStroke : BuffEffectAsset
@@ -45,12 +45,12 @@ public class HeatStroke : BuffEffectAsset
                 return;
             if (buff == null)
             {
-                Debug.LogWarning("[Poison] ¾¯¸æ£ºPoison ´«ÈëµÄ Buff Îª¿Õ£¡");
+                Debug.LogWarning("[Poison] è­¦å‘Šï¼šPoison ä¼ å…¥çš„ Buff ä¸ºç©ºï¼");
                 return;
             }
             if (buff.target == null)
             {
-                Debug.LogWarning("[Poison] ¾¯¸æ£ºPoison ´«ÈëµÄ Buff.target Îª¿Õ£¡");
+                Debug.LogWarning("[Poison] è­¦å‘Šï¼šPoison ä¼ å…¥çš„ Buff.target ä¸ºç©ºï¼");
                 return;
             }
 

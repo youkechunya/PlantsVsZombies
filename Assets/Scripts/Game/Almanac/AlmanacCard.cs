@@ -1,26 +1,26 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// Í¼¼ø¿¨Æ¬£¨¹ÒÔØÔÚÖ²Îï¿¨Æ¬µÄ±³¾°ÉÏ£©
+/// å›¾é‰´å¡ç‰‡ï¼ˆæŒ‚è½½åœ¨æ¤ç‰©å¡ç‰‡çš„èƒŒæ™¯ä¸Šï¼‰
 /// </summary>
 public class AlmanacCard : MonoBehaviour
 {
-    // ¿¨Æ¬ĞÅÏ¢
+    // å¡ç‰‡ä¿¡æ¯
     public AlmanacInformation info;
-    // Í¼¼ø
+    // å›¾é‰´
     private AlmanacBoard board;
 
     private void Awake()
     {
-        // »ñÈ¡Í¼¼ø
+        // è·å–å›¾é‰´
         board = GetComponentInParent<AlmanacBoard>();
-        // ÒÔÏÂÎªÒÔÇ°µÄÄæÌì´úÂë)
-        //£¨µÚÒ»¸öparent£º¶ÔÓ¦Ö²Îï/½©Ê¬Ãû£©
-        //£¨µÚ¶ş¸öparent£ºContent£©
-        //£¨µÚÈı¸öparent£ºViewport£©
-        //£¨µÚËÄ¸öparent£ºScroll View£©
-        //£¨µÚÎå¸öparent£ºPlantView/ZombieView£©
-        //£¨µÚÁù¸öparent£ºAlmanacBoard£©
+        // ä»¥ä¸‹ä¸ºä»¥å‰çš„é€†å¤©ä»£ç )
+        //ï¼ˆç¬¬ä¸€ä¸ªparentï¼šå¯¹åº”æ¤ç‰©/åƒµå°¸åï¼‰
+        //ï¼ˆç¬¬äºŒä¸ªparentï¼šContentï¼‰
+        //ï¼ˆç¬¬ä¸‰ä¸ªparentï¼šViewportï¼‰
+        //ï¼ˆç¬¬å››ä¸ªparentï¼šScroll Viewï¼‰
+        //ï¼ˆç¬¬äº”ä¸ªparentï¼šPlantView/ZombieViewï¼‰
+        //ï¼ˆç¬¬å…­ä¸ªparentï¼šAlmanacBoardï¼‰
         // board = transform.parent.parent.parent.parent.parent.parent.GetComponent<AlmanacBoard>();
     }
 

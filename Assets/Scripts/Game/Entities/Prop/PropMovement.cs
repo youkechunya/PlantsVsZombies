@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -43,7 +43,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     }
 
     /// <summary>
-    /// ×ó¼üÑ¡ÖĞ
+    /// å·¦é”®é€‰ä¸­
     /// </summary>
     private void Selected()
     {
@@ -85,7 +85,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
                 }
                 catch (System.NullReferenceException)
                 {
-                    Debug.LogWarning("¶ÔÏóÒÑ±»Ïú»Ù£¬ÎŞ·¨ÉèÖÃtag");
+                    Debug.LogWarning("å¯¹è±¡å·²è¢«é”€æ¯ï¼Œæ— æ³•è®¾ç½®tag");
                     return;
                 }
             }
@@ -129,7 +129,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     }
 
     /// <summary>
-    /// ¿ì½İ¼üÑ¡ÖĞ
+    /// å¿«æ·é”®é€‰ä¸­
     /// </summary>
     protected void OnSelectingProp(InputAction.CallbackContext _, PropType targetType)
     {
@@ -139,7 +139,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
         if (propType == targetType)
         {
-            // ÊÖÍÆ³µÌØÊâ´¦ÀíÀäÈ´
+            // æ‰‹æ¨è½¦ç‰¹æ®Šå¤„ç†å†·å´
             if (targetType == PropType.WheelBarrow && cooldowning)
                 return;
 
@@ -155,7 +155,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     {
         if (this == null || gameObject == null)
         {
-            Debug.LogWarning("ÊÔÍ¼¼¤»îÒÑÏú»ÙµÄProp");
+            Debug.LogWarning("è¯•å›¾æ¿€æ´»å·²é”€æ¯çš„Prop");
             return;
         }
 
@@ -169,7 +169,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
             }
             else
             {
-                Debug.LogError("gameObjectÎªnull£¬ÎŞ·¨ÉèÖÃtag");
+                Debug.LogError("gameObjectä¸ºnullï¼Œæ— æ³•è®¾ç½®tag");
                 return;
             }
 
@@ -183,12 +183,12 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
         }
         catch (System.NullReferenceException e)
         {
-            Debug.LogError($"ActivatePropÊ§°Ü: {e.Message}\n¶ÔÏó: {gameObject.name}");
+            Debug.LogError($"ActivatePropå¤±è´¥: {e.Message}\nå¯¹è±¡: {gameObject.name}");
         }
     }
 
     /// <summary>
-    /// ÆÁÄ»ÊÊÅä
+    /// å±å¹•é€‚é…
     /// </summary>
     private void UpdateOffset()
     {

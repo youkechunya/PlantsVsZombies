@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -37,40 +37,40 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼¶±ğÉÏÏŞ£¬ÓÃÓÚ¿ØÖÆµ±Ç°²¨´ÎÉú³ÉµÄ½©Ê¬×ÜÕ½Á¦Öµ
+    /// çº§åˆ«ä¸Šé™ï¼Œç”¨äºæ§åˆ¶å½“å‰æ³¢æ¬¡ç”Ÿæˆçš„åƒµå°¸æ€»æˆ˜åŠ›å€¼
     /// </summary>
     private int levelCap;
     /// <summary>
-    /// µ±Ç°²¨´Î
+    /// å½“å‰æ³¢æ¬¡
     /// </summary>
     public int wave = 0;
     /// <summary>
-    /// µ±Ç°ÆìÖÄ²¨´Î
+    /// å½“å‰æ——å¸œæ³¢æ¬¡
     /// </summary>
     private int currentFlagWave = 1;
 
     /// <summary>
-    /// ²¨´Î¼ä¸ô
+    /// æ³¢æ¬¡é—´éš”
     /// </summary>
     [SerializeField] private float nextWaveRemain;
     private readonly float waveIntervalMin = 25f;
     private readonly float waveIntervalMax = 31f;
 
     /// <summary>
-    /// µ±Ç°²¨´ÎµÄ×ÜÑªÁ¿
+    /// å½“å‰æ³¢æ¬¡çš„æ€»è¡€é‡
     /// </summary>
     [SerializeField] private int waveHP;
     /// <summary>
-    /// ´¥·¢ÏÂÒ»²¨µÄÁÙ½çÑªÁ¿
+    /// è§¦å‘ä¸‹ä¸€æ³¢çš„ä¸´ç•Œè¡€é‡
     /// </summary>
     [SerializeField] private int criticalWaveHP;
     /// <summary>
-    /// µ±Ç°²¨´ÎµÄÊ£ÓàÑªÁ¿
+    /// å½“å‰æ³¢æ¬¡çš„å‰©ä½™è¡€é‡
     /// </summary>
     public int currentWaveHP;
     private LevelConfig levelConfig;
     /// <summary>
-    /// ±¾¹ØĞÅÏ¢
+    /// æœ¬å…³ä¿¡æ¯
     /// </summary>
     public LevelConfig LevelConfig
     {
@@ -82,7 +82,7 @@ public class ZombieSpawner : MonoBehaviour
             if (levelConfig.totalWave != 0)
             {
                 flagBar = slider.GetComponent<FlagBar>();
-                // ¶¯Ì¬Éú³É±¾¹ØÆìÖÄÊı
+                // åŠ¨æ€ç”Ÿæˆæœ¬å…³æ——å¸œæ•°
                 for (int i = 0; i < LevelConfig.flagWave; i++)
                 {
                     float flagPos = -63 + (63 + 72) / LevelConfig.flagWave * i;
@@ -101,7 +101,7 @@ public class ZombieSpawner : MonoBehaviour
             difficultName.text = DifficultManager.DifficultName;
             difficultName.color = DifficultManager.Color;
 
-            // Éú³ÉµØÃæÅö×²Ìå
+            // ç”Ÿæˆåœ°é¢ç¢°æ’ä½“
             int totalRow = 0;
             for (int i = 0; i < levelConfig.gridConfig.grids.Count; i++)
             {
@@ -151,20 +151,20 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private TMP_Text difficultName;
 
     /// <summary>
-    /// µ±Ç°×ÜµÄÉú³ÉµÄ½©Ê¬ÁĞ±í
+    /// å½“å‰æ€»çš„ç”Ÿæˆçš„åƒµå°¸åˆ—è¡¨
     /// </summary>
     public Dictionary<int, GameObject> zombieList = new();
     /// <summary>
-    /// µ±Ç°²¨Éú³ÉµÄ½©Ê¬ÁĞ±í
+    /// å½“å‰æ³¢ç”Ÿæˆçš„åƒµå°¸åˆ—è¡¨
     /// </summary>
     public List<BaseZombie> currentWaveZombieList = new();
     /// <summary>
-    /// Ê£Óà½©Ê¬Êı
+    /// å‰©ä½™åƒµå°¸æ•°
     /// </summary>
     [SerializeField] private TMP_Text zombieCountText;
 
     /// <summary>
-    /// ¿ÉÓÎÓ¾½©Ê¬
+    /// å¯æ¸¸æ³³åƒµå°¸
     /// </summary>
     private readonly List<ZombieType> swimmableZombies = new()
     {
@@ -179,12 +179,12 @@ public class ZombieSpawner : MonoBehaviour
     };
 
     /// <summary>
-    /// ÔÚÏä×ÓÖĞ¿ª³öÇ®µÄ´ÎÊı
+    /// åœ¨ç®±å­ä¸­å¼€å‡ºé’±çš„æ¬¡æ•°
     /// </summary>
     public int getMoneyTimes = 0;
 
     /// <summary>
-    /// ½©Ê¬Éú³ÉµÄµÈ¼¶
+    /// åƒµå°¸ç”Ÿæˆçš„ç­‰çº§
     /// </summary>
     private int originRank = 1;
 
@@ -193,7 +193,7 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private Transform mapTransform;
 
     /// <summary>
-    /// Ã¿Ò»ĞĞµÄ±ùµÀ
+    /// æ¯ä¸€è¡Œçš„å†°é“
     /// </summary>
     public Dictionary<int, Ice> iceLineRenderers = new();
     public LineRenderer GetIceLine(int row)
@@ -235,7 +235,7 @@ public class ZombieSpawner : MonoBehaviour
 
     private void Update()
     {
-        // ÏÂÒ»²¨µ¹¼ÆÊ±
+        // ä¸‹ä¸€æ³¢å€’è®¡æ—¶
         nextWaveRemain -= Time.deltaTime;
 
         if (Input.GetKeyDown(KeyCode.M))
@@ -264,7 +264,7 @@ public class ZombieSpawner : MonoBehaviour
         }
         yield return new WaitForSeconds(levelConfig.firstWaveAppearTime);
         slider.gameObject.SetActive(true);
-        // Ê×²¨½©Ê¬³öÏÖÒôĞ§
+        // é¦–æ³¢åƒµå°¸å‡ºç°éŸ³æ•ˆ
         AudioManager.Instance.sfxPool.PlaySFX("awooga");
         if (spawnZombieCoroutine != null)
             StopCoroutine(spawnZombieCoroutine);
@@ -287,7 +287,7 @@ public class ZombieSpawner : MonoBehaviour
 
     IEnumerator SummonZombieIEnumerator()
     {
-        // µ±Ã»µ½×îºóÒ»²¨Ê±
+        // å½“æ²¡åˆ°æœ€åä¸€æ³¢æ—¶
         while (wave < LevelConfig.totalWave)
         {
             if (PauseManager.Instance.isPause)
@@ -304,20 +304,20 @@ public class ZombieSpawner : MonoBehaviour
                 yield return null;
                 continue;
             }
-            // ½øĞĞµ±Ç°Ò»²¨
+            // è¿›è¡Œå½“å‰ä¸€æ³¢
             wave++;
             LevelManager.Instance.CurrentWave++;
-            // ÖØÖÃÏÂÒ»²¨³öÏÖÊ±¼ä
+            // é‡ç½®ä¸‹ä¸€æ³¢å‡ºç°æ—¶é—´
             nextWaveRemain = Random.Range(waveIntervalMin, waveIntervalMax);
-            // »ñÈ¡µ±Ç°²¨½©Ê¬Çé¿ö
+            // è·å–å½“å‰æ³¢åƒµå°¸æƒ…å†µ
             List<SummonZombieInfo> waveInfo = GetWaveZombie();
-            // ¼ÆËãµ±Ç°²¨½©Ê¬×ÜÑªÁ¿
+            // è®¡ç®—å½“å‰æ³¢åƒµå°¸æ€»è¡€é‡
             CalculateWaveTotalHP();
 
             if (LevelManager.Instance.playerFaction == PlayerFaction.Plant)
                 originRank = DifficultManager.CalculateZombieSpawnerOriginRank(wave, levelConfig.totalWave, originRank);
 
-            // Èç¹ûÊÇÒ»´ó²¨
+            // å¦‚æœæ˜¯ä¸€å¤§æ³¢
             if (wave == LevelConfig.totalWave / LevelConfig.flagWave * (currentFlagWave - 1))
             {
                 yield return new WaitForSeconds(6f);
@@ -328,7 +328,7 @@ public class ZombieSpawner : MonoBehaviour
                     tombstone.OnSpawnZombie?.Invoke(false);
                 }
             }
-            // Èç¹ûÊÇ×îºóÒ»²¨
+            // å¦‚æœæ˜¯æœ€åä¸€æ³¢
             if (wave == LevelConfig.totalWave)
             {
                 yield return new WaitForSeconds(3f);
@@ -342,7 +342,7 @@ public class ZombieSpawner : MonoBehaviour
                 }
             }
 
-            // Éú³É½©Ê¬
+            // ç”Ÿæˆåƒµå°¸
             RandomSpawnZombie(waveInfo);
             SpawnPlayerZombie(playerSummonZombieList);
             playerSummonZombieList.Clear();
@@ -351,7 +351,7 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸ù¾İµ±Ç°²¨µÄĞÅÏ¢ÔÚËæ»úĞĞÉú³É½©Ê¬
+    /// æ ¹æ®å½“å‰æ³¢çš„ä¿¡æ¯åœ¨éšæœºè¡Œç”Ÿæˆåƒµå°¸
     /// </summary>
     /// <param name="waveInfo"></param>
     private void RandomSpawnZombie(List<SummonZombieInfo> waveInfo)
@@ -359,13 +359,13 @@ public class ZombieSpawner : MonoBehaviour
         if (waveInfo == null)
             return;
 
-        // Ñ­»·±éÀú²¨ÖĞ´æÔÚµÄ½©Ê¬Éú³ÉĞÅÏ¢
+        // å¾ªç¯éå†æ³¢ä¸­å­˜åœ¨çš„åƒµå°¸ç”Ÿæˆä¿¡æ¯
         for (int i = 0; i < waveInfo.Count; i++)
         {
             ZombieType type = waveInfo[i].type;
             List<int> spawnableRow = new();
 
-            // Ñ©ÇÁ³µ£ºÖ»ÄÜÓÃ±ùµÀĞĞ
+            // é›ªæ©‡è½¦ï¼šåªèƒ½ç”¨å†°é“è¡Œ
             if (type == ZombieType.Bobsled)
             {
                 foreach (var kv in iceLineRenderers)
@@ -376,7 +376,7 @@ public class ZombieSpawner : MonoBehaviour
                 if (spawnableRow.Count == 0)
                     continue;
             }
-            // Ó¾³Ø×¨Êô½©Ê¬£ºÖ»ÄÜÓÃË®³ØĞĞ
+            // æ³³æ± ä¸“å±åƒµå°¸ï¼šåªèƒ½ç”¨æ°´æ± è¡Œ
             else if (poolZombies.Contains(type))
             {
                 foreach (var grid in levelConfig.gridConfig.grids)
@@ -389,7 +389,7 @@ public class ZombieSpawner : MonoBehaviour
                 if (spawnableRow.Count == 0)
                     continue;
             }
-            // ÆäËû½©Ê¬
+            // å…¶ä»–åƒµå°¸
             else
             {
                 bool swimmable = swimmableZombies.Contains(type);
@@ -408,11 +408,11 @@ public class ZombieSpawner : MonoBehaviour
                     continue;
             }
 
-            // ±éÀú½©Ê¬ÊıÁ¿
+            // éå†åƒµå°¸æ•°é‡
             for (int j = 0; j < waveInfo[i].count; j++)
             {
                 int randomRow = spawnableRow[Random.Range(0, spawnableRow.Count)];
-                // ÒòÎªÑ©ÇÁ³µĞ¡¶Ó²»ÊÇÓÃ½©Ê¬Éú³É¶øÊÇÑ©ÇÁ³µÉú³É£¬ËùÒÔÒªµ¥¶ÀÌÖÂÛ
+                // å› ä¸ºé›ªæ©‡è½¦å°é˜Ÿä¸æ˜¯ç”¨åƒµå°¸ç”Ÿæˆè€Œæ˜¯é›ªæ©‡è½¦ç”Ÿæˆï¼Œæ‰€ä»¥è¦å•ç‹¬è®¨è®º
                 if (type == ZombieType.Bobsled)
                 {
                     Ice ice = iceLineRenderers[randomRow];
@@ -422,7 +422,7 @@ public class ZombieSpawner : MonoBehaviour
                     bobsledConfig.row = randomRow;
                     bobsledConfig.Spawner = this;
                     bobsledConfig.ice = ice.line;
-                    // Í¼²ãË³ĞòÒÀ´ÎÎªµ××ùÖ²Îï£¬°üÎ§Ö²Îïºó²ã£¬Ö²Îï£¬°üÎ§Ö²ÎïÇ°²ã£¬½©Ê¬ºó²ã£¨´ó²¿·Ö½©Ê¬£©£¬Ñ©ÇÁ³µºó²ã£¬½©Ê¬ÖĞ²ã£¬Ñ©ÇÁ³µÇ°²ã£¬½©Ê¬Ç°²ã
+                    // å›¾å±‚é¡ºåºä¾æ¬¡ä¸ºåº•åº§æ¤ç‰©ï¼ŒåŒ…å›´æ¤ç‰©åå±‚ï¼Œæ¤ç‰©ï¼ŒåŒ…å›´æ¤ç‰©å‰å±‚ï¼Œåƒµå°¸åå±‚ï¼ˆå¤§éƒ¨åˆ†åƒµå°¸ï¼‰ï¼Œé›ªæ©‡è½¦åå±‚ï¼Œåƒµå°¸ä¸­å±‚ï¼Œé›ªæ©‡è½¦å‰å±‚ï¼Œåƒµå°¸å‰å±‚
                     bobsledConfig.spriteList[0].sortingOrder = randomRow * 9 + 5;
                     bobsledConfig.spriteList[1].sortingOrder = randomRow * 9 + 7;
                     continue;
@@ -477,7 +477,7 @@ public class ZombieSpawner : MonoBehaviour
                     bobsledConfig.row = randomIceRow;
                     bobsledConfig.Spawner = this;
                     bobsledConfig.ice = ice.line;
-                    // Í¼²ãË³ĞòÒÀ´ÎÎªµ××ùÖ²Îï£¬°üÎ§Ö²Îïºó²ã£¬Ö²Îï£¬°üÎ§Ö²ÎïÇ°²ã£¬½©Ê¬ºó²ã£¨´ó²¿·Ö½©Ê¬£©£¬Ñ©ÇÁ³µºó²ã£¬½©Ê¬ÖĞ²ã£¬Ñ©ÇÁ³µÇ°²ã£¬½©Ê¬Ç°²ã
+                    // å›¾å±‚é¡ºåºä¾æ¬¡ä¸ºåº•åº§æ¤ç‰©ï¼ŒåŒ…å›´æ¤ç‰©åå±‚ï¼Œæ¤ç‰©ï¼ŒåŒ…å›´æ¤ç‰©å‰å±‚ï¼Œåƒµå°¸åå±‚ï¼ˆå¤§éƒ¨åˆ†åƒµå°¸ï¼‰ï¼Œé›ªæ©‡è½¦åå±‚ï¼Œåƒµå°¸ä¸­å±‚ï¼Œé›ªæ©‡è½¦å‰å±‚ï¼Œåƒµå°¸å‰å±‚
                     bobsledConfig.spriteList[0].sortingOrder = randomIceRow * Util.eachRowSortingOrder + 5;
                     bobsledConfig.spriteList[1].sortingOrder = randomIceRow * Util.eachRowSortingOrder + 7;
                     continue;
@@ -494,34 +494,34 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// »ñÈ¡µ±Ç°²¨´ÎµÄ½©Ê¬ÖÖÀà¼°ÊıÁ¿
+    /// è·å–å½“å‰æ³¢æ¬¡çš„åƒµå°¸ç§ç±»åŠæ•°é‡
     /// </summary>
     /// <returns></returns>
     private List<SummonZombieInfo> GetWaveZombie()
     {
-        // Çå¿Õµ±Ç°²¨µÄ½©Ê¬ÁĞ±í
+        // æ¸…ç©ºå½“å‰æ³¢çš„åƒµå°¸åˆ—è¡¨
         currentWaveZombieList.Clear();
         List<SummonZombieInfo> result = new();
-        // ÏÈ¼ÆËã¼¶±ğÉÏÏŞ
+        // å…ˆè®¡ç®—çº§åˆ«ä¸Šé™
         CalculateLevelCap();
         int remainCap = levelCap;
 
-        // Èç¹ûÊ£Óà¼¶±ğÉÏÏŞ´óÓÚ 0 
+        // å¦‚æœå‰©ä½™çº§åˆ«ä¸Šé™å¤§äº 0 
         while (remainCap > 0)
         {
-            // É¸Ñ¡³ö¿ÉÑ¡½©Ê¬ÖÖÀà²¢Í¨¹ıÕ½Á¦Öµ½µĞòÅÅĞò
+            // ç­›é€‰å‡ºå¯é€‰åƒµå°¸ç§ç±»å¹¶é€šè¿‡æˆ˜åŠ›å€¼é™åºæ’åº
             var option = LevelConfig.zombieList.Where(z => z.powerValue <= remainCap)
                 .OrderByDescending(z => z.powerValue)
                 .ToList();
 
             if (option.Count == 0)
             {
-                Debug.LogWarning($"µÚ{wave}²¨£ºÃ»ÓĞ¿ÉÓÃµÄ½©Ê¬ÅäÖÃ");
+                Debug.LogWarning($"ç¬¬{wave}æ³¢ï¼šæ²¡æœ‰å¯ç”¨çš„åƒµå°¸é…ç½®");
                 return result;
             }
-            // ¸ù¾İÈ¨ÖØ³éÈ¡½©Ê¬
+            // æ ¹æ®æƒé‡æŠ½å–åƒµå°¸
             var select = GetWeightedZombieData(option, wave);
-            // ÅĞ¶ÏÎ¨Ò»ĞÔ
+            // åˆ¤æ–­å”¯ä¸€æ€§
             if (select.prefab.TryGetComponent<BaseZombie>(out var zombie))
             {
                 if (zombie.onlyOne)
@@ -532,12 +532,12 @@ public class ZombieSpawner : MonoBehaviour
                         LevelManager.Instance.AddOnlyOneUnit(zombie.GetType());
                 }
             }
-            // ½«³éÈ¡µ½µÄ½©Ê¬Ìí¼ÓÖÁ½á¹û
+            // å°†æŠ½å–åˆ°çš„åƒµå°¸æ·»åŠ è‡³ç»“æœ
             AddOrIncrement(result, select.type);
 
             remainCap -= select.powerValue;
 
-            // Ñ©ÈËµÄ¶îÍâÅĞ¶Ï
+            // é›ªäººçš„é¢å¤–åˆ¤æ–­
             float random = Random.Range(0.0f, 100.0f);
             if (random < 0.01f)
             {
@@ -545,25 +545,25 @@ public class ZombieSpawner : MonoBehaviour
                 remainCap -= Util.yetiValueCap;
             }
         }
-        Debug.Log($"µÚ{wave}²¨Éú³É: {string.Join(", ", result.Select(r => $"{r.type}x{r.count}"))}, ×ÜÕ½Á¦:{levelCap}");
+        Debug.Log($"ç¬¬{wave}æ³¢ç”Ÿæˆ: {string.Join(", ", result.Select(r => $"{r.type}x{r.count}"))}, æ€»æˆ˜åŠ›:{levelCap}");
         return result;
     }
 
     /// <summary>
-    /// ¼ÓÈ¨Ëã·¨»ñÈ¡Ëæ»ú½©Ê¬
+    /// åŠ æƒç®—æ³•è·å–éšæœºåƒµå°¸
     /// </summary>
     /// <param name="available"></param>
     /// <param name="currentWave"></param>
     /// <returns></returns>
     private ZombieData GetWeightedZombieData(List<ZombieData> available, int currentWave)
     {
-        // »ñÈ¡µ±Ç°¿ÉÑ¡È¡½©Ê¬µÄÈ¨ÖØ
+        // è·å–å½“å‰å¯é€‰å–åƒµå°¸çš„æƒé‡
         List<int> weights = available.Select(z => z.GetWeight(currentWave)).ToList();
-        // »ñÈ¡È¨ÖØºÍ
+        // è·å–æƒé‡å’Œ
         int sumWeight = weights.Sum();
-        // Ëæ»ú³éÈ¡Ò»¸öÊıÈ»ºó¸ù¾İÕâ¸öÊıÂäÔÚÄÄ¸öÈ¨ÖØÇøÀ´Ñ¡È¡½©Ê¬
+        // éšæœºæŠ½å–ä¸€ä¸ªæ•°ç„¶åæ ¹æ®è¿™ä¸ªæ•°è½åœ¨å“ªä¸ªæƒé‡åŒºæ¥é€‰å–åƒµå°¸
         int random = Random.Range(0, sumWeight);
-        // µ±Ç°È¨ÖØÇø
+        // å½“å‰æƒé‡åŒº
         int current = 0;
         for (int i = 0; i < available.Count; i++)
         {
@@ -573,7 +573,7 @@ public class ZombieSpawner : MonoBehaviour
                 return available[i];
             }
         }
-        // ±£µ×£¨Ò»°ã²»»áÖ´ĞĞµ½Õâ£©
+        // ä¿åº•ï¼ˆä¸€èˆ¬ä¸ä¼šæ‰§è¡Œåˆ°è¿™ï¼‰
         return available.Last();
     }
 
@@ -603,16 +603,16 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ÆËãµ±Ç°²¨´ÎµÄ¼¶±ğÉÏÏŞ
+    /// è®¡ç®—å½“å‰æ³¢æ¬¡çš„çº§åˆ«ä¸Šé™
     /// </summary>
     private void CalculateLevelCap()
     {
-        // Ã¿²¨¼¶±ğÉÏÏŞ = int(int((µ±Ç°²¨Êı + ÒÑÍê³ÉÑ¡¿¨Êı * Ã¿ÂÖ×Ü²¨Êı) * 0.8) / 2) + 1£¬ÆìÖÄ²¨ÔÙ* 2.5²¢ÏòÁãÈ¡Õû¡£
+        // æ¯æ³¢çº§åˆ«ä¸Šé™ = int(int((å½“å‰æ³¢æ•° + å·²å®Œæˆé€‰å¡æ•° * æ¯è½®æ€»æ³¢æ•°) * 0.8) / 2) + 1ï¼Œæ——å¸œæ³¢å†* 2.5å¹¶å‘é›¶å–æ•´ã€‚
         levelCap = (int)((wave + (currentFlagWave - 1) * LevelConfig.totalWave / LevelConfig.flagWave) * 0.8f * ((wave > LevelConfig.protectWaveNumber) ? LevelConfig.spawnMagnification : 0.2) / 2 + 1);
         levelCap += levelConfig.originLevelCap;
         if (LevelConfig.flagWave == 0)
         {
-            Debug.LogError("¾¯¸æ£¡µ±Ç°¹Ø¿¨Î´ÉèÖÃÆìÖÄ²¨£¡");
+            Debug.LogError("è­¦å‘Šï¼å½“å‰å…³å¡æœªè®¾ç½®æ——å¸œæ³¢ï¼");
             return;
         }
         if (wave == LevelConfig.totalWave / LevelConfig.flagWave * currentFlagWave)
@@ -620,7 +620,7 @@ public class ZombieSpawner : MonoBehaviour
             levelCap = (int)(levelCap * 2.5f);
             currentFlagWave++;
             hugeWaveText.SetActive(true);
-            Debug.Log($"µ±Ç°ÎªÆìÖÄ²¨£¬¼¶±ğÉÏÏŞÎª£º{levelCap}");
+            Debug.Log($"å½“å‰ä¸ºæ——å¸œæ³¢ï¼Œçº§åˆ«ä¸Šé™ä¸ºï¼š{levelCap}");
         }
         if (getMoneyTimes > 0)
         {
@@ -632,7 +632,7 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ½ø¶ÈÌõÒÆ¶¯
+    /// è¿›åº¦æ¡ç§»åŠ¨
     /// </summary>
     /// <returns></returns>
     IEnumerator OnWaveMoving()
@@ -650,15 +650,15 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸üĞÂÊ£Óà½©Ê¬ÌáÊ¾
+    /// æ›´æ–°å‰©ä½™åƒµå°¸æç¤º
     /// </summary>
     public void SetZombieRemainText()
     {
-        zombieCountText.text = "Ê£Óà½©Ê¬Êı£º" + zombieList.Count;
+        zombieCountText.text = "å‰©ä½™åƒµå°¸æ•°ï¼š" + zombieList.Count;
     }
 
     /// <summary>
-    /// ½«µ±Ç°½©Ê¬Ìí¼ÓÖÁµ±Ç°²¨
+    /// å°†å½“å‰åƒµå°¸æ·»åŠ è‡³å½“å‰æ³¢
     /// </summary>
     /// <param name="newZombie"></param>
     public void OnSpawnNewZombie(GameObject newZombie)
@@ -675,8 +675,8 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Ö»¼ÆËãÓÉÏµÍ³Éú³ÉµÄµ±Ç°²¨´ÎµÄ½©Ê¬×ÜÑªÁ¿¡£²»¿¼ÂÇÍæ¼ÒÉú³É¡£
-    /// ×¢£º¶şÀà·À¾ßµÄÑªÁ¿Ö»È¡ 20% ÇÒÎèÍõÕÙ»½µÄ°éÎèÒÔ¼°±Ä¼«½©Ê¬µÈ²»¼ÆÈë×ÜÑªÁ¿
+    /// åªè®¡ç®—ç”±ç³»ç»Ÿç”Ÿæˆçš„å½“å‰æ³¢æ¬¡çš„åƒµå°¸æ€»è¡€é‡ã€‚ä¸è€ƒè™‘ç©å®¶ç”Ÿæˆã€‚
+    /// æ³¨ï¼šäºŒç±»é˜²å…·çš„è¡€é‡åªå– 20% ä¸”èˆç‹å¬å”¤çš„ä¼´èˆä»¥åŠè¹¦æåƒµå°¸ç­‰ä¸è®¡å…¥æ€»è¡€é‡
     /// </summary>
     private void CalculateWaveTotalHP()
     {
@@ -696,7 +696,7 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Éú³É½©Ê¬£¨ÔÚĞĞÎ²£©
+    /// ç”Ÿæˆåƒµå°¸ï¼ˆåœ¨è¡Œå°¾ï¼‰
     /// </summary>
     /// <param name="zombieName"></param>
     /// <param name="speedModifier"></param>
@@ -712,7 +712,7 @@ public class ZombieSpawner : MonoBehaviour
         newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
         float randomOffset = Random.Range(-0.5f, 0.5f);
         int mapIndex = Util.GetRowInMapIndex(spawnRow, levelConfig.gridConfig);
-        // ÔÚµ±Ç°µØÍ¼µÄĞĞĞÅÏ¢
+        // åœ¨å½“å‰åœ°å›¾çš„è¡Œä¿¡æ¯
         int mapRow = spawnRow - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
         Vector3 spawnPosition = new(0.7f * levelConfig.gridConfig.grids[mapIndex].Cols + LevelConfig.gridConfig.zombieSpawnOffset + randomOffset,
             levelConfig.gridConfig.grids[mapIndex].TopRowY - mapRow * levelConfig.gridConfig.grids[mapIndex].EachRowOffset);
@@ -727,7 +727,7 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ÔÚÈÎÒâÎ»ÖÃÉú³É½©Ê¬£¬Ö»´« x ×ø±ê¼´¿É
+    /// åœ¨ä»»æ„ä½ç½®ç”Ÿæˆåƒµå°¸ï¼Œåªä¼  x åæ ‡å³å¯
     /// </summary>
     /// <param name="zombieName"></param>
     /// <param name="spawnRow"></param>
@@ -740,7 +740,7 @@ public class ZombieSpawner : MonoBehaviour
         zombie.Row = spawnRow;
         zombie.UpdateSortingLayer();
         int mapIndex = Util.GetRowInMapIndex(spawnRow, levelConfig.gridConfig);
-        // ÔÚµ±Ç°µØÍ¼µÄĞĞĞÅÏ¢
+        // åœ¨å½“å‰åœ°å›¾çš„è¡Œä¿¡æ¯
         int mapRow = spawnRow - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
         Vector3 spawnPosition = new(position.x, levelConfig.gridConfig.grids[mapIndex].TopRowY - mapRow * levelConfig.gridConfig.grids[mapIndex].EachRowOffset);
         if (zombie is BungiZombie bungiZombie)

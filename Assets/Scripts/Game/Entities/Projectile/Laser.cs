@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class Laser : MonoBehaviour
@@ -104,7 +104,7 @@ public class Laser : MonoBehaviour
     {
         beAttackObjects ??= new List<GameObject>();
         target = null;
-        // ¼ì²âÇ°·½ÊÇ·ñÓĞ½©Ê¬
+        // æ£€æµ‹å‰æ–¹æ˜¯å¦æœ‰åƒµå°¸
         Vector2 boxCenter = detectedPoint + dir * (detectedRange / 2f);
         Vector2 boxSize = new(detectedRange, 2f);
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
@@ -121,12 +121,12 @@ public class Laser : MonoBehaviour
                 var zombie = character as BaseZombie;
                 if (zombie != null)
                 {
-                    // ÅÅ³ı¸Õ¸Õ´òÖĞµÄµĞÈË
+                    // æ’é™¤åˆšåˆšæ‰“ä¸­çš„æ•Œäºº
                     if (beAttackObjects.Contains(zombie.gameObject))
                         continue;
                     if (zombie.IsDead)
                         continue;
-                    // Èç¹û²»ĞèÒªÈ«¾Ö²éÕÒÔòÈç¹û½©Ê¬²»ÔÚµ±Ç°ĞĞ¾ÍÌø¹ı
+                    // å¦‚æœä¸éœ€è¦å…¨å±€æŸ¥æ‰¾åˆ™å¦‚æœåƒµå°¸ä¸åœ¨å½“å‰è¡Œå°±è·³è¿‡
                     if (!globalFind && row != zombie.Row)
                         continue;
                     if (zombie.diving)

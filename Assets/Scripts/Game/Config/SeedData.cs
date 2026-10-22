@@ -1,40 +1,40 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewSeedConfig", menuName = "PVZ/SeedData")]
 public class SeedData : ScriptableObject
 {
-    [Header("±³¾°Í¼Æ¬")]
+    [Header("èƒŒæ™¯å›¾ç‰‡")]
     public Sprite background;
-    [Header("±³¾°ÑÕÉ«")]
+    [Header("èƒŒæ™¯é¢œè‰²")]
     public Color color;
-    [Header("ÊµÌåÃû³Æ")]
+    [Header("å®ä½“åç§°")]
     [FormerlySerializedAs("plantName")]
     public string objectName;
-    [Header("Í¼Æ¬")]
+    [Header("å›¾ç‰‡")]
     public Sprite icon;
-    [Header("Ô¤ÖÆÌå")]
+    [Header("é¢„åˆ¶ä½“")]
     [FormerlySerializedAs("plant")]
     public GameObject prefab;
-    [ContextMenu("Í¬²½Ôì¼Û")]
+    [ContextMenu("åŒæ­¥é€ ä»·")]
     private void SyncCost()
     {
         if (prefab.TryGetComponent(out BaseCharacter character))
             cost = character.characterConfig.unitValue;
     }
-    [Header("Ôì¼Û")]
+    [Header("é€ ä»·")]
     public int cost;
-    [Header("ÀäÈ´Ê±³¤")]
+    [Header("å†·å´æ—¶é•¿")]
     public float cooldown;
-    [Header("¿¨Æ¬ÀàĞÍ")]
+    [Header("å¡ç‰‡ç±»å‹")]
     public PlantCategory objectType;
 
     [Space(10)]
-    [Header("¿¨Æ¬ID")]
+    [Header("å¡ç‰‡ID")]
     public int id;
-    [Header("¿¨Æ¬ÃèÊö")]
+    [Header("å¡ç‰‡æè¿°")]
     public string description;
 
-    [Header("¿ª¾ÖÀäÈ´")]
+    [Header("å¼€å±€å†·å´")]
     public bool originCooling;
 }

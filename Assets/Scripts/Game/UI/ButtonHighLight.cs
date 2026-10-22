@@ -1,4 +1,4 @@
-using DG.Tweening;
+锘縰sing DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -38,13 +38,13 @@ public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (image != null && origin != null)
             image.sprite = origin;
 
-        // 恢复位置（如果还在按下状态）
+        // 鎭㈠浣嶇疆锛堝鏋滆繕鍦ㄦ寜涓嬬姸鎬侊級
         ResetPosition();
     }
 
     private void OnDestroy()
     {
-        // 清理动画
+        // 娓呯悊鍔ㄧ敾
         currentTweener?.Kill();
     }
 
@@ -62,7 +62,7 @@ public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (image != null && origin != null)
             image.sprite = origin;
 
-        // 恢复位置（如果还在按下状态）
+        // 鎭㈠浣嶇疆锛堝鏋滆繕鍦ㄦ寜涓嬬姸鎬侊級
         ResetPosition();
     }
 

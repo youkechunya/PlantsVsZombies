@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -103,12 +103,12 @@ public class BungiZombie : BaseZombie
         targetObj = ObjectPool.Instance.GetFromPool(target.name);
         targetObj.transform.position = targetPosition;
         transform.position = targetPosition;
-        // ±ê°ÐÏÂÂä
+        // æ ‡é¶ä¸‹è½
         targetObj.transform.DOMove(moveToPosition + new Vector3(0, -0.7f), 0.5f).OnComplete(() =>
         {
             int random = Random.Range(1, 4);
             AudioManager.Instance.sfxPool.PlaySFX($"bungee_scream{random}");
-            // ±Ä¼«ÏÂÂä
+            // è¹¦æžä¸‹è½
             transform.DOMove(moveToPosition, 2f).OnComplete(() =>
             {
                 animator.SetTrigger("Idle");
@@ -153,12 +153,12 @@ public class BungiZombie : BaseZombie
             JackboxZombie jackbox = (JackboxZombie)spawnZombie;
             jackbox.explosionTime = 0;
         }
-        // ±ê°ÐÏÂÂä
+        // æ ‡é¶ä¸‹è½
         targetObj.transform.DOMove(moveToPosition + new Vector3(0, -0.7f), 0.5f).OnComplete(() =>
         {
             int random = Random.Range(1, 4);
             AudioManager.Instance.sfxPool.PlaySFX($"bungee_scream{random}");
-            // Ð¯´øµÄ½©Ê¬ÏÂÂä
+            // æºå¸¦çš„åƒµå°¸ä¸‹è½
             if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
             {
                 zombie.transform.DOMove(moveToPosition + new Vector3(0.4f, -0.5f), 2f).SetLink(gameObject);
@@ -173,11 +173,11 @@ public class BungiZombie : BaseZombie
                 };
                 zombie.transform.DOMove(moveToPosition + offset, 2f).SetLink(gameObject);
             }
-            // ±Ä¼«ÏÂÂä
+            // è¹¦æžä¸‹è½
             transform.DOMove(moveToPosition, 2f).OnComplete(() =>
                 {
                     spawnZombie.WaitingStart = false;
-                    // ±Ä¼«»ØÈ¥
+                    // è¹¦æžå›žåŽ»
                     transform.DOMoveY(9, 0.5f).OnComplete(() =>
                     {
                         if (targetObj.activeInHierarchy)

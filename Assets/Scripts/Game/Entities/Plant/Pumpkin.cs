@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Rendering;
 
 public class Pumpkin : WallNut
@@ -90,13 +90,13 @@ public class Pumpkin : WallNut
     }
 
     /// <summary>
-    /// µ±Ç°¸ñ×ÓÊÇ·ñ°²È«
+    /// å½“å‰æ ¼å­æ˜¯å¦å®‰å…¨
     /// </summary>
     /// <returns></returns>
     protected bool OnSavePosition()
     {
         CellType currentCell = GridManager.Instance.GetCellType(CellPosition);
-        // ÅĞ¶ÏÊÇ²»ÊÇÔÚË®³ØÉÏ
+        // åˆ¤æ–­æ˜¯ä¸æ˜¯åœ¨æ°´æ± ä¸Š
         if (currentCell == CellType.PoolDay || currentCell == CellType.PoolNight
             || currentCell == CellType.RoofLeft || currentCell == CellType.RoofCenter)
         {

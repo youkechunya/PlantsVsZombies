@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -6,11 +6,11 @@ using UnityEngine;
 public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreviewObject
 {
     /// <summary>
-    /// ·À¾ßËğ»µÊÂ¼ş
+    /// é˜²å…·æŸåäº‹ä»¶
     /// </summary>
     public Action OnArmorBreak;
     /// <summary>
-    /// ÔÚ×îºóÒ»²¨ÖĞËÀÍöÊÂ¼ş
+    /// åœ¨æœ€åä¸€æ³¢ä¸­æ­»äº¡äº‹ä»¶
     /// </summary>
     public Action<GameObject> LastZombieDieEvent;
 
@@ -44,50 +44,50 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         bungi = false;
     }
 
-    [Header("¼ì²âÉèÖÃ")]
+    [Header("æ£€æµ‹è®¾ç½®")]
     [SerializeField] protected Transform detectedPoint;
     /// <summary>
-    /// ¹¥»÷¾àÀë
+    /// æ”»å‡»è·ç¦»
     /// </summary>
     [SerializeField] protected float baseDetectRange = 0.05f;
     protected float currentDetectRange;
     protected Vector3 detectedBoxSize;
     protected bool detectedTarget;
-    // ÄÚ²¿×´Ì¬
+    // å†…éƒ¨çŠ¶æ€
     protected ZombieState currentState = ZombieState.Walking;
     /// <summary>
-    /// µ±Ç°¹¥»÷Ä¿±ê
+    /// å½“å‰æ”»å‡»ç›®æ ‡
     /// </summary>
     protected GameObject targetEnemy;
     /// <summary>
-    /// ±»ÉÕËÀµÄ±ê¼Ç
+    /// è¢«çƒ§æ­»çš„æ ‡è®°
     /// </summary>
     [HideInInspector] public bool charred;
 
-    [Header("Í·²¿ÅäÖÃ")]
+    [Header("å¤´éƒ¨é…ç½®")]
     [SerializeField] protected Sprite headSprite;
     [SerializeField] protected float headSize;
     [SerializeField] protected Transform headTransform;
 
     /// <summary>
-    /// ¶ÏÊÖÑªÁ¿
+    /// æ–­æ‰‹è¡€é‡
     /// </summary>
     protected int lossArmHP;
     /// <summary>
-    /// ËÀÍöÑªÁ¿
+    /// æ­»äº¡è¡€é‡
     /// </summary>
     [HideInInspector] public int deadHP;
     /// <summary>
-    /// µôÍ·ºóÃ¿µÎÑªÊ§È¥µÄËùĞèÊ±¼ä
+    /// æ‰å¤´åæ¯æ»´è¡€å¤±å»çš„æ‰€éœ€æ—¶é—´
     /// </summary>
     private readonly float rateOfBloodLoss = 0.032f;
 
     /// <summary>
-    /// ÊÇ·ñ´¦ÓÚ¹¥»÷×´Ì¬
+    /// æ˜¯å¦å¤„äºæ”»å‡»çŠ¶æ€
     /// </summary>
     public bool attacking;
 
-    [Header("ÊÖ±ÛÉèÖÃ")]
+    [Header("æ‰‹è‡‚è®¾ç½®")]
     [SerializeField] protected bool lossArm;
     [SerializeField] protected Transform armTransform;
     [SerializeField] private float armScale = 1f;
@@ -95,15 +95,15 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
     public bool hasArmor;
     /// <summary>
-    /// ÊÇ·ñÓĞ·À¾ß
+    /// æ˜¯å¦æœ‰é˜²å…·
     /// </summary>
     public Armor armor;
     /// <summary>
-    /// ËùÊô²¨´Î
+    /// æ‰€å±æ³¢æ¬¡
     /// </summary>
     public int belongingWave;
     /// <summary>
-    /// Éú³ÉÆ÷
+    /// ç”Ÿæˆå™¨
     /// </summary>
     [HideInInspector] public ZombieSpawner spawner;
 
@@ -152,7 +152,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         attack.baseValue = 50;
 
         armor = GetComponent<Armor>();
-        // ÖØÖÃ±ê¼Ç
+        // é‡ç½®æ ‡è®°
         charred = false;
         lossArm = false;
         flying = false;
@@ -234,7 +234,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     {
         float moveSpeed = 5f;
 
-        // ÏòÏÂ¼ì²â
+        // å‘ä¸‹æ£€æµ‹
         RaycastHit2D checkDown = GetRowGround(-transform.up);
         if (checkDown.collider != null)
         {
@@ -247,7 +247,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             return;
         }
 
-        // ÏòÏÂÃ»¼ì²âµ½£¬ÏòÉÏ¼ì²â£¨ÔÚµØ°åÏÂÃæ£©
+        // å‘ä¸‹æ²¡æ£€æµ‹åˆ°ï¼Œå‘ä¸Šæ£€æµ‹ï¼ˆåœ¨åœ°æ¿ä¸‹é¢ï¼‰
         RaycastHit2D checkUp = GetRowGround(transform.up);
         if (checkUp.collider != null)
         {
@@ -280,7 +280,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             animator.SetBool("Attacking", currentState == ZombieState.Attacking);
     }
 
-    // ¸÷×´Ì¬¸üĞÂ·½·¨£¨×ÓÀà¿ÉÖØĞ´£©
+    // å„çŠ¶æ€æ›´æ–°æ–¹æ³•ï¼ˆå­ç±»å¯é‡å†™ï¼‰
     protected virtual void UpdateWalking()
     {
         if (transform.position.x > deadEdge)
@@ -288,7 +288,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             Dead(null);
         }
 
-        // ¼ì²éÇ°·½ÊÇ·ñÓĞµĞÈË
+        // æ£€æŸ¥å‰æ–¹æ˜¯å¦æœ‰æ•Œäºº
         RaycastHit2D hit = DetectedCondition();
         if (detectedTarget)
         {
@@ -317,13 +317,13 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             return;
         }
 
-        // ¼ì²éµĞÈËÊÇ·ñ»¹ÔÚÇ°·½¹¥»÷·¶Î§ÄÚ
+        // æ£€æŸ¥æ•Œäººæ˜¯å¦è¿˜åœ¨å‰æ–¹æ”»å‡»èŒƒå›´å†…
         RaycastHit2D hit = DetectedCondition();
         if (hit.collider != null)
         {
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                // Èç¹û´æÔÚÌİ×Ó¾ÍÌø¹ı
+                // å¦‚æœå­˜åœ¨æ¢¯å­å°±è·³è¿‡
                 if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                 {
                     ResetToWalking();
@@ -349,7 +349,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     }
 
     /// <summary>
-    /// ¼ì²âµĞÈË´æÔÚ£¨¼ì²â¾àÀë£¬¼ì²â²ã¼¶£¬ÊÇ·ñºöÊÓÌØ¶¨Ö²Îï£©
+    /// æ£€æµ‹æ•Œäººå­˜åœ¨ï¼ˆæ£€æµ‹è·ç¦»ï¼Œæ£€æµ‹å±‚çº§ï¼Œæ˜¯å¦å¿½è§†ç‰¹å®šæ¤ç‰©ï¼‰
     /// </summary>
     /// <param name="detectRange"></param>
     /// <param name="enemyLayer"></param>
@@ -403,13 +403,13 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             return;
         }
 
-        // »ùÀàµÄÎªÊÓ¾õĞ§¹û
+        // åŸºç±»çš„ä¸ºè§†è§‰æ•ˆæœ
         base.TakeDamage(attacker, damage, hitPoint, damageType);
         TakeDamageEvent(attacker, damage, hitPoint, damageType);
     }
 
     /// <summary>
-    /// ×ÓÀà¾ßÌåÊµÏÖ£¨×ÓÀàĞŞ¸ÄÕâ¸ö£©
+    /// å­ç±»å…·ä½“å®ç°ï¼ˆå­ç±»ä¿®æ”¹è¿™ä¸ªï¼‰
     /// </summary>
     /// <param name="attacker"></param>
     /// <param name="damage"></param>
@@ -419,7 +419,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     protected virtual void TakeDamageEvent(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         damage = DamageCalculate(damage);
-        // Èç¹ûÓĞ·À¾ßÇÒÉËº¦ÎŞ·¨ÎŞÊÓ·À¾ß
+        // å¦‚æœæœ‰é˜²å…·ä¸”ä¼¤å®³æ— æ³•æ— è§†é˜²å…·
         if (armor != null && damageType != DamageType.True)
         {
             armor.TakeDamage(attacker, damage, hitPoint, damageType);
@@ -429,7 +429,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             if (IsDead)
                 return;
 
-            // ¶Ô²¨³¤µÄÓ°Ïì
+            // å¯¹æ³¢é•¿çš„å½±å“
             if (spawner != null)
             {
                 if (belongingWave == spawner.wave)
@@ -440,13 +440,13 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             }
             Health -= damage;
             OnHealthBarUpdate?.Invoke();
-            // Èç¹ûÊÇ½©Ê¬Ã»ÓĞ±»»Ò½ıÃëÉ±ÇÒÎ´¶ÏÊÖ
+            // å¦‚æœæ˜¯åƒµå°¸æ²¡æœ‰è¢«ç°çƒ¬ç§’æ€ä¸”æœªæ–­æ‰‹
             if (!charred && !lossArm)
             {
-                // Èç¹ûÑªÁ¿Ğ¡ÓÚ¶ÏÊÖÑªÁ¿
+                // å¦‚æœè¡€é‡å°äºæ–­æ‰‹è¡€é‡
                 if (Health <= lossArmHP)
                 {
-                    // ´¥·¢¶ÏÊÖ
+                    // è§¦å‘æ–­æ‰‹
                     lossArm = true;
                     if (armSprite != null)
                     {
@@ -455,10 +455,10 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
                     }
                 }
             }
-            // Èç¹ûÑªÁ¿Ğ¡ÓÚËÀÍöÑªÁ¿
+            // å¦‚æœè¡€é‡å°äºæ­»äº¡è¡€é‡
             if (Health <= deadHP)
             {
-                // ´¥·¢ËÀÍö
+                // è§¦å‘æ­»äº¡
                 Dead(attacker);
                 return;
             }
@@ -467,7 +467,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     }
 
     /// <summary>
-    /// ËÀÍö£¨°üÀ¨÷È»ó£©¶Ô²¨³¤µÄÓ°Ïì
+    /// æ­»äº¡ï¼ˆåŒ…æ‹¬é­…æƒ‘ï¼‰å¯¹æ³¢é•¿çš„å½±å“
     /// </summary>
     public void DeadInWaveInfluence()
     {
@@ -476,7 +476,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
         spawner.zombieList.Remove(gameObject.GetInstanceID());
         spawner.SetZombieRemainText();
-        // ¶Ô²¨³¤µÄÓ°Ïì
+        // å¯¹æ³¢é•¿çš„å½±å“
         if (spawner != null)
         {
             if (belongingWave == spawner.wave)
@@ -494,13 +494,13 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
     public void LossArm()
     {
-        // ²¥·ÅÒôĞ§
+        // æ’­æ”¾éŸ³æ•ˆ
         AudioManager.Instance.sfxPool.PlaySFX("loadingbar_flower");
         SpawnParticle(ObjectName.Arm, armTransform, armSprite, armScale);
     }
 
     /// <summary>
-    /// ½©Ê¬×ÓÀàÍ³Ò»ÊµÏÖ
+    /// åƒµå°¸å­ç±»ç»Ÿä¸€å®ç°
     /// </summary>
     /// <param name="attacker"></param>
     protected override void Dead(GameObject attacker)
@@ -522,7 +522,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     }
 
     /// <summary>
-    /// ×ÓÀà¾ßÌåÊµÏÖ£¨×ÓÀàĞŞ¸ÄÕâ¸ö£©
+    /// å­ç±»å…·ä½“å®ç°ï¼ˆå­ç±»ä¿®æ”¹è¿™ä¸ªï¼‰
     /// </summary>
     protected virtual void DeadEvent()
     {
@@ -543,10 +543,10 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
                 animator.SetLayerWeight(nauseousLayer, 0);
         }
         animator.speed = 1;
-        // Èç¹û²»ÊÇ±»»Ò½ıÖ²ÎïÃëÉ±
+        // å¦‚æœä¸æ˜¯è¢«ç°çƒ¬æ¤ç‰©ç§’æ€
         if (!charred)
         {
-            // ²¥·ÅµôÍ·ÒôĞ§
+            // æ’­æ”¾æ‰å¤´éŸ³æ•ˆ
             AudioManager.Instance.sfxPool.PlaySFX("limbs_pop");
             SpawnParticle(ObjectName.Head, headTransform, headSprite, headSize);
             animator.SetTrigger("Dead");
@@ -569,7 +569,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             }
         }
 
-        // µ±ÑªÁ¿µ½´ïµôÍ·ÑªÁ¿
+        // å½“è¡€é‡åˆ°è¾¾æ‰å¤´è¡€é‡
         while (Health > 0)
         {
             Health -= 1;
@@ -627,7 +627,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         {
             if (attacker.TryGetComponent(out BasePlant plant))
             {
-                // Èç¹ûÍæ¼ÒÊÇ½©Ê¬ÕóÓª
+                // å¦‚æœç©å®¶æ˜¯åƒµå°¸é˜µè¥
                 if (LevelManager.Instance.levelConfig.zombieFaction)
                 {
                     if (LevelRecorder.Instance.plantSpawner != null)
@@ -642,7 +642,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             LevelRecorder.Instance.RemoveZombie(Row, this);
     }
 
-    // ÔÚ¶¯»­Æ÷ÉÏµ÷ÓÃ
+    // åœ¨åŠ¨ç”»å™¨ä¸Šè°ƒç”¨
     public virtual void Attack()
     {
         AudioManager.Instance.sfxPool.PlaySFX(attackSound);
@@ -669,10 +669,10 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             }
         }
 
-        // Ôì³ÉÉËº¦
+        // é€ æˆä¼¤å®³
         damageableObject.TakeDamage(gameObject, damage, transform.position, DamageType.Physics);
 
-        // ¹¥»÷ºóÁ¢¼´¼ì²éÖ²ÎïÊÇ·ñ±»´İ»Ù
+        // æ”»å‡»åç«‹å³æ£€æŸ¥æ¤ç‰©æ˜¯å¦è¢«æ‘§æ¯
         if (!targetEnemy.activeInHierarchy)
         {
             targetEnemy = null;

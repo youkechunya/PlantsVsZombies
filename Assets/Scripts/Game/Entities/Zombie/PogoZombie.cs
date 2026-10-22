@@ -1,15 +1,15 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using UnityEngine;
 
 public class PogoZombie : BaseZombie
 {
     protected bool hasPogo = true;
     /// <summary>
-    /// ÒÆ¶¯¾àÀë
+    /// ç§»åŠ¨è·ç¦»
     /// </summary>
     protected float distancePerMove = 0.4f;
     /// <summary>
-    /// ÌøÔ¾¸ß¶È
+    /// è·³è·ƒé«˜åº¦
     /// </summary>
     protected float heightOfEachTime = 0.5f;
     protected bool jumping;

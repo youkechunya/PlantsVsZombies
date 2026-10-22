@@ -1,9 +1,9 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class Arrow : BaseProjectile
 {
-    [Header("¼ıÊ¸ÉèÖÃ")]
+    [Header("ç®­çŸ¢è®¾ç½®")]
     public float initialAngle;
 
     protected float arcHeight = 0.3f;
@@ -14,7 +14,7 @@ public class Arrow : BaseProjectile
 
     private Coroutine arcCoroutine;
 
-    /// <summary>±¾´Î·ÉĞĞÊÇ·ñÒÑ¾­ÃüÖĞ£¬±ÜÃâÖØ¸´½áËã</summary>
+    /// <summary>æœ¬æ¬¡é£è¡Œæ˜¯å¦å·²ç»å‘½ä¸­ï¼Œé¿å…é‡å¤ç»“ç®—</summary>
     private bool hasHit;
 
     protected override void OnEnable()
@@ -30,7 +30,7 @@ public class Arrow : BaseProjectile
     }
 
     /// <summary>
-    /// ÖØĞ´³õÊ¼»¯£¬×ß¼ıÊ¸×Ô¼ºµÄÅ×ÎïÏßÂß¼­
+    /// é‡å†™åˆå§‹åŒ–ï¼Œèµ°ç®­çŸ¢è‡ªå·±çš„æŠ›ç‰©çº¿é€»è¾‘
     /// </summary>
     public override void InitializedProjectile(
         int row, GameObject shooter,
@@ -41,7 +41,7 @@ public class Arrow : BaseProjectile
         Vector3 targetPosition = new(), bool track = false,
         bool needChangeRow = false, float changeRowY = 0, float changeRowPosition = 0)
     {
-        // ÏÈµ÷ÓÃ»ùÀàÍê³ÉÍ¨ÓÃ³õÊ¼»¯
+        // å…ˆè°ƒç”¨åŸºç±»å®Œæˆé€šç”¨åˆå§‹åŒ–
         base.InitializedProjectile(
             row, shooter, throwable, antiAir, antiAirAndGround, damageType,
             needRotate, rotation, spike, startPosition, targetObj,
@@ -59,29 +59,29 @@ public class Arrow : BaseProjectile
         if (rb != null)
             rb.velocity = Vector2.zero;
 
-        // Ó¦ÓÃ³õÊ¼½Ç¶È
+        // åº”ç”¨åˆå§‹è§’åº¦
         transform.parent.rotation = Quaternion.Euler(0, 0, initialAngle);
 
-        // Æô¶¯¼ıÊ¸Å×ÎïÏß
+        // å¯åŠ¨ç®­çŸ¢æŠ›ç‰©çº¿
         if (arcCoroutine != null)
             StopCoroutine(arcCoroutine);
         arcCoroutine = StartCoroutine(ArrowArcMotion(startPosition, arrowTargetPosition));
     }
 
     /// <summary>
-    /// Ğ¡Å×ÎïÏßÔË¶¯£º¶ş´Î±´Èû¶û£¬¶¥µã¸ß¶ÈÓÉ arcHeight ¿ØÖÆ
-    /// Ã¿Ö¡ÒÆ¶¯ºóÁ¢¼´×öÅö×²¼ì²â£¬ÃüÖĞ¼´½áËã
+    /// å°æŠ›ç‰©çº¿è¿åŠ¨ï¼šäºŒæ¬¡è´å¡å°”ï¼Œé¡¶ç‚¹é«˜åº¦ç”± arcHeight æ§åˆ¶
+    /// æ¯å¸§ç§»åŠ¨åç«‹å³åšç¢°æ’æ£€æµ‹ï¼Œå‘½ä¸­å³ç»“ç®—
     /// </summary>
     protected virtual IEnumerator ArrowArcMotion(Vector3 start, Vector3 end)
     {
-        // ¿ØÖÆµã£ºÖĞµãÌ§¸ß arcHeight
+        // æ§åˆ¶ç‚¹ï¼šä¸­ç‚¹æŠ¬é«˜ arcHeight
         Vector3 peakPoint = new(
             (start.x + end.x) * 0.5f,
             Mathf.Max(start.y, end.y) + arcHeight,
             0f
         );
 
-        // ¹ÀËã»¡³¤¾ö¶¨Ê±³¤£¬±£Ö¤ÊÓ¾õËÙ¶È¾ùÔÈ
+        // ä¼°ç®—å¼§é•¿å†³å®šæ—¶é•¿ï¼Œä¿è¯è§†è§‰é€Ÿåº¦å‡åŒ€
         float arcLength = 0f;
         Vector3 prev = start;
         const int sampleCount = 60;
@@ -104,7 +104,7 @@ public class Arrow : BaseProjectile
             Vector3 pos = QuadraticBezier(start, peakPoint, end, t);
             transform.parent.position = pos;
 
-            // ¸úËæÅ×ÎïÏßÇĞÏßĞı×ª
+            // è·ŸéšæŠ›ç‰©çº¿åˆ‡çº¿æ—‹è½¬
             if (rotateFollowArc)
             {
                 Vector3 tangent = QuadraticBezierTangent(start, peakPoint, end, t);
@@ -121,19 +121,19 @@ public class Arrow : BaseProjectile
             yield return null;
         }
 
-        // µ½´ïÖÕµã£¬×ö×îºóÒ»´Î¼ì²â
+        // åˆ°è¾¾ç»ˆç‚¹ï¼Œåšæœ€åä¸€æ¬¡æ£€æµ‹
         transform.parent.position = end;
 
         if (CheckHitAndResolve())
             yield break;
 
-        // Ã»ÓĞÃüÖĞÈÎºÎÄ¿±ê£º²¥·ÅÌØĞ§²¢»ØÊÕ
+        // æ²¡æœ‰å‘½ä¸­ä»»ä½•ç›®æ ‡ï¼šæ’­æ”¾ç‰¹æ•ˆå¹¶å›æ”¶
         HitSpecialEffect();
         ReturnSelf();
     }
 
     /// <summary>
-    /// ¼ì²âµ±Ç°Ö¡ÊÇ·ñÃüÖĞµĞÈË/Ñ©ÇÁ/µØÃæ£¬ÃüÖĞÔò½áËã²¢·µ»Ø true
+    /// æ£€æµ‹å½“å‰å¸§æ˜¯å¦å‘½ä¸­æ•Œäºº/é›ªæ©‡/åœ°é¢ï¼Œå‘½ä¸­åˆ™ç»“ç®—å¹¶è¿”å› true
     /// </summary>
     protected virtual bool CheckHitAndResolve()
     {
@@ -162,7 +162,7 @@ public class Arrow : BaseProjectile
     }
 
     /// <summary>
-    /// Í³Ò»»ØÊÕÈë¿Ú
+    /// ç»Ÿä¸€å›æ”¶å…¥å£
     /// </summary>
     private void ReturnSelf()
     {
@@ -174,14 +174,14 @@ public class Arrow : BaseProjectile
         GameEvents.OnReturnToPool(transform.parent.name, transform.parent.gameObject);
     }
 
-    /// <summary>¶ş´Î±´Èû¶ûÇúÏßÈ¡µã</summary>
+    /// <summary>äºŒæ¬¡è´å¡å°”æ›²çº¿å–ç‚¹</summary>
     protected static Vector3 QuadraticBezier(Vector3 p0, Vector3 p1, Vector3 p2, float t)
     {
         float u = 1f - t;
         return u * u * p0 + 2f * u * t * p1 + t * t * p2;
     }
 
-    /// <summary>¶ş´Î±´Èû¶ûÇúÏßÇĞÏß£¨Î´¹éÒ»»¯£©</summary>
+    /// <summary>äºŒæ¬¡è´å¡å°”æ›²çº¿åˆ‡çº¿ï¼ˆæœªå½’ä¸€åŒ–ï¼‰</summary>
     protected static Vector3 QuadraticBezierTangent(Vector3 p0, Vector3 p1, Vector3 p2, float t)
     {
         // B'(t) = 2(1-t)(p1-p0) + 2t(p2-p1)

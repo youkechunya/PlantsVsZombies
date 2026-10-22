@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -39,7 +39,7 @@ public class ParachSeed : Seed
 
         if (disable != null)
         {
-            // Ö²Îï²»¿Éµã»÷µÄÕÚÕÖ
+            // æ¤ç‰©ä¸å¯ç‚¹å‡»çš„é®ç½©
             disable.SetActive(isSelected);
         }
         if (isSelected)

@@ -1,5 +1,5 @@
-/// <summary>
-/// µ±Ç°¸ñ×ÓÀàĞÍ
+ï»¿/// <summary>
+/// å½“å‰æ ¼å­ç±»å‹
 /// </summary>
 public enum CellType
 {

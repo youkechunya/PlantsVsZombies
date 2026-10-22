@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class DoomShroom : CharredPlant
 {
@@ -34,7 +34,7 @@ public class DoomShroom : CharredPlant
         base.Boom();
         CameraEvents.Instance.ColorScreen(doomColor);
 
-        // Éú³É¿Ó¶´
+        // ç”Ÿæˆå‘æ´
         GameObject crater = ObjectPool.Instance.GetFromPool(this.crater.name);
         Vector3 targetPosition = transform.position;
         targetPosition.y -= 0.15f;
@@ -56,7 +56,7 @@ public class DoomShroom : CharredPlant
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÌØÊâ±ä»¯
+    /// èµ„å†æå‡çš„ç‰¹æ®Šå˜åŒ–
     /// </summary>
     protected override void SpecialEffect()
     {

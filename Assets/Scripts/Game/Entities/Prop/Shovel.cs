@@ -1,10 +1,10 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Shovel : Prop
 {
     /// <summary>
-    /// Ñô¹âÔ¤ÖÆÌå
+    /// é˜³å…‰é¢„åˆ¶ä½“
     /// </summary>
     [SerializeField] private GameObject sun;
 

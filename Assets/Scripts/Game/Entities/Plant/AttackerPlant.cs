@@ -1,24 +1,24 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class AttackerPlant : BasePlant, IAttackableCharacter
 {
     /// <summary>
-    /// ¿É·¢Éä×Óµ¯
+    /// å¯å‘å°„å­å¼¹
     /// </summary>
     [SerializeField] protected GameObject[] projectile;
     /// <summary>
-    /// ×Óµ¯
+    /// å­å¼¹
     /// </summary>
     protected GameObject currentProjectile;
     /// <summary>
-    /// ·¢Éäµã
+    /// å‘å°„ç‚¹
     /// </summary>
     [SerializeField] protected Transform shootPoint;
     [Space(10)]
-    [Header("µ÷ÊÔÇø")]
+    [Header("è°ƒè¯•åŒº")]
     /// <summary>
-    /// ÏÂ´ÎÉä»÷¼ä¸ô
+    /// ä¸‹æ¬¡å°„å‡»é—´éš”
     /// </summary>
     [SerializeField] private float shootDuration = 1.4f;
     protected float ShootDuration
@@ -51,7 +51,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
         }
     }
     /// <summary>
-    /// Ò»´ÎÉä»÷ÊıÁ¿
+    /// ä¸€æ¬¡å°„å‡»æ•°é‡
     /// </summary>
     [SerializeField] private int shootCount = 1;
     protected int ShootCount
@@ -100,7 +100,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     {
         base.Update();
 
-        // ¹¥»÷ÀäÈ´¼ÆÊ±Æ÷
+        // æ”»å‡»å†·å´è®¡æ—¶å™¨
         if (!ReadyToShoot && ShootCompleted && ShootDuration > 0)
         {
             ShootDuration -= Time.deltaTime;
@@ -123,17 +123,17 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
 
     protected override void UpdateIdle()
     {
-        // Èç¹ûÃ»ÓĞ¼ì²âµ½µĞÈË¾Í¿Õ·Å
+        // å¦‚æœæ²¡æœ‰æ£€æµ‹åˆ°æ•Œäººå°±ç©ºæ”¾
         if (!Detected(transform.right))
             return;
 
-        // ¼ì²âµ½µĞÈË½øÈë¹¥»÷×´Ì¬
+        // æ£€æµ‹åˆ°æ•Œäººè¿›å…¥æ”»å‡»çŠ¶æ€
         ChangeState(PlantState.Action);
     }
 
     protected override void UpdateAction()
     {
-        // Èç¹û¹¥»÷ÀäÈ´Íê³É¾Í½øĞĞÒ»´Î¹¥»÷
+        // å¦‚æœæ”»å‡»å†·å´å®Œæˆå°±è¿›è¡Œä¸€æ¬¡æ”»å‡»
         if (ReadyToShoot)
         {
             ReadyToShoot = false;
@@ -161,7 +161,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     }
 
     /// <summary>
-    /// ¼ì²âµĞÈË£¨´«²ÎÎªÄ¬ÈÏ·½Ïò£¬Èç¹ûÓĞ¶à¸ö·½ÏòÇëÖØĞ´£©
+    /// æ£€æµ‹æ•Œäººï¼ˆä¼ å‚ä¸ºé»˜è®¤æ–¹å‘ï¼Œå¦‚æœæœ‰å¤šä¸ªæ–¹å‘è¯·é‡å†™ï¼‰
     /// </summary>
     /// <param name="dir"></param>
     /// <returns></returns>
@@ -216,7 +216,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     {
         if (shootSound == null || shootSound.Length == 0)
             return;
-        // ²¥·ÅÉùÒô
+        // æ’­æ”¾å£°éŸ³
         int randomSound = Random.Range(0, shootSound.Length);
         AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
     }

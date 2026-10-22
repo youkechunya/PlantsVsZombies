@@ -1,4 +1,4 @@
-using System.Collections;
+锘縰sing System.Collections;
 using UnityEngine;
 
 public class HeavyAttackTracker : MonoBehaviour
@@ -7,7 +7,7 @@ public class HeavyAttackTracker : MonoBehaviour
     protected float heavyResetDuration = 3f;
     public int attackCount = 0;
     protected Coroutine resetCoroutine;
-    // 重型子弹事件
+    // 閲嶅瀷瀛愬脊浜嬩欢
     public void AttackEvent()
     {
         if (resetCoroutine != null)

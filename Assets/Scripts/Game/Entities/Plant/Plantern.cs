@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class Plantern : BasePlant
@@ -12,7 +12,7 @@ public class Plantern : BasePlant
     protected float fearRadius = 1.2f;
 
     /// <summary>
-    /// Ã¿´Î»ñµÃ¾­ÑéµÄÊ±¼ä
+    /// æ¯æ¬¡è·å¾—ç»éªŒçš„æ—¶é—´
     /// </summary>
     protected float getExpDuration = 1f;
     protected int expGetPerTime = 1;
@@ -114,7 +114,7 @@ public class Plantern : BasePlant
     }
 
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÌØÊâ±ä»¯
+    /// èµ„å†æå‡çš„ç‰¹æ®Šå˜åŒ–
     /// </summary>
     protected override void SpecialEffect()
     {

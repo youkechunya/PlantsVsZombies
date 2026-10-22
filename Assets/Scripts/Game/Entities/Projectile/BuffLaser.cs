@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class BuffLaser : Laser
@@ -12,7 +12,7 @@ public class BuffLaser : Laser
     {
         buff = buffType;
         this.effectRadius = effectRadius;
-        // ÎÞ·¨É¢Éä
+        // æ— æ³•æ•£å°„
         base.Initialized(startPosition, detectedRange, enemyLayer, row, antiAir, dir, shooter, damage, beAttackObjects, 0);
     }
 

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class LawnMover : MonoBehaviour
 {
@@ -8,7 +8,7 @@ public class LawnMover : MonoBehaviour
     protected readonly float moveSpeed = 3f;
 
     /// <summary>
-    ///  ËùÊôÐÐ
+    ///  æ‰€å±žè¡Œ
     /// </summary>
     [SerializeField] private int belongRow;
     public int BelongRow
@@ -69,11 +69,11 @@ public class LawnMover : MonoBehaviour
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
-        // Èç¹ûÃ»¼ì²âµ½½©Ê¬×é¼þ¾ÍÌø³ö
+        // å¦‚æžœæ²¡æ£€æµ‹åˆ°åƒµå°¸ç»„ä»¶å°±è·³å‡º
         if (!collision.TryGetComponent(out BaseZombie zombie))
             return;
 
-        // ºöÊÓ÷È»ó½©Ê¬
+        // å¿½è§†é­…æƒ‘åƒµå°¸
         if (zombie.bewitched)
             return;
 

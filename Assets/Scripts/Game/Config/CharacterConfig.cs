@@ -1,17 +1,17 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewCharacterConfig", menuName = "PVZ/CharacterConfig")]
 public class CharacterConfig : ScriptableObject
 {
-    [Header("»ù´¡ÑªÁ¿")]
+    [Header("åŸºç¡€è¡€é‡")]
     public int maxHealth = 300;
-    [Header("ÊÇ·ñÎªÊ·Ê«µ¥Î»")]
+    [Header("æ˜¯å¦ä¸ºå²è¯—å•ä½")]
     public bool epicUnit = false;
-    [Header("µ¥Î»¼ÛÖµ")]
+    [Header("å•ä½ä»·å€¼")]
     public int unitValue;
 
 
-    [Header("½©Ê¬ÌØÓĞ×Ö¶Î")]
+    [Header("åƒµå°¸ç‰¹æœ‰å­—æ®µ")]
     public bool hasCriticalHealth;
 }

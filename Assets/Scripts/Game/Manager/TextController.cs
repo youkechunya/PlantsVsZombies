@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -20,11 +20,11 @@ public class TextController : MonoBehaviour
         }
     }
 
-    // ÎÄ±¾Ô¤ÖÆÌå
+    // æ–‡æœ¬é¢„åˆ¶ä½“
     public GameObject textPrefab;
-    // µ±Ç°ÓÎÏ·µÄĞÅÏ¢ÎÄ±¾ÌáÊ¾
+    // å½“å‰æ¸¸æˆçš„ä¿¡æ¯æ–‡æœ¬æç¤º
     public GameObject levelInfomationList;
-    // µ±Ç°²¥·ÅµÄ¾ä×ÓË÷Òı
+    // å½“å‰æ’­æ”¾çš„å¥å­ç´¢å¼•
     public int textIndex = 0;
     public bool firstSoundPlay = false;
 
@@ -37,26 +37,26 @@ public class TextController : MonoBehaviour
 
     IEnumerator ShowTextIEnumerator(string text, Color color)
     {
-        // »ñÈ¡ÎÄ±¾Ô¤ÖÆÌå
+        // è·å–æ–‡æœ¬é¢„åˆ¶ä½“
         GameObject textObj = GetFromPool();
-        // »ñÈ¡ÎÄ±¾×é¼ş
+        // è·å–æ–‡æœ¬ç»„ä»¶
         Infomation info = textObj.GetComponent<Infomation>();
-        // ÉèÖÃÄÚÈİ
+        // è®¾ç½®å†…å®¹
         info.text.text = text;
         info.text.alignment = TextAlignmentOptions.Left;
         info.text.color = color;
-        // »ñÈ¡±³¾°
+        // è·å–èƒŒæ™¯
         Image background = textObj.transform.GetChild(0).gameObject.GetComponent<Image>();
-        // Ç¿ÖÆ¸üĞÂ²¼¾ÖÊ¹ preferredWidth ÓĞĞ§
+        // å¼ºåˆ¶æ›´æ–°å¸ƒå±€ä½¿ preferredWidth æœ‰æ•ˆ
         info.text.ForceMeshUpdate(true, true);
         yield return null;
-        // »ñÈ¡±³¾°³¤¶È
+        // è·å–èƒŒæ™¯é•¿åº¦
         float textLength = info.text.preferredWidth;
-        // ÉèÖÃ±³¾°Ãªµã
+        // è®¾ç½®èƒŒæ™¯é”šç‚¹
         background.rectTransform.anchorMin = new Vector2(0, 0.5f);
         background.rectTransform.anchorMax = new Vector2(0, 0.5f);
         background.rectTransform.pivot = new Vector2(0f, 0.5f);
-        // ÉèÖÃ±³¾°³¤¶È
+        // è®¾ç½®èƒŒæ™¯é•¿åº¦
         background.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, textLength);
         background.rectTransform.anchoredPosition = new Vector2(0, 0);
 

@@ -1,15 +1,15 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 [Serializable]
 public class BuffEffectParam
 {
-    [Header("ÉËº¦ÀàĞÍ")]
+    [Header("ä¼¤å®³ç±»å‹")]
     public DamageType damageType;
 
-    [Header("ĞŞ¸ÄÆ÷ÀàĞÍ")]
+    [Header("ä¿®æ”¹å™¨ç±»å‹")]
     public ModifierType modifierType;
 
-    [Header("ÊıÖµ")]
+    [Header("æ•°å€¼")]
     public float value;
 }

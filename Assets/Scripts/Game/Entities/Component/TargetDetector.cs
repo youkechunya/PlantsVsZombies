@@ -1,14 +1,14 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class TargetDetector : MonoBehaviour
 {
     /// <summary>
-    /// ¼ì²âµĞÈË
+    /// æ£€æµ‹æ•Œäºº
     /// </summary>
     public List<BaseZombie> DetectInBox(DetectParams p)
     {
-        // ¼ì²âÇ°·½ÊÇ·ñÓĞ½©Ê¬
+        // æ£€æµ‹å‰æ–¹æ˜¯å¦æœ‰åƒµå°¸
         Vector2 boxCenter = p.center + p.dir * (p.range / 2f);
         Vector2 boxSize = new(p.range, 2f);
         float angle = Mathf.Atan2(p.dir.y, p.dir.x) * Mathf.Rad2Deg;
@@ -27,16 +27,16 @@ public class TargetDetector : MonoBehaviour
                 {
                     if (zombie.IsDead)
                         continue;
-                    // Èç¹û¼ì²âĞĞÊÇ -1 £¨±íÊ¾È«¾Ö²éÕÒ£ºÈçÃ¨Î²²İ£© »ò½©Ê¬²»ÔÚµ±Ç°ĞĞ²ÅÌø¹ı
+                    // å¦‚æœæ£€æµ‹è¡Œæ˜¯ -1 ï¼ˆè¡¨ç¤ºå…¨å±€æŸ¥æ‰¾ï¼šå¦‚çŒ«å°¾è‰ï¼‰ æˆ–åƒµå°¸ä¸åœ¨å½“å‰è¡Œæ‰è·³è¿‡
                     if (p.row != -1 && p.row != zombie.Row)
                         continue;
-                    // Èç¹ûÎŞ·¨¼ì²âµ½Ç±Ë®µ«´ËÊ±½©Ê¬Ç±Ë®ÔòÌø¹ı
+                    // å¦‚æœæ— æ³•æ£€æµ‹åˆ°æ½œæ°´ä½†æ­¤æ—¶åƒµå°¸æ½œæ°´åˆ™è·³è¿‡
                     if (!p.divingDetect && zombie.diving)
                         continue;
-                    // Èç¹ûÊÇÔÚµØÏÂµÄ¿ó¹¤¾ÍÌø¹ı
+                    // å¦‚æœæ˜¯åœ¨åœ°ä¸‹çš„çŸ¿å·¥å°±è·³è¿‡
                     if (zombie is DiggerZombie digger && digger.digging)
                         continue;
-                    // Èç¹û¿É·À¿ÕÇÒ½©Ê¬ÔÚ¿ÕÖĞ »ò ²»¿É·À¿ÕÇÒ½©Ê¬²»ÔÚ¿ÕÖĞ¾ÍÌí¼Ó¸Ã½©Ê¬½ø¼ì²âÁĞ±í
+                    // å¦‚æœå¯é˜²ç©ºä¸”åƒµå°¸åœ¨ç©ºä¸­ æˆ– ä¸å¯é˜²ç©ºä¸”åƒµå°¸ä¸åœ¨ç©ºä¸­å°±æ·»åŠ è¯¥åƒµå°¸è¿›æ£€æµ‹åˆ—è¡¨
                     if (p.antiAirAndGround || (p.antiAir && zombie.flying) || (!p.antiAir && !zombie.flying))
                         zombies.Add(zombie);
                 }
@@ -63,11 +63,11 @@ public class TargetDetector : MonoBehaviour
                     if (zombie.IsDead)
                         continue;
 
-                    // ¾ø¶ÔÃâÒßÅĞ¶¨
+                    // ç»å¯¹å…ç–«åˆ¤å®š
                     if (zombie.CompareTag("AbsoluteImmunity"))
                         continue;
 
-                    // ²»ËøÇ±Ë®ºÍÔÚµØÏÂµÄ¿ó¹¤
+                    // ä¸é”æ½œæ°´å’Œåœ¨åœ°ä¸‹çš„çŸ¿å·¥
                     if (character.diving || (character is DiggerZombie digger && digger.digging))
                         continue;
 
@@ -89,7 +89,7 @@ public class TargetDetector : MonoBehaviour
         float minDistance = Mathf.Infinity;
         Vector2 myPos = transform.position;
 
-        // ¹éÒ»»¯·½Ïò£¬±ÜÃâ´«ÈëµÄ dir ³¤¶ÈÓ°ÏìÍ¶Ó°ÅĞ¶Ï
+        // å½’ä¸€åŒ–æ–¹å‘ï¼Œé¿å…ä¼ å…¥çš„ dir é•¿åº¦å½±å“æŠ•å½±åˆ¤æ–­
         Vector2 normalizedDir = dir.normalized;
 
         for (int i = 0; i < zombies.Count; i++)
@@ -99,8 +99,8 @@ public class TargetDetector : MonoBehaviour
             Vector2 enemyPos = zombies[i].transform.position;
             Vector2 toEnemy = enemyPos - myPos;
 
-            // Ö»±£ÁôÔÚ dir ·½ÏòÒ»²àµÄµĞÈË
-            // µã»ı > 0 ±íÊ¾µĞÈËÔÚ dir Ö¸ÏòµÄ°ëÆ½ÃæÄÚ
+            // åªä¿ç•™åœ¨ dir æ–¹å‘ä¸€ä¾§çš„æ•Œäºº
+            // ç‚¹ç§¯ > 0 è¡¨ç¤ºæ•Œäººåœ¨ dir æŒ‡å‘çš„åŠå¹³é¢å†…
             if (Vector2.Dot(toEnemy, normalizedDir) <= 0f)
                 continue;
 

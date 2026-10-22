@@ -1,20 +1,20 @@
-using System;
+ï»¿using System;
 
 [Flags]
 public enum PlantType
 {
     None = 0,
-    Gravebuster = 1 << 0,               // Ä¹±®ÍÌ
-    LilyPad = 1 << 1,                   // Ë¯Á«
-    Aquatic = 1 << 2,                   // Ë®Éú
-    CannotPlaceOnLilyPad = 1 << 3,      // ²»¿ÉÖÖÖ²ÓÚË¯Á«
-    Stackable = 1 << 4,                 // µþÖÖÖ²Îï
-    IsBase = 1 << 5,                    // »ùµ×Ö²Îï
-    BaseRequired = 1 << 6,              // ÐèÒªµ××ùµÄ
-    Caltrop = 1 << 7,                   // µØ´Ì
-    Pot = 1 << 8,                       // »¨Åè
-    CoffeeBean = 1 << 9,                // ¿§·È¶¹
-    CannotPlaceOnPot = 1 << 10,         // ²»¿ÉÖÖÖ²ÓÚ»¨Åè
-    LowFly = 1 << 11,                   // µÍ¿Õ·ÉÐÐ
-    HighFly = 1 << 12,                  // ¸ß¿Õ·ÉÐÐ
+    Gravebuster = 1 << 0,               // å¢“ç¢‘åž
+    LilyPad = 1 << 1,                   // ç¡èŽ²
+    Aquatic = 1 << 2,                   // æ°´ç”Ÿ
+    CannotPlaceOnLilyPad = 1 << 3,      // ä¸å¯ç§æ¤äºŽç¡èŽ²
+    Stackable = 1 << 4,                 // å ç§æ¤ç‰©
+    IsBase = 1 << 5,                    // åŸºåº•æ¤ç‰©
+    BaseRequired = 1 << 6,              // éœ€è¦åº•åº§çš„
+    Caltrop = 1 << 7,                   // åœ°åˆº
+    Pot = 1 << 8,                       // èŠ±ç›†
+    CoffeeBean = 1 << 9,                // å’–å•¡è±†
+    CannotPlaceOnPot = 1 << 10,         // ä¸å¯ç§æ¤äºŽèŠ±ç›†
+    LowFly = 1 << 11,                   // ä½Žç©ºé£žè¡Œ
+    HighFly = 1 << 12,                  // é«˜ç©ºé£žè¡Œ
 }

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+锘縰sing System.Collections.Generic;
 using UnityEngine;
 
 public class RangeDestroyPlant : MonoBehaviour
@@ -17,7 +17,7 @@ public class RangeDestroyPlant : MonoBehaviour
             if (plant == null)
                 return;
 
-            // 对格子所有植物的伤害判定
+            // 瀵规牸瀛愭墍鏈夋鐗╃殑浼ゅ鍒ゅ畾
             BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             do
             {

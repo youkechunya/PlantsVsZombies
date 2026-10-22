@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class DolphinriderZombie : PolevaulterZombie
 {
@@ -14,13 +14,13 @@ public class DolphinriderZombie : PolevaulterZombie
     protected override void UpdateWalking()
     {
         RaycastHit2D hit = Physics2D.BoxCast(detectedPoint.position, detectedBoxSize, 0, -transform.right, 0.1f, poolLayer);
-        // Èç¹ûÇ°·½ÓĞË®³Ø
+        // å¦‚æœå‰æ–¹æœ‰æ°´æ± 
         if (hit.collider != null)
         {
             inPool = true;
             animator.SetBool("Swimming", true);
         }
-        // Èç¹ûÇ°·½ÎŞË®³Ø
+        // å¦‚æœå‰æ–¹æ— æ°´æ± 
         else
         {
             inPool = false;

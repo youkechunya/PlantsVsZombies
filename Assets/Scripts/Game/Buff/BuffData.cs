@@ -1,22 +1,22 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "PVZ/BuffData")]
 public class BuffData : ScriptableObject
 {
-    [Header("»ù´¡ĞÅÏ¢")]
+    [Header("åŸºç¡€ä¿¡æ¯")]
     public int buffId;
     public string buffName;
 
-    [Header("Ğ§¹û³ÖĞøÊ±¼ä")]
-    // Ğ§¹û³ÖĞøÊ±¼ä
+    [Header("æ•ˆæœæŒç»­æ—¶é—´")]
+    // æ•ˆæœæŒç»­æ—¶é—´
     public float effectDuration;
-    // ¶à¾Ã´¥·¢Ò»´ÎĞ§¹û
+    // å¤šä¹…è§¦å‘ä¸€æ¬¡æ•ˆæœ
     public float tickInterval;
 
-    [Header("¶Ñµş¹æÔò")]
+    [Header("å †å è§„åˆ™")]
     public BuffStackType stackType;
 
-    [Header("Ğ§¹ûÁĞ±í")]
+    [Header("æ•ˆæœåˆ—è¡¨")]
     public List<BuffEffectEntry> effects = new();
 }

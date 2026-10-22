@@ -1,4 +1,4 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using UnityEngine;
 
 public class GatlingPea : StraightShotPlant
@@ -10,7 +10,7 @@ public class GatlingPea : StraightShotPlant
             float angle = 45f;
             for (int i = 0; i < 5; i++)
             {
-                // ·¢ÉäÍã¶¹
+                // å‘å°„è±Œè±†
                 GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
                 pea.transform.DOKill();
                 pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.Euler(0, 0, angle));

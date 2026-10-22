@@ -1,7 +1,7 @@
-public class SeaShroom : PuffShroom
+ï»¿public class SeaShroom : PuffShroom
 {
     /// <summary>
-    /// ×ÊÀúÌáÉıµÄÌØÊâ±ä»¯
+    /// èµ„å†æå‡çš„ç‰¹æ®Šå˜åŒ–
     /// </summary>
     protected override void SpecialEffect()
     {

@@ -1,23 +1,23 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// ÉËº¦ĞŞÕı±È
+/// ä¼¤å®³ä¿®æ­£æ¯”
 /// </summary>
 [CreateAssetMenu(menuName = "PVZ/RedAlert2/DamageModifier")]
 public class DamageModifier : ScriptableObject
 {
-    [Header("Ìî°Ù·Ö±È")]
-    [Header("¶ÔÎŞ¼×")]
+    [Header("å¡«ç™¾åˆ†æ¯”")]
+    [Header("å¯¹æ— ç”²")]
     public float none = 100.0f;
-    [Header("¶Ô²¼¼×")]
+    [Header("å¯¹å¸ƒç”²")]
     public float flak = 100.0f;
-    [Header("¶ÔÌú¼×")]
+    [Header("å¯¹é“ç”²")]
     public float plate = 100.0f;
-    [Header("¶ÔÇá¼×")]
+    [Header("å¯¹è½»ç”²")]
     public float light = 100.0f;
-    [Header("¶ÔÖĞ¼×")]
+    [Header("å¯¹ä¸­ç”²")]
     public float medium = 100.0f;
-    [Header("¶ÔÖØ¼×")]
+    [Header("å¯¹é‡ç”²")]
     public float heavy = 100.0f;
 
     public float GetModifier(ArmorType armorType)
