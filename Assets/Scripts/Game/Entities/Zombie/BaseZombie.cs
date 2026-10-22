@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
+public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreviewObject
 {
     /// <summary>
     /// ·À¾ßËð»µÊÂ¼þ

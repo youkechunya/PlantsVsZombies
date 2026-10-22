@@ -1,0 +1,25 @@
+{
+    "name": "PVZ.Game",
+    "rootNamespace": "",
+    "references": [
+        "PVZ.Enums",
+        "PVZ.Core",
+        "PVZ.Attribute",
+        "PVZ.Pool",
+        "PVZ.Audio",
+        "DOTween.Modules",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

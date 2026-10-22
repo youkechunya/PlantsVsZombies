@@ -204,9 +204,9 @@ public class ObjectPool : MonoBehaviour
     }
 
     /// <summary>
-    /// 将等待的僵尸返回对象池
+    /// 将预览的物体返回对象池
     /// </summary>
-    public void ReturnAllWaitingZombie()
+    public void ReturnAllPreviewObject()
     {
         if (activeObject == null || activeObject.Count == 0)
             return;
@@ -214,10 +214,10 @@ public class ObjectPool : MonoBehaviour
         var tempList = new List<GameObject>(activeObject);
         foreach (var i in tempList)
         {
-            if (!i.TryGetComponent(out BaseZombie zombie))
+            if (!i.TryGetComponent(out IPreviewObject previewObject))
                 continue;
 
-            if (zombie.WaitingStart)
+            if (previewObject.WaitingStart)
                 ReturnToPool(i.name, i);
         }
     }
