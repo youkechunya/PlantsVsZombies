@@ -133,19 +133,24 @@ public class SeedManager : MonoBehaviour
                 if (GlobalManager.Instance.unlockPlant[i])
                 {
                     SpawnSeedCard(factionConfig, i, true);
+                    continue;
                 }
-                else
-                {
-                    GameObject blankObj = Instantiate(blank, seedChooserBoard.transform);
-                    factionCardObjects.Add(blankObj);
-                }
+
+                GameObject blankObj = Instantiate(blank, seedChooserBoard.transform);
+                factionCardObjects.Add(blankObj);
             }
         }
         else
         {
             for (int i = 0; i < factionConfig.seedDatas.Count; i++)
             {
-                SpawnSeedCard(factionConfig, i, true);
+                if (factionConfig.seedDatas[i] != null)
+                    SpawnSeedCard(factionConfig, i, true);
+                else
+                {
+                    GameObject blankObj = Instantiate(blank, seedChooserBoard.transform);
+                    factionCardObjects.Add(blankObj);
+                }
             }
         }
 
