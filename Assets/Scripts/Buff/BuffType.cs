@@ -15,4 +15,5 @@ public enum BuffType
     Power = 12,
     EnhanceLocked = 13,
     MercuryPower = 14,
+    PuffSporeInfection = 15,
 }

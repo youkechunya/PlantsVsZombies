@@ -113,8 +113,16 @@ public class SeedManager : MonoBehaviour
     /// </summary>
     private bool factionInitialized = false;
 
+    [SerializeField] private GameObject originSeedButton;
+    [SerializeField] private GameObject factionSeedButton;
+
     public void Initialized(FactionConfig factionConfig)
     {
+        bool isOriginFaction = factionConfig.playerFactionType == FactionType.DefaultPlant
+            || factionConfig.playerFactionType == FactionType.DefaultZombie;
+        originSeedButton.SetActive(!isOriginFaction);
+        factionSeedButton.SetActive(!isOriginFaction);
+
         plantList = factionConfig.seedDatas;
 
         if (factionConfig.playerFactionType == FactionType.DefaultPlant)
@@ -347,6 +355,8 @@ public class SeedManager : MonoBehaviour
         objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
         objSeed.cooldown = seed.seedData.cooldown;
 
+        GameEvents.OnGameStart += objSeed.StartGame;
+
         if (!objSeed.unit.TryGetComponent(out BaseSkill _))
             objSeed.SeedChooseName = seed.seedData.prefab.name.Replace("(Clone)", "");
         else
@@ -368,7 +378,7 @@ public class SeedManager : MonoBehaviour
         // 获取卡片位置
         objTransform.position = seed.transform.GetComponent<RectTransform>().position;
         objTransform.localScale = new Vector3(1.7f, 1.7f, 1.7f);
-        objTransform.DOAnchorPos(currentChoosePos, 0.1f);
+        objTransform.DOAnchorPos(currentChoosePos, 0.1f).SetLink(gameObject);
 
         // 将下一张卡片的位置后移
         currentChoosePos.x += seedOffset;
@@ -471,7 +481,7 @@ public class SeedManager : MonoBehaviour
         // 将卡片从卡槽中抽出
         seed.transform.SetParent(transform);
         selectedSeedList.Remove(seed);
-        seed.GetComponent<RectTransform>().DOAnchorPos(returnPos, 0.1f);
+        seed.GetComponent<RectTransform>().DOAnchorPos(returnPos, 0.1f).SetLink(gameObject);
 
         // 生成一个空槽
         GameObject blank = Instantiate(this.blank, seedBank.transform);

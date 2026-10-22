@@ -12,7 +12,7 @@ public class Sun : MonoBehaviour
         {
             sunValue = value;
             transform.localScale = Vector3.zero;
-            transform.DOScale(Vector3.one * Mathf.Min((float)sunValue / 25.0f, 0.8f), 0.5f);
+            transform.DOScale(Vector3.one * Mathf.Min((float)sunValue / 25.0f, 0.8f), 0.5f).SetLink(gameObject);
             StartCoroutine(AutoCollector());
         }
     }
@@ -32,8 +32,8 @@ public class Sun : MonoBehaviour
             {
                 SunManager.Instance.Sun += sunValue;
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
-            });
-            transform.DOScale(new Vector3(0, 0, 0), 1f);
+            }).SetLink(gameObject);
+            transform.DOScale(new Vector3(0, 0, 0), 1f).SetLink(gameObject);
         }
         else
         {
@@ -41,8 +41,8 @@ public class Sun : MonoBehaviour
             {
                 LevelRecorder.Instance.plantSpawner.sun += sunValue;
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
-            });
-            transform.DOScale(new Vector3(0, 0, 0), 1f);
+            }).SetLink(gameObject);
+            transform.DOScale(new Vector3(0, 0, 0), 1f).SetLink(gameObject);
         }
     }
 }

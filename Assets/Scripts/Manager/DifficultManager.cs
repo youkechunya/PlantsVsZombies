@@ -21,7 +21,7 @@ public class DifficultManager : MonoBehaviour
     /// <summary>
     /// 初始阳光倍率
     /// </summary>
-    public static float OriginSunMagnification {  get; private set; }
+    public static float OriginSunMagnification { get; private set; }
     /// <summary>
     /// 僵尸级别上限倍率
     /// </summary>
@@ -84,5 +84,54 @@ public class DifficultManager : MonoBehaviour
                 break;
         }
         currentDifficult = value;
+    }
+
+    /// <summary>
+    /// 计算当前波的僵尸初始等级
+    /// </summary>
+    /// <param name="currentWave">当前波</param>
+    /// <param name="totalWave">总波</param>
+    /// <param name="currentRank">当前僵尸的初始等级</param>
+    /// <returns></returns>
+    public static int CalculateZombieSpawnerOriginRank(int currentWave, int totalWave, int currentRank)
+    {
+        int resultRank = currentRank;
+        switch (currentDifficult)
+        {
+            // 休闲
+            case 1:
+                break;
+            // 普通
+            case 2:
+                if (currentWave >= totalWave * 3 / 4)
+                    if (resultRank < 2)
+                        resultRank = 2;
+                break;
+            // 困难
+            case 3:
+                if (currentWave == totalWave)
+                    resultRank = 3;
+                if (currentWave >= totalWave / 2)
+                    if (resultRank < 2)
+                        resultRank = 2;
+                break;
+            // 噩梦
+            case 4:
+                if (currentWave == totalWave)
+                    resultRank = 3;
+                if (currentWave >= totalWave * 3 / 4)
+                    if (resultRank < 2)
+                        resultRank = 2;
+                break;
+            // 终结
+            case 5:
+                if (currentWave >= totalWave / 4)
+                    if (resultRank < 2)
+                        resultRank = 2;
+                if (currentWave >= totalWave * 3 / 4)
+                    resultRank = 3;
+                break;
+        }
+        return resultRank;
     }
 }

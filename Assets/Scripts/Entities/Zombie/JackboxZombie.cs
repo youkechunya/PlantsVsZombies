@@ -84,10 +84,10 @@ public class JackboxZombie : BaseZombie
         animator.SetBool("Moving", false);
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
-        base.OnDisable();
         OnIronItemLost -= OnBoxLost;
+        base.ReturnToPool();
     }
 
     protected virtual void Explosion()

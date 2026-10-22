@@ -93,7 +93,7 @@ public class Squash : BasePlant, IAttackableCharacter
         animator.SetTrigger("Down");
         Vector2 downPos = transform.position;
         downPos.y -= 1f;
-        transform.DOMove(downPos, 0.1f);
+        transform.DOMove(downPos, 0.1f).SetLink(gameObject);
         AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
     }
 
@@ -101,7 +101,7 @@ public class Squash : BasePlant, IAttackableCharacter
     {
         Vector2 jumpPos = transform.position;
         jumpPos += new Vector2(jumpOffset, 1f);
-        transform.DOMove(jumpPos, 0.1f);
+        transform.DOMove(jumpPos, 0.1f).SetLink(gameObject);
     }
 
     public void Attack()

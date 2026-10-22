@@ -191,7 +191,7 @@ public class WallNut : BasePlant
         yield return new WaitForSeconds(1.26f / masterSpeed.GetValue());
         Vector2 jumpPos = transform.position;
         jumpPos += new Vector2(offset, 1f);
-        transform.DOMove(jumpPos, 0.1f);
+        transform.DOMove(jumpPos, 0.1f).SetLink(gameObject);
         yield return new WaitForSeconds(0.4f / masterSpeed.GetValue());
         jumpPos.y -= 1.2f;
         transform.DOMove(jumpPos, 0.1f).OnComplete(() =>
@@ -205,7 +205,7 @@ public class WallNut : BasePlant
             {
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
             }
-        });
+        }).SetLink(gameObject);
     }
 
     public void Attack()

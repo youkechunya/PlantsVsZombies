@@ -31,8 +31,8 @@ public class SelectedGame : MonoBehaviour
     {
         rectTransform.anchoredPosition = new Vector2(0, -Screen.height / 2);
         rectTransform.localScale = Vector2.zero;
-        rectTransform.DOAnchorPos(new Vector2(0, 0), 0.2f);
-        rectTransform.DOScale(Vector3.one, 0.2f);
+        rectTransform.DOAnchorPos(new Vector2(0, 0), 0.2f).SetLink(gameObject);
+        rectTransform.DOScale(Vector3.one, 0.2f).SetLink(gameObject);
     }
 
     public void StartGame()

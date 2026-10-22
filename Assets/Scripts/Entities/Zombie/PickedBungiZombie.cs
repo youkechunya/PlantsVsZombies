@@ -77,7 +77,7 @@ public class PickedBungiZombie : BaseZombie
         transform.DOMove(moveToPosition, 2f).OnComplete(() =>
         {
             animator.SetTrigger("Idle");
-        });
+        }).SetLink(gameObject);
     }
 
     public void Move()
@@ -89,12 +89,12 @@ public class PickedBungiZombie : BaseZombie
             plant.transform.DOMoveY(9, 1f).OnComplete(() =>
             {
                 plant.InstantDead(gameObject);
-            });
+            }).SetLink(gameObject);
         }
         transform.DOMoveY(9, 1f).OnComplete(() =>
         {
             InstantDead(gameObject);
-        });
+        }).SetLink(gameObject);
     }
 
     public void Grab()

@@ -13,6 +13,14 @@ public class BungiZombie : BaseZombie
     protected float stayingTime = 3f;
     protected Coroutine grabCoroutine;
     protected Vector3Int cellPosition;
+    public Vector3Int CellPosition
+    {
+        get { return cellPosition; }
+        set
+        {
+            cellPosition = value;
+        }
+    }
 
     [SerializeField] private List<ZombieData> spawnableNormalZombies;
     [SerializeField] private List<ZombieData> spawnableEliteZombies;
@@ -59,28 +67,31 @@ public class BungiZombie : BaseZombie
 
     private void GrabPlant()
     {
-        List<Vector3Int> plants = new();
-        Vector3Int cell;
-        for (int i = 0; i <= 8; i++)
+        if (!PlayerSpawn)
         {
-            for (int j = 0; j <= 4; j++)
+            List<Vector3Int> plants = new();
+            Vector3Int cell;
+            for (int i = 0; i <= 8; i++)
             {
-                cell = new Vector3Int(i, j);
-                if (GridManager.Instance.GetAnyPlant(cell))
-                    plants.Add(cell);
+                for (int j = 0; j <= 4; j++)
+                {
+                    cell = new Vector3Int(i, j);
+                    if (GridManager.Instance.GetAnyPlant(cell))
+                        plants.Add(cell);
+                }
             }
-        }
-        if (plants.Count > 0)
-        {
-            int randomX = Random.Range(0, plants.Count);
-            cellPosition = plants[randomX];
-            Row = cellPosition.y;
-        }
-        else
-        {
-            float randomX = Random.Range(-3f, 4.5f);
-            Vector2 position = new Vector3(randomX, transform.position.y);
-            cellPosition = GridManager.grid.WorldToCell(position);
+            if (plants.Count > 0)
+            {
+                int randomX = Random.Range(0, plants.Count);
+                cellPosition = plants[randomX];
+                Row = cellPosition.y;
+            }
+            else
+            {
+                float randomX = Random.Range(-3f, 4.5f);
+                Vector2 position = new Vector3(randomX, transform.position.y);
+                cellPosition = GridManager.grid.WorldToCell(position);
+            }
         }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
@@ -103,15 +114,18 @@ public class BungiZombie : BaseZombie
                 animator.SetTrigger("Idle");
                 if (gameObject.activeInHierarchy)
                     grabCoroutine = StartCoroutine(Grab());
-            });
-        });
+            }).SetLink(gameObject);
+        }).SetLink(gameObject);
     }
 
     private void SpawnZombie(List<ZombieData> zombieDatas, bool explosion)
     {
-        float randomX = Random.Range(2f, 4.5f);
-        Vector2 position = new Vector3(randomX, transform.position.y);
-        cellPosition = GridManager.grid.WorldToCell(position);
+        if (!PlayerSpawn)
+        {
+            float randomX = Random.Range(2f, 4.5f);
+            Vector2 position = new Vector3(randomX, transform.position.y);
+            cellPosition = GridManager.grid.WorldToCell(position);
+        }
         Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
         {
@@ -147,7 +161,7 @@ public class BungiZombie : BaseZombie
             // 携带的僵尸下落
             if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
             {
-                zombie.transform.DOMove(moveToPosition + new Vector3(0.4f, -0.5f), 2f);
+                zombie.transform.DOMove(moveToPosition + new Vector3(0.4f, -0.5f), 2f).SetLink(gameObject);
             }
             else
             {
@@ -157,7 +171,7 @@ public class BungiZombie : BaseZombie
                     ZombieType.YetiZombie => new Vector3(-0.1f, 0.4f),
                     _ => new Vector3(0.3f, -0.8f),
                 };
-                zombie.transform.DOMove(moveToPosition + offset, 2f);
+                zombie.transform.DOMove(moveToPosition + offset, 2f).SetLink(gameObject);
             }
             // 蹦极下落
             transform.DOMove(moveToPosition, 2f).OnComplete(() =>
@@ -169,9 +183,9 @@ public class BungiZombie : BaseZombie
                         if (targetObj.activeInHierarchy)
                             GameEvents.OnReturnToPool(targetObj.name, targetObj);
                         InstantDead(gameObject);
-                    });
-                });
-        });
+                    }).SetLink(gameObject);
+                }).SetLink(gameObject);
+        }).SetLink(gameObject);
     }
 
     public override void BounceOff(GameObject caster)
@@ -205,14 +219,14 @@ public class BungiZombie : BaseZombie
             plant.transform.DOMoveY(9, 1f).OnComplete(() =>
             {
                 plant.InstantDead(gameObject);
-            });
+            }).SetLink(gameObject);
         }
         transform.DOMoveY(9, 1f).OnComplete(() =>
         {
             if (targetObj.activeInHierarchy)
                 GameEvents.OnReturnToPool(targetObj.name, targetObj);
             InstantDead(gameObject);
-        });
+        }).SetLink(gameObject);
     }
 
     private IEnumerator Grab()

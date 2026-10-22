@@ -122,6 +122,16 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
     protected Coroutine deadCoroutine;
     protected float deadEdge;
 
+    private bool playerSpawn;
+    public bool PlayerSpawn
+    {
+        get => playerSpawn;
+        set
+        {
+            playerSpawn = value;
+        }
+    }
+
     protected override void Awake()
     {
         base.Awake();
@@ -181,8 +191,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
 
         attackSound = "chomp" + randomEatingSound;
 
-        int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
-        deadEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
+        deadEdge = LevelManager.Instance.levelConfig.gridConfig.grids[0].bottomRightCorner.y;
         base.Initialized();
     }
 
@@ -502,9 +511,8 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
         int armLayer = animator.GetLayerIndex("LostArm");
         if (armLayer != -1)
             animator.SetLayerWeight(armLayer, 0);
-        buffManager.RemoveAllBuff();
-
         base.Dead(attacker);
+
         DeadInWaveInfluence();
         DeadInfluentToLevel(attacker);
         DeadEvent();
@@ -531,7 +539,8 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
         if (Util.HasParameter(animator, "Nauseous"))
         {
             int nauseousLayer = animator.GetLayerIndex("Nauseous");
-            animator.SetLayerWeight(nauseousLayer, 0);
+            if (nauseousLayer != -1)
+                animator.SetLayerWeight(nauseousLayer, 0);
         }
         animator.speed = 1;
         // 如果不是被灰烬植物秒杀
@@ -719,7 +728,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
             {
                 animator.SetBool("Nauseous", false);
             }
-        });
+        }).SetLink(gameObject);
     }
 
     public override void BounceOff(GameObject caster)
@@ -729,7 +738,8 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter
         StopAllCoroutines();
         transform.DOMoveY(launchHeight, launchDuration)
             .SetEase(Ease.OutQuad)
-            .OnComplete(() => InstantDead(caster));
+            .OnComplete(() => InstantDead(caster))
+            .SetLink(gameObject);
     }
 
     public bool IsArmorBlockBuff(Vector2 hitPoint)

@@ -25,7 +25,7 @@ public class Gravebuster : BasePlant
         {
             chomping = true;
             transform.position = new Vector3(transform.position.x, transform.position.y + 0.2f);
-            transform.DOMoveY(transform.position.y - 0.2f, 4f);
+            transform.DOMoveY(transform.position.y - 0.2f, 4f).SetLink(gameObject);
             chompRock.Play();
             AudioManager.Instance.sfxPool.PlaySFX("gravebusterchomp");
         }

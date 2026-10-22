@@ -14,8 +14,8 @@ public class DoomExplosion : MonoBehaviour
 
     IEnumerator Animation()
     {
-        doomStem.transform.DOScaleY(1.25f, 1f);
-        doomStem.transform.DOLocalMoveY(0.5f, 1f);
+        doomStem.transform.DOScaleY(1.25f, 1f).SetLink(gameObject);
+        doomStem.transform.DOLocalMoveY(0.5f, 1f).SetLink(gameObject);
         yield return new WaitForSeconds(1.25f);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

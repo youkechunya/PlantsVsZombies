@@ -29,18 +29,19 @@ public class PuffShroom : StraightShotPlant
     {
         if (Elite)
         {
-            detectedRange = 8f;
             ShootCount = 2;
+            currentProjectile = projectile[1];
             return;
         }
         if (upgradeCount == 0)
         {
-            detectedRange = baseDetectedRange;
             ShootCount = 1;
+            currentProjectile = projectile[0];
         }
         else if (upgradeCount == 1)
         {
-            detectedRange = 8f;
+            ShootCount = 2;
+            currentProjectile = projectile[0];
         }
     }
 }

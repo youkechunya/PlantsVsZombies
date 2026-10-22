@@ -29,6 +29,7 @@ public class GlobalManager : MonoBehaviour
         advantureCompleted = new bool[advantureLevelCount];
         miniGameCompleted = new bool[miniGameCount];
         challengeCompleted = new bool[challengeCount];
+        campaignCompleted = new bool[campaignCount];
         Physics2D.queriesHitTriggers = true;
         InTheGame = false;
         for (int i = 0; i < 5; i++) unlockPlant[i] = true;
@@ -72,6 +73,9 @@ public class GlobalManager : MonoBehaviour
     public bool[] miniGameCompleted;
     private readonly int challengeCount = 14;
     public bool[] challengeCompleted;
+
+    private readonly int campaignCount = 16;
+    public bool[] campaignCompleted;
 
     public bool showHealthBar;
 

@@ -12,13 +12,18 @@ public class ZombieSpawner : MonoBehaviour
         public ZombieType type;
         public int count;
         public int row;
+        public Vector3 position;
 
-        public SummonZombieInfo() { }
+        public SummonZombieInfo()
+        {
+            position = new Vector3(-1, -1);
+        }
 
         public SummonZombieInfo(ZombieType type, int count)
         {
             this.type = type;
             this.count = count;
+            position = new Vector3(-1, -1);
         }
     }
 
@@ -96,6 +101,7 @@ public class ZombieSpawner : MonoBehaviour
             difficultName.text = DifficultManager.DifficultName;
             difficultName.color = DifficultManager.Color;
 
+            // 生成地面碰撞体
             int totalRow = 0;
             for (int i = 0; i < levelConfig.gridConfig.grids.Count; i++)
             {
@@ -144,12 +150,14 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private TMP_Text levelName;
     [SerializeField] private TMP_Text difficultName;
 
-    public LevelManager level;
-
     /// <summary>
-    /// 当前生成的僵尸列表
+    /// 当前总的生成的僵尸列表
     /// </summary>
     public Dictionary<int, GameObject> zombieList = new();
+    /// <summary>
+    /// 当前波生成的僵尸列表
+    /// </summary>
+    public List<BaseZombie> currentWaveZombieList = new();
     /// <summary>
     /// 剩余僵尸数
     /// </summary>
@@ -170,7 +178,14 @@ public class ZombieSpawner : MonoBehaviour
         ZombieType.SnorkelZombie,ZombieType.DolphinriderZombie
     };
 
+    /// <summary>
+    /// 在箱子中开出钱的次数
+    /// </summary>
     public int getMoneyTimes = 0;
+
+    /// <summary>
+    /// 僵尸生成的等级
+    /// </summary>
     private int originRank = 1;
 
     private Tombstone[] tombstones;
@@ -190,7 +205,7 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     private readonly List<SummonZombieInfo> playerSummonZombieList = new();
-    public void PlayerAddZombie(ZombieType zombieType, int row)
+    public void PlayerAddZombie(ZombieType zombieType, int row, Vector3 position = new())
     {
         var find = playerSummonZombieList.Find(zombie => zombie.type == zombieType && zombie.row == row);
         if (find != null)
@@ -203,7 +218,8 @@ public class ZombieSpawner : MonoBehaviour
             {
                 type = zombieType,
                 count = 1,
-                row = row
+                row = row,
+                position = position
             };
             playerSummonZombieList.Add(info);
         }
@@ -239,26 +255,34 @@ public class ZombieSpawner : MonoBehaviour
 
     IEnumerator Delay()
     {
-        if (level.levelConfig.bossList.Count != 0)
+        foreach (var boss in levelConfig.bossList)
         {
-            GameObject newZombie = ObjectPool.Instance.GetFromPool(level.levelConfig.bossList[0].type.ToString());
-            BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
-            zombie.sortingGroup.sortingOrder = 9999;
-            zombie.masterSpeed.ResetValue();
-            newZombie.GetComponent<Animator>().speed = 1f;
-            Vector3 spawnPosition = new(7, 3.61f);
-            newZombie.transform.position = spawnPosition;
-            zombie.WaitingStart = false;
-            newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
-            OnSpawnNewZombie(newZombie);
+            if (boss.spawnWhenStart)
+            {
+                SpawnBossZombie(boss);
+            }
         }
-        yield return new WaitForSeconds(18f);
+        yield return new WaitForSeconds(levelConfig.firstWaveAppearTime);
         slider.gameObject.SetActive(true);
         // 首波僵尸出现音效
         AudioManager.Instance.sfxPool.PlaySFX("awooga");
         if (spawnZombieCoroutine != null)
             StopCoroutine(spawnZombieCoroutine);
         spawnZombieCoroutine = StartCoroutine(SummonZombieIEnumerator());
+    }
+
+    private void SpawnBossZombie(LevelConfig.Boss boss)
+    {
+        GameObject newBoss = ObjectPool.Instance.GetFromPool(boss.zombieData.type.ToString());
+        BaseZombie bossConfig = newBoss.GetComponent<BaseZombie>();
+        bossConfig.sortingGroup.sortingOrder = 9999;
+        bossConfig.masterSpeed.ResetValue();
+        newBoss.GetComponent<Animator>().speed = 1f;
+        Vector3 spawnPosition = new(7, 3.61f);
+        newBoss.transform.position = spawnPosition;
+        bossConfig.WaitingStart = false;
+        newBoss.GetComponent<VeterancySystem>().OriginRank(originRank);
+        OnSpawnNewZombie(newBoss);
     }
 
     IEnumerator SummonZombieIEnumerator()
@@ -288,44 +312,10 @@ public class ZombieSpawner : MonoBehaviour
             // 获取当前波僵尸情况
             List<SummonZombieInfo> waveInfo = GetWaveZombie();
             // 计算当前波僵尸总血量
-            CalculateWaveTotalHP(waveInfo);
+            CalculateWaveTotalHP();
 
-            switch (DifficultManager.currentDifficult)
-            {
-                // 休闲
-                case 1:
-                    break;
-                // 普通
-                case 2:
-                    if (wave >= levelConfig.totalWave * 3 / 4)
-                        if (originRank < 2)
-                            originRank = 2;
-                    break;
-                // 困难
-                case 3:
-                    if (wave == levelConfig.totalWave)
-                        originRank = 3;
-                    if (wave >= levelConfig.totalWave / 2)
-                        if (originRank < 2)
-                            originRank = 2;
-                    break;
-                // 噩梦
-                case 4:
-                    if (wave == levelConfig.totalWave)
-                        originRank = 3;
-                    if (wave >= levelConfig.totalWave * 3 / 4)
-                        if (originRank < 2)
-                            originRank = 2;
-                    break;
-                // 终结
-                case 5:
-                    if (wave >= levelConfig.totalWave / 4)
-                        if (originRank < 2)
-                            originRank = 2;
-                    if (wave >= levelConfig.totalWave * 3 / 4)
-                        originRank = 3;
-                    break;
-            }
+            if (LevelManager.Instance.playerFaction == PlayerFaction.Plant)
+                originRank = DifficultManager.CalculateZombieSpawnerOriginRank(wave, levelConfig.totalWave, originRank);
 
             // 如果是一大波
             if (wave == LevelConfig.totalWave / LevelConfig.flagWave * (currentFlagWave - 1))
@@ -343,26 +333,19 @@ public class ZombieSpawner : MonoBehaviour
             {
                 yield return new WaitForSeconds(3f);
             }
+
+            foreach (var boss in levelConfig.bossList)
+            {
+                if (wave == boss.appearWave && !boss.spawnWhenStart)
+                {
+                    SpawnBossZombie(boss);
+                }
+            }
+
             // 生成僵尸
             RandomSpawnZombie(waveInfo);
             SpawnPlayerZombie(playerSummonZombieList);
             playerSummonZombieList.Clear();
-            float yetiSpawn = Random.Range(0.0f, 100.0f);
-            int randomMap = levelConfig.gridConfig.grids.Count;
-            if (yetiSpawn <= 0.1f)
-            {
-                int randomRow = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x, levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x + 1);
-                int appearMapIndex = Util.GetRowInMapIndex(randomRow, levelConfig.gridConfig);
-                if (levelConfig.gridConfig.grids[appearMapIndex].poolRows.Contains(randomRow))
-                {
-                    do
-                    {
-                        randomRow = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x, levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x + 1);
-                    } while (levelConfig.gridConfig.grids[appearMapIndex].poolRows.Contains(randomRow));
-                }
-                float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
-                SpawnZombie("YetiZombie", randomSpeedModifier, randomRow);
-            }
             StartCoroutine(OnWaveMoving());
         }
     }
@@ -445,7 +428,7 @@ public class ZombieSpawner : MonoBehaviour
                     continue;
                 }
 
-                float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
+                float randomSpeedModifier = Random.Range(-0.3f, 0.3f);
                 SpawnZombie(type.ToString(), randomSpeedModifier, randomRow);
             }
         }
@@ -499,7 +482,12 @@ public class ZombieSpawner : MonoBehaviour
                     bobsledConfig.spriteList[1].sortingOrder = randomIceRow * Util.eachRowSortingOrder + 7;
                     continue;
                 }
-                float randomSpeedModifier = Random.Range(-0.3f, 0.1f);
+                if (waveInfo[i].type == ZombieType.BungiZombie)
+                {
+                    SpawnZombie(waveInfo[i].type.ToString(), waveInfo[i].row, waveInfo[i].position);
+                    continue;
+                }
+                float randomSpeedModifier = Random.Range(-0.3f, 0.3f);
                 SpawnZombie(waveInfo[i].type.ToString(), randomSpeedModifier, waveInfo[i].row);
             }
         }
@@ -511,6 +499,8 @@ public class ZombieSpawner : MonoBehaviour
     /// <returns></returns>
     private List<SummonZombieInfo> GetWaveZombie()
     {
+        // 清空当前波的僵尸列表
+        currentWaveZombieList.Clear();
         List<SummonZombieInfo> result = new();
         // 先计算级别上限
         CalculateLevelCap();
@@ -531,6 +521,7 @@ public class ZombieSpawner : MonoBehaviour
             }
             // 根据权重抽取僵尸
             var select = GetWeightedZombieData(option, wave);
+            // 判断唯一性
             if (select.prefab.TryGetComponent<BaseZombie>(out var zombie))
             {
                 if (zombie.onlyOne)
@@ -543,7 +534,16 @@ public class ZombieSpawner : MonoBehaviour
             }
             // 将抽取到的僵尸添加至结果
             AddOrIncrement(result, select.type);
+
             remainCap -= select.powerValue;
+
+            // 雪人的额外判断
+            float random = Random.Range(0.0f, 100.0f);
+            if (random < 0.01f)
+            {
+                AddOrIncrement(result, ZombieType.YetiZombie);
+                remainCap -= Util.yetiValueCap;
+            }
         }
         Debug.Log($"第{wave}波生成: {string.Join(", ", result.Select(r => $"{r.type}x{r.count}"))}, 总战力:{levelCap}");
         return result;
@@ -588,6 +588,18 @@ public class ZombieSpawner : MonoBehaviour
         {
             list.Add(new SummonZombieInfo(type, 1));
         }
+
+        currentWaveZombieList.Add(FindZombieConfig(type));
+    }
+
+    private BaseZombie FindZombieConfig(ZombieType zombieType)
+    {
+        foreach (var zombie in levelConfig.zombieList)
+        {
+            if (zombie.type == zombieType)
+                return zombie.prefab.GetComponent<BaseZombie>();
+        }
+        return null;
     }
 
     /// <summary>
@@ -638,78 +650,6 @@ public class ZombieSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// 计算当前波次生成的僵尸总血量。
-    /// 注：二类防具的血量只取 20% 且舞王召唤的伴舞以及蹦极僵尸等不计入总血量
-    /// </summary>
-    /// <param name="waveInfomation"></param>
-    private void CalculateWaveTotalHP(List<SummonZombieInfo> waveInfomation)
-    {
-        waveHP = 0;
-        for (int i = 0; i < waveInfomation.Count; i++)
-        {
-            for (int j = 0; j < waveInfomation[i].count; j++)
-            {
-                switch (waveInfomation[i].type)
-                {
-                    case ZombieType.RegularZombie:
-                    case ZombieType.SnorkelZombie:
-                    case ZombieType.ArcherZombie:
-                        waveHP += 270;
-                        break;
-                    case ZombieType.ConeHeadZombie:
-                        waveHP += 270 + 370;
-                        break;
-                    case ZombieType.BucketHeadZombie:
-                        waveHP += 270 + 1100;
-                        break;
-                    case ZombieType.PolevaulterZombie:
-                    case ZombieType.DancingZombie:
-                    case ZombieType.DolphinriderZombie:
-                    case ZombieType.JackboxZombie:
-                    case ZombieType.PogoZombie:
-                        waveHP += 500;
-                        break;
-                    case ZombieType.ScreenDoorZombie:
-                        waveHP += 270 + (int)(1100 * 0.2f);
-                        break;
-                    case ZombieType.FootballZombie:
-                        waveHP += 270 + 1400;
-                        break;
-                    case ZombieType.NewspaperZombie:
-                        waveHP += 270 + (int)(150 * 0.2f);
-                        break;
-                    case ZombieType.Zamboni:
-                    case ZombieType.YetiZombie:
-                        waveHP += 1350;
-                        break;
-                    case ZombieType.DiggerZombie:
-                        waveHP += 270 + 100;
-                        break;
-                    case ZombieType.BalloonZombie:
-                        waveHP += 270 + 20;
-                        break;
-                    case ZombieType.CatapultZombie:
-                        waveHP += 500;
-                        break;
-                    case ZombieType.Gargantuar:
-                        waveHP += 3000;
-                        break;
-                    case ZombieType.LadderZombie:
-                        waveHP += 500;
-                        break;
-                    case ZombieType.GigaGargantuar:
-                        waveHP += 6000;
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-        currentWaveHP = waveHP;
-        criticalWaveHP = (int)(waveHP * Random.Range(0.5f, 0.65f));
-    }
-
-    /// <summary>
     /// 更新剩余僵尸提示
     /// </summary>
     public void SetZombieRemainText()
@@ -732,6 +672,27 @@ public class ZombieSpawner : MonoBehaviour
         zombieList.Add(newZombie.GetInstanceID(), newZombie);
         SetZombieRemainText();
         LevelManager.Instance.SubscribeForLastWaveZombie(newZombie);
+    }
+
+    /// <summary>
+    /// 只计算由系统生成的当前波次的僵尸总血量。不考虑玩家生成。
+    /// 注：二类防具的血量只取 20% 且舞王召唤的伴舞以及蹦极僵尸等不计入总血量
+    /// </summary>
+    private void CalculateWaveTotalHP()
+    {
+        waveHP = 0;
+        foreach (var zombie in currentWaveZombieList)
+        {
+            if (zombie.zombieType == ZombieType.BungiZombie)
+                continue;
+            waveHP += zombie.characterConfig.maxHealth;
+            if (zombie.armor != null)
+            {
+                waveHP += zombie.armor.GetArmorHPForWaveHP();
+            }
+        }
+        currentWaveHP = waveHP;
+        criticalWaveHP = (int)(waveHP * Random.Range(0.5f, 0.65f));
     }
 
     /// <summary>
@@ -775,12 +736,17 @@ public class ZombieSpawner : MonoBehaviour
     {
         GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
+        zombie.PlayerSpawn = true;
         zombie.Row = spawnRow;
         zombie.UpdateSortingLayer();
         int mapIndex = Util.GetRowInMapIndex(spawnRow, levelConfig.gridConfig);
         // 在当前地图的行信息
         int mapRow = spawnRow - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
         Vector3 spawnPosition = new(position.x, levelConfig.gridConfig.grids[mapIndex].TopRowY - mapRow * levelConfig.gridConfig.grids[mapIndex].EachRowOffset);
+        if (zombie is BungiZombie bungiZombie)
+        {
+            bungiZombie.CellPosition = new Vector3Int((int)position.x, (int)position.y);
+        }
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);

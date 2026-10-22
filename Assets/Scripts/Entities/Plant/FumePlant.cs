@@ -11,10 +11,10 @@ public abstract class FumePlant : AttackerPlant
         ParticleManage(false);
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         ParticleManage(false);
-        base.OnDisable();
+        base.ReturnToPool();
     }
 
     protected override bool Detected(Vector2 dir)

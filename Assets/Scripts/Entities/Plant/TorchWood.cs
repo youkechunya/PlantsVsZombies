@@ -24,10 +24,10 @@ public class TorchWood : BasePlant
 
     private readonly HashSet<BaseProjectile> peas = new();
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         ClearAffectedFog();
-        base.OnDisable();
+        base.ReturnToPool();
     }
 
     protected override void PauseEvent()

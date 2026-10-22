@@ -169,7 +169,7 @@ public class MagnetShroom : BasePlant
                     currentIrons[j].transform.localScale = scale;
                     currentIrons[j].transform.position = position;
                     Vector3 offset = new(Random.Range(-0.2f, 0.5f), 0);
-                    currentIrons[j].transform.DOMove(transform.position + offset, 1f);
+                    currentIrons[j].transform.DOMove(transform.position + offset, 1f).SetLink(gameObject);
                     break;
                 }
             }
@@ -191,7 +191,7 @@ public class MagnetShroom : BasePlant
                     currentIrons[j].transform.localScale = scale;
                     currentIrons[j].transform.position = position;
                     Vector3 offset = new(Random.Range(-0.2f, 0.5f), 0);
-                    currentIrons[j].transform.DOMove(transform.position + offset, 1f);
+                    currentIrons[j].transform.DOMove(transform.position + offset, 1f).SetLink(gameObject);
 
                     // 销毁或禁用梯子
                     GameEvents.OnReturnToPool(ladders[ladderIndex].name, ladders[ladderIndex].gameObject);

@@ -61,8 +61,10 @@ public class Adjutant : MonoBehaviour
         else if (adjutantIndex == AdjutantType.Sofia) TheWholeSound.Append("csof");
         // ”»¿Ô
         else if (adjutantIndex == AdjutantType.Yuri) TheWholeSound.Append("cyur");
+        // Œﬁ∏±πŸ
+        else return;
 
-            int soundToInt = (int)sound;
+        int soundToInt = (int)sound;
         string soundId = soundToInt.ToString("D3");
         TheWholeSound.Append(soundId);
 

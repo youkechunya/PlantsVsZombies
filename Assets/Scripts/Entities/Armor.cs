@@ -145,6 +145,19 @@ public class Armor : MonoBehaviour
         }
     }
 
+    public int GetArmorHPForWaveHP()
+    {
+        int result = 0;
+        foreach (var item in armors)
+        {
+            if (item.type == ArmorData.ArmorType.II)
+                result += (int)(item.currentHP * 0.2f);
+            else
+                result += item.currentHP;
+        }
+        return result;
+    }
+
     /// <summary>
     /// 获取防具剩余血量
     /// </summary>

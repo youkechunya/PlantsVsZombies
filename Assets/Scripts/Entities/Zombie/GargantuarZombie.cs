@@ -158,7 +158,7 @@ public class GargantuarZombie : BaseZombie
             zombieConfig.gargantuar = this;
         zombie.transform.position = spawnPoint;
         float offset = Random.Range(-0.25f, 0.1f);
-        zombie.transform.DOMoveX(transform.position.x - 3.75f + offset, 0.5f);
+        zombie.transform.DOMoveX(transform.position.x - 3.75f + offset, 0.5f).SetLink(gameObject);
         animator.SetBool("ThrowedImp", throwedImp);
     }
 

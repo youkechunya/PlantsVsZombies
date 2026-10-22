@@ -52,7 +52,7 @@ public class FogManager : MonoBehaviour
             return;
         }
         blowed = false;
-        transform.DOMoveX(0.37f, 15f).OnComplete(() => transform.position = new(0.37f, 0.4f));
+        transform.DOMoveX(0.37f, 15f).OnComplete(() => transform.position = new(0.37f, 0.4f)).SetLink(gameObject);
     }
 
     protected void OnDestroy()
@@ -86,7 +86,7 @@ public class FogManager : MonoBehaviour
                 fogObjGrid[i, j] = fog;
             }
         }
-        transform.DOMoveX(0.37f, 2f).OnComplete(() => transform.position = new(0.37f, 0.4f));
+        transform.DOMoveX(0.37f, 2f).OnComplete(() => transform.position = new(0.37f, 0.4f)).SetLink(gameObject);
     }
 
     public void AddLight(SpriteRenderer fog)
@@ -98,7 +98,7 @@ public class FogManager : MonoBehaviour
         else
         {
             fogLightCount[fog] = 1;
-            fog.DOColor(new Color(1, 1, 1, 0), 0.75f);
+            fog.DOColor(new Color(1, 1, 1, 0), 0.75f).SetLink(gameObject);
         }
     }
 
@@ -110,7 +110,7 @@ public class FogManager : MonoBehaviour
         if (fogLightCount[fog] <= 0)
         {
             fogLightCount.Remove(fog);
-            fog.DOColor(Color.white, 0.75f);
+            fog.DOColor(Color.white, 0.75f).SetLink(gameObject);
         }
     }
 }

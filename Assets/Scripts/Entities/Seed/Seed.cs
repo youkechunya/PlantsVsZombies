@@ -118,6 +118,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
 
         if (!LevelManager.Instance.IsStart)
         {
+            GameEvents.OnGameStart -= StartGame;
             SeedManager.Instance.CancelSeed(this);
             return;
         }
@@ -171,7 +172,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
             if (tip is PlantTip plantTip)
                 plantTip.InitializedConfig(this, originRank, cost);
             if (tip is ZombieTip zombieTip)
-                zombieTip.InitializedConfig(this, originRank, cost);
+                zombieTip.InitializedConfig(this, cost);
             tip.Initialized();
 
             isSelected = true;
@@ -228,5 +229,13 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     {
         mouseFocus = false;
         description.transform.position = new Vector3(9999, 9999);
+    }
+
+    public void StartGame()
+    {
+        if (!seedData.originCooling)
+            return;
+        isSpawning = false;
+        StartCooldown();
     }
 }

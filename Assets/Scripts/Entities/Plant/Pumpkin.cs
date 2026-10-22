@@ -21,10 +21,10 @@ public class Pumpkin : WallNut
         base.Initialized();
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
-        base.OnDisable();
         sortingGroup.enabled = true;
+        base.ReturnToPool();
     }
 
     protected override void UpdateIdle()

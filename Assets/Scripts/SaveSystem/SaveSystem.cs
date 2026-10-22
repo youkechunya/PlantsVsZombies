@@ -63,6 +63,7 @@ public class SaveSystem : MonoBehaviour
         saveData.advantureCompleted = GlobalManager.Instance.advantureCompleted;
         saveData.miniGameCompleted = GlobalManager.Instance.miniGameCompleted;
         saveData.challengeCompleted = GlobalManager.Instance.challengeCompleted;
+        saveData.campaignCompleted = GlobalManager.Instance.campaignCompleted;
 
         saveData.lastSelectedCards = GlobalManager.Instance.lastSeedChoosed;
         saveData.difficult = DifficultManager.currentDifficult;
@@ -103,6 +104,14 @@ public class SaveSystem : MonoBehaviour
             for (int i = 0; i < saveData.challengeCompleted.Length; i++)
             {
                 GlobalManager.Instance.challengeCompleted[i] = saveData.challengeCompleted[i];
+            }
+        }
+        if (saveData.campaignCompleted != null)
+        {
+            // 加载战役进度
+            for (int i = 0; i < saveData.campaignCompleted.Length; i++)
+            {
+                GlobalManager.Instance.campaignCompleted[i] = saveData.campaignCompleted[i];
             }
         }
         if (saveData.unlockPlant != null)

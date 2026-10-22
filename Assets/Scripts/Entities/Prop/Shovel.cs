@@ -32,6 +32,7 @@ public class Shovel : Prop
             if (currentFocusObject is BasePlant plant)
             {
                 AudioManager.Instance.sfxPool.PlaySFX("plant2");
+                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitSold);
                 Vector3Int cellPosition = plant.CellPosition;
                 if (plant.baseGroundPlant != null)
                 {

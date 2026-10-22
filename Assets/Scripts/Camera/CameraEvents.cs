@@ -48,13 +48,13 @@ public class CameraEvents : MonoBehaviour
     private void SelectedSeedMoving()
     {
         currentMoveTween.Kill();
-        currentMoveTween = transform.DOMoveX(4, 1.5f).SetEase(Ease.InQuad);
+        currentMoveTween = transform.DOMoveX(4, 1.5f).SetEase(Ease.InQuad).SetLink(gameObject);
     }
 
     private void ReturnToOriginPosition()
     {
         currentMoveTween.Kill();
-        currentMoveTween = transform.DOMoveX(0, 1f).SetEase(Ease.InQuad);
+        currentMoveTween = transform.DOMoveX(0, 1f).SetEase(Ease.InQuad).SetLink(gameObject);
     }
 
     private void ResetCameraPosition()

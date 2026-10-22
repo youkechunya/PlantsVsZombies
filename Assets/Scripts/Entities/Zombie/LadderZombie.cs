@@ -21,9 +21,10 @@ public class LadderZombie : BaseZombie
         place = false;
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         OnArmorBreak -= BreakLadder;
+        base.ReturnToPool();
     }
 
     protected override void UpdateWalking()

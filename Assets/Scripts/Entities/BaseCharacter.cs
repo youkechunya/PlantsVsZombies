@@ -10,6 +10,7 @@ public class BaseCharacter : DamageableObject
 
     public Action OnBewitched;
     public Action OnIronItemLost;
+    public Action OnDeath;
 
     public Attribute attack = new(20);
     public Attribute masterSpeed = new(1f);
@@ -442,9 +443,9 @@ public class BaseCharacter : DamageableObject
         IgnoreNextDamage = true;
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
-        base.OnDisable();
+        OnDeath = null;
         transform.localScale = originSize * Vector3.one;
         controllable = true;
         veterancySystem.enabled = false;
@@ -582,6 +583,7 @@ public class BaseCharacter : DamageableObject
         }
 
         CancelFrozen();
+        OnDeath?.Invoke();
 
         if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
         {
@@ -605,6 +607,7 @@ public class BaseCharacter : DamageableObject
             }
             veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
         }
+        buffManager.RemoveAllBuff();
     }
 
     public virtual void InstantDead(GameObject caster) { }
@@ -620,9 +623,11 @@ public class BaseCharacter : DamageableObject
         StopAllCoroutines();
         transform.DOMoveY(launchHeight, launchDuration)
             .SetEase(Ease.OutQuad)
-            .OnComplete(() => InstantDead(caster));
+            .OnComplete(() => InstantDead(caster))
+            .SetLink(gameObject);
     }
 
+    #region 升级资历相关
     /// <summary>
     /// 资历升级
     /// </summary>
@@ -693,4 +698,5 @@ public class BaseCharacter : DamageableObject
     {
         animator.speed = masterSpeed.GetValue();
     }
+    #endregion
 }

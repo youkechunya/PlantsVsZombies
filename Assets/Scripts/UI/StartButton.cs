@@ -60,7 +60,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         // 记录游戏状态
         LevelManager.Instance.IsStart = true;
         LevelManager.Instance.inStartAnimating = true;
-        seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f);
+        seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f).SetLink(gameObject);
         yield return new WaitForSeconds(0.5f);
         // 移动相机
         CameraEvents.OnReturnToOriginPosition?.Invoke();
@@ -72,7 +72,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         yield return new WaitForSeconds(0.5f);
         startText.SetActive(true);
         yield return new WaitForSeconds(2f);
-        LevelManager.Instance.inStartAnimating = false;
+        GameEvents.OnGameStart?.Invoke();
         if (LevelRecorder.Instance != null)
             LevelRecorder.Instance.startGame = true;
         if (LevelManager.Instance.levelConfig.conveyorBeltPlants.Count > 0)
@@ -90,17 +90,13 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         // 初始化阳光
         GameEvents.OnSunManagerInitial?.Invoke();
 
-        LevelManager.Instance.GameStart();
-
         if (levelConfig.generateFog)
             FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig.gridConfig.grids[0].Cols, levelConfig.gridConfig.grids[0].Rows, levelConfig.fogXRange, levelConfig.fogYRange);
-
-        LevelManager.Instance.ZombieSpawner();
     }
 
     private IEnumerator EnableConveyorBelt()
     {
-        conveyorBelt.DOAnchorPosY(-70, 0.4f);
+        conveyorBelt.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
         yield return new WaitForSeconds(0.5f);
         conveyorBelt.GetComponent<ConveyorBelt>().enabled = true;
         conveyorBelt.GetComponent<ConveyorBelt>().LevelConfig = levelConfig;

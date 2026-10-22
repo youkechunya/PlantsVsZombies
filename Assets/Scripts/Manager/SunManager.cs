@@ -92,7 +92,7 @@ public class SunManager : MonoBehaviour
         sun.GetComponent<Sun>().SunValue = 25;
         sun.transform.position = new Vector2(x, 3.5f);
         float y = UnityEngine.Random.Range(1.7f, -2.3f);
-        sun.transform.DOMoveY(y, 5f);
+        sun.transform.DOMoveY(y, 5f).SetLink(gameObject);
         numberOfSunshineProduced++;
         CalculateNextSunDuration();
     }

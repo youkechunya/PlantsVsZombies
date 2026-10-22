@@ -13,9 +13,10 @@ public class PaperZombie : BaseZombie
         OnArmorBreak += BreakPaper;
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         OnArmorBreak -= BreakPaper;
+        base.ReturnToPool();
     }
 
     private void LossPaper() => animator.SetTrigger("LossPaperTrigger");

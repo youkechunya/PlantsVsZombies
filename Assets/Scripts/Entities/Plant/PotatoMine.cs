@@ -88,10 +88,10 @@ public class PotatoMine : BasePlant, IAttackableCharacter
         UpdateFlickerLogic();
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
-        base.OnDisable();
         StopAllCoroutinesSafe();
+        base.ReturnToPool();
     }
 
     /// <summary>

@@ -56,7 +56,7 @@ public class SpikeRock : Caltrop
         GameObject pea = ObjectPool.Instance.GetFromPool(name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(transform.position, Quaternion.Euler(rotation));
-        pea.transform.DOMove(spawnPoint, 0.5f);
+        pea.transform.DOMove(spawnPoint, 0.5f).SetLink(gameObject);
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {

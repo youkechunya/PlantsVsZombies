@@ -483,7 +483,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             this.changeRowY = changeRowY;
             this.changeRowPosition = changeRowPosition;
-            transform.parent.DOMoveY(changeRowPosition, 0.3f).OnComplete(() => changingRow = false);
+            transform.parent.DOMoveY(changeRowPosition, 0.3f).OnComplete(() => changingRow = false).SetLink(gameObject);
         }
         else
             changingRow = false;
@@ -507,7 +507,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         {
             if (needRotate)
             {
-                transform.parent.DORotate(new Vector3(0, 0, 360 + rotation), 0.5f, RotateMode.LocalAxisAdd).OnComplete(() => rb.velocity = moveSpeed * transform.parent.right);
+                transform.parent.DORotate(new Vector3(0, 0, 360 + rotation), 0.5f, RotateMode.LocalAxisAdd)
+                    .OnComplete(() => rb.velocity = moveSpeed * transform.parent.right)
+                    .SetLink(gameObject);
             }
             else
             {

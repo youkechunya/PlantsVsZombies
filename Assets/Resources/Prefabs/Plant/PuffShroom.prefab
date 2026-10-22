@@ -402,7 +402,7 @@ Transform:
   m_GameObject: {fileID: 3388259975180249468}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.948, y: -1.014, z: -0.004142077}
+  m_LocalPosition: {x: 4, y: -1.5150001, z: -0.0000003059797}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -516,8 +516,8 @@ MonoBehaviour:
   health: 0
   brightness: 1
   spriteList: []
-  sortingGroup: {fileID: 0}
-  row: 0
+  sortingGroup: {fileID: 7054849973160594768}
+  row: 3
   cost: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 99a3a3181f673c54abd0f23842a15a70, type: 2}
@@ -558,6 +558,7 @@ MonoBehaviour:
   wateringCan: {fileID: 0}
   projectile:
   - {fileID: 4029378390062614632, guid: caa8d955d5971ca43a00010a7272e4b9, type: 3}
+  - {fileID: 4029378390062614632, guid: 6fb25f40ed894484d8030f6015dc68d9, type: 3}
   shootPoint: {fileID: 222364387656536474}
   shootDuration: 1.4
   shootCount: 1
@@ -617,7 +618,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: -439117075
   m_SortingLayer: 1
-  m_SortingOrder: 1
+  m_SortingOrder: 302
   m_SortAtRoot: 0
 --- !u!114 &8208784532566700302
 MonoBehaviour:

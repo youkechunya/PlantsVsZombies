@@ -8,8 +8,6 @@ public class ZombieTip : BaseTip
     /// </summary>
     private Seed seed;
 
-    private int originRank;
-
     private BaseZombie baseZombie;
     private ZombieType zombieType;
 
@@ -17,15 +15,13 @@ public class ZombieTip : BaseTip
 
     protected override void Awake()
     {
-        originRank = 1;
         character = Resources.Load<GameObject>($"Prefabs/Zombie/{name.Replace("Tip(Clone)", "").Trim()}");
         base.Awake();
     }
 
-    public void InitializedConfig(Seed seed, int originRank, int cost)
+    public void InitializedConfig(Seed seed, int cost)
     {
         this.seed = seed;
-        this.originRank = originRank;
         this.cost = cost;
     }
 
@@ -78,7 +74,10 @@ public class ZombieTip : BaseTip
         return GridManager.Instance.CheckLegalGrid(cellPosition);
     }
 
-    protected override bool PlaceCondition() { return true; }
+    protected override bool PlaceCondition()
+    {
+        return GridManager.Instance.CheckLegalGrid(cellPosition);
+    }
 
     protected override void PlaceByPlayer()
     {
@@ -106,7 +105,7 @@ public class ZombieTip : BaseTip
 
     private void PlaceZombie(int row)
     {
-        ZombieSpawner.Instance.PlayerAddZombie(zombieType, row);
+        ZombieSpawner.Instance.PlayerAddZombie(zombieType, row, cellPosition);
         if (baseZombie.onlyOne)
             LevelManager.Instance.AddOnlyOneUnit(baseZombie.GetType());
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
@@ -159,9 +158,12 @@ public class ZombieTip : BaseTip
 
     protected override void UpdateTipPosition()
     {
+        // 获取当前地图索引
         int mapIndex = LevelRecorder.Instance.CurrentMap;
-        int cols = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y - levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x;
+        // 计算列数
+        int cols = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y - levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x + 1;
 
+        // 柱子模式
         if (LevelManager.Instance.levelConfig.enableColumnLikeYouSeeEm)
         {
             if (tips.Count == 0)
@@ -170,6 +172,10 @@ public class ZombieTip : BaseTip
             for (int i = 0; i < tips.Count; i++)
             {
                 Vector3Int cellPosition = new(cols, i);
+                if (zombieType == ZombieType.BungiZombie)
+                {
+                    cellPosition = new(this.cellPosition.x, i);
+                }
                 Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
                 Vector3 targetPos = cellCenterWorldPos;
                 if (DamageableObject is BaseCharacter character)
@@ -184,7 +190,13 @@ public class ZombieTip : BaseTip
         }
         else
         {
+            // 获取底线坐标
             Vector3Int cellPosition = new(cols, this.cellPosition.y);
+            // 蹦极僵尸则直接获取当前坐标
+            if (zombieType == ZombieType.BungiZombie)
+            {
+                cellPosition = this.cellPosition;
+            }
             Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
             Vector3 targetPos = cellCenterWorldPos;
             targetPosition = targetPos;

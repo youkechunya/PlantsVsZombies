@@ -44,11 +44,11 @@ public class BackupDancer : BaseZombie
         animator.SetBool("Moving", true);
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         if (OnBewitched != null)
             OnBewitched -= LostControl;
-        base.OnDisable();
+        base.ReturnToPool();
     }
 
     protected override void UpdateWalking()

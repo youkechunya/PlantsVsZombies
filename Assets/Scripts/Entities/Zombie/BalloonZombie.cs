@@ -13,10 +13,10 @@ public class BalloonZombie : BaseZombie
         animator.SetBool("Moving", true);
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         OnArmorBreak -= BreakArmor;
-        base.OnDisable();
+        base.ReturnToPool();
     }
 
     protected override void WaitingEvent()

@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -36,4 +34,7 @@ public class SeedData : ScriptableObject
     public int id;
     [Header("¿¨Æ¬ÃèÊö")]
     public string description;
+
+    [Header("¿ª¾ÖÀäÈ´")]
+    public bool originCooling;
 }

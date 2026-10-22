@@ -29,7 +29,7 @@ public class PoolCleaner : LawnMover
                 {
                     GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
                     splash.transform.position = transform.position + new Vector3(-0.4f, 0.1f);
-                });
+                }).SetLink(gameObject);
                 coll.offset = new Vector2(-0.42f, 0.88f);
                 AudioManager.Instance.sfxPool.PlaySFX("zombiesplash");
             }
@@ -41,7 +41,7 @@ public class PoolCleaner : LawnMover
             {
                 inPool = false;
                 detectOffset.y = 0f;
-                transform.DOMoveY(transform.position.y + 0.15f, 0.25f);
+                transform.DOMoveY(transform.position.y + 0.15f, 0.25f).SetLink(gameObject);
                 coll.offset = new Vector2(-0.42f, 0.24f);
             }
             animator.SetBool("Swimming", false);

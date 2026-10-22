@@ -24,10 +24,11 @@ public class LevelManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        zombieSpawner.level = this;
 
         InputManager.Instance.gameInput.GamePlay.GameCanvas.performed += OnGameCanvasChanged;
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed += OnShowHealthBar;
+        GameEvents.OnGameStart += GameStart;
+        GameEvents.OnGameStart += ZombieSpawner;
     }
 
     /// <summary>
@@ -154,8 +155,12 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private Canvas levelCanvas;
 
     [SerializeField] private GameObject normalUI;
+    [SerializeField] private GameObject nextMapButton;
 
     private int currentWave;
+    /// <summary>
+    /// 用于触发增援植物
+    /// </summary>
     public int CurrentWave
     {
         get => currentWave;
@@ -165,9 +170,6 @@ public class LevelManager : MonoBehaviour
 
             if (levelConfig.reinforcementPlants.Count == 0 || reforcementCount >= levelConfig.reinforcementPlants.Count)
                 return;
-
-            if (currentWave == 1)
-                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EnemyInfantryBattalionDetected);
 
             if (currentWave == levelConfig.reinforcementPlants[reforcementCount].wave)
             {
@@ -235,6 +237,8 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField] private GameObject poolShadow;
 
+    [SerializeField] private LevelInfo levelInfo;
+
     private void OnEnable()
     {
         Camera mainCamera = Camera.main;
@@ -272,6 +276,11 @@ public class LevelManager : MonoBehaviour
         adjutant = adjutantType;
         AudioManager.Instance.adjutant.adjutantIndex = adjutantType;
         adjutantColor = levelPackage.adjutantColor;
+
+        bool hasTask = levelConfig.taskBrief != null;
+        levelInfo.gameObject.SetActive(hasTask);
+        if (hasTask)
+            levelInfo.InitializedContent(levelConfig.taskBrief);
 
         SeedManager.Instance.config = levelConfig;
         SeedManager.Instance.Initialized(levelPackage.factionConfig);
@@ -315,7 +324,11 @@ public class LevelManager : MonoBehaviour
             }
         }
 
+        bool hasMultipleMap = levelConfig.mapConfig.maps.Count > 1;
+        nextMapButton.SetActive(hasMultipleMap);
         HouseHealth = levelConfig.houseHealth;
+        bool extraHouseHealth = houseHealth > 1;
+        houseHealthText.gameObject.SetActive(extraHouseHealth);
 
         GridManager.Instance.Config = levelConfig;
         ambientLighting.color = levelConfig.lightColor;
@@ -329,7 +342,7 @@ public class LevelManager : MonoBehaviour
         levelName.text = levelConfig.levelName;
         levelName.color = Color.white;
         levelNameTween?.Kill();
-        levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f);
+        levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f).SetLink(gameObject);
 
         // 生成僵尸预览
         int zombieTypeCount = levelConfig.zombieList.Count;
@@ -409,6 +422,8 @@ public class LevelManager : MonoBehaviour
         GameEvents.OnSunManagerInitial -= NatureSunSpawn;
         InputManager.Instance.gameInput.GamePlay.GameCanvas.performed -= OnGameCanvasChanged;
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed -= OnShowHealthBar;
+        GameEvents.OnGameStart -= GameStart;
+        GameEvents.OnGameStart -= ZombieSpawner;
 
         CleanupZombieEvents();
         StopAllCoroutines();
@@ -452,8 +467,8 @@ public class LevelManager : MonoBehaviour
         CameraEvents.OnSelectSeed?.Invoke();
         yield return new WaitForSeconds(2f);
 
-        seedBank.DOAnchorPosY(-70, 0.4f);
-        seedChooser.DOAnchorPosY(-70, 0.3f);
+        seedBank.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
+        seedChooser.DOAnchorPosY(-70, 0.3f).SetLink(gameObject);
     }
 
     IEnumerator UnSelectedSeed()
@@ -476,7 +491,7 @@ public class LevelManager : MonoBehaviour
 
         StartCoroutine(startButton.StartGameIEnumerator());
         if (levelConfig.selectable || (!levelConfig.selectable && levelConfig.originSeedID != null && levelConfig.originSeedID.Length != 0))
-            seedBank.DOAnchorPosY(-70, 0.4f);
+            seedBank.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
     }
 
     public void ZombieSpawner()
@@ -623,6 +638,12 @@ public class LevelManager : MonoBehaviour
             // 设置通关信息
             GlobalManager.Instance.challengeCompleted[levelConfig.levelID - 1] = true;
         }
+        // 如果是战役模式
+        else if (levelConfig.type == LevelType.Campaign)
+        {
+            // 设置通关信息
+            GlobalManager.Instance.campaignCompleted[levelConfig.levelID - 1] = true;
+        }
 
         if (levelConfig.unLockPlantsID.Length > 0)
         {
@@ -715,6 +736,7 @@ public class LevelManager : MonoBehaviour
 
     public void GameStart()
     {
+        inStartAnimating = false;
         // 初始箱子
         OriginCrate(levelConfig.originCrates);
         // 种植初始植物
@@ -729,6 +751,7 @@ public class LevelManager : MonoBehaviour
             switch (GlobalManager.Instance.currentLevelPackage.propType)
             {
                 case PropType.WheelBarrow:
+                default:
                     if (wateringCanBank != null)
                         wateringCanBank.gameObject.SetActive(false);
                     if (wheelBarrowBank != null)
@@ -893,7 +916,7 @@ public class LevelManager : MonoBehaviour
 
     private IEnumerator EnableConveyorBelt()
     {
-        conveyorBelt.DOAnchorPosY(-70, 0.4f);
+        conveyorBelt.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
         yield return new WaitForSeconds(0.5f);
         conveyorBelt.GetComponent<ConveyorBelt>().enabled = true;
         conveyorBelt.GetComponent<ConveyorBelt>().LevelConfig = levelConfig;

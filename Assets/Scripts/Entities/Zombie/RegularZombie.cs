@@ -35,9 +35,10 @@ public class RegularZombie : BaseZombie
             duckytube.SetActive(false);
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         OnArmorBreak -= BreakArmor;
+        base.ReturnToPool();
     }
 
     protected override void UpdateWalking()
@@ -68,8 +69,8 @@ public class RegularZombie : BaseZombie
                 transform.DOMoveY(transform.position.y - 0.45f, 0.5f).OnComplete(() =>
                 {
                     GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
-                    splash.transform.position = transform.position + new Vector3(-0.35f, 0.1f);
-                });
+                    splash.transform.position = groundDetectedPosition.position;
+                }).SetLink(gameObject);
                 AudioManager.Instance.sfxPool.PlaySFX("zombiesplash");
             }
             poolMask.transform.localPosition = new Vector2(-0.56f, 0.8f);
@@ -83,7 +84,7 @@ public class RegularZombie : BaseZombie
             if (inPool)
             {
                 inPool = false;
-                transform.DOMoveY(transform.position.y + 0.45f, 0.5f);
+                transform.DOMoveY(transform.position.y + 0.45f, 0.5f).SetLink(gameObject);
             }
             poolMask.transform.localPosition = new Vector2(-0.56f, 0.58f);
             poolMask.transform.localScale = new Vector3(2.16f, 1.67f);

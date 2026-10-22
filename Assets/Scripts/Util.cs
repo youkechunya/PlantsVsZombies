@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// 工具包
+/// 游戏工具包
 /// </summary>
 public static class Util
 {
@@ -19,6 +19,11 @@ public static class Util
     public static int ladderLayer = 1 << LayerMask.NameToLayer("Ladder");
 
     public static int eachRowSortingOrder = 100;
+
+    /// <summary>
+    /// 雪人战力值
+    /// </summary>
+    public static int yetiValueCap = 4;
 
     /// <summary>
     /// 通过 LayerMask 获取对应掩码
@@ -85,7 +90,8 @@ public static class Util
 
         // 抛物线飞出
         transform.DOPath(path, duration, PathType.CatmullRom)
-            .SetEase(Ease.OutQuad);
+            .SetEase(Ease.OutQuad)
+            .SetLink(transform.gameObject);
     }
 
     public static GameObject SpawnSunOrBrain(string name, Vector3 spawnPoint, int value)
@@ -189,7 +195,7 @@ public static class Util
         }
         plant.transform.position = targetPosition;
 
-        plant.GetComponent<VeterancySystem>().InstantUpgrade(originRank);
+        plant.GetComponent<VeterancySystem>().InstantUpgrade(originRank - 1);
     }
 
     /// <summary>
@@ -287,7 +293,7 @@ public static class Util
         cleaner.transform.SetPositionAndRotation(new Vector2(-3.7f, y), Quaternion.identity);
         LawnMover mover = cleaner.GetComponent<LawnMover>();
         mover.BelongRow = row;
-        cleaner.transform.DOMoveX(-3.18f, 0.5f);
+        cleaner.transform.DOMoveX(-3.18f, 0.5f).SetLink(cleaner);
         return mover;
     }
 
@@ -307,5 +313,63 @@ public static class Util
         }
 
         return -1;
+    }
+
+    public static string IntToChinese(int num)
+    {
+        if (num == 0) return "零";
+        if (num < 0) return "负" + IntToChinese(-num);
+
+        string[] digits = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九" };
+        string[] units = { "", "十", "百", "千" };
+        string[] bigUnits = { "", "万", "亿", "兆" };
+
+        string result = "";
+        int groupIndex = 0;
+
+        while (num > 0)
+        {
+            int group = num % 10000;      // 每四位一组
+            num /= 10000;
+
+            if (group > 0)
+            {
+                string groupStr = "";
+                int g = group;
+                int unitPos = 0;
+                bool zeroFlag = false;
+
+                while (g > 0)
+                {
+                    int d = g % 10;
+                    if (d == 0)
+                    {
+                        if (!zeroFlag && groupStr != "") zeroFlag = true;
+                    }
+                    else
+                    {
+                        if (zeroFlag) { groupStr = "零" + groupStr; zeroFlag = false; }
+                        groupStr = digits[d] + units[unitPos] + groupStr;
+                    }
+                    g /= 10;
+                    unitPos++;
+                }
+
+                // 处理"一十"→"十"（仅最高位为1且是十位时）
+                if (groupStr.StartsWith("一十")) groupStr = groupStr[1..];
+
+                result = groupStr + bigUnits[groupIndex] + result;
+            }
+            else if (result != "" && !result.StartsWith("零"))
+            {
+                result = "零" + result;
+            }
+
+            groupIndex++;
+        }
+
+        // 清理结尾多余的零
+        result = result.TrimEnd('零');
+        return result;
     }
 }

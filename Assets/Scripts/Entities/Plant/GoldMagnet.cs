@@ -63,7 +63,7 @@ public class GoldMagnet : BasePlant
                     seed.currentPlantTip.Cancel();
                 Destroy(seed.gameObject);
                 magnetCount++;
-            });
+            }).SetLink(gameObject);
         }
     }
 

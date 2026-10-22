@@ -17,10 +17,10 @@ public class DiggerZombie : BaseZombie
 
     public bool hasPickaxe;
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
-        base.OnDisable();
         OnIronItemLost -= OnPickaxeLost;
+        base.ReturnToPool();
     }
 
     protected override void Initialized()

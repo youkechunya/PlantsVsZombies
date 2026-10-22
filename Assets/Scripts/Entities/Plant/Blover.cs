@@ -25,7 +25,10 @@ public class Blover : BasePlant
             if (zombie.flying)
             {
                 int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
-                zombie.transform.DOMoveX(LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y, 1f).OnComplete(() => zombie.InstantDead(gameObject));
+                zombie.transform.DOMoveX(
+                    LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y, 1f)
+                    .OnComplete(() => zombie.InstantDead(gameObject))
+                    .SetLink(gameObject);
             }
 
             if (LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")
@@ -39,7 +42,7 @@ public class Blover : BasePlant
         }
         FogManager.Instance.Blowed = true;
         FogManager.Instance.transform.DOKill();
-        FogManager.Instance.transform.DOMoveX(20, 1f);
+        FogManager.Instance.transform.DOMoveX(20, 1f).SetLink(gameObject);
     }
 
     public void BlowFinish()

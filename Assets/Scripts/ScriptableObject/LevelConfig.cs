@@ -29,10 +29,11 @@ public class LevelConfig : ScriptableObject
     }
 
     [System.Serializable]
-    public class OriginOre
+    public class Boss
     {
-        public Vector3Int position;
-        public OreType oreType;
+        public bool spawnWhenStart;
+        public int appearWave;
+        public ZombieData zombieData;
     }
 
     [Header("--------------关卡基本配置---------------")]
@@ -64,8 +65,20 @@ public class LevelConfig : ScriptableObject
     [Header("排山倒海模式")]
     public bool enableColumnLikeYouSeeEm = false;
 
+    [Header("第一波僵尸出现时间")]
+    public float firstWaveAppearTime = 18f;
+
     [Header("背景音乐")]
     public AudioClip[] bgm;
+
+    [Header("下一关配置（没有会返回大厅）")]
+    public LevelConfig nextLevelConfig;
+
+    [Header("关卡阵营配置")]
+    public FactionConfig factionConfig;
+
+    [Header("任务简报")]
+    public TaskBrief taskBrief;
 
     [Space(50)]
     [Header("--------------僵尸出怪配置---------------")]
@@ -88,7 +101,7 @@ public class LevelConfig : ScriptableObject
     public List<ZombieData> zombieList;
 
     [Header("本关Boss")]
-    public List<ZombieData> bossList;
+    public List<Boss> bossList;
 
     [Header("保护波数（即不受出怪倍率影响的波数）")]
     public int protectWaveNumber = 5;

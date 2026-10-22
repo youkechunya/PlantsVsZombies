@@ -220,11 +220,6 @@ public class DamageableObject : MonoBehaviour, IReturnable
         initial = true;
     }
 
-    protected virtual void OnDisable()
-    {
-        objectPoolInitialized = true;
-    }
-
     protected void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Cursor"))
@@ -296,6 +291,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
 
     public virtual void ReturnToPool()
     {
+        objectPoolInitialized = true;
         animator.Rebind();
     }
 }

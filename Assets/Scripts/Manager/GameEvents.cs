@@ -42,6 +42,11 @@ public static class GameEvents
     public static Action OnSunManagerInitial;
 
     /// <summary>
+    /// 游戏开始事件
+    /// </summary>
+    public static Action OnGameStart;
+
+    /// <summary>
     /// 游戏失败事件
     /// </summary>
     public static Action OnGameOver;
@@ -55,6 +60,7 @@ public static class GameEvents
         OnSelectedSeed = null;
         OnReturnToPool = null;
         OnSunManagerInitial = null;
+        OnGameStart = null;
         OnGameOver = null;
     }
 }

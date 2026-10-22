@@ -81,7 +81,8 @@ public class PogoZombie : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX("pogo_zombie");
         transform.DOMoveX(targetPos, jumpClip.length * 0.5f)
                  .SetEase(Ease.OutQuad)
-                 .OnComplete(() => jumping = false);
+                 .OnComplete(() => jumping = false)
+                 .SetLink(gameObject);
     }
 
     private void OnPogoLostByMagnet()
@@ -111,6 +112,6 @@ public class PogoZombie : BaseZombie
         animator.SetBool("HasPogo", hasPogo);
         pogoSpriteRenderer.sprite = null;
         transform.DOKill();
-        transform.DOMove(lostPos, 0.25f);
+        transform.DOMove(lostPos, 0.25f).SetLink(gameObject);
     }
 }

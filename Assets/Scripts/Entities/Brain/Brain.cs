@@ -12,7 +12,7 @@ public class Brain : MonoBehaviour
         {
             brainValue = value;
             transform.localScale = Vector3.zero;
-            transform.DOScale(Vector3.one * Mathf.Min((float)brainValue / 25.0f, 0.8f), 0.5f);
+            transform.DOScale(Vector3.one * Mathf.Min((float)brainValue / 25.0f, 0.8f), 0.5f).SetLink(gameObject);
             StartCoroutine(AutoCollector());
         }
     }
@@ -30,7 +30,7 @@ public class Brain : MonoBehaviour
         {
             SunManager.Instance.Sun += brainValue;
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
-        });
-        transform.DOScale(new Vector3(0, 0, 0), 1f);
+        }).SetLink(gameObject);
+        transform.DOScale(new Vector3(0, 0, 0), 1f).SetLink(gameObject);
     }
 }

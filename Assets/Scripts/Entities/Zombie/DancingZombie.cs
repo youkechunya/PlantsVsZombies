@@ -72,7 +72,7 @@ public class DancingZombie : BaseZombie
         base.Update();
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         if (OnBewitched != null)
             OnBewitched -= BewitchedEvent;
@@ -82,7 +82,7 @@ public class DancingZombie : BaseZombie
             if (splotlightObj.activeInHierarchy)
                 GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
         }
-        base.OnDisable();
+        base.ReturnToPool();
     }
 
     protected override void UpdateWalking()

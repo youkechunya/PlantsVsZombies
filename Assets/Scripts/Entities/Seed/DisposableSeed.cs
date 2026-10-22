@@ -20,7 +20,7 @@ public class DisposableSeed : Seed
             float randomSummonX = Random.Range(-2.3f, 3.7f);
             transform.position = new Vector3(randomSummonX, 4, 0);
             float randomSummonY = Random.Range(-2.25f, -1.35f);
-            transform.DOMoveY(randomSummonY, 5f);
+            transform.DOMoveY(randomSummonY, 5f).SetLink(gameObject);
         }
         else
         {

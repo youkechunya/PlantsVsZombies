@@ -25,7 +25,7 @@ public class ParachSeed : Seed
         {
             parachAnimator.SetTrigger("Close");
             enable = true;
-        });
+        }).SetLink(gameObject);
         readyDisappear = false;
     }
 

@@ -68,10 +68,10 @@ public class TwinSunFlower : SunFlower
         }
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         RemoveAllEffect();
-        base.OnDisable();
+        base.ReturnToPool();
     }
 
     protected override void SpecialEffect()

@@ -15,6 +15,8 @@ public class Disappear : MonoBehaviour
     IEnumerator DisappearIEnumerator()
     {
         yield return new WaitForSeconds(waitingTime);
-        GetComponent<SpriteRenderer>().DOColor(new Color(1, 1, 1, 0), 2).OnComplete(() => GameEvents.OnReturnToPool(gameObject.name,gameObject));
+        GetComponent<SpriteRenderer>().DOColor(new Color(1, 1, 1, 0), 2)
+            .OnComplete(() => GameEvents.OnReturnToPool(gameObject.name,gameObject))
+            .SetLink(gameObject);
     }
 }

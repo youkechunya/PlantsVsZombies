@@ -90,10 +90,10 @@ public class Plantern : BasePlant
         currentTime = getExpDuration;
     }
 
-    protected override void OnDisable()
+    public override void ReturnToPool()
     {
         ClearAffectedFog();
-        base.OnDisable();
+        base.ReturnToPool();
     }
 
     protected override void PauseEvent()

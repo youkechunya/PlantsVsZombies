@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -41,7 +42,7 @@ public class CursorManager : MonoBehaviour
         // 更新射线检测的起点位置
         pointerData.position = Input.mousePosition;
 
-        var results = new System.Collections.Generic.List<RaycastResult>();
+        var results = new List<RaycastResult>();
         // 射线检测（传入 pointerData 并将结果输出到 results）
         eventSystem.RaycastAll(pointerData, results);
 
@@ -55,8 +56,7 @@ public class CursorManager : MonoBehaviour
             var topmostResult = results[0];
 
             // 检测最上层元素是否是按钮
-            if (topmostResult.gameObject.CompareTag("Button") ||
-                topmostResult.gameObject.GetComponent<Button>() != null)
+            if (topmostResult.gameObject.CompareTag("Button"))
             {
                 foundButton = true;
             }
