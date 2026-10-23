@@ -547,16 +547,7 @@ public class BaseCharacter : DamageableObject
 
     protected override int DamageCalculate(int damage)
     {
-        // 护甲计算
-        if (getArmor)
-            damage = (int)(damage / 1.5f);
-        // 防御值计算
-        damage = (int)(damage / defense.GetValue());
-        if (fragile)
-            damage *= 2;
-        // 保底 1 点伤害
-        damage = damage == 0 ? 1 : damage;
-        return damage;
+        return DamageFormula.Apply(damage, getArmor, defense.GetValue(), fragile);
     }
 
     /// <summary>

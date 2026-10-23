@@ -14,6 +14,7 @@ public class Attribute
     public Attribute(float value)
     {
         baseValue = value;
+        finalValue = value;
     }
 
     public float GetValue()
