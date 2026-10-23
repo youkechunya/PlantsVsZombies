@@ -88,6 +88,8 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     [field: SerializeField]
     public DamageModifier DamageModifier { get; set; }
 
+    protected List<BaseZombie> detectedListCache = new();
+
     protected override void Awake()
     {
         base.Awake();
@@ -155,11 +157,6 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
         animator.SetTrigger(attackHash);
     }
 
-    protected List<BaseZombie> QueryTargets(Vector2 dir)
-    {
-        return detector.DetectInBox(new DetectParams(transform.position, dir, detectedRange, row, enemyLayer, onlyAntiAir, DivingDetect, AntiAirAndGround));
-    }
-
     /// <summary>
     /// 检测敌人（传参为默认方向，如果有多个方向请重写）
     /// </summary>
@@ -167,16 +164,11 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     /// <returns></returns>
     protected virtual bool Detected(Vector2 dir)
     {
-        var list = QueryTargets(dir);
-        target = null;
-        if (list != null && list.Count != 0)
-        {
-            var closest = detector.GetClosest(list, dir);
-            if (closest != null)
-            {
-                target = closest.gameObject;
-            }
-        }
+        BaseZombie closest = detector.FindClosestInBox(new DetectParams(
+            transform.position, dir, detectedRange, row, enemyLayer,
+            onlyAntiAir, DivingDetect, AntiAirAndGround));
+
+        target = closest != null ? closest.gameObject : null;
         return target != null;
     }
 

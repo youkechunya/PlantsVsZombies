@@ -80,29 +80,20 @@ public class DamageableObject : MonoBehaviour, IReturnable
     }
 
     /// <summary>
-    /// 设置材质属性块
+    /// 更新灯光
     /// </summary>
-    /// <param name="setter"></param>
-    private void SetPropertyBlock(Action<MaterialPropertyBlock> setter)
+    /// <param name="brightness"></param>
+    public void UpdateLight(float brightness)
     {
         for (int i = 0; i < spriteList.Count; i++)
         {
             // 必须先获取 PropertyBlock
             spriteList[i].GetPropertyBlock(propertyBlocks);
             // 修改对应数值
-            setter(propertyBlocks);
+            propertyBlocks.SetFloat(BrightnessID, brightness);
             // 再进行应用
             spriteList[i].SetPropertyBlock(propertyBlocks);
         }
-    }
-
-    /// <summary>
-    /// 更新灯光
-    /// </summary>
-    /// <param name="brightness"></param>
-    public void UpdateLight(float brightness)
-    {
-        SetPropertyBlock(block => block.SetFloat(BrightnessID, brightness));
     }
 
     /// <summary>
@@ -111,7 +102,8 @@ public class DamageableObject : MonoBehaviour, IReturnable
     /// <param name="color"></param>
     public void UpdateColor(Color color)
     {
-        spriteList.ForEach(sprite => sprite.color = color);
+        for (int i = 0; i < spriteList.Count; i++)
+            spriteList[i].color = color;
     }
 
     /// <summary>

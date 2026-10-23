@@ -19,6 +19,8 @@ public class CursorManager : MonoBehaviour
     // 悬浮外观
     [SerializeField] private Sprite hoverSprite;
 
+    private readonly List<RaycastResult> results = new();
+
     private void Awake()
     {
         image = GetComponent<Image>();
@@ -42,25 +44,18 @@ public class CursorManager : MonoBehaviour
         // 更新射线检测的起点位置
         pointerData.position = Input.mousePosition;
 
-        var results = new List<RaycastResult>();
+        results.Clear();
         // 射线检测（传入 pointerData 并将结果输出到 results）
         eventSystem.RaycastAll(pointerData, results);
 
-        bool foundButton = false;
-
-        results.RemoveAll(result => result.gameObject == gameObject);
-
-        if (results.Count > 0)
+        // 手写循环代替 RemoveAll，避免委托分配，因为 lambda 委托会额外分配内存
+        for (int i = results.Count - 1; i >= 0; i--)
         {
-            // 获取最上层的UI元素（第一个结果）
-            var topmostResult = results[0];
-
-            // 检测最上层元素是否是按钮
-            if (topmostResult.gameObject.CompareTag("Button"))
-            {
-                foundButton = true;
-            }
+            if (results[i].gameObject == gameObject)
+                results.RemoveAt(i);
         }
+
+        bool foundButton = results.Count > 0 && results[0].gameObject.CompareTag("Button");
 
         // 切换光标样式
         image.sprite = foundButton ? hoverSprite : defaultSprite;

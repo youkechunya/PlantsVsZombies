@@ -157,11 +157,21 @@ public class SeedManager : MonoBehaviour
         factionInitialized = true;
         ShowFactionCardGroup();
 
+        SetupCameraAndCanvas();
+
+        RegisterEvent();
+    }
+
+    private void SetupCameraAndCanvas()
+    {
         Camera mainCamera = Camera.main;
         Canvas canvas = GetComponent<Canvas>();
         canvas.worldCamera = mainCamera;
         canvas.planeDistance = -mainCamera.transform.position.z;
+    }
 
+    private void RegisterEvent()
+    {
         // 为图鉴按钮注册事件
         EventTrigger.Entry entry = new()
         {

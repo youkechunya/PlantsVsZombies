@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class WinterMelonpult : Pult
 {
@@ -27,8 +27,8 @@ public class WinterMelonpult : Pult
                     {
                         Vector3 throwPosition;
                         float startX = -2.7f;
-                        if (targetObj != null)
-                            startX = targetObj.transform.position.x;
+                        if (target != null)
+                            startX = target.transform.position.x;
                         float ranX = Random.Range(startX, 4.25f);
                         float ranY = Random.Range(-2.5f, 2f);
                         throwPosition = new(ranX, ranY);

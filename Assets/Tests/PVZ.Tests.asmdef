@@ -5,7 +5,9 @@
         "PVZ.Attribute",
         "PVZ.Game",
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "PVZ.Core",
+        "PVZ.Enums"
     ],
     "includePlatforms": [
         "Editor"

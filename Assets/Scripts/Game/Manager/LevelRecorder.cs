@@ -132,6 +132,9 @@ public class LevelRecorder : MonoBehaviour
             plantSpawner.name = "PlantSpawner";
             this.plantSpawner = plantSpawner;
         }
+
+        grid = GridManager.grid;
+        CurrentMap = 0;
     }
 
     public void AddZombie(int row, BaseZombie zombie)

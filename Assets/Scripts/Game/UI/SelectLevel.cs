@@ -45,7 +45,7 @@ public class SelectLevel : MonoBehaviour
             LevelPackage levelPackage = new()
             {
                 levelConfig = levelConfig,
-                Adjutant = (AdjutantType)Random.Range(0, 2),
+                Adjutant = (AdjutantType)Random.Range(1, 3),
                 factionConfig = GlobalManager.Instance.defaultPlant
             };
             GlobalManager.Instance.currentLevelPackage = levelPackage;

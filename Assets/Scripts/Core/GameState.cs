@@ -22,8 +22,22 @@ public static class GameState
     /// 唯一性单位哈希表
     /// </summary>
     private static readonly HashSet<Type> onlyOneUnits = new();
-    public static void AddOnlyOneUnit(Type unit) => onlyOneUnits.Add(unit);
-    public static void RemoveOnlyOneUnit(Type unit) => onlyOneUnits.Remove(unit);
-    public static bool ExistOnlyOneUnit(Type unit) => onlyOneUnits.Contains(unit);
+    public static void AddOnlyOneUnit(Type unit)
+    {
+        if (unit == null) return;
+        onlyOneUnits.Add(unit);
+    }
+
+    public static void RemoveOnlyOneUnit(Type unit)
+    {
+        if (unit == null) return;
+        onlyOneUnits.Remove(unit);
+    }
+
+    public static bool ExistOnlyOneUnit(Type unit)
+    {
+        if (unit == null) return false;
+        return onlyOneUnits.Contains(unit);
+    }
     public static void ClearOnlyOneUnits() => onlyOneUnits.Clear();
 }

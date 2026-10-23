@@ -1,5 +1,4 @@
-using DG.Tweening;
-using System.Collections.Generic;
+﻿using DG.Tweening;
 using System.Linq;
 using UnityEngine;
 
@@ -55,10 +54,10 @@ public class Cactus : StraightShotPlant
 
     private void UpdateStretchAnimation()
     {
-        List<BaseZombie> zombies = detector.DetectInBox(new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, true, DivingDetect, true));
-        if (zombies == null || zombies.Count == 0)
+        int count = detector.DetectInBox(new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, true, DivingDetect, true), detectedListCache);
+        if (count == 0)
             return;
-        bool hasAirZombie = zombies.Any(z => z != null && z.flying);
+        bool hasAirZombie = detectedListCache.Any(z => z != null && z.flying);
         stretch = hasAirZombie;
         onlyAntiAir = stretch;
         animator.SetBool("Stretch", stretch);

@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 
 public class Starfruit : StraightShotPlant
@@ -30,13 +30,21 @@ public class Starfruit : StraightShotPlant
 
     protected override bool Detected(Vector2 dir)
     {
-        for(int i = 0; i < 5; i++)
+        for (int i = 0; i < 5; i++)
         {
             Vector2 direction = (shootPointList[i].position - centerPoint.position).normalized;
-            var list = QueryTargets(direction);
-            if (list != null && list.Count != 0)
+            BaseZombie closest = detector.FindClosestInBox(new DetectParams(
+                transform.position, direction, detectedRange, row, enemyLayer,
+                onlyAntiAir, DivingDetect, AntiAirAndGround));
+
+            if (closest != null)
+            {
+                target = closest.gameObject;
                 return true;
+            }
         }
+
+        target = null;
         return false;
     }
 

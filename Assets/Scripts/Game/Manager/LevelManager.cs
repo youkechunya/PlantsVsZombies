@@ -44,7 +44,10 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public RectTransform seedChooser;
 
-    public Grid grid;
+    /// <summary>
+    /// 网格，用于运行时给 GridManager 赋值 grid
+    /// </summary>
+    [SerializeField] private Grid grid;
 
     private bool isStart;
     public bool IsStart
@@ -114,7 +117,6 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     [SerializeField] private Button timeDecelerationButton;
 
-    private OptionMenu optionMenu;
     private Coroutine selectedSeedCoroutine;
 
     public bool selectedSeed;
@@ -203,60 +205,107 @@ public class LevelManager : MonoBehaviour
 
     private void OnEnable()
     {
-        Camera mainCamera = Camera.main;
-        levelCanvas.worldCamera = mainCamera;
-        levelCanvas.planeDistance = -mainCamera.transform.position.z;
-        levelCanvas.sortingLayerName = "UI";
-        if (timeDecelerationButton != null)
-        {
-            timeDecelerationButton.onClick.RemoveAllListeners();
-            timeDecelerationButton.onClick.AddListener(PauseManager.Instance.ToggleTimeDeceleration);
-        }
-        PauseManager.Instance.timeDecelerationText = timeDecelerationButton.GetComponent<TMP_Text>();
+        // 注册事件
+        GameEvents.OnSunManagerInitial += NatureSunSpawn;
 
-        // 网格赋值
+        SetupCameraAndCanvas();
+
+        // 重置一些变量
+        ResetVariable();
+
+        LoadLevelPackage();
+
+        SettingExtraInfo();
+
+        BuildBackground();
+
+        DisplayLevelName();
+
+        SpawnPreviewZombie();
+
+        // 生成墓碑
+        TombstoneManager.Instance.SpawnTombstone();
+
+        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
+        // 播放选卡音乐
+        AudioManager.Instance.bgmPlayer.PlayMusic(selectMusic);
+
+        TextController.Instance.ShowText($"当前难度：{DifficultManager.DifficultName}", DifficultManager.Color);
+
+        StartSeedSelection();
+    }
+
+    private void SettingExtraInfo()
+    {
+        bool hasTask = levelConfig.taskBrief != null;
+        levelInfo.gameObject.SetActive(hasTask);
+        if (hasTask)
+            levelInfo.InitializedContent(levelConfig.taskBrief);
+        bool hasMultipleMap = levelConfig.mapConfig.maps.Count > 1;
+        nextMapButton.SetActive(hasMultipleMap);
+        HouseHealth = levelConfig.houseHealth;
+        bool extraHouseHealth = houseHealth > 1;
+        houseHealthText.gameObject.SetActive(extraHouseHealth);
+    }
+
+    private void AllocateLevelConfig()
+    {
         GridManager.grid = grid;
+        SeedManager.Instance.config = levelConfig;
+        GridManager.Instance.Config = levelConfig;
+        ambientLighting.color = levelConfig.lightColor;
+        zombieSpawner.LevelConfig = levelConfig;
+        SunManager.Instance.Config = levelConfig;
+        startButton.levelConfig = levelConfig;
+        CameraMovement cameraMovement = FindAnyObjectByType<CameraMovement>();
+        if (cameraMovement != null)
+            cameraMovement.Initialized(levelConfig.gridConfig);
+        LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
+        recorder.Initialized(levelConfig);
+    }
 
-        // 重置标志变量
+    private void ResetVariable()
+    {
         GameState.IsGameOver = false;
         spawnTrophy = false;
         lastWaveSpawn = false;
         selectedSeed = false;
         isStart = false;
 
-        // 获取选项卡
-        optionMenu = GlobalManager.Instance.ui.GetOptionMenu();
-
-        // 注册事件
-        GameEvents.OnSunManagerInitial += NatureSunSpawn;
-
         // 将全局变量中的游戏中设为 false
         GlobalManager.Instance.InTheGame = false;
 
-        LevelPackage levelPackage = GlobalManager.Instance.currentLevelPackage;
+        // 清理唯一性单位
+        GameState.ClearOnlyOneUnits();
 
+        reforcementCount = 0;
+    }
+
+    private void DisplayLevelName()
+    {
+        levelName.text = levelConfig.levelName;
+        levelName.color = Color.white;
+        levelNameTween?.Kill();
+        levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f).SetLink(gameObject);
+    }
+
+    private void LoadLevelPackage()
+    {
+        LevelPackage levelPackage = GlobalManager.Instance.currentLevelPackage;
         // 从全局管理中获取当前关卡配置
         levelConfig = levelPackage.levelConfig;
+        // 分配关卡配置
+        AllocateLevelConfig();
         AdjutantType adjutantType = levelPackage.Adjutant;
         adjutant = adjutantType;
         AudioManager.Instance.adjutant.adjutantIndex = adjutantType;
         adjutantColor = levelPackage.adjutantColor;
-
-        bool hasTask = levelConfig.taskBrief != null;
-        levelInfo.gameObject.SetActive(hasTask);
-        if (hasTask)
-            levelInfo.InitializedContent(levelConfig.taskBrief);
-
-        SeedManager.Instance.config = levelConfig;
-        SeedManager.Instance.Initialized(levelPackage.factionConfig);
-
         GameState.PlayerFaction = levelPackage.factionConfig.playerFaction;
+        SeedManager.Instance.Initialized(levelPackage.factionConfig);
+    }
 
-        LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
-        recorder.Initialized(levelConfig);
-        recorder.grid = grid;
-        recorder.CurrentMap = 0;
-
+    private void BuildBackground()
+    {
         int mapCount = levelConfig.mapConfig.maps.Count;
         for (int i = 0; i < mapCount; i++)
         {
@@ -288,34 +337,13 @@ public class LevelManager : MonoBehaviour
                 Instantiate(poolShadow, newMap.transform);
             }
         }
+    }
 
-        bool hasMultipleMap = levelConfig.mapConfig.maps.Count > 1;
-        nextMapButton.SetActive(hasMultipleMap);
-        HouseHealth = levelConfig.houseHealth;
-        bool extraHouseHealth = houseHealth > 1;
-        houseHealthText.gameObject.SetActive(extraHouseHealth);
-
-        GridManager.Instance.Config = levelConfig;
-        ambientLighting.color = levelConfig.lightColor;
-        zombieSpawner.LevelConfig = levelConfig;
-        SunManager.Instance.Config = levelConfig;
-        startButton.levelConfig = levelConfig;
-        FindAnyObjectByType<CameraMovement>().Initialized(levelConfig.gridConfig);
-
-        reforcementCount = 0;
-
-        levelName.text = levelConfig.levelName;
-        levelName.color = Color.white;
-        levelNameTween?.Kill();
-        levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f).SetLink(gameObject);
-
-        // 清理唯一性单位
-        GameState.ClearOnlyOneUnits();
-
+    private void SpawnPreviewZombie()
+    {
         // 生成僵尸预览
         int zombieTypeCount = levelConfig.zombieList.Count;
         float y = UnityEngine.Random.Range(-2.46f, 1.64f);
-        int sortLayer = zombieTypeCount;
         List<BaseZombie> zombies = new();
         for (int i = 0; i < zombieTypeCount; i++)
         {
@@ -323,12 +351,12 @@ public class LevelManager : MonoBehaviour
                 continue;
             float x = UnityEngine.Random.Range(6.4f, 7.7f);
             GameObject waitingZombie = ObjectPool.Instance.GetFromPool(levelConfig.zombieList[i].name);
-            if (waitingZombie.TryGetComponent(out BaseZombie zombie))
-                zombie.WaitingStart = true;
             waitingZombie.transform.position = new Vector3(x, y);
-            if (waitingZombie.TryGetComponent(out SortingGroup sg))
+            if (waitingZombie.TryGetComponent(out BaseZombie zombie))
+            {
+                zombie.WaitingStart = true;
                 zombies.Add(zombie);
-            sortLayer--;
+            }
             y = UnityEngine.Random.Range(-2.46f, 1.64f);
         }
         zombies = zombies.OrderByDescending(z => z.mainPoint.position.y).ToList();
@@ -336,19 +364,26 @@ public class LevelManager : MonoBehaviour
         {
             zombies[i].GetComponent<SortingGroup>().sortingOrder = i;
         }
+    }
 
-        // 生成墓碑
-        TombstoneManager.Instance.SpawnTombstone();
+    private void SetupCameraAndCanvas()
+    {
+        Camera mainCamera = Camera.main;
+        levelCanvas.worldCamera = mainCamera;
+        levelCanvas.planeDistance = -mainCamera.transform.position.z;
+        levelCanvas.sortingLayerName = "UI";
+        if (timeDecelerationButton != null)
+        {
+            timeDecelerationButton.onClick.RemoveAllListeners();
+            timeDecelerationButton.onClick.AddListener(PauseManager.Instance.ToggleTimeDeceleration);
+        }
+        PauseManager.Instance.timeDecelerationText = timeDecelerationButton.GetComponent<TMP_Text>();
+    }
 
-        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
-
-        // 播放选卡音乐
-        AudioManager.Instance.bgmPlayer.PlayMusic(selectMusic);
+    private void StartSeedSelection()
+    {
         if (selectedSeedCoroutine != null)
             StopCoroutine(selectedSeedCoroutine);
-
-        TextController.Instance.ShowText($"当前难度：{DifficultManager.DifficultName}", DifficultManager.Color);
-
         if (levelConfig.selectable)
         {
             // 开启选卡协程
@@ -574,7 +609,7 @@ public class LevelManager : MonoBehaviour
         else
         {
             StopCoroutine(selectedSeedCoroutine);
-            optionMenu.ReturnToMenu();
+            GlobalManager.Instance.ui.GetOptionMenu().ReturnToMenu();
         }
     }
 

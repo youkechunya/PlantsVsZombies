@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ThreePeater : StraightShotPlant
 {
@@ -64,24 +63,28 @@ public class ThreePeater : StraightShotPlant
 
     protected override bool Detected(Vector2 dir)
     {
-        var center = QueryTargets(transform.position, dir, row);
-        if (center != null && center.Count != 0)
+        var center = detector.DetectInBox(
+            new DetectParams(
+                transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, false)
+            , detectedListCache);
+        if (center != 0)
             return true;
 
-        var up = QueryTargets(transform.position + new Vector3(0, eachRowYOffset, 0), dir, row - 1);
-        if (up != null && up.Count != 0)
+        var up = detector.DetectInBox(
+            new DetectParams(
+                transform.position + new Vector3(0, eachRowYOffset, 0), transform.right, detectedRange, row - 1, enemyLayer, false, DivingDetect, false)
+            , detectedListCache);
+        if (up != 0)
             return true;
 
-        var down = QueryTargets(transform.position + new Vector3(0, -eachRowYOffset, 0), dir, row + 1);
-        if (down != null && down.Count != 0)
+        var down = detector.DetectInBox(
+            new DetectParams(
+                transform.position + new Vector3(0, -eachRowYOffset, 0), transform.right, detectedRange, row + 1, enemyLayer, false, DivingDetect, false)
+            , detectedListCache);
+        if (down != 0)
             return true;
 
         return false;
-    }
-
-    protected List<BaseZombie> QueryTargets(Vector2 center, Vector2 dir, int row)
-    {
-        return detector.DetectInBox(new DetectParams(center, dir, detectedRange, row, enemyLayer, onlyAntiAir, DivingDetect));
     }
 
     protected override void SpawnProjectile()

@@ -596,8 +596,15 @@ public class ZombieSpawner : MonoBehaviour
     {
         foreach (var zombie in levelConfig.zombieList)
         {
+            if (zombie == null)
+                continue;
             if (zombie.type == zombieType)
-                return zombie.prefab.GetComponent<BaseZombie>();
+            {
+                if (zombie.prefab == null)
+                    continue;
+                if (zombie.prefab.TryGetComponent(out BaseZombie baseZombie))
+                    return baseZombie;
+            }
         }
         return null;
     }
@@ -668,7 +675,7 @@ public class ZombieSpawner : MonoBehaviour
 
         BaseZombie zombieConfig = newZombie.GetComponent<BaseZombie>();
         zombieConfig.belongingWave = wave;
-        zombieConfig.GetComponent<BaseZombie>().spawner = this;
+        zombieConfig.spawner = this;
         zombieList.Add(newZombie.GetInstanceID(), newZombie);
         SetZombieRemainText();
         LevelManager.Instance.SubscribeForLastWaveZombie(newZombie);
@@ -683,6 +690,8 @@ public class ZombieSpawner : MonoBehaviour
         waveHP = 0;
         foreach (var zombie in currentWaveZombieList)
         {
+            if (zombie == null)
+                continue;
             if (zombie.zombieType == ZombieType.BungiZombie)
                 continue;
             waveHP += zombie.characterConfig.maxHealth;

@@ -7,7 +7,6 @@ using UnityEngine;
 public class Pult : AttackerPlant
 {
     protected override bool DivingDetect => true;
-    protected GameObject targetObj;
 
     protected override void ProjectileInitialized()
     {
@@ -21,13 +20,13 @@ public class Pult : AttackerPlant
         if (projectile != null)
         {
             Vector3 throwPosition;
-            if (targetObj != null)
+            if (target != null)
             {
-                Transform mainPoint = targetObj.GetComponent<BaseCharacter>().mainPoint;
+                Transform mainPoint = target.GetComponent<BaseCharacter>().mainPoint;
                 if (mainPoint != null)
                     throwPosition = mainPoint.position;
                 else
-                    throwPosition = targetObj.transform.position;
+                    throwPosition = target.transform.position;
             }
             else
                 throwPosition = shootPoint.position;
@@ -37,14 +36,11 @@ public class Pult : AttackerPlant
 
     protected override bool Detected(Vector2 dir)
     {
-        List<BaseZombie> detectList = QueryTargets(dir);
-        if (detectList == null || detectList.Count == 0)
-        {
-            targetObj = null;
-            return false;
-        }
-        BaseZombie closest = detector.GetClosest(detectList, dir);
-        targetObj = closest != null ? closest.gameObject : null;
-        return targetObj != null;
+        BaseZombie closest = detector.FindClosestInBox(new DetectParams(
+            transform.position, dir, detectedRange, row, enemyLayer,
+            onlyAntiAir, DivingDetect, AntiAirAndGround));
+
+        target = closest != null ? closest.gameObject : null;
+        return target != null;
     }
 }
