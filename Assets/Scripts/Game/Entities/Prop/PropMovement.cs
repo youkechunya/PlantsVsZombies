@@ -21,6 +21,8 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     private float cooldownDuration;
     [SerializeField] private Image cooldownMask;
 
+    private Camera mainCamera;
+
     private void OnEnable()
     {
         prop = GetComponentInChildren<Prop>();
@@ -30,13 +32,18 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
         cooldownDuration = DifficultManager.WheelbarrowCooldown;
     }
 
+    private void Start()
+    {
+        mainCamera = Camera.main;
+    }
+
     private void Update()
     {
         if (select && this != null && gameObject != null)
         {
             UpdateOffset();
             Vector3 mousePosition = Input.mousePosition + updatedOffset;
-            Vector3 targetPos = Camera.main.ScreenToWorldPoint(mousePosition);
+            Vector3 targetPos = mainCamera.ScreenToWorldPoint(mousePosition);
             targetPos.z = 0;
             transform.position = targetPos;
         }

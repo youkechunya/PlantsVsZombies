@@ -5,8 +5,15 @@
 /// </summary>
 public class CursorTrigger : MonoBehaviour
 {
-    void Update()
+    private Camera mainCamera;
+
+    private void Start()
     {
-        transform.position = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        mainCamera = Camera.main;
+    }
+
+    private void Update()
+    {
+        transform.position = mainCamera.ScreenToWorldPoint(Input.mousePosition);
     }
 }

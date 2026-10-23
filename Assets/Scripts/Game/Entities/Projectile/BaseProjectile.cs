@@ -27,7 +27,20 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     public bool throwable;
     public Vector3 startPosition;
     public Vector3 targetPosition;
-    public GameObject targetObj;
+
+    // 目标缓存
+    private GameObject targetObjCache;
+    private BaseCharacter targetCharacter;
+    public GameObject TargetObj
+    {
+        get => targetObjCache;
+        set
+        {
+            targetObjCache = value;
+            targetCharacter = value != null ? value.GetComponent<BaseCharacter>() : null;
+        }
+    }
+
     private GameObject throwTargetObj;
 
     public DamageType damageType;
@@ -128,12 +141,12 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (track)
         {
             rb.velocity = moveSpeed * transform.parent.right;
-            if (targetObj == null || !targetObj.activeInHierarchy || targetObj.GetComponent<BaseCharacter>().IsDead)
-                targetObj = DetectedEnemy();
-            if (targetObj != null)
+            if (TargetObj == null || !TargetObj.activeInHierarchy || targetCharacter == null || targetCharacter.IsDead)
+                TargetObj = DetectedEnemy();
+            if (TargetObj != null)
             {
                 // 获取目标物体与自身的距离
-                Vector2 direction = targetObj.transform.position - transform.parent.position;
+                Vector2 direction = TargetObj.transform.position - transform.parent.position;
                 // 获取目标物体与自身的方向
                 float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                 // 获取当前角度
@@ -169,7 +182,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     private void OnDisable()
     {
-        targetObj = null;
+        TargetObj = null;
         throwTargetObj = null;
     }
 
@@ -187,9 +200,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             // 跳过发射者自己
             if (collider.gameObject == shooter) continue;
 
-            if (track && targetObj != null && targetObj.activeInHierarchy && !directedAttack)
+            if (track && TargetObj != null && TargetObj.activeInHierarchy && !directedAttack)
             {
-                if (collider.gameObject != targetObj)
+                if (collider.gameObject != TargetObj)
                     continue;
             }
 
@@ -411,9 +424,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             // 直接命中
             transform.parent.position = endPosition;
             HitSpecialEffect();
-            if (targetObj != null)
+            if (TargetObj != null)
             {
-                DamageableObject target = targetObj.GetComponent<BaseCharacter>();
+                DamageableObject target = TargetObj.GetComponent<BaseCharacter>();
                 int damage = DamageCalculator(target);
                 target.TakeDamage(shooter, damage, transform.position, damageType);
             }
@@ -440,9 +453,9 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
         transform.parent.position = endPosition;
         HitSpecialEffect();
-        if (targetObj != null)
+        if (TargetObj != null)
         {
-            DamageableObject damageableObject = targetObj.GetComponent<DamageableObject>();
+            DamageableObject damageableObject = TargetObj.GetComponent<DamageableObject>();
             int damage = DamageCalculator(damageableObject);
             damageableObject.TakeDamage(shooter, damage, transform.position, damageType);
         }
@@ -474,7 +487,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         this.needRotate = needRotate;
         this.spike = spike;
         this.startPosition = startPosition;
-        this.targetObj = targetObj;
+        this.TargetObj = targetObj;
         this.targetPosition = targetPosition;
         this.track = track;
 

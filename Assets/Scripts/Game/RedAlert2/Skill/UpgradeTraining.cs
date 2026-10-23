@@ -1,25 +1,30 @@
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class UpgradeTraining : BaseSkill
 {
     protected float upgradeRange = 0.4f;
-    List<Collider2D> withinRange = new();
-    List<Collider2D> newWithinRange = new();
+    // 碰撞体缓冲区
+    private readonly Collider2D[] overlapBuffer = new Collider2D[32];
+    private List<Collider2D> withinRange = new();
+    private List<Collider2D> newWithinRange = new();
 
     [SerializeField] private GameObject specialEffect;
 
     protected override void Update()
     {
         base.Update();
-        withinRange = newWithinRange;
-        newWithinRange = Physics2D.OverlapCircleAll(transform.position, upgradeRange, playerLayer).ToList();
+        (withinRange, newWithinRange) = (newWithinRange, withinRange);
+        newWithinRange.Clear();
+        int count = Physics2D.OverlapCircleNonAlloc(transform.position, upgradeRange, overlapBuffer, playerLayer);
+        for (int i = 0; i < count; i++)
+            newWithinRange.Add(overlapBuffer[i]);
         foreach (var coll in withinRange)
         {
             if (!newWithinRange.Contains(coll))
             {
-                coll.GetComponent<BaseCharacter>().UpdateLight(1);
+                if (coll.TryGetComponent<BaseCharacter>(out var character))
+                    character.UpdateLight(1);
             }
         }
 
@@ -43,8 +48,10 @@ public class UpgradeTraining : BaseSkill
         {
             if (coll == null)
                 continue;
-            coll.GetComponent<BaseCharacter>().UpdateLight(1);
-            coll.GetComponent<VeterancySystem>().InstantUpgrade(1);
+            if (coll.TryGetComponent<BaseCharacter>(out var character))
+                character.UpdateLight(1);
+            if (coll.TryGetComponent<VeterancySystem>(out var veterancySystem))
+                veterancySystem.InstantUpgrade(1);
         }
     }
 
@@ -54,7 +61,8 @@ public class UpgradeTraining : BaseSkill
         {
             if (coll == null)
                 continue;
-            coll.GetComponent<BaseCharacter>().UpdateLight(1);
+            if (coll.TryGetComponent<BaseCharacter>(out var character))
+                character.UpdateLight(1);
         }
         base.Cancel();
     }

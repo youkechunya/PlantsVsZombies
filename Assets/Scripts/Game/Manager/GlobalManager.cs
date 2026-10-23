@@ -40,6 +40,8 @@ public class GlobalManager : MonoBehaviour
         GameEvents.OnReturnToMenu += ReturnToMenu;
     }
 
+    private Camera mainCamera;
+
     /// <summary>
     /// 存储当前选中的关卡数据
     /// </summary>
@@ -93,9 +95,14 @@ public class GlobalManager : MonoBehaviour
 
     public FactionConfig defaultPlant;
 
+    private void Start()
+    {
+        mainCamera = Camera.main;
+    }
+
     private void Update()
     {
-        var targetPos = Camera.main.transform.position;
+        var targetPos = mainCamera.transform.position;
         targetPos.z = 0;
         transform.position = targetPos;
     }

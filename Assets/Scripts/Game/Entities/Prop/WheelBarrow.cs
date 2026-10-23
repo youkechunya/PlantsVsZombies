@@ -36,6 +36,8 @@ public class WheelBarrow : Prop
 
     private string beforeTag;
 
+    private Camera mainCamera;
+
     protected void OnEnable()
     {
         InputManager.Instance.SwitchToWheelBarrow();
@@ -45,6 +47,7 @@ public class WheelBarrow : Prop
     {
         InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed += Pick;
         InputManager.Instance.gameInput.WheelBarrow.Cancel.performed += Cancel;
+        mainCamera = Camera.main;
     }
 
     protected override void Update()
@@ -83,7 +86,7 @@ public class WheelBarrow : Prop
     private void UpdateCellPosition()
     {
         // 获取鼠标的世界坐标
-        mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
 
         // 获取精确的格子坐标（基于距离检测）
@@ -110,7 +113,7 @@ public class WheelBarrow : Prop
         Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
 
         // 把鼠标世界坐标投影到屏幕空间
-        Vector3 mouseScreenPos = Camera.main.WorldToScreenPoint(worldPos);
+        Vector3 mouseScreenPos = mainCamera.WorldToScreenPoint(worldPos);
 
         int searchRange = 3;
         Vector3Int nearestCell = baseCell;
@@ -126,7 +129,7 @@ public class WheelBarrow : Prop
                 Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
 
                 // 把格子中心也投影到屏幕空间
-                Vector3 cellScreenPos = Camera.main.WorldToScreenPoint(cellCenter);
+                Vector3 cellScreenPos = mainCamera.WorldToScreenPoint(cellCenter);
 
                 // 在屏幕空间比较距离（只考虑 X 和 Y，忽略深度）
                 float distance = Vector2.Distance(

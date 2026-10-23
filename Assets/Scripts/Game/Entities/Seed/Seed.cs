@@ -23,6 +23,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     /// </summary>
     [SerializeField] protected float currentCooldown = 0;
     [SerializeField] protected TMP_Text cooldownRemain;
+    private int lastCooldownPercent = -1;
 
     [SerializeField] protected string seedChooseName;
     public string SeedChooseName
@@ -91,7 +92,12 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         {
             currentCooldown = cooldown;
             coolDownImage.fillAmount = currentCooldown / cooldown;
-            cooldownRemain.text = $"{(int)((1 - currentCooldown / cooldown) * 100)}%";
+            int percent = (int)((1 - currentCooldown / cooldown) * 100);
+            if (percent != lastCooldownPercent)
+            {
+                lastCooldownPercent = percent;
+                cooldownRemain.text = percent + "%";
+            }
             cooldownRemain.gameObject.SetActive(true);
             return;
         }
@@ -101,7 +107,12 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
             currentCooldown -= Time.deltaTime;
             // 更新冷却图片
             coolDownImage.fillAmount = currentCooldown / cooldown;
-            cooldownRemain.text = $"{(int)((1 - currentCooldown / cooldown) * 100)}%";
+            int percent = (int)((1 - currentCooldown / cooldown) * 100);
+            if (percent != lastCooldownPercent)
+            {
+                lastCooldownPercent = percent;
+                cooldownRemain.text = percent + "%";
+            }
             return;
         }
 

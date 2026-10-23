@@ -1,14 +1,20 @@
-using UnityEngine;
-using UnityEngine.EventSystems;
+﻿using UnityEngine;
 
 public class CobCannonTarget : MonoBehaviour
 {
     public CobCannon cobCannon;
     private bool firstClick = false;
 
+    private Camera mainCamera;
+
     private void OnEnable()
     {
         firstClick = false;
+    }
+
+    private void Start()
+    {
+        mainCamera = Camera.main;
     }
 
     private void Update()
@@ -16,7 +22,7 @@ public class CobCannonTarget : MonoBehaviour
         if (this != null && gameObject != null)
         {
             Vector3 mousePosition = Input.mousePosition;
-            Vector3 targetPos = Camera.main.ScreenToWorldPoint(mousePosition);
+            Vector3 targetPos = mainCamera.ScreenToWorldPoint(mousePosition);
             targetPos.z = 0;
             transform.position = targetPos;
         }
