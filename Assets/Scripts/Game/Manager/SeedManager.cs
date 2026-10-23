@@ -272,7 +272,7 @@ public class SeedManager : MonoBehaviour
         if (originCardObjects.Count > 0)
             return;
 
-        if (LevelManager.Instance.playerFaction == PlayerFaction.Plant)
+        if (GameState.PlayerFaction == GameFaction.Plant)
             CreateSeedDatas(originPlantSeedDatas);
         else
             CreateSeedDatas(originZombieSeedDatas);
@@ -401,7 +401,7 @@ public class SeedManager : MonoBehaviour
         obj.transform.SetSiblingIndex(position);
 
         // 播放声音
-        int randomSound = UnityEngine.Random.Range(1, 3);
+        int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX("tap" + randomSound);
 
         selectedCards.Add(seed.cardID);

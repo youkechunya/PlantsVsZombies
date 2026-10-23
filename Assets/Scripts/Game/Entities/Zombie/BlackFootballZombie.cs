@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BlackFootballZombie : FootballZombie
 {
@@ -10,7 +10,7 @@ public class BlackFootballZombie : FootballZombie
     protected override void DeadEvent()
     {
         base.DeadEvent();
-        LevelManager.Instance.RemoveOnlyOneUnit(GetType());
+        GameState.RemoveOnlyOneUnit(GetType());
     }
 
     protected override int DamageCalculate(int damage)

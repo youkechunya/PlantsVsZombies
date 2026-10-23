@@ -518,7 +518,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         DeadEvent();
 
         if (onlyOne)
-            LevelManager.Instance.RemoveOnlyOneUnit(GetType());
+            GameState.RemoveOnlyOneUnit(GetType());
     }
 
     /// <summary>

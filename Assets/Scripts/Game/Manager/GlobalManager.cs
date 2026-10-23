@@ -109,14 +109,14 @@ public class GlobalManager : MonoBehaviour
 
     void OpenOptionMenu(InputAction.CallbackContext ctx)
     {
-        if (LevelManager.Instance != null && LevelManager.Instance.gameover)
+        if (GameState.IsGameOver)
             return;
 
         if (InTheGame)
         {
             if (!openAlmanac)
             {
-                if (openMenu && !LevelManager.Instance.gameover)
+                if (openMenu && !GameState.IsGameOver)
                 {
                     GameEvents.OnGameUnPause?.Invoke();
                 }

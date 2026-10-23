@@ -314,7 +314,7 @@ public class ZombieSpawner : MonoBehaviour
             // 计算当前波僵尸总血量
             CalculateWaveTotalHP();
 
-            if (LevelManager.Instance.playerFaction == PlayerFaction.Plant)
+            if (GameState.PlayerFaction == GameFaction.Plant)
                 originRank = DifficultManager.CalculateZombieSpawnerOriginRank(wave, levelConfig.totalWave, originRank);
 
             // 如果是一大波
@@ -526,10 +526,10 @@ public class ZombieSpawner : MonoBehaviour
             {
                 if (zombie.onlyOne)
                 {
-                    if (LevelManager.Instance.ExistOnlyOneUnit(zombie.GetType()))
+                    if (GameState.ExistOnlyOneUnit(zombie.GetType()))
                         continue;
                     else
-                        LevelManager.Instance.AddOnlyOneUnit(zombie.GetType());
+                        GameState.AddOnlyOneUnit(zombie.GetType());
                 }
             }
             // 将抽取到的僵尸添加至结果

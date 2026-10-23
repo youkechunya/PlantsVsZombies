@@ -7,7 +7,7 @@ public class FactionConfig : ScriptableObject
     /// <summary>
     /// 大阵营
     /// </summary>
-    public PlayerFaction playerFaction;
+    public GameFaction playerFaction;
 
     /// <summary>
     /// 玩家具体阵营

@@ -107,7 +107,7 @@ public class ZombieTip : BaseTip
     {
         ZombieSpawner.Instance.PlayerAddZombie(zombieType, row, cellPosition);
         if (baseZombie.onlyOne)
-            LevelManager.Instance.AddOnlyOneUnit(baseZombie.GetType());
+            GameState.AddOnlyOneUnit(baseZombie.GetType());
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
     }
 

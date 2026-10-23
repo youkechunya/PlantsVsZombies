@@ -141,7 +141,7 @@ public abstract class BasePlant : BaseCharacter
         if (isDead)
             return;
 
-        if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction.ToString())
+        if (LayerMask.LayerToName(gameObject.layer) == GameState.PlayerFaction.ToString())
         {
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
         }

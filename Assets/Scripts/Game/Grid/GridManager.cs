@@ -29,8 +29,6 @@ public class GridManager : MonoBehaviour
         {
             config = value;
 
-            grid = LevelManager.Instance.grid;
-
             int cols = 0, rows = 0;
             List<GridConfig.Grid> grids = config.gridConfig.grids;
             for (int i = 0; i < grids.Count; i++)
@@ -906,7 +904,7 @@ public class GridManager : MonoBehaviour
     public void UpdateGridAfterPlacePlant(BasePlant plant, Vector3Int position, bool isMove)
     {
         if (plant.onlyOne)
-            LevelManager.Instance.AddOnlyOneUnit(plant.GetType());
+            GameState.AddOnlyOneUnit(plant.GetType());
         if (plant.plantType.HasFlag(PlantType.BaseRequired))
         {
             if (plant is Cattail cattail)
@@ -980,7 +978,7 @@ public class GridManager : MonoBehaviour
     public void UpdateGridAfterRemovePlant(BasePlant plant, Vector3Int position)
     {
         if (plant.onlyOne)
-            LevelManager.Instance.RemoveOnlyOneUnit(plant.GetType());
+            GameState.RemoveOnlyOneUnit(plant.GetType());
         if (plant.plantType.HasFlag(PlantType.BaseRequired))
         {
             if (plant is CobCannon)

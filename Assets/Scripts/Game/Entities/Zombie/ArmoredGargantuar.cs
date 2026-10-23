@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ArmoredGargantuar : GargantuarZombie
 {
@@ -63,7 +63,7 @@ public class ArmoredGargantuar : GargantuarZombie
 
     protected override void DeadEvent()
     {
-        LevelManager.Instance.RemoveOnlyOneUnit(GetType());
+        GameState.RemoveOnlyOneUnit(GetType());
         base.DeadEvent();
     }
 }

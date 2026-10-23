@@ -33,7 +33,7 @@ public class FootballZombie : BaseZombie
         else
         {
             int actualDamage = (int)attack.GetValue();
-            if (LevelManager.Instance.ExistOnlyOneUnit(typeof(BlackFootballZombie)))
+            if (GameState.ExistOnlyOneUnit(typeof(BlackFootballZombie)))
                 actualDamage = (int)attack.GetValue() * 2;
             actualDamage = (int)(actualDamage * DamageModifier.GetModifier(damageableObject.armorType));
             damageableObject.TakeDamage(gameObject, actualDamage, transform.position, DamageType.Physics);

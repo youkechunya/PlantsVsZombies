@@ -88,7 +88,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         if (PauseManager.Instance.isPause)
             return;
 
-        if (characterConfig != null && characterConfig.onlyOne && LevelManager.Instance.ExistOnlyOneUnit(characterConfig.GetType()))
+        if (characterConfig != null && characterConfig.onlyOne && GameState.ExistOnlyOneUnit(characterConfig.GetType()))
         {
             currentCooldown = cooldown;
             coolDownImage.fillAmount = currentCooldown / cooldown;

@@ -157,7 +157,7 @@ public class PlantSpawner : MonoBehaviour
 
     private void Update()
     {
-        if (LevelManager.Instance.gameover || !LevelRecorder.Instance.startGame)
+        if (GameState.IsGameOver || !LevelRecorder.Instance.startGame)
             return;
 
         NaturalSunSpawn();

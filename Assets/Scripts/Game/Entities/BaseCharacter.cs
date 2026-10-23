@@ -401,7 +401,7 @@ public class BaseCharacter : DamageableObject
 
         // 计分板只计玩家方
         if (ScoreManager.Instance != null)
-            if (Util.GetLayerMaskName(enemyLayer) != LevelManager.Instance.playerFaction.ToString())
+            if (Util.GetLayerMaskName(enemyLayer) != GameState.PlayerFaction.ToString())
                 ScoreManager.Instance.AddNewType(GetType());
 
         if (centerPoint == null && mainPoint == null)
@@ -563,13 +563,13 @@ public class BaseCharacter : DamageableObject
         if (attacker == null)
             return;
 
-        if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction.ToString())
+        if (LayerMask.LayerToName(gameObject.layer) == GameState.PlayerFaction.ToString())
         {
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
         }
         else
         {
-            if (LevelManager.Instance.playerFaction == PlayerFaction.Zombie)
+            if (GameState.PlayerFaction == GameFaction.Zombie)
                 Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 4);
         }
 
@@ -624,7 +624,7 @@ public class BaseCharacter : DamageableObject
     /// </summary>
     private void VeterancyUp()
     {
-        if (LayerMask.LayerToName(gameObject.layer) == LevelManager.Instance.playerFaction.ToString())
+        if (LayerMask.LayerToName(gameObject.layer) == GameState.PlayerFaction.ToString())
         {
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitPromoted);
         }

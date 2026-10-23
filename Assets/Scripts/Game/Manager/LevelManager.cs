@@ -117,8 +117,6 @@ public class LevelManager : MonoBehaviour
     private OptionMenu optionMenu;
     private Coroutine selectedSeedCoroutine;
 
-    public bool gameover;
-
     public bool selectedSeed;
     public bool selectedProp;
 
@@ -127,21 +125,6 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public AdjutantType adjutant;
     private Color adjutantColor;
-    /// <summary>
-    /// 玩家阵营
-    /// </summary>
-    public PlayerFaction playerFaction;
-    [SerializeField] private GameObject minimap;
-    private bool unlockRadar;
-    public bool UnlockRadar
-    {
-        get => unlockRadar;
-        set
-        {
-            unlockRadar = value;
-            minimap.SetActive(unlockRadar);
-        }
-    }
 
     [SerializeField] private Transform map;
     public Dictionary<int, GameObject> rows = new();
@@ -187,27 +170,6 @@ public class LevelManager : MonoBehaviour
 
     public bool eliteReverseTeamEffect;
 
-    private readonly HashSet<Type> onlyOneUnit = new();
-    public void AddOnlyOneUnit(Type unit)
-    {
-        if (unit == null)
-            return;
-        onlyOneUnit.Add(unit);
-    }
-    public void RemoveOnlyOneUnit(Type unit)
-    {
-        if (unit == null)
-            return;
-        if (ExistOnlyOneUnit(unit))
-            onlyOneUnit.Remove(unit);
-    }
-    public bool ExistOnlyOneUnit(Type unit)
-    {
-        if (unit == null)
-            return false;
-        return onlyOneUnit.Contains(unit);
-    }
-
     private IEnumerator ShowText(string[] texts, Color color)
     {
         foreach (var text in texts)
@@ -252,8 +214,11 @@ public class LevelManager : MonoBehaviour
         }
         PauseManager.Instance.timeDecelerationText = timeDecelerationButton.GetComponent<TMP_Text>();
 
+        // 网格赋值
+        GridManager.grid = grid;
+
         // 重置标志变量
-        gameover = false;
+        GameState.IsGameOver = false;
         spawnTrophy = false;
         lastWaveSpawn = false;
         selectedSeed = false;
@@ -285,7 +250,7 @@ public class LevelManager : MonoBehaviour
         SeedManager.Instance.config = levelConfig;
         SeedManager.Instance.Initialized(levelPackage.factionConfig);
 
-        playerFaction = levelPackage.factionConfig.playerFaction;
+        GameState.PlayerFaction = levelPackage.factionConfig.playerFaction;
 
         LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
         recorder.Initialized(levelConfig);
@@ -343,6 +308,9 @@ public class LevelManager : MonoBehaviour
         levelName.color = Color.white;
         levelNameTween?.Kill();
         levelNameTween = levelName.DOColor(new Color(1, 1, 1, 0), 0.5f).SetDelay(1f).SetLink(gameObject);
+
+        // 清理唯一性单位
+        GameState.ClearOnlyOneUnits();
 
         // 生成僵尸预览
         int zombieTypeCount = levelConfig.zombieList.Count;
@@ -501,7 +469,7 @@ public class LevelManager : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.CompareTag("Zombie") && !gameover)
+        if (collision.CompareTag("Zombie") && !GameState.IsGameOver)
         {
             if (collision == null)
                 return;
@@ -515,8 +483,8 @@ public class LevelManager : MonoBehaviour
             HouseHealth--;
             if (HouseHealth <= 0)
             {
-                gameover = true;
-                if (playerFaction == PlayerFaction.Plant)
+                GameState.IsGameOver = true;
+                if (GameState.PlayerFaction == GameFaction.Plant)
                 {
                     LostGame();
                 }
@@ -532,8 +500,8 @@ public class LevelManager : MonoBehaviour
                 if (LevelRecorder.Instance != null)
                     LevelRecorder.Instance.RemoveZombie(zombie.Row, zombie);
                 if (zombie.onlyOne)
-                    RemoveOnlyOneUnit(zombie.GetType());
-                if (playerFaction == PlayerFaction.Zombie)
+                    GameState.RemoveOnlyOneUnit(zombie.GetType());
+                if (GameState.PlayerFaction == GameFaction.Zombie)
                 {
                     Util.SpawnSunOrBrain(ObjectName.Brain, collision.transform.position, zombie.cost);
                     Util.SpawnSunOrBrain(ObjectName.Sun, collision.transform.position, enterHousePayForPlant);
@@ -569,7 +537,7 @@ public class LevelManager : MonoBehaviour
         // 如果场上没有僵尸且未生成奖杯
         if (zombieSpawner.zombieList.Count == 0 && !spawnTrophy)
         {
-            if (playerFaction == PlayerFaction.Plant)
+            if (GameState.PlayerFaction == GameFaction.Plant)
                 CompletedGameDirect(obj);
             else
                 LostGame();
@@ -598,7 +566,7 @@ public class LevelManager : MonoBehaviour
     {
         if (IsStart)
         {
-            if (gameover)
+            if (GameState.IsGameOver)
                 return;
             GlobalManager.Instance.uiManager.Pause();
             GameEvents.OnGamePause?.Invoke();

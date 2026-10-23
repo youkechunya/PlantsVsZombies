@@ -1,7 +1,9 @@
 {
     "name": "PVZ.Core",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "GUID:c213ff3de1ae42b40bea5f7aac40e1b9"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
