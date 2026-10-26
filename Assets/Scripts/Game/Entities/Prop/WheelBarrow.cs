@@ -335,7 +335,7 @@ public class WheelBarrow : Prop
         if (currentPlant == null || tip == null || !isPick || !GridManager.Instance.CheckLegalGrid(cellPosition))
             return;
 
-        currentPlant.UpdateLight(1);
+        currentPlant.RestoreLight();
         if (CanPlacePlant())
         {
             ExecutePlacePlant();
@@ -394,7 +394,7 @@ public class WheelBarrow : Prop
     private void HandleLandPlacement()
     {
         // 获取种植土特效
-        GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
+        GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
         Vector3 ground = targetPosition;
         ground.y -= 0.3f;
         dirt.transform.position = ground;
@@ -409,7 +409,7 @@ public class WheelBarrow : Prop
     private void HandleWaterPlacement()
     {
         // 水池特效
-        GameObject water = ParticlePool.Instance.GetFromPool("Water");
+        GameObject water = ObjectPool.Instance.GetFromPool("Water");
         Vector3 ground = targetPosition;
         ground.y -= 0.3f;
         water.transform.position = ground;

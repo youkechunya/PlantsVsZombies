@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class BlizzardShooter : StraightShotPlant
@@ -49,7 +49,7 @@ public class BlizzardShooter : StraightShotPlant
         if (frozenCloudTimer <= 0)
         {
             frozenCloudTimer = frozenCloudSpawnDuration;
-            GameObject frozenCloud = ParticlePool.Instance.GetFromPool(this.frozenCloud.name);
+            GameObject frozenCloud = ObjectPool.Instance.GetFromPool(this.frozenCloud.name);
             Vector3 targetPosition;
             if (target.TryGetComponent(out BaseZombie zombie))
                 targetPosition = zombie.centerPoint.transform.position;

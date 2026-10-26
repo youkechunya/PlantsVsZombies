@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class WateringCan : Prop
@@ -36,7 +36,7 @@ public class WateringCan : Prop
                 {
                     GameObject wateringCanObj = ObjectPool.Instance.GetFromPool(wateringCan.name);
                     wateringCanObj.GetComponent<WateringCanItem>().Initialized(plant);
-                    currentFocusObject.UpdateLight(1);
+                    currentFocusObject.RestoreLight();
                     AudioManager.Instance.sfxPool.PlaySFX("watering");
                 }
             }

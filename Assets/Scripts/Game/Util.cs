@@ -161,7 +161,7 @@ public static class Util
 
         if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
         {
-            GameObject water = ParticlePool.Instance.GetFromPool("Water");
+            GameObject water = ObjectPool.Instance.GetFromPool("Water");
             Vector3 ground = targetPosition;
             ground.y -= 0.3f;
             water.transform.position = ground;
@@ -176,7 +176,7 @@ public static class Util
         else
         {
             // 获取种植土特效
-            GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
+            GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
             // 获取种植土特效的位置
             Vector3 ground = targetPosition;
             ground.y -= 0.3f;
@@ -184,7 +184,9 @@ public static class Util
             // 播放种植声音
             AudioManager.Instance.sfxPool.PlaySFX("plant1");
         }
-        if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot)))
+        if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot) 
+            || basePlant.plantType.HasFlag(PlantType.CoffeeBean) || basePlant.plantType.HasFlag(PlantType.Stackable)
+            || basePlant.plantType.HasFlag(PlantType.LowFly) || basePlant.plantType.HasFlag(PlantType.HighFly)))
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant != null)

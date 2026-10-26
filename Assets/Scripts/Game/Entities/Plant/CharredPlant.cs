@@ -51,7 +51,7 @@ public class CharredPlant : BasePlant, IAttackableCharacter
     {
         readyExplosion = true;
         ScreenShake.Instance.Shake(0.15f, 0.2f);
-        GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosive.name);
+        GameObject boomParticle = ObjectPool.Instance.GetFromPool(explosive.name);
         boomParticle.transform.position = transform.position;
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
@@ -85,6 +85,14 @@ public class CharredPlant : BasePlant, IAttackableCharacter
         else if (upgradeCount == 1)
         {
             explodeRange = 1.8f;
+        }
+    }
+
+    protected override void Dead(GameObject attacker)
+    {
+        if (!readyExplosion)
+        {
+            Boom();
         }
     }
 

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class IceShroom : BasePlant
@@ -34,7 +34,7 @@ public class IceShroom : BasePlant
             return;
 
         readyEffect = true;
-        GameObject boomParticle = ParticlePool.Instance.GetFromPool("SnowParticle");
+        GameObject boomParticle = ObjectPool.Instance.GetFromPool("SnowParticle");
         boomParticle.transform.position = transform.position;
         CameraEvents.Instance.ColorScreen(iceColor);
 

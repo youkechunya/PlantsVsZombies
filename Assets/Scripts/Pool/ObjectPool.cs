@@ -24,7 +24,7 @@ public class ObjectPool : MonoBehaviour
 
     // 字典存储物体队列
     private readonly Dictionary<string, Queue<GameObject>> poolDict = new();
-    private readonly List<GameObject> activeObject = new();
+    private readonly HashSet<GameObject> activeObject = new();
 
     /// <summary>
     /// 预制体缓存
@@ -97,7 +97,7 @@ public class ObjectPool : MonoBehaviour
     /// </summary>
     /// <param name="key"></param>
     /// <param name="obj"></param>
-    private void ReturnToPool(string key, GameObject obj)
+    public void ReturnToPool(string key, GameObject obj)
     {
         //Debug.Log($"{obj.name} {obj.GetInstanceID()} 准备返回对象池");
         if (obj == null)
@@ -105,6 +105,9 @@ public class ObjectPool : MonoBehaviour
             Debug.LogWarning("警告：调用返回对象池方法时传入的对象为空！");
             return;
         }
+
+        if (!obj.activeSelf)
+            return;
 
         key = key.Replace("(Clone)", "").Trim();
         if (!poolDict.TryGetValue(key, out Queue<GameObject> pool))

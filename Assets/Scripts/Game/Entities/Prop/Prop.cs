@@ -35,7 +35,7 @@ public class Prop : MonoBehaviour
 
             if (currentFocusObject != null && currentFocusObject != damageableObject)
             {
-                currentFocusObject.UpdateLight(1f);
+                currentFocusObject.RestoreLight();
             }
 
             currentFocusObject = damageableObject;
@@ -57,7 +57,7 @@ public class Prop : MonoBehaviour
 
             if (currentFocusObject != null)
             {
-                currentFocusObject.UpdateLight(1f);
+                currentFocusObject.RestoreLight();
             }
         }
     }
@@ -72,6 +72,6 @@ public class Prop : MonoBehaviour
             animator.SetBool(focusConstructionHash, false);
         propMovement.Cancel();
         if (currentFocusObject != null)
-            currentFocusObject.UpdateLight(1f);
+            currentFocusObject.RestoreLight();
     }
 }

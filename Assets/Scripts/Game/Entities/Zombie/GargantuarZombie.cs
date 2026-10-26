@@ -116,7 +116,7 @@ public class GargantuarZombie : BaseZombie
             if (Elite)
             {
                 ScreenShake.Instance.Shake(0.15f, 0.2f);
-                GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosion.name);
+                GameObject boomParticle = ObjectPool.Instance.GetFromPool(explosion.name);
                 boomParticle.transform.position = explosionPosition.position;
                 AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
                 InitializedExplosion(DamageType.Physics, 250, explodeRange);

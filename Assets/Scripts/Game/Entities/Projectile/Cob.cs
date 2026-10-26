@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -62,7 +62,7 @@ public class Cob : MonoBehaviour
         }
         if (popcorn != null)
         {
-            GameObject popcorn = ParticlePool.Instance.GetFromPool(this.popcorn.name);
+            GameObject popcorn = ObjectPool.Instance.GetFromPool(this.popcorn.name);
             GameObject blackMark = ObjectPool.Instance.GetFromPool(this.blackMark.name);
             popcorn.transform.position = transform.position;
             blackMark.transform.position = transform.position;

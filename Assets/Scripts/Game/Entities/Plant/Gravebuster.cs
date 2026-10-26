@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 
 public class Gravebuster : BasePlant
@@ -34,8 +34,8 @@ public class Gravebuster : BasePlant
     public void ClearCompleted()
     {
         chompRock.Stop();
-        GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
-        GameObject rock = ParticlePool.Instance.GetFromPool("Rock");
+        GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
+        GameObject rock = ObjectPool.Instance.GetFromPool("Rock");
         dirt.transform.position = transform.position + new Vector3(0, -0.1f, 0);
         rock.transform.position = transform.position + new Vector3(0, -0.1f, 0);
         SpawnZombie();

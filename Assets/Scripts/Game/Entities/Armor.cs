@@ -304,7 +304,7 @@ public class Armor : MonoBehaviour
             return;
         if (sprite == null)
             return;
-        var obj = ParticlePool.Instance.GetFromPool(name);
+        var obj = ObjectPool.Instance.GetFromPool(name);
         if (obj == null)
             return;
         obj.transform.position = spawnPoint.position;

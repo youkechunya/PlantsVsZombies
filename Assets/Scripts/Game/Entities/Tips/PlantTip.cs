@@ -68,7 +68,11 @@ public class PlantTip : BaseTip
     {
         foreach (GameObject baseCharacter in currentBasePlants)
         {
-            baseCharacter.GetComponent<BaseCharacter>().UpdateLight(lightness);
+            if (baseCharacter == null)
+                continue;
+
+            if (baseCharacter.TryGetComponent(out BaseCharacter character))
+                character.SetDefaultLight(lightness);
         }
     }
 
@@ -136,7 +140,7 @@ public class PlantTip : BaseTip
         place = true;
         LevelManager.Instance.selectedSeed = false;
 
-        if (levelConfig.enableColumnLikeYouSeeEm)
+        if (levelConfig.enableColumnLikeYouSeeEm && !plantType.HasFlag(PlantType.BaseRequired))
         {
             for (int i = 0; i < tips.Count; i++)
             {
@@ -219,7 +223,7 @@ public class PlantTip : BaseTip
     private void HandleLandPlacement(BasePlant plant)
     {
         // 获取种植土特效
-        GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
+        GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
         Vector3 ground = plant.transform.position;
         ground.y -= 0.3f;
         dirt.transform.position = ground;
@@ -234,7 +238,7 @@ public class PlantTip : BaseTip
     private void HandleWaterPlacement(BasePlant plant)
     {
         // 水池特效
-        GameObject water = ParticlePool.Instance.GetFromPool("Water");
+        GameObject water = ObjectPool.Instance.GetFromPool("Water");
         Vector3 ground = plant.transform.position;
         ground.y -= 0.3f;
         water.transform.position = ground;
@@ -252,6 +256,9 @@ public class PlantTip : BaseTip
     /// </summary>
     private void AttachToBaseGroundPlant(BasePlant plant)
     {
+        if (plant.plantType.HasFlag(PlantType.CoffeeBean) || plant.plantType.HasFlag(PlantType.Stackable)
+            || plant.plantType.HasFlag(PlantType.LowFly) || plant.plantType.HasFlag(PlantType.HighFly))
+            return;
         BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
         if (baseGroundPlant != null)
         {

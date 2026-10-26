@@ -42,7 +42,7 @@ public class GoldMagnet : BasePlant
         if (Input.GetMouseButtonDown(0))
         {
             ChangeState(PlantState.Action);
-            GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
+            GameObject shining = ObjectPool.Instance.GetFromPool("Shining");
             shining.transform.position = transform.position;
             AudioManager.Instance.sfxPool.PlaySFX("prize");
         }

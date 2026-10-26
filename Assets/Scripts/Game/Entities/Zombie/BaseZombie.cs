@@ -16,6 +16,18 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
     public ZombieType zombieType;
 
+    /// <summary>
+    /// 贴地射线缓冲。
+    /// 每只僵尸每帧都要校正到地面上（GroundUpdater），用 NonAlloc 配复数组避免每帧分配。
+    /// static 安全：查询同步执行，中间不插入其他查询。
+    /// </summary>
+    private static readonly RaycastHit2D[] groundHitBuffer = new RaycastHit2D[16];
+
+    /// <summary>
+    /// 前方目标检测缓冲
+    /// </summary>
+    private static readonly RaycastHit2D[] enemyHitBuffer = new RaycastHit2D[16];
+
     private bool waitingStart;
     public bool WaitingStart
     {
@@ -263,12 +275,18 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
     protected RaycastHit2D GetRowGround(Vector3 direction)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(groundDetectedPosition.position, direction, Mathf.Infinity, Util.groundLayer);
-        foreach (RaycastHit2D hit in hits)
+        int count = Physics2D.RaycastNonAlloc(groundDetectedPosition.position, direction, groundHitBuffer, Mathf.Infinity, Util.groundLayer);
+        for (int i = 0; i < count; i++)
         {
-            GroundRow groundRow = hit.collider.GetComponent<GroundRow>();
-            if (groundRow != null && groundRow.row == Row)
-                return hit;
+            Collider2D collider = groundHitBuffer[i].collider;
+            if (collider == null)
+                continue;
+
+            if (!collider.TryGetComponent(out GroundRow groundRow))
+                continue;
+
+            if (groundRow.row == Row)
+                return groundHitBuffer[i];
         }
         return new RaycastHit2D();
     }
@@ -357,23 +375,25 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     /// <returns></returns>
     protected RaycastHit2D DetectedEnemy(float detectRange, LayerMask enemyLayer, bool ignoreSomething)
     {
-        RaycastHit2D[] hits = Physics2D.BoxCastAll(detectedPoint.position, detectedBoxSize, 0, -transform.right, detectRange, enemyLayer);
-        foreach (var hit in hits)
+        int count = Physics2D.BoxCastNonAlloc(detectedPoint.position, detectedBoxSize, 0, -transform.right, enemyHitBuffer, detectRange, enemyLayer);
+        for (int i = 0; i < count; i++)
         {
-            if (hit.collider == null)
+            RaycastHit2D hit = enemyHitBuffer[i];
+            Collider2D collider = hit.collider;
+            if (collider == null)
                 continue;
 
-            if (!hit.collider.TryGetComponent(out DamageableObject damageableObject))
+            if (!collider.TryGetComponent(out DamageableObject damageableObject))
                 continue;
 
             if (damageableObject.Row != Row)
                 continue;
 
-            if (hit.collider.CompareTag("AbsoluteImmunity"))
+            if (collider.CompareTag("AbsoluteImmunity"))
                 continue;
 
             if (ignoreSomething)
-                if (hit.collider.CompareTag("ZombieIgnore"))
+                if (collider.CompareTag("ZombieIgnore"))
                     continue;
 
             detectedTarget = true;
@@ -756,7 +776,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             return;
         if (sprite == null)
             return;
-        var obj = ParticlePool.Instance.GetFromPool(name);
+        var obj = ObjectPool.Instance.GetFromPool(name);
         if (obj == null)
             return;
         obj.transform.position = spawnPoint.position;

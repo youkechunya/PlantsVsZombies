@@ -83,7 +83,7 @@ public class GloomShroom : FumePlant
     private void GeneratorHitParticle(string name, float radius, string soundName)
     {
         ScreenShake.Instance.Shake(0.15f, 0.2f);
-        GameObject boomParticle = ParticlePool.Instance.GetFromPool(name);
+        GameObject boomParticle = ObjectPool.Instance.GetFromPool(name);
         boomParticle.transform.position = transform.position;
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;

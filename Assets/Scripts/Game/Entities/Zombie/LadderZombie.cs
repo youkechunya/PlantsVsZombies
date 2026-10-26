@@ -6,6 +6,9 @@ public class LadderZombie : BaseZombie
     [SerializeField] private GameObject ladderPrefab;
     [SerializeField] private SpriteRenderer ladderSpriteRenderer;
 
+    private readonly int placeLadderHash = Animator.StringToHash("Place");
+    private readonly int ladderHash = Animator.StringToHash("HasLadder");
+
     protected override void WaitingEvent()
     {
         animator.SetBool("Moving", false);
@@ -16,7 +19,7 @@ public class LadderZombie : BaseZombie
     {
         base.Initialized();
         animator.SetBool("Moving", true);
-        animator.SetBool("HasLadder", true);
+        animator.SetBool(ladderHash, true);
         OnArmorBreak += BreakLadder;
         place = false;
     }
@@ -56,8 +59,8 @@ public class LadderZombie : BaseZombie
                     }
                     else
                     {
-                        animator.SetBool("Place", true);
-                        animator.SetBool("HasLadder", false);
+                        animator.SetBool(placeLadderHash, true);
+                        animator.SetBool(ladderHash, false);
                     }
                 }
                 else
@@ -84,8 +87,8 @@ public class LadderZombie : BaseZombie
 
                 if (plant is WallNut && plant is not Garlic)
                 {
-                    animator.SetBool("Place", true);
-                    animator.SetBool("HasLadder", false);
+                    animator.SetBool(placeLadderHash, true);
+                    animator.SetBool(ladderHash, false);
                 }
             }
         }
@@ -97,9 +100,10 @@ public class LadderZombie : BaseZombie
         if (targetEnemy == null) return;
         if (targetEnemy.TryGetComponent(out BasePlant plant))
         {
-            if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
+            if (plant.Pause || GridManager.Instance.GetLadder(plant.CellPosition) != null)
             {
-                animator.SetBool("Place", false);
+                animator.SetBool(placeLadderHash, false);
+                animator.SetBool(ladderHash, true);
                 return;
             }
             place = true;
@@ -113,7 +117,7 @@ public class LadderZombie : BaseZombie
 
     private void BreakLadder()
     {
-        animator.SetBool("HasLadder", false);
+        animator.SetBool(ladderHash, false);
         place = true;
     }
 }

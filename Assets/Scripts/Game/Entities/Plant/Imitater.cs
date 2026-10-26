@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Imitater : BasePlant
 {
@@ -16,7 +16,7 @@ public class Imitater : BasePlant
 
     protected void Imitate()
     {
-        GameObject particle = ParticlePool.Instance.GetFromPool(imitateParticle.name);
+        GameObject particle = ObjectPool.Instance.GetFromPool(imitateParticle.name);
         particle.transform.position = transform.position;
         BasePlant plant = GridManager.Instance.GetMainPlant(CellPosition);
         if (plant == null)

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class BulldogShooter : StraightShotPlant
@@ -39,7 +39,7 @@ public class BulldogShooter : StraightShotPlant
         {
             deploy = !deploy;
             animator.SetBool(deployHash, deploy);
-            GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
+            GameObject shining = ObjectPool.Instance.GetFromPool("Shining");
             shining.transform.position = transform.position;
             AudioManager.Instance.sfxPool.PlaySFX("prize");
             ReadyToShoot = false;

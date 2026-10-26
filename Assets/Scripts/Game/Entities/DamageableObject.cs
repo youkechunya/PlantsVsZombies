@@ -42,6 +42,13 @@ public class DamageableObject : MonoBehaviour, IReturnable
     /// </summary>
     [HideInInspector] public float brightness = 1f;
 
+    /// <summary>
+    /// 底色亮度。
+    /// 选中高亮（如机枪选中后高亮所有双发）会把它调高，
+    /// 鼠标移出、受伤闪烁结束时恢复到它，而不是写死 1。
+    /// </summary>
+    private float defaultLight = 1f;
+
     // PropertyBlock只在渲染时临时修改，不占用额外显存
     /// <summary>
     /// 材质属性块，每个物体都有一个独立的属性块，互不影响
@@ -69,14 +76,33 @@ public class DamageableObject : MonoBehaviour, IReturnable
     protected IEnumerator FlashIEnumerator()
     {
         brightness = flashBrightness;
-        while (brightness > 1)
+        while (brightness > defaultLight)
         {
             UpdateLight(brightness);
             brightness -= Time.deltaTime * flashSpeed;
             yield return null;
         }
-        brightness = 1f;
+        brightness = defaultLight;
         UpdateLight(brightness);
+    }
+
+    /// <summary>
+    /// 设置底色亮度。
+    /// 会在选中高亮等状态下被调高，鼠标移出后恢复到该值。
+    /// </summary>
+    public void SetDefaultLight(float value)
+    {
+        defaultLight = value;
+        UpdateLight(value);
+    }
+
+    /// <summary>
+    /// 恢复到底色亮度。
+    /// 临时高亮（悬停、闪烁）结束时用它，而不是写死 1。
+    /// </summary>
+    public void RestoreLight()
+    {
+        UpdateLight(defaultLight);
     }
 
     /// <summary>
@@ -206,8 +232,8 @@ public class DamageableObject : MonoBehaviour, IReturnable
         Health = (int)maxHealth.GetValue();
         OnHealthBarUpdate?.Invoke();
 
-        // 恢复闪光
-        UpdateLight(1);
+        // 恢复底色亮度（同时重置残留的高亮状态）
+        SetDefaultLight(1);
 
         initial = true;
     }
@@ -223,7 +249,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
         if (collision.CompareTag("Cursor"))
         {
             cursorFocus = false;
-            UpdateLight(1f);
+            RestoreLight();
         }
     }
 
@@ -269,6 +295,10 @@ public class DamageableObject : MonoBehaviour, IReturnable
         return damage;
     }
 
+    /// <summary>
+    /// 默认死亡方法，基本都要完全重写
+    /// </summary>
+    /// <param name="attacker"></param>
     protected virtual void Dead(GameObject attacker)
     {
         if (attacker == null)

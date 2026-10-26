@@ -43,6 +43,13 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     private GameObject throwTargetObj;
 
+    /// <summary>
+    /// 物理查询缓冲。
+    /// 子弹每帧都要检测命中，用 NonAlloc 配复用数组，避免每颗子弹每帧分配一个 Collider2D[]。
+    /// 声明为 static：物理查询是同步的，中间不会插入别的查询（命中雪橇后立即 return）。
+    /// </summary>
+    private static readonly Collider2D[] detectBuffer = new Collider2D[64];
+
     public DamageType damageType;
 
     [SerializeField] protected GameObject shooter;
@@ -191,10 +198,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// </summary>
     protected virtual BaseCharacter CheckEnemyBeHitInRange()
     {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, enemyLayer);
+        int count = Physics2D.OverlapCircleNonAlloc(transform.position, detectRadius, detectBuffer, enemyLayer);
 
-        foreach (Collider2D collider in colliders)
+        for (int i = 0; i < count; i++)
         {
+            Collider2D collider = detectBuffer[i];
             if (collider == null) continue;
 
             // 跳过发射者自己
@@ -235,10 +243,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// </summary>
     protected virtual GroundRow CheckGroundBeHitInRange()
     {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectRadius, Util.groundLayer);
+        int count = Physics2D.OverlapCircleNonAlloc(transform.position, detectRadius, detectBuffer, Util.groundLayer);
 
-        foreach (Collider2D collider in colliders)
+        for (int i = 0; i < count; i++)
         {
+            Collider2D collider = detectBuffer[i];
             if (collider == null) continue;
 
             // 角色判定
@@ -255,34 +264,35 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
     protected virtual GameObject DetectedEnemy()
     {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, 99f, enemyLayer);
-        List<GameObject> list = new();
-        foreach (Collider2D collider in colliders)
-        {
-            if (collider.TryGetComponent(out BaseCharacter character))
-            {
-                // 绝对免疫判定
-                if (collider.CompareTag("AbsoluteImmunity"))
-                    continue;
+        int count = Physics2D.OverlapCircleNonAlloc(transform.position, 99f, detectBuffer, enemyLayer);
 
-                // 不锁潜水和在地下的矿工
-                if (character.diving || (character is DiggerZombie digger && digger.digging))
-                    continue;
-
-                if (character.BelongMap != belongMap)
-                    continue;
-
-                list.Add(character.gameObject);
-            }
-        }
         float minDistance = Mathf.Infinity, minDoorDistance = Mathf.Infinity;
-        GameObject nearDoorTarget = null, nearTransfromTarget = null;
-        foreach (var obj in list)
+        GameObject nearDoorTarget = null, nearTransformTarget = null;
+
+        for (int i = 0; i < count; i++)
         {
-            if (obj.transform.position.x < 1.28f)
+            Collider2D collider = detectBuffer[i];
+            if (collider == null) continue;
+            if (!collider.TryGetComponent(out BaseCharacter character)) continue;
+
+            // 绝对免疫判定
+            if (collider.CompareTag("AbsoluteImmunity"))
+                continue;
+
+            // 不锁潜水和在地下的矿工
+            if (character.diving || (character is DiggerZombie digger && digger.digging))
+                continue;
+
+            if (character.BelongMap != belongMap)
+                continue;
+
+            GameObject obj = character.gameObject;
+            Vector3 objPos = obj.transform.position;
+
+            if (objPos.x < 1.28f)
             {
                 // 离家门的距离
-                float doorDistance = obj.transform.position.x + 3.5f;
+                float doorDistance = objPos.x + 3.5f;
                 if (doorDistance < minDoorDistance)
                 {
                     nearDoorTarget = obj;
@@ -291,20 +301,19 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             }
             else
             {
-                float distance = Vector2.Distance(obj.transform.position, transform.position);
+                float distance = Vector2.Distance(objPos, transform.position);
                 if (distance < minDistance)
                 {
-                    nearTransfromTarget = obj;
+                    nearTransformTarget = obj;
                     minDistance = distance;
                 }
             }
         }
-        if (minDoorDistance != Mathf.Infinity && nearDoorTarget != null)
+
+        if (nearDoorTarget != null)
             return nearDoorTarget;
-        else if (nearTransfromTarget != null)
-            return nearTransfromTarget;
-        else
-            return null;
+
+        return nearTransformTarget;
     }
 
     protected virtual int DamageCalculator(DamageableObject beHitObject)
@@ -333,7 +342,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
             return;
 
         // 潜水的也打不到
-        if (beHitObject.diving)
+        if (beHitObject.diving && !throwable)
             return;
 
         if (beHitObject is DiggerZombie digger && digger.digging)
@@ -374,7 +383,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
 
         if (hitParticle != null)
         {
-            GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
+            GameObject hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
             if (hitParticle != null)
                 hitParticle.transform.position = transform.position;
             else

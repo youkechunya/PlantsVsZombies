@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class StarProjectile : BaseProjectile
@@ -77,7 +77,7 @@ public class StarProjectile : BaseProjectile
                 if (attackList.Contains(beHitObject))
                     return;
                 attackList.Add(beHitObject);
-                GameObject hitParticle = ParticlePool.Instance.GetFromPool(this.hitParticle.name);
+                GameObject hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
                 if (hitParticle != null)
                     hitParticle.transform.position = transform.position;
                 else

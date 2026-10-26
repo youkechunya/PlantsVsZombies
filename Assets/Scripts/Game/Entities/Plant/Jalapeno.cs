@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class Jalapeno : CharredPlant
@@ -60,7 +60,7 @@ public class Jalapeno : CharredPlant
             float y = Util.CalculateRoofYOffset(explosionPosition.x, row, 0f);
             targetPosition.y = y;
         }
-        GameObject boomParticle = ParticlePool.Instance.GetFromPool(explosive.name);
+        GameObject boomParticle = ObjectPool.Instance.GetFromPool(explosive.name);
         boomParticle.transform.position = targetPosition;
         boomParticle.transform.localScale = Vector3.one * fireScale;
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);

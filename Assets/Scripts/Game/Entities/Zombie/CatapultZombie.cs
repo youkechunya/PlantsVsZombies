@@ -133,7 +133,7 @@ public class CatapultZombie : BaseZombie
 
     public void Explosion()
     {
-        GameObject explosion = ParticlePool.Instance.GetFromPool(this.explosion.name);
+        GameObject explosion = ObjectPool.Instance.GetFromPool(this.explosion.name);
         explosion.transform.position = transform.position;
         AudioManager.Instance.sfxPool.PlaySFX("explosion");
         GameEvents.OnReturnToPool(gameObject.name, gameObject);

@@ -108,7 +108,7 @@ public class BossBall : MonoBehaviour
     {
         for (int i = 0; i < 4; i++)
         {
-            GameObject particle = ParticlePool.Instance.GetFromPool(disappearParticle.name);
+            GameObject particle = ObjectPool.Instance.GetFromPool(disappearParticle.name);
             particle.transform.position = transform.position + offset[i];
         }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);

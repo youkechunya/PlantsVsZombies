@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SoldierPea : StraightShotPlant
 {
@@ -34,10 +34,10 @@ public class SoldierPea : StraightShotPlant
             sandbag.SetActive(deploy);
             masterSpeed.AddModifier(new AttributeModifier(1.25f, ModifierType.Mutiple, gameObject));
             UpdateSpeed();
-            GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
+            GameObject shining = ObjectPool.Instance.GetFromPool("Shining");
             shining.transform.position = transform.position;
             AudioManager.Instance.sfxPool.PlaySFX("prize");
-            UpdateLight(1f);
+            RestoreLight();
         }
     }
 

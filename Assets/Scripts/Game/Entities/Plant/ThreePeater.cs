@@ -55,7 +55,7 @@ public class ThreePeater : StraightShotPlant
         if (Input.GetMouseButtonDown(0))
         {
             ChangePea();
-            GameObject shining = ParticlePool.Instance.GetFromPool("Shining");
+            GameObject shining = ObjectPool.Instance.GetFromPool("Shining");
             shining.transform.position = transform.position;
             AudioManager.Instance.sfxPool.PlaySFX("prize");
         }

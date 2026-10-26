@@ -222,7 +222,7 @@ public class PotatoMine : BasePlant, IAttackableCharacter
             return;
 
         hasExploded = true;
-        GameObject boomParticle = ParticlePool.Instance.GetFromPool("PotatoMineParticle");
+        GameObject boomParticle = ObjectPool.Instance.GetFromPool("PotatoMineParticle");
         boomParticle.transform.position = transform.position;
         GameObject potatoBoom = ObjectPool.Instance.GetFromPool("PotatoBoom");
         potatoBoom.transform.position = transform.position;

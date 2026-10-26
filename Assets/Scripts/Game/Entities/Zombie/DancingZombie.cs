@@ -235,7 +235,7 @@ public class DancingZombie : BaseZombie
                     backupRow = row + 1;
                     break;
             }
-            GameObject boomParticle = ParticlePool.Instance.GetFromPool(cloud.name);
+            GameObject boomParticle = ObjectPool.Instance.GetFromPool(cloud.name);
             boomParticle.transform.position = backup.transform.position;
             BackupDancer backupConfig = backup.GetComponent<BackupDancer>();
             backupConfig.DancerIndex = dancer;

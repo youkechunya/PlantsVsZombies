@@ -226,7 +226,7 @@ public class BaseCharacter : DamageableObject
         if (iceTrap != null)
         {
             // 产生冰破碎特效
-            GameObject icePart = ParticlePool.Instance.GetFromPool("IcePart");
+            GameObject icePart = ObjectPool.Instance.GetFromPool("IcePart");
             if (icePart != null)
                 icePart.transform.position = iceTrap.transform.position;
 
@@ -267,6 +267,10 @@ public class BaseCharacter : DamageableObject
             tag = Util.zombieTag;
             enemyLayer = Util.plantLayer;
             transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
+        if (this is DolphinriderZombie)
+        {
+            transform.position += new Vector3(-3.5f, 0);
         }
     }
 
@@ -552,6 +556,7 @@ public class BaseCharacter : DamageableObject
 
     /// <summary>
     /// 死亡行为（父类为经验获取相关）
+    /// 重写父类方法
     /// </summary>
     protected override void Dead(GameObject attacker)
     {
@@ -684,10 +689,10 @@ public class BaseCharacter : DamageableObject
             veterancySystem = GetComponent<VeterancySystem>();
         return veterancySystem.Rank;
     }
+    #endregion
 
     public void UpdateSpeed()
     {
         animator.speed = masterSpeed.GetValue();
     }
-    #endregion
 }

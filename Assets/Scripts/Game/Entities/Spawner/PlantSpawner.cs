@@ -553,7 +553,7 @@ public class PlantSpawner : MonoBehaviour
 
     private void HandleLandPlacement(BasePlant plant)
     {
-        GameObject dirt = ParticlePool.Instance.GetFromPool("Dirt");
+        GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
         Vector3 ground = plant.transform.position;
         ground.y -= 0.3f;
         dirt.transform.position = ground;
@@ -562,7 +562,7 @@ public class PlantSpawner : MonoBehaviour
 
     private void HandleWaterPlacement(BasePlant plant, Vector3Int cellPosition)
     {
-        GameObject water = ParticlePool.Instance.GetFromPool("Water");
+        GameObject water = ObjectPool.Instance.GetFromPool("Water");
         Vector3 ground = plant.transform.position;
         ground.y -= 0.3f;
         water.transform.position = ground;
@@ -574,6 +574,9 @@ public class PlantSpawner : MonoBehaviour
 
     private void AttachToBaseGroundPlant(BasePlant plant, Vector3Int cellPosition)
     {
+        if (plant.plantType.HasFlag(PlantType.CoffeeBean) || plant.plantType.HasFlag(PlantType.Stackable)
+            || plant.plantType.HasFlag(PlantType.LowFly) || plant.plantType.HasFlag(PlantType.HighFly))
+            return;
         BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
         if (baseGroundPlant != null)
         {

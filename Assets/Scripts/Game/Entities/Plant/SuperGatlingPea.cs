@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 
 public class SuperGatlingPea : StraightShotPlant
@@ -40,7 +40,7 @@ public class SuperGatlingPea : StraightShotPlant
                 animator.SetBool(ultimateMoveHash, false);
                 ultimateMoveCurrentShootCount = 0;
                 IsInvincible = false;
-                UpdateLight(1f);
+                RestoreLight();
             }
         }
     }

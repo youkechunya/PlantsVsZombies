@@ -26,10 +26,13 @@ public class Pult : AttackerPlant
                 if (mainPoint != null)
                     throwPosition = mainPoint.position;
                 else
+                {
                     throwPosition = target.transform.position;
+                }
             }
             else
                 throwPosition = shootPoint.position;
+            throwPosition.y -= 0.1f;
             projectile.InitializedProjectile(Row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
         }
     }
