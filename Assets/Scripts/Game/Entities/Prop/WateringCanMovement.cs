@@ -1,6 +1,6 @@
-public class WateringCanMovement : PropMovement
+﻿public class WateringCanMovement : PropMovement
 {
-    private void Awake()
+    private void Start()
     {
         if (GlobalManager.Instance.currentLevelPackage.propType != PropType.WateringCan)
             return;

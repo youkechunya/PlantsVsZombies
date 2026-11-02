@@ -12,7 +12,9 @@ public class Jalapeno : CharredPlant
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         Vector3 explosionPosition = transform.position + new Vector3(-10, 0, 0);
         int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
-        explosionPosition.y = 1.66f - row * LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].EachRowOffset;
+        explosionPosition.y = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].TopRowY + 0.2f
+             - Util.GetRowInMapRow(row, LevelManager.Instance.levelConfig.gridConfig, this)
+             * LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].EachRowOffset;
         for (int i = 0; i < 23; i++)
         {
             if (Elite)
@@ -55,7 +57,7 @@ public class Jalapeno : CharredPlant
     {
         Vector3 targetPosition = explosionPosition;
         int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);
-        if (row != -1 && LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof)
+        if (mapIndex != -1 && LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof)
         {
             float y = Util.CalculateRoofYOffset(explosionPosition.x, row, 0f);
             targetPosition.y = y;

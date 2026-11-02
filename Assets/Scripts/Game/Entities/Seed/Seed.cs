@@ -124,6 +124,13 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
 
     public virtual void Selected()
     {
+        // 再次点击取消
+        if (isSelected && currentPlantTip != null)
+        {
+            currentPlantTip.Cancel();
+            return;
+        }
+
         if (!mouseFocus || isSpawning || isCoolingDown || LevelManager.Instance.selectedSeed || LevelManager.Instance.selectedProp)
             return;
 

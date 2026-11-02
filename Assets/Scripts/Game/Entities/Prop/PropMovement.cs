@@ -22,6 +22,21 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     [SerializeField] private Image cooldownMask;
 
     private Camera mainCamera;
+    private Camera MainCamera
+    {
+        get
+        {
+            if (mainCamera == null)
+                mainCamera = Camera.main;
+            return mainCamera;
+        }
+    }
+
+    protected FocusLines focusLines;
+
+    private static readonly bool MobileMode = Application.isMobilePlatform;
+
+    public bool Pressing { get; private set; }
 
     private void OnEnable()
     {
@@ -30,23 +45,63 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
             prop.enabled = false;
 
         cooldownDuration = DifficultManager.WheelbarrowCooldown;
-    }
 
-    private void Start()
-    {
-        mainCamera = Camera.main;
+        if (MobileMode)
+            focusLines = new FocusLines();
     }
 
     private void Update()
     {
-        if (select && this != null && gameObject != null)
+        SnapToPointer();
+
+        if (!MobileMode)
+            return;
+
+        if (!select)
         {
-            UpdateOffset();
-            Vector3 mousePosition = Input.mousePosition + updatedOffset;
-            Vector3 targetPos = mainCamera.ScreenToWorldPoint(mousePosition);
-            targetPos.z = 0;
-            transform.position = targetPos;
+            focusLines?.Hide();
+            return;
         }
+
+        RefreshFocusPreview();
+    }
+
+    private void RefreshFocusPreview()
+    {
+        Vector3 pointerWorld = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        pointerWorld.z = 0;
+
+        Vector3Int focusCell = GridManager.GetPreciseCell(MainCamera, pointerWorld);
+
+        if (!GridManager.Instance.CheckLegalGrid(focusCell))
+        {
+            focusLines?.Hide();
+            return;
+        }
+
+        focusLines?.Show(focusCell);
+    }
+
+    private void OnDisable()
+    {
+        focusLines?.Dispose();
+        focusLines = null;
+    }
+
+    /// <summary>
+    /// 立刻把道具挪到当前指针位置。
+    /// 输入回调和 Update 的顺序不确定，回调里要手动调一次。
+    /// </summary>
+    public void SnapToPointer()
+    {
+        if (!select || this == null || gameObject == null)
+            return;
+
+        UpdateOffset();
+        Vector3 mousePosition = Input.mousePosition + updatedOffset;
+        Vector3 targetPos = MainCamera.ScreenToWorldPoint(mousePosition);
+        targetPos.z = 0;
+        transform.position = targetPos;
     }
 
     /// <summary>
@@ -111,6 +166,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
                 }
             }
             InputManager.Instance.DisableAll();
+            focusLines?.Hide();
         }
     }
 
@@ -199,7 +255,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     /// </summary>
     private void UpdateOffset()
     {
-        updatedOffset.x = Screen.width / 1980f * offset.x;
+        updatedOffset.x = Screen.width / 1920f * offset.x;
         updatedOffset.y = Screen.height / 1080f * offset.y;
         updatedOffset.z = 0;
     }
@@ -216,5 +272,31 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
             yield return null;
         }
         cooldowning = false;
+    }
+
+    /// <summary>
+    /// 移动端：按下刷新位置并显示聚焦线
+    /// </summary>
+    public void OnPressPreview()
+    {
+        if (!select)
+            return;
+
+        Pressing = true;
+        SnapToPointer();
+        RefreshFocusPreview();
+    }
+
+    /// <summary>
+    /// 移动端：松开返回是否该执行真正的使用动作
+    /// </summary>
+    public bool OnReleaseUse()
+    {
+        if (!Pressing)
+            return false;
+
+        Pressing = false;
+        SnapToPointer();
+        return select;
     }
 }

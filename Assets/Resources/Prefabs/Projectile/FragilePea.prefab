@@ -97,7 +97,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02b873e16f9a1e342a23474dd7fe55fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseDamage: 30
+  moveSpeed: 5
+  baseDamage: 5
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -112,7 +113,6 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  targetObj: {fileID: 0}
   damageType: 0
   shooter: {fileID: 0}
   row: 0

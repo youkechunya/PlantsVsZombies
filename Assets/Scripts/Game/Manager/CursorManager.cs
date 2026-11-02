@@ -23,6 +23,11 @@ public class CursorManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Application.isMobilePlatform)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
         image = GetComponent<Image>();
         eventSystem = EventSystem.current;
         pointerData = new PointerEventData(eventSystem);

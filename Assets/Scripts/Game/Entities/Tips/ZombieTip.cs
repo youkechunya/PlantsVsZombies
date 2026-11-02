@@ -101,6 +101,7 @@ public class ZombieTip : BaseTip
         ExecutePlaceTip();
         // 更新阳光
         SunManager.Instance.Sun -= cost;
+        base.PlaceByPlayer();
     }
 
     private void PlaceZombie(int row)

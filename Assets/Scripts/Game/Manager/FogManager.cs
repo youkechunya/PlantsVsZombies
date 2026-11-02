@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,12 +17,14 @@ public class FogManager : MonoBehaviour
         }
     }
 
-    private readonly float fogScale = 0.87f;
-    private bool[,] fogGrid;
-    private GameObject[,] fogObjGrid;
+    private GridConfig gridConfig;
 
-    private readonly Dictionary<SpriteRenderer, int> fogLightCount = new();
-     
+    // 单个迷雾的缩放
+    private readonly float fogScale = 0.87f;
+
+    private readonly Dictionary<Vector2Int, int> fogLightCount = new();
+    private readonly Dictionary<Vector2Int, SpriteRenderer> fogDict = new();
+
     private bool blowed;
     public bool Blowed
     {
@@ -34,10 +36,10 @@ public class FogManager : MonoBehaviour
                 currentTimer = returnDuration;
             }
             blowed = value;
-
         }
     }
 
+    // 迷雾恢复时间
     private readonly float returnDuration = 20f;
     private float currentTimer = 0f;
 
@@ -60,57 +62,99 @@ public class FogManager : MonoBehaviour
         transform.DOKill();
     }
 
-    public void GenerateFog(Sprite[] fogSprites, int mapX, int mapY, Vector2Int xRange, Vector2Int yRange)
+    // 生成迷雾
+    public void GenerateFog(Sprite[] fogSprites, LevelConfig levelConfig)
     {
-        transform.position = new Vector3(6f, 0.4f);
-        fogGrid = new bool[mapX + 4, mapY + 4];
-        fogObjGrid = new GameObject[mapX + 4, mapY + 4];
-        for (int i = xRange.x; i <= xRange.y; i++)
+        for (int i = transform.childCount - 1; i >= 0; i--)
+            Destroy(transform.GetChild(i).gameObject);
+
+        fogLightCount.Clear();
+        fogDict.Clear();
+
+        this.gridConfig = levelConfig.gridConfig;
+
+        for (int i = 0; i < gridConfig.grids.Count; i++)
         {
-            for (int j = yRange.x; j <= yRange.y; j++)
+            if (gridConfig.grids[i].fogShape == null)
+                continue;
+
+            LevelRecorder.Instance.CurrentMap = i;
+            GameObject root = new()
             {
-                int randomFog = Random.Range(0, fogSprites.Length);
-                GameObject fog = new();
-                SpriteRenderer fogSprite = fog.AddComponent<SpriteRenderer>();
-                fogSprite.sprite = fogSprites[randomFog];
-                fogSprite.sortingLayerName = "Character";
-                fogSprite.sortingOrder = 9999;
-                CircleCollider2D fogCollider = fog.AddComponent<CircleCollider2D>();
-                fogCollider.radius = 0.1f;
-                fogCollider.isTrigger = true;
-                fog.transform.SetParent(transform);
-                fog.transform.localPosition = new(-4.4f + 0.8f * i, -4.8f + 0.87f * j);
-                fog.transform.localScale = Vector3.one * fogScale;
-                fog.layer = LayerMask.NameToLayer("Fog");
-                fogGrid[i, j] = true;
-                fogObjGrid[i, j] = fog;
+                name = "FogRoot" + i
+            };
+            root.transform.SetParent(transform);
+            root.transform.localPosition = new Vector3(6f, levelConfig.mapConfig.maps[i].mapPosition.y / 100f + 0.4f);
+            for (int y = 0; y < gridConfig.grids[i].fogShape.Rows; y++)
+            {
+                for (int x = 0; x < gridConfig.grids[i].fogShape.Cols; x++)
+                {
+                    if (!gridConfig.grids[i].fogShape.Has(x, y))
+                        continue;
+
+                    Vector2Int cell = gridConfig.grids[i].fogShape.ToCell(x, y);
+                    cell += new Vector2Int(levelConfig.gridConfig.grids[i].topLeftCorner.y, levelConfig.gridConfig.grids[i].topLeftCorner.x);
+
+                    GameObject fog = new();
+                    SpriteRenderer fogSprite = fog.AddComponent<SpriteRenderer>();
+                    fogSprite.sprite = fogSprites[Random.Range(0, fogSprites.Length)];
+                    fogSprite.sortingLayerName = "Character";
+                    fogSprite.sortingOrder = 9999;
+
+                    fog.transform.SetParent(root.transform);
+
+                    Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(new Vector3Int(cell.x, cell.y, 0));
+                    fog.transform.localPosition = cellCenter - new Vector3(0.37f, 0.4f, 0f);
+                    fog.transform.localScale = Vector3.one * fogScale;
+
+                    fog.layer = LayerMask.NameToLayer("Fog");
+
+                    fogDict.Add(cell, fogSprite);
+                    fogLightCount.Add(cell, 0);
+                }
             }
+
+            root.transform.DOMoveX(0.37f, 2f).OnComplete(() => root.transform.position = new(0.37f, levelConfig.mapConfig.maps[i].mapPosition.y + 0.4f)).SetLink(root);
         }
-        transform.DOMoveX(0.37f, 2f).OnComplete(() => transform.position = new(0.37f, 0.4f)).SetLink(gameObject);
+        LevelRecorder.Instance.CurrentMap = 0;
     }
 
-    public void AddLight(SpriteRenderer fog)
+    public void AddLight(Vector2Int cellPosition)
     {
-        if (fogLightCount.ContainsKey(fog))
+        if (!fogDict.TryGetValue(cellPosition, out var renderer) || renderer == null)
+            return;
+        fogLightCount[cellPosition]++;
+        fogDict[cellPosition].DOColor(new Color(1, 1, 1, 0), 0.5f).SetLink(fogDict[cellPosition].gameObject);
+    }
+
+    public void RemoveLight(Vector2Int cellPosition)
+    {
+        fogLightCount[cellPosition]--;
+        if (fogLightCount[cellPosition] <= 0)
         {
-            fogLightCount[fog]++;
-        }
-        else
-        {
-            fogLightCount[fog] = 1;
-            fog.DOColor(new Color(1, 1, 1, 0), 0.75f).SetLink(gameObject);
+            fogDict[cellPosition].DOColor(Color.white, 0.5f).SetLink(fogDict[cellPosition].gameObject);
         }
     }
 
-    public void RemoveLight(SpriteRenderer fog)
+    /// <summary>
+    /// 取出圆形范围内的雾格
+    /// </summary>
+    public void GetCellsInRadius(Vector3 worldCenter, float radius, HashSet<Vector2Int> results)
     {
-        if (!fogLightCount.ContainsKey(fog)) return;
+        results.Clear();
 
-        fogLightCount[fog]--;
-        if (fogLightCount[fog] <= 0)
-        {
-            fogLightCount.Remove(fog);
-            fog.DOColor(Color.white, 0.75f).SetLink(gameObject);
-        }
+        Vector3Int center = GridManager.grid.WorldToCell(worldCenter);
+        int range = Mathf.CeilToInt(radius / gridConfig.grids[LevelRecorder.Instance.CurrentMap].gridCellSize.x) + 1;
+
+        for (int dx = -range; dx <= range; dx++)
+            for (int dy = -range; dy <= range; dy++)
+            {
+                Vector2Int cell = new(center.x + dx, center.y + dy);
+                if (!fogDict.TryGetValue(cell, out var _))
+                    continue;
+                Vector3 cellWorld = GridManager.grid.GetCellCenterWorld(new Vector3Int(cell.x, cell.y, 0));
+                if ((cellWorld - worldCenter).sqrMagnitude <= radius * radius)
+                    results.Add(cell);
+            }
     }
 }

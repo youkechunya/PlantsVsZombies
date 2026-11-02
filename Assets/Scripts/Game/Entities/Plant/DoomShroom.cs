@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class DoomShroom : CharredPlant
 {
@@ -20,7 +21,7 @@ public class DoomShroom : CharredPlant
 
     protected override void Initialized()
     {
-        effectRows = new System.Collections.Generic.HashSet<int> { row, row + 1, row + 2, row - 1, row - 2 };
+        effectRows = new HashSet<int> { row, row + 1, row + 2, row - 1, row - 2 };
         base.Initialized();
     }
 
@@ -50,6 +51,27 @@ public class DoomShroom : CharredPlant
             radiation.transform.position = transform.position;
         }
 
+        // 对格子所有植物的伤害判定
+        BasePlant basePlant = GridManager.Instance.GetAnyPlant(CellPosition);
+        do
+        {
+            if (basePlant == null)
+                break;
+            if (basePlant.IsInvincible)
+                break;
+            if (basePlant.ForceProtecting)
+                break;
+
+            if (basePlant is CharredPlant || basePlant is IceShroom)
+            {
+                basePlant.InstantDead(gameObject);
+            }
+            else
+            {
+                basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, DamageType.Physics);
+            }
+            basePlant = GridManager.Instance.GetAnyPlantExclude(CellPosition, this);
+        } while (basePlant != null);
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         GridManager.Instance.AddCrater(CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DG.Tweening;
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -22,7 +23,6 @@ public class Tombstone : MonoBehaviour
 
     private void OnEnable()
     {
-        dirtRise.Stop();
         OnSpawnZombie += SpawnZombie;
     }
 
@@ -30,6 +30,8 @@ public class Tombstone : MonoBehaviour
     {
         OnSpawnZombie -= SpawnZombie;
     }
+
+    public void StopParticle() => dirtRise.Stop();
 
     private void SpawnZombie(bool bewitched)
     {
@@ -51,6 +53,7 @@ public class Tombstone : MonoBehaviour
         // 随机从僵尸列表中挑选幸运儿
         int random = UnityEngine.Random.Range(0, zombies.Length);
         GameObject zombie = ObjectPool.Instance.GetFromPool(zombies[random].name);
+        zombie.transform.SetParent(gameObject.transform);
         Vector3 spawnPoint = transform.position;
         spawnPoint += new Vector3(0.2f, -0.3f);
         spawner.OnSpawnNewZombie(zombie);
@@ -60,9 +63,30 @@ public class Tombstone : MonoBehaviour
         zombieConfig.UpdateSortingLayer();
         zombieConfig.Row = row;
         zombieConfig.OriginRank = randomRank;
-        zombieConfig.WaitingStart = false;
+        zombieConfig.WaitingStart = true;
+        if (zombieConfig is RegularZombie regularZombie)
+        {
+            regularZombie.poolMask.SetActive(false);
+        }
+        else
+        {
+            zombieConfig.SetInsideMask();
+        }
         if (bewitched)
             zombieConfig.buffManager.AddBuff(BuffType.Bewitched, null);
-        zombie.transform.position = spawnPoint;
+        zombie.transform.position = spawnPoint + new Vector3(0.1f, -1f);
+        zombie.transform.DOMoveY(spawnPoint.y, 1f).OnComplete(() =>
+        {
+            zombie.transform.SetParent(ObjectPool.Instance.transform);
+            zombieConfig.WaitingStart = false;
+            if (zombieConfig is RegularZombie regularZombie)
+            {
+                regularZombie.poolMask.SetActive(true);
+            }
+            else
+            {
+                zombieConfig.SetNoneMask();
+            }
+        }).SetLink(zombie);
     }
 }

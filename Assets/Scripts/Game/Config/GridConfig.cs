@@ -37,12 +37,12 @@ public class GridConfig : ScriptableObject
         public float EachRowOffset => eachRowOffset;
         public int Rows => bottomRightCorner.x - topLeftCorner.x + 1;
         public int Cols => bottomRightCorner.y - topLeftCorner.y + 1;
+
+        [Header("迷雾形状（为空 = 这张地图没有雾）")]
+        public FogShape fogShape;
     }
 
     public List<Grid> grids;
 
     public float zombieSpawnOffset;
-
-    [Header("相机配置")]
-    public bool cameraMovable;
 }

@@ -193,6 +193,7 @@ public static class Util
             {
                 baseGroundPlant.Plant = basePlant;
                 basePlant.baseGroundPlant = baseGroundPlant;
+                basePlant.movable = false;
             }
         }
         plant.transform.position = targetPosition;
@@ -299,6 +300,13 @@ public static class Util
         return mover;
     }
 
+    /// <summary>
+    /// 获取当前行所在的地图索引
+    /// </summary>
+    /// <param name="row"></param>
+    /// <param name="gridConfig"></param>
+    /// <param name="character"></param>
+    /// <returns></returns>
     public static int GetRowInMapIndex(int row, GridConfig gridConfig, BaseCharacter character = null)
     {
         if (row < 0 && character != null)
@@ -315,6 +323,22 @@ public static class Util
         }
 
         return -1;
+    }
+
+    /// <summary>
+    /// 获取当前行所在地图的实际行
+    /// </summary>
+    /// <param name="row"></param>
+    /// <param name="gridConfig"></param>
+    /// <param name="character"></param>
+    /// <returns></returns>
+    public static int GetRowInMapRow(int row, GridConfig gridConfig, BaseCharacter character = null)
+    {
+        int mapIndex = GetRowInMapIndex(row, gridConfig, character);
+        if (mapIndex < 0)
+            return -1;
+
+        return row - gridConfig.grids[mapIndex].topLeftCorner.x;
     }
 
     public static string IntToChinese(int num)

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class HypnoShroom : BasePlant
 {
@@ -7,7 +7,7 @@ public class HypnoShroom : BasePlant
 
     protected Coroutine eliteCoroutine;
 
-    protected float spawnTime = 15f;
+    protected float spawnTime = 60f;
     protected float currentTime = 0f;
 
     protected override void Awake()

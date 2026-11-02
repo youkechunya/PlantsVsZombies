@@ -1,4 +1,4 @@
-public enum BuffType
+﻿public enum BuffType
 {
     Cold = 0,
     Frozen = 1,
@@ -16,4 +16,5 @@ public enum BuffType
     EnhanceLocked = 13,
     MercuryPower = 14,
     PuffSporeInfection = 15,
+    FireControlDome = 16,
 }

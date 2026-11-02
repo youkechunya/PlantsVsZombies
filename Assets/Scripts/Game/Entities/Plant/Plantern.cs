@@ -3,11 +3,11 @@ using UnityEngine;
 
 public class Plantern : BasePlant
 {
-    private float lightingRadius = 2.5f;
+    private float lightingRadius = 2f;
     [SerializeField] private LayerMask fogLayer;
-    private readonly HashSet<SpriteRenderer> affectedFog = new();
-    private readonly HashSet<SpriteRenderer> currentHitsBuffer = new();
-    private readonly List<SpriteRenderer> toRemoveList = new();
+
+    private readonly HashSet<Vector2Int> inRangeFogsCell = new();
+    private readonly HashSet<Vector2Int> inRangeFogsCellCache = new();
 
     protected float fearRadius = 1.2f;
 
@@ -31,34 +31,23 @@ public class Plantern : BasePlant
 
     protected override void UpdateIdle()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, lightingRadius, fogLayer);
-        currentHitsBuffer.Clear();
-        foreach (var hit in hits)
-        {
-            if (!hit.TryGetComponent(out SpriteRenderer sprite))
-                continue;
+        // 获取光照范围内的迷雾
+        FogManager.Instance.GetCellsInRadius(transform.position, lightingRadius, inRangeFogsCell);
+        // 检测是否与缓存一致，如果不一致就修改迷雾状态
+        if (inRangeFogsCell.SetEquals(inRangeFogsCellCache))
+            return;
 
-            currentHitsBuffer.Add(sprite);
-            if (affectedFog.Add(sprite))
-            {
-                FogManager.Instance.AddLight(sprite);
-            }
+        foreach (var cellPosition in inRangeFogsCell)
+        {
+            FogManager.Instance.AddLight(cellPosition);
         }
 
-        toRemoveList.Clear();
-        foreach (var fog in affectedFog)
+        foreach (var cellPosition in inRangeFogsCellCache)
         {
-            if (!currentHitsBuffer.Contains(fog))
-            {
-                FogManager.Instance.RemoveLight(fog);
-                toRemoveList.Add(fog);
-            }
+            FogManager.Instance.RemoveLight(cellPosition);
         }
-
-        foreach (var fog in toRemoveList)
-        {
-            affectedFog.Remove(fog);
-        }
+        inRangeFogsCellCache.Clear();
+        inRangeFogsCellCache.UnionWith(inRangeFogsCell);
     }
 
     protected void EliteEffect()
@@ -81,7 +70,7 @@ public class Plantern : BasePlant
 
     protected void ExpGetter()
     {
-        if (currentTime > 0f || affectedFog.Count == 0)
+        if (currentTime > 0f || inRangeFogsCellCache.Count == 0)
         {
             currentTime -= Time.deltaTime;
             return;
@@ -103,14 +92,11 @@ public class Plantern : BasePlant
 
     private void ClearAffectedFog()
     {
-        foreach (var fog in affectedFog)
+        foreach (var cellPosition in inRangeFogsCellCache)
         {
-            if (fog != null)
-            {
-                FogManager.Instance.RemoveLight(fog);
-            }
+            FogManager.Instance.RemoveLight(cellPosition);
         }
-        affectedFog.Clear();
+        inRangeFogsCellCache.Clear();
     }
 
     /// <summary>
@@ -120,16 +106,16 @@ public class Plantern : BasePlant
     {
         if (Elite)
         {
-            lightingRadius = 3.75f;
+            lightingRadius = 3f;
             return;
         }
         if (upgradeCount == 0)
         {
-            lightingRadius = 2.5f;
+            lightingRadius = 2f;
         }
         else if (upgradeCount == 1)
         {
-            lightingRadius = 3.75f;
+            lightingRadius = 3f;
         }
     }
 }

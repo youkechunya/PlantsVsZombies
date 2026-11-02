@@ -48,6 +48,7 @@ public class LevelManager : MonoBehaviour
     /// 网格，用于运行时给 GridManager 赋值 grid
     /// </summary>
     [SerializeField] private Grid grid;
+    [SerializeField] private Grid assistGrid;
 
     private bool isStart;
     public bool IsStart
@@ -224,7 +225,7 @@ public class LevelManager : MonoBehaviour
         SpawnPreviewZombie();
 
         // 生成墓碑
-        TombstoneManager.Instance.SpawnTombstone();
+        TombstoneManager.Instance.SpawnOriginTombstone(levelConfig);
 
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
         // 播放选卡音乐
@@ -251,15 +252,13 @@ public class LevelManager : MonoBehaviour
     private void AllocateLevelConfig()
     {
         GridManager.grid = grid;
+        GridManager.assistGrid = assistGrid;
         SeedManager.Instance.config = levelConfig;
         GridManager.Instance.Config = levelConfig;
         ambientLighting.color = levelConfig.lightColor;
         zombieSpawner.LevelConfig = levelConfig;
         SunManager.Instance.Config = levelConfig;
         startButton.levelConfig = levelConfig;
-        CameraMovement cameraMovement = FindAnyObjectByType<CameraMovement>();
-        if (cameraMovement != null)
-            cameraMovement.Initialized(levelConfig.gridConfig);
         LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
         recorder.Initialized(levelConfig);
     }
@@ -833,10 +832,11 @@ public class LevelManager : MonoBehaviour
             foreach (var plantData in plants)
             {
                 Vector3Int checkPoint = plantData.position;
+                LevelRecorder.Instance.CurrentMap = Util.GetRowInMapIndex(checkPoint.y, levelConfig.gridConfig);
                 BasePlant basePlant = plantData.plant.GetComponent<BasePlant>();
                 if (!GridManager.Instance.PlantPlaceable(basePlant, checkPoint, false))
                 {
-                    InitialDisposableSeed(plantData.seed, plantData.originVeterancy + 1, false);
+                    InitialDisposableSeed(plantData.seed, plantData.originVeterancy, false);
                     continue;
                 }
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);

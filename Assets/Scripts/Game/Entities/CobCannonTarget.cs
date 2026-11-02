@@ -6,15 +6,19 @@ public class CobCannonTarget : MonoBehaviour
     private bool firstClick = false;
 
     private Camera mainCamera;
+    private Camera MainCamera
+    {
+        get
+        {
+            if (mainCamera == null)
+                mainCamera = Camera.main;
+            return mainCamera;
+        }
+    }
 
     private void OnEnable()
     {
         firstClick = false;
-    }
-
-    private void Start()
-    {
-        mainCamera = Camera.main;
     }
 
     private void Update()
@@ -22,7 +26,7 @@ public class CobCannonTarget : MonoBehaviour
         if (this != null && gameObject != null)
         {
             Vector3 mousePosition = Input.mousePosition;
-            Vector3 targetPos = mainCamera.ScreenToWorldPoint(mousePosition);
+            Vector3 targetPos = MainCamera.ScreenToWorldPoint(mousePosition);
             targetPos.z = 0;
             transform.position = targetPos;
         }

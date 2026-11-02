@@ -1,6 +1,6 @@
-public class ShovelMovement : PropMovement
+﻿public class ShovelMovement : PropMovement
 {
-    private void Awake()
+    private void Start()
     {
         InputManager.Instance.gameInput.GamePlay.Shovel.performed += ctx => OnSelectingProp(ctx, PropType.Shovel);
     }

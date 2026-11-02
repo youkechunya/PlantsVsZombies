@@ -69,6 +69,7 @@ public class SaveSystem : MonoBehaviour
         saveData.difficult = DifficultManager.currentDifficult;
 
         saveData.fullScreen = GlobalManager.Instance.fullScreen;
+        saveData.autoCollect = GlobalManager.Instance.autoCollect;
 
         string data = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
@@ -162,6 +163,11 @@ public class SaveSystem : MonoBehaviour
         GlobalManager.Instance.lastSeedChoosed = saveData.lastSelectedCards;
         // 加载全屏设置
         GlobalManager.Instance.fullScreen = saveData.fullScreen;
-        Screen.SetResolution(1536, 864, saveData.fullScreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
+        // 加载自动收集
+        GlobalManager.Instance.autoCollect = saveData.autoCollect;
+        if (!Application.isMobilePlatform)
+        {
+            Screen.SetResolution(1536, 864, saveData.fullScreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
+        }
     }
 }

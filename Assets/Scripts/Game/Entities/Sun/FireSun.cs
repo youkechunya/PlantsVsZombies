@@ -8,9 +8,8 @@ public class FireSun : SpecialSun
     [SerializeField] private Vector2 rotationRange = new(-60f, -30f);
     private readonly float spawnInterval = 0.2f;
 
-    protected override void OnEnable()
+    protected void OnEnable()
     {
-        base.OnEnable();
         EffectTime = 10f;
     }
 

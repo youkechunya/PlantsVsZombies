@@ -12,15 +12,20 @@ public class Prop : MonoBehaviour
     /// <summary>
     /// 获取到焦点的物体
     /// </summary>`
-    [SerializeField] protected DamageableObject currentFocusObject;
+    public DamageableObject currentFocusObject;
 
     [SerializeField] protected PropMovement propMovement;
 
     [SerializeField] protected LayerMask plantLayer;
 
-    protected readonly int focusConstructionHash = Animator.StringToHash("FocusConstruction");
+    protected static readonly bool MobileMode = Application.isMobilePlatform;
 
     protected virtual void Update()
+    {
+        UpdateFocus();
+    }
+
+    private void UpdateFocus()
     {
         Collider2D hit = Physics2D.OverlapPoint(transform.position, plantLayer);
         if (hit != null)
@@ -52,14 +57,22 @@ public class Prop : MonoBehaviour
         {
             focus = false;
 
-            if (animator != null)
-                animator.SetBool(focusConstructionHash, false);
-
             if (currentFocusObject != null)
             {
                 currentFocusObject.RestoreLight();
             }
         }
+    }
+
+    /// <summary>
+    /// 输入回调用：先把道具挪到指针位置，再重算焦点
+    /// </summary>
+    public void RefreshFocus()
+    {
+        if (propMovement != null)
+            propMovement.SnapToPointer();
+
+        UpdateFocus();
     }
 
     protected void Cancel(InputAction.CallbackContext _) => CancelEvent();
@@ -68,8 +81,6 @@ public class Prop : MonoBehaviour
     {
         if (propMovement == null)
             return;
-        if (animator != null)
-            animator.SetBool(focusConstructionHash, false);
         propMovement.Cancel();
         if (currentFocusObject != null)
             currentFocusObject.RestoreLight();

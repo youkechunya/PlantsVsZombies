@@ -95,6 +95,10 @@ public class GlobalManager : MonoBehaviour
 
     public FactionConfig defaultPlant;
 
+    public BuffColorConfig buffColorConfig;
+
+    public bool autoCollect;
+
     private void Start()
     {
         mainCamera = Camera.main;

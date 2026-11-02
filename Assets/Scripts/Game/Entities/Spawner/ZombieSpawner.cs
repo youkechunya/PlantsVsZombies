@@ -350,6 +350,11 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
 
+    private void SpawnTombstone()
+    {
+
+    }
+
     /// <summary>
     /// 根据当前波的信息在随机行生成僵尸
     /// </summary>

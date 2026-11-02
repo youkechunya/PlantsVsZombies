@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class BuffManager : MonoBehaviour
@@ -8,7 +8,7 @@ public class BuffManager : MonoBehaviour
     private readonly List<BaseBuff> toRemove = new();
     private readonly List<BaseBuff> tempBuffList = new();
 
-    [SerializeField] private BuffColorConfig colorConfig;
+    public BuffColorConfig colorConfig;
     private Color cachedColor;
     private bool colorDirty = true;
 

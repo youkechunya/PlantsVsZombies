@@ -582,6 +582,7 @@ public class PlantSpawner : MonoBehaviour
         {
             baseGroundPlant.Plant = plant;
             plant.baseGroundPlant = baseGroundPlant;
+            plant.movable = false;
         }
     }
 

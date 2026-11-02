@@ -40,8 +40,8 @@ public class GargantuarZombie : BaseZombie
         attackSound = "gargantuar_thump";
         targetEnemy = null;
         throwedImp = false;
-        int nauseousLayer = animator.GetLayerIndex("Imp");
-        animator.SetLayerWeight(nauseousLayer, 1);
+        int impLayer = animator.GetLayerIndex("Imp");
+        animator.SetLayerWeight(impLayer, 1);
         int randomTelephonepole = Random.Range(0, telephonepoleSprite.Length);
         telephonepole.sprite = telephonepoleSprite[randomTelephonepole];
     }
@@ -63,12 +63,14 @@ public class GargantuarZombie : BaseZombie
 
     protected override void DeadEvent()
     {
-        animator.speed = 1;
-        // 如果是被灰烬植物秒杀
-        if (charred)
+        if (!throwedImp)
         {
             int nauseousLayer = animator.GetLayerIndex("Imp");
             animator.SetLayerWeight(nauseousLayer, 0);
+        }
+        // 如果是被灰烬植物秒杀
+        if (charred)
+        {
             animator.SetTrigger("BeCharred");
             LastZombieDieEvent?.Invoke(gameObject);
         }

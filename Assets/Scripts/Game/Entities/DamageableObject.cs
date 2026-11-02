@@ -304,6 +304,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
         if (attacker == null)
             return;
 
+        animator.speed = 1;
         if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
         {
             veterancySystem.Experiment += (int)(cost);
@@ -315,5 +316,21 @@ public class DamageableObject : MonoBehaviour, IReturnable
     {
         objectPoolInitialized = true;
         animator.Rebind();
+    }
+
+    public void SetInsideMask()
+    {
+        foreach (var item in spriteList)
+        {
+            item.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+        }
+    }
+
+    public void SetNoneMask()
+    {
+        foreach (var item in spriteList)
+        {
+            item.maskInteraction = SpriteMaskInteraction.None;
+        }
     }
 }

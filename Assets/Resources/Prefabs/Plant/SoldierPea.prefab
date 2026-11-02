@@ -1842,6 +1842,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9281656cb948f143bcdc250a239b680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.64
   health: 0
@@ -1850,7 +1851,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  armorType: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 5e903fec217be6145a93abafd821e9d1, type: 2}
   spawnOffset: {x: 0, y: 0.175, z: 0}
@@ -1883,7 +1883,6 @@ MonoBehaviour:
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: 3e2376613c4d5274a89ef53c81e8a233, type: 2}
-  cellPosition: {x: 0, y: 0, z: 0}
   baseGroundPlant: {fileID: 0}
   plantType: 0
   requirePlantType: 0
@@ -1891,7 +1890,6 @@ MonoBehaviour:
   wateringCan: {fileID: 0}
   projectile:
   - {fileID: 6421076655213661521, guid: 244c6c83f6209244380c7a16780397ae, type: 3}
-  currentProjectile: {fileID: 0}
   shootPoint: {fileID: 7015917076287351899}
   shootDuration: 1.4
   shootCount: 1
@@ -1901,7 +1899,7 @@ MonoBehaviour:
   shootSound:
   - {fileID: 8300000, guid: 75ce5efa035ccc94abfb0ad0458230e8, type: 3}
   - {fileID: 8300000, guid: de29ca1e6cc303241b078c7394b1dad7, type: 3}
-  attackCount: 0
+  <DamageModifier>k__BackingField: {fileID: 0}
   sandbag: {fileID: 3431103811934379782}
 --- !u!114 &7289920415003019000
 MonoBehaviour:
@@ -2090,7 +2088,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 5
   m_Sprite: {fileID: 21300000, guid: f052efe18b495b74cafbc39bc1aeba80, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

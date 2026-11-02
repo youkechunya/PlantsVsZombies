@@ -15,18 +15,56 @@ public class Shovel : Prop
 
     private void Start()
     {
-        InputManager.Instance.gameInput.Shovel.Remove.performed += Remove;
+        InputAction use = InputManager.Instance.gameInput.Shovel.Remove;
+
+        if (MobileMode)
+        {
+            use.started += OnUsePress;
+            use.canceled += OnUseRelease;
+        }
+        else
+        {
+            use.performed += Remove;
+        }
+
         InputManager.Instance.gameInput.Shovel.Cancel.performed += Cancel;
+    }
+
+    private void OnUsePress(InputAction.CallbackContext _)
+    {
+        propMovement.OnPressPreview();
+    }
+
+    private void OnUseRelease(InputAction.CallbackContext _)
+    {
+        if (propMovement != null && !propMovement.OnReleaseUse())
+            return;
+
+        Remove(default);
     }
 
     private void OnDestroy()
     {
-        InputManager.Instance.gameInput.Shovel.Remove.performed -= Remove;
+        InputAction use = InputManager.Instance.gameInput.Shovel.Remove;
+
+        if (MobileMode)
+        {
+            use.started -= OnUsePress;
+            use.canceled -= OnUseRelease;
+        }
+        else
+        {
+            use.performed -= Remove;
+        }
+
         InputManager.Instance.gameInput.Shovel.Cancel.performed -= Cancel;
     }
 
     protected void Remove(InputAction.CallbackContext ctx)
     {
+        // 刷新聚焦
+        RefreshFocus();
+
         if (focus && currentFocusObject != null)
         {
             if (currentFocusObject is BasePlant plant)

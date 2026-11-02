@@ -1,4 +1,6 @@
-﻿/// <summary>
+﻿using System.Diagnostics;
+
+/// <summary>
 /// 伤害结算公式。
 /// </summary>
 public static class DamageFormula
@@ -14,14 +16,18 @@ public static class DamageFormula
     {
         // 护甲计算
         if (armored)
+        {
             damage = (int)(damage / 1.5f);
+        }
 
         // 防御值计算
         damage = (int)(damage / defense);
 
         // 脆弱翻倍（在防御之后）
         if (fragile)
+        {
             damage *= 2;
+        }
 
         // 保底 1 点伤害
         return damage == 0 ? 1 : damage;

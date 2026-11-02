@@ -1,6 +1,6 @@
-public class WheelBarrowMovement : PropMovement
+﻿public class WheelBarrowMovement : PropMovement
 {
-    private void Awake()
+    private void Start()
     {
         if (GlobalManager.Instance.currentLevelPackage.propType == PropType.WheelBarrow ||
             GlobalManager.Instance.currentLevelPackage.propType == PropType.Shovel)

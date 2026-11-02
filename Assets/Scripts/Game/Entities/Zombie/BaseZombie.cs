@@ -556,13 +556,21 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
     private IEnumerator DeadIEnumerator()
     {
+        // 兜底：动画速度是 0 的话死亡动画永远播不完，
+        // DeadAlpha 不会触发，尸体就永远挂在场上。
+        if (animator == null || animator.speed <= 0f)
+        {
+            LastZombieDieEvent?.Invoke(gameObject);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            yield break;
+        }
+
         if (Util.HasParameter(animator, "Nauseous"))
         {
             int nauseousLayer = animator.GetLayerIndex("Nauseous");
             if (nauseousLayer != -1)
                 animator.SetLayerWeight(nauseousLayer, 0);
         }
-        animator.speed = 1;
         // 如果不是被灰烬植物秒杀
         if (!charred)
         {

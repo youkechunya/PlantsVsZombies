@@ -48,6 +48,20 @@ public class GridManager : MonoBehaviour
     /// 种植网格
     /// </summary>
     public static Grid grid;
+    /// <summary>
+    /// 辅助网格（用于在主视角外的网格变化）
+    /// </summary>
+    public static Grid assistGrid;
+
+    /// <summary>
+    /// 辅助网格当前配置在哪张地图下（-1 表示未配置）
+    /// </summary>
+    private static int assistMapIndex = -1;
+
+    // 列，用于线条聚焦
+    public int Cols => boxInfos?.GetLength(0) ?? 0;
+    // 行，用于线条聚焦
+    public int Rows => boxInfos?.GetLength(1) ?? 0;
 
     private GridBoxInfo[,] boxInfos;
     private void InitializeBoxInfos(int cols, int rows)
@@ -95,6 +109,55 @@ public class GridManager : MonoBehaviour
                 };
             }
         }
+    }
+
+    /// <summary>
+    /// 取某张地图对应的网格。当前地图直接用主网格，其他地图走辅助网格。
+    /// </summary>
+    private static Grid GetGridForMap(int mapIndex)
+    {
+        if (Instance == null || Instance.config == null)
+            return grid;
+
+        if (mapIndex == LevelRecorder.Instance.CurrentMap || assistGrid == null)
+            return grid;
+
+        // 已经配置成这张地图了就不用重复设置
+        if (assistMapIndex == mapIndex)
+            return assistGrid;
+
+        GridConfig.Grid data = Instance.config.gridConfig.grids[mapIndex];
+
+        assistGrid.transform.SetLocalPositionAndRotation(data.gridPosition, Quaternion.Euler(180, 0, 0));
+        assistGrid.cellLayout = GridLayout.CellLayout.Rectangle;
+        assistGrid.cellSize = data.gridCellSize;
+        assistGrid.cellGap = data.gridCellGap;
+
+        assistMapIndex = mapIndex;
+        return assistGrid;
+    }
+
+    /// <summary>
+    /// 按格子所在的地图算世界坐标。跨地图放置必须用这个，不能直接用 GridManager.grid。
+    /// </summary>
+    public static Vector3 GetCellCenterWorld(Vector3Int cell)
+    {
+        int mapIndex = Instance == null || Instance.config == null
+            ? -1
+            : Util.GetRowInMapIndex(cell.y, Instance.config.gridConfig);
+
+        if (mapIndex < 0)
+            return grid.GetCellCenterWorld(cell);
+
+        return GetGridForMap(mapIndex).GetCellCenterWorld(cell);
+    }
+
+    /// <summary>
+    /// 按指定地图反算格子
+    /// </summary>
+    public static Vector3Int WorldToCell(Vector3 worldPosition, int mapIndex)
+    {
+        return GetGridForMap(mapIndex).WorldToCell(worldPosition);
     }
 
     #region 屋顶配置
@@ -201,14 +264,29 @@ public class GridManager : MonoBehaviour
     /// <returns></returns>
     public bool PlantPlaceable(BasePlant plant, Vector3Int position, bool firstPlace)
     {
-        if (!CheckLegalGrid(position))
+        if (plant == null)
+        {
+            Debug.Log("传入植物为空，不可种植");
             return false;
+        }
+
+        if (!CheckLegalGrid(position))
+        {
+            Debug.Log("传入植物的种植位置不合法，不可种植");
+            return false;
+        }
 
         if (HasCrater(position))
+        {
+            Debug.Log("传入植物的种植位置存在弹坑，不可种植");
             return false;
+        }
 
         if (HasIce(position))
+        {
+            Debug.Log("传入植物的种植位置存在冰道，不可种植");
             return false;
+        }
 
         bool result = true;
         // 先判断互斥的
@@ -224,7 +302,10 @@ public class GridManager : MonoBehaviour
         {
             BaseGroundPlant groundPlant = GetGroundPlant(position);
             if (groundPlant != null && groundPlant.plantType.HasFlag(PlantType.Pot))
+            {
+                Debug.Log("传入植物不可种植在花盆上");
                 return false;
+            }
         }
         else if (plant.plantType.HasFlag(PlantType.LowFly))
         {
@@ -259,7 +340,10 @@ public class GridManager : MonoBehaviour
         PlantType plantType = plant.plantType;
 
         if (plantType.HasFlag(PlantType.LilyPad))
+        {
+            Debug.Log("睡莲不可种植在陆地上");
             return false;
+        }
 
         if (plantType.HasFlag(PlantType.Pot))
             return !HasGroundPlant(position) && !HasMainPlant(position) && !HasTombstone(position)
@@ -295,7 +379,10 @@ public class GridManager : MonoBehaviour
         }
 
         if (plant.plantType.HasFlag(PlantType.Aquatic))
+        {
+            Debug.Log("水生植物不可种植在陆地上");
             return false;
+        }
         else
             return !HasMainPlant(position) && !HasTombstone(position);
     }
@@ -308,7 +395,10 @@ public class GridManager : MonoBehaviour
             return !HasGroundPlant(position) && !HasMainPlant(position) && CheckLegalGrid(position);
 
         if (plantType.HasFlag(PlantType.Pot))
+        {
+            Debug.Log("花盆不可种植在水上");
             return false;
+        }
 
         if (plantType.HasFlag(PlantType.Stackable))
         {
@@ -317,7 +407,10 @@ public class GridManager : MonoBehaviour
         }
 
         if (plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
+        {
+            Debug.Log("传入植物不可种植在睡莲上");
             return false;
+        }
 
         if (firstPlace)
         {
@@ -380,9 +473,46 @@ public class GridManager : MonoBehaviour
         }
 
         if (plant.plantType.HasFlag(PlantType.Aquatic))
+        {
+            Debug.Log("水生植物不可种植在屋顶上");
             return false;
+        }
         else
             return !HasMainPlant(position) && HasGroundPlant(position);
+    }
+
+    /// <summary>
+    /// 按屏幕距离找最近的格子。
+    /// 等距网格下 WorldToCell 会偏，必须用屏幕空间比较。
+    /// </summary>
+    public static Vector3Int GetPreciseCell(Camera cam, Vector3 worldPos, int searchRange = 3)
+    {
+        if (grid == null || cam == null)
+            return Vector3Int.zero;
+
+        Vector3Int baseCell = grid.WorldToCell(worldPos);
+        Vector3 screenPos = cam.WorldToScreenPoint(worldPos);
+
+        Vector3Int nearest = baseCell;
+        float min = float.MaxValue;
+
+        for (int dx = -searchRange; dx <= searchRange; dx++)
+        {
+            for (int dy = -searchRange; dy <= searchRange; dy++)
+            {
+                Vector3Int test = new(baseCell.x + dx, baseCell.y + dy, 0);
+                Vector3 cellScreen = cam.WorldToScreenPoint(grid.GetCellCenterWorld(test));
+
+                float d = Vector2.Distance(screenPos, cellScreen);
+
+                if (d < min)
+                {
+                    min = d;
+                    nearest = test;
+                }
+            }
+        }
+        return nearest;
     }
     #endregion
 
@@ -588,6 +718,31 @@ public class GridManager : MonoBehaviour
         }
         BaseGroundPlant groundPlant = GetGroundPlant(position);
         if (groundPlant != null && !groundPlant.IsDead)
+        {
+            return groundPlant;
+        }
+        plant = GetLowFlyPlant(position);
+        return plant;
+    }
+
+    public BasePlant GetAnyPlantExclude(Vector3Int position, BasePlant basePlant)
+    {
+        BasePlant plant = GetMainPlant(position);
+        if (plant != null && !plant.IsDead && plant != basePlant)
+        {
+            return plant;
+        }
+        List<BasePlant> plants = GetAllStackablePlant(position);
+        if (plants != null && plant != basePlant)
+        {
+            foreach (var stackablePlant in plants)
+            {
+                if (stackablePlant != null)
+                    return stackablePlant;
+            }
+        }
+        BaseGroundPlant groundPlant = GetGroundPlant(position);
+        if (groundPlant != null && !groundPlant.IsDead && plant != basePlant)
         {
             return groundPlant;
         }

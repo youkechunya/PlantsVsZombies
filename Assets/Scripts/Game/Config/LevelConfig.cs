@@ -9,7 +9,7 @@ public class LevelConfig : ScriptableObject
     {
         public Vector3Int position;
         public GameObject plant;
-        public int originVeterancy;
+        public int originVeterancy = 1;
         public SeedData seed;
     }
 
@@ -36,6 +36,22 @@ public class LevelConfig : ScriptableObject
         public ZombieData zombieData;
     }
 
+    [System.Serializable]
+    public class TombstoneSpawnSituation
+    {
+        [Header("初始墓碑生成情况")]
+        public List<int> tombstoneData;
+
+        [Header("墓碑自然生成列")]
+        public List<int> tombstoneSpawnCols;
+
+        [Header("每次生成几座")]
+        public int tombstonePerSpawn = 1;
+
+        [Header("每隔几波生成一次墓碑")]
+        public int tombstoneSpawnEveryWaves = 1;
+    }
+
     [Header("--------------关卡基本配置---------------")]
     [Header("关卡类型")]
     public LevelType type;
@@ -49,9 +65,6 @@ public class LevelConfig : ScriptableObject
     [Header("地图")]
     public MapConfig mapConfig;
     public GridConfig gridConfig;
-
-    [Header("墓碑生成情况")]
-    public int[] tombstoneData = new int[9];
 
     [Header("是否生成小推车")]
     public bool hasLawnMover = true;
@@ -168,9 +181,13 @@ public class LevelConfig : ScriptableObject
     [Header("迷雾图片集")]
     public Sprite[] fogSprites;
 
-    [Header("迷雾范围")]
-    public Vector2Int fogXRange;
-    public Vector2Int fogYRange;
+    [Space(50)]
+    [Header("-----------墓碑生成情况-----------")]
+    [Header("地图墓碑信息")]
+    public List<TombstoneSpawnSituation> tombstoneSituation;
+
+    [Header("是否开启关卡中途自然生成墓碑")]
+    public bool naturalTombstone;
 
     [Space(50)]
     [Header("--------------手推车配置---------------")]

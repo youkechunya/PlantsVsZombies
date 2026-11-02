@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class TombstoneManager : MonoBehaviour
 {
@@ -20,32 +20,47 @@ public class TombstoneManager : MonoBehaviour
     [SerializeField] private Sprite[] tombstones;
     [SerializeField] private Sprite[] mounds;
 
-    public LevelManager levelManager;
-
-    public void SpawnTombstone()
+    public void SpawnOriginTombstone(LevelConfig levelConfig)
     {
-        for (int i = 0; i < levelManager.levelConfig.tombstoneData.Length; i++)
+        // 遍历每张地图
+        for (int map = 0; map < levelConfig.gridConfig.grids.Count; map++)
         {
-            if (levelManager.levelConfig.tombstoneData[i] != 0)
+            LevelRecorder.Instance.CurrentMap = map;
+            // 遍历墓碑生成情况列表
+            for (int i = 0; i < levelConfig.tombstoneSituation[map].tombstoneData.Count; i++)
             {
-                for (int j = 0; j < levelManager.levelConfig.tombstoneData[i]; j++)
+                // 跳过不生成墓碑的列
+                if (levelConfig.tombstoneSituation[map].tombstoneData.Count != 0)
                 {
-                    Vector3Int position = new(i, 0);
-                    do
+                    for (int j = 0; j < levelConfig.tombstoneSituation[map].tombstoneData[i]; j++)
                     {
-                        int random = Random.Range(0, 5);
-                        position.y = random;
-                    } while (GridManager.Instance.HasTombstone(position));
-                    int randomStone = Random.Range(0, tombstones.Length);
-                    GameObject obj = ObjectPool.Instance.GetFromPool(tombstone.name);
-                    Tombstone stone = obj.GetComponent<Tombstone>();
-                    stone.stone.sprite = tombstones[randomStone];
-                    stone.mound.sprite = mounds[randomStone];
-                    stone.row = position.y;
-                    obj.transform.position = GridManager.grid.GetCellCenterWorld(position);
-                    GridManager.Instance.AddTombstone(stone, position);
+                        Vector3Int position = new(i, 0);
+                        do
+                        {
+                            int random = Random.Range(levelConfig.gridConfig.grids[map].topLeftCorner.y,
+                                levelConfig.gridConfig.grids[map].bottomRightCorner.y);
+                            position.y = random;
+                        } while (GridManager.Instance.HasTombstone(position));
+                        CreateTombstone(position);
+                    }
                 }
             }
         }
+    }
+
+    private void CreateTombstone(Vector3Int position)
+    {
+        int randomStone = Random.Range(0, tombstones.Length);
+
+        GameObject obj = ObjectPool.Instance.GetFromPool(tombstone.name);
+        Tombstone stone = obj.GetComponent<Tombstone>();
+
+        stone.stone.sprite = tombstones[randomStone];
+        stone.mound.sprite = mounds[randomStone];
+        stone.row = position.y;
+
+        Vector3 target = GridManager.grid.GetCellCenterWorld(position);
+        obj.transform.position = target;
+        GridManager.Instance.AddTombstone(stone, position);
     }
 }

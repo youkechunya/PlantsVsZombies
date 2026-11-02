@@ -30,20 +30,7 @@ public class SpecialSun : MonoBehaviour
         }
     }
 
-    float rotation = 0;
     public LayerMask enemyLayer;
-
-    protected virtual void OnEnable()
-    {
-        rotation = 0;
-        transform.rotation = Quaternion.Euler(0, 0, rotation);
-    }
-
-    protected virtual void Update()
-    {
-        rotation += Time.deltaTime * 200;
-        transform.rotation = Quaternion.Euler(0, 0, rotation);
-    }
 
     protected virtual IEnumerator Effect()
     {

@@ -37,6 +37,15 @@ public class WheelBarrow : Prop
     private string beforeTag;
 
     private Camera mainCamera;
+    private Camera MainCamera
+    {
+        get
+        {
+            if (mainCamera == null)
+                mainCamera = Camera.main;
+            return mainCamera;
+        }
+    }
 
     protected void OnEnable()
     {
@@ -45,9 +54,18 @@ public class WheelBarrow : Prop
 
     protected void Start()
     {
-        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed += Pick;
+        InputAction use = InputManager.Instance.gameInput.WheelBarrow.PickOrPlace;
+
+        if (MobileMode)
+        {
+            use.started += OnUsePress;
+            use.canceled += OnUseRelease;
+        }
+        else
+        {
+            use.performed += PickOrPlace;
+        }
         InputManager.Instance.gameInput.WheelBarrow.Cancel.performed += Cancel;
-        mainCamera = Camera.main;
     }
 
     protected override void Update()
@@ -79,18 +97,41 @@ public class WheelBarrow : Prop
     private void OnDestroy()
     {
         cellPosition = new Vector3Int(99, 99);
-        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed -= Pick;
+
+        InputAction use = InputManager.Instance.gameInput.WheelBarrow.PickOrPlace;
+        if (MobileMode)
+        {
+            use.started -= OnUsePress;
+            use.canceled -= OnUseRelease;
+        }
+        else
+        {
+            use.performed -= PickOrPlace;
+        }
+
         InputManager.Instance.gameInput.WheelBarrow.Cancel.performed -= Cancel;
+    }
+
+    protected void PickOrPlace(InputAction.CallbackContext ctx)
+    {
+        if (isPick)
+        {
+            Place();
+        }
+        else
+        {
+            Pick();
+        }
     }
 
     private void UpdateCellPosition()
     {
         // 获取鼠标的世界坐标
-        mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
 
         // 获取精确的格子坐标（基于距离检测）
-        cellPosition = GetPreciseCellPosition(mousePos);
+        cellPosition = GridManager.GetPreciseCell(MainCamera, mousePos);
 
         // 获取格子中心的精确世界坐标（浮点数，用于显示）
         cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
@@ -102,50 +143,6 @@ public class WheelBarrow : Prop
             else
                 GridManager.Instance.RoofLeftGrid(LevelRecorder.Instance.CurrentMap);
         }
-    }
-
-    /// <summary>
-    /// 精确获取等距网格的格子坐标（基于距离检测）
-    /// </summary>
-    private Vector3Int GetPreciseCellPosition(Vector3 worldPos)
-    {
-        // 先用 WorldToCell 获取基础格子坐标
-        Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
-
-        // 把鼠标世界坐标投影到屏幕空间
-        Vector3 mouseScreenPos = mainCamera.WorldToScreenPoint(worldPos);
-
-        int searchRange = 3;
-        Vector3Int nearestCell = baseCell;
-        float minDistance = float.MaxValue;
-
-        for (int dx = -searchRange; dx <= searchRange; dx++)
-        {
-            for (int dy = -searchRange; dy <= searchRange; dy++)
-            {
-                Vector3Int testCell = new(baseCell.x + dx, baseCell.y + dy, 0);
-
-                // 获取格子中心的世界坐标
-                Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
-
-                // 把格子中心也投影到屏幕空间
-                Vector3 cellScreenPos = mainCamera.WorldToScreenPoint(cellCenter);
-
-                // 在屏幕空间比较距离（只考虑 X 和 Y，忽略深度）
-                float distance = Vector2.Distance(
-                    new(mouseScreenPos.x, mouseScreenPos.y),
-                    new(cellScreenPos.x, cellScreenPos.y)
-                );
-
-                if (distance < minDistance)
-                {
-                    minDistance = distance;
-                    nearestCell = testCell;
-                }
-            }
-        }
-
-        return nearestCell;
     }
 
     /// <summary>
@@ -185,8 +182,11 @@ public class WheelBarrow : Prop
         return position;
     }
 
-    void Pick(InputAction.CallbackContext ctx)
+    void Pick()
     {
+        // 刷新聚焦
+        RefreshFocus();
+
         if (!CanPickPlant())
         {
             propMovement.Cancel();
@@ -199,10 +199,6 @@ public class WheelBarrow : Prop
         InitializePlantTip();
 
         isPick = true;
-        propMovement.Cancel();
-
-        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed -= Pick;
-        InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed += Place;
     }
 
     /// <summary>
@@ -330,8 +326,12 @@ public class WheelBarrow : Prop
         propMovement.Cancel();
     }
 
-    void Place(InputAction.CallbackContext ctx)
+    void Place()
     {
+        // 刷新聚焦
+        RefreshFocus();
+        UpdateCellPosition();
+
         if (currentPlant == null || tip == null || !isPick || !GridManager.Instance.CheckLegalGrid(cellPosition))
             return;
 
@@ -339,8 +339,6 @@ public class WheelBarrow : Prop
         if (CanPlacePlant())
         {
             ExecutePlacePlant();
-            InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed -= Place;
-            InputManager.Instance.gameInput.WheelBarrow.PickOrPlace.performed += Pick;
 
             return;
         }
@@ -432,6 +430,7 @@ public class WheelBarrow : Prop
         {
             baseGroundPlant.Plant = currentPlant;
             currentPlant.baseGroundPlant = baseGroundPlant;
+            currentPlant.movable = false;
         }
     }
 
@@ -554,5 +553,18 @@ public class WheelBarrow : Prop
 
         if (tip.activeInHierarchy)
             tip.SetActive(false);
+    }
+
+    private void OnUsePress(InputAction.CallbackContext _)
+    {
+        propMovement.OnPressPreview();
+    }
+
+    private void OnUseRelease(InputAction.CallbackContext _)
+    {
+        if (propMovement != null && !propMovement.OnReleaseUse())
+            return;
+
+        PickOrPlace(default);
     }
 }

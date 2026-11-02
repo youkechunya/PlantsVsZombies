@@ -1,8 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class LightPrism : StraightShotPlant
 {
-    [SerializeField] protected GameObject lase;
+    [SerializeField] protected GameObject laser;
 
     protected int damage = 40;
 
@@ -15,14 +15,14 @@ public class LightPrism : StraightShotPlant
 
     protected override void SpawnProjectile()
     {
-        GameObject lase = ObjectPool.Instance.GetFromPool(this.lase.name);
-        lase.GetComponent<Laser>().Initialized(shootPoint.position, detectedRange, enemyLayer, row, false, transform.right, gameObject, damage, null, scatteringTimes);
+        GameObject laser = ObjectPool.Instance.GetFromPool(this.laser.name);
+        laser.GetComponent<Laser>().Initialized(shootPoint.position, detectedRange, enemyLayer, row, false, transform.right, gameObject, (int)(damage * damageMultiplier.GetValue()), null, scatteringTimes);
     }
 
     protected override void ProperityUpgrade()
     {
         base.ProperityUpgrade();
-        damage = (int)(1.4f * damage);
+        damageMultiplier.AddModifier(new AttributeModifier(1.4f, ModifierType.Mutiple, null));
     }
 
     protected override void SpecialEffect()

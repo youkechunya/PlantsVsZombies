@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 public class SaveData
 {
@@ -22,4 +22,5 @@ public class SaveData
     public List<int> lastSelectedCards;
 
     public bool fullScreen;
+    public bool autoCollect;
 }

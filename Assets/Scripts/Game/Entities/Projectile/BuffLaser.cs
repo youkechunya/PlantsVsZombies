@@ -20,7 +20,8 @@ public class BuffLaser : Laser
     {
         if (damage > 0)
             base.DetectedEvent();
-        Collider2D[] colls = Physics2D.OverlapCircleAll(target.centerPoint.transform.position, effectRadius, enemyLayer);
+        Vector2 detectedPoint = target is BaseZombie zombie ? zombie.centerPoint.position : target.transform.position; 
+        Collider2D[] colls = Physics2D.OverlapCircleAll(detectedPoint, effectRadius, enemyLayer);
         foreach (var coll in colls)
         {
             if (coll.TryGetComponent(out BuffManager buffManager))

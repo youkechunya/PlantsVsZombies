@@ -325,12 +325,21 @@ public class BaseCharacter : DamageableObject
             }
             else
             {
-                // 恢复碰撞器
-                var colliders = GetComponents<Collider2D>();
-                foreach (var col in colliders)
+                // 已经死了就别再打开碰撞体了，尸体不该被索敌
+                if (!IsDead)
                 {
-                    col.enabled = true;
+                    // 恢复碰撞器
+                    var colliders = GetComponents<Collider2D>();
+                    foreach (var col in colliders)
+                    {
+                        col.enabled = true;
+                    }
                 }
+
+                // 恢复动画速度。
+                // 原来这里只恢复了碰撞体，速度会永远停在 0，
+                // 僵尸死亡后播不了死亡动画，尸体就回不了池。
+                animator.speed = masterSpeed.GetValue();
             }
             PauseEvent();
         }
@@ -393,7 +402,10 @@ public class BaseCharacter : DamageableObject
             veterancySystem = gameObject.AddComponent<VeterancySystem>();
         buffManager = GetComponent<BuffManager>();
         if (buffManager == null)
+        {
             buffManager = gameObject.AddComponent<BuffManager>();
+            buffManager.colorConfig = GlobalManager.Instance.buffColorConfig;
+        }
 
         iceTrapPosition = transform.Find("IceTrapPosition");
         mainPoint = transform.Find("MainPoint");
@@ -475,6 +487,7 @@ public class BaseCharacter : DamageableObject
         fragile = false;
         radiance = false;
         Fear = false;
+        bewitched = false;
 
         flying = false;
         IgnoreNextDamage = false;
@@ -565,6 +578,17 @@ public class BaseCharacter : DamageableObject
 
         IsDead = true;
 
+        // 死亡动画必须能播，否则 DeadAlpha 永远不会触发，尸体回不了池。
+        // 原来这两句放在方法末尾，被下面四条 return 全部跳过了。
+        animator.speed = 1;
+
+        // 尸体不该再被植物索敌
+        var deathColliders = GetComponents<Collider2D>();
+        foreach (var col in deathColliders)
+        {
+            col.enabled = false;
+        }
+
         if (attacker == null)
             return;
 
@@ -603,6 +627,7 @@ public class BaseCharacter : DamageableObject
             }
             veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
         }
+
         buffManager.RemoveAllBuff();
     }
 
@@ -668,6 +693,7 @@ public class BaseCharacter : DamageableObject
     /// 同类物种的通用升级模板（如豌豆射速，向日葵产光速，僵尸移速等）
     /// </summary>
     protected virtual void ProperityUpgrade() { }
+
     /// <summary>
     /// 升级的特殊变化
     /// </summary>

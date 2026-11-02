@@ -11,7 +11,7 @@ public class RegularZombie : BaseZombie
 
     [SerializeField] protected LayerMask poolLayer;
     [SerializeField] protected GameObject duckytube;
-    [SerializeField] protected GameObject poolMask;
+    public GameObject poolMask;
 
     protected bool detecting = true;
 

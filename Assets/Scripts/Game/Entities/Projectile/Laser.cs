@@ -15,7 +15,7 @@ public class Laser : MonoBehaviour
 
     protected float spreadRange = 1f;
 
-    protected BaseZombie target;
+    protected DamageableObject target;
 
     protected int damage;
     protected LayerMask enemyLayer;
@@ -23,6 +23,19 @@ public class Laser : MonoBehaviour
     [SerializeField] protected Color originColor;
     [SerializeField] protected float transparentSpeed = 1;
 
+    /// <summary>
+    /// 可折射自动寻敌版
+    /// </summary>
+    /// <param name="startPosition"></param>
+    /// <param name="detectedRange"></param>
+    /// <param name="enemyLayer"></param>
+    /// <param name="row"></param>
+    /// <param name="antiAir"></param>
+    /// <param name="dir"></param>
+    /// <param name="shooter"></param>
+    /// <param name="damage"></param>
+    /// <param name="beAttackObjects"></param>
+    /// <param name="scatteringTimes"></param>
     public virtual void Initialized(Vector2 startPosition, float detectedRange, LayerMask enemyLayer,
         int row, bool antiAir, Vector2 dir, GameObject shooter, int damage, List<GameObject> beAttackObjects, int scatteringTimes)
     {
@@ -74,6 +87,43 @@ public class Laser : MonoBehaviour
             endVFX.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingOrder;
             endVFX.Play();
         }
+        a = 1f;
+        init = true;
+    }
+
+    /// <summary>
+    /// 无折射需指配目标版
+    /// </summary>
+    /// <param name="startPosition"></param>
+    /// <param name="row"></param>
+    /// <param name="shooter"></param>
+    /// <param name="damage"></param>
+    /// <param name="target"></param>
+    public virtual void Initialized(Vector2 startPosition, int row, GameObject shooter, int damage, GameObject target)
+    {
+        this.shooter = shooter;
+        this.damage = damage;
+        this.target = target.GetComponent<DamageableObject>();
+        transform.position = Vector2.zero;
+        Vector2 endPosition = this.target is BaseZombie zombie ? zombie.centerPoint.position : target.transform.position;
+        line.SetPosition(0, startPosition);
+        line.SetPosition(1, endPosition);
+
+        int sortingOrder = shooter.GetComponent<DamageableObject>().sortingGroup.sortingOrder + Util.eachRowSortingOrder;
+        line.sortingOrder = sortingOrder;
+        if (startVFX != null)
+        {
+            startVFX.transform.position = startPosition;
+            startVFX.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingOrder;
+            startVFX.Play();
+        }
+        if (endVFX != null)
+        {
+            endVFX.transform.position = endPosition;
+            endVFX.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingOrder;
+            endVFX.Play();
+        }
+        DetectedEvent();
         a = 1f;
         init = true;
     }
@@ -153,7 +203,10 @@ public class Laser : MonoBehaviour
         if (target != null)
         {
             DetectedEvent();
-            return target.centerPoint.position;
+            if (target is BaseZombie zombie)
+                return zombie.centerPoint.position;
+            else
+                return target.transform.position;
         }
         return detectedPoint;
     }

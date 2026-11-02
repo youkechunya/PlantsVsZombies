@@ -34,6 +34,7 @@ public class TargetDetector : MonoBehaviour
             if (zombie is DiggerZombie digger && digger.digging) continue;
             // 如果可防空且僵尸在空中 或 不可防空且僵尸不在空中就添加该僵尸进检测列表
             if (!(p.antiAirAndGround || (p.antiAir && zombie.flying) || (!p.antiAir && !zombie.flying))) continue;
+            if (zombie.WaitingStart) continue;
             results.Add(zombie);
         }
         return results.Count;
@@ -74,6 +75,7 @@ public class TargetDetector : MonoBehaviour
             if (zombie is DiggerZombie digger && digger.digging) continue;
             // 如果可防空且僵尸在空中 或 不可防空且僵尸不在空中就添加该僵尸进检测列表
             if (!(p.antiAirAndGround || (p.antiAir && zombie.flying) || (!p.antiAir && !zombie.flying))) continue;
+            if (zombie.WaitingStart) continue;
 
             Vector2 toEnemy = (Vector2)zombie.transform.position - myPos;
             if (Vector2.Dot(toEnemy, normDir) <= 0f) continue;
@@ -112,6 +114,8 @@ public class TargetDetector : MonoBehaviour
 
                     if (character.BelongMap != belongMap)
                         continue;
+
+                    if (zombie.WaitingStart) continue;
 
                     zombies.Add(zombie);
                 }

@@ -28,6 +28,7 @@ public class StartMenu : MonoBehaviour
     [SerializeField] private RectTransform woodSign1;
     [SerializeField] private RectTransform woodSign2;
     [SerializeField] private RectTransform woodSign3;
+    [SerializeField] private Animator woodSignAnimator;
 
     [SerializeField] private StartMenu otherCanvas;
 
@@ -39,6 +40,7 @@ public class StartMenu : MonoBehaviour
         anyInputAction.AddBinding("<Mouse>/leftButton");
         anyInputAction.AddBinding("<Mouse>/rightButton");
         anyInputAction.AddBinding("<Mouse>/middleButton");
+        anyInputAction.AddBinding("<Pointer>/press");
         anyInputAction.performed += _ => CloseHelp();
         ResetMenu();
     }
@@ -51,11 +53,15 @@ public class StartMenu : MonoBehaviour
         woodSign1.anchoredPosition = new Vector2(0, 700);
         woodSign2.anchoredPosition = new Vector2(0, 700);
         woodSign3.anchoredPosition = new Vector2(-96.8f, 700);
-        tree.DOAnchorPos(new Vector2(238, 0), 0.5f);
-        tombStone.DOAnchorPos(new Vector2(-365, 280), 0.5f);
-        woodSign1.DOAnchorPos(new Vector2(0, 56), 1f);
-        woodSign2.DOAnchorPos(new Vector2(0, -40.8f), 1f);
-        woodSign3.DOAnchorPos(new Vector2(-96.8f, -83.7f), 1f);
+        woodSignAnimator.enabled = false;
+        tree.DOAnchorPos(new Vector2(238, 0), 0.5f).SetLink(tree.gameObject);
+        tombStone.DOAnchorPos(new Vector2(-365, 280), 0.5f).SetLink(tombStone.gameObject);
+        woodSign1.DOAnchorPos(new Vector2(0, 56), 1f).SetLink(woodSign1.gameObject);
+        woodSign2.DOAnchorPos(new Vector2(0, -40.8f), 1f).SetLink(woodSign2.gameObject);
+        woodSign3.DOAnchorPos(new Vector2(-96.8f, -83.7f), 1f).OnComplete(() =>
+        {
+            woodSignAnimator.enabled = true;
+        }).SetLink(woodSign3.gameObject);
     }
 
     private IEnumerator OpenBoard(GameObject board, bool hideMenu = true)

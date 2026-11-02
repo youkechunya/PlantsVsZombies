@@ -224,7 +224,7 @@ MonoBehaviour:
   shootSound:
   - {fileID: 8300000, guid: b38fd3885c447bf4e881ab3456040542, type: 3}
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: 5fcec0d0c55cce54298f8fdc1b1531b0, type: 2}
-  lase: {fileID: 5045738590717376244, guid: d725c42932916e4499a6d37b3839cfe8, type: 3}
+  laser: {fileID: 5045738590717376244, guid: d725c42932916e4499a6d37b3839cfe8, type: 3}
 --- !u!114 &3838088493422801264
 MonoBehaviour:
   m_ObjectHideFlags: 0

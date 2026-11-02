@@ -93,7 +93,7 @@ public class Squash : BasePlant, IAttackableCharacter
         animator.SetTrigger("Down");
         Vector2 downPos = transform.position;
         downPos.y -= 1f;
-        transform.DOMove(downPos, 0.1f).SetLink(gameObject);
+        transform.DOMove(downPos, 0.05f).SetLink(gameObject);
         AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
     }
 

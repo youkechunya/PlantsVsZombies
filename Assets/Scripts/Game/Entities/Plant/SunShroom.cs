@@ -60,7 +60,7 @@ public class SunShroom : SunFlower
         else
         {
             float randomType = Random.Range(0.0f, 100.0f);
-            if (randomType >= 15f)
+            if (randomType >= 10f)
             {
                 NormalSun();
             }

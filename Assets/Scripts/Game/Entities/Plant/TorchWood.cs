@@ -6,9 +6,10 @@ public class TorchWood : BasePlant
 {
     private readonly float lightingRadius = 1f;
     [SerializeField] private LayerMask fogLayer;
-    private readonly HashSet<SpriteRenderer> affectedFog = new();
-    private readonly HashSet<SpriteRenderer> currentHitsBuffer = new();
-    private readonly List<SpriteRenderer> toRemoveList = new();
+
+    private readonly HashSet<Vector2Int> inRangeFogsCell = new();
+    private HashSet<Vector2Int> inRangeFogsCellCache = new();
+
     /// <summary>
     /// 无强化
     /// </summary>
@@ -44,46 +45,32 @@ public class TorchWood : BasePlant
 
     protected void UpdateLight()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, lightingRadius, fogLayer);
-        currentHitsBuffer.Clear();
-        foreach (var hit in hits)
-        {
-            if (!hit.TryGetComponent(out SpriteRenderer sprite))
-                continue;
+        // 获取光照范围内的迷雾
+        FogManager.Instance.GetCellsInRadius(transform.position, lightingRadius, inRangeFogsCell);
+        // 检测是否与缓存一致，如果不一致就修改迷雾状态
+        if (inRangeFogsCell.SetEquals(inRangeFogsCellCache))
+            return;
 
-            currentHitsBuffer.Add(sprite);
-            if (affectedFog.Add(sprite))
-            {
-                FogManager.Instance.AddLight(sprite);
-            }
+        foreach (var cellPosition in inRangeFogsCell)
+        {
+            FogManager.Instance.AddLight(cellPosition);
         }
 
-        toRemoveList.Clear();
-        foreach (var fog in affectedFog)
+        foreach (var cellPosition in inRangeFogsCellCache)
         {
-            if (!currentHitsBuffer.Contains(fog))
-            {
-                FogManager.Instance.RemoveLight(fog);
-                toRemoveList.Add(fog);
-            }
+            FogManager.Instance.RemoveLight(cellPosition);
         }
-
-        foreach (var fog in toRemoveList)
-        {
-            affectedFog.Remove(fog);
-        }
+        inRangeFogsCellCache.Clear();
+        inRangeFogsCellCache.UnionWith(inRangeFogsCell);
     }
 
     private void ClearAffectedFog()
     {
-        foreach (var fog in affectedFog)
+        foreach (var cellPosition in inRangeFogsCellCache)
         {
-            if (fog != null)
-            {
-                FogManager.Instance.RemoveLight(fog);
-            }
+            FogManager.Instance.RemoveLight(cellPosition);
         }
-        affectedFog.Clear();
+        inRangeFogsCellCache.Clear();
     }
 
     private void OnTriggerStay2D(Collider2D collision)

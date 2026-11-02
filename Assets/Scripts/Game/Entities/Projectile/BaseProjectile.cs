@@ -1,7 +1,6 @@
 ﻿using DG.Tweening;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -94,6 +93,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// 光辉效果
     /// </summary>
     protected bool radiance;
+    protected bool hasSpawnSun;
 
     /// <summary>
     /// 追踪效果
@@ -378,8 +378,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// </summary>
     protected virtual void HitSpecialEffect()
     {
-        if (radiance)
+        if (radiance && !hasSpawnSun)
+        {
+            hasSpawnSun = true;
             Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, 5);
+        }
 
         if (hitParticle != null)
         {
@@ -488,7 +491,8 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         this.shooter = shooter;
         Row = row;
         this.throwable = throwable;
-        this.radiance = shooter.GetComponent<BaseCharacter>().radiance;
+        radiance = shooter.GetComponent<BaseCharacter>().radiance;
+        hasSpawnSun = false;
         this.antiAir = antiAir;
         this.antiAirAndGround = antiAirAndGround;
         this.needChangeRow = needChangeRow;
@@ -496,7 +500,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         this.needRotate = needRotate;
         this.spike = spike;
         this.startPosition = startPosition;
-        this.TargetObj = targetObj;
+        TargetObj = targetObj;
         this.targetPosition = targetPosition;
         this.track = track;
 
@@ -538,7 +542,11 @@ public class BaseProjectile : MonoBehaviour, IReturnable
                 rb.velocity = moveSpeed * transform.parent.right;
             }
         }
-        GetComponentInParent<SortingGroup>().sortingOrder = Row * Util.eachRowSortingOrder + 4;
+        SortingGroup sortingGroup = GetComponentInParent<SortingGroup>();
+        if (row == -1)
+            sortingGroup.sortingOrder = shooter.GetComponent<BaseCharacter>().Row * Util.eachRowSortingOrder + 4;
+        else
+            sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 4;
         initialized = true;
     }
 

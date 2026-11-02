@@ -132,6 +132,7 @@ public class PlantTip : BaseTip
         ExecutePlaceTip();
         // 更新阳光
         SunManager.Instance.Sun -= cost;
+        base.PlaceByPlayer();
     }
 
     protected override void ExecutePlaceTip()
@@ -264,6 +265,7 @@ public class PlantTip : BaseTip
         {
             baseGroundPlant.Plant = plant;
             plant.baseGroundPlant = baseGroundPlant;
+            plant.movable = false;
         }
     }
 

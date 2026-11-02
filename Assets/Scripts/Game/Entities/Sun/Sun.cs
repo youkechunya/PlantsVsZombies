@@ -1,6 +1,7 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Sun : MonoBehaviour
 {
@@ -13,7 +14,35 @@ public class Sun : MonoBehaviour
             sunValue = value;
             transform.localScale = Vector3.zero;
             transform.DOScale(Vector3.one * Mathf.Min((float)sunValue / 25.0f, 0.8f), 0.5f).SetLink(gameObject);
-            StartCoroutine(AutoCollector());
+            if (GlobalManager.Instance.autoCollect)
+                StartCoroutine(AutoCollector());
+        }
+    }
+
+    protected bool cursorFocus;
+
+    private void Update()
+    {
+        if (!cursorFocus)
+            return;
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            Collect();
+        }
+    }
+
+    protected void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Cursor"))
+            cursorFocus = true;
+    }
+
+    protected void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Cursor"))
+        {
+            cursorFocus = false;
         }
     }
 

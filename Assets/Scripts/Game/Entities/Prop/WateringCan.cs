@@ -12,13 +12,48 @@ public class WateringCan : Prop
 
     private void Start()
     {
-        InputManager.Instance.gameInput.WateringCan.Watering.performed += Watering;
-        InputManager.Instance.gameInput.WateringCan.Cancel.performed += Cancel;
+        InputAction use = InputManager.Instance.gameInput.Shovel.Remove;
+
+        if (MobileMode)
+        {
+            use.started += OnUsePress;
+            use.canceled += OnUseRelease;
+        }
+        else
+        {
+            use.performed += Watering;
+        }
+
+        InputManager.Instance.gameInput.Shovel.Cancel.performed += Cancel;
+    }
+
+    private void OnUsePress(InputAction.CallbackContext _)
+    {
+        propMovement.OnPressPreview();
+    }
+
+    private void OnUseRelease(InputAction.CallbackContext _)
+    {
+        if (propMovement != null && !propMovement.OnReleaseUse())
+            return;
+
+        Watering(default);
     }
 
     private void OnDestroy()
     {
-        InputManager.Instance.gameInput.WateringCan.Watering.performed -= Watering;
+        InputAction use = InputManager.Instance.gameInput.Shovel.Remove;
+
+        if (MobileMode)
+        {
+            use.started -= OnUsePress;
+            use.canceled -= OnUseRelease;
+        }
+        else
+        {
+            use.performed -= Watering;
+        }
+
         InputManager.Instance.gameInput.WateringCan.Cancel.performed -= Cancel;
     }
 

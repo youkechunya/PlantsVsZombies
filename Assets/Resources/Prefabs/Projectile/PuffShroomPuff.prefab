@@ -97,6 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 324fcad64f512c44d87de6a2d07b12d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moveSpeed: 5
   baseDamage: 20
   enemyLayer:
     serializedVersion: 2
@@ -112,7 +113,6 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  targetObj: {fileID: 0}
   damageType: 0
   shooter: {fileID: 0}
   row: 0
@@ -133,7 +133,6 @@ GameObject:
   - component: {fileID: 5367114630834017846}
   - component: {fileID: 3453810935735977916}
   - component: {fileID: 3286127517056090227}
-  - component: {fileID: 3478072808567714713}
   m_Layer: 0
   m_Name: PuffFlake
   m_TagString: Untagged
@@ -5011,18 +5010,6 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &3478072808567714713
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3770223902975021957}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0efc6fba7fb26764c9244fb1b1fa90d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &4029378390062614632
 GameObject:
   m_ObjectHideFlags: 0

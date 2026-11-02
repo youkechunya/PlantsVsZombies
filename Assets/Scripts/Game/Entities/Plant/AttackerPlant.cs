@@ -121,6 +121,11 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
         base.Initialized();
     }
 
+    /// <summary>
+    /// 派生类可以在这里挡掉动画事件里的攻击动作（只播动画、不出子弹）
+    /// </summary>
+    protected virtual bool CanRunAttackAction() => true;
+
     protected virtual void ProjectileInitialized() { }
 
     protected override void UpdateIdle()
@@ -149,6 +154,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
             return;
 
         target = null;
+        Refresh();
         ChangeState(PlantState.Idle);
     }
 
@@ -176,6 +182,13 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
 
     protected void Attack()
     {
+        // 被挡掉的时候只收尾，不出子弹也不播射击音
+        if (!CanRunAttackAction())
+        {
+            Refresh();
+            return;
+        }
+
         OnAttackTriggered();
         PlayShootSound();
         currentShootCount++;

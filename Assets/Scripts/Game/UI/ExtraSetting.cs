@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,9 +9,14 @@ public class ExtraSetting : MonoBehaviour
 
     private bool fullScreen;
     [SerializeField] private Image fullScreenCheckbox;
+    [SerializeField] private GameObject fullScreenOption;
+
+    [SerializeField] private Image autoCollectorCheckbox;
 
     [SerializeField] private Sprite checkbox;
     [SerializeField] private Sprite checkboxSelected;
+
+    private static readonly bool MobileMode = Application.isMobilePlatform;
 
     private void OnEnable()
     {
@@ -20,6 +25,8 @@ public class ExtraSetting : MonoBehaviour
         difficultText.color = DifficultManager.Color;
         fullScreen = GlobalManager.Instance.fullScreen;
         fullScreenCheckbox.sprite = fullScreen ? checkboxSelected : checkbox;
+        autoCollectorCheckbox.sprite = GlobalManager.Instance.autoCollect ? checkboxSelected : checkbox;
+        fullScreenOption.SetActive(!MobileMode);
     }
 
     public void ChangedDifficult()
@@ -42,5 +49,11 @@ public class ExtraSetting : MonoBehaviour
         }
         fullScreenCheckbox.sprite = fullScreen ? checkboxSelected : checkbox;
         GlobalManager.Instance.fullScreen = fullScreen;
+    }
+
+    public void ChangeAutoCollector()
+    {
+        GlobalManager.Instance.autoCollect = !GlobalManager.Instance.autoCollect;
+        autoCollectorCheckbox.sprite = GlobalManager.Instance.autoCollect ? checkboxSelected : checkbox;
     }
 }

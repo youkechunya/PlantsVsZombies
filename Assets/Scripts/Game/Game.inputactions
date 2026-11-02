@@ -196,7 +196,7 @@
                 {
                     "name": "",
                     "id": "4fec81a2-e95d-4585-9c1b-814ad6f800e4",
-                    "path": "<Mouse>/leftButton",
+                    "path": "<Pointer>/press",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -244,7 +244,7 @@
                 {
                     "name": "",
                     "id": "5134d48a-a623-45ac-a751-a4d340e19aaa",
-                    "path": "<Mouse>/leftButton",
+                    "path": "<Pointer>/press",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -292,7 +292,7 @@
                 {
                     "name": "",
                     "id": "ddebcef2-fb60-42c2-90f1-a5a8b2fd1183",
-                    "path": "<Mouse>/leftButton",
+                    "path": "<Pointer>/press",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -340,7 +340,7 @@
                 {
                     "name": "",
                     "id": "be7dbe57-5a78-4a8f-86ac-bb0b412e8cb3",
-                    "path": "<Mouse>/leftButton",
+                    "path": "<Pointer>/press",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using DG.Tweening;
+using UnityEngine;
 
 public class DiggerZombie : BaseZombie
 {
@@ -16,6 +17,8 @@ public class DiggerZombie : BaseZombie
     private int spawnIndex = 0;
 
     public bool hasPickaxe;
+
+    [SerializeField] private ParticleSystem dirtParticle;
 
     public override void ReturnToPool()
     {
@@ -39,6 +42,7 @@ public class DiggerZombie : BaseZombie
         OnIronItemLost += OnPickaxeLost;
         slowable = false;
         frozenable = false;
+        dirtParticle.Stop();
     }
 
     protected override void WaitingEvent()
@@ -88,21 +92,45 @@ public class DiggerZombie : BaseZombie
             if (Spawnable)
             {
                 GameObject zombie = ObjectPool.Instance.GetFromPool(spawnZombies[spawnIndex].name);
+                zombie.transform.SetParent(gameObject.transform);
                 spawner.OnSpawnNewZombie(zombie);
                 Vector3 spawnPoint = transform.position;
-                spawnPoint -= spawnOffset + new Vector3(0.1f, 0.1f, 0);
+                if (rotate)
+                    spawnPoint += new Vector3(0.4f, -1f);
+                else
+                    spawnPoint += new Vector3(0.4f, -1f);
                 BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
                 zombieConfig.rotate = rotate;
                 zombieConfig.WaitingStart = false;
                 zombieConfig.OriginRank = veterancySystem.Rank;
                 zombieConfig.spawner = spawner;
                 zombieConfig.Row = Row;
-                zombie.transform.position = spawnPoint;
-                if (rotate)
-                    zombie.transform.rotation = Quaternion.Euler(0, 180, 0);
-                else
-                    zombie.transform.rotation = Quaternion.identity;
                 zombieConfig.UpdateSortingLayer();
+                zombieConfig.WaitingStart = true;
+                if (zombieConfig is RegularZombie regularZombie)
+                {
+                    regularZombie.poolMask.SetActive(false);
+                }
+                else
+                {
+                    zombieConfig.SetInsideMask();
+                }
+                zombie.transform.position = spawnPoint + new Vector3(0f, -1f);
+                zombie.transform.DOMoveY(spawnPoint.y + 0.5f, 1f).OnComplete(() =>
+                {
+                    zombie.transform.SetParent(ObjectPool.Instance.transform);
+                    zombieConfig.WaitingStart = false;
+                    if (zombieConfig is RegularZombie regularZombie)
+                    {
+                        regularZombie.poolMask.SetActive(true);
+                    }
+                    else
+                    {
+                        zombieConfig.SetNoneMask();
+                    }
+                    if (rotate)
+                        zombie.transform.Rotate(0, 180, 0);
+                }).SetLink(zombie);
             }
         }
         else
@@ -165,4 +193,7 @@ public class DiggerZombie : BaseZombie
         int lostPickaxeLayer = animator.GetLayerIndex("LostPickaxe");
         animator.SetLayerWeight(lostPickaxeLayer, 1);
     }
+
+    public void ShowDirtParticle() => dirtParticle.Play();
+    public void HideDirtParticle() => dirtParticle.Stop();
 }

@@ -91,7 +91,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         GameEvents.OnSunManagerInitial?.Invoke();
 
         if (levelConfig.generateFog)
-            FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig.gridConfig.grids[0].Cols, levelConfig.gridConfig.grids[0].Rows, levelConfig.fogXRange, levelConfig.fogYRange);
+            FogManager.Instance.GenerateFog(levelConfig.fogSprites, levelConfig);
     }
 
     private IEnumerator EnableConveyorBelt()

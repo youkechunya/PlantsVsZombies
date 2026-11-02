@@ -3,9 +3,8 @@ using UnityEngine;
 
 public class IceSun : SpecialSun
 {
-    protected override void OnEnable()
+    protected void OnEnable()
     {
-        base.OnEnable();
         EffectTime = 10f;
     }
 

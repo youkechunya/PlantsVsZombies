@@ -23,18 +23,21 @@ public class SuperGatlingPea : StraightShotPlant
                 int randomPea = Random.Range(0, this.projectile.Length);
                 currentProjectile = this.projectile[randomPea];
             }
-            GameObject pea = ObjectPool.Instance.GetFromPool(currentProjectile.name);
-            pea.transform.DOKill();
-            float angle = Random.Range(-30f, 30f);
-            pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.Euler(0, 0, angle));
-            BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
-            if (projectile != null)
+            for (int i = 0; i < 3; i++)
             {
-                projectile.InitializedProjectile(-1, gameObject, antiAir: false, needChangeRow: false);
+                GameObject pea = ObjectPool.Instance.GetFromPool(currentProjectile.name);
+                pea.transform.DOKill();
+                float angle = Random.Range(-15f, 15f);
+                pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.Euler(0, 0, angle));
+                BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+                if (projectile != null)
+                {
+                    projectile.InitializedProjectile(-1, gameObject, antiAir: false, needChangeRow: false);
+                }
+                UpdateLight(Mathf.Sin(5 * Time.time) + 2);
+                ultimateMoveCurrentShootCount++;
             }
-            UpdateLight(Mathf.Sin(5 * Time.time) + 2);
-            ultimateMoveCurrentShootCount++;
-            if (ultimateMoveCurrentShootCount == ultimateMoveShootCount)
+            if (ultimateMoveCurrentShootCount >= ultimateMoveShootCount)
             {
                 ultimateMoving = false;
                 animator.SetBool(ultimateMoveHash, false);

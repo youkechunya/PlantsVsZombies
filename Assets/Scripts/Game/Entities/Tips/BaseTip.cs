@@ -51,14 +51,31 @@ public class BaseTip : MonoBehaviour, IReturnable
     /// </summary>
     protected Vector3 targetPosition;
 
-    protected Camera mainCamera;
+    private Camera mainCamera;
+    private Camera MainCamera
+    {
+        get
+        {
+            if (mainCamera == null)
+                mainCamera = Camera.main;
+            return mainCamera;
+        }
+    }
 
     protected bool onRoof;
+
+    protected FocusLines focusLines;
+
+    private static readonly bool MobileMode = Application.isMobilePlatform;
+
+    /// <summary>
+    /// 是否正按着（只在移动端会变 true）
+    /// </summary>
+    private bool pressing;
 
     protected virtual void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        mainCamera = Camera.main;
 
         DamageableObject = character.GetComponent<DamageableObject>();
     }
@@ -74,6 +91,9 @@ public class BaseTip : MonoBehaviour, IReturnable
         SubscribeEvents();
 
         onRoof = LevelManager.Instance.levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof;
+
+        if (MobileMode)
+            focusLines = new FocusLines();
     }
 
     protected void InitializedTip()
@@ -93,7 +113,7 @@ public class BaseTip : MonoBehaviour, IReturnable
             return;
 
         // 获取鼠标的世界坐标
-        mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
         if (onRoof)
         {
@@ -107,7 +127,7 @@ public class BaseTip : MonoBehaviour, IReturnable
         transform.position = mousePos;
 
         // 获取精确的格子坐标（基于距离检测）
-        cellPosition = GetPreciseCellPosition(mousePos);
+        cellPosition = GridManager.GetPreciseCell(MainCamera,mousePos);
 
         bool canPlace = TipShowableCondition();
         if (canPlace)
@@ -118,60 +138,20 @@ public class BaseTip : MonoBehaviour, IReturnable
         {
             foreach (var tip in tips)
                 tip.SetActive(false);
+            focusLines?.Hide();
         }
     }
 
     protected virtual bool TipShowableCondition() { return true; }
 
     /// <summary>
-    /// 精确获取等距网格的格子坐标（基于距离检测）
-    /// </summary>
-    private Vector3Int GetPreciseCellPosition(Vector3 worldPos)
-    {
-        // 先用 WorldToCell 获取基础格子坐标
-        Vector3Int baseCell = GridManager.grid.WorldToCell(worldPos);
-
-        // 把鼠标世界坐标投影到屏幕空间
-        Vector3 mouseScreenPos = mainCamera.WorldToScreenPoint(worldPos);
-
-        int searchRange = 3;
-        Vector3Int nearestCell = baseCell;
-        float minDistance = float.MaxValue;
-
-        for (int dx = -searchRange; dx <= searchRange; dx++)
-        {
-            for (int dy = -searchRange; dy <= searchRange; dy++)
-            {
-                Vector3Int testCell = new(baseCell.x + dx, baseCell.y + dy, 0);
-
-                // 获取格子中心的世界坐标
-                Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(testCell);
-
-                // 把格子中心也投影到屏幕空间
-                Vector3 cellScreenPos = mainCamera.WorldToScreenPoint(cellCenter);
-
-                // 在屏幕空间比较距离（只考虑 X 和 Y，忽略深度）
-                float distance = Vector2.Distance(
-                    new(mouseScreenPos.x, mouseScreenPos.y),
-                    new(cellScreenPos.x, cellScreenPos.y)
-                );
-
-                if (distance < minDistance)
-                {
-                    minDistance = distance;
-                    nearestCell = testCell;
-                }
-            }
-        }
-
-        return nearestCell;
-    }
-
-    /// <summary>
     /// 更新当前 Tip 的位置
     /// </summary>
     protected virtual void UpdateTipPosition()
     {
+        if (MobileMode)
+            focusLines?.Show(cellPosition);
+
         if (tips.Count == 0)
             return;
 
@@ -201,6 +181,11 @@ public class BaseTip : MonoBehaviour, IReturnable
             return;
         }
 
+        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos.z = 0;
+        transform.position = mousePos;
+        cellPosition = GridManager.GetPreciseCell(MainCamera, mousePos);
+
         // 检查植物是否在屏幕内（没有被移出屏幕）
         if (Mathf.Abs(transform.position.x) > MAX_POSITION_MAGNITUDE || Mathf.Abs(transform.position.y) > MAX_POSITION_MAGNITUDE)
         {
@@ -211,7 +196,7 @@ public class BaseTip : MonoBehaviour, IReturnable
         if (cellPosition == Vector3Int.zero && transform.position != Vector3.zero)
         {
             Debug.LogWarning("格子坐标未更新，重新计算");
-            cellPosition = GetPreciseCellPosition(transform.position);
+            cellPosition = GridManager.GetPreciseCell(MainCamera, mousePos);
         }
         bool canPlace = PlaceCondition();
         if (canPlace)
@@ -224,9 +209,75 @@ public class BaseTip : MonoBehaviour, IReturnable
         }
     }
 
+    /// <summary>
+    /// 用当前指针位置刷新世界坐标和格子坐标。
+    /// 输入回调早于本帧 Update，必须自己刷一次。
+    /// </summary>
+    private void UpdatePointerState()
+    {
+        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos.z = 0;
+        transform.position = mousePos;
+        cellPosition = GridManager.GetPreciseCell(MainCamera, mousePos);
+    }
+
+    /// <summary>
+    /// 移动端：按下，显示聚焦线
+    /// </summary>
+    private void OnPress(InputAction.CallbackContext _)
+    {
+        if (this == null || gameObject == null || !gameObject.activeInHierarchy)
+            return;
+
+        pressing = true;
+        UpdatePointerState();
+        focusLines?.Show(cellPosition);
+    }
+
+    /// <summary>
+    /// 移动端：松手，真正放置
+    /// </summary>
+    private void OnRelease(InputAction.CallbackContext _)
+    {
+        if (!pressing)
+            return;
+
+        pressing = false;
+
+        if (this == null || gameObject == null || !gameObject.activeInHierarchy)
+            return;
+
+        UpdatePointerState();
+
+        if (Mathf.Abs(transform.position.x) > MAX_POSITION_MAGNITUDE ||
+            Mathf.Abs(transform.position.y) > MAX_POSITION_MAGNITUDE)
+        {
+            focusLines?.Hide();
+            return;
+        }
+
+        if (PlaceCondition())
+        {
+            PlaceByPlayer();
+        }
+        else
+        {
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.CannotDeployHere);
+            focusLines?.Hide();
+            Cancel();
+        }
+    }
+
     protected virtual bool PlaceCondition() { return false; }
 
-    protected virtual void PlaceByPlayer() { }
+    protected virtual void PlaceByPlayer()
+    {
+        if (MobileMode)
+        {
+            focusLines?.Dispose();
+            focusLines = null;
+        }
+    }
 
     protected virtual void ExecutePlaceTip()
     {
@@ -249,6 +300,11 @@ public class BaseTip : MonoBehaviour, IReturnable
                 GameEvents.OnReturnToPool(tip.name, tip);
         }
         tips.Clear();
+        if (MobileMode)
+        {
+            focusLines?.Dispose();
+            focusLines = null;
+        }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -256,14 +312,32 @@ public class BaseTip : MonoBehaviour, IReturnable
 
     protected void SubscribeEvents()
     {
-        InputManager.Instance.gameInput.PlaceableObj.Place.performed += Place;
+        if (MobileMode)
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.started += OnPress;
+            InputManager.Instance.gameInput.PlaceableObj.Place.canceled += OnRelease;
+        }
+        else
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.performed += Place;
+        }
+
         InputManager.Instance.gameInput.PlaceableObj.Cancel.performed += Cancel;
         InputManager.Instance.SwitchToPlaceableObj();
     }
 
     protected void UnSubscribeEvents()
     {
-        InputManager.Instance.gameInput.PlaceableObj.Place.performed -= Place;
+        if (MobileMode)
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.started -= OnPress;
+            InputManager.Instance.gameInput.PlaceableObj.Place.canceled -= OnRelease;
+        }
+        else
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.performed -= Place;
+        }
+
         InputManager.Instance.gameInput.PlaceableObj.Cancel.performed -= Cancel;
         InputManager.Instance.DisableAll();
     }
