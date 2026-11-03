@@ -71,7 +71,7 @@ public class GlobalManager : MonoBehaviour
 
     private readonly int advantureLevelCount = 43;
     public bool[] advantureCompleted;
-    private readonly int miniGameCount = 15;
+    private readonly int miniGameCount = 16;
     public bool[] miniGameCompleted;
     private readonly int challengeCount = 14;
     public bool[] challengeCompleted;

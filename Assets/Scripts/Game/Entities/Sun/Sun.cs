@@ -1,9 +1,8 @@
 ﻿using DG.Tweening;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class Sun : MonoBehaviour
+public class Sun : Collectable
 {
     [SerializeField] private int sunValue;
     public int SunValue
@@ -19,41 +18,17 @@ public class Sun : MonoBehaviour
         }
     }
 
-    protected bool cursorFocus;
-
-    private void Update()
-    {
-        if (!cursorFocus)
-            return;
-
-        if (Input.GetMouseButtonDown(0))
-        {
-            Collect();
-        }
-    }
-
-    protected void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Cursor"))
-            cursorFocus = true;
-    }
-
-    protected void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Cursor"))
-        {
-            cursorFocus = false;
-        }
-    }
-
     IEnumerator AutoCollector()
     {
         yield return new WaitForSeconds(0.5f);
         Collect();
     }
 
-    private void Collect()
+    protected override bool Collect()
     {
+        if (!base.Collect())
+            return false;
+
         if (LevelRecorder.Instance.plantSpawner == null)
         {
             AudioManager.Instance.sfxPool.PlaySFX("points");
@@ -62,7 +37,7 @@ public class Sun : MonoBehaviour
                 SunManager.Instance.Sun += sunValue;
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
             }).SetLink(gameObject);
-            transform.DOScale(new Vector3(0, 0, 0), 1f).SetLink(gameObject);
+            transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);
         }
         else
         {
@@ -71,7 +46,8 @@ public class Sun : MonoBehaviour
                 LevelRecorder.Instance.plantSpawner.sun += sunValue;
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
             }).SetLink(gameObject);
-            transform.DOScale(new Vector3(0, 0, 0), 1f).SetLink(gameObject);
+            transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);
         }
+        return true;
     }
 }

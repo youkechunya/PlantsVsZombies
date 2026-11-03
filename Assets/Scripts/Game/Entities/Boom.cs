@@ -33,6 +33,19 @@ public class Boom : MonoBehaviour
 
     private readonly List<BaseCharacter> effectCharacter = new();
 
+    /// <summary>
+    /// 生成一个爆炸
+    /// </summary>
+    /// <param name="boomRadius"></param>
+    /// <param name="owner"></param>
+    /// <param name="enemyLayer"></param>
+    /// <param name="effectRows"></param>
+    /// <param name="damage"></param>
+    /// <param name="damageType"></param>
+    /// <param name="isJalapeno">是否可以销毁冰道</param>
+    /// <param name="radiance">是否拥有光辉效果</param>
+    /// <param name="blockable">该爆炸是否能被挡住</param>
+    /// <param name="attackAllCase">是否能攻击一切（true 代表能直接攻击到包括飞行和遁地）</param>
     public void InitializedBoom(float boomRadius, GameObject owner, LayerMask enemyLayer, HashSet<int> effectRows,
         int damage = 1800, DamageType damageType = DamageType.True, bool isJalapeno = false, bool radiance = false, bool blockable = false, bool attackAllCase = true)
     {
@@ -57,7 +70,8 @@ public class Boom : MonoBehaviour
                 if (owner != null && zombie.charredPlants.Contains(owner))
                     continue;
 
-                if (!attackAllCase && (zombie.flying || (zombie is DiggerZombie digger && digger.digging)))
+                bool isDigging = zombie is DiggerZombie digger && digger.digging;
+                if (!attackAllCase && (zombie.flying || isDigging))
                     continue;
 
                 if (collider.TryGetComponent(out ZamboniZombie zamboni))

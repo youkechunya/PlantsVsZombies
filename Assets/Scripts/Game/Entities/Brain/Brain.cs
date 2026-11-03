@@ -1,8 +1,8 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
-public class Brain : MonoBehaviour
+public class Brain : Collectable
 {
     [SerializeField] private int brainValue;
     public int BrainValue
@@ -13,7 +13,8 @@ public class Brain : MonoBehaviour
             brainValue = value;
             transform.localScale = Vector3.zero;
             transform.DOScale(Vector3.one * Mathf.Min((float)brainValue / 25.0f, 0.8f), 0.5f).SetLink(gameObject);
-            StartCoroutine(AutoCollector());
+            if (GlobalManager.Instance.autoCollect)
+                StartCoroutine(AutoCollector());
         }
     }
 
@@ -23,8 +24,11 @@ public class Brain : MonoBehaviour
         Collect();
     }
 
-    private void Collect()
+    protected override bool Collect()
     {
+        if (!base.Collect())
+            return false;
+
         AudioManager.Instance.sfxPool.PlaySFX("points");
         transform.DOMove(SunManager.Instance.BankCollectorPos, 1f).OnComplete(() =>
         {
@@ -32,5 +36,6 @@ public class Brain : MonoBehaviour
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }).SetLink(gameObject);
         transform.DOScale(new Vector3(0, 0, 0), 1f).SetLink(gameObject);
+        return true;
     }
 }

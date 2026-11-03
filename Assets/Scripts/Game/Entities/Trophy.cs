@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -14,23 +14,38 @@ public class Trophy : MonoBehaviour
 
     bool trigger;
 
-    private void OnTriggerStay2D(Collider2D collision)
+    private bool cursorInside;
+
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (trigger)
-            return;
         if (collision.CompareTag("Cursor"))
-        {
-            if (Input.GetKeyDown(KeyCode.Mouse0))
-            {
-                trigger = true;
-                transform.DOMove(new Vector3(0, 0, 0), 4f).SetLink(gameObject);
-                awardPickUpGrow.transform.DOScale(new Vector3(30, 30, 30), 6f).SetLink(gameObject);
-                awardRays.transform.DOScale(new Vector3(25, 25, 25), 6f).SetLink(gameObject);
-                awardRays.transform.DORotate(new Vector3(0, 0, 1800), 6f, RotateMode.LocalAxisAdd).SetLink(gameObject);
-                AudioManager.Instance.sfxPool.PlaySFX("winmusic");
-                StartCoroutine(WinGame());
-            }
-        }
+            cursorInside = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Cursor"))
+            cursorInside = false;
+    }
+
+    private void Update()
+    {
+        if (trigger || !cursorInside)
+            return;
+
+        if (Input.GetMouseButtonDown(0))
+            PickUp();
+    }
+
+    private void PickUp()
+    {
+        trigger = true;
+        transform.DOMove(Vector3.zero, 4f).SetLink(gameObject);
+        awardPickUpGrow.transform.DOScale(new Vector3(30, 30, 30), 6f).SetLink(gameObject);
+        awardRays.transform.DOScale(new Vector3(25, 25, 25), 6f).SetLink(gameObject);
+        awardRays.transform.DORotate(new Vector3(0, 0, 1800), 6f, RotateMode.LocalAxisAdd).SetLink(gameObject);
+        AudioManager.Instance.sfxPool.PlaySFX("winmusic");
+        StartCoroutine(WinGame());
     }
 
     IEnumerator WinGame()

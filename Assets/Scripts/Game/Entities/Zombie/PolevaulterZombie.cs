@@ -2,22 +2,12 @@
 
 public class PolevaulterZombie : BaseZombie
 {
-    Collider2D coll;
-
     int randomMovingState;
 
     public bool isJump = false;
     bool jumpSound = false;
 
-    public string originTag = "Zombie";
-
     protected string jumpSoundName = "polevault";
-
-    protected override void Awake()
-    {
-        base.Awake();
-        coll = GetComponent<Collider2D>();
-    }
 
     protected override void Initialized()
     {
@@ -84,7 +74,6 @@ public class PolevaulterZombie : BaseZombie
         if (jumpable)
         {
             animator.SetBool("Jump", true);
-            coll.enabled = false;
             if (!jumpSound)
             {
                 jumpSound = true;
@@ -94,7 +83,6 @@ public class PolevaulterZombie : BaseZombie
         else
         {
             animator.SetBool("JumpBlock", true);
-            coll.enabled = false;
             if (!jumpSound)
             {
                 jumpSound = true;
@@ -108,14 +96,13 @@ public class PolevaulterZombie : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX("bonk");
     }
 
-    public void JumpIgnorePlant() => tag = "AbsoluteImmunity";
+    public void JumpIgnorePlant() => flying = true;
 
-    public void ResetTag() => tag = originTag;
+    public void ResetTag() => flying = false;
 
     public void JumpCompleted()
     {
         isJump = true;
-        coll.enabled = true;
     }
 
     public void FallSound()
