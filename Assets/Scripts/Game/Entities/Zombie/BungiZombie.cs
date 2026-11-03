@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+﻿﻿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -93,7 +93,7 @@ public class BungiZombie : BaseZombie
                 cellPosition = GridManager.grid.WorldToCell(position);
             }
         }
-        Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
+        Vector3 moveToPosition = GridManager.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, Row, roofExtraOffset);
@@ -126,7 +126,7 @@ public class BungiZombie : BaseZombie
             Vector2 position = new Vector3(randomX, transform.position.y);
             cellPosition = GridManager.grid.WorldToCell(position);
         }
-        Vector3 moveToPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + spawnOffset;
+        Vector3 moveToPosition = GridManager.GetCellCenterWorld(cellPosition) + spawnOffset;
         if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof)
         {
             float y = Util.CalculateRoofYOffset(moveToPosition.x, Row, roofExtraOffset);

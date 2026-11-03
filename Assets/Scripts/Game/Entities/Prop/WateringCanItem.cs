@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Rendering;
 
 public class WateringCanItem : MonoBehaviour
@@ -14,7 +14,7 @@ public class WateringCanItem : MonoBehaviour
         wateringPlant = plant;
         wateringPlant.wateringCan = this;
         Vector3Int plantPosition = plant.CellPosition;
-        Vector3 position = GridManager.grid.GetCellCenterWorld(plantPosition);
+        Vector3 position = GridManager.GetCellCenterWorld(plantPosition);
         transform.position = position + new Vector3(0.25f, 0.36f);
         if (sortingGroup == null)
             sortingGroup = GetComponent<SortingGroup>();

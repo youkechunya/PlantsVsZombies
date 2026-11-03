@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -300,7 +300,7 @@ public class PlantSpawner : MonoBehaviour
         int maxZombieCount = 0;
         foreach (var position in placeablePositionList)
         {
-            Collider2D[] enemies = Physics2D.OverlapCircleAll(GridManager.grid.GetCellCenterWorld(position), charredPlant.ExplodeRange, charredPlant.enemyLayer);
+            Collider2D[] enemies = Physics2D.OverlapCircleAll(GridManager.GetCellCenterWorld(position), charredPlant.ExplodeRange, charredPlant.enemyLayer);
             int enemiesCount = enemies.Length;
             if (maxZombieCount < enemiesCount)
             {
@@ -470,7 +470,7 @@ public class PlantSpawner : MonoBehaviour
         if (sun - plantSeed[seedIndex].cost < 0) return false;
         if (!GridManager.Instance.PlantPlaceable(plantSeed[seedIndex].prefab.GetComponent<BasePlant>(), cellPosition, true)) return false;
 
-        Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+        Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
         GameObject characterObj = ObjectPool.Instance.GetFromPool(plantSeed[seedIndex].prefab.name);
 
         BasePlant basePlant = characterObj.GetComponent<BasePlant>();

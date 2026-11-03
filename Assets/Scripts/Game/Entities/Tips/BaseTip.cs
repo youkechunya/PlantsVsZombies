@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+﻿﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -155,7 +155,7 @@ public class BaseTip : MonoBehaviour, IReturnable
         if (tips.Count == 0)
             return;
 
-        Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+        Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
         // 使用精确的浮点数中心位置
         Vector3 targetPos = cellCenterWorldPos;
         if (DamageableObject is BaseCharacter character)

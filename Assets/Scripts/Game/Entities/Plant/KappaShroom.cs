@@ -1,6 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class KappaShroom : PuffShroom
 {
@@ -35,6 +33,26 @@ public class KappaShroom : PuffShroom
         if (plant != null)
         {
             plant.buffManager.AddBuff(BuffType.Power, this);
+        }
+    }
+
+    /// <summary>
+    /// 资历提升的特殊变化
+    /// </summary>
+    protected override void SpecialEffect()
+    {
+        if (Elite)
+        {
+            ShootCount = 2;
+            return;
+        }
+        if (upgradeCount == 0)
+        {
+            ShootCount = 1;
+        }
+        else if (upgradeCount == 1)
+        {
+            ShootCount = 2;
         }
     }
 }

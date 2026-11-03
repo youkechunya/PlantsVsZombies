@@ -1,4 +1,4 @@
-﻿using System.Collections;
+﻿﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -134,7 +134,7 @@ public class WheelBarrow : Prop
         cellPosition = GridManager.GetPreciseCell(MainCamera, mousePos);
 
         // 获取格子中心的精确世界坐标（浮点数，用于显示）
-        cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+        cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
 
         if (levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof)
         {

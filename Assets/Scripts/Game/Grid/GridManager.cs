@@ -116,10 +116,17 @@ public class GridManager : MonoBehaviour
     /// </summary>
     private static Grid GetGridForMap(int mapIndex)
     {
-        if (Instance == null || Instance.config == null)
+        if (Instance == null || Instance.config == null || grid == null)
             return grid;
 
-        if (mapIndex == LevelRecorder.Instance.CurrentMap || assistGrid == null)
+        // 关卡还没初始化完（没有 LevelRecorder）时只能退回主网格
+        if (LevelRecorder.Instance == null || assistGrid == null)
+            return grid;
+
+        if (mapIndex < 0 || mapIndex >= Instance.config.gridConfig.grids.Count)
+            return grid;
+
+        if (mapIndex == LevelRecorder.Instance.CurrentMap)
             return grid;
 
         // 已经配置成这张地图了就不用重复设置
@@ -142,6 +149,7 @@ public class GridManager : MonoBehaviour
     /// </summary>
     public static Vector3 GetCellCenterWorld(Vector3Int cell)
     {
+        // 获取地图索引
         int mapIndex = Instance == null || Instance.config == null
             ? -1
             : Util.GetRowInMapIndex(cell.y, Instance.config.gridConfig);
@@ -149,6 +157,7 @@ public class GridManager : MonoBehaviour
         if (mapIndex < 0)
             return grid.GetCellCenterWorld(cell);
 
+        // 获取对应地图的网格世界坐标
         return GetGridForMap(mapIndex).GetCellCenterWorld(cell);
     }
 

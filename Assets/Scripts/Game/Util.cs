@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+﻿﻿using DG.Tweening;
 using System;
 using UnityEngine;
 
@@ -132,7 +132,7 @@ public static class Util
         }
 
         BasePlant basePlant = plant.GetComponent<BasePlant>();
-        Vector3 targetPosition = GridManager.grid.GetCellCenterWorld(cellPosition) + basePlant.spawnOffset;
+        Vector3 targetPosition = GridManager.GetCellCenterWorld(cellPosition) + basePlant.spawnOffset;
 
         if (!basePlant.plantType.HasFlag(PlantType.LilyPad) && !basePlant.plantType.HasFlag(PlantType.Pot))
         {

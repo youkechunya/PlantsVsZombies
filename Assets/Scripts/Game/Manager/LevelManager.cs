@@ -722,7 +722,7 @@ public class LevelManager : MonoBehaviour
                 GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
                 crate.GetComponent<Crate>().CellPosition = cellPosition;
                 crate.GetComponent<Crate>().row = row;
-                crate.transform.position = GridManager.grid.GetCellCenterWorld(cellPosition);
+                crate.transform.position = GridManager.GetCellCenterWorld(cellPosition);
                 GridManager.Instance.AddCrate(cellPosition);
             }
 
@@ -814,7 +814,7 @@ public class LevelManager : MonoBehaviour
                 Crate crateScript = newCrate.GetComponent<Crate>();
                 crateScript.CellPosition = checkPoint;
                 crateScript.row = row;
-                newCrate.transform.position = GridManager.grid.GetCellCenterWorld(checkPoint);
+                newCrate.transform.position = GridManager.GetCellCenterWorld(checkPoint);
                 GridManager.Instance.AddCrate(checkPoint);
             }
         }
@@ -832,7 +832,8 @@ public class LevelManager : MonoBehaviour
             foreach (var plantData in plants)
             {
                 Vector3Int checkPoint = plantData.position;
-                LevelRecorder.Instance.CurrentMap = Util.GetRowInMapIndex(checkPoint.y, levelConfig.gridConfig);
+                // 不要切 CurrentMap —— 切了相机会跟着跳。
+                // DirectPlacement 内部用的 GridManager.GetCellCenterWorld 会按格子自行判断地图。
                 BasePlant basePlant = plantData.plant.GetComponent<BasePlant>();
                 if (!GridManager.Instance.PlantPlaceable(basePlant, checkPoint, false))
                 {

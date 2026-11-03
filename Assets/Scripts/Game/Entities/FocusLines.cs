@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+﻿﻿using UnityEngine;
 
 /// <summary>
 /// 种植时的聚焦线：横线标出所在行，竖线标出所在列。
@@ -58,15 +58,15 @@ public class FocusLines
         Vector3 cellSize = GridManager.grid.cellSize;
 
         // 横线：从本行第一格中心到最后一格中心
-        Vector3 left = GridManager.grid.GetCellCenterWorld(new Vector3Int(0, cell.y, 0));
-        Vector3 right = GridManager.grid.GetCellCenterWorld(new Vector3Int(cols - 1, cell.y, 0));
+        Vector3 left = GridManager.GetCellCenterWorld(new Vector3Int(0, cell.y, 0));
+        Vector3 right = GridManager.GetCellCenterWorld(new Vector3Int(cols - 1, cell.y, 0));
         Vector3 hDir = (right - left).normalized;
         Place(horizontal, left - hDir * (cellSize.x * 0.5f),
                          right + hDir * (cellSize.x * 0.5f));
 
         // 竖线：从本列第一格中心到最后一格中心
-        Vector3 bottom = GridManager.grid.GetCellCenterWorld(new Vector3Int(cell.x, 0, 0));
-        Vector3 top = GridManager.grid.GetCellCenterWorld(new Vector3Int(cell.x, rows - 1, 0));
+        Vector3 bottom = GridManager.GetCellCenterWorld(new Vector3Int(cell.x, 0, 0));
+        Vector3 top = GridManager.GetCellCenterWorld(new Vector3Int(cell.x, rows - 1, 0));
         Vector3 vDir = (top - bottom).normalized;
         Place(vertical, bottom - vDir * (cellSize.y * 0.5f),
                          top + vDir * (cellSize.y * 0.5f));

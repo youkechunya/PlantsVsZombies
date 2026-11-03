@@ -169,7 +169,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         lossArm = false;
         flying = false;
 
-        int armLayer = animator.GetLayerIndex("LostArm");
+        int armLayer = animator.GetLayerIndex("Arm");
         if (armLayer != -1)
             animator.SetLayerWeight(armLayer, 1);
 
@@ -528,7 +528,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         if (IsDead)
             return;
 
-        int armLayer = animator.GetLayerIndex("LostArm");
+        int armLayer = animator.GetLayerIndex("Arm");
         if (armLayer != -1)
             animator.SetLayerWeight(armLayer, 0);
         base.Dead(attacker);

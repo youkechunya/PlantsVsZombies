@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -164,7 +164,7 @@ public class PlantTip : BaseTip
     private void PlacePlant(Vector3Int cellPosition)
     {
         // 获取网格在世界坐标的中心位置
-        Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+        Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
         GameObject characterObj = ObjectPool.Instance.GetFromPool(character.name);
 
         BasePlant baseCharacter = characterObj.GetComponent<BasePlant>();
@@ -336,7 +336,7 @@ public class PlantTip : BaseTip
                     continue;
                 }
                 // 使用精确的浮点数中心位置
-                Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+                Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
                 Vector3 targetPos = cellCenterWorldPos;
                 if (DamageableObject is BaseCharacter character)
                     targetPos += character.spawnOffset;

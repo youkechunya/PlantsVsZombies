@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using UnityEngine;
 
 public class ZombieTip : BaseTip
@@ -177,7 +177,7 @@ public class ZombieTip : BaseTip
                 {
                     cellPosition = new(this.cellPosition.x, i);
                 }
-                Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+                Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
                 Vector3 targetPos = cellCenterWorldPos;
                 if (DamageableObject is BaseCharacter character)
                     targetPos += character.spawnOffset;
@@ -198,7 +198,7 @@ public class ZombieTip : BaseTip
             {
                 cellPosition = this.cellPosition;
             }
-            Vector3 cellCenterWorldPos = GridManager.grid.GetCellCenterWorld(cellPosition);
+            Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
             Vector3 targetPos = cellCenterWorldPos;
             targetPosition = targetPos;
 

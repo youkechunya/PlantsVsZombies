@@ -78,7 +78,9 @@ public class FogManager : MonoBehaviour
             if (gridConfig.grids[i].fogShape == null)
                 continue;
 
-            LevelRecorder.Instance.CurrentMap = i;
+            // 不切 CurrentMap —— 切了相机会跟着跳。
+            // 下面用的格子已经加了地图起始偏移，是全局坐标，
+            // GridManager.GetCellCenterWorld 会自己挑对应的网格。
             GameObject root = new()
             {
                 name = "FogRoot" + i
@@ -103,7 +105,7 @@ public class FogManager : MonoBehaviour
 
                     fog.transform.SetParent(root.transform);
 
-                    Vector3 cellCenter = GridManager.grid.GetCellCenterWorld(new Vector3Int(cell.x, cell.y, 0));
+                    Vector3 cellCenter = GridManager.GetCellCenterWorld(new Vector3Int(cell.x, cell.y, 0));
                     fog.transform.localPosition = cellCenter - new Vector3(0.37f, 0.4f, 0f);
                     fog.transform.localScale = Vector3.one * fogScale;
 
@@ -116,7 +118,6 @@ public class FogManager : MonoBehaviour
 
             root.transform.DOMoveX(0.37f, 2f).OnComplete(() => root.transform.position = new(0.37f, levelConfig.mapConfig.maps[i].mapPosition.y + 0.4f)).SetLink(root);
         }
-        LevelRecorder.Instance.CurrentMap = 0;
     }
 
     public void AddLight(Vector2Int cellPosition)
@@ -152,7 +153,7 @@ public class FogManager : MonoBehaviour
                 Vector2Int cell = new(center.x + dx, center.y + dy);
                 if (!fogDict.TryGetValue(cell, out var _))
                     continue;
-                Vector3 cellWorld = GridManager.grid.GetCellCenterWorld(new Vector3Int(cell.x, cell.y, 0));
+                Vector3 cellWorld = GridManager.GetCellCenterWorld(new Vector3Int(cell.x, cell.y, 0));
                 if ((cellWorld - worldCenter).sqrMagnitude <= radius * radius)
                     results.Add(cell);
             }

@@ -307,6 +307,46 @@ public class ZombieSpawner : MonoBehaviour
             // 进行当前一波
             wave++;
             LevelManager.Instance.CurrentWave++;
+
+            // 墓碑生成判定
+            // 先判断是否自然生成
+            if (levelConfig.naturalTombstone && levelConfig.tombstoneSituation != null)
+            {
+                // 遍历每张地图墓碑生成情况
+                for (int i = 0; i < levelConfig.tombstoneSituation.Count; i++)
+                {
+                    if (i >= levelConfig.gridConfig.grids.Count)
+                        break;
+
+                    var situation = levelConfig.tombstoneSituation[i];
+                    // 判断是否可以生成墓碑
+                    if (situation.tombstoneSpawnEveryWaves <= 0)
+                        continue;
+                    if (wave % situation.tombstoneSpawnEveryWaves != 0)
+                        continue;
+
+                    // 如果该地图不自然生成墓碑就跳过
+                    if (situation.tombstonePerSpawn <= 0)
+                        continue;
+
+                    if (situation.tombstoneSpawnCols == null || situation.tombstoneSpawnCols.Count < 2)
+                        continue;
+
+                    GridConfig.Grid mapGrid = levelConfig.gridConfig.grids[i];
+
+                    int colMin = mapGrid.topLeftCorner.y + situation.tombstoneSpawnCols[0];
+                    int colMax = mapGrid.topLeftCorner.y + situation.tombstoneSpawnCols[1];
+                    int rowMin = mapGrid.topLeftCorner.x;
+                    int rowMax = mapGrid.bottomRightCorner.x;
+
+                    for (int j = 0; j < situation.tombstonePerSpawn; j++)
+                    {
+                        if (!TombstoneManager.Instance.SpawnInRange(colMin, colMax, rowMin, rowMax))
+                            break;
+                    }
+                }
+            }
+
             // 重置下一波出现时间
             nextWaveRemain = Random.Range(waveIntervalMin, waveIntervalMax);
             // 获取当前波僵尸情况
@@ -348,11 +388,6 @@ public class ZombieSpawner : MonoBehaviour
             playerSummonZombieList.Clear();
             StartCoroutine(OnWaveMoving());
         }
-    }
-
-    private void SpawnTombstone()
-    {
-
     }
 
     /// <summary>

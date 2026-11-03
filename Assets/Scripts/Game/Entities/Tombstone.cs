@@ -72,13 +72,13 @@ public class Tombstone : MonoBehaviour
         {
             zombieConfig.SetInsideMask();
         }
-        if (bewitched)
-            zombieConfig.buffManager.AddBuff(BuffType.Bewitched, null);
         zombie.transform.position = spawnPoint + new Vector3(0.1f, -1f);
         zombie.transform.DOMoveY(spawnPoint.y, 1f).OnComplete(() =>
         {
             zombie.transform.SetParent(ObjectPool.Instance.transform);
             zombieConfig.WaitingStart = false;
+            if (bewitched)
+                zombieConfig.buffManager.AddBuff(BuffType.Bewitched, null);
             if (zombieConfig is RegularZombie regularZombie)
             {
                 regularZombie.poolMask.SetActive(true);
