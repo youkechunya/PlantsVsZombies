@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SoldierPea : StraightShotPlant
 {
@@ -8,12 +9,12 @@ public class SoldierPea : StraightShotPlant
 
     protected bool deploy;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         deploy = false;
         movable = true;
         sandbag.SetActive(deploy);
-        base.Initialized();
     }
 
     protected override void Update()
@@ -23,11 +24,11 @@ public class SoldierPea : StraightShotPlant
         if (deploy)
             return;
 
-        if (!cursorFocus)
+        if (!PointerOnSelf)
             return;
 
         UpdateLight(3f);
-        if (Input.GetMouseButtonDown(0))
+        if (PointerInput.PressedThisFrame)
         {
             deploy = true;
             movable = false;

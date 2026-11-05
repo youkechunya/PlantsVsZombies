@@ -19,12 +19,12 @@ public class FumeShroom : FumePlant
         }
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         attack.baseValue = 20;
         ParticleColorChanger(normalColor);
         ParticleManage(false);
-        base.Initialized();
     }
 
     protected override void Update()

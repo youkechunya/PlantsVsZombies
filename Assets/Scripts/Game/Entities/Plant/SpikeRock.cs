@@ -10,10 +10,10 @@ public class SpikeRock : Caltrop
     private readonly float bulletDuration = 1.5f;
     private float currentTime = 1.5f;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         baseDamage = 40;
-        base.Initialized();
     }
 
     public override void Attack()

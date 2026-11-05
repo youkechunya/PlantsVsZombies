@@ -17,10 +17,10 @@ public class SplitPea : StraightShotPlant
 
     [SerializeField] private GameObject splitPea;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         currentSplitShootCount = 0;
-        base.Initialized();
     }
 
     protected override void Update()

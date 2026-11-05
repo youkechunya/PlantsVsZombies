@@ -1,6 +1,4 @@
-using UnityEngine;
-
-public class PoisonPea : FirePea
+﻿public class PoisonPea : FirePea
 {
     protected override void BeforeHitEffect(BaseCharacter beHitObject)
     {

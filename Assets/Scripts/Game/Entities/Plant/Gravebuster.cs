@@ -11,10 +11,10 @@ public class Gravebuster : BasePlant
     [SerializeField] private ParticleSystem rock;
     [SerializeField] private ParticleSystem dirt;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         chomping = false;
-        base.Initialized();
     }
 
     protected override void UpdateAction() { }

@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,8 +53,9 @@ public class WallNut : BasePlant
         UpdateSpeed();
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         if (spriteList.Count == 0)
         {
             CacheRenderers();
@@ -63,7 +64,6 @@ public class WallNut : BasePlant
         Health = (int)maxHealth.GetValue();
         currentTime = getExpDuration;
         OnHealthChanged();
-        base.Initialized();
     }
 
     protected override void UpdateAction() { }

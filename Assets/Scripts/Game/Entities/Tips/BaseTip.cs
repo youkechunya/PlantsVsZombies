@@ -1,4 +1,4 @@
-﻿﻿using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -113,7 +113,7 @@ public class BaseTip : MonoBehaviour, IReturnable
             return;
 
         // 获取鼠标的世界坐标
-        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = MainCamera.ScreenToWorldPoint(PointerInput.Position);
         mousePos.z = 0;
         if (onRoof)
         {
@@ -181,7 +181,7 @@ public class BaseTip : MonoBehaviour, IReturnable
             return;
         }
 
-        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = MainCamera.ScreenToWorldPoint(PointerInput.Position);
         mousePos.z = 0;
         transform.position = mousePos;
         cellPosition = GridManager.GetPreciseCell(MainCamera, mousePos);
@@ -215,7 +215,7 @@ public class BaseTip : MonoBehaviour, IReturnable
     /// </summary>
     private void UpdatePointerState()
     {
-        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = MainCamera.ScreenToWorldPoint(PointerInput.Position);
         mousePos.z = 0;
         transform.position = mousePos;
         cellPosition = GridManager.GetPreciseCell(MainCamera, mousePos);

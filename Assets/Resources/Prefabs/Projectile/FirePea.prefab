@@ -97,6 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55385932e8851d44d96fd58efdd201e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moveSpeed: 5
   baseDamage: 40
   enemyLayer:
     serializedVersion: 2
@@ -108,7 +109,6 @@ MonoBehaviour:
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  targetObj: {fileID: 0}
   damageType: 0
   shooter: {fileID: 0}
   row: 0
@@ -118,6 +118,8 @@ MonoBehaviour:
   changeRowPosition: 0
   unchangeable: 0
   turnSpeed: 360
+  explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
+  explosionRange: 1.5
 --- !u!1 &2435041479206047973
 GameObject:
   m_ObjectHideFlags: 0

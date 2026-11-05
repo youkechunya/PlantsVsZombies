@@ -13,12 +13,12 @@ public class Pumpkin : WallNut
         base.Awake();
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         recoverDuration = 3f;
         recoverPerTime = 10;
         sortingGroup.enabled = false; 
-        base.Initialized();
     }
 
     public override void ReturnToPool()

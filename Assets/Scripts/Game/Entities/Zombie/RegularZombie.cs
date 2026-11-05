@@ -15,9 +15,9 @@ public class RegularZombie : BaseZombie
 
     protected bool detecting = true;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         randomMovingState = Random.Range(0, 2);
         animator.SetFloat("Moving", randomMovingState);
         currentDoorExist = hasScreenDoor;

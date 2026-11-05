@@ -85,8 +85,8 @@ public class TombstoneManager : MonoBehaviour
         stone.row = position.y;
 
         Vector3 target = GridManager.GetCellCenterWorld(position);
-        obj.transform.position = target;
         GridManager.Instance.AddTombstone(stone, position);
+        obj.transform.position = target + new Vector3(-0.05f, 0.1f);
     }
 
     /// <summary>

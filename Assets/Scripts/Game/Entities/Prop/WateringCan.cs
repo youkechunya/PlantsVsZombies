@@ -12,7 +12,7 @@ public class WateringCan : Prop
 
     private void Start()
     {
-        InputAction use = InputManager.Instance.gameInput.Shovel.Remove;
+        InputAction use = InputManager.Instance.gameInput.WateringCan.Watering;
 
         if (MobileMode)
         {
@@ -24,7 +24,7 @@ public class WateringCan : Prop
             use.performed += Watering;
         }
 
-        InputManager.Instance.gameInput.Shovel.Cancel.performed += Cancel;
+        InputManager.Instance.gameInput.WateringCan.Cancel.performed += Cancel;
     }
 
     private void OnUsePress(InputAction.CallbackContext _)
@@ -42,7 +42,7 @@ public class WateringCan : Prop
 
     private void OnDestroy()
     {
-        InputAction use = InputManager.Instance.gameInput.Shovel.Remove;
+        InputAction use = InputManager.Instance.gameInput.WateringCan.Watering;
 
         if (MobileMode)
         {

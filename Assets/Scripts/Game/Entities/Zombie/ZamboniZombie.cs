@@ -97,9 +97,9 @@ public class ZamboniZombie : BaseZombie
         ice.SetPosition(1, new Vector3(0, 0, 0));
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         // 重置标记
         beDestroyByJalapeno = false;
         caltrop = false;

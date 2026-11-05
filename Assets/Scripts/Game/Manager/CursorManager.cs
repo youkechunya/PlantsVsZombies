@@ -38,7 +38,7 @@ public class CursorManager : MonoBehaviour
         // 将系统鼠标隐藏
         Cursor.visible = false;
         // 鼠标偏移
-        Vector3 mousePosition = Input.mousePosition + new Vector3(58.5f * transform.localScale.x, -95.5f * transform.localScale.x);
+        Vector3 mousePosition = PointerInput.Position + new Vector2(58.5f * transform.localScale.x, -95.5f * transform.localScale.x);
         transform.position = mousePosition;
         // 悬浮检测
         DetectHover();
@@ -47,7 +47,7 @@ public class CursorManager : MonoBehaviour
     private void DetectHover()
     {
         // 更新射线检测的起点位置
-        pointerData.position = Input.mousePosition;
+        pointerData.position = PointerInput.Position;
 
         results.Clear();
         // 射线检测（传入 pointerData 并将结果输出到 results）

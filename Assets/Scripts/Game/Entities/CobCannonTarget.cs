@@ -25,13 +25,13 @@ public class CobCannonTarget : MonoBehaviour
     {
         if (this != null && gameObject != null)
         {
-            Vector3 mousePosition = Input.mousePosition;
+            Vector3 mousePosition = PointerInput.Position;
             Vector3 targetPos = MainCamera.ScreenToWorldPoint(mousePosition);
             targetPos.z = 0;
             transform.position = targetPos;
         }
 
-        if (Input.GetMouseButtonDown(0))
+        if (PointerInput.PressedThisFrame)
         {
             if (!firstClick)
             {

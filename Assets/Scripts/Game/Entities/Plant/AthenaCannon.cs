@@ -23,7 +23,7 @@ public class AthenaCannon : StraightShotPlant
 
     protected override bool Detected(Vector2 dir)
     {
-        var list = detector.DetectInCircle(detectedRange, enemyLayer,belongMap);
+        var list = detector.DetectInCircle(detectedRange, enemyLayer, belongMap);
         target = null;
         if (list != null && list.Count != 0)
         {
@@ -59,11 +59,11 @@ public class AthenaCannon : StraightShotPlant
         return target != null;
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         shootDurationMin = 5.2f;
         shootDurationMax = 5.8f;
-        base.Initialized();
     }
 
     protected override void ProjectileInitialized()
@@ -98,14 +98,16 @@ public class AthenaCannon : StraightShotPlant
 
     public override void GetPowerBuff()
     {
-        if (powerTip != null)
-            powerTip.SetActive(true);
+        if (buffManager.ExistBuff(BuffType.MercuryPower))
+            if (powerTip != null)
+                powerTip.SetActive(true);
     }
 
     public override void LostPowerBuff()
     {
-        if (powerTip != null)
-            powerTip.SetActive(false);
+        if (buffManager.ExistBuff(BuffType.MercuryPower))
+            if (powerTip != null)
+                powerTip.SetActive(false);
     }
 
     protected override void SpecialEffect()

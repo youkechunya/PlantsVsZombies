@@ -26,18 +26,19 @@ public class DiggerZombie : BaseZombie
         base.ReturnToPool();
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         animator.SetBool("Moving", true);
         digging = true;
         rotate = true;
         Spawnable = false;
         spawnIndex = 0;
         hasPickaxe = true;
+        // 先隐藏这俩层级，不然地下的矿工会出现地上的手臂和镐子浮空的情况
         int lostPickaxeLayer = animator.GetLayerIndex("LostPickaxe");
         animator.SetLayerWeight(lostPickaxeLayer, 0);
-        int lostArmLayer = animator.GetLayerIndex("Arm");
+        int lostArmLayer = animator.GetLayerIndex(armLayerName);
         animator.SetLayerWeight(lostArmLayer, 0);
         OnIronItemLost += OnPickaxeLost;
         slowable = false;
@@ -50,10 +51,13 @@ public class DiggerZombie : BaseZombie
         animator.SetBool("Moving", false);
     }
 
-    protected void ArmAnimator()
+    /// <summary>
+    /// 显示手臂层级
+    /// </summary>
+    protected void ShowArmAnimator()
     {
-        int lostArmLayer = animator.GetLayerIndex("Arm");
-        animator.SetLayerWeight(lostArmLayer, 1);
+        int armLayer = animator.GetLayerIndex(armLayerName);
+        animator.SetLayerWeight(armLayer, 1);
     }
 
     protected override void UpdateWalking()

@@ -14710,7 +14710,7 @@ AnimationClip:
     intParameter: 0
     messageOptions: 0
   - time: 2.4375
-    functionName: ArmAnimator
+    functionName: ShowArmAnimator
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

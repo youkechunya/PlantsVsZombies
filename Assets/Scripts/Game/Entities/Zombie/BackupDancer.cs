@@ -36,9 +36,9 @@ public class BackupDancer : BaseZombie
         }
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         if (OnBewitched == null)
             OnBewitched += LostControl;
         animator.SetBool("Moving", true);

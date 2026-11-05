@@ -12,10 +12,10 @@ public class Tanglekelp : BasePlant
     public float alivePercent = 0;
     private GameObject target;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         isSpawn = false;
-        base.Initialized();
     }
 
     protected override void UpdateAction() { }

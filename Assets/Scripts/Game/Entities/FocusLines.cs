@@ -1,4 +1,4 @@
-﻿﻿using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// 种植时的聚焦线：横线标出所在行，竖线标出所在列。
@@ -6,7 +6,7 @@
 public class FocusLines
 {
     // 线条粗细
-    private const float LineThickness = 0.72f;
+    private const float LineThickness = 0.75f;
     // 线条颜色
     private static readonly Color LineColor = new(1f, 1f, 1f, 0.3f);
 

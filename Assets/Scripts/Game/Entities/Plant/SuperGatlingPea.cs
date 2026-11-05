@@ -82,8 +82,8 @@ public class SuperGatlingPea : StraightShotPlant
             {
                 UltimateMove();
             }
-            ShootCompleted = true;
         }
+        ShootCompleted = true;
         ShootDuration = Random.Range(shootDurationMin, shootDurationMax) / shootSpeed;
         currentShootCount = 0;
         if (ultimateMoving)

@@ -394,14 +394,6 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            WinGame();
-        }
-    }
-
     private void WinGame()
     {
         AudioManager.Instance.sfxPool.PlaySFX("ucheer");

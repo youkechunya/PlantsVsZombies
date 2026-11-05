@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class YetiZombie : BaseZombie
 {
@@ -6,12 +6,12 @@ public class YetiZombie : BaseZombie
     float currentTime;
     bool isBack;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         isBack = false;
         randomBackTime = Random.Range(5f, 12f);
         currentTime = randomBackTime;
-        base.Initialized();
         animator.SetBool("Moving", true);
     }
 

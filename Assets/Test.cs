@@ -15,7 +15,7 @@ public class Test : MonoBehaviour
     {
 
         // 获取鼠标的世界坐标
-        mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = Camera.main.ScreenToWorldPoint(PointerInput.Position);
         mousePos.z = 0;
 
         // 获取精确的格子坐标（基于距离检测）

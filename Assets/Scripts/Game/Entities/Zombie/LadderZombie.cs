@@ -15,9 +15,9 @@ public class LadderZombie : BaseZombie
     }
 
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         animator.SetBool("Moving", true);
         animator.SetBool(ladderHash, true);
         OnArmorBreak += BreakLadder;

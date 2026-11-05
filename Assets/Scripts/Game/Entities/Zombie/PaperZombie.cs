@@ -1,12 +1,12 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PaperZombie : BaseZombie
 {
     protected bool paperExist = true;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         animator.SetBool("Moving", true);
         animator.SetBool("Angry", false);
         paperExist = true;

@@ -1,12 +1,12 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BalloonZombie : BaseZombie
 {
     [SerializeField] protected LayerMask poolLayer;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         flying = true;
         AudioManager.Instance.sfxPool.PlaySFX("ballooninflate");
         OnArmorBreak += BreakArmor;

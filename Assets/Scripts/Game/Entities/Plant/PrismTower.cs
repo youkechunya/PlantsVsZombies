@@ -63,11 +63,11 @@ public class PrismTower : StraightShotPlant
 
     protected override void ProjectileInitialized() { }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
         shootDurationMin = 3.86f;
         shootDurationMax = 4f;
-        base.Initialized();
+        base.ExtraInitialized();
 
         if (!allTowers.Contains(this))
             allTowers.Add(this);

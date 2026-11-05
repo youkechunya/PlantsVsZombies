@@ -17,12 +17,12 @@ public class BlizzardShooter : StraightShotPlant
 
     protected override bool AntiAirAndGround => true;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         onlyAntiAir = true;
         shootDurationMin = 0.5f;
         shootDurationMax = 0.8f;
-        base.Initialized();
     }
 
     protected override void ProjectileInitialized()

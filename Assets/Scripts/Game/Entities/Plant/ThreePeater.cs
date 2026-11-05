@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ThreePeater : StraightShotPlant
 {
@@ -29,10 +30,10 @@ public class ThreePeater : StraightShotPlant
         base.Awake();
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         levelConfig = FindAnyObjectByType<LevelManager>().levelConfig;
-        base.Initialized();
     }
 
     protected override void ChangeRowEvent()
@@ -48,11 +49,11 @@ public class ThreePeater : StraightShotPlant
         if (veterancySystem.Rank != 2)
             return;
 
-        if (!cursorFocus)
+        if (!PointerOnSelf)
             return;
 
         UpdateLight(3f);
-        if (Input.GetMouseButtonDown(0))
+        if (PointerInput.PressedThisFrame)
         {
             ChangePea();
             GameObject shining = ObjectPool.Instance.GetFromPool("Shining");

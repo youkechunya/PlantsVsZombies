@@ -104,6 +104,8 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     [SerializeField] protected Transform armTransform;
     [SerializeField] private float armScale = 1f;
     [SerializeField] private Sprite armSprite;
+    protected readonly string armLayerName = "Arm";
+    protected readonly int lostArmHash = Animator.StringToHash("LostArm");
 
     public bool hasArmor;
     /// <summary>
@@ -159,8 +161,9 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         groundDetectedPosition = transform.Find("GroundDetectedPosition");
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         attack.baseValue = 50;
 
         armor = GetComponent<Armor>();
@@ -169,18 +172,18 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         lossArm = false;
         flying = false;
 
-        int armLayer = animator.GetLayerIndex("Arm");
+        int armLayer = animator.GetLayerIndex(armLayerName);
         if (armLayer != -1)
             animator.SetLayerWeight(armLayer, 1);
+
+        if (Util.HasParameter(animator, armLayerName))
+            animator.SetBool(lostArmHash, false);
 
         if (characterConfig.hasCriticalHealth)
         {
             lossArmHP = (int)(maxHealth.GetValue() * 2 / 3);
             deadHP = (int)(maxHealth.GetValue() / 3);
         }
-
-        if (Util.HasParameter(animator, "LostArm"))
-            animator.SetBool("LostArm", false);
 
         if (upgradeCount != 2)
             Elite = false;
@@ -204,7 +207,6 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         attackSound = "chomp" + randomEatingSound;
 
         deadEdge = LevelManager.Instance.levelConfig.gridConfig.grids[0].bottomRightCorner.y;
-        base.Initialized();
     }
 
     protected override void Update()
@@ -470,7 +472,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
                     lossArm = true;
                     if (armSprite != null)
                     {
-                        animator.SetBool("LostArm", lossArm);
+                        animator.SetBool(lostArmHash, lossArm);
                         LossArm();
                     }
                 }
@@ -528,10 +530,13 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         if (IsDead)
             return;
 
-        int armLayer = animator.GetLayerIndex("Arm");
+        int armLayer = animator.GetLayerIndex(armLayerName);
         if (armLayer != -1)
             animator.SetLayerWeight(armLayer, 0);
         base.Dead(attacker);
+        if (Util.HasParameter(animator, armLayerName))
+            animator.SetBool(lostArmHash, false);
+        animator.Update(0f);
 
         DeadInWaveInfluence();
         DeadInfluentToLevel(attacker);

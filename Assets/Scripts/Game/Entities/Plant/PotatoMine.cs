@@ -67,12 +67,12 @@ public class PotatoMine : BasePlant, IAttackableCharacter
     [field: SerializeField]
     public DamageModifier DamageModifier { get; set; }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         ResetState();
         timer = 0f;
         growCoroutine = StartCoroutine(WaitForGrow());
-        base.Initialized();
     }
 
     protected override void Update()

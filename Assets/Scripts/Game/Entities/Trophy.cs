@@ -14,27 +14,34 @@ public class Trophy : MonoBehaviour
 
     bool trigger;
 
-    private bool cursorInside;
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Cursor"))
-            cursorInside = true;
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Cursor"))
-            cursorInside = false;
-    }
-
     private void Update()
     {
-        if (trigger || !cursorInside)
+        if (trigger)
             return;
 
-        if (Input.GetMouseButtonDown(0))
+        // 只在按着的时候判定
+        if (!PointerInput.Pressed)
+            return;
+
+        Camera cam = Camera.main;
+        if (cam == null)
+            return;
+
+        Vector2 world = cam.ScreenToWorldPoint(PointerInput.Position);
+
+        Collider2D[] hits = Physics2D.OverlapPointAll(world);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (hits[i] == null)
+                continue;
+
+            // 碰撞体挂在子物体上也算
+            if (!hits[i].transform.IsChildOf(transform))
+                continue;
+
             PickUp();
+            return;
+        }
     }
 
     private void PickUp()

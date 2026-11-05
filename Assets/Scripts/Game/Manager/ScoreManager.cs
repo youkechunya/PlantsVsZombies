@@ -18,10 +18,10 @@ public class ScoreManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            board.SetActive(!board.activeInHierarchy);
-        }
+        //if (Input.GetKeyDown(KeyCode.F))
+        //{
+        //    board.SetActive(!board.activeInHierarchy);
+        //}
     }
 
     private readonly Dictionary<Type, TMP_Text> scoreTextDict = new();

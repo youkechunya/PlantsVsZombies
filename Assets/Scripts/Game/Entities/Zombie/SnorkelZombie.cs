@@ -6,9 +6,9 @@ public class SnorkelZombie : BaseZombie
 
     [SerializeField] protected LayerMask poolLayer;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         isJump = false;
         animator.SetBool("Moving", true);
     }

@@ -472,9 +472,9 @@ public class BaseCharacter : DamageableObject
         initial = false;
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         // 重置 buff 状态
         getArmor = false;
         getFirepower = false;
@@ -525,6 +525,7 @@ public class BaseCharacter : DamageableObject
 
         if (Util.HasParameter(animator, "Idle") && Util.GetParameterType(animator, "Idle") == AnimatorControllerParameterType.Trigger)
             animator.SetTrigger("Idle");
+
     }
 
     private void ClearBuffIcon()

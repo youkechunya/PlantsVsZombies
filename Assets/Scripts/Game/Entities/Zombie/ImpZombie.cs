@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ImpZombie : BaseZombie
 {
@@ -9,9 +9,9 @@ public class ImpZombie : BaseZombie
         animator.SetBool("Moving", false);
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         animator.SetBool("Moving", true);
     }
 
@@ -26,5 +26,8 @@ public class ImpZombie : BaseZombie
     {
         int random = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"imp{random}");
+        flying = true;
     }
+
+    public void EndFly() => flying = false;
 }

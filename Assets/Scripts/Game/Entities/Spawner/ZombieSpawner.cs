@@ -238,10 +238,10 @@ public class ZombieSpawner : MonoBehaviour
         // 下一波倒计时
         nextWaveRemain -= Time.deltaTime;
 
-        if (Input.GetKeyDown(KeyCode.M))
-        {
-            RandomSpawnZombie(GetWaveZombie());
-        }
+        //if (Input.GetKeyDown(KeyCode.M))
+        //{
+        //    RandomSpawnZombie(GetWaveZombie());
+        //}
     }
 
     protected Coroutine delayCoroutine, spawnZombieCoroutine;

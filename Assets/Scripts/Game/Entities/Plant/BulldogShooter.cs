@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BulldogShooter : StraightShotPlant
 {
@@ -31,11 +32,11 @@ public class BulldogShooter : StraightShotPlant
     {
         base.Update();
 
-        if (!cursorFocus)
+        if (!PointerOnSelf)
             return;
 
         UpdateLight(3f);
-        if (Input.GetMouseButtonDown(0))
+        if (PointerInput.PressedThisFrame)
         {
             deploy = !deploy;
             animator.SetBool(deployHash, deploy);

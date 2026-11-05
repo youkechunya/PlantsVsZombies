@@ -4,9 +4,9 @@ public class DolphinriderZombie : PolevaulterZombie
 {
     [SerializeField] private LayerMask poolLayer;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         AudioManager.Instance.sfxPool.PlaySFX("dolphin_appears");
         jumpSoundName = "dolphin_before_jumping";
     }

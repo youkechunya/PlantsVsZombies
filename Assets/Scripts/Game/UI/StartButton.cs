@@ -28,12 +28,6 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         zombieRemainText.SetActive(false);
     }
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.K))
-            SpawnCleaner();
-    }
-
     public void OnPointerEnter(PointerEventData eventData)
     {
         startLight.SetActive(true);

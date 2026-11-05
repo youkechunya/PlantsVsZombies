@@ -1,4 +1,4 @@
-﻿﻿using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -127,7 +127,7 @@ public class WheelBarrow : Prop
     private void UpdateCellPosition()
     {
         // 获取鼠标的世界坐标
-        mousePos = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePos = MainCamera.ScreenToWorldPoint(PointerInput.Position);
         mousePos.z = 0;
 
         // 获取精确的格子坐标（基于距离检测）
@@ -219,7 +219,7 @@ public class WheelBarrow : Prop
         if (plant.plantType.HasFlag(PlantType.Gravebuster) ||
             plant.plantType.HasFlag(PlantType.LilyPad) ||
             plant.plantType.HasFlag(PlantType.Aquatic) ||
-            plant.plantType.HasFlag(PlantType.LowFly) || 
+            plant.plantType.HasFlag(PlantType.LowFly) ||
             plant.plantType.HasFlag(PlantType.HighFly))
         {
             return false;

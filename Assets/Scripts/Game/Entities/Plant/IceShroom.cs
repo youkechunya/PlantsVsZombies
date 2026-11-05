@@ -18,10 +18,10 @@ public class IceShroom : BasePlant
         IsInvincible = true;
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         readyEffect = false;
-        base.Initialized();
     }
 
     protected override void UpdateAction() { }

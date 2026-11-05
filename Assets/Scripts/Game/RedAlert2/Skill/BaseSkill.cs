@@ -14,6 +14,8 @@ public class BaseSkill : MonoBehaviour
     public LayerMask playerLayer;
     public LayerMask enemyLayer;
 
+    private static readonly bool MobileMode = Application.isMobilePlatform;
+
     protected virtual void Awake()
     {
         mainCamera = Camera.main;
@@ -25,11 +27,7 @@ public class BaseSkill : MonoBehaviour
         if (place)
             return;
 
-        // 获取鼠标的世界坐标
-        mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-        mousePos.z = 0;
-        // 更新当前位置
-        transform.position = mousePos;
+        MoveTip(default);
     }
 
     protected virtual void OnDisable()
@@ -51,6 +49,31 @@ public class BaseSkill : MonoBehaviour
         place = false;
         // 订阅事件
         SubscribeEvents();
+    }
+
+    public void MoveTip(InputAction.CallbackContext _)
+    {
+        // 获取鼠标的世界坐标
+        mousePos = mainCamera.ScreenToWorldPoint(PointerInput.Position);
+        mousePos.z = 0;
+        // 更新当前位置
+        transform.position = mousePos;
+    }
+
+    /// <summary>
+    /// 手机：按下只是把目标挪到手指下，不释放技能
+    /// </summary>
+    private void OnPress(InputAction.CallbackContext ctx)
+    {
+        MoveTip(ctx);
+    }
+
+    /// <summary>
+    /// 手机：松手才真正释放
+    /// </summary>
+    private void OnRelease(InputAction.CallbackContext ctx)
+    {
+        Place(ctx);
     }
 
     public virtual void Place(InputAction.CallbackContext ctx)
@@ -98,14 +121,32 @@ public class BaseSkill : MonoBehaviour
 
     private void SubscribeEvents()
     {
-        InputManager.Instance.gameInput.PlaceableObj.Place.performed += Place;
+        if (MobileMode)
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.started += OnPress;
+            InputManager.Instance.gameInput.PlaceableObj.Place.canceled += OnRelease;
+        }
+        else
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.performed += Place;
+        }
+
         InputManager.Instance.gameInput.PlaceableObj.Cancel.performed += Cancel;
         InputManager.Instance.SwitchToPlaceableObj();
     }
 
     private void UnSubscribeEvents()
     {
-        InputManager.Instance.gameInput.PlaceableObj.Place.performed -= Place;
+        if (MobileMode)
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.started -= OnPress;
+            InputManager.Instance.gameInput.PlaceableObj.Place.canceled -= OnRelease;
+        }
+        else
+        {
+            InputManager.Instance.gameInput.PlaceableObj.Place.performed -= Place;
+        }
+
         InputManager.Instance.gameInput.PlaceableObj.Cancel.performed -= Cancel;
         InputManager.Instance.DisableAll();
     }

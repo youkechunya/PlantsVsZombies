@@ -34,11 +34,11 @@ public class SunShroom : SunFlower
         base.Awake();
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         eachSunCost = 15;
         transform.localScale = new Vector3(0.36f, 0.36f, 0.36f);
-        base.Initialized();
     }
 
     protected override void Update()

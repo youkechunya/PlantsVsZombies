@@ -5,9 +5,9 @@ public abstract class FumePlant : AttackerPlant
 {
     [SerializeField] protected ParticleSystem[] particles;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         ParticleManage(false);
     }
 

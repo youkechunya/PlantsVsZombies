@@ -6,9 +6,9 @@ public class FootballZombie : BaseZombie
 
     [SerializeField] private ZombieData blackFootball;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         firstAttack = 0;
         animator.SetBool("Moving", true);
     }

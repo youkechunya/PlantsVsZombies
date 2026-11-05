@@ -219,7 +219,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
 
         isCoolingDown = true;
         currentCooldown = cooldown;
-        cooldownRemain.gameObject.SetActive(true);
+        if (cooldownRemain != null)
+            cooldownRemain.gameObject.SetActive(true);
     }
 
     public virtual void OnPointerEnter(PointerEventData eventData)

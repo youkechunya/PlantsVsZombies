@@ -65,9 +65,9 @@ public class BossDriver : BaseZombie
 
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         nextMoveDownActions = Random.Range(minActions, maxActions);
         currentTime = Random.Range(minActionDuration, maxActionDuration);
         currentActionIndex = 0;

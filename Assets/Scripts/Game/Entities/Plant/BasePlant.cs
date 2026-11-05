@@ -38,11 +38,11 @@ public abstract class BasePlant : BaseCharacter
 
     [HideInInspector] public WateringCanItem wateringCan;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         ChangeState(PlantState.Idle);
         movable = true;
-        base.Initialized();
     }
 
     protected override void Update()

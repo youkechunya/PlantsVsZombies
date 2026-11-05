@@ -19,12 +19,12 @@ public class Squash : BasePlant, IAttackableCharacter
         coll = GetComponent<Collider2D>();
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         attackTrigger = false;
         coll.enabled = true;
         IsInvincible = false;
-        base.Initialized();
     }
 
     protected override void UpdateAction()

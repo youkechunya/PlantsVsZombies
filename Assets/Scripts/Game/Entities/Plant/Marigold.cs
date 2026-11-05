@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class Marigold : SunFlower
@@ -7,11 +7,11 @@ public class Marigold : SunFlower
     private float veteranProbability;
     private float eliteProbability;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         cooldownMin = 46.6f;
         cooldownMax = 50f;
-        base.Initialized();
     }
 
     protected override void ProduceSun()

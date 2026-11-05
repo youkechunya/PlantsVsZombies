@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CobCannon : BasePlant, IAttackableCharacter
 {
@@ -25,23 +26,45 @@ public class CobCannon : BasePlant, IAttackableCharacter
     [field: SerializeField]
     public DamageModifier DamageModifier { get; set; }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         currentTime = 6.25f;
-        base.Initialized();
     }
 
     protected override void Update()
     {
         base.Update();
-        if (Input.GetMouseButtonDown(1))
-        {
-            if (targetObj != null)
-            {
-                GameEvents.OnReturnToPool(targetObj.name, targetObj);
-                targetObj = null;
-            }
-        }
+
+        if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+            CancelTarget();
+
+        TryPickTarget();
+    }
+
+    // 按下的那一帧直接查指针有没有点在自己身上。
+    private void TryPickTarget()
+    {
+        if (targetObj != null || !loaded)
+            return;
+
+        if (!PointerInput.PressedThisFrame)
+            return;
+
+        if (!PointerInput.IsPointerOver(transform))
+            return;
+
+        targetObj = ObjectPool.Instance.GetFromPool(targetPrefab.name);
+        targetObj.GetComponent<CobCannonTarget>().cobCannon = this;
+    }
+
+    private void CancelTarget()
+    {
+        if (targetObj == null)
+            return;
+
+        GameEvents.OnReturnToPool(targetObj.name, targetObj);
+        targetObj = null;
     }
 
     protected override void UpdateAction()
@@ -60,22 +83,6 @@ public class CobCannon : BasePlant, IAttackableCharacter
         }
         loaded = true;
         animator.SetBool("Loading", true);
-    }
-
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        if (targetObj != null)
-            return;
-        if (!loaded)
-            return;
-        if (collision.CompareTag("Cursor"))
-        {
-            if (Input.GetMouseButtonDown(0))
-            {
-                targetObj = ObjectPool.Instance.GetFromPool(targetPrefab.name);
-                targetObj.GetComponent<CobCannonTarget>().cobCannon = this;
-            }
-        }
     }
 
     protected void Shoot()

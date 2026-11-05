@@ -1,5 +1,6 @@
 ﻿using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Collectable : MonoBehaviour
 {
@@ -62,20 +63,22 @@ public class Collectable : MonoBehaviour
         if (aliveTime >= blinkStart)
             Blink();
 
-        // 手指按住并且停在阳光上就收集（划过去也能收）
-        if (cursorFocus && Input.GetMouseButton(0))
+        if (!PointerInput.Pressed)
+            return;
+
+        if (cursorFocus || PointerInput.IsPointerOver(transform))
             Collect();
     }
 
     protected void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Cursor"))
+        if (collision.CompareTag(Util.cursorTag))
             cursorFocus = true;
     }
 
     protected void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.CompareTag("Cursor"))
+        if (collision.CompareTag(Util.cursorTag))
             cursorFocus = false;
     }
 

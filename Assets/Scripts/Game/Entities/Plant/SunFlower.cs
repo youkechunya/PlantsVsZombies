@@ -34,11 +34,11 @@ public class SunFlower : BasePlant
 
     [SerializeField] protected int eachSunCost = 25;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         produceSpeed = 1.0f;
         cooldown = Random.Range(3.0f, 12.5f);
-        base.Initialized();
         ChangeState(PlantState.Action);
     }
 

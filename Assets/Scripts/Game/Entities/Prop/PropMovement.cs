@@ -13,8 +13,8 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     public bool select;
     private bool mouseFocus;
 
-    [SerializeField] private Vector3 offset;
-    private Vector3 updatedOffset;
+    [SerializeField] private Vector2 offset;
+    private Vector2 updatedOffset;
     [SerializeField] private Prop prop;
 
     private bool cooldowning;
@@ -68,7 +68,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
     private void RefreshFocusPreview()
     {
-        Vector3 pointerWorld = MainCamera.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 pointerWorld = MainCamera.ScreenToWorldPoint(PointerInput.Position);
         pointerWorld.z = 0;
 
         Vector3Int focusCell = GridManager.GetPreciseCell(MainCamera, pointerWorld);
@@ -98,7 +98,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
             return;
 
         UpdateOffset();
-        Vector3 mousePosition = Input.mousePosition + updatedOffset;
+        Vector3 mousePosition = PointerInput.Position + updatedOffset;
         Vector3 targetPos = MainCamera.ScreenToWorldPoint(mousePosition);
         targetPos.z = 0;
         transform.position = targetPos;
@@ -167,6 +167,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
             }
             InputManager.Instance.DisableAll();
             focusLines?.Hide();
+            SetIconRaycast(true);
         }
     }
 
@@ -178,11 +179,13 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (prop.enabled)
+        if (cooldowning)
             return;
 
-        if (!cooldowning)
-            Selected();
+        if (select)
+            return;
+
+        Selected();
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -243,6 +246,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
             if (prop != null)
                 prop.enabled = true;
+            SetIconRaycast(false);
         }
         catch (System.NullReferenceException e)
         {
@@ -257,7 +261,6 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     {
         updatedOffset.x = Screen.width / 1920f * offset.x;
         updatedOffset.y = Screen.height / 1080f * offset.y;
-        updatedOffset.z = 0;
     }
 
 
@@ -298,5 +301,11 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
         Pressing = false;
         SnapToPointer();
         return select;
+    }
+
+    private void SetIconRaycast(bool value)
+    {
+        foreach (Graphic graphic in GetComponentsInChildren<Graphic>(true))
+            graphic.raycastTarget = value;
     }
 }

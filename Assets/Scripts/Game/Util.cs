@@ -1,4 +1,4 @@
-﻿﻿using DG.Tweening;
+﻿using DG.Tweening;
 using System;
 using UnityEngine;
 
@@ -12,6 +12,7 @@ public static class Util
 
     public static string plantTag = "Plant";
     public static string zombieTag = "Zombie";
+    public static string cursorTag = "Cursor";
 
     public static int plantLayer = 1 << LayerMask.NameToLayer("Plant");
     public static int zombieLayer = 1 << LayerMask.NameToLayer("Zombie");

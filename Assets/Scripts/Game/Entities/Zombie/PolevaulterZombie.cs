@@ -9,9 +9,9 @@ public class PolevaulterZombie : BaseZombie
 
     protected string jumpSoundName = "polevault";
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         isJump = false;
         do
         {

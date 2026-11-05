@@ -10,9 +10,9 @@ public class ArmoredGargantuar : GargantuarZombie
 
     private LevelConfig levelConfig;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         currentTime = spawnTime;
         levelConfig = LevelManager.Instance.levelConfig;
     }

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Caltrop : BasePlant, IAttackableCharacter
 {
@@ -11,10 +11,10 @@ public class Caltrop : BasePlant, IAttackableCharacter
     [field: SerializeField]
     public DamageModifier DamageModifier { get; set; }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         attack.baseValue = baseDamage;
-        base.Initialized();
     }
 
     protected override void UpdateAction()

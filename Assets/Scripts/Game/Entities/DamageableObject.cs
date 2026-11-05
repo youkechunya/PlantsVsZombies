@@ -209,6 +209,20 @@ public class DamageableObject : MonoBehaviour, IReturnable
 
     protected bool cursorFocus;
 
+    /// <summary>
+    /// 指针是不是正指着自己
+    /// </summary>
+    protected bool PointerOnSelf
+    {
+        get
+        {
+            if (cursorFocus)
+                return true;
+
+            return PointerInput.Pressed && PointerInput.IsPointerOver(transform);
+        }
+    }
+
     protected virtual void Awake()
     {
         animator = GetComponent<Animator>();
@@ -221,7 +235,7 @@ public class DamageableObject : MonoBehaviour, IReturnable
         Initialized();
     }
 
-    protected virtual void Initialized()
+    protected void Initialized()
     {
         animator.Rebind();
         transform.localScale = originSize * Vector3.one;
@@ -235,18 +249,22 @@ public class DamageableObject : MonoBehaviour, IReturnable
         // 恢复底色亮度（同时重置残留的高亮状态）
         SetDefaultLight(1);
 
+        ExtraInitialized();
+
         initial = true;
     }
 
+    protected virtual void ExtraInitialized() { }
+
     protected void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Cursor"))
+        if (collision.CompareTag(Util.cursorTag))
             cursorFocus = true;
     }
 
     protected void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.CompareTag("Cursor"))
+        if (collision.CompareTag(Util.cursorTag))
         {
             cursorFocus = false;
             RestoreLight();

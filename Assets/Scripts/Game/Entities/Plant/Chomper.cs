@@ -31,8 +31,9 @@ public class Chomper : BasePlant, IAttackableCharacter
     [field: SerializeField]
     public DamageModifier DamageModifier { get; set; }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         hit = default;
         target = null;
         Elite = false;
@@ -40,7 +41,6 @@ public class Chomper : BasePlant, IAttackableCharacter
         detectedRange = 1.2f;
         animator.SetBool("Swallow", false);
         ChangeState(PlantState.Idle);
-        base.Initialized();
     }
 
     protected override void UpdateIdle()

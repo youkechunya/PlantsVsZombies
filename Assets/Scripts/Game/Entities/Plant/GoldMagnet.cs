@@ -1,5 +1,6 @@
 ﻿using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GoldMagnet : BasePlant
 {
@@ -35,11 +36,11 @@ public class GoldMagnet : BasePlant
         if (resting)
             return;
 
-        if (!cursorFocus)
+        if (!PointerOnSelf)
             return;
 
         UpdateLight(3f);
-        if (Input.GetMouseButtonDown(0))
+        if (PointerInput.PressedThisFrame)
         {
             ChangeState(PlantState.Action);
             GameObject shining = ObjectPool.Instance.GetFromPool("Shining");

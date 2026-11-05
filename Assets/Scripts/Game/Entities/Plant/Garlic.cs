@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Garlic : WallNut
 {
@@ -6,11 +6,11 @@ public class Garlic : WallNut
 
     protected AttributeModifier damageUpgrade;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         attack.baseValue = 0;
         damageUpgrade = new(20, ModifierType.Add, gameObject);
-        base.Initialized();
     }
 
     protected override void UpdateAction()

@@ -67,7 +67,7 @@ public class StartMenu : MonoBehaviour
     private IEnumerator OpenBoard(GameObject board, bool hideMenu = true)
     {
         board.SetActive(true);
-        yield return new WaitForSeconds(0.1f);
+        yield return null;
         if (hideMenu)
             startMenu.SetActive(false);
     }
@@ -80,7 +80,7 @@ public class StartMenu : MonoBehaviour
 
     public void Survival() => StartCoroutine(OpenBoard(survivalBoard));
 
-    public void OpenAlmanac() => StartCoroutine(OpenBoard(almanacBoard,false));
+    public void OpenAlmanac() => StartCoroutine(OpenBoard(almanacBoard, false));
 
     public void OpenOptionMenu()
     {
@@ -108,6 +108,9 @@ public class StartMenu : MonoBehaviour
 
     public void CloseBoard(GameObject obj)
     {
+        if (!gameObject.activeInHierarchy)
+            return;
+
         AudioManager.Instance.sfxPool.PlaySFX(SfxType.buttonClick);
         obj.SetActive(false);
         ResetMenu();

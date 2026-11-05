@@ -41,9 +41,9 @@ public class JackboxZombie : BaseZombie
 
     [SerializeField] protected bool hasBox;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         explodeRange = baseExplodeRange;
         animator.SetBool("Moving", true);
         hasBox = true;

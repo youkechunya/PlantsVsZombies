@@ -13,9 +13,9 @@ public class ArcherZombie : BaseZombie
         animator.SetBool("Moving", false);
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         animator.SetBool("Moving", true);
     }
 

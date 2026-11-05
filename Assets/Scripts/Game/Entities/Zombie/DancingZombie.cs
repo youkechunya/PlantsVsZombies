@@ -30,9 +30,9 @@ public class DancingZombie : BaseZombie
 
     private LevelConfig levelConfig;
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
-        base.Initialized();
+        base.ExtraInitialized();
         firstRotate = false;
         firstSpawn = false;
         spawning = false;

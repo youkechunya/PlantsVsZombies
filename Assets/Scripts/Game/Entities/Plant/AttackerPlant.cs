@@ -112,13 +112,13 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
             ReadyToShoot = true;
     }
 
-    protected override void Initialized()
+    protected override void ExtraInitialized()
     {
+        base.ExtraInitialized();
         detectedRange = baseDetectedRange;
         shootSpeed = 1.0f;
         ProjectileInitialized();
         Refresh();
-        base.Initialized();
     }
 
     /// <summary>
@@ -193,7 +193,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
         PlayShootSound();
         currentShootCount++;
         attackCount++;
-        if (currentShootCount == ShootCount) Refresh();
+        if (currentShootCount >= ShootCount) Refresh();
     }
 
     protected virtual void OnAttackTriggered()
