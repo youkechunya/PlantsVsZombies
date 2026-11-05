@@ -320,8 +320,13 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
                     return;
             }
             targetEnemy = hit.collider.gameObject;
-            ChangeState(ZombieState.Attacking);
+            DetectedEvent();
         }
+    }
+
+    protected virtual void DetectedEvent()
+    {
+        ChangeState(ZombieState.Attacking);
     }
 
     protected virtual RaycastHit2D DetectedCondition()

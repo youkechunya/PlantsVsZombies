@@ -1964,8 +1964,8 @@ MonoBehaviour:
   baseDetectedRange: 8
   detectedRange: 0
   shootSound:
-  - {fileID: 8300000, guid: 75ce5efa035ccc94abfb0ad0458230e8, type: 3}
-  - {fileID: 8300000, guid: de29ca1e6cc303241b078c7394b1dad7, type: 3}
+  - {fileID: 8300000, guid: af0f66a192fa61444a429699eee909cb, type: 3}
+  - {fileID: 8300000, guid: 999aba5b8d37bee4b933549b6ed05f1c, type: 3}
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: acf57f5c97ed7dc408d9aa13ab3c7407, type: 2}
 --- !u!114 &7209473721028206265
 MonoBehaviour:

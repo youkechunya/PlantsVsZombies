@@ -32,12 +32,12 @@ public class JackboxZombie : BaseZombie
     /// <summary>
     /// 爆炸声音
     /// </summary>
-    [SerializeField] protected AudioClip explosionSound;
+    protected string explosionSound = "explosion";
     /// <summary>
     /// 惊吓声音
     /// </summary>
-    [SerializeField] protected AudioClip[] surpriseSound;
-    [SerializeField] protected AudioClip startSound;
+    protected string[] surpriseSound = new string[2] { "jack_surprise", "jack_surprise2" };
+    protected string startSound = "jackinthebox";
 
     [SerializeField] protected bool hasBox;
 
@@ -61,7 +61,7 @@ public class JackboxZombie : BaseZombie
         else
             explosionTime = Random.Range(13.22f, 22.68f);
         explosionTime += adjustedValue;
-        AudioManager.Instance.sfxPool.PlaySFX(startSound.name);
+        AudioManager.Instance.sfxPool.PlaySFX(startSound);
     }
 
     protected override void Update()
@@ -98,7 +98,7 @@ public class JackboxZombie : BaseZombie
         GameObject boomParticle = ObjectPool.Instance.GetFromPool(explosion.name);
         boomParticle.transform.position = transform.position;
         InitializedExplosion(DamageType.True, 999999, explodeRange);
-        AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
+        AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
         if (upgradeCount == 1)
         {
             InitializedExplosion(DamageType.Physics, 50, hugeExplodeRange);
@@ -121,7 +121,7 @@ public class JackboxZombie : BaseZombie
     protected void Surprise()
     {
         int random = Random.Range(0, surpriseSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(surpriseSound[random].name);
+        AudioManager.Instance.sfxPool.PlaySFX(surpriseSound[random]);
     }
 
     protected override void ProperityUpgrade()

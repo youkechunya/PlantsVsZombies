@@ -898,7 +898,8 @@ MonoBehaviour:
   explodeRange: 0
   explosive: {fileID: 7176221975022981163, guid: f348648cc050a2949b1d8a0e5bccd659, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionSound: {fileID: 8300000, guid: 0d9e7dc09b0c6654fa18c86e4a25da33, type: 3}
+  explosionSound: {fileID: 8300000, guid: 2a9f61312e79f9148b7652553a7b58b8, type: 3}
+  damage: 1800
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: 326ea7ba0cffde84a8518b2e0f890d6f, type: 2}
   potatoMine: {fileID: 8126283435811176278, guid: c5e0efd6fffc0b34fbd36147f4d72550, type: 3}
   cherryBomb: {fileID: 4256823008648199485}

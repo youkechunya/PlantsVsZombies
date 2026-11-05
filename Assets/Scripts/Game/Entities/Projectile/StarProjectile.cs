@@ -87,7 +87,7 @@ public class StarProjectile : BaseProjectile
                 }
                 hitParticle.transform.localScale = Vector3.one * hitParticleScale;
                 int randomSound = Random.Range(0, soundClips.Length);
-                AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
+                AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound]);
                 beHitObject.TakeDamage(shooter, damage * 3, transform.position, DamageType.Penetrate);
                 attackCount++;
                 if (attackCount < 5)

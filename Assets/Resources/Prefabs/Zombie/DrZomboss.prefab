@@ -5124,7 +5124,7 @@ MonoBehaviour:
   rightFoot: {fileID: 4416444098514200846}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   deadExplosion: {fileID: 4963557416196679059, guid: 66a3810e8dd8d00448878eb8ed4915af, type: 3}
-  explosionSound: {fileID: 8300000, guid: 149d701f670d4da49bf15a90175a901e, type: 3}
+  explosionSound: {fileID: 8300000, guid: fed287d25f5b96a4ebdb6a836e20ccf2, type: 3}
 --- !u!114 &3586778403154164433
 MonoBehaviour:
   m_ObjectHideFlags: 0

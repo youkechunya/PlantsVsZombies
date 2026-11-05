@@ -81,19 +81,33 @@ public class IceShroom : BasePlant
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
+    protected override void Dead(GameObject attacker)
+    {
+        if (shroom.IsSleeping)
+        {
+            DirectDead();
+            return;
+        }
+        base.Dead(attacker);
+    }
 
     public override void InstantDead(GameObject attacker)
     {
         if (shroom.IsSleeping)
         {
-            if (baseGroundPlant != null)
-            {
-                baseGroundPlant.RemoveFromBaseGroundPlant();
-            }
-            GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            DirectDead();
         }
         else
             FrozenZombie();
+    }
+
+    protected void DirectDead()
+    {
+        if (baseGroundPlant != null)
+        {
+            baseGroundPlant.RemoveFromBaseGroundPlant();
+        }
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

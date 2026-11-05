@@ -15,6 +15,7 @@ public class ArmoredGargantuar : GargantuarZombie
         base.ExtraInitialized();
         currentTime = spawnTime;
         levelConfig = LevelManager.Instance.levelConfig;
+        explosionSound = "doomshroom";
     }
 
     protected override void Update()

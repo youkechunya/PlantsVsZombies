@@ -599,8 +599,8 @@ MonoBehaviour:
   baseDetectedRange: 8
   detectedRange: 0
   shootSound:
-  - {fileID: 8300000, guid: 75ce5efa035ccc94abfb0ad0458230e8, type: 3}
-  - {fileID: 8300000, guid: de29ca1e6cc303241b078c7394b1dad7, type: 3}
+  - {fileID: 8300000, guid: af0f66a192fa61444a429699eee909cb, type: 3}
+  - {fileID: 8300000, guid: 999aba5b8d37bee4b933549b6ed05f1c, type: 3}
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: 2490f02f239b0924e9d48b0a05d66f93, type: 2}
 --- !u!61 &4200624837466345493
 BoxCollider2D:

@@ -1896,10 +1896,7 @@ MonoBehaviour:
   currentShootCount: 0
   baseDetectedRange: 8
   detectedRange: 0
-  shootSound:
-  - {fileID: 8300000, guid: 75ce5efa035ccc94abfb0ad0458230e8, type: 3}
-  - {fileID: 8300000, guid: de29ca1e6cc303241b078c7394b1dad7, type: 3}
-  <DamageModifier>k__BackingField: {fileID: 0}
+  <DamageModifier>k__BackingField: {fileID: 11400000, guid: c01f11a4e3c5f8340b5d0161f7d39032, type: 2}
   sandbag: {fileID: 3431103811934379782}
 --- !u!114 &7289920415003019000
 MonoBehaviour:

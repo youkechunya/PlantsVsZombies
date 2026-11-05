@@ -18,7 +18,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
     /// </summary>
     public LayerMask enemyLayer;
 
-    [SerializeField] protected AudioClip[] soundClips;
+    protected string[] soundClips = new string[3] { "splat1", "splat2", "splat3" };
 
     [SerializeField] protected GameObject hitParticle;
     public float hitParticleScale = 1f;
@@ -399,7 +399,7 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (soundClips != null && soundClips.Length > 0)
         {
             int randomSound = UnityEngine.Random.Range(0, soundClips.Length);
-            AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
+            AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound]);
         }
     }
 

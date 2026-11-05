@@ -71,7 +71,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
 
     [Space(10)]
 
-    [SerializeField] protected AudioClip[] shootSound;
+    protected string[] shootSound = new string[2] { "throw1", "throw2" };
 
     protected int attackCount = 0;
 
@@ -223,6 +223,6 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
             return;
         // 播放声音
         int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
+        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound]);
     }
 }

@@ -4,7 +4,9 @@
     "references": [
         "PVZ.Enums",
         "PVZ.Core",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

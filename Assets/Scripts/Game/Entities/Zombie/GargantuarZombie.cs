@@ -15,7 +15,7 @@ public class GargantuarZombie : BaseZombie
     /// <summary>
     /// 爆炸声音
     /// </summary>
-    [SerializeField] protected AudioClip explosionSound;
+    protected string explosionSound = "cherrybomb";
     /// <summary>
     /// 爆炸范围
     /// </summary>
@@ -120,7 +120,7 @@ public class GargantuarZombie : BaseZombie
                 ScreenShake.Instance.Shake(0.15f, 0.2f);
                 GameObject boomParticle = ObjectPool.Instance.GetFromPool(explosion.name);
                 boomParticle.transform.position = explosionPosition.position;
-                AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
+                AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
                 InitializedExplosion(DamageType.Physics, 250, explodeRange);
             }
         }

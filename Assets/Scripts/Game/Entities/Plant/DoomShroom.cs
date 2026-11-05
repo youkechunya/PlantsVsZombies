@@ -23,6 +23,7 @@ public class DoomShroom : CharredPlant
     {
         base.ExtraInitialized();
         effectRows = new HashSet<int> { row, row + 1, row + 2, row - 1, row - 2 };
+        explosionSound = "doomshroom";
     }
 
     public void PlaySound()
@@ -97,18 +98,33 @@ public class DoomShroom : CharredPlant
         }
     }
 
+    protected override void Dead(GameObject attacker)
+    {
+        if (shroom.IsSleeping)
+        {
+            DirectDead();
+            return;
+        }
+        base.Dead(attacker);
+    }
+
     public override void InstantDead(GameObject attacker)
     {
         if (shroom.IsSleeping)
         {
-            if (baseGroundPlant != null)
-            {
-                baseGroundPlant.RemoveFromBaseGroundPlant();
-            }
-            GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            DirectDead();
         }
         else
             base.InstantDead(attacker);
+    }
+
+    protected void DirectDead()
+    {
+        if (baseGroundPlant != null)
+        {
+            baseGroundPlant.RemoveFromBaseGroundPlant();
+        }
+        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

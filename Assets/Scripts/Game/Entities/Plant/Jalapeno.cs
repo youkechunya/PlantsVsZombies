@@ -46,7 +46,7 @@ public class Jalapeno : CharredPlant
         {
             GridManager.Instance.RemoveIce(new Vector3Int(i, row));
         }
-        AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
+        AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);

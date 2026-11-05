@@ -10,7 +10,7 @@ public class GloomShroom : FumePlant
 
     [SerializeField] private GameObject explosionTrigger;
     [SerializeField] private GameObject[] explosion;
-    [SerializeField] private AudioClip[] explosionSound;
+    private readonly string[] explosionSound = new string[2] { "cherrybomb", "doomshroom" };
 
     protected override void Awake()
     {
@@ -51,9 +51,9 @@ public class GloomShroom : FumePlant
         if (!Elite) return;
 
         if (attackCount % 50 == 0 && attackCount % 150 != 0)
-            GeneratorHitParticle(explosion[0].name, 1.4f, explosionSound[0].name);
+            GeneratorHitParticle(explosion[0].name, 1.4f, explosionSound[0]);
         else if (attackCount % 150 == 0)
-            GeneratorHitParticle(explosion[1].name, 3f, explosionSound[1].name);
+            GeneratorHitParticle(explosion[1].name, 3f, explosionSound[1]);
     }
 
     protected override void SpecialEffect()

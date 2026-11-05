@@ -16,16 +16,6 @@ public class Adjutant : MonoBehaviour
     /// </summary>
     public AdjutantType adjutantIndex;
 
-    /// <summary>
-    /// 音效库
-    /// </summary>
-    [SerializeField] private List<AudioClip> allClips = new();
-
-    /// <summary>
-    /// 音效字典（用于通过名字快速查找对应音效）
-    /// </summary>
-    private readonly Dictionary<string, AudioClip> audioDict = new();
-
     private void OnEnable()
     {
         GameEvents.OnGameOver += GameOver;
@@ -34,18 +24,6 @@ public class Adjutant : MonoBehaviour
     private void OnDisable()
     {
         GameEvents.OnGameOver -= GameOver;
-    }
-
-    private void Start()
-    {
-        // 将所有音效存入字典
-        for (int i = 0; i < allClips.Count; i++)
-        {
-            if (!audioDict.TryAdd(allClips[i].name, allClips[i]))
-            {
-                Debug.LogWarning($"重复音效名称: {allClips[i].name}");
-            }
-        }
     }
 
     /// <summary>
@@ -68,7 +46,7 @@ public class Adjutant : MonoBehaviour
         string soundId = soundToInt.ToString("D3");
         TheWholeSound.Append(soundId);
 
-        if (!audioDict.TryGetValue(TheWholeSound.ToString(), out var clip))
+        if (!AudioManager.Instance.audioDict.TryGetValue(TheWholeSound.ToString(), out var clip))
         {
             Debug.LogError($"未找到音效: {TheWholeSound}");
             return;

@@ -58,7 +58,7 @@ public class BossDriver : BaseZombie
     };
 
     [SerializeField] protected GameObject deadExplosion;
-    [SerializeField] protected AudioClip explosionSound;
+    protected string explosionSound = "bossexplosion";
 
     protected override void WaitingEvent()
     {
@@ -396,7 +396,7 @@ public class BossDriver : BaseZombie
             float xOffset = Random.Range(-1f, 1.25f);
             float yOffset = Random.Range(-1.5f, 3.5f);
             deadExplosion.transform.position = trophySpawnPoint.transform.position + new Vector3(xOffset, yOffset);
-            AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
+            AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
             yield return new WaitForSeconds(0.2f);
         }
     }

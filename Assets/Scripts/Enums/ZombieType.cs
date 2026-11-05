@@ -183,5 +183,10 @@
     /// <summary>
     /// 弓箭手僵尸
     /// </summary>
-    ArcherZombie
+    ArcherZombie,
+
+    /// <summary>
+    /// 自爆僵尸
+    /// </summary>
+    DemolitionZombie,
 }

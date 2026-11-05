@@ -291,19 +291,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0709c13eeb5e4b4f8c184c2d712410e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moveSpeed: 5
   baseDamage: 20
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
-  - {fileID: 8300000, guid: 6164922bb7f1ce04e8f97f0f45aa127e, type: 3}
+  - {fileID: 8300000, guid: eee15fe5aa8cdfa44b0d1bfb60f9a062, type: 3}
   - {fileID: 8300000, guid: 1e602950b355aa644b26cf3a9134c481, type: 3}
   hitParticle: {fileID: 0}
   hitParticleScale: 1
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  targetObj: {fileID: 0}
   damageType: 0
   shooter: {fileID: 0}
   row: 0

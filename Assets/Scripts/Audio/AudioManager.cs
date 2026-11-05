@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
@@ -28,6 +29,8 @@ public class AudioManager : MonoBehaviour
             Debug.LogError("你的副官语言未赋值！！！这个要自己手动赋值的！");
             return;
         }
+
+        audioLoader = GetComponent<AudioLoader>();
     }
 
     /// <summary>
@@ -70,9 +73,34 @@ public class AudioManager : MonoBehaviour
     public SFXPool sfxPool;
     public Adjutant adjutant;
 
+    private AudioLoader audioLoader;
+
+    /// <summary>
+    /// 音效字典（用于通过名字快速查找对应音效）
+    /// </summary>
+    public readonly Dictionary<string, AudioClip> audioDict = new();
+
     private void OnEnable()
     {
         RefreshUI();
+    }
+
+    public void InitializedAudio(IList<AudioClip> loadedClips)
+    {
+        // 清空旧数据（防止重复初始化时叠加）
+        audioDict.Clear();
+
+        // 将所有音效存入字典
+        for (int i = 0; i < loadedClips.Count; i++)
+        {
+            AudioClip clip = loadedClips[i];
+            if (!audioDict.TryAdd(clip.name, clip))
+            {
+                Debug.LogWarning($"重复音效名称: {clip.name}");
+            }
+        }
+
+        Debug.Log($"AudioManager 初始化完成，共注册 {audioDict.Count} 个音效。");
     }
 
     /// <summary>

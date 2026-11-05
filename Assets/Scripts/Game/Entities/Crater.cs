@@ -31,6 +31,9 @@ public class Crater : MonoBehaviour
 
     public Vector3Int cellPosition;
 
+    [Header("总生命周期（坑的外观变化算半个周期）")]
+    [SerializeField] private float lifeTime = 90;
+
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -43,9 +46,9 @@ public class Crater : MonoBehaviour
 
     private IEnumerator Exist()
     {
-        yield return new WaitForSeconds(45f);
+        yield return new WaitForSeconds(lifeTime / 2);
         spriteRenderer.sprite = fadingSprite;
-        yield return new WaitForSeconds(45f);
+        yield return new WaitForSeconds(lifeTime / 2);
         GridManager.Instance.RemoveCrater(cellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

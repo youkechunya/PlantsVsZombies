@@ -473,7 +473,8 @@ MonoBehaviour:
   explodeRange: 0
   explosive: {fileID: 574607658649662640, guid: fbdc67b1680e7b7478f329d430989d0a, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionSound: {fileID: 8300000, guid: ab51a7020295d9a4ca2b1404ebb3afd9, type: 3}
+  explosionSound: {fileID: 8300000, guid: c1c1a15af8a875b4a9e8ac4397d47c64, type: 3}
+  damage: 1800
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: 01ae9d3e69760994baada1d3fb1894f8, type: 2}
   doomColor: {r: 0.7008686, g: 0, b: 1, a: 0}
   crater: {fileID: 8250666775128690640, guid: 29bbd52e94ca4eb48a637a24de515ea6, type: 3}
