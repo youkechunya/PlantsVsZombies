@@ -73,6 +73,8 @@ public class BaseTip : MonoBehaviour, IReturnable
     /// </summary>
     private bool pressing;
 
+    protected int rowBase;
+
     protected virtual void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();

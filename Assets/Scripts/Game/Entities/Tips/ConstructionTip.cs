@@ -1,0 +1,242 @@
+﻿using System;
+using UnityEngine;
+
+public class ConstructionTip : BaseTip
+{
+    /// <summary>
+    /// 种子脚本
+    /// </summary>
+    private Seed seed;
+
+    private LevelConfig levelConfig;
+
+    protected override void Awake()
+    {
+        character = Resources.Load<GameObject>($"Prefabs/Construction/{name.Replace("Tip(Clone)", "").Trim()}");
+        base.Awake();
+    }
+
+    public void InitializedConfig(Seed seed, int cost)
+    {
+        this.seed = seed;
+        this.cost = cost;
+    }
+
+    public override void Initialized()
+    {
+        base.Initialized();
+        levelConfig = LevelManager.Instance.levelConfig;
+        rowBase = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
+        if (levelConfig.enableColumnLikeYouSeeEm)
+        {
+            int bottom = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].bottomRightCorner.x;
+            for (int i = rowBase; i <= bottom; i++)
+            {
+                InitializedTip();
+            }
+        }
+        else
+        {
+            InitializedTip();
+        }
+    }
+
+    protected override bool TipShowableCondition()
+    {
+        return GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition);
+    }
+
+    protected override bool PlaceCondition()
+    {
+        return GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition);
+    }
+
+    protected override void PlaceByPlayer()
+    {
+        if (place)
+            return;
+
+        if (seed != null)
+        {
+            if (seed is ConveyorbeltSeed || seed is DisposableSeed || seed is ParachSeed)
+            {
+                Destroy(seed.gameObject);
+            }
+            else
+            {
+                // 更新种子脚本中生成植物的参数
+                seed.isSpawning = false;
+                // 使种子开始冷却
+                seed.StartCooldown();
+            }
+        }
+        ExecutePlaceTip();
+        // 更新阳光
+        SunManager.Instance.Sun -= cost;
+        base.PlaceByPlayer();
+    }
+
+    protected override void ExecutePlaceTip()
+    {
+        // 更新种植参数
+        place = true;
+        LevelManager.Instance.selectedSeed = false;
+
+        if (levelConfig.enableColumnLikeYouSeeEm)
+        {
+            for (int i = 0; i < tips.Count; i++)
+            {
+                Vector3Int cellPosition = new(this.cellPosition.x, rowBase + i);
+                if (!GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition))
+                    continue;
+                PlacePlant(cellPosition);
+            }
+        }
+        else
+            PlacePlant(cellPosition);
+
+        SeedFinishSelected();
+
+        base.ExecutePlaceTip();
+    }
+
+    private void PlacePlant(Vector3Int cellPosition)
+    {
+        // 获取网格在世界坐标的中心位置
+        Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
+        GameObject characterObj = ObjectPool.Instance.GetFromPool(character.name);
+
+        BaseConstruction baseConstruction = characterObj.GetComponent<BaseConstruction>();
+
+        baseConstruction.Row = cellPosition.y;
+        baseConstruction.UpdateSortingLayer();
+        SetPlantFinalPosition(characterObj, cellCenterWorldPos);
+
+        baseConstruction.CellPosition = cellPosition;
+        if (baseConstruction.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
+            baseConstruction.OriginRank = 3;
+        HandlePlaceSpecialEffect(baseConstruction);
+        GridManager.Instance.UpdateGridAfterPlaceConstruction(baseConstruction, cellPosition);
+    }
+
+    /// <summary>
+    /// 设置植物的最终位置
+    /// </summary>
+    private void SetPlantFinalPosition(GameObject character, Vector3 cellCenterWorldPos)
+    {
+        // 使用精确的浮点数中心位置
+        Vector3 placePos = cellCenterWorldPos;
+
+        placePos = CalculateTargetPositionOffset(placePos);
+
+        if (placePos == targetPosition)
+            character.transform.position = targetPosition;
+        else
+            character.transform.position = placePos;
+    }
+
+    /// <summary>
+    /// 处理种植特效
+    /// </summary>
+    private void HandlePlaceSpecialEffect(BaseCharacter construction)
+    {
+        if (!(GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool))
+        {
+            HandleLandPlacement(construction);
+            return;
+        }
+    }
+
+    /// <summary>
+    /// 处理陆地种植
+    /// </summary>
+    private void HandleLandPlacement(BaseCharacter construction)
+    {
+        // 获取种植土特效
+        GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
+        Vector3 ground = construction.transform.position;
+        ground.y -= 0.3f;
+        dirt.transform.position = ground;
+
+        // 播放种植声音
+        AudioManager.Instance.sfxPool.PlaySFX("plant1");
+    }
+
+    private void SeedFinishSelected()
+    {
+        if (seed != null)
+        {
+            seed.FinishSelected();
+            seed = null;
+        }
+
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.selectedSeed = false;
+        }
+        else
+        {
+            Debug.LogWarning("LevelManager.Instance 为 null，无法设置 selectedSeed");
+            var levelManager = FindObjectOfType<LevelManager>();
+            if (levelManager != null)
+            {
+                levelManager.selectedSeed = false;
+            }
+        }
+    }
+
+    public override void Cancel()
+    {
+        if (!enabled)
+            return;
+
+        if (!gameObject.activeInHierarchy)
+            return;
+
+        try
+        {
+            SeedFinishSelected();
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"SeedFinishSelected 执行失败: {e.Message}");
+        }
+
+        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
+
+        base.Cancel();
+    }
+
+    protected override void UpdateTipPosition()
+    {
+        if (LevelManager.Instance.levelConfig.enableColumnLikeYouSeeEm)
+        {
+            if (tips.Count == 0)
+                return;
+
+            int col = cellPosition.x;
+            for (int i = 0; i < tips.Count; i++)
+            {
+                Vector3Int cellPosition = new(col, rowBase + i);
+                if (!GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition))
+                {
+                    tips[i].SetActive(false);
+                    continue;
+                }
+                // 使用精确的浮点数中心位置
+                Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
+                Vector3 targetPos = cellCenterWorldPos;
+                if (DamageableObject is BaseCharacter character)
+                    targetPos += character.spawnOffset;
+                Vector3 targetPosition = targetPos;
+
+                targetPosition = CalculateTargetPositionOffset(targetPosition);
+
+                tips[i].transform.position = targetPosition;
+                tips[i].SetActive(true);
+            }
+        }
+        else
+            base.UpdateTipPosition();
+    }
+}

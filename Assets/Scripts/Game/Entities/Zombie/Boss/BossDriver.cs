@@ -86,6 +86,10 @@ public class BossDriver : BaseZombie
             currentTime -= Time.deltaTime;
             return;
         }
+
+        if (buffManager.ExistBuff(BuffType.Frozen))
+            return;
+
         // 如果俯下身了
         if (moveDown)
             FireBall();
@@ -223,6 +227,9 @@ public class BossDriver : BaseZombie
         if (currentActionIndex == 0 && unlockActions != 0)
         {
             animator.SetBool("SpawnZombie", false);
+            animator.SetBool("Trample", false);
+            animator.SetBool("Bungi", false);
+            animator.SetBool("ThrowCar", false);
             int random = Random.Range(0, unlockActions);
             switch (random)
             {
@@ -411,5 +418,10 @@ public class BossDriver : BaseZombie
     {
         if (LevelManager.Instance != null)
             LevelManager.Instance.CompletedGameDirect(trophySpawnPoint);
+    }
+
+    protected void FootStandSound()
+    {
+        AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
     }
 }

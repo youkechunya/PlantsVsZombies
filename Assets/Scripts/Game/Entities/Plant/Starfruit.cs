@@ -33,7 +33,7 @@ public class Starfruit : StraightShotPlant
         for (int i = 0; i < 5; i++)
         {
             Vector2 direction = (shootPointList[i].position - centerPoint.position).normalized;
-            BaseZombie closest = detector.FindClosestInBox(new DetectParams(
+            BaseCharacter closest = detector.FindClosestInBox(new DetectParams(
                 transform.position, direction, detectedRange, row, enemyLayer,
                 onlyAntiAir, DivingDetect, AntiAirAndGround));
 

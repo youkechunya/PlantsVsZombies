@@ -1,8 +1,14 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SnowPea : BaseProjectile
 {
     public bool canFrozen;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        AudioManager.Instance.sfxPool.PlaySFX("snow_pea_sparkles");
+    }
 
     protected override void HitEvent(BaseCharacter beHitObject)
     {

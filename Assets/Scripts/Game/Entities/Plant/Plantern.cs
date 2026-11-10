@@ -18,6 +18,12 @@ public class Plantern : BasePlant
     protected int expGetPerTime = 1;
     protected float currentTime = 0f;
 
+    protected override void ExtraInitialized()
+    {
+        base.ExtraInitialized();
+        AudioManager.Instance.sfxPool.PlaySFX("plantern");
+    }
+
     protected override void Update()
     {
         if (Pause)

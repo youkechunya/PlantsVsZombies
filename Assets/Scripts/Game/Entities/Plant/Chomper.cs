@@ -108,7 +108,7 @@ public class Chomper : BasePlant, IAttackableCharacter
         {
             if (!hit.TryGetComponent<BaseCharacter>(out var character))
                 continue;
-            if (character.Row != Row)
+            if (Row != -1 && character.Row != Row)
                 continue;
 
             float distance = hit.transform.position.x - transform.position.x;
@@ -133,7 +133,7 @@ public class Chomper : BasePlant, IAttackableCharacter
         }
 
         AudioManager.Instance.sfxPool.PlaySFX("bigchomp");
-        if (target.giant)
+        if (target.giant || target.cannotBeEat)
         {
             target.TakeDamage(gameObject, 20, transform.position, DamageType.Physics);
             animator.SetBool("Chomping", false);

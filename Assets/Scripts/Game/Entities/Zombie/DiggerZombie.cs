@@ -44,6 +44,7 @@ public class DiggerZombie : BaseZombie
         slowable = false;
         frozenable = false;
         dirtParticle.Stop();
+        AudioManager.Instance.sfxPool.PlaySFX("digger_zombie");
     }
 
     protected override void WaitingEvent()

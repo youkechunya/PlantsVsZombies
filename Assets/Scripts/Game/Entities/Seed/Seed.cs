@@ -191,6 +191,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
                 plantTip.InitializedConfig(this, originRank, cost);
             if (tip is ZombieTip zombieTip)
                 zombieTip.InitializedConfig(this, cost);
+            if (tip is ConstructionTip constructionTip)
+                constructionTip.InitializedConfig(this, cost);
             tip.Initialized();
 
             isSelected = true;

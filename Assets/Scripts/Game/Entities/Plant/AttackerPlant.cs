@@ -88,7 +88,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     [field: SerializeField]
     public DamageModifier DamageModifier { get; set; }
 
-    protected List<BaseZombie> detectedListCache = new();
+    protected List<BaseCharacter> detectedListCache = new();
 
     protected override void Awake()
     {
@@ -170,7 +170,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     /// <returns></returns>
     protected virtual bool Detected(Vector2 dir)
     {
-        BaseZombie closest = detector.FindClosestInBox(new DetectParams(
+        BaseCharacter closest = detector.FindClosestInBox(new DetectParams(
             transform.position, dir, detectedRange, row, enemyLayer,
             onlyAntiAir, DivingDetect, AntiAirAndGround));
 

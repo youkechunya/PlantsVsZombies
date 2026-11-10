@@ -372,6 +372,10 @@ public class BaseCharacter : DamageableObject
     /// </summary>
     public bool giant;
     /// <summary>
+    /// 无法被大嘴花秒杀
+    /// </summary>
+    public bool cannotBeEat;
+    /// <summary>
     /// 是否为高墙类（无法被跳跃跳过）
     /// </summary>
     public bool tallWall;

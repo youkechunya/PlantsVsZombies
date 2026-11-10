@@ -93,6 +93,7 @@ public class SunShroom : SunFlower
         animator.SetTrigger("Grow");
         eachSunCost = 25;
         yield return new WaitForSeconds(1.5f);
+        AudioManager.Instance.sfxPool.PlaySFX("plantgrow");
         transform.DOScale(new Vector3(0.6f, 0.6f, 0.6f), 1f).SetLink(gameObject);
         transform.DOMoveY(transform.position.y + 0.1f, 1f).SetLink(gameObject);
         yield return new WaitForSeconds(1f);

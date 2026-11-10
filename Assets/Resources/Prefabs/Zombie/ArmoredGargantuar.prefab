@@ -1030,6 +1030,7 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 1
+  cannotBeEat: 1
   tallWall: 1
   regularUnit: 0
   charredPlants: []
@@ -1059,7 +1060,6 @@ MonoBehaviour:
   zombieData: {fileID: 11400000, guid: 3a60b9038ce889f4bad12805d0a1ba50, type: 2}
   explosion: {fileID: 574607658649662640, guid: fbdc67b1680e7b7478f329d430989d0a, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionSound: {fileID: 8300000, guid: ab51a7020295d9a4ca2b1404ebb3afd9, type: 3}
   explodeRange: 2
   explosionPosition: {fileID: 5421556254799405663}
   impPrefab: {fileID: 554667039267460841, guid: 7dc88b45ca19691409fab514f4e5cb7e, type: 3}

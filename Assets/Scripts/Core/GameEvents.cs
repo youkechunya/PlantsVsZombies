@@ -19,7 +19,7 @@ public static class GameEvents
     /// <summary>
     /// 音乐播放事件
     /// </summary>
-    public static Action<AudioClip[]> OnBGMPlay;
+    public static Action<BGMType[]> OnBGMPlay;
 
     /// <summary>
     /// 返回大厅事件

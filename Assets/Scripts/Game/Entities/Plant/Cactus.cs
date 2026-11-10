@@ -6,6 +6,7 @@ public class Cactus : StraightShotPlant
 {
     protected bool stretch;
     protected int projectileAttackableCount = 1;
+    protected override bool AntiAirAndGround => true;
 
     protected override void SpawnProjectile()
     {
@@ -54,7 +55,7 @@ public class Cactus : StraightShotPlant
 
     private void UpdateStretchAnimation()
     {
-        int count = detector.DetectInBox(new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, true, DivingDetect, true), detectedListCache);
+        int count = detector.DetectInBox(new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, true, DivingDetect, AntiAirAndGround), detectedListCache);
         if (count == 0)
             return;
         bool hasAirZombie = detectedListCache.Any(z => z != null && z.flying);

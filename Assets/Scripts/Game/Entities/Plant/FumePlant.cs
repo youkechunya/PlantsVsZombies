@@ -19,8 +19,11 @@ public abstract class FumePlant : AttackerPlant
 
     protected override bool Detected(Vector2 dir)
     {
-        var list = DetectFumeTargets();
-        return list != null && list.Count != 0;
+        var enemyCount = detector.DetectInBox(
+            new DetectParams(
+                transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, AntiAirAndGround)
+            , detectedListCache);
+        return enemyCount != 0;
     }
 
     /// <summary>
@@ -42,29 +45,25 @@ public abstract class FumePlant : AttackerPlant
     /// </summary>
     protected virtual void ExecuteFumeDamage()
     {
-        List<BaseZombie> targets = DetectFumeTargets();
+        List<BaseCharacter> targets = detectedListCache;
         if (targets == null || targets.Count == 0) return;
 
-        foreach (var zombie in targets)
+        foreach (var target in targets)
         {
-            if (zombie == null) continue;
-            OnHitZombie(zombie);
+            if (target == null) continue;
+            if (target is BaseConstruction) continue;
+            OnHitZombie(target);
         }
     }
 
     /// <summary>
-    /// 检测喷雾范围内的僵尸
-    /// </summary>
-    protected abstract List<BaseZombie> DetectFumeTargets();
-
-    /// <summary>
     /// 命中单个僵尸的处理（伤害 + buff）
     /// </summary>
-    protected virtual void OnHitZombie(BaseZombie zombie)
+    protected virtual void OnHitZombie(BaseCharacter character)
     {
-        zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
+        character.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
         if (radiance)
-            Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
+            Util.SpawnSunOrBrain(ObjectName.Sun, character.transform.position, 5);
     }
 
     /// <summary>

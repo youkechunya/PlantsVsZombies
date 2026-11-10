@@ -275,25 +275,30 @@ public class GridManager : MonoBehaviour
     {
         if (plant == null)
         {
-            Debug.Log("传入植物为空，不可种植");
+            //Debug.Log("传入植物为空，不可种植");
             return false;
         }
 
         if (!CheckLegalGrid(position))
         {
-            Debug.Log("传入植物的种植位置不合法，不可种植");
+            //Debug.Log("传入植物的种植位置不合法，不可种植");
             return false;
         }
 
         if (HasCrater(position))
         {
-            Debug.Log("传入植物的种植位置存在弹坑，不可种植");
+            //Debug.Log("传入植物的种植位置存在弹坑，不可种植");
             return false;
         }
 
         if (HasIce(position))
         {
-            Debug.Log("传入植物的种植位置存在冰道，不可种植");
+            //Debug.Log("传入植物的种植位置存在冰道，不可种植");
+            return false;
+        }
+
+        if (HasConstruction(position))
+        {
             return false;
         }
 
@@ -312,7 +317,7 @@ public class GridManager : MonoBehaviour
             BaseGroundPlant groundPlant = GetGroundPlant(position);
             if (groundPlant != null && groundPlant.plantType.HasFlag(PlantType.Pot))
             {
-                Debug.Log("传入植物不可种植在花盆上");
+                //Debug.Log("传入植物不可种植在花盆上");
                 return false;
             }
         }
@@ -350,7 +355,7 @@ public class GridManager : MonoBehaviour
 
         if (plantType.HasFlag(PlantType.LilyPad))
         {
-            Debug.Log("睡莲不可种植在陆地上");
+            //Debug.Log("睡莲不可种植在陆地上");
             return false;
         }
 
@@ -389,7 +394,7 @@ public class GridManager : MonoBehaviour
 
         if (plant.plantType.HasFlag(PlantType.Aquatic))
         {
-            Debug.Log("水生植物不可种植在陆地上");
+            //Debug.Log("水生植物不可种植在陆地上");
             return false;
         }
         else
@@ -405,7 +410,7 @@ public class GridManager : MonoBehaviour
 
         if (plantType.HasFlag(PlantType.Pot))
         {
-            Debug.Log("花盆不可种植在水上");
+            //Debug.Log("花盆不可种植在水上");
             return false;
         }
 
@@ -417,7 +422,7 @@ public class GridManager : MonoBehaviour
 
         if (plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
         {
-            Debug.Log("传入植物不可种植在睡莲上");
+            //Debug.Log("传入植物不可种植在睡莲上");
             return false;
         }
 
@@ -483,11 +488,56 @@ public class GridManager : MonoBehaviour
 
         if (plant.plantType.HasFlag(PlantType.Aquatic))
         {
-            Debug.Log("水生植物不可种植在屋顶上");
+            //Debug.Log("水生植物不可种植在屋顶上");
             return false;
         }
         else
             return !HasMainPlant(position) && HasGroundPlant(position);
+    }
+
+    public bool ConstructionPlaceable(BaseConstruction construction, Vector3Int position)
+    {
+        if (construction == null)
+        {
+            //Debug.Log("传入建筑为空，不可放置");
+            return false;
+        }
+
+        if (!CheckLegalGrid(position))
+        {
+            //Debug.Log("传入建筑的种植位置不合法，不可放置");
+            return false;
+        }
+
+        if (HasCrater(position))
+        {
+            //Debug.Log("传入建筑的种植位置存在弹坑，不可放置");
+            return false;
+        }
+
+        if (HasIce(position))
+        {
+            //Debug.Log("传入建筑的种植位置存在冰道，不可放置");
+            return false;
+        }
+
+        bool result = true;
+        int mapIndex = Util.GetRowInMapIndex(position.y, config.gridConfig);
+        MapCellType cellType = GetMapCellType(position);
+        switch (cellType)
+        {
+            case MapCellType.Ground:
+                result = result && !HasCrate(position) && (position.x > config.gridConfig.grids[mapIndex].Cols / 2)
+                    && !HasConstruction(position) && !HasMainPlant(position) && !HasTombstone(position) && !HasGroundPlant(position);
+                break;
+            case MapCellType.Pool:
+                return false;
+            case MapCellType.Roof:
+                return false;
+            default:
+                return false;
+        }
+        return result;
     }
 
     /// <summary>
@@ -1058,6 +1108,43 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
+    #region 建筑
+    /// <summary>
+    /// 查看该格子是否存在建筑
+    /// </summary>
+    /// <param name="position"></param>
+    /// <returns></returns>
+    public bool HasConstruction(Vector3Int position)
+    {
+        var info = GetConstruction(position);
+        return info != null;
+    }
+
+    public BaseCharacter GetConstruction(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return null;
+        return info.construction;
+    }
+
+    public void AddConstruction(BaseConstruction construction, Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.construction = construction;
+    }
+
+    public void RemoveConstruction(Vector3Int position)
+    {
+        var info = GetBoxInfo(position);
+        if (info == null)
+            return;
+        info.construction = null;
+    }
+    #endregion
+
     #region 更新
     /// <summary>
     /// 更新种植后的网格，标记为 是否为移动植物
@@ -1179,6 +1266,19 @@ public class GridManager : MonoBehaviour
         }
     }
 
+    public void UpdateGridAfterPlaceConstruction(BaseConstruction construction, Vector3Int position)
+    {
+        if (construction.onlyOne)
+            GameState.AddOnlyOneUnit(construction.GetType());
+        AddConstruction(construction, position);
+    }
+
+    public void UpdateGridAfterRemoveConstruction(BaseConstruction construction, Vector3Int position)
+    {
+        if (construction.onlyOne)
+            GameState.RemoveOnlyOneUnit(construction.GetType());
+        RemoveConstruction(position);
+    }
     #endregion
 
 #if UNITY_EDITOR

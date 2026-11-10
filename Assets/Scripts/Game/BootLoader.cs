@@ -55,7 +55,7 @@ public class BootLoader : MonoBehaviour
         if (!loadingCompleted)
             return;
 
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
             SceneManager.LoadScene(LoadingManager.START_MENU);
     }
 }

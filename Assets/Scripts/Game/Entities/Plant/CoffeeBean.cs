@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class CoffeeBean : BasePlant
 {
@@ -26,6 +26,7 @@ public class CoffeeBean : BasePlant
         {
             shroom.WakeUp();
         }
+        AudioManager.Instance.sfxPool.PlaySFX("coffee");
         float random = Random.Range(0.0f, 100.0f);
         if (random < upgradePercent)
         {

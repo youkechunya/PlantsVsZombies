@@ -31,11 +31,11 @@ public class ZombieTip : BaseTip
         baseZombie = (BaseZombie)DamageableObject;
         zombieType = baseZombie.zombieType;
         levelConfig = LevelManager.Instance.levelConfig;
+        rowBase = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
         if (levelConfig.enableColumnLikeYouSeeEm)
         {
-            int top = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
             int bottom = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].bottomRightCorner.x;
-            for (int i = top; i <= bottom; i++)
+            for (int i = rowBase; i <= bottom; i++)
             {
                 InitializedTip();
             }
@@ -172,7 +172,7 @@ public class ZombieTip : BaseTip
 
             for (int i = 0; i < tips.Count; i++)
             {
-                Vector3Int cellPosition = new(cols, i);
+                Vector3Int cellPosition = new(cols, rowBase + i);
                 if (zombieType == ZombieType.BungiZombie)
                 {
                     cellPosition = new(this.cellPosition.x, i);

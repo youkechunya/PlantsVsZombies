@@ -217,7 +217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   child: {fileID: 8232985886541842621}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionSound: {fileID: 8300000, guid: ab51a7020295d9a4ca2b1404ebb3afd9, type: 3}
+  explosionSound: {fileID: 8300000, guid: fff9f03522fd9a54988ec8ab5876ce8d, type: 3}
   explosionDamage: 1800
   popcorn: {fileID: 561111355062083358, guid: 509fae14e324bf54cab8b95b8bb31a48, type: 3}
   blackMark: {fileID: 7014459422483044656, guid: 0a2fafcce494d494998300186c30efb4, type: 3}

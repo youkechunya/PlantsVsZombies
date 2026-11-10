@@ -616,6 +616,12 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         }
     }
 
+    protected void FallDownSound()
+    {
+        int random = UnityEngine.Random.Range(1, 3);
+        AudioManager.Instance.sfxPool.PlaySFX("zombie_falling_" + random);
+    }
+
     public void DeadAlpha()
     {
         StartCoroutine(DeadAlphaIEnumerator());

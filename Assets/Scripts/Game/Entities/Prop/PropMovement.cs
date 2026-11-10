@@ -38,6 +38,8 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
     public bool Pressing { get; private set; }
 
+    protected bool onRoof;
+
     private void OnEnable()
     {
         prop = GetComponentInChildren<Prop>();
@@ -48,6 +50,9 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
         if (MobileMode)
             focusLines = new FocusLines();
+
+        if (LevelRecorder.Instance != null)
+            onRoof = LevelManager.Instance.levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof;
     }
 
     private void Update()
@@ -63,6 +68,13 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
             return;
         }
 
+        if (onRoof)
+        {
+            if (transform.position.x < 1.33f)
+                GridManager.Instance.RoofLeftGrid(LevelRecorder.Instance.CurrentMap);
+            else
+                GridManager.Instance.RoofRightGrid(LevelRecorder.Instance.CurrentMap);
+        }
         RefreshFocusPreview();
     }
 

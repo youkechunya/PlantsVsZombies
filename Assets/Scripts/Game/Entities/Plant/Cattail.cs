@@ -1,11 +1,13 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 
 public class Cattail : StraightShotPlant
 {
     protected override bool Detected(Vector2 dir)
     {
-        var list = detector.DetectInCircle(detectedRange, enemyLayer, belongMap);
+        var list = detector.DetectInCircle(
+            new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, AntiAirAndGround),
+            belongMap);
         return list != null && list.Count != 0;
     }
 

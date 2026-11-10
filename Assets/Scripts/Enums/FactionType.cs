@@ -1,4 +1,4 @@
-public enum FactionType
+﻿public enum FactionType
 {
     DefaultPlant,
     Plant_Alliy,
@@ -7,5 +7,6 @@ public enum FactionType
     DefaultZombie,
     Zombie_Charge,
     Zombie_Magic,
-    Zombie_Guard
+    Zombie_Guard,
+    Zombie_Compaign
 }

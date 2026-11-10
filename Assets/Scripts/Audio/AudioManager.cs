@@ -29,8 +29,6 @@ public class AudioManager : MonoBehaviour
             Debug.LogError("你的副官语言未赋值！！！这个要自己手动赋值的！");
             return;
         }
-
-        audioLoader = GetComponent<AudioLoader>();
     }
 
     /// <summary>
@@ -73,8 +71,6 @@ public class AudioManager : MonoBehaviour
     public SFXPool sfxPool;
     public Adjutant adjutant;
 
-    private AudioLoader audioLoader;
-
     /// <summary>
     /// 音效字典（用于通过名字快速查找对应音效）
     /// </summary>
@@ -98,6 +94,7 @@ public class AudioManager : MonoBehaviour
             {
                 Debug.LogWarning($"重复音效名称: {clip.name}");
             }
+            Debug.Log($"注册 {clip.name} 音效。");
         }
 
         Debug.Log($"AudioManager 初始化完成，共注册 {audioDict.Count} 个音效。");

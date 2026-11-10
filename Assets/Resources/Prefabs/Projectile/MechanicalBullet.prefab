@@ -187,16 +187,15 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
-  - {fileID: 8300000, guid: 3f92337b05953e246a9b957ae3a081fb, type: 3}
-  - {fileID: 8300000, guid: 3eac2627cb91f1d47a6265986090936c, type: 3}
-  - {fileID: 8300000, guid: 3d4ca32348555b14caaba032500a14da, type: 3}
-  - {fileID: 8300000, guid: dd3d8bf0a44f4ca4c8627ae19438e0d1, type: 3}
+  - {fileID: 8300000, guid: eba175ad24fff9a45af00fe4eafbe1e8, type: 3}
+  - {fileID: 8300000, guid: 584002e52bf21af4f9e2a198d1e627bc, type: 3}
+  - {fileID: 8300000, guid: d09586e0ad4add44daf8010bbfca4528, type: 3}
+  - {fileID: 8300000, guid: 75afe4914b62c79428d4ac0eda6f88ea, type: 3}
   hitParticle: {fileID: 5470420277851480237, guid: 847959c4ef103fd43a112dff4747971c, type: 3}
   hitParticleScale: 1
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  targetObj: {fileID: 0}
   damageType: 0
   shooter: {fileID: 0}
   row: 0

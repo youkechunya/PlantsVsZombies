@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class SFXPool : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class SFXPool : MonoBehaviour
     private readonly List<AudioSource> activeAudioSources = new();
 
     [SerializeField] private List<AudioClip> nonRepeatClips = new();
+
+    private readonly List<AudioSource> pausedSources = new();
 
     private void OnEnable()
     {
@@ -46,7 +49,7 @@ public class SFXPool : MonoBehaviour
     /// </summary>
     /// <param name="clipName"></param>
     /// <param name="pitchVariation"></param>
-    public void PlaySFX(string clipName, float pitchVariation = 0)
+    public void PlaySFX(string clipName, float pitchVariation = 0, bool loop = false)
     {
         if (!AudioLoader.IsReady)
             return;
@@ -68,6 +71,7 @@ public class SFXPool : MonoBehaviour
         // 从音效池中取出播放器
         AudioSource audio = audioSourcePool.Dequeue();
         audio.clip = clip;
+        audio.loop = loop;
         audio.volume = AudioManager.Instance.SFXVolume;
 
         // 如果该音效需要修改音调
@@ -79,7 +83,8 @@ public class SFXPool : MonoBehaviour
         audio.Play();
         activeAudioSources.Add(audio);
         // 等音效播放完就返回音效池
-        StartCoroutine(ReturnToPool(audio, audio.clip.length));
+        if (!loop)
+            StartCoroutine(ReturnToPool(audio, audio.clip.length));
     }
 
     /// <summary>
@@ -97,18 +102,44 @@ public class SFXPool : MonoBehaviour
 
     private void Pause()
     {
+        // 先把已经在播的音效全部冻结
+        pausedSources.Clear();
+        foreach (var source in activeAudioSources)
+        {
+            if (source == null || !source.isPlaying)
+                continue;
+
+            source.Pause();
+            pausedSources.Add(source);
+        }
+
+        // 再播暂停音效（新取一个源，上面没冻它，所以能正常响）
         PlaySFX(SfxType.pause);
     }
 
     private void UnPause()
     {
+        foreach (var source in pausedSources)
+        {
+            if (source != null)
+                source.UnPause();
+        }
+        pausedSources.Clear();
+
         PlaySFX(SfxType.buttonClick);
     }
 
     private void ReturnToMenu()
     {
-
         PlaySFX(SfxType.graveButton);
+        foreach (var audio in activeAudioSources)
+        {
+            audio.Stop();
+            audio.loop = false;
+            audio.clip = null;
+            audioSourcePool.Enqueue(audio);
+        }
+        activeAudioSources.Clear();
     }
 
     private void GameOver()
@@ -126,5 +157,38 @@ public class SFXPool : MonoBehaviour
         {
             source.volume = volume;
         }
+    }
+
+    public void FadeOutAndStop(string clipName, float fadeDuration)
+    {
+        AudioSource target = activeAudioSources.Find(
+            s => s.clip != null && s.clip.name == clipName);
+
+        if (target == null)
+            return;
+
+        StartCoroutine(FadeOutCoroutine(target, fadeDuration));
+    }
+
+    private IEnumerator FadeOutCoroutine(AudioSource audio, float duration)
+    {
+        float startVolume = audio.volume;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            // 把音量从 startVolume 线性插值到 0
+            audio.volume = Mathf.Lerp(startVolume, 0f, elapsed / duration);
+            yield return null;
+        }
+
+        audio.volume = 0f;
+        audio.Stop(); // 音量归零后再真正停止
+        audio.volume = startVolume; // 恢复原音量，方便下次复用
+
+
+        activeAudioSources.Remove(audio);
+        audioSourcePool.Enqueue(audio);
     }
 }

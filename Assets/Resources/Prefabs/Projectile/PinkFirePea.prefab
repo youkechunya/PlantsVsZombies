@@ -181,18 +181,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e89bf300da903864dba8fe28afd816ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moveSpeed: 5
   baseDamage: 60
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
-  - {fileID: 8300000, guid: 8326e8d8449f0484c90c2a3803f71cf7, type: 3}
+  - {fileID: 8300000, guid: e42002b9709bc9e41a0cbf0ae782102e, type: 3}
   hitParticle: {fileID: 7372478275970024095, guid: 02851aed6f69c864ea7d42ea3b3da277, type: 3}
   hitParticleScale: 0.5
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  targetObj: {fileID: 0}
   damageType: 0
   shooter: {fileID: 0}
   row: 0
@@ -202,6 +202,8 @@ MonoBehaviour:
   changeRowPosition: 0
   unchangeable: 1
   turnSpeed: 360
+  explosionTrigger: {fileID: 0}
+  explosionRange: 0
 --- !u!1 &6362734554193020647
 GameObject:
   m_ObjectHideFlags: 0

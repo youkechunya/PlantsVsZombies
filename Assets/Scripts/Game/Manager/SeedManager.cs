@@ -120,7 +120,8 @@ public class SeedManager : MonoBehaviour
     {
         bool isOriginFaction = factionConfig.playerFactionType == FactionType.DefaultPlant
             || factionConfig.playerFactionType == FactionType.DefaultZombie
-            || factionConfig.playerFactionType == FactionType.Plant_Compaign;
+            || factionConfig.playerFactionType == FactionType.Plant_Compaign
+            || factionConfig.playerFactionType == FactionType.Zombie_Compaign;
         originSeedButton.SetActive(!isOriginFaction);
         factionSeedButton.SetActive(!isOriginFaction);
 

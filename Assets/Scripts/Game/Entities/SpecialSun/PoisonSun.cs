@@ -24,6 +24,9 @@ public class PoisonSun : SpecialSun
 
             if (zombie != null)
             {
+                if (Spawner.TryGetComponent(out BaseCharacter character))
+                    if (zombie.BelongMap != character.BelongMap)
+                        continue;
                 zombie.buffManager.AddBuff(BuffType.Poison, Spawner.GetComponent<BaseCharacter>());
             }
         }
@@ -36,6 +39,9 @@ public class PoisonSun : SpecialSun
             // 检查并添加新生成的僵尸
             foreach (var zombie in FindObjectsOfType<BaseZombie>())
             {
+                if (Spawner.TryGetComponent(out BaseCharacter character))
+                    if (zombie.BelongMap != character.BelongMap)
+                        continue;
                 if (!affectedZombies.Contains(zombie) && LayerMask.LayerToName(zombie.gameObject.layer) == "Zombie")
                 {
                     affectedZombies.Add(zombie);

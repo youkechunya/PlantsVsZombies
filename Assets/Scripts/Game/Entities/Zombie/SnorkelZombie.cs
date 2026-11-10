@@ -50,6 +50,8 @@ public class SnorkelZombie : BaseZombie
         }
     }
 
+    protected void EnterWaterSound() =>  AudioManager.Instance.sfxPool.PlaySFX("zombiesplash");
+
     public void Jump() => animator.SetTrigger("Jump");
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);

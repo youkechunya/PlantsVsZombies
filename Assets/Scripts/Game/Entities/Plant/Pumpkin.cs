@@ -8,11 +8,6 @@ public class Pumpkin : WallNut
     protected float nextRecoverRemain = 0;
     protected int recoverPerTime = 15;
 
-    protected override void Awake()
-    {
-        base.Awake();
-    }
-
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();

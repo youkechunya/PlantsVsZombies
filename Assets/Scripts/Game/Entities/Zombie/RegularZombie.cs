@@ -71,7 +71,7 @@ public class RegularZombie : BaseZombie
                     GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
                     splash.transform.position = groundDetectedPosition.position;
                 }).SetLink(gameObject);
-                AudioManager.Instance.sfxPool.PlaySFX("zombiesplash");
+                AudioManager.Instance.sfxPool.PlaySFX("zombie_entering_water");
             }
             poolMask.transform.localPosition = new Vector2(-0.56f, 0.8f);
             poolMask.transform.localScale = new Vector3(2.16f, 1.18f);

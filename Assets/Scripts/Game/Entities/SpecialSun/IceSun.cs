@@ -25,6 +25,9 @@ public class IceSun : SpecialSun
 
             if (zombie != null)
             {
+                if (Spawner.TryGetComponent(out BaseCharacter character))
+                    if (zombie.BelongMap != character.BelongMap)
+                        continue;
                 zombie.buffManager.AddBuff(BuffType.Frozen, Spawner.GetComponent<BaseCharacter>());
             }
         }
@@ -38,6 +41,9 @@ public class IceSun : SpecialSun
             BaseZombie[] allZombies = FindObjectsOfType<BaseZombie>();
             foreach (var zombie in allZombies)
             {
+                if (Spawner.TryGetComponent(out BaseCharacter character))
+                    if (zombie.BelongMap != character.BelongMap)
+                        continue;
                 if (!affectedZombies.Contains(zombie) && LayerMask.LayerToName(zombie.gameObject.layer) == "Zombie")
                 {
                     affectedZombies.Add(zombie);

@@ -81,8 +81,17 @@ public class LevelConfig : ScriptableObject
     [Header("第一波僵尸出现时间")]
     public float firstWaveAppearTime = 18f;
 
+    [Header("选卡音乐")]
+    public BGMType selectMusic;
+
     [Header("背景音乐")]
-    public AudioClip[] bgm;
+    public BGMType[] bgm;
+
+    [Header("是否有雨")]
+    public bool raining;
+
+    [Header("获胜是否停雨")]
+    public bool endStopRain;
 
     [Header("下一关配置（没有会返回大厅）")]
     public LevelConfig nextLevelConfig;

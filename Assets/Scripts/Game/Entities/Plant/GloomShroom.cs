@@ -30,15 +30,23 @@ public class GloomShroom : FumePlant
         base.Update();
     }
 
+    protected override bool Detected(Vector2 dir)
+    {
+        var enemyCount = detector.DetectInCircle(
+            new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, false),
+            belongMap);
+        return enemyCount != null && enemyCount.Count != 0;
+    }
+
     /// <summary>
     /// 命中处理：升级1后减速 + 精英爆炸
     /// </summary>
-    protected override void OnHitZombie(BaseZombie zombie)
+    protected override void OnHitZombie(BaseCharacter character)
     {
-        base.OnHitZombie(zombie);
+        base.OnHitZombie(character);
 
         if (upgradeCount >= 1)
-            zombie.buffManager.AddBuff(BuffType.Cold, this);
+            character.buffManager.AddBuff(BuffType.Cold, this);
     }
 
     /// <summary>
@@ -96,30 +104,5 @@ public class GloomShroom : FumePlant
     {
         base.ProperityUpgrade();
         attack.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
-    }
-
-    protected override List<BaseZombie> DetectFumeTargets()
-    {
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, detectedRange, transform.right, 0, enemyLayer);
-        if (hits == null || hits.Length == 0)
-            return null;
-
-        // 剔除特定僵尸
-        List<BaseZombie> zombies = new();
-        foreach (var hit in hits)
-        {
-            if (hit.collider.TryGetComponent<BaseCharacter>(out var character))
-            {
-                var zombie = character as BaseZombie;
-                if (zombie != null)
-                {
-                    if (zombie.flying)
-                        continue;
-
-                    zombies.Add(zombie);
-                }
-            }
-        }
-        return zombies;
     }
 }

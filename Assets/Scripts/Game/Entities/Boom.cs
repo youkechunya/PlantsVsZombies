@@ -117,6 +117,13 @@ public class Boom : MonoBehaviour
                     ball.Eliminate();
                 }
             }
+            if (collider.TryGetComponent(out BuffManager buffManager))
+            {
+                if (!isJalapeno)
+                    continue;
+                buffManager.RemoveBuff(BuffType.Frozen);
+                buffManager.RemoveBuff(BuffType.Cold);
+            }
         }
 
         if (DamageType == DamageType.True)

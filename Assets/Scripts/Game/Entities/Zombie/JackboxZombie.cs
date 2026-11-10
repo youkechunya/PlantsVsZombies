@@ -71,6 +71,9 @@ public class JackboxZombie : BaseZombie
         if (!hasBox)
             return;
 
+        if (buffManager.ExistBuff(BuffType.Frozen) || buffManager.ExistBuff(BuffType.Buttering))
+            return;
+
         if (explosionTime > 0)
         {
             explosionTime -= Time.deltaTime;

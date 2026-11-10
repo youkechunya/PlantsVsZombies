@@ -99,9 +99,13 @@ public class GlobalManager : MonoBehaviour
 
     public bool autoCollect;
 
+    [SerializeField] private GameObject rainObj;
+    private ParticleSystem[] rain;
+
     private void Start()
     {
         mainCamera = Camera.main;
+        rain = rainObj.GetComponentsInChildren<ParticleSystem>();
     }
 
     private void Update()
@@ -152,6 +156,25 @@ public class GlobalManager : MonoBehaviour
     {
         InTheGame = false;
         transform.position = new Vector3(0, 0, 0);
+        rainObj.SetActive(false);
         SceneManager.LoadSceneAsync(LoadingManager.START_MENU);
+    }
+
+    public void Rain()
+    {
+        foreach (var p in rain)
+        {
+            p.Play();
+        }
+        AudioManager.Instance.sfxPool.PlaySFX("endless-dank-autumn-rain", loop: true);
+    }
+
+    public void StopRain()
+    {
+        foreach (var p in rain)
+        {
+            p.Stop();
+        }
+        AudioManager.Instance.sfxPool.FadeOutAndStop("endless-dank-autumn-rain", 2f);
     }
 }

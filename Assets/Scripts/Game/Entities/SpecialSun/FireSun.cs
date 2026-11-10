@@ -27,7 +27,11 @@ public class FireSun : SpecialSun
             if (firePeaObj != null)
             {
                 firePeaObj.transform.SetPositionAndRotation(
-                    new Vector3(ranX, 4f),
+                    new Vector3(ranX, LevelManager.Instance.levelConfig.mapConfig.maps[
+                        Util.GetRowInMapIndex(Spawner.TryGetComponent(out BaseCharacter baseCharacter) ? baseCharacter.Row : 0
+                        ,LevelManager.Instance.levelConfig.gridConfig
+                        , baseCharacter)
+                        ].top),
                     Quaternion.Euler(0, 0, ranRotate)
                 );
             }

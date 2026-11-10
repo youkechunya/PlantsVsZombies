@@ -17,7 +17,6 @@ public class BGMPlayer : MonoBehaviour
         GameEvents.OnGameUnPause += UnPause;
         GameEvents.OnGameOver += Pause;
         GameEvents.OnBGMPlay += PlayMusic;
-        GameEvents.OnReturnToMenu += StopMusic;
     }
 
     private void OnDisable()
@@ -26,52 +25,92 @@ public class BGMPlayer : MonoBehaviour
         GameEvents.OnGameUnPause -= UnPause;
         GameEvents.OnGameOver -= Pause;
         GameEvents.OnBGMPlay -= PlayMusic;
-        GameEvents.OnReturnToMenu -= StopMusic;
     }
 
-    public void PlayMusic(AudioClip clips, bool loop = true)
+    public void PlayMusic(BGMType clips, bool loop = true)
     {
-        bgm.clip = clips;
+        if (!TryGetBGMClip(clips.ToString(), out AudioClip clip)) return;
+
+        if (bgm.clip == clip && bgm.isPlaying)
+        {
+            bgm.loop = loop;
+            return;
+        }
+
+        StopAllCoroutines();
+        bgm.Stop();
+
+        bgm.clip = clip;
         bgm.volume = AudioManager.Instance.BGMVolume;
         bgm.Play();
         bgm.loop = loop;
     }
 
-    private void PlayMusic(AudioClip[] clips)
+    private void PlayMusic(BGMType[] bgms)
     {
-        bgm.clip = clips[0];
+        if (bgms == null || bgms.Length == 0) return;
+        if (!TryGetBGMClip(bgms[0].ToString(), out AudioClip clip)) return;
+
+        StopAllCoroutines();
+        bgm.Stop();
+
+        bgm.clip = clip;
         bgm.volume = AudioManager.Instance.BGMVolume;
         bgm.Play();
-        StartCoroutine(PlayMusicIEnumerator(clips[0], clips, 0));
+        StartCoroutine(PlayMusicIEnumerator(bgms, 0));
     }
 
-    private void RandomPlayMusic(AudioClip[] clips, int lastMusicIndex)
+    private void RandomPlayMusic(BGMType[] bgms, int lastMusicIndex)
     {
-        int random;
-        if (clips.Length != 1)
+        if (bgms == null || bgms.Length == 0)
+            return;
+
+        int random = 0;
+        if (bgms.Length > 1)
         {
             do
             {
-                random = Random.Range(0, clips.Length);
+                random = Random.Range(0, bgms.Length);
             } while (random == lastMusicIndex);
-            StartCoroutine(PlayMusicIEnumerator(clips[random], clips, random));
         }
-        else
+
+        if (!TryGetBGMClip(bgms[random].ToString(), out AudioClip clip))
+            return;
+
+        bgm.clip = clip;
+        bgm.volume = AudioManager.Instance.BGMVolume;
+        bgm.loop = false;
+        bgm.Play();
+
+        if (!bgm.isPlaying)
         {
-            StartCoroutine(PlayMusicIEnumerator(clips[0], clips, 0));
+            Debug.LogError($"[BGMPlayer] 播放失败: {clip.name}，clip={(clip == null ? "null" : "ok")}");
+            return;
         }
+
+        StartCoroutine(PlayMusicIEnumerator(bgms, random));
     }
 
-    private IEnumerator PlayMusicIEnumerator(AudioClip clip, AudioClip[] list, int lastMusicIndex)
-    {
-        yield return new WaitForSeconds(clip.length);
+    private IEnumerator PlayMusicIEnumerator(BGMType[] list, int lastMusicIndex)
+    {  
+        // 让出一帧，保证不会在同一个调用栈上递归
+        yield return null;
+
+        while (bgm.isPlaying)
+        {
+            yield return null;
+        }
         RandomPlayMusic(list, lastMusicIndex);
     }
 
     /// <summary>
     /// 停止播放
     /// </summary>
-    private void StopMusic() => bgm.Stop();
+    public void StopMusic()
+    {
+        StopAllCoroutines();
+        bgm.Stop();
+    }
 
     /// <summary>
     /// 暂停
@@ -88,4 +127,23 @@ public class BGMPlayer : MonoBehaviour
     /// </summary>
     /// <param name="volume"></param>
     public void SetVolume(float volume) => bgm.volume = volume;
+
+    /// <summary>
+    /// 安全从字典提取音频，找不到就警告，不崩溃
+    /// </summary>
+    private bool TryGetBGMClip(string key, out AudioClip clip)
+    {
+        clip = null;
+        if (AudioManager.Instance == null || AudioManager.Instance.audioDict == null)
+        {
+            Debug.LogError("AudioManager 或 audioDict 尚未初始化！");
+            return false;
+        }
+
+        if (AudioManager.Instance.audioDict.TryGetValue(key, out clip) && clip != null)
+            return true;
+
+        Debug.LogError($"[BGMPlayer] 找不到名为 {key} 的背景音乐！请检查音频文件是否叫这个名字。");
+        return false;
+    }
 }

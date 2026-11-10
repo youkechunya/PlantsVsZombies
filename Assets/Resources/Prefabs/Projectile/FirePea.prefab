@@ -103,7 +103,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
-  - {fileID: 8300000, guid: 8326e8d8449f0484c90c2a3803f71cf7, type: 3}
+  - {fileID: 8300000, guid: e42002b9709bc9e41a0cbf0ae782102e, type: 3}
   hitParticle: {fileID: 8090247963942340352, guid: 5f846315a524b5344818d50b1385d328, type: 3}
   hitParticleScale: 1
   throwable: 0

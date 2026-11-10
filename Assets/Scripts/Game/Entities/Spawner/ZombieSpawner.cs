@@ -228,6 +228,9 @@ public class ZombieSpawner : MonoBehaviour
     private readonly Dictionary<int, int> rowDict = new();
     public List<int> eachRowCount = new();
 
+    private readonly float groanDuration = 5;
+    private float nextGroanTime = 5;
+
     private void Start()
     {
         slider.gameObject.SetActive(false);
@@ -242,9 +245,13 @@ public class ZombieSpawner : MonoBehaviour
         //{
         //    RandomSpawnZombie(GetWaveZombie());
         //}
+        if (wave > 0 && nextGroanTime > 0)
+        {
+            nextGroanTime -= Time.deltaTime;
+        }
     }
 
-    protected Coroutine delayCoroutine, spawnZombieCoroutine;
+    protected Coroutine delayCoroutine, spawnZombieCoroutine,zombieGroanCoroutine;
 
     public void SummonZombie()
     {
@@ -269,6 +276,9 @@ public class ZombieSpawner : MonoBehaviour
         if (spawnZombieCoroutine != null)
             StopCoroutine(spawnZombieCoroutine);
         spawnZombieCoroutine = StartCoroutine(SummonZombieIEnumerator());
+        if (zombieGroanCoroutine != null)
+            StopCoroutine(zombieGroanCoroutine);
+        zombieGroanCoroutine = StartCoroutine(ZombieGroan());
     }
 
     private void SpawnBossZombie(LevelConfig.Boss boss)
@@ -702,6 +712,17 @@ public class ZombieSpawner : MonoBehaviour
     public void SetZombieRemainText()
     {
         zombieCountText.text = "剩余僵尸数：" + zombieList.Count;
+    }
+
+    protected IEnumerator ZombieGroan()
+    {
+        if (zombieList.Count <= 0 || nextGroanTime > 0)
+        {
+            yield return null;
+        }
+        nextGroanTime = groanDuration;
+        int random = Random.Range(1, 7);
+        AudioManager.Instance.sfxPool.PlaySFX("groan" + random);
     }
 
     /// <summary>

@@ -97,18 +97,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ac1178b17d827245810754b1c2dc0e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  moveSpeed: 5
   baseDamage: 20
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   soundClips:
-  - {fileID: 8300000, guid: d68c075e96693534cbe394b3f5dedc92, type: 3}
+  - {fileID: 8300000, guid: fff9f03522fd9a54988ec8ab5876ce8d, type: 3}
   hitParticle: {fileID: 7014459422483044656, guid: 0a2fafcce494d494998300186c30efb4, type: 3}
   hitParticleScale: 1
   throwable: 0
   startPosition: {x: 0, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  targetObj: {fileID: 0}
   damageType: 0
   shooter: {fileID: 0}
   row: 0
@@ -119,7 +119,7 @@ MonoBehaviour:
   unchangeable: 0
   turnSpeed: 360
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionSound: {fileID: 8300000, guid: 26ed93b5357fb0a48af222bbc6ced040, type: 3}
+  explosionSound: {fileID: 0}
   explosionRange: 0.73
   explosionDamage: 1800
   attenuation: 0

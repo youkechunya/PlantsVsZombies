@@ -649,6 +649,7 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
@@ -1066,8 +1067,8 @@ Transform:
   m_GameObject: {fileID: 2350371412455023389}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.1673, y: 0.2159, z: 0}
-  m_LocalScale: {x: 1.6180391, y: 2.015213, z: 1}
+  m_LocalPosition: {x: -0.3198, y: 0.2159, z: 0}
+  m_LocalScale: {x: 1.9230396, y: 2.015213, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2232405571556247419}

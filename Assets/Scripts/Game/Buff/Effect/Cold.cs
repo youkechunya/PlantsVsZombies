@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(menuName = "PVZ/Buff/Cold")]
 public class Cold : BuffEffectAsset
@@ -27,6 +27,7 @@ public class Cold : BuffEffectAsset
             if (deceleratedPercent <= 0.01f)
             {
                 buff.target.Frozen();
+                AudioManager.Instance.sfxPool.PlaySFX("frozen");
             }
             buff.target.buffManager.RemoveBuff(BuffType.Heatstroke);
             deceleratedModifier = new(deceleratedPercent, modifierType, buff.caster.gameObject);

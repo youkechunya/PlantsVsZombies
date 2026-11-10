@@ -425,6 +425,9 @@ public class WheelBarrow : Prop
     /// </summary>
     private void AttachToBaseGroundPlant()
     {
+        if (currentPlant.plantType.HasFlag(PlantType.CoffeeBean) || currentPlant.plantType.HasFlag(PlantType.Stackable)
+            || currentPlant.plantType.HasFlag(PlantType.LowFly) || currentPlant.plantType.HasFlag(PlantType.HighFly))
+            return;
         BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
         if (baseGroundPlant != null)
         {

@@ -966,7 +966,8 @@ MonoBehaviour:
   flying: 0
   diving: 0
   bungi: 0
-  giant: 1
+  giant: 0
+  cannotBeEat: 1
   tallWall: 0
   regularUnit: 0
   charredPlants: []

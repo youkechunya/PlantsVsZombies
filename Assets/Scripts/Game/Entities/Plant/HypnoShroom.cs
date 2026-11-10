@@ -56,6 +56,7 @@ public class HypnoShroom : BasePlant
         if (attacker.GetComponent<BaseCharacter>().bewitched)
             return;
 
+        AudioManager.Instance.sfxPool.PlaySFX("floop");
         AudioManager.Instance.sfxPool.PlaySFX("mindcontrolled");
         BaseZombie zombie = attacker.GetComponent<BaseZombie>();
         zombie.Health = (int)zombie.maxHealth.GetValue();

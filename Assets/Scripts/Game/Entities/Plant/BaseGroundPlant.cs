@@ -14,6 +14,8 @@ public class BaseGroundPlant : BasePlant
         get { return plant; }
         set
         {
+            if (value == null)
+                RemovePlantEvent();
             plant = value;
             if (plant != null)
             {
@@ -21,6 +23,7 @@ public class BaseGroundPlant : BasePlant
                     return;
 
                 zeroSpeed = true;
+                AddPlantEvent();
                 masterSpeed.AddModifier(hasPlant);
             }
             else
@@ -34,6 +37,9 @@ public class BaseGroundPlant : BasePlant
             UpdateSpeed();
         }
     }
+
+    protected virtual void AddPlantEvent() { }
+    protected virtual void RemovePlantEvent() { }
 
     protected override void UpdateAction()
     {

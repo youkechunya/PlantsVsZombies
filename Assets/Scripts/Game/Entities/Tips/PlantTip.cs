@@ -41,13 +41,13 @@ public class PlantTip : BaseTip
         plantType = basePlant.plantType;
         requireBaseType = basePlant.requirePlantType;
         levelConfig = LevelManager.Instance.levelConfig;
+        rowBase = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
         if (!plantType.HasFlag(PlantType.BaseRequired))
         {
             if (levelConfig.enableColumnLikeYouSeeEm)
             {
-                int top = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
                 int bottom = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].bottomRightCorner.x;
-                for (int i = top; i <= bottom; i++)
+                for (int i = rowBase; i <= bottom; i++)
                 {
                     InitializedTip();
                 }
@@ -145,7 +145,7 @@ public class PlantTip : BaseTip
         {
             for (int i = 0; i < tips.Count; i++)
             {
-                Vector3Int cellPosition = new(this.cellPosition.x, i);
+                Vector3Int cellPosition = new(this.cellPosition.x, rowBase + i);
                 if (!GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true))
                     continue;
                 PlacePlant(cellPosition);
@@ -190,7 +190,7 @@ public class PlantTip : BaseTip
     /// <summary>
     /// 设置植物的最终位置
     /// </summary>
-    private void SetPlantFinalPosition(GameObject character,Vector3 cellCenterWorldPos)
+    private void SetPlantFinalPosition(GameObject character, Vector3 cellCenterWorldPos)
     {
         // 使用精确的浮点数中心位置
         Vector3 placePos = cellCenterWorldPos + basePlant.spawnOffset;
@@ -329,7 +329,7 @@ public class PlantTip : BaseTip
             int col = cellPosition.x;
             for (int i = 0; i < tips.Count; i++)
             {
-                Vector3Int cellPosition = new(col, i);
+                Vector3Int cellPosition = new(col, rowBase + i);
                 if (!GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true))
                 {
                     tips[i].SetActive(false);

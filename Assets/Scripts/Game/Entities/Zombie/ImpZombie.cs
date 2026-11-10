@@ -13,6 +13,7 @@ public class ImpZombie : BaseZombie
     {
         base.ExtraInitialized();
         animator.SetBool("Moving", true);
+        flying = false;
     }
 
     protected override void DeadEvent()

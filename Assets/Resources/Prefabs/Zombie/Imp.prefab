@@ -151,7 +151,7 @@ MonoBehaviour:
   attacking: 0
   lossArm: 0
   armTransform: {fileID: 5272117135622342692}
-  armScale: 1
+  armScale: 0.05
   armSprite: {fileID: 21300000, guid: 0e024ed7793b8794fb48261d6d05836f, type: 3}
   hasArmor: 0
   armor: {fileID: 0}

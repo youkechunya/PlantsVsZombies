@@ -6718,8 +6718,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 59467ddb960d9204292bf8394fc4e686, type: 3}
     - {fileID: 21300000, guid: 7339b1a6e2f69c24daae34b481d50286, type: 3}
     hitSounds:
-    - {fileID: 8300000, guid: 8ac06003e039cd94680fb502bd6bd574, type: 3}
-    - {fileID: 8300000, guid: 0e50a012510a3174ba7eb8c3d55a6a0e, type: 3}
+    - {fileID: 8300000, guid: 924f0fef17ee20f4c9bd23e2af8636cf, type: 3}
+    - {fileID: 8300000, guid: 6ceac453b7468e3409451fa3a446bfe4, type: 3}
     checkPoint: {fileID: 893947766590284083}
     centerPoint: {fileID: 7057225400474338926}
     dropSize: 0.54

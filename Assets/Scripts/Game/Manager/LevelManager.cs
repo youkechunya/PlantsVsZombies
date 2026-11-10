@@ -1,5 +1,4 @@
 ﻿using DG.Tweening;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -59,10 +58,6 @@ public class LevelManager : MonoBehaviour
 
     public bool inStartAnimating;
 
-    /// <summary>
-    /// 选卡时音乐
-    /// </summary>
-    [SerializeField] private AudioClip selectMusic;
     /// <summary>
     /// 游戏结束界面
     /// </summary>
@@ -204,6 +199,8 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField] private LevelInfo levelInfo;
 
+    [SerializeField] private Material backgroundMaterial;
+
     private void OnEnable()
     {
         // 注册事件
@@ -229,7 +226,8 @@ public class LevelManager : MonoBehaviour
 
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
         // 播放选卡音乐
-        AudioManager.Instance.bgmPlayer.PlayMusic(selectMusic);
+        if (levelConfig.selectMusic != BGMType.None)
+            AudioManager.Instance.bgmPlayer.PlayMusic(levelConfig.selectMusic);
 
         TextController.Instance.ShowText($"当前难度：{DifficultManager.DifficultName}", DifficultManager.Color);
 
@@ -315,7 +313,9 @@ public class LevelManager : MonoBehaviour
                 layer = LayerMask.NameToLayer("Global")
             };
             newMap.transform.SetParent(this.map);
-            newMap.AddComponent<SpriteRenderer>().sprite = map.mapSprite;
+            SpriteRenderer renderer = newMap.AddComponent<SpriteRenderer>();
+            renderer.sprite = map.mapSprite;
+            renderer.sharedMaterial = backgroundMaterial;
             newMap.transform.SetPositionAndRotation(map.mapPosition, Quaternion.identity);
             newMap.transform.localScale = Vector3.one * map.mapScale;
             if (map.hasPool)
@@ -335,6 +335,10 @@ public class LevelManager : MonoBehaviour
                 poolMask.frontSortingOrder = 3;
                 Instantiate(poolShadow, newMap.transform);
             }
+        }
+        if (levelConfig.raining)
+        {
+            GlobalManager.Instance.Rain();
         }
     }
 
@@ -392,19 +396,6 @@ public class LevelManager : MonoBehaviour
         {
             selectedSeedCoroutine = StartCoroutine(UnSelectedSeed());
         }
-    }
-
-    private void WinGame()
-    {
-        AudioManager.Instance.sfxPool.PlaySFX("ucheer");
-        spawnTrophy = true;
-        GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
-        trophy.transform.position = new Vector3(0, 0);
-        // 随机偏移
-        float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
-        Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-        Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
-        trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
     }
 
     private void OnDestroy()
@@ -516,7 +507,7 @@ public class LevelManager : MonoBehaviour
                 }
                 else
                 {
-                    WinGame();
+                    CompletedGameDirect(collision.gameObject);
                 }
             }
             else
@@ -550,6 +541,7 @@ public class LevelManager : MonoBehaviour
 
     public void ReStart()
     {
+        AudioListener.pause = false;
         GameEvents.OnGameUnPause();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -573,6 +565,10 @@ public class LevelManager : MonoBehaviour
 
     public void CompletedGameDirect(GameObject obj)
     {
+        if (levelConfig.endStopRain)
+        {
+            GlobalManager.Instance.StopRain();
+        }
         AudioManager.Instance.sfxPool.PlaySFX(SfxType.cheer);
         spawnTrophy = true;
         GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
@@ -580,10 +576,11 @@ public class LevelManager : MonoBehaviour
         // 随机偏移
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
         Vector3 targetPosition = trophy.transform.position + new Vector3(xOffset, 0);
-        if (targetPosition.x > 4.5f)
-            targetPosition.x = 4.5f;
-        if (targetPosition.y < -2.7f)
-            targetPosition.y = -2.7f;
+        Vector3 cam = Camera.main != null ? Camera.main.transform.position : Vector3.zero;
+        if (targetPosition.x > cam.x + 4.5f)
+            targetPosition.x = cam.x + 4.5f;
+        if (targetPosition.y < cam.y - 2.7f)
+            targetPosition.y = cam.y - 2.7f;
         Util.ParabolicMotion(trophy.transform, trophy.transform.position, targetPosition);
         trophy.GetComponent<Trophy>().OnLevelCompletedEvent += LevelCompleted;
     }

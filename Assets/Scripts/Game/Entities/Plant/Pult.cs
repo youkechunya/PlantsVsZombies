@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// 投手植物
@@ -39,7 +38,7 @@ public class Pult : AttackerPlant
 
     protected override bool Detected(Vector2 dir)
     {
-        BaseZombie closest = detector.FindClosestInBox(new DetectParams(
+        BaseCharacter closest = detector.FindClosestInBox(new DetectParams(
             transform.position, dir, detectedRange, row, enemyLayer,
             onlyAntiAir, DivingDetect, AntiAirAndGround));
 

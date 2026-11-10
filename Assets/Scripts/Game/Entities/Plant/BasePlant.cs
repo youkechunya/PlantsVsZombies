@@ -38,16 +38,25 @@ public abstract class BasePlant : BaseCharacter
 
     [HideInInspector] public WateringCanItem wateringCan;
 
+    protected bool rain;
+    protected float rainingRecoverDuration = 10f;
+    protected int rainingRecover = 50;
+    protected float rainingTimer = 5f;
+
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
         ChangeState(PlantState.Idle);
         movable = true;
+        rain = LevelManager.Instance.levelConfig.raining;
     }
 
     protected override void Update()
     {
         base.Update();
+        if (rain)
+            RainingEvent();
+
         if (Pause)
             return;
 
@@ -60,6 +69,24 @@ public abstract class BasePlant : BaseCharacter
                 UpdateAction();
                 break;
         }
+    }
+
+    protected void RainingEvent()
+    {
+        if (health >= maxHealth.GetValue())
+            return;
+        if (rainingTimer > 0f)
+        {
+            rainingTimer -= Time.deltaTime;
+            return;
+        }
+        rainingTimer = rainingRecoverDuration;
+        Health += rainingRecover;
+        GameObject heal = ObjectPool.Instance.GetFromPool("Heal");
+        Vector3 ground = transform.position;
+        ground.y -= 0.3f;
+        heal.transform.position = ground;
+        heal.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
     }
 
     /// <summary>

@@ -12,6 +12,8 @@ public class Trophy : MonoBehaviour
     [SerializeField] private GameObject awardPickUpGrow;
     [SerializeField] private GameObject white;
 
+    [SerializeField] private GameObject canvas;
+
     bool trigger;
 
     private void Update()
@@ -47,11 +49,22 @@ public class Trophy : MonoBehaviour
     private void PickUp()
     {
         trigger = true;
-        transform.DOMove(Vector3.zero, 4f).SetLink(gameObject);
+        canvas.SetActive(true);
+        Vector3 center = Vector3.zero;
+        if (Camera.main != null)
+        {
+            center = Camera.main.transform.position;
+            center.z = 0;
+        }
+        transform.DOMove(center, 4f).SetLink(gameObject);
         awardPickUpGrow.transform.DOScale(new Vector3(30, 30, 30), 6f).SetLink(gameObject);
         awardRays.transform.DOScale(new Vector3(25, 25, 25), 6f).SetLink(gameObject);
         awardRays.transform.DORotate(new Vector3(0, 0, 1800), 6f, RotateMode.LocalAxisAdd).SetLink(gameObject);
-        AudioManager.Instance.sfxPool.PlaySFX("winmusic");
+        AudioManager.Instance.bgmPlayer.StopMusic();
+        if (LevelManager.Instance.levelConfig.bossList != null && LevelManager.Instance.levelConfig.bossList.Count != 0)
+            AudioManager.Instance.sfxPool.PlaySFX("finalfanfare");
+        else
+            AudioManager.Instance.sfxPool.PlaySFX("winmusic");
         StartCoroutine(WinGame());
     }
 

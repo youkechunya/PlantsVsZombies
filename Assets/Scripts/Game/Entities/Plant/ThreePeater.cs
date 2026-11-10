@@ -65,21 +65,21 @@ public class ThreePeater : StraightShotPlant
     {
         var center = detector.DetectInBox(
             new DetectParams(
-                transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, false)
+                transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, AntiAirAndGround)
             , detectedListCache);
         if (center != 0)
             return true;
 
         var up = detector.DetectInBox(
             new DetectParams(
-                transform.position + new Vector3(0, eachRowYOffset, 0), transform.right, detectedRange, row - 1, enemyLayer, false, DivingDetect, false)
+                transform.position + new Vector3(0, eachRowYOffset, 0), transform.right, detectedRange, row - 1, enemyLayer, false, DivingDetect, AntiAirAndGround)
             , detectedListCache);
         if (up != 0)
             return true;
 
         var down = detector.DetectInBox(
             new DetectParams(
-                transform.position + new Vector3(0, -eachRowYOffset, 0), transform.right, detectedRange, row + 1, enemyLayer, false, DivingDetect, false)
+                transform.position + new Vector3(0, -eachRowYOffset, 0), transform.right, detectedRange, row + 1, enemyLayer, false, DivingDetect, AntiAirAndGround)
             , detectedListCache);
         if (down != 0)
             return true;

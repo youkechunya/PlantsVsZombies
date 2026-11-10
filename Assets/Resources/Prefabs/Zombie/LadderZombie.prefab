@@ -1567,8 +1567,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: aea1fc141b096714087933b88b5e0afc, type: 3}
     - {fileID: 21300000, guid: c7394d3191f1da8459112688cc6b3627, type: 3}
     hitSounds:
-    - {fileID: 8300000, guid: 8ac06003e039cd94680fb502bd6bd574, type: 3}
-    - {fileID: 8300000, guid: 0e50a012510a3174ba7eb8c3d55a6a0e, type: 3}
+    - {fileID: 8300000, guid: 924f0fef17ee20f4c9bd23e2af8636cf, type: 3}
+    - {fileID: 8300000, guid: 6ceac453b7468e3409451fa3a446bfe4, type: 3}
     checkPoint: {fileID: 7731966007942783179}
     centerPoint: {fileID: 3805026192069710895}
     dropSize: 0.5
