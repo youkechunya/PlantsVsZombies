@@ -3039,11 +3039,12 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor: []
-  zombieType: 6
+  zombieType: 7
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: b5f719a5a179aa846b6b212ffe07aa68, type: 2}
   detectedPoint: {fileID: 5210680802132074310}
   baseDetectRange: 0.05

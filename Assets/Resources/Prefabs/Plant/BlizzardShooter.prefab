@@ -159,7 +159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef34e9d21659827469d6d14a91ddbfdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  armorType: 0
+  armorType: 3
   objectPoolInitialized: 0
   originSize: 0.64
   health: 0
@@ -195,6 +195,7 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
@@ -212,7 +213,6 @@ MonoBehaviour:
   currentShootCount: 0
   baseDetectedRange: 8
   detectedRange: 0
-  shootSound: []
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: cec3141b1ed619f48bdc5347a1d48ec4, type: 2}
   lase: {fileID: 7706891965663185710, guid: 294cf1501cda19d45a007bf1b985fb96, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}

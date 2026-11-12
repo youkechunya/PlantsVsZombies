@@ -237,6 +237,8 @@ public class PotatoMine : BasePlant, IAttackableCharacter
         boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, damageType: DamageType.Physics, radiance: false);
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
 
+        RemoveFromField();
+
         if (baseGroundPlant != null)
             baseGroundPlant.RemoveFromBaseGroundPlant();
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);

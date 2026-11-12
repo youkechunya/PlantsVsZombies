@@ -13,6 +13,8 @@ public class ZombieTip : BaseTip
 
     private LevelConfig levelConfig;
 
+    private bool onTombstoneSpawn;
+
     protected override void Awake()
     {
         character = Resources.Load<GameObject>($"Prefabs/Zombie/{name.Replace("Tip(Clone)", "").Trim()}");
@@ -71,11 +73,28 @@ public class ZombieTip : BaseTip
 
     protected override bool TipShowableCondition()
     {
-        return GridManager.Instance.CheckLegalGrid(cellPosition);
+        return TipCondition();
     }
 
     protected override bool PlaceCondition()
     {
+        return TipCondition();
+    }
+
+    private bool TipCondition()
+    {
+        BaseConstruction construction = GridManager.Instance.GetConstruction(cellPosition);
+        if (construction != null)
+        {
+            if (construction.TryGetComponent<SpawnTombstone>(out var spawnTombstone))
+            {
+                onTombstoneSpawn = spawnTombstone != null;
+
+                if (onTombstoneSpawn)
+                    return !spawnTombstone.HasNextZombie();
+            }
+        }
+        onTombstoneSpawn = false;
         return GridManager.Instance.CheckLegalGrid(cellPosition);
     }
 
@@ -106,7 +125,13 @@ public class ZombieTip : BaseTip
 
     private void PlaceZombie(int row)
     {
-        ZombieSpawner.Instance.PlayerAddZombie(zombieType, row, cellPosition);
+        if (onTombstoneSpawn)
+        {
+            SpawnTombstone spawnTombstone = (SpawnTombstone)GridManager.Instance.GetConstruction(cellPosition);
+            spawnTombstone.NextZombie(zombieType);
+        }
+        else
+            ZombieSpawner.Instance.PlayerAddZombie(zombieType, row, cellPosition);
         if (baseZombie.onlyOne)
             GameState.AddOnlyOneUnit(baseZombie.GetType());
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
@@ -159,10 +184,16 @@ public class ZombieTip : BaseTip
 
     protected override void UpdateTipPosition()
     {
+        if (MobileMode)
+            focusLines?.Show(cellPosition);
+
+        if (tips.Count == 0)
+            return;
+
         // 获取当前地图索引
         int mapIndex = LevelRecorder.Instance.CurrentMap;
         // 计算列数
-        int cols = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y - levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x + 1;
+        int lastCol = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
 
         // 柱子模式
         if (LevelManager.Instance.levelConfig.enableColumnLikeYouSeeEm)
@@ -172,10 +203,10 @@ public class ZombieTip : BaseTip
 
             for (int i = 0; i < tips.Count; i++)
             {
-                Vector3Int cellPosition = new(cols, rowBase + i);
-                if (zombieType == ZombieType.BungiZombie)
+                Vector3Int cellPosition = new(lastCol, rowBase + i);
+                if (zombieType == ZombieType.BungiZombie || onTombstoneSpawn)
                 {
-                    cellPosition = new(this.cellPosition.x, i);
+                    cellPosition = new(this.cellPosition.x, rowBase + i);
                 }
                 Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
                 Vector3 targetPos = cellCenterWorldPos;
@@ -192,9 +223,9 @@ public class ZombieTip : BaseTip
         else
         {
             // 获取底线坐标
-            Vector3Int cellPosition = new(cols, this.cellPosition.y);
+            Vector3Int cellPosition = new(lastCol, this.cellPosition.y);
             // 蹦极僵尸则直接获取当前坐标
-            if (zombieType == ZombieType.BungiZombie)
+            if (zombieType == ZombieType.BungiZombie || onTombstoneSpawn)
             {
                 cellPosition = this.cellPosition;
             }

@@ -4,6 +4,7 @@ using UnityEngine;
 public abstract class BasePlant : BaseCharacter
 {
     public Action OnPlantDeadOnWheelBarrow;
+    public Action<GameObject> LastPlantDieEvent;
 
     [Header("卡片信息")]
     public SeedData seedData;
@@ -182,6 +183,8 @@ public abstract class BasePlant : BaseCharacter
             GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         }
 
+        RemoveFromField();
+
         // 停止当前所有协程
         StopAllCoroutines();
         // 丢回对象池
@@ -202,7 +205,7 @@ public abstract class BasePlant : BaseCharacter
         // 如果玩家是僵尸阵容
         if (LevelManager.Instance.levelConfig.zombieFaction)
         {
-            LevelRecorder.Instance.plantSpawner.PlantDead(CellPosition);
+            RemoveFromField();
         }
 
         DeadEvent(attacker);
@@ -243,5 +246,18 @@ public abstract class BasePlant : BaseCharacter
             sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 1;
         else
             sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 2;
+    }
+
+    public void RemoveFromField()
+    {
+        if (LevelManager.Instance != null && LevelManager.Instance.levelConfig.zombieFaction &&
+            LevelRecorder.Instance != null && LevelRecorder.Instance.plantSpawner != null)
+        {
+            LevelRecorder.Instance.plantSpawner.PlantDead(CellPosition);
+            LevelRecorder.Instance.plantSpawner.plantList.Remove(gameObject.GetInstanceID());
+            LevelRecorder.Instance.plantSpawner.SetPlantRemainText();
+            LastPlantDieEvent?.Invoke(gameObject);
+        }
+
     }
 }

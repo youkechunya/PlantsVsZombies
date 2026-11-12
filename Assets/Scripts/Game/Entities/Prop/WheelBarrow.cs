@@ -433,7 +433,6 @@ public class WheelBarrow : Prop
         {
             baseGroundPlant.Plant = currentPlant;
             currentPlant.baseGroundPlant = baseGroundPlant;
-            currentPlant.movable = false;
         }
     }
 

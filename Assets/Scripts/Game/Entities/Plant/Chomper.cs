@@ -26,6 +26,8 @@ public class Chomper : BasePlant, IAttackableCharacter
 
     private bool chomping;
 
+    protected int chompDamage = 40;
+
     private int swallowGetExp = 0;
 
     [field: SerializeField]
@@ -135,7 +137,7 @@ public class Chomper : BasePlant, IAttackableCharacter
         AudioManager.Instance.sfxPool.PlaySFX("bigchomp");
         if (target.giant || target.cannotBeEat)
         {
-            target.TakeDamage(gameObject, 20, transform.position, DamageType.Physics);
+            target.TakeDamage(gameObject, chompDamage, transform.position, DamageType.Physics);
             animator.SetBool("Chomping", false);
             ChangeState(PlantState.Idle);
         }
@@ -177,12 +179,5 @@ public class Chomper : BasePlant, IAttackableCharacter
     protected override void UnitSpeedUpgrade()
     {
         eatingDuration /= 1.2f;
-    }
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Vector3 boxCenter = transform.position + transform.right * (detectedRange / 2f);
-        Vector3 boxSize = new(detectedRange, 2f, 0);
-        Gizmos.DrawWireCube(boxCenter, boxSize);
     }
 }

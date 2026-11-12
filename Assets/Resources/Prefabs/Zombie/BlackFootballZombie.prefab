@@ -972,7 +972,7 @@ MonoBehaviour:
   regularUnit: 0
   charredPlants: []
   ironArmor: []
-  zombieType: 33
+  zombieType: 34
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: b490d403f78b60843be35f3bd70e7efb, type: 2}
   detectedPoint: {fileID: 3934005349584785120}
   baseDetectRange: 0.05

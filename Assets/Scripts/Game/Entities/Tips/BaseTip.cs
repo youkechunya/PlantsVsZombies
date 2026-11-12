@@ -66,7 +66,7 @@ public class BaseTip : MonoBehaviour, IReturnable
 
     protected FocusLines focusLines;
 
-    private static readonly bool MobileMode = Application.isMobilePlatform;
+    protected static readonly bool MobileMode = Application.isMobilePlatform;
 
     /// <summary>
     /// 是否正按着（只在移动端会变 true）
@@ -77,7 +77,7 @@ public class BaseTip : MonoBehaviour, IReturnable
 
     protected virtual void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         DamageableObject = character.GetComponent<DamageableObject>();
     }
@@ -102,8 +102,8 @@ public class BaseTip : MonoBehaviour, IReturnable
     {
         // 从对象池中获取对应提示体
         GameObject tip = ObjectPool.Instance.GetFromPool(name.Replace("(Clone)", "").Trim());
-        tip.GetComponent<SpriteRenderer>().sortingOrder = 0;
-        tip.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
+        tip.GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
+        tip.GetComponentInChildren<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
         tip.GetComponent<BaseTip>().enabled = false;
         tips.Add(tip);
     }

@@ -381,25 +381,35 @@ public class BaseProjectile : MonoBehaviour, IReturnable
         if (radiance && !hasSpawnSun)
         {
             hasSpawnSun = true;
-            Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, 5);
+
+            if (ObjectPool.Instance != null)
+                Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, 5);
         }
 
-        if (hitParticle != null)
+        if (hitParticle != null && ObjectPool.Instance != null)
         {
             GameObject hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
+
             if (hitParticle != null)
-                hitParticle.transform.position = transform.position;
-            else
             {
-                hitParticle = ObjectPool.Instance.GetFromPool(this.hitParticle.name);
                 hitParticle.transform.position = transform.position;
+                hitParticle.transform.localScale = Vector3.one * hitParticleScale;
             }
-            hitParticle.transform.localScale = Vector3.one * hitParticleScale;
         }
+
         if (soundClips != null && soundClips.Length > 0)
         {
             int randomSound = UnityEngine.Random.Range(0, soundClips.Length);
-            AudioManager.Instance.sfxPool.PlaySFX(soundClips[randomSound].name);
+            AudioClip clip = soundClips[randomSound];
+
+            if (clip == null)
+            {
+                Debug.LogWarning($"[弹道音效] {name}: 第 {randomSound} 个音效为空", this);
+            }
+            else if (AudioManager.Instance != null && AudioManager.Instance.sfxPool != null)
+            {
+                AudioManager.Instance.sfxPool.PlaySFX(clip.name);
+            }
         }
     }
 

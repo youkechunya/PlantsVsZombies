@@ -119,7 +119,7 @@ MonoBehaviour:
   unchangeable: 0
   turnSpeed: 360
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionRange: 1.5
+  explosionRange: 0.75
 --- !u!1 &2435041479206047973
 GameObject:
   m_ObjectHideFlags: 0

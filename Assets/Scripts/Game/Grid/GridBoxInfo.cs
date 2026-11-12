@@ -62,5 +62,5 @@ public class GridBoxInfo
     /// <summary>
     /// 是否存在建筑
     /// </summary>
-    public BaseCharacter construction;
+    public BaseConstruction construction;
 }

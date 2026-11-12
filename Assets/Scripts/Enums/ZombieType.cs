@@ -1,5 +1,6 @@
 ﻿public enum ZombieType
 {
+    None,
 	/// <summary>
 	/// 普僵
 	/// </summary>

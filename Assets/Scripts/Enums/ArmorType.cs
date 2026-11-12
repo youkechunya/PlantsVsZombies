@@ -1,27 +1,19 @@
 ﻿public enum ArmorType
 {
     /// <summary>
-    /// 无甲（步兵）
+    /// 无甲
     /// </summary>
     None,
     /// <summary>
-    /// 布甲（步兵）
+    /// 石甲
     /// </summary>
-    Flak,
+    Stone,
     /// <summary>
-    /// 铁甲（步兵）
+    /// 混凝土
     /// </summary>
-    Plate,
+    Concrete,
     /// <summary>
-    /// 轻甲（坦克）
+    /// 金属
     /// </summary>
-    Light,
-    /// <summary>
-    /// 中甲（坦克）
-    /// </summary>
-    Medium,
-    /// <summary>
-    /// 重甲（坦克）
-    /// </summary>
-    Heavy
+    Metal,
 }

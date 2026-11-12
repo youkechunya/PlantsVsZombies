@@ -81,6 +81,11 @@ public class PlantTip : BaseTip
         return GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true) && !plantType.HasFlag(PlantType.BaseRequired);
     }
 
+    protected override bool PlaceCondition()
+    {
+        return GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true);
+    }
+
     protected override Vector3 CalculateTargetPositionOffset(Vector3 position)
     {
         // 如果是普通植物
@@ -103,11 +108,6 @@ public class PlantTip : BaseTip
                 position += new Vector3(0, 0.1f);
         }
         return position;
-    }
-
-    protected override bool PlaceCondition()
-    {
-        return GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true);
     }
 
     protected override void PlaceByPlayer()
@@ -265,7 +265,6 @@ public class PlantTip : BaseTip
         {
             baseGroundPlant.Plant = plant;
             plant.baseGroundPlant = baseGroundPlant;
-            plant.movable = false;
         }
     }
 
@@ -321,6 +320,12 @@ public class PlantTip : BaseTip
 
     protected override void UpdateTipPosition()
     {
+        if (MobileMode)
+            focusLines?.Show(cellPosition);
+
+        if (tips.Count == 0)
+            return;
+
         if (LevelManager.Instance.levelConfig.enableColumnLikeYouSeeEm)
         {
             if (tips.Count == 0)

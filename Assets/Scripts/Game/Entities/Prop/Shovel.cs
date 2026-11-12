@@ -67,27 +67,35 @@ public class Shovel : Prop
 
         if (focus && currentFocusObject != null)
         {
-            if (currentFocusObject is BasePlant plant)
+            BasePlant plant = currentFocusObject as BasePlant;
+
+            if (plant is BaseGroundPlant groundPlant && groundPlant.Plant != null)
+                plant = groundPlant.Plant;
+
+            if (plant != null)
             {
                 AudioManager.Instance.sfxPool.PlaySFX("plant2");
                 AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitSold);
                 Vector3Int cellPosition = plant.CellPosition;
+
                 if (plant.baseGroundPlant != null)
-                {
                     plant.baseGroundPlant.RemoveFromBaseGroundPlant();
-                }
+
+                plant.RemoveFromField();
                 GridManager.Instance.UpdateGridAfterRemovePlant(plant, cellPosition);
                 GameEvents.OnReturnToPool(plant.name, plant.gameObject);
 
                 Ladder ladder = GridManager.Instance.GetLadder(cellPosition);
                 if (ladder != null)
-                {
                     ladder.RemoveLadder();
-                }
 
-                Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, plant.cost / 2);
+                float maxHealth = plant.maxHealth.GetValue();
+                float remainHealth = plant.Health;
+                float percent = remainHealth / maxHealth;
+                Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, (int)(plant.cost / 2.0f * percent));
             }
         }
+
         CancelEvent();
     }
 

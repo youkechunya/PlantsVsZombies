@@ -194,7 +194,6 @@ public static class Util
             {
                 baseGroundPlant.Plant = basePlant;
                 basePlant.baseGroundPlant = baseGroundPlant;
-                basePlant.movable = false;
             }
         }
         plant.transform.position = targetPosition;
@@ -257,6 +256,9 @@ public static class Util
         {
             plant.baseGroundPlant.RemoveFromBaseGroundPlant();
         }
+
+        plant.RemoveFromField();
+
         GridManager.Instance.UpdateGridAfterRemovePlant(plant, cellPosition);
         GameEvents.OnReturnToPool(plant.name, plant.gameObject);
 

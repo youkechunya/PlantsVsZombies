@@ -2881,12 +2881,13 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor:
   - {fileID: 3516552753134330825}
-  zombieType: 15
+  zombieType: 16
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: 8813fad88e4bfb14680de79aa75f8d63, type: 2}
   detectedPoint: {fileID: 2150559176980275903}
   baseDetectRange: 0.05
@@ -2914,11 +2915,6 @@ MonoBehaviour:
   explodeRange: 0
   explosion: {fileID: 6152693666878654843, guid: 9200568db3d67ff40bad16d3cd600539, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionSound: {fileID: 8300000, guid: 149d701f670d4da49bf15a90175a901e, type: 3}
-  surpriseSound:
-  - {fileID: 8300000, guid: a34f680571a199a4ea0307450ab68ee4, type: 3}
-  - {fileID: 8300000, guid: 3c30404c26622eb48afec6a9d49f980d, type: 3}
-  startSound: {fileID: 8300000, guid: 748b320eebb654449ac3bc2cdf343840, type: 3}
   hasBox: 0
 --- !u!114 &5944952063026421436
 MonoBehaviour:

@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class BrainTombstone : BaseConstruction
+public class BrainTombstone : RegularTombstone
 {
     /// <summary>
     /// 冷却时间
@@ -29,8 +29,6 @@ public class BrainTombstone : BaseConstruction
 
     [SerializeField] protected int eachBrainCost = 25;
 
-    [SerializeField] private ParticleSystem dirtRise;
-
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
@@ -51,8 +49,6 @@ public class BrainTombstone : BaseConstruction
             StartCoroutine(Process());
         }
     }
-
-    public void StopParticle() => dirtRise.Stop();
 
     protected virtual IEnumerator Process()
     {
@@ -82,7 +78,6 @@ public class BrainTombstone : BaseConstruction
         for (int i = 0; i < produceCount; i++)
         {
             Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, eachBrainCost);
-            // veterancySystem.Experiment += (int)(eachBrainCost * 0.6f);
         }
     }
 

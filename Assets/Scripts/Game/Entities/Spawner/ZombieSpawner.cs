@@ -189,6 +189,7 @@ public class ZombieSpawner : MonoBehaviour
     private int originRank = 1;
 
     private Tombstone[] tombstones;
+    private SpawnTombstone[] spawnTombstones;
 
     [SerializeField] private Transform mapTransform;
 
@@ -251,7 +252,7 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
 
-    protected Coroutine delayCoroutine, spawnZombieCoroutine,zombieGroanCoroutine;
+    protected Coroutine delayCoroutine, spawnZombieCoroutine, zombieGroanCoroutine;
 
     public void SummonZombie()
     {
@@ -390,6 +391,12 @@ public class ZombieSpawner : MonoBehaviour
                 {
                     SpawnBossZombie(boss);
                 }
+            }
+
+            spawnTombstones = FindObjectsOfType<SpawnTombstone>();
+            foreach (var tombstone in spawnTombstones)
+            {
+                tombstone.OnSpawnZombie?.Invoke();
             }
 
             // 生成僵尸

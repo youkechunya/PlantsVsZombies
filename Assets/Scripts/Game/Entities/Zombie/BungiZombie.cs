@@ -29,6 +29,8 @@ public class BungiZombie : BaseZombie
 
     private Coroutine startActionCoroutine;
 
+    private readonly string[] appearSound = new string[3] { "bungee_scream1", "bungee_scream2", "bungee_scream3" };
+
     protected override void WaitingEvent()
     {
         animator.SetTrigger("Idle");
@@ -47,21 +49,28 @@ public class BungiZombie : BaseZombie
         yield return null;
         transform.DOKill();
         animator.Rebind();
-        int randomAction = Random.Range(0, upgradeCount + 2);
-        switch (randomAction)
+        int randomSound = Random.Range(0, appearSound.Length);
+        AudioManager.Instance.sfxPool.PlaySFX(appearSound[randomSound]);
+        if (PlayerSpawn)
+            GrabPlant();
+        else
         {
-            case 0:
-                GrabPlant();
-                break;
-            case 1:
-                SpawnZombie(spawnableNormalZombies, false);
-                break;
-            case 2:
-                SpawnZombie(spawnableEliteZombies, false);
-                break;
-            case 3:
-                SpawnZombie(spawnableNormalZombies, true);
-                break;
+            int randomAction = Random.Range(0, upgradeCount + 2);
+            switch (randomAction)
+            {
+                case 0:
+                    GrabPlant();
+                    break;
+                case 1:
+                    SpawnZombie(spawnableNormalZombies, false);
+                    break;
+                case 2:
+                    SpawnZombie(spawnableEliteZombies, false);
+                    break;
+                case 3:
+                    SpawnZombie(spawnableNormalZombies, true);
+                    break;
+            }
         }
     }
 
@@ -258,7 +267,7 @@ public class BungiZombie : BaseZombie
             spawnZombie.bungi = false;
         }
         LastZombieDieEvent?.Invoke(gameObject);
-        if (targetObj.activeInHierarchy)
+        if (targetObj != null && targetObj.activeInHierarchy)
             GameEvents.OnReturnToPool(targetObj.name, targetObj);
         if (gameObject.activeInHierarchy)
             GameEvents.OnReturnToPool(gameObject.name, gameObject);

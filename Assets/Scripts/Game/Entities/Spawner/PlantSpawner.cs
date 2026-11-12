@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 public class PlantSpawner : MonoBehaviour
@@ -134,6 +135,8 @@ public class PlantSpawner : MonoBehaviour
     private int stableAttackPlants = 0;
     private readonly int overflowAttackPlant = 20;
 
+    public Dictionary<int, GameObject> plantList = new();
+
     /// <summary>
     /// 是否处于反击状态
     /// </summary>
@@ -155,9 +158,11 @@ public class PlantSpawner : MonoBehaviour
         }
     }
 
+    public TMP_Text plantCountText;
+
     private void Update()
     {
-        if (GameState.IsGameOver || !LevelRecorder.Instance.startGame)
+        if (LevelManager.Instance.PlantCommanderDie || !LevelRecorder.Instance.startGame)
             return;
 
         NaturalSunSpawn();
@@ -482,6 +487,9 @@ public class PlantSpawner : MonoBehaviour
         basePlant.CellPosition = cellPosition;
         basePlant.OriginRank = 1;
 
+        plantList.Add(characterObj.GetInstanceID(), characterObj);
+        SetPlantRemainText();
+
         HandlePlaceSpecialEffect(basePlant, cellPosition);
         GridManager.Instance.UpdateGridAfterPlacePlant(basePlant, cellPosition, false);
 
@@ -582,7 +590,6 @@ public class PlantSpawner : MonoBehaviour
         {
             baseGroundPlant.Plant = plant;
             plant.baseGroundPlant = baseGroundPlant;
-            plant.movable = false;
         }
     }
 
@@ -685,4 +692,12 @@ public class PlantSpawner : MonoBehaviour
     }
 
     public void EnterHouseDefence() => sun += spawnerData.enterHouseDefentSun;
+
+    /// <summary>
+    /// 更新剩余植物提示
+    /// </summary>
+    public void SetPlantRemainText()
+    {
+        plantCountText.text = "剩余植物数：" + plantList.Count;
+    }
 }

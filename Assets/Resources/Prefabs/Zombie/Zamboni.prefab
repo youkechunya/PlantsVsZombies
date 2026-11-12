@@ -590,11 +590,12 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor: []
-  zombieType: 12
+  zombieType: 13
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: c38a61ce2ee7ae14eb7bf02b91e214e6, type: 2}
   detectedPoint: {fileID: 1675753016117344327}
   baseDetectRange: 0.05
@@ -634,8 +635,8 @@ MonoBehaviour:
   iceMaterial: {fileID: 2100000, guid: fbcbdb7f7c11fb84ab52c60580a5b0ba, type: 2}
   ice: {fileID: 0}
   hitSounds:
-  - {fileID: 8300000, guid: 8ac06003e039cd94680fb502bd6bd574, type: 3}
-  - {fileID: 8300000, guid: 0e50a012510a3174ba7eb8c3d55a6a0e, type: 3}
+  - {fileID: 8300000, guid: 924f0fef17ee20f4c9bd23e2af8636cf, type: 3}
+  - {fileID: 8300000, guid: 6ceac453b7468e3409451fa3a446bfe4, type: 3}
   xRange: 0
 --- !u!114 &2510155539890459468
 MonoBehaviour:

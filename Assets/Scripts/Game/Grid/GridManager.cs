@@ -522,13 +522,11 @@ public class GridManager : MonoBehaviour
         }
 
         bool result = true;
-        int mapIndex = Util.GetRowInMapIndex(position.y, config.gridConfig);
         MapCellType cellType = GetMapCellType(position);
         switch (cellType)
         {
             case MapCellType.Ground:
-                result = result && !HasCrate(position) && (position.x > config.gridConfig.grids[mapIndex].Cols / 2)
-                    && !HasConstruction(position) && !HasMainPlant(position) && !HasTombstone(position) && !HasGroundPlant(position);
+                result = result && !HasCrate(position) && !HasConstruction(position) && !HasMainPlant(position) && !HasTombstone(position) && !HasGroundPlant(position);
                 break;
             case MapCellType.Pool:
                 return false;
@@ -1120,7 +1118,7 @@ public class GridManager : MonoBehaviour
         return info != null;
     }
 
-    public BaseCharacter GetConstruction(Vector3Int position)
+    public BaseConstruction GetConstruction(Vector3Int position)
     {
         var info = GetBoxInfo(position);
         if (info == null)

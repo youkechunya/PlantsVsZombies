@@ -35,14 +35,15 @@ public class FirePea : BaseProjectile
             return;
 
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
-        boom.transform.position = transform.position + new Vector3(0.1f, -0.8f);
+        Vector3 boomPosition = transform.position + new Vector3(0.1f, 0f);
+        boom.transform.position = boomPosition;
         Boom boomConfig = boom.GetComponent<Boom>();
         int damage;
-        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position + new Vector3(0.1f, -0.8f), explosionRange, enemyLayer);
+        Collider2D[] colls = Physics2D.OverlapCircleAll(boomPosition, explosionRange, enemyLayer);
         int afterAttenuateDamage = 40 / (colls.Length > 0 ? colls.Length : 1);
         afterAttenuateDamage = Mathf.Clamp(afterAttenuateDamage, 1, 13);
         damage = afterAttenuateDamage;
-        boomConfig.InitializedBoom(explosionRange, shooter, enemyLayer, new HashSet<int> { 0, 1, 2, 3, 4, 5 }, damage: damage, damageType: DamageType.Physics, attackAllCase: false);
+        boomConfig.InitializedBoom(explosionRange, shooter, enemyLayer, new HashSet<int> { row, row + 1, row - 1 }, damage: damage, damageType: DamageType.Physics, attackAllCase: false);
     }
 
     protected virtual void AfterHitEffect(BaseCharacter beHitObject)

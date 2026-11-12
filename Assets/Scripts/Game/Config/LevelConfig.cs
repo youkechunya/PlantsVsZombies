@@ -102,6 +102,9 @@ public class LevelConfig : ScriptableObject
     [Header("任务简报")]
     public TaskBrief taskBrief;
 
+    [Header("关卡机制")]
+    public List<GameObject> levelMechanisms;
+
     [Space(50)]
     [Header("--------------僵尸出怪配置---------------")]
     [Header("总波数")]
@@ -217,4 +220,6 @@ public class LevelConfig : ScriptableObject
     public bool zombieFaction;
     [Header("敌方植物卡片")]
     public List<SeedData> plantSeeds;
+    [Header("建筑可延伸的最大列数")]
+    public int maxConstructionExtendCols;
 }

@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using DG.Tweening;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ public class BossDriver : BaseZombie
     [SerializeField] protected int currentActionIndex;
     protected int minActions = 6;
     protected int maxActions = 12;
+    protected bool actionCompleted = true;
 
     [SerializeField] protected int unlockActions = 0;
 
@@ -201,6 +203,9 @@ public class BossDriver : BaseZombie
 
     protected void Action()
     {
+        if (!actionCompleted)
+            return;
+
         Vector3Int cell;
         for (int i = 5; i <= 8; i++)
         {
@@ -211,10 +216,10 @@ public class BossDriver : BaseZombie
                 {
                     animator.SetBool("Trample", true);
                     int row;
-                    if (j == 4)
+                    if (j == 0)
                         row = 2;
                     else
-                        row = 5 - j;
+                        row = j + 1;
                     animator.SetInteger("EffectRow", row);
                     currentTime = Random.Range(minActionDuration, maxActionDuration);
                     AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
@@ -230,8 +235,18 @@ public class BossDriver : BaseZombie
             animator.SetBool("Trample", false);
             animator.SetBool("Bungi", false);
             animator.SetBool("ThrowCar", false);
-            int random = Random.Range(0, unlockActions);
-            switch (random)
+            int action;
+            if (unlockActions == 1)
+                action = 0;
+            else
+            {
+                float random = Random.Range(0.0f, 100.0f);
+                if (random <= 30.0f)
+                    action = 0;
+                else
+                    action = 1;
+            }
+            switch (action)
             {
                 // 蹦极
                 case 0:
@@ -241,7 +256,7 @@ public class BossDriver : BaseZombie
                 // 砸车
                 case 1:
                     int randomPositionIndex = Random.Range(0, throwCarPosition.Count);
-                    transform.position = throwCarPosition[randomPositionIndex];
+                    transform.DOMove(throwCarPosition[randomPositionIndex], 2f);
                     animator.SetBool("ThrowCar", true);
                     AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
                     break;
@@ -270,6 +285,7 @@ public class BossDriver : BaseZombie
                 AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
             }
         }
+        actionCompleted = false;
         currentActionIndex++;
         if (moveDown)
             currentTime = Random.Range(6f, 9f);
@@ -286,11 +302,12 @@ public class BossDriver : BaseZombie
         animator.SetBool("ThrowCar", false);
         animator.SetInteger("Ball", 0);
         driver.SetBool("Action", false);
+        actionCompleted = true;
     }
 
     protected void ResetPosition()
     {
-        transform.position = new Vector3(7f, 3.61f);
+        transform.DOMove(new Vector3(7f, 3.61f), 2f);
     }
 
     protected override void OnHealthChanged()

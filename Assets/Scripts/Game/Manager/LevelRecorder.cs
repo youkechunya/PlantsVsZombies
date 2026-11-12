@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -119,7 +120,7 @@ public class LevelRecorder : MonoBehaviour
         rowInfos.Clear();
         for (int i = 0; i < levelConfig.gridConfig.grids.Count; i++)
         {
-            for(int j = levelConfig.gridConfig.grids[i].topLeftCorner.x; j <= levelConfig.gridConfig.grids[i].bottomRightCorner.x; j++)
+            for (int j = levelConfig.gridConfig.grids[i].topLeftCorner.x; j <= levelConfig.gridConfig.grids[i].bottomRightCorner.x; j++)
             {
                 rowInfos.Add(j, new());
             }
@@ -130,8 +131,12 @@ public class LevelRecorder : MonoBehaviour
             PlantSpawner plantSpawner = enemyPlantAdjutant.AddComponent<PlantSpawner>();
             plantSpawner.LevelConfig = levelConfig;
             plantSpawner.name = "PlantSpawner";
+            plantSpawner.plantCountText = LevelManager.Instance.plantRemainText;
             this.plantSpawner = plantSpawner;
+            LevelManager.Instance.plantSpawner = plantSpawner;
         }
+        else
+            LevelManager.Instance.plantRemainText.gameObject.SetActive(false);
 
         grid = GridManager.grid;
         CurrentMap = 0;
@@ -205,7 +210,7 @@ public class LevelRecorder : MonoBehaviour
     public (int, int) CheckCloseThreat()
     {
         // 遍历行信息
-        foreach(var row in rowInfos)
+        foreach (var row in rowInfos)
         {
             // 遍历该行的僵尸列表
             foreach (var zombie in row.Value.zombieList)

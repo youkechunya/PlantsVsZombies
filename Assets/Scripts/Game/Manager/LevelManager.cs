@@ -73,6 +73,10 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public ZombieSpawner zombieSpawner;
     /// <summary>
+    /// 植物生成器
+    /// </summary>
+    [HideInInspector] public PlantSpawner plantSpawner;
+    /// <summary>
     /// 胜利奖杯
     /// </summary>
     [SerializeField] private GameObject trophy;
@@ -83,7 +87,7 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// 关卡配置
     /// </summary>
-    public LevelConfig levelConfig;
+    [HideInInspector] public LevelConfig levelConfig;
 
     private bool lastWaveSpawn;
     public bool LastWaveSpawn
@@ -92,12 +96,35 @@ public class LevelManager : MonoBehaviour
         set
         {
             lastWaveSpawn = value;
-            // 获取场上所有僵尸
-            GameObject[] allZombies = GameObject.FindGameObjectsWithTag("Zombie");
-            // 为每个僵尸注册事件
-            foreach (var zombie in allZombies)
+
+            if (zombieSpawner == null)
+                return;
+
+            foreach (var pair in zombieSpawner.zombieList)
             {
-                SubscribeForLastWaveZombie(zombie);
+                if (pair.Value != null)
+                    SubscribeForLastWaveZombie(pair.Value);
+            }
+        }
+    }
+
+    public TMP_Text plantRemainText;
+
+    private bool plantCommanderDie;
+    public bool PlantCommanderDie
+    {
+        get => plantCommanderDie;
+        set
+        {
+            plantCommanderDie = value;
+
+            if (plantSpawner == null)
+                return;
+
+            foreach (var pair in plantSpawner.plantList)
+            {
+                if (pair.Value != null)
+                    SubscribeForFinalPlant(pair.Value);
             }
         }
     }
@@ -232,6 +259,14 @@ public class LevelManager : MonoBehaviour
         TextController.Instance.ShowText($"当前难度：{DifficultManager.DifficultName}", DifficultManager.Color);
 
         StartSeedSelection();
+
+        if (levelConfig.levelMechanisms != null && levelConfig.levelMechanisms.Count > 0)
+        {
+            foreach (var levelMechanism in levelConfig.levelMechanisms)
+            {
+                Instantiate(levelMechanism);
+            }
+        }
     }
 
     private void SettingExtraInfo()
@@ -497,18 +532,19 @@ public class LevelManager : MonoBehaviour
             if (character.bewitched)
                 return;
 
+            if (levelConfig.zombieFaction && plantCommanderDie)
+                return;
+
             HouseHealth--;
             if (HouseHealth <= 0)
             {
-                GameState.IsGameOver = true;
-                if (GameState.PlayerFaction == GameFaction.Plant)
+                if (levelConfig.zombieFaction)
                 {
-                    LostGame();
+                    PlantCommanderDie = true;
+                    TextController.Instance.ShowText("植物方指挥官已死亡！", Color.red + Color.blue);
                 }
                 else
-                {
-                    CompletedGameDirect(collision.gameObject);
-                }
+                    LostGame();
             }
             else
             {
@@ -561,6 +597,17 @@ public class LevelManager : MonoBehaviour
                 LostGame();
         }
         obj.GetComponent<BaseZombie>().LastZombieDieEvent -= WhenZombieDieInLastWave;
+    }
+
+    public void WhenPlantDieWithoutCommander(GameObject obj)
+    {
+        // 如果场上没有植物且未生成奖杯
+        if (plantSpawner.plantList.Count == 0 && !spawnTrophy)
+        {
+            if (GameState.PlayerFaction == GameFaction.Zombie)
+                CompletedGameDirect(obj);
+        }
+        obj.GetComponent<BasePlant>().LastPlantDieEvent -= WhenPlantDieWithoutCommander;
     }
 
     public void CompletedGameDirect(GameObject obj)
@@ -930,6 +977,24 @@ public class LevelManager : MonoBehaviour
         if (zombie.TryGetComponent(out BaseZombie zombieConfig))
         {
             zombieConfig.LastZombieDieEvent += WhenZombieDieInLastWave;
+        }
+    }
+
+    /// <summary>
+    /// 为无主的植物注册事件
+    /// </summary>
+    /// <param name="zombie"></param>
+    public void SubscribeForFinalPlant(GameObject plant)
+    {
+        if (!plantCommanderDie)
+            return;
+
+        if (plant == null || !plant.activeInHierarchy)
+            return;
+
+        if (plant.TryGetComponent(out BasePlant plantConfig))
+        {
+            plantConfig.LastPlantDieEvent += WhenPlantDieWithoutCommander;
         }
     }
 

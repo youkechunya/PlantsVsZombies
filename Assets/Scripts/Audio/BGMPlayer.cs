@@ -11,12 +11,17 @@ public class BGMPlayer : MonoBehaviour
     /// </summary>
     [SerializeField] private AudioSource bgm;
 
+    private BGMType[] bgmList;
+
+    private Coroutine ContinuousPlayMusicCoroutine;
+
     private void OnEnable()
     {
         GameEvents.OnGamePause += Pause;
         GameEvents.OnGameUnPause += UnPause;
         GameEvents.OnGameOver += Pause;
         GameEvents.OnBGMPlay += PlayMusic;
+        GameEvents.OnReturnToMenu += StopMusic;
     }
 
     private void OnDisable()
@@ -25,6 +30,7 @@ public class BGMPlayer : MonoBehaviour
         GameEvents.OnGameUnPause -= UnPause;
         GameEvents.OnGameOver -= Pause;
         GameEvents.OnBGMPlay -= PlayMusic;
+        GameEvents.OnReturnToMenu -= StopMusic;
     }
 
     public void PlayMusic(BGMType clips, bool loop = true)
@@ -51,13 +57,16 @@ public class BGMPlayer : MonoBehaviour
         if (bgms == null || bgms.Length == 0) return;
         if (!TryGetBGMClip(bgms[0].ToString(), out AudioClip clip)) return;
 
+        bgmList = bgms;
         StopAllCoroutines();
         bgm.Stop();
 
         bgm.clip = clip;
         bgm.volume = AudioManager.Instance.BGMVolume;
         bgm.Play();
-        StartCoroutine(PlayMusicIEnumerator(bgms, 0));
+        if (ContinuousPlayMusicCoroutine != null)
+            StopCoroutine(ContinuousPlayMusicCoroutine);
+        ContinuousPlayMusicCoroutine= StartCoroutine(PlayMusicIEnumerator(bgmList, 0));
     }
 
     private void RandomPlayMusic(BGMType[] bgms, int lastMusicIndex)
@@ -81,12 +90,6 @@ public class BGMPlayer : MonoBehaviour
         bgm.volume = AudioManager.Instance.BGMVolume;
         bgm.loop = false;
         bgm.Play();
-
-        if (!bgm.isPlaying)
-        {
-            Debug.LogError($"[BGMPlayer] 播放失败: {clip.name}，clip={(clip == null ? "null" : "ok")}");
-            return;
-        }
 
         StartCoroutine(PlayMusicIEnumerator(bgms, random));
     }
@@ -115,12 +118,22 @@ public class BGMPlayer : MonoBehaviour
     /// <summary>
     /// 暂停
     /// </summary>
-    private void Pause() => bgm.Pause();
+    private void Pause()
+    {
+        StopAllCoroutines();
+        bgm.Pause();
+    }
 
     /// <summary>
     /// 继续播放
     /// </summary>
-    private void UnPause() => bgm.UnPause();
+    private void UnPause()
+    {
+        bgm.UnPause();
+        if (ContinuousPlayMusicCoroutine != null)
+            StopCoroutine(ContinuousPlayMusicCoroutine);
+        ContinuousPlayMusicCoroutine = StartCoroutine(PlayMusicIEnumerator(bgmList, 0));
+    }
 
     /// <summary>
     /// 设置音量

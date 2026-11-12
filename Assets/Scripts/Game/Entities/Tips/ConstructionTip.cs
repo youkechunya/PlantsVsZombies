@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class ConstructionTip : BaseTip
 {
@@ -43,12 +44,29 @@ public class ConstructionTip : BaseTip
 
     protected override bool TipShowableCondition()
     {
-        return GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition);
+        return TipCondition();
     }
 
     protected override bool PlaceCondition()
     {
-        return GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition);
+        return TipCondition();
+    }
+
+    protected bool TipCondition()
+    {
+        bool isInExtendableCol;
+        // 僵尸方从右往左算
+        if (levelConfig.zombieFaction)
+        {
+            isInExtendableCol = cellPosition.x >= levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].Cols - levelConfig.maxConstructionExtendCols;
+        }
+        else
+        {
+            isInExtendableCol = cellPosition.x <= levelConfig.maxConstructionExtendCols;
+        }
+
+        return IsCellAllowed(cellPosition) && isInExtendableCol
+        && GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition);
     }
 
     protected override void PlaceByPlayer()
@@ -87,8 +105,12 @@ public class ConstructionTip : BaseTip
             for (int i = 0; i < tips.Count; i++)
             {
                 Vector3Int cellPosition = new(this.cellPosition.x, rowBase + i);
+
+                if (!IsCellAllowed(cellPosition))
+                    continue;
                 if (!GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition))
                     continue;
+
                 PlacePlant(cellPosition);
             }
         }
@@ -238,5 +260,46 @@ public class ConstructionTip : BaseTip
         }
         else
             base.UpdateTipPosition();
+    }
+
+    /// <summary>
+    /// 墓碑只能长在已有墓碑的上下左右，且不能往右长；最右一列永远能种
+    /// </summary>
+    private bool IsCellAllowed(Vector3Int cell)
+    {
+        int mapIndex = Util.GetRowInMapIndex(cell.y, levelConfig.gridConfig);
+        if (mapIndex < 0)
+            return false;
+
+        GridConfig.Grid grid = levelConfig.gridConfig.grids[mapIndex];
+
+        // 起始列
+        if (levelConfig.zombieFaction)
+        {
+            if (cell.x == grid.bottomRightCorner.y)
+                return true;
+        }
+        else
+        {
+            if (cell.x == grid.topLeftCorner.y)
+                return true;
+        }
+
+        // 上下左右相邻有建筑就能种
+        if (HasTombstone(new Vector3Int(cell.x + 1, cell.y))) return true;
+        if (HasTombstone(new Vector3Int(cell.x - 1, cell.y))) return true;
+        if (HasTombstone(new Vector3Int(cell.x, cell.y - 1))) return true;
+        if (HasTombstone(new Vector3Int(cell.x, cell.y + 1))) return true;
+
+        return false;
+    }
+
+    private bool HasTombstone(Vector3Int cell)
+    {
+        if (!GridManager.Instance.CheckLegalGrid(cell))
+            return false;
+
+        BaseConstruction construction = GridManager.Instance.GetConstruction(cell);
+        return construction is BrainTombstone || construction is SpawnTombstone;
     }
 }

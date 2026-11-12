@@ -88,5 +88,7 @@ public class Tombstone : MonoBehaviour
                 zombieConfig.SetNoneMask();
             }
         }).SetLink(zombie);
+        if (LevelRecorder.Instance != null)
+            LevelRecorder.Instance.AddZombie(row, zombieConfig);
     }
 }
