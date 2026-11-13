@@ -253,14 +253,20 @@ public class LevelManager : MonoBehaviour
         // 生成墓碑
         TombstoneManager.Instance.SpawnOriginTombstone(levelConfig);
 
-        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
-        // 播放选卡音乐
-        if (levelConfig.selectMusic != BGMType.None)
-            AudioManager.Instance.bgmPlayer.PlayMusic(levelConfig.selectMusic);
+        if (GlobalManager.Instance.pendingSwitch)
+        {
+            StartCoroutine(FastStart());
+        }
+        else
+        {
+            // 播放选卡音乐
+            if (levelConfig.selectMusic != BGMType.None)
+                AudioManager.Instance.bgmPlayer.PlayMusic(levelConfig.selectMusic, true, true);
 
-        TextController.Instance.ShowText($"当前难度：{DifficultManager.DifficultName}", DifficultManager.Color);
-
-        StartSeedSelection();
+            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
+            TextController.Instance.ShowText($"当前难度：{DifficultManager.DifficultName}", DifficultManager.Color);
+            StartSeedSelection();
+        }
 
         if (levelConfig.levelMechanisms != null && levelConfig.levelMechanisms.Count > 0)
         {
@@ -327,7 +333,10 @@ public class LevelManager : MonoBehaviour
     {
         LevelPackage levelPackage = GlobalManager.Instance.currentLevelPackage;
         // 从全局管理中获取当前关卡配置
-        levelConfig = levelPackage.levelConfig;
+        if (GlobalManager.Instance.pendingSwitch && GlobalManager.Instance.pendingLevelConfig != null)
+            levelConfig = GlobalManager.Instance.pendingLevelConfig;
+        else
+            levelConfig = levelPackage.levelConfig;
         // 分配关卡配置
         AllocateLevelConfig();
         AdjutantType adjutantType = levelPackage.Adjutant;
@@ -424,6 +433,31 @@ public class LevelManager : MonoBehaviour
             showHealthBarButton.onClick.RemoveAllListeners();
             showHealthBarButton.onClick.AddListener(ShowHealthBar);
         }
+    }
+    private IEnumerator FastStart()
+    {
+        yield return null;
+
+        levelNameTween?.Kill();
+        levelName.color = new Color(1, 1, 1, 0);
+
+        SeedManager.Instance.RestoreCards(GlobalManager.Instance.carriedSeeds);
+
+        seedBank.anchoredPosition = new Vector2(seedBank.anchoredPosition.x, -70);
+        seedChooser.transform.position = new Vector3(transform.position.x, -9999);
+        normalUI.SetActive(true);
+
+        seedBank.anchoredPosition = new Vector2(seedBank.anchoredPosition.x, -70);
+        startButton.BeginBattle();
+
+        SunManager.Instance.Sun = GlobalManager.Instance.carriedSun;
+
+        GlobalManager.Instance.pendingSwitch = false;
+
+        yield return new WaitForSeconds(0.1f);
+
+        if (ScreenFader.Instance != null)
+            ScreenFader.Instance.FadeFromBlack();
     }
 
     private void StartSeedSelection()

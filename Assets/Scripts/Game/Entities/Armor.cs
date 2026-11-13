@@ -177,7 +177,7 @@ public class Armor : MonoBehaviour
     private void UpdateWaveHP(int actualDamage)
     {
         // 判断当前敌人是否在当前波
-        if (character.belongingWave != character.spawner.wave)
+        if (character.belongingWave != character.spawner.Wave)
             return;
 
         character.spawner.DeductCurrentWaveHP(actualDamage);
@@ -244,7 +244,7 @@ public class Armor : MonoBehaviour
             if (armor.currentHP <= 0)
                 continue;
 
-            if (character.spawner.wave == character.belongingWave)
+            if (character.spawner.Wave == character.belongingWave)
                 character.spawner.DeductCurrentWaveHP(armor.currentHP);
         }
     }
@@ -274,7 +274,7 @@ public class Armor : MonoBehaviour
             {
                 Sprite result = armor.armor.GetComponent<SpriteRenderer>().sprite;
                 armor.armor.GetComponent<SpriteRenderer>().sprite = null;
-                if (character.belongingWave == character.spawner.wave)
+                if (character.belongingWave == character.spawner.Wave)
                     character.spawner.DeductCurrentWaveHP(armor.currentHP);
                 armor.currentHP = 0;
                 character.OnArmorBreak?.Invoke();

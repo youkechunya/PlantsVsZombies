@@ -22,10 +22,13 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public LevelConfig levelConfig;
 
+    private bool spawnLawnMover;
+
     private void OnEnable()
     {
         buttons.SetActive(false);
         remainText.SetActive(false);
+        spawnLawnMover = false;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -51,37 +54,49 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public IEnumerator StartGameIEnumerator()
     {
         SeedManager.Instance.StoreSelectedCardList();
-        // 记录游戏状态
         LevelManager.Instance.IsStart = true;
         LevelManager.Instance.inStartAnimating = true;
+
         seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f).SetLink(gameObject);
         yield return new WaitForSeconds(0.5f);
-        // 移动相机
+
         CameraEvents.OnReturnToOriginPosition?.Invoke();
         yield return new WaitForSeconds(1.5f);
-        if (levelConfig.hasLawnMover)
-            // 生成小推车
+
+        if (levelConfig.hasLawnMover && !spawnLawnMover)
             SpawnCleaner();
 
         yield return new WaitForSeconds(0.5f);
+
         startText.SetActive(true);
         yield return new WaitForSeconds(2f);
+
+        BeginBattle();
+    }
+
+    public void BeginBattle()
+    {
+        SeedManager.Instance.StoreSelectedCardList();
+        LevelManager.Instance.IsStart = true;
+        LevelManager.Instance.inStartAnimating = false;
+
+        if (levelConfig.hasLawnMover && !spawnLawnMover)
+            SpawnCleaner();
+
         GameEvents.OnGameStart?.Invoke();
+
         if (LevelRecorder.Instance != null)
             LevelRecorder.Instance.startGame = true;
-        if (LevelManager.Instance.levelConfig.conveyorBeltPlants.Count > 0)
-        {
+
+        if (levelConfig.conveyorBeltPlants.Count > 0)
             StartCoroutine(EnableConveyorBelt());
-        }
+
         buttons.SetActive(true);
         remainText.SetActive(true);
-        // 将所有物体返回对象池
         ObjectPool.Instance.ReturnAllPreviewObject();
         GlobalManager.Instance.InTheGame = true;
-        // 播放BGM
-        GameEvents.OnBGMPlay(LevelManager.Instance.levelConfig.bgm);
 
-        // 初始化阳光
+        GameEvents.OnBGMPlay(levelConfig.bgm);
         GameEvents.OnSunManagerInitial?.Invoke();
 
         if (levelConfig.generateFog)
@@ -101,6 +116,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     /// </summary>
     private void SpawnCleaner()
     {
+        spawnLawnMover = true;
         List<GridConfig.Grid> grids = levelConfig.gridConfig.grids;
         for (int i = 0; i < grids.Count; i++)
         {

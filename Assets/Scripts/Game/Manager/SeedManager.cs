@@ -560,4 +560,29 @@ public class SeedManager : MonoBehaviour
     {
         canvas.sortingLayerName = "Default";
     }
+
+    public void RestoreCards(List<SeedData> seeds)
+    {
+        if (seeds == null)
+            return;
+
+        for (int i = 0; i < seeds.Count; i++)
+        {
+            SeedData data = seeds[i];
+            if (data == null)
+                continue;
+
+            foreach (var pair in seedChooses)
+            {
+                SeedChoose choose = pair.Value;
+                if (choose == null || choose.seedData != data)
+                    continue;
+
+                choose.Disable = true;
+                choose.disableMask.SetActive(true);
+                ChooseOriginSeed(choose);
+                break;
+            }
+        }
+    }
 }

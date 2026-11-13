@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -40,14 +41,25 @@ public class ZombieSpawner : MonoBehaviour
     /// 级别上限，用于控制当前波次生成的僵尸总战力值
     /// </summary>
     private int levelCap;
+
+    private int wave = 0;
     /// <summary>
     /// 当前波次
     /// </summary>
-    public int wave = 0;
+    public int Wave
+    {
+        get => wave;
+        set
+        {
+            wave = value;
+            OnWaveChanged?.Invoke();
+        }
+    }
     /// <summary>
     /// 当前旗帜波次
     /// </summary>
     private int currentFlagWave = 1;
+    public event Action OnWaveChanged;
 
     /// <summary>
     /// 波次间隔
@@ -246,7 +258,7 @@ public class ZombieSpawner : MonoBehaviour
         //{
         //    RandomSpawnZombie(GetWaveZombie());
         //}
-        if (wave > 0 && nextGroanTime > 0)
+        if (Wave > 0 && nextGroanTime > 0)
         {
             nextGroanTime -= Time.deltaTime;
         }
@@ -299,7 +311,7 @@ public class ZombieSpawner : MonoBehaviour
     IEnumerator SummonZombieIEnumerator()
     {
         // 当没到最后一波时
-        while (wave < LevelConfig.totalWave)
+        while (Wave < LevelConfig.totalWave)
         {
             if (PauseManager.Instance.isPause)
             {
@@ -316,7 +328,7 @@ public class ZombieSpawner : MonoBehaviour
                 continue;
             }
             // 进行当前一波
-            wave++;
+            Wave++;
             LevelManager.Instance.CurrentWave++;
 
             // 墓碑生成判定
@@ -333,7 +345,7 @@ public class ZombieSpawner : MonoBehaviour
                     // 判断是否可以生成墓碑
                     if (situation.tombstoneSpawnEveryWaves <= 0)
                         continue;
-                    if (wave % situation.tombstoneSpawnEveryWaves != 0)
+                    if (Wave % situation.tombstoneSpawnEveryWaves != 0)
                         continue;
 
                     // 如果该地图不自然生成墓碑就跳过
@@ -359,17 +371,17 @@ public class ZombieSpawner : MonoBehaviour
             }
 
             // 重置下一波出现时间
-            nextWaveRemain = Random.Range(waveIntervalMin, waveIntervalMax);
+            nextWaveRemain = UnityEngine.Random.Range(waveIntervalMin, waveIntervalMax);
             // 获取当前波僵尸情况
             List<SummonZombieInfo> waveInfo = GetWaveZombie();
             // 计算当前波僵尸总血量
             CalculateWaveTotalHP();
 
             if (GameState.PlayerFaction == GameFaction.Plant)
-                originRank = DifficultManager.CalculateZombieSpawnerOriginRank(wave, levelConfig.totalWave, originRank);
+                originRank = DifficultManager.CalculateZombieSpawnerOriginRank(Wave, levelConfig.totalWave, originRank);
 
             // 如果是一大波
-            if (wave == LevelConfig.totalWave / LevelConfig.flagWave * (currentFlagWave - 1))
+            if (Wave == LevelConfig.totalWave / LevelConfig.flagWave * (currentFlagWave - 1))
             {
                 yield return new WaitForSeconds(6f);
                 tombstones = FindObjectsOfType<Tombstone>();
@@ -380,14 +392,14 @@ public class ZombieSpawner : MonoBehaviour
                 }
             }
             // 如果是最后一波
-            if (wave == LevelConfig.totalWave)
+            if (Wave == LevelConfig.totalWave)
             {
                 yield return new WaitForSeconds(3f);
             }
 
             foreach (var boss in levelConfig.bossList)
             {
-                if (wave == boss.appearWave && !boss.spawnWhenStart)
+                if (Wave == boss.appearWave && !boss.spawnWhenStart)
                 {
                     SpawnBossZombie(boss);
                 }
@@ -468,7 +480,7 @@ public class ZombieSpawner : MonoBehaviour
             // 遍历僵尸数量
             for (int j = 0; j < waveInfo[i].count; j++)
             {
-                int randomRow = spawnableRow[Random.Range(0, spawnableRow.Count)];
+                int randomRow = spawnableRow[UnityEngine.Random.Range(0, spawnableRow.Count)];
                 // 因为雪橇车小队不是用僵尸生成而是雪橇车生成，所以要单独讨论
                 if (type == ZombieType.Bobsled)
                 {
@@ -485,7 +497,7 @@ public class ZombieSpawner : MonoBehaviour
                     continue;
                 }
 
-                float randomSpeedModifier = Random.Range(-0.3f, 0.3f);
+                float randomSpeedModifier = UnityEngine.Random.Range(-0.3f, 0.3f);
                 SpawnZombie(type.ToString(), randomSpeedModifier, randomRow);
             }
         }
@@ -520,7 +532,7 @@ public class ZombieSpawner : MonoBehaviour
                         if (tryCount >= 20)
                             break;
                         tryCount++;
-                        int random = Random.Range(0, iceRows.Count());
+                        int random = UnityEngine.Random.Range(0, iceRows.Count());
                         randomIceRow = iceRows[random];
                     } while (!iceLineRenderers.TryGetValue(randomIceRow, out ice));
                     if (tryCount >= 20)
@@ -544,7 +556,7 @@ public class ZombieSpawner : MonoBehaviour
                     SpawnZombie(waveInfo[i].type.ToString(), waveInfo[i].row, waveInfo[i].position);
                     continue;
                 }
-                float randomSpeedModifier = Random.Range(-0.3f, 0.3f);
+                float randomSpeedModifier = UnityEngine.Random.Range(-0.3f, 0.3f);
                 SpawnZombie(waveInfo[i].type.ToString(), randomSpeedModifier, waveInfo[i].row);
             }
         }
@@ -573,11 +585,11 @@ public class ZombieSpawner : MonoBehaviour
 
             if (option.Count == 0)
             {
-                Debug.LogWarning($"第{wave}波：没有可用的僵尸配置");
+                Debug.LogWarning($"第{Wave}波：没有可用的僵尸配置");
                 return result;
             }
             // 根据权重抽取僵尸
-            var select = GetWeightedZombieData(option, wave);
+            var select = GetWeightedZombieData(option, Wave);
             // 判断唯一性
             if (select.prefab.TryGetComponent<BaseZombie>(out var zombie))
             {
@@ -595,14 +607,14 @@ public class ZombieSpawner : MonoBehaviour
             remainCap -= select.powerValue;
 
             // 雪人的额外判断
-            float random = Random.Range(0.0f, 100.0f);
+            float random = UnityEngine.Random.Range(0.0f, 100.0f);
             if (random < 0.01f)
             {
                 AddOrIncrement(result, ZombieType.YetiZombie);
                 remainCap -= Util.yetiValueCap;
             }
         }
-        Debug.Log($"第{wave}波生成: {string.Join(", ", result.Select(r => $"{r.type}x{r.count}"))}, 总战力:{levelCap}");
+        Debug.Log($"第{Wave}波生成: {string.Join(", ", result.Select(r => $"{r.type}x{r.count}"))}, 总战力:{levelCap}");
         return result;
     }
 
@@ -619,7 +631,7 @@ public class ZombieSpawner : MonoBehaviour
         // 获取权重和
         int sumWeight = weights.Sum();
         // 随机抽取一个数然后根据这个数落在哪个权重区来选取僵尸
-        int random = Random.Range(0, sumWeight);
+        int random = UnityEngine.Random.Range(0, sumWeight);
         // 当前权重区
         int current = 0;
         for (int i = 0; i < available.Count; i++)
@@ -672,14 +684,14 @@ public class ZombieSpawner : MonoBehaviour
     private void CalculateLevelCap()
     {
         // 每波级别上限 = int(int((当前波数 + 已完成选卡数 * 每轮总波数) * 0.8) / 2) + 1，旗帜波再* 2.5并向零取整。
-        levelCap = (int)((wave + (currentFlagWave - 1) * LevelConfig.totalWave / LevelConfig.flagWave) * 0.8f * ((wave > LevelConfig.protectWaveNumber) ? LevelConfig.spawnMagnification : 0.2) / 2 + 1);
+        levelCap = (int)((Wave + (currentFlagWave - 1) * LevelConfig.totalWave / LevelConfig.flagWave) * 0.8f * ((Wave > LevelConfig.protectWaveNumber) ? LevelConfig.spawnMagnification : 0.2) / 2 + 1);
         levelCap += levelConfig.originLevelCap;
         if (LevelConfig.flagWave == 0)
         {
             Debug.LogError("警告！当前关卡未设置旗帜波！");
             return;
         }
-        if (wave == LevelConfig.totalWave / LevelConfig.flagWave * currentFlagWave)
+        if (Wave == LevelConfig.totalWave / LevelConfig.flagWave * currentFlagWave)
         {
             levelCap = (int)(levelCap * 2.5f);
             currentFlagWave++;
@@ -701,16 +713,16 @@ public class ZombieSpawner : MonoBehaviour
     /// <returns></returns>
     IEnumerator OnWaveMoving()
     {
-        if (wave == LevelConfig.totalWave)
+        if (Wave == LevelConfig.totalWave)
         {
             LevelManager.Instance.LastWaveSpawn = true;
         }
-        while (slider.value < (float)wave / (float)LevelConfig.totalWave)
+        while (slider.value < (float)Wave / (float)LevelConfig.totalWave)
         {
             slider.value += Time.deltaTime / 10;
             yield return null;
         }
-        slider.value = (float)wave / (float)LevelConfig.totalWave;
+        slider.value = (float)Wave / (float)LevelConfig.totalWave;
     }
 
     /// <summary>
@@ -728,7 +740,7 @@ public class ZombieSpawner : MonoBehaviour
             yield return null;
         }
         nextGroanTime = groanDuration;
-        int random = Random.Range(1, 7);
+        int random = UnityEngine.Random.Range(1, 7);
         AudioManager.Instance.sfxPool.PlaySFX("groan" + random);
     }
 
@@ -742,7 +754,7 @@ public class ZombieSpawner : MonoBehaviour
             return;
 
         BaseZombie zombieConfig = newZombie.GetComponent<BaseZombie>();
-        zombieConfig.belongingWave = wave;
+        zombieConfig.belongingWave = Wave;
         zombieConfig.spawner = this;
         zombieList.Add(newZombie.GetInstanceID(), newZombie);
         SetZombieRemainText();
@@ -769,7 +781,7 @@ public class ZombieSpawner : MonoBehaviour
             }
         }
         currentWaveHP = waveHP;
-        criticalWaveHP = (int)(waveHP * Random.Range(0.5f, 0.65f));
+        criticalWaveHP = (int)(waveHP * UnityEngine.Random.Range(0.5f, 0.65f));
     }
 
     /// <summary>
@@ -787,7 +799,7 @@ public class ZombieSpawner : MonoBehaviour
         float speedModifierPercent = speedModifier + (LevelConfig.zombieSpeedMagnification - 1);
         zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
         newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
-        float randomOffset = Random.Range(-0.5f, 0.5f);
+        float randomOffset = UnityEngine.Random.Range(-0.5f, 0.5f);
         int mapIndex = Util.GetRowInMapIndex(spawnRow, levelConfig.gridConfig);
         // 在当前地图的行信息
         int mapRow = spawnRow - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;

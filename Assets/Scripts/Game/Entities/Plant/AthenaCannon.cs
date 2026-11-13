@@ -24,7 +24,7 @@ public class AthenaCannon : StraightShotPlant
     protected override bool Detected(Vector2 dir)
     {
         var list = detector.DetectInCircle(
-            new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, AntiAirAndGround),
+            new DetectParams(transform.position, transform.right, detectedRange, -1, enemyLayer, false, DivingDetect, AntiAirAndGround),
             belongMap);
         target = null;
         if (list != null && list.Count != 0)

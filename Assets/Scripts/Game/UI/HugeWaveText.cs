@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,7 +27,7 @@ public class HugeWaveText : MonoBehaviour
     IEnumerator ShowText()
     {
         flagIndex++;
-        if (spawner.wave != spawner.LevelConfig.totalWave)
+        if (spawner.Wave != spawner.LevelConfig.totalWave)
         {
             image.sprite = hugewave;
             image.SetNativeSize();

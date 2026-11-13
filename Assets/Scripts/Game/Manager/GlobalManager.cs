@@ -102,6 +102,12 @@ public class GlobalManager : MonoBehaviour
     [SerializeField] private GameObject rainObj;
     private ParticleSystem[] rain;
 
+    [Header("换关交接")]
+    public bool pendingSwitch;
+    public LevelConfig pendingLevelConfig;
+    public int carriedSun;
+    public List<SeedData> carriedSeeds;
+
     private void Start()
     {
         mainCamera = Camera.main;

@@ -111,10 +111,10 @@ public class PrismTower : StraightShotPlant
 
     protected override void AttackMethod()
     {
-        // 从起手那一刻就算「正在攻击」，别人不能在这段时间把我拉走
+        // 从起手那一刻就算正在攻击，别人不能在这段时间把我拉走
         primaryTimer = (shootDurationMin + shootDurationMax) * 0.5f / shootSpeed;
         AudioManager.Instance.sfxPool.PlaySFX("bpripow");
-        base.AttackMethod();   // 主塔自己起手
+        base.AttackMethod();
 
         // 在同一帧把连锁塔的动作也拉起来，两边动画才会同步。
         // 子弹要等动画事件，所以光束留到 SpawnProjectile 里再发。
@@ -229,7 +229,7 @@ public class PrismTower : StraightShotPlant
 
         GameObject laserObj = ObjectPool.Instance.GetFromPool(this.laser.name);
         laserObj.GetComponent<Laser>().Initialized(shootPoint.position, row, gameObject, totalDamage, target);
-
+        AudioManager.Instance.sfxPool.PlaySFX("bpriat1a");
         linkedBuffer.Clear();
     }
 

@@ -459,7 +459,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             // 对波长的影响
             if (spawner != null)
             {
-                if (belongingWave == spawner.wave)
+                if (belongingWave == spawner.Wave)
                 {
                     int lostWaveHP = Mathf.Min(damage, Health);
                     spawner.DeductCurrentWaveHP(lostWaveHP);
@@ -506,7 +506,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         // 对波长的影响
         if (spawner != null)
         {
-            if (belongingWave == spawner.wave)
+            if (belongingWave == spawner.Wave)
             {
                 int deductHealth = (int)MathF.Max(health, 0);
                 spawner.DeductCurrentWaveHP(deductHealth);

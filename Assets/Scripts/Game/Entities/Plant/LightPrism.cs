@@ -17,6 +17,7 @@ public class LightPrism : StraightShotPlant
     {
         GameObject laser = ObjectPool.Instance.GetFromPool(this.laser.name);
         laser.GetComponent<Laser>().Initialized(shootPoint.position, detectedRange, enemyLayer, row, false, transform.right, gameObject, (int)(damage * damageMultiplier.GetValue()), null, scatteringTimes);
+        AudioManager.Instance.sfxPool.PlaySFX("vpriatta");
     }
 
     protected override void ProperityUpgrade()

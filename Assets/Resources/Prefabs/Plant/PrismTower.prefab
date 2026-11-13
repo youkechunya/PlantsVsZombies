@@ -442,6 +442,7 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
@@ -459,8 +460,6 @@ MonoBehaviour:
   currentShootCount: 0
   baseDetectedRange: 4
   detectedRange: 0
-  shootSound:
-  - {fileID: 8300000, guid: cbb8f0820b2ea1a4b91a81406d6ab317, type: 3}
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: a5c3ef5337c331d4697fef3a76bb9892, type: 2}
   laser: {fileID: 5045738590717376244, guid: d725c42932916e4499a6d37b3839cfe8, type: 3}
 --- !u!61 &656599992939955916
@@ -772,7 +771,6 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visibleUpdatable: 1
 --- !u!1 &2711322894834536981
 GameObject:
   m_ObjectHideFlags: 0
@@ -1422,8 +1420,8 @@ Transform:
   m_GameObject: {fileID: 5578771990882550129}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.067, y: -0.41, z: -0.042945232}
-  m_LocalScale: {x: 2.1980255, y: 2.1980255, z: 2.1980255}
+  m_LocalPosition: {x: 0.035, y: -0.437, z: -0.042945232}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5036215310185038282}

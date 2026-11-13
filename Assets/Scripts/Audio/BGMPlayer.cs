@@ -33,11 +33,11 @@ public class BGMPlayer : MonoBehaviour
         GameEvents.OnReturnToMenu -= StopMusic;
     }
 
-    public void PlayMusic(BGMType clips, bool loop = true)
+    public void PlayMusic(BGMType clips, bool loop = true, bool restart = false)
     {
         if (!TryGetBGMClip(clips.ToString(), out AudioClip clip)) return;
 
-        if (bgm.clip == clip && bgm.isPlaying)
+        if (!restart && bgm.clip == clip && bgm.isPlaying)
         {
             bgm.loop = loop;
             return;

@@ -1,5 +1,4 @@
-﻿using DG.Tweening;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class TorchWood : BasePlant
@@ -8,7 +7,7 @@ public class TorchWood : BasePlant
     [SerializeField] private LayerMask fogLayer;
 
     private readonly HashSet<Vector2Int> inRangeFogsCell = new();
-    private HashSet<Vector2Int> inRangeFogsCellCache = new();
+    private readonly HashSet<Vector2Int> inRangeFogsCellCache = new();
 
     /// <summary>
     /// 无强化
@@ -40,7 +39,8 @@ public class TorchWood : BasePlant
 
     protected override void UpdateIdle()
     {
-        UpdateLight();
+        if (LevelManager.Instance.levelConfig.generateFog)
+            UpdateLight();
     }
 
     protected void UpdateLight()

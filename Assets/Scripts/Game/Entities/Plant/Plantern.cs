@@ -37,6 +37,8 @@ public class Plantern : BasePlant
 
     protected override void UpdateIdle()
     {
+        if (!LevelManager.Instance.levelConfig.generateFog)
+            return;
         // 获取光照范围内的迷雾
         FogManager.Instance.GetCellsInRadius(transform.position, lightingRadius, inRangeFogsCell);
         // 检测是否与缓存一致，如果不一致就修改迷雾状态
