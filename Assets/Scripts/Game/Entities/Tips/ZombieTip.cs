@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ZombieTip : BaseTip
@@ -14,6 +15,20 @@ public class ZombieTip : BaseTip
     private LevelConfig levelConfig;
 
     private bool onTombstoneSpawn;
+
+    private readonly List<ZombieType> unspawnableInTombstone = new()
+    {
+        // Boss级僵尸
+        ZombieType.DrZomboss,
+        // 史诗僵尸
+        ZombieType.ArmoredGargantuar, ZombieType.BlackFootballZombie,
+        // 水域僵尸
+        ZombieType.SnorkelZombie, ZombieType.DolphinriderZombie,
+        // 特殊僵尸
+        ZombieType.DiggerZombie, ZombieType.Zamboni, ZombieType.BalloonZombie,
+        ZombieType.CatapultZombie, ZombieType.Imp, ZombieType.Gargantuar,
+        ZombieType.GigaGargantuar
+    };
 
     protected override void Awake()
     {
@@ -83,6 +98,8 @@ public class ZombieTip : BaseTip
 
     private bool TipCondition()
     {
+        bool result = true;
+        onTombstoneSpawn = false;
         BaseConstruction construction = GridManager.Instance.GetConstruction(cellPosition);
         if (construction != null)
         {
@@ -91,11 +108,13 @@ public class ZombieTip : BaseTip
                 onTombstoneSpawn = spawnTombstone != null;
 
                 if (onTombstoneSpawn)
-                    return !spawnTombstone.HasNextZombie();
+                    result = result && !spawnTombstone.HasNextZombie();
+
+                if (unspawnableInTombstone.Contains(zombieType))
+                    result = false;
             }
         }
-        onTombstoneSpawn = false;
-        return GridManager.Instance.CheckLegalGrid(cellPosition);
+        return result && GridManager.Instance.CheckLegalGrid(cellPosition);
     }
 
     protected override void PlaceByPlayer()

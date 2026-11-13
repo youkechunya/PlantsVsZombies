@@ -18,14 +18,14 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public GameObject roofCleaner;
 
     public GameObject buttons;
-    public GameObject zombieRemainText;
+    public GameObject remainText;
 
     public LevelConfig levelConfig;
 
     private void OnEnable()
     {
         buttons.SetActive(false);
-        zombieRemainText.SetActive(false);
+        remainText.SetActive(false);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -74,7 +74,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             StartCoroutine(EnableConveyorBelt());
         }
         buttons.SetActive(true);
-        zombieRemainText.SetActive(true);
+        remainText.SetActive(true);
         // 将所有物体返回对象池
         ObjectPool.Instance.ReturnAllPreviewObject();
         GlobalManager.Instance.InTheGame = true;

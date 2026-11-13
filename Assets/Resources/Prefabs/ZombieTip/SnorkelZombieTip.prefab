@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1199527275225878272}
   - component: {fileID: 1655003863525055629}
   m_Layer: 0
-  m_Name: SnorkleZombie
+  m_Name: SnorkelZombie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -95,7 +95,7 @@ GameObject:
   - component: {fileID: 8426930562677975589}
   - component: {fileID: 8771840782400354940}
   m_Layer: 0
-  m_Name: SnorkleZombieTip
+  m_Name: SnorkelZombieTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

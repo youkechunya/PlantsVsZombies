@@ -116,8 +116,12 @@ public class SeedManager : MonoBehaviour
     [SerializeField] private GameObject originSeedButton;
     [SerializeField] private GameObject factionSeedButton;
 
+    private Canvas canvas;
+
     public void Initialized(FactionConfig factionConfig)
     {
+        canvas = GetComponent<Canvas>();
+
         bool isOriginFaction = factionConfig.playerFactionType == FactionType.DefaultPlant
             || factionConfig.playerFactionType == FactionType.DefaultZombie
             || factionConfig.playerFactionType == FactionType.Plant_Compaign
@@ -545,5 +549,15 @@ public class SeedManager : MonoBehaviour
         {
             ChooseOriginSeed(plantList[id]);
         }
+    }
+
+    public void FrontCanvas()
+    {
+        canvas.sortingLayerName = "UI";
+    }
+
+    public void BehindCanvas()
+    {
+        canvas.sortingLayerName = "Default";
     }
 }

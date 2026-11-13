@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
@@ -11,7 +11,6 @@ public class HealthBar : MonoBehaviour
 
     public Image border;
 
-    public bool visibleUpdatable = true;
     private GameObject bar;
 
     private void Awake()
@@ -33,6 +32,7 @@ public class HealthBar : MonoBehaviour
         };
         character.OnHealthBarUpdate += OnHealthChanged;
         border = bar.transform.Find("Border").GetComponent<Image>();
+        bar.SetActive(GlobalManager.Instance.showHealthBar);
     }
 
     private void Update()
@@ -40,8 +40,7 @@ public class HealthBar : MonoBehaviour
         if (border == null)
             border = transform.Find("Border").GetComponent<Image>();
         border.color = character.IgnoreNextDamage ? Color.yellow : Color.black;
-        if (visibleUpdatable)
-            bar.SetActive(GlobalManager.Instance.showHealthBar);
+        bar.SetActive(GlobalManager.Instance.showHealthBar);
     }
 
     private void OnDestroy()

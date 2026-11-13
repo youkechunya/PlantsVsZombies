@@ -51,15 +51,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "GameCanvas",
-                    "type": "Button",
-                    "id": "4856744d-0201-4ca4-bbe4-f389b9060e9d",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "ShowHealthBar",
                     "type": "Button",
                     "id": "2bb0e8f8-ff1e-4d1b-b5b9-7b83e0f86644",
@@ -109,17 +100,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "OptionMenu",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "8bc6cd42-f5b0-4ee8-9665-9ea79946414b",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "GameCanvas",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

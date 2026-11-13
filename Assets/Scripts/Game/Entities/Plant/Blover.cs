@@ -22,6 +22,9 @@ public class Blover : BasePlant
             if (!coll.TryGetComponent(out BaseZombie zombie))
                 continue;
 
+            if (zombie.BelongMap != belongMap)
+                continue;
+
             if (zombie.flying)
             {
                 int mapIndex = Util.GetRowInMapIndex(row, LevelManager.Instance.levelConfig.gridConfig);

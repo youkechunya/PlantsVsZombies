@@ -24,7 +24,6 @@ public class LevelManager : MonoBehaviour
             Destroy(gameObject);
         }
 
-        InputManager.Instance.gameInput.GamePlay.GameCanvas.performed += OnGameCanvasChanged;
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed += OnShowHealthBar;
         GameEvents.OnGameStart += GameStart;
         GameEvents.OnGameStart += ZombieSpawner;
@@ -139,6 +138,10 @@ public class LevelManager : MonoBehaviour
     /// 时缓按钮
     /// </summary>
     [SerializeField] private Button timeDecelerationButton;
+    /// <summary>
+    /// 血量显示按钮
+    /// </summary>
+    [SerializeField] private Button showHealthBarButton;
 
     private Coroutine selectedSeedCoroutine;
 
@@ -159,7 +162,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject defaultParachSeed;
     [SerializeField] private SeedData rainSeed;
 
-    [SerializeField] private Canvas gameCanvas;
     [SerializeField] private Canvas levelCanvas;
 
     [SerializeField] private GameObject normalUI;
@@ -416,6 +418,12 @@ public class LevelManager : MonoBehaviour
             timeDecelerationButton.onClick.AddListener(PauseManager.Instance.ToggleTimeDeceleration);
         }
         PauseManager.Instance.timeDecelerationText = timeDecelerationButton.GetComponent<TMP_Text>();
+
+        if (showHealthBarButton != null)
+        {
+            showHealthBarButton.onClick.RemoveAllListeners();
+            showHealthBarButton.onClick.AddListener(ShowHealthBar);
+        }
     }
 
     private void StartSeedSelection()
@@ -439,8 +447,11 @@ public class LevelManager : MonoBehaviour
         {
             timeDecelerationButton.onClick.RemoveAllListeners();
         }
+        if (showHealthBarButton != null && showHealthBarButton.gameObject != null)
+        {
+            showHealthBarButton.onClick.RemoveAllListeners();
+        }
         GameEvents.OnSunManagerInitial -= NatureSunSpawn;
-        InputManager.Instance.gameInput.GamePlay.GameCanvas.performed -= OnGameCanvasChanged;
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed -= OnShowHealthBar;
         GameEvents.OnGameStart -= GameStart;
         GameEvents.OnGameStart -= ZombieSpawner;
@@ -998,13 +1009,13 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void OnGameCanvasChanged(InputAction.CallbackContext ctx)
+    private void ShowHealthBar()
     {
-        gameCanvas.sortingLayerName = gameCanvas.sortingLayerName == "Character" ? "UI" : "Character";
+        GlobalManager.Instance.showHealthBar = !GlobalManager.Instance.showHealthBar;
     }
 
     private void OnShowHealthBar(InputAction.CallbackContext ctx)
     {
-        GlobalManager.Instance.showHealthBar = !GlobalManager.Instance.showHealthBar;
+        ShowHealthBar();
     }
 }
