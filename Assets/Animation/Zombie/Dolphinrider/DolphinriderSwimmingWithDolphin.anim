@@ -2761,7 +2761,24 @@ AnimationClip:
     classID: 224
     script: {fileID: 0}
     flags: 0
-  m_PPtrCurves: []
+  m_PPtrCurves:
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 21300000, guid: de33b4aa986c33f41b319c72656bcbc8, type: 3}
+    - time: 0.1
+      value: {fileID: 21300000, guid: 91ac1087ec532074d8a15c402f7105ed, type: 3}
+    - time: 0.2
+      value: {fileID: 21300000, guid: 8984a7a2eef78ce468afd948587bd568, type: 3}
+    - time: 0.3
+      value: {fileID: 21300000, guid: de33b4aa986c33f41b319c72656bcbc8, type: 3}
+    - time: 0.4
+      value: {fileID: 21300000, guid: 91ac1087ec532074d8a15c402f7105ed, type: 3}
+    attribute: m_Sprite
+    path: Zombie_dolphinrider_whitewater1
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
   m_SampleRate: 10
   m_WrapMode: 0
   m_Bounds:
@@ -3391,6 +3408,15 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
+      path: 927121054
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
       path: 2155903891
       attribute: 1
       script: {fileID: 0}
@@ -3669,7 +3695,12 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
-    pptrCurveMapping: []
+    pptrCurveMapping:
+    - {fileID: 21300000, guid: de33b4aa986c33f41b319c72656bcbc8, type: 3}
+    - {fileID: 21300000, guid: 91ac1087ec532074d8a15c402f7105ed, type: 3}
+    - {fileID: 21300000, guid: 8984a7a2eef78ce468afd948587bd568, type: 3}
+    - {fileID: 21300000, guid: de33b4aa986c33f41b319c72656bcbc8, type: 3}
+    - {fileID: 21300000, guid: 91ac1087ec532074d8a15c402f7105ed, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

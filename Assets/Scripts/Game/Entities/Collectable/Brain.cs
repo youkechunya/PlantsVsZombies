@@ -30,7 +30,7 @@ public class Brain : Collectable
             return false;
 
         AudioManager.Instance.sfxPool.PlaySFX("points");
-        transform.DOMove(SunManager.Instance.BankCollectorPos, 1f).OnComplete(() =>
+        transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
         {
             SunManager.Instance.Sun += brainValue;
             GameEvents.OnReturnToPool(gameObject.name, gameObject);

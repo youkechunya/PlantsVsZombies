@@ -1,10 +1,10 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// 植物生成者的惯用种植习惯
+/// 植物指挥官的惯用种植习惯
 /// </summary>
-[CreateAssetMenu(menuName = "PVZ/PlantSpawnerData")]
-public class PlantSpawnerData : ScriptableObject
+[CreateAssetMenu(menuName = "PVZ/PlantCommanderData")]
+public class PlantCommanderData : ScriptableObject
 {
     [Header("初始阳光数")]
     public int originSun = 50;

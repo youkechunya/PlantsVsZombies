@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 
-public class PlantSpawner : MonoBehaviour
+public class PlantCommander : MonoBehaviour
 {
     [Serializable]
     private class PlantContribution
@@ -58,10 +57,10 @@ public class PlantSpawner : MonoBehaviour
                     maxConsume = plantSeed[i].cost;
             }
 
-            spawnerData = LevelManager.Instance.difficultPlantSpawnerDatas[DifficultManager.currentDifficult - 1];
-            sun = spawnerData.originSun;
-            placeDuration = spawnerData.actionDuration;
-            nextRemoveTimeRemain = spawnerData.updateUselessPlantDuration;
+            commanderData = LevelManager.Instance.difficultPlantCommanderDatas[DifficultManager.currentDifficult - 1];
+            sun = commanderData.originSun;
+            placeDuration = commanderData.actionDuration;
+            nextRemoveTimeRemain = commanderData.updateUselessPlantDuration;
             lowSunThreshold = maxConsume;
         }
     }
@@ -69,7 +68,7 @@ public class PlantSpawner : MonoBehaviour
     /// <summary>
     /// 当前难度的习惯
     /// </summary>
-    private PlantSpawnerData spawnerData;
+    private PlantCommanderData commanderData;
 
     /// <summary>
     /// 可种植植物卡片
@@ -108,20 +107,7 @@ public class PlantSpawner : MonoBehaviour
     /// 植物贡献表
     /// </summary>
     private readonly Dictionary<Vector3Int, PlantContribution> plantContributionDict = new();
-    /// <summary>
-    /// 不需要贡献点的植物
-    /// </summary>
-    private readonly List<PlantType> noContributeNeeded = new()
-    {
-        PlantType.LilyPad, PlantType.BaseRequired, PlantType.CoffeeBean, PlantType.Stackable,PlantType.LowFly,PlantType.HighFly
-    };
-    /// <summary>
-    /// 最高优先级保留植物
-    /// </summary>
-    private readonly List<PlantCategory> topPriorityKeepPlant = new()
-    {
-        PlantCategory.FrontAttack,PlantCategory.CenterAttack, PlantCategory.RearAttack
-    };
+    
     /// <summary>
     /// 优化频率
     /// </summary>
@@ -149,11 +135,11 @@ public class PlantSpawner : MonoBehaviour
             counter = value;
             if (counter)
             {
-                placeDuration = spawnerData.enterHouseDefentDuration;
+                placeDuration = commanderData.enterHouseDefentDuration;
             }
             else
             {
-                placeDuration = spawnerData.actionDuration;
+                placeDuration = commanderData.actionDuration;
             }
         }
     }
@@ -242,10 +228,7 @@ public class PlantSpawner : MonoBehaviour
                 {
                     // 种植灰烬植物
                     if (ExecutePlacePlant(mapIndex, charredIndex, target))
-                    {
-                        nextPlaceTimeRemain = placeDuration;
                         return;
-                    }
                 }
             }
         }
@@ -267,10 +250,16 @@ public class PlantSpawner : MonoBehaviour
             return;
         }
         mapIndex = Util.GetRowInMapIndex(cell.y, levelConfig.gridConfig);
-        ExecutePlacePlant(mapIndex, seedIndex, cell);
+        if (!ExecutePlacePlant(mapIndex, seedIndex, cell))
+        {
+            // 多半是阳光不够，一秒后再看一次
+            nextPlaceTimeRemain = 1f;
+            return;
+        }
 
-        // 重置行动间隔
-        nextPlaceTimeRemain = placeDuration;
+        if (!plantSeed[seedIndex].prefab.TryGetComponent(out BaseGroundPlant _))
+            // 重置行动间隔
+            nextPlaceTimeRemain = placeDuration;
     }
 
     /// <summary>
@@ -331,6 +320,16 @@ public class PlantSpawner : MonoBehaviour
         return -1;
     }
 
+    private int FindSeed(Type seedType)
+    {
+        for (int i = 0; i < plantSeed.Count; i++)
+        {
+            if (plantSeed[i].prefab.GetComponent<BaseCharacter>().GetType() == seedType)
+                return i;
+        }
+        return -1;
+    }
+
     /// <summary>
     /// 选卡：阳光不足优先向日葵；否则从可用的攻击卡里随机
     /// </summary>
@@ -367,29 +366,33 @@ public class PlantSpawner : MonoBehaviour
         BasePlant prefabPlant = plantSeed[seedIndex].prefab.GetComponent<BasePlant>();
         // 判断该植物是否为生产类植物
         bool isProducePlant = (seedIndex == producePlantIndex);
-        // 随机地图
-        int randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
-        // 地图最右侧
-        int maxCol = levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y;
-        // 地图最左侧
-        int minCol = levelConfig.gridConfig.grids[randomMap].topLeftCorner.y;
 
         // 如果是生产类植物
         if (isProducePlant)
         {
+            // 随机地图
+            int randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
             // 直接随机找一个格子种下去
-            return FindRandomCell(randomMap, prefabPlant, spawnerData.GetMinCol(plantSeed[seedIndex].objectType), spawnerData.GetMaxCol(plantSeed[seedIndex].objectType));
+            return FindRandomCell(randomMap, prefabPlant, commanderData.GetMinCol(plantSeed[seedIndex].objectType), commanderData.GetMaxCol(plantSeed[seedIndex].objectType));
         }
         else
         {
-            // 计算权重最大的行
-            int weightedRow = PickWeightedRow(randomMap);
-            if (weightedRow >= 0)
+            if (PickWeightedCellRow(out _, out int row))
             {
-                Vector3Int cell = FindCellInRow(prefabPlant, weightedRow, spawnerData.GetMinCol(plantSeed[seedIndex].objectType), spawnerData.GetMaxCol(plantSeed[seedIndex].objectType));
-                if (cell.x >= 0) return cell;
+                Vector3Int cell = FindCellInRow(
+                    prefabPlant,
+                    row,
+                    commanderData.GetMinCol(plantSeed[seedIndex].objectType),
+                    commanderData.GetMaxCol(plantSeed[seedIndex].objectType));
+
+                if (cell.x >= 0)
+                    return cell;
             }
 
+            // 保底：随机地图随便找
+            int randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
+            int maxCol = levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y;
+            int minCol = levelConfig.gridConfig.grids[randomMap].topLeftCorner.y;
             return FindRandomCell(randomMap, prefabPlant, minCol, maxCol);
         }
     }
@@ -398,31 +401,49 @@ public class PlantSpawner : MonoBehaviour
     /// 根据权重选择种植行
     /// </summary>
     /// <returns></returns>
-    private int PickWeightedRow(int mapIndex)
+    private bool PickWeightedCellRow(out int mapIndex, out int row)
     {
-        if (LevelRecorder.Instance == null)
-            return -1;
+        mapIndex = -1;
+        row = -1;
 
-        // 计算该地图的总行数（例如第一张地图 顶 0 底 4 则行数为 5）
-        int rows = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x + 1;
-        // 权重数组
-        float[] weights = new float[rows];
-        // 遍历每一行计算威胁权重
-        for (int y = 0; y < rows; y++)
+        float total = 0f;
+        List<(int map, int row, float weight)> candidates = new();
+
+        for (int i = 0; i < levelConfig.gridConfig.grids.Count; i++)
         {
-            weights[y] = LevelRecorder.Instance.CalculateThreat(y);
+            GridConfig.Grid grid = levelConfig.gridConfig.grids[i];
+            int rowBase = grid.topLeftCorner.x;
+            int rows = grid.bottomRightCorner.x - rowBase + 1;
+
+            for (int y = 0; y < rows; y++)
+            {
+                int globalRow = rowBase + y;
+                float weight = LevelRecorder.Instance.CalculateThreat(globalRow);
+
+                candidates.Add((i, globalRow, weight));
+                total += weight;
+            }
         }
-        // 计算总权重
-        float totalWeight = weights.Sum();
-        // 随机 roll 一个值
-        float roll = UnityEngine.Random.Range(0f, totalWeight);
+
+        if (candidates.Count == 0 || total <= 0f)
+            return false;
+
+        float roll = UnityEngine.Random.Range(0f, total);
         float cumulative = 0f;
-        for (int y = 0; y < rows; y++)
+
+        for (int i = 0; i < candidates.Count; i++)
         {
-            cumulative += weights[y];
-            if (roll <= cumulative) return y;
+            cumulative += candidates[i].weight;
+
+            if (roll <= cumulative)
+            {
+                mapIndex = candidates[i].map;
+                row = candidates[i].row;
+                return true;
+            }
         }
-        return rows - 1; // 兜底
+
+        return false;
     }
 
     /// <summary>
@@ -430,22 +451,53 @@ public class PlantSpawner : MonoBehaviour
     /// </summary>
     private Vector3Int FindCellInRow(BasePlant prefabPlant, int row, int minCol, int maxCol)
     {
-        // 收集该行所有可种植的列
         List<int> validCols = new();
+
+        int lilypadId = FindSeed(typeof(LilyPad));
+        BasePlant lilyPad = lilypadId >= 0 ? plantSeed[lilypadId].prefab.GetComponent<BasePlant>() : null;
+        int potId = FindSeed(typeof(Pot));
+        BasePlant pot = potId >= 0 ? plantSeed[potId].prefab.GetComponent<BasePlant>() : null;
+
         for (int x = minCol; x < maxCol; x++)
         {
             Vector3Int cell = new(x, row, 0);
+
             if (GridManager.Instance.PlantPlaceable(prefabPlant, cell, true))
+            {
                 validCols.Add(x);
+                continue;
+            }
+
+            var cellType = GridManager.Instance.CheckGrid(cell);
+            switch (cellType)
+            {
+                case MapCellType.Pool:
+                    if (lilyPad == null)
+                        continue;
+
+                    if (GridManager.Instance.PlantPlaceable(lilyPad, cell, true))
+                        validCols.Add(x);
+                    break;
+                case MapCellType.Roof:
+                    if (pot == null)
+                        continue;
+
+                    if (GridManager.Instance.PlantPlaceable(pot, cell, true))
+                        validCols.Add(x);
+                    break;
+            }
         }
 
-        if (validCols.Count == 0) return new Vector3Int(-1, -1, 0);
+        if (validCols.Count == 0)
+            return new Vector3Int(-1, -1, 0);
 
         int col;
+
         if (DifficultManager.currentDifficult == 5)
             col = validCols[0];
         else
             col = validCols[UnityEngine.Random.Range(0, validCols.Count)];
+
         return new Vector3Int(col, row, 0);
     }
 
@@ -454,27 +506,68 @@ public class PlantSpawner : MonoBehaviour
     /// </summary>
     private Vector3Int FindRandomCell(int mapIndex, BasePlant prefabPlant, int minCol, int maxCol)
     {
-        int tryCount = 0;
         const int maxTry = 40;
+        int tryCount = 0;
+
+        GridConfig.Grid grid = levelConfig.gridConfig.grids[mapIndex];
+        int rowBase = grid.topLeftCorner.x;
+        int rowCount = grid.bottomRightCorner.x - rowBase + 1;
 
         while (tryCount++ < maxTry)
         {
             int col = UnityEngine.Random.Range(minCol, maxCol);
-            int row = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.x - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x + 1);
+            int row = rowBase + UnityEngine.Random.Range(0, rowCount);
             Vector3Int cell = new(col, row, 0);
 
             if (GridManager.Instance.PlantPlaceable(prefabPlant, cell, true))
                 return cell;
         }
+
         return new Vector3Int(-1, -1, 0);
     }
 
     private bool ExecutePlacePlant(int mapIndex, int seedIndex, Vector3Int cellPosition)
     {
-        if (IsOnCooldown(seedIndex)) return false;
-        if (sun - plantSeed[seedIndex].cost < 0) return false;
-        if (!GridManager.Instance.PlantPlaceable(plantSeed[seedIndex].prefab.GetComponent<BasePlant>(), cellPosition, true)) return false;
+        if (IsOnCooldown(seedIndex))
+            return false;
 
+        MapCellType cellType = GridManager.Instance.CheckGrid(cellPosition);
+
+        if (cellType == MapCellType.None)
+            return false;
+
+        int groundId = -1;
+
+        if (cellType == MapCellType.Pool)
+            groundId = FindSeed(typeof(LilyPad));
+        else if (cellType == MapCellType.Roof)
+            groundId = FindSeed(typeof(Pot));
+
+        bool needGround = groundId >= 0 && GridManager.Instance.GetGroundPlant(cellPosition) == null;
+
+        if (needGround)
+        {
+            if (IsOnCooldown(groundId))
+                return false;
+
+            if (sun - plantSeed[groundId].cost - plantSeed[seedIndex].cost < 0)
+                return false;
+
+            PlacePlant(mapIndex, groundId, cellPosition);
+        }
+
+        if (sun - plantSeed[seedIndex].cost < 0)
+            return false;
+
+        if (!GridManager.Instance.PlantPlaceable(plantSeed[seedIndex].prefab.GetComponent<BasePlant>(), cellPosition, true))
+            return false;
+
+        PlacePlant(mapIndex, seedIndex, cellPosition);
+        return true;
+    }
+
+    private void PlacePlant(int mapIndex, int seedIndex, Vector3Int cellPosition)
+    {
         Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
         GameObject characterObj = ObjectPool.Instance.GetFromPool(plantSeed[seedIndex].prefab.name);
 
@@ -506,7 +599,7 @@ public class PlantSpawner : MonoBehaviour
             stableAttackPlants++;
         }
 
-        if (!noContributeNeeded.Contains(basePlant.plantType))
+        if (!PlantRules.noContributeNeeded.Contains(basePlant.plantType))
         {
             PlantContribution contribution;
             if (!plantContributionDict.ContainsKey(cellPosition))
@@ -525,7 +618,6 @@ public class PlantSpawner : MonoBehaviour
         }
         sun -= plantSeed[seedIndex].cost;
         currentCooldown[seedIndex] = cooldown[seedIndex];
-        return true;
     }
 
     private void SetPlantFinalPosition(int mapIndex, BasePlant basePlant, Vector3 cellCenterWorldPos, Vector3Int cellPosition)
@@ -645,7 +737,7 @@ public class PlantSpawner : MonoBehaviour
                 continue;
 
             bool isProduce = item.Value.category == PlantCategory.Produce;
-            bool isTopKeep = topPriorityKeepPlant.Contains(item.Value.category);
+            bool isTopKeep = PlantRules.topPriorityKeepPlant.Contains(item.Value.category);
 
             bool canRemove;
 
@@ -676,7 +768,7 @@ public class PlantSpawner : MonoBehaviour
         }
 
         // 无论是否找到，都重置冷却，避免每帧重试
-        nextRemoveTimeRemain = spawnerData.updateUselessPlantDuration;
+        nextRemoveTimeRemain = commanderData.updateUselessPlantDuration;
 
         if (found)
             Util.ShovelRemovePlant(removePosition);
@@ -691,7 +783,7 @@ public class PlantSpawner : MonoBehaviour
         }
     }
 
-    public void EnterHouseDefence() => sun += spawnerData.enterHouseDefentSun;
+    public void EnterHouseDefence() => sun += commanderData.enterHouseDefentSun;
 
     /// <summary>
     /// 更新剩余植物提示

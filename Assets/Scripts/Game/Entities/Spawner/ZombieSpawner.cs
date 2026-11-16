@@ -176,21 +176,6 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private TMP_Text zombieCountText;
 
     /// <summary>
-    /// 可游泳僵尸
-    /// </summary>
-    private readonly List<ZombieType> swimmableZombies = new()
-    {
-        ZombieType.RegularZombie, ZombieType.FlagZombie, ZombieType.ConeHeadZombie, ZombieType.BucketHeadZombie,
-        ZombieType.SnorkelZombie, ZombieType.DolphinriderZombie,
-        ZombieType.BalloonZombie
-    };
-
-    private readonly List<ZombieType> poolZombies = new()
-    {
-        ZombieType.SnorkelZombie,ZombieType.DolphinriderZombie
-    };
-
-    /// <summary>
     /// 在箱子中开出钱的次数
     /// </summary>
     public int getMoneyTimes = 0;
@@ -446,7 +431,7 @@ public class ZombieSpawner : MonoBehaviour
                     continue;
             }
             // 泳池专属僵尸：只能用水池行
-            else if (poolZombies.Contains(type))
+            else if (ZombieRules.spawnOnPoolOnly.Contains(type))
             {
                 foreach (var grid in levelConfig.gridConfig.grids)
                 {
@@ -461,7 +446,7 @@ public class ZombieSpawner : MonoBehaviour
             // 其他僵尸
             else
             {
-                bool swimmable = swimmableZombies.Contains(type);
+                bool swimmable = ZombieRules.swimmableZombie.Contains(type);
                 foreach (var grid in levelConfig.gridConfig.grids)
                 {
                     for (int row = grid.topLeftCorner.x; row <= grid.bottomRightCorner.x; row++)

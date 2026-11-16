@@ -374,7 +374,6 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visibleUpdatable: 1
 --- !u!1 &3071622338337735216
 GameObject:
   m_ObjectHideFlags: 0
@@ -5536,7 +5535,7 @@ MonoBehaviour:
   cost: 0
   onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 117e236dbb068a245b2fa5e1f88327f2, type: 2}
-  spawnOffset: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: -0.05, y: 0.1, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
   controllable: 0

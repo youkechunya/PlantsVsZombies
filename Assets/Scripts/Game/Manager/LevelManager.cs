@@ -74,7 +74,7 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// 植物生成器
     /// </summary>
-    [HideInInspector] public PlantSpawner plantSpawner;
+    [HideInInspector] public PlantCommander plantSpawner;
     /// <summary>
     /// 胜利奖杯
     /// </summary>
@@ -164,7 +164,8 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField] private Canvas levelCanvas;
 
-    [SerializeField] private GameObject normalUI;
+    [SerializeField] private GameObject plantUI;
+    [SerializeField] private GameObject zombieUI;
     [SerializeField] private GameObject nextMapButton;
 
     private int currentWave;
@@ -222,7 +223,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TMP_Text houseHealthText;
     private const int enterHousePayForPlant = 1000;
 
-    public List<PlantSpawnerData> difficultPlantSpawnerDatas;
+    public List<PlantCommanderData> difficultPlantCommanderDatas;
+    public List<ZombieCommanderData> difficultZombieCommanderDatas;
 
     [SerializeField] private GameObject poolShadow;
 
@@ -445,7 +447,11 @@ public class LevelManager : MonoBehaviour
 
         seedBank.anchoredPosition = new Vector2(seedBank.anchoredPosition.x, -70);
         seedChooser.transform.position = new Vector3(transform.position.x, -9999);
-        normalUI.SetActive(true);
+
+        if (levelConfig.zombieFaction)
+            zombieUI.SetActive(true);
+        else
+            plantUI.SetActive(true);
 
         seedBank.anchoredPosition = new Vector2(seedBank.anchoredPosition.x, -70);
         startButton.BeginBattle();
@@ -521,7 +527,8 @@ public class LevelManager : MonoBehaviour
     IEnumerator SelectedSeed()
     {
         // 不可视铲子槽
-        normalUI.SetActive(false);
+        plantUI.SetActive(false);
+        zombieUI.SetActive(false);
 
         // 注意！！！这里一定要重置时间！！！
         Time.timeScale = PauseManager.Instance.GameSpeed;
@@ -539,7 +546,8 @@ public class LevelManager : MonoBehaviour
     IEnumerator UnSelectedSeed()
     {
         // 不可视铲子槽
-        normalUI.SetActive(false);
+        plantUI.SetActive(false);
+        zombieUI.SetActive(false);
         yield return null;
         if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
         {
@@ -591,26 +599,24 @@ public class LevelManager : MonoBehaviour
                 else
                     LostGame();
             }
-            else
-            {
-                BaseZombie zombie = (BaseZombie)character;
 
-                if (LevelRecorder.Instance != null)
-                    LevelRecorder.Instance.RemoveZombie(zombie.Row, zombie);
-                if (zombie.onlyOne)
-                    GameState.RemoveOnlyOneUnit(zombie.GetType());
-                if (GameState.PlayerFaction == GameFaction.Zombie)
-                {
-                    Util.SpawnSunOrBrain(ObjectName.Brain, collision.transform.position, zombie.cost);
-                    Util.SpawnSunOrBrain(ObjectName.Sun, collision.transform.position, enterHousePayForPlant);
-                    LawnMover lawnMover = Util.SpawnCleaner(zombie.Row, levelConfig);
-                    lawnMover.Active();
-                    LevelRecorder.Instance.plantSpawner.ResetAllCooldown();
-                    LevelRecorder.Instance.plantSpawner.EnterHouseDefence();
-                    LevelRecorder.Instance.SetRowTopThreat(zombie.Row);
-                }
-                GameEvents.OnReturnToPool(collision.name, collision.gameObject);
+            BaseZombie zombie = (BaseZombie)character;
+
+            if (LevelRecorder.Instance != null)
+                LevelRecorder.Instance.RemoveZombie(zombie.Row, zombie);
+            if (zombie.onlyOne)
+                GameState.RemoveOnlyOneUnit(zombie.GetType());
+            if (GameState.PlayerFaction == GameFaction.Zombie && !plantCommanderDie)
+            {
+                Util.SpawnSunOrBrain(ObjectName.Brain, collision.transform.position, zombie.cost);
+                Util.SpawnSunOrBrain(ObjectName.Sun, collision.transform.position, enterHousePayForPlant);
+                LawnMover lawnMover = Util.SpawnCleaner(zombie.Row, levelConfig);
+                lawnMover.Active();
+                LevelRecorder.Instance.plantSpawner.ResetAllCooldown();
+                LevelRecorder.Instance.plantSpawner.EnterHouseDefence();
+                LevelRecorder.Instance.SetRowTopThreat(zombie.Row);
             }
+            GameEvents.OnReturnToPool(collision.name, collision.gameObject);
         }
     }
 
@@ -825,11 +831,14 @@ public class LevelManager : MonoBehaviour
         // 种植初始植物
         ReforcementPlant(levelConfig.originPlants);
 
-        if (!levelConfig.zombieFaction)
+        if (levelConfig.zombieFaction)
+            zombieUI.SetActive(true);
+        else
         {
-            normalUI.SetActive(true);
-            Transform wheelBarrowBank = normalUI.transform.Find("WheelBarrowBank");
-            Transform wateringCanBank = normalUI.transform.Find("WateringCanBank");
+            plantUI.SetActive(true);
+
+            Transform wheelBarrowBank = plantUI.transform.Find("WheelBarrowBank");
+            Transform wateringCanBank = plantUI.transform.Find("WateringCanBank");
 
             switch (GlobalManager.Instance.currentLevelPackage.propType)
             {

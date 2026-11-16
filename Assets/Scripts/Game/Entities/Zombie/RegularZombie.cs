@@ -15,6 +15,10 @@ public class RegularZombie : BaseZombie
 
     protected bool detecting = true;
 
+    protected float inPoolYOffset = -0.52f;
+
+    protected Coroutine redetectedCoroutine;
+
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
@@ -64,13 +68,12 @@ public class RegularZombie : BaseZombie
             if (!inPool)
             {
                 detecting = false;
-                StartCoroutine(ReDetected());
+                if (redetectedCoroutine != null)
+                    StopCoroutine(redetectedCoroutine);
+                redetectedCoroutine = StartCoroutine(ReDetected());
                 inPool = true;
-                transform.DOMoveY(transform.position.y - 0.45f, 0.5f).OnComplete(() =>
-                {
-                    GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
-                    splash.transform.position = groundDetectedPosition.position;
-                }).SetLink(gameObject);
+                GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
+                splash.transform.position = groundDetectedPosition.position + new Vector3(-0.1f, 0.15f, 0);
                 AudioManager.Instance.sfxPool.PlaySFX("zombie_entering_water");
             }
             poolMask.transform.localPosition = new Vector2(-0.56f, 0.8f);
@@ -84,7 +87,6 @@ public class RegularZombie : BaseZombie
             if (inPool)
             {
                 inPool = false;
-                transform.DOMoveY(transform.position.y + 0.45f, 0.5f).SetLink(gameObject);
             }
             poolMask.transform.localPosition = new Vector2(-0.56f, 0.58f);
             poolMask.transform.localScale = new Vector3(2.16f, 1.67f);

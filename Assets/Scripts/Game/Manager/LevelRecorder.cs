@@ -57,9 +57,9 @@ public class LevelRecorder : MonoBehaviour
 
     public bool startGame;
 
-    public PlantSpawner plantSpawner;
+    public PlantCommander plantSpawner;
 
-    [SerializeField] private Dictionary<int, RowInfomation> rowInfos = new();
+    private readonly Dictionary<int, RowInfomation> rowInfos = new();
 
     private LevelConfig levelConfig;
 
@@ -128,7 +128,7 @@ public class LevelRecorder : MonoBehaviour
         if (levelConfig.zombieFaction)
         {
             GameObject enemyPlantAdjutant = new();
-            PlantSpawner plantSpawner = enemyPlantAdjutant.AddComponent<PlantSpawner>();
+            PlantCommander plantSpawner = enemyPlantAdjutant.AddComponent<PlantCommander>();
             plantSpawner.LevelConfig = levelConfig;
             plantSpawner.name = "PlantSpawner";
             plantSpawner.plantCountText = LevelManager.Instance.plantRemainText;

@@ -34,7 +34,7 @@ public class Starfruit : StraightShotPlant
         {
             Vector2 direction = (shootPointList[i].position - centerPoint.position).normalized;
             BaseCharacter closest = detector.FindClosestInBox(new DetectParams(
-                transform.position, direction, detectedRange, row, enemyLayer,
+                transform.position, direction, detectedRange, -1, enemyLayer,
                 onlyAntiAir, DivingDetect, AntiAirAndGround));
 
             if (closest != null)

@@ -215,11 +215,15 @@ public class LevelConfig : ScriptableObject
     public int houseHealth = 1;
 
     [Space(50)]
-    [Header("--------------敌方卡片配置---------------")]
     [Header("本关卡是否为僵尸方")]
     public bool zombieFaction;
-    [Header("敌方植物卡片")]
+    [Header("--------------植物指挥官配置---------------")]
+    [Header("植物指挥官携带卡片")]
     public List<SeedData> plantSeeds;
+
+    [Header("--------------僵尸指挥官配置---------------")]
+    [Header("僵尸指挥官携带卡片")]
+    public List<SeedData> zombieSeeds;
     [Header("建筑可延伸的最大列数")]
     public int maxConstructionExtendCols;
 }

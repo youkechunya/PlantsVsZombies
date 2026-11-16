@@ -31,7 +31,7 @@ public class SunManager : MonoBehaviour
         }
     }
 
-    public Vector3 BankCollectorPos;
+    public RectTransform bankCollector;
     public TMP_Text sunText;
 
     private LevelConfig config;
@@ -110,7 +110,7 @@ public class SunManager : MonoBehaviour
 
     private void UpdateBankCollectorPosition()
     {
-        BankCollectorPos = GameObject.Find("BankPosition").transform.position;
+        bankCollector = GameObject.Find("BankPosition").GetComponent<RectTransform>();
     }
 
     private void CalculateNextSunDuration()
