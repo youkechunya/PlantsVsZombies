@@ -31,4 +31,6 @@ public class ImpZombie : BaseZombie
     }
 
     public void EndFly() => flying = false;
+
+    public void BeThrowed() => animator.SetTrigger("BeThrowed");
 }

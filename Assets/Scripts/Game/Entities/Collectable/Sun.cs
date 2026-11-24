@@ -29,7 +29,7 @@ public class Sun : Collectable
         if (!base.Collect())
             return false;
 
-        if (LevelRecorder.Instance.plantSpawner == null)
+        if (LevelRecorder.Instance.plantCommander == null)
         {
             AudioManager.Instance.sfxPool.PlaySFX("points");
             transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
@@ -43,7 +43,7 @@ public class Sun : Collectable
         {
             transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
             {
-                LevelRecorder.Instance.plantSpawner.sun += sunValue;
+                LevelRecorder.Instance.plantCommander.sun += sunValue;
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
             }).SetLink(gameObject);
             transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);

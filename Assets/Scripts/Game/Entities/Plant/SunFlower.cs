@@ -90,9 +90,9 @@ public class SunFlower : BasePlant
             veterancySystem.Experiment += (int)(eachSunCost * 0.6f);
 
             // 如果玩家是僵尸阵容
-            if (LevelManager.Instance.levelConfig.zombieFaction)
+            if (GameState.PlayerFaction == GameFaction.Zombie)
             {
-                LevelRecorder.Instance.plantSpawner.PlantGetContribution(CellPosition, eachSunCost);
+                LevelRecorder.Instance.plantCommander.PlantGetContribution(CellPosition, eachSunCost);
             }
 
         }

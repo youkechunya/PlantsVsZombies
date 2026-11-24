@@ -88,31 +88,17 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         if (PauseManager.Instance.isPause)
             return;
 
-        if (characterConfig != null && characterConfig.onlyOne && GameState.ExistOnlyOneUnit(characterConfig.GetType()))
+        if (IsAtLimit())
         {
             currentCooldown = cooldown;
-            coolDownImage.fillAmount = currentCooldown / cooldown;
-            int percent = (int)((1 - currentCooldown / cooldown) * 100);
-            if (percent != lastCooldownPercent)
-            {
-                lastCooldownPercent = percent;
-                cooldownRemain.text = percent + "%";
-            }
-            cooldownRemain.gameObject.SetActive(true);
+            UpdateCooldownVisual();
             return;
         }
 
         if (currentCooldown > 0)
         {
             currentCooldown -= Time.deltaTime;
-            // 更新冷却图片
-            coolDownImage.fillAmount = currentCooldown / cooldown;
-            int percent = (int)((1 - currentCooldown / cooldown) * 100);
-            if (percent != lastCooldownPercent)
-            {
-                lastCooldownPercent = percent;
-                cooldownRemain.text = percent + "%";
-            }
+            UpdateCooldownVisual();
             return;
         }
 
@@ -120,6 +106,29 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         currentCooldown = 0;
         coolDownImage.fillAmount = 0;
         isCoolingDown = false;
+    }
+
+    private bool IsAtLimit()
+    {
+        if (characterConfig is BasePlant plant)
+            return GameState.IsPlantAtLimit(plant.plantType);
+        if (characterConfig is BaseZombie zombie)
+            return GameState.IsZombieAtLimit(zombie.zombieType);
+        if (characterConfig is BaseConstruction construction)
+            return GameState.IsConstructionAtLimit(construction.constructionType);
+        return false;
+    }
+
+    private void UpdateCooldownVisual()
+    {
+        coolDownImage.fillAmount = currentCooldown / cooldown;
+        int percent = (int)((1 - currentCooldown / cooldown) * 100);
+        if (percent != lastCooldownPercent)
+        {
+            lastCooldownPercent = percent;
+            cooldownRemain.text = percent + "%";
+        }
+        cooldownRemain.gameObject.SetActive(true);
     }
 
     public virtual void Selected()

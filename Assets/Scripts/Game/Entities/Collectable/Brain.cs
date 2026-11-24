@@ -29,13 +29,25 @@ public class Brain : Collectable
         if (!base.Collect())
             return false;
 
-        AudioManager.Instance.sfxPool.PlaySFX("points");
-        transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
+        if (LevelRecorder.Instance.zombieCommander == null)
         {
-            SunManager.Instance.Sun += brainValue;
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
-        }).SetLink(gameObject);
-        transform.DOScale(new Vector3(0, 0, 0), 1f).SetLink(gameObject);
+            AudioManager.Instance.sfxPool.PlaySFX("points");
+            transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
+            {
+                LevelRecorder.Instance.zombieCommander.brain += brainValue;
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            }).SetLink(gameObject);
+            transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);
+        }
+        else
+        {
+            transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
+            {
+                LevelRecorder.Instance.zombieCommander.brain += brainValue;
+                GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            }).SetLink(gameObject);
+            transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);
+        }
         return true;
     }
 }

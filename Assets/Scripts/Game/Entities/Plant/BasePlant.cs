@@ -44,6 +44,8 @@ public abstract class BasePlant : BaseCharacter
     protected int rainingRecover = 50;
     protected float rainingTimer = 5f;
 
+    public override bool IsAtLimit() => GameState.IsPlantAtLimit(plantType);
+
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
@@ -195,15 +197,14 @@ public abstract class BasePlant : BaseCharacter
     {
         base.Dead(attacker);
 
-        if (seedData.objectType == PlantCategory.FrontAttack
-            || seedData.objectType == PlantCategory.CenterAttack
-            || seedData.objectType == PlantCategory.RearAttack)
+        if (PlantRules.frontAttackablePlant.Contains(plantType)
+            || PlantRules.rearAttackablePlant.Contains(plantType))
         {
             LevelRecorder.Instance.LostAttackPlant(Row);
         }
 
         // 如果玩家是僵尸阵容
-        if (LevelManager.Instance.levelConfig.zombieFaction)
+        if (GameState.PlayerFaction == GameFaction.Zombie)
         {
             RemoveFromField();
         }
@@ -240,9 +241,9 @@ public abstract class BasePlant : BaseCharacter
 
     public override void UpdateSortingLayer()
     {
-        if (plantType.HasFlag(PlantType.LilyPad))
+        if (plantType == PlantType.LilyPad)
             sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder;
-        else if (plantType.HasFlag(PlantType.Pot))
+        else if (plantType == PlantType.Pot)
             sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 1;
         else
             sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 2;
@@ -250,12 +251,12 @@ public abstract class BasePlant : BaseCharacter
 
     public void RemoveFromField()
     {
-        if (LevelManager.Instance != null && LevelManager.Instance.levelConfig.zombieFaction &&
-            LevelRecorder.Instance != null && LevelRecorder.Instance.plantSpawner != null)
+        if (LevelManager.Instance != null && GameState.PlayerFaction == GameFaction.Zombie &&
+            LevelRecorder.Instance != null && LevelRecorder.Instance.plantCommander != null)
         {
-            LevelRecorder.Instance.plantSpawner.PlantDead(CellPosition);
-            LevelRecorder.Instance.plantSpawner.plantList.Remove(gameObject.GetInstanceID());
-            LevelRecorder.Instance.plantSpawner.SetPlantRemainText();
+            LevelRecorder.Instance.plantCommander.PlantDead(CellPosition);
+            LevelRecorder.Instance.plantCommander.plantList.Remove(gameObject.GetInstanceID());
+            LevelRecorder.Instance.plantCommander.SetPlantRemainText();
             LastPlantDieEvent?.Invoke(gameObject);
         }
 

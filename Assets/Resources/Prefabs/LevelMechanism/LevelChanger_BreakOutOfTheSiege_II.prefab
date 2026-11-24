@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 970223f147c0bff4fb56847cd570c00c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  changeWave: 31
+  changeWave: 35
   levelConfig: {fileID: 11400000, guid: 17ce847923d09994ab0ed7c42947643e, type: 2}
 --- !u!1 &4602559238375713362
 GameObject:

@@ -857,7 +857,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  onlyOne: 0
   characterConfig: {fileID: 11400000, guid: c3f3f92cde7c4234da4ae3bcf8615234, type: 2}
   spawnOffset: {x: 0, y: 0, z: 0}
   epicUnit: 0
@@ -884,13 +883,14 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: 628eb34d4cf47c04a80d9655fb8879b8, type: 2}
   baseGroundPlant: {fileID: 0}
-  plantType: 0
+  plantType: 3
   requirePlantType: 0
   movable: 0
   wateringCan: {fileID: 0}
@@ -898,7 +898,6 @@ MonoBehaviour:
   explodeRange: 0
   explosive: {fileID: 7176221975022981163, guid: f348648cc050a2949b1d8a0e5bccd659, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
-  explosionSound: {fileID: 8300000, guid: 2a9f61312e79f9148b7652553a7b58b8, type: 3}
   damage: 1800
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: 326ea7ba0cffde84a8518b2e0f890d6f, type: 2}
   potatoMine: {fileID: 8126283435811176278, guid: c5e0efd6fffc0b34fbd36147f4d72550, type: 3}
@@ -2115,7 +2114,6 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visibleUpdatable: 1
 --- !u!1 &8603203301154127189
 GameObject:
   m_ObjectHideFlags: 0

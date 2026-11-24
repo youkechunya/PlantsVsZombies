@@ -152,6 +152,7 @@ public class GargantuarZombie : BaseZombie
         Vector3 spawnPoint = transform.position + new Vector3(-2.2f, 0.35f);
         spawner.OnSpawnNewZombie(zombie);
         ImpZombie zombieConfig = zombie.GetComponent<ImpZombie>();
+        zombieConfig.BeThrowed();
         zombieConfig.UpdateSortingLayer();
         zombieConfig.Row = Row;
         zombieConfig.OriginRank = GetRank();

@@ -135,7 +135,7 @@ public static class Util
         BasePlant basePlant = plant.GetComponent<BasePlant>();
         Vector3 targetPosition = GridManager.GetCellCenterWorld(cellPosition) + basePlant.spawnOffset;
 
-        if (!basePlant.plantType.HasFlag(PlantType.LilyPad) && !basePlant.plantType.HasFlag(PlantType.Pot))
+        if (!PlantRules.groundPlant.Contains(basePlant.plantType))
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant is LilyPad)
@@ -185,9 +185,7 @@ public static class Util
             // 播放种植声音
             AudioManager.Instance.sfxPool.PlaySFX("plant1");
         }
-        if (!(basePlant.plantType.HasFlag(PlantType.LilyPad) || basePlant.plantType.HasFlag(PlantType.Pot) 
-            || basePlant.plantType.HasFlag(PlantType.CoffeeBean) || basePlant.plantType.HasFlag(PlantType.Stackable)
-            || basePlant.plantType.HasFlag(PlantType.LowFly) || basePlant.plantType.HasFlag(PlantType.HighFly)))
+        if (!PlantRules.cannotAttachToBaseGroundPlant.Contains(basePlant.plantType))
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant != null)
@@ -400,5 +398,49 @@ public static class Util
         // 清理结尾多余的零
         result = result.TrimEnd('零');
         return result;
+    }
+
+    /// <summary>
+    /// 获取角色的类型
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="seed"></param>
+    /// <returns></returns>
+    public static bool TryGetSeedObjectType<T>(SeedData seed,out T result)
+    {
+        if (!seed.prefab.TryGetComponent<BaseCharacter>(out var character))
+        {
+            result = default;
+            return false;
+        }
+
+        object value = character switch
+        {
+            BasePlant p => p.plantType,
+            BaseConstruction c => c.constructionType,
+            BaseZombie z => z.zombieType,
+            _ => null
+        };
+
+        if (value is T typed)
+        {
+            result = typed;
+            return true;
+        }
+
+        Debug.LogError($"GetSeedType<{typeof(T).Name}> 失败：seed 实际返回的是 {value?.GetType().Name ?? "null"}");
+        result = default;
+        return false;
+    }
+
+    public static bool TryGetSeedScriptType<T>(SeedData seed,out T result)
+    {
+        if (seed.prefab.TryGetComponent(out T t))
+        {
+            result = t;
+            return true;
+        }
+        result = default;
+        return false;
     }
 }

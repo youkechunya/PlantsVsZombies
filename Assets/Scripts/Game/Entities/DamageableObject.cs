@@ -202,11 +202,6 @@ public class DamageableObject : MonoBehaviour, IReturnable
 
     [HideInInspector] public int cost;
 
-    /// <summary>
-    /// 唯一性
-    /// </summary>
-    public bool onlyOne;
-
     protected bool cursorFocus;
 
     /// <summary>

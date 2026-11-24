@@ -207,7 +207,6 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visibleUpdatable: 1
 --- !u!1 &279730336838127834
 GameObject:
   m_ObjectHideFlags: 0
@@ -1566,7 +1565,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  onlyOne: 0
   characterConfig: {fileID: 11400000, guid: 4a1b4ef35aa93ac4f88ce71cefdbf586, type: 2}
   spawnOffset: {x: 0, y: 0.175, z: 0}
   epicUnit: 0
@@ -1593,13 +1591,14 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: b94ae879820883e46b3794c1a222110c, type: 2}
   baseGroundPlant: {fileID: 0}
-  plantType: 0
+  plantType: 6
   requirePlantType: 0
   movable: 0
   wateringCan: {fileID: 0}
@@ -1612,9 +1611,6 @@ MonoBehaviour:
   currentShootCount: 0
   baseDetectedRange: 8
   detectedRange: 0
-  shootSound:
-  - {fileID: 8300000, guid: 75ce5efa035ccc94abfb0ad0458230e8, type: 3}
-  - {fileID: 8300000, guid: de29ca1e6cc303241b078c7394b1dad7, type: 3}
   <DamageModifier>k__BackingField: {fileID: 11400000, guid: a6d16b081e4acc340a1ad23e7116864a, type: 2}
 --- !u!114 &8540948744431787602
 MonoBehaviour:

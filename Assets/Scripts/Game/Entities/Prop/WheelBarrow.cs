@@ -164,7 +164,7 @@ public class WheelBarrow : Prop
     private Vector3 CalculateTargetPositionOffset(Vector3 position)
     {
         // 如果是普通植物
-        if (!currentPlant.plantType.HasFlag(PlantType.LilyPad) && !currentPlant.plantType.HasFlag(PlantType.Pot))
+        if (currentPlant.plantType != PlantType.LilyPad && currentPlant.plantType != PlantType.Pot)
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant is LilyPad)
@@ -216,11 +216,7 @@ public class WheelBarrow : Prop
         if (currentFocusObject is not BasePlant plant)
             return false;
 
-        if (plant.plantType.HasFlag(PlantType.Gravebuster) ||
-            plant.plantType.HasFlag(PlantType.LilyPad) ||
-            plant.plantType.HasFlag(PlantType.Aquatic) ||
-            plant.plantType.HasFlag(PlantType.LowFly) ||
-            plant.plantType.HasFlag(PlantType.HighFly))
+        if (PlantRules.unPickablePlant.Contains(plant.plantType))
         {
             return false;
         }
@@ -297,7 +293,7 @@ public class WheelBarrow : Prop
     {
         string tipName = currentPlant.name.Replace("(Clone)", "").Trim() + "Tip";
         tip = ObjectPool.Instance.GetFromPool(tipName);
-        tip.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
+        tip.GetComponentInChildren<SpriteRenderer>().color = new Color(1, 1, 1, 168f / 255f);
         tip.GetComponent<BaseTip>().enabled = false;
 
         if (tip == null)
@@ -363,7 +359,7 @@ public class WheelBarrow : Prop
         GridManager.Instance.UpdateGridAfterPlacePlant(currentPlant, cellPosition, true);
         HandlePlaceSpecialEffect();
         // 处理睡莲关系
-        if (!(currentPlant.plantType.HasFlag(PlantType.LilyPad) || currentPlant.plantType.HasFlag(PlantType.Pot)))
+        if (!PlantRules.groundPlant.Contains(currentPlant.plantType))
         {
             AttachToBaseGroundPlant();
         }
@@ -425,8 +421,7 @@ public class WheelBarrow : Prop
     /// </summary>
     private void AttachToBaseGroundPlant()
     {
-        if (currentPlant.plantType.HasFlag(PlantType.CoffeeBean) || currentPlant.plantType.HasFlag(PlantType.Stackable)
-            || currentPlant.plantType.HasFlag(PlantType.LowFly) || currentPlant.plantType.HasFlag(PlantType.HighFly))
+        if (PlantRules.cannotAttachToBaseGroundPlant.Contains(currentPlant.plantType))
             return;
         BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
         if (baseGroundPlant != null)

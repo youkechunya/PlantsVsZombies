@@ -397,6 +397,8 @@ public class BaseCharacter : DamageableObject
     protected float launchHeight = 9f;
     protected float launchDuration = 1f;
 
+    public virtual bool IsAtLimit() => false;
+
     protected override void Awake()
     {
         base.Awake();
@@ -441,6 +443,9 @@ public class BaseCharacter : DamageableObject
 
         if (epicUnit) EpicGetInvulnerate();
 
+        if (Health >= maxHealth.GetValue())
+            return;
+
         if (currentRecoverTime > 0f)
         {
             currentRecoverTime -= Time.deltaTime;
@@ -448,6 +453,11 @@ public class BaseCharacter : DamageableObject
         }
         Health += eliteRecoverPerTime;
         currentRecoverTime = eliteRecoverDuration;
+        GameObject heal = ObjectPool.Instance.GetFromPool("Heal");
+        Vector3 ground = transform.position;
+        ground.y -= 0.3f;
+        heal.transform.position = ground;
+        heal.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
     }
 
     protected void EpicGetInvulnerate()

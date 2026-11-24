@@ -72,9 +72,13 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public ZombieSpawner zombieSpawner;
     /// <summary>
-    /// 植物生成器
+    /// 植物指挥官
     /// </summary>
-    [HideInInspector] public PlantCommander plantSpawner;
+    [HideInInspector] public PlantCommander plantCommander;
+    /// <summary>
+    /// 僵尸指挥官
+    /// </summary>
+    [HideInInspector] public ZombieCommander zombieCommander;
     /// <summary>
     /// 胜利奖杯
     /// </summary>
@@ -117,10 +121,10 @@ public class LevelManager : MonoBehaviour
         {
             plantCommanderDie = value;
 
-            if (plantSpawner == null)
+            if (plantCommander == null)
                 return;
 
-            foreach (var pair in plantSpawner.plantList)
+            foreach (var pair in plantCommander.plantList)
             {
                 if (pair.Value != null)
                     SubscribeForFinalPlant(pair.Value);
@@ -128,7 +132,7 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    [SerializeField] private Light2D ambientLighting;
+    public Light2D ambientLighting;
 
     /// <summary>
     /// 开始按钮
@@ -318,7 +322,7 @@ public class LevelManager : MonoBehaviour
         GlobalManager.Instance.InTheGame = false;
 
         // 清理唯一性单位
-        GameState.ClearOnlyOneUnits();
+        GameState.ClearUnitCounts();
 
         reforcementCount = 0;
     }
@@ -339,13 +343,13 @@ public class LevelManager : MonoBehaviour
             levelConfig = GlobalManager.Instance.pendingLevelConfig;
         else
             levelConfig = levelPackage.levelConfig;
+        GameState.PlayerFaction = levelPackage.factionConfig.playerFaction;
         // 分配关卡配置
         AllocateLevelConfig();
         AdjutantType adjutantType = levelPackage.Adjutant;
         adjutant = adjutantType;
         AudioManager.Instance.adjutant.adjutantIndex = adjutantType;
         adjutantColor = levelPackage.adjutantColor;
-        GameState.PlayerFaction = levelPackage.factionConfig.playerFaction;
         SeedManager.Instance.Initialized(levelPackage.factionConfig);
     }
 
@@ -448,7 +452,7 @@ public class LevelManager : MonoBehaviour
         seedBank.anchoredPosition = new Vector2(seedBank.anchoredPosition.x, -70);
         seedChooser.transform.position = new Vector3(transform.position.x, -9999);
 
-        if (levelConfig.zombieFaction)
+        if (GameState.PlayerFaction == GameFaction.Zombie)
             zombieUI.SetActive(true);
         else
             plantUI.SetActive(true);
@@ -585,13 +589,13 @@ public class LevelManager : MonoBehaviour
             if (character.bewitched)
                 return;
 
-            if (levelConfig.zombieFaction && plantCommanderDie)
+            if (GameState.PlayerFaction == GameFaction.Zombie && plantCommanderDie)
                 return;
 
             HouseHealth--;
             if (HouseHealth <= 0)
             {
-                if (levelConfig.zombieFaction)
+                if (GameState.PlayerFaction == GameFaction.Zombie)
                 {
                     PlantCommanderDie = true;
                     TextController.Instance.ShowText("植物方指挥官已死亡！", Color.red + Color.blue);
@@ -604,16 +608,16 @@ public class LevelManager : MonoBehaviour
 
             if (LevelRecorder.Instance != null)
                 LevelRecorder.Instance.RemoveZombie(zombie.Row, zombie);
-            if (zombie.onlyOne)
-                GameState.RemoveOnlyOneUnit(zombie.GetType());
+            if (ZombieRules.limitExistZombie.ContainsKey(zombie.zombieType))
+                GameState.RemoveLimitExistZombie(zombie.zombieType);
             if (GameState.PlayerFaction == GameFaction.Zombie && !plantCommanderDie)
             {
                 Util.SpawnSunOrBrain(ObjectName.Brain, collision.transform.position, zombie.cost);
                 Util.SpawnSunOrBrain(ObjectName.Sun, collision.transform.position, enterHousePayForPlant);
                 LawnMover lawnMover = Util.SpawnCleaner(zombie.Row, levelConfig);
                 lawnMover.Active();
-                LevelRecorder.Instance.plantSpawner.ResetAllCooldown();
-                LevelRecorder.Instance.plantSpawner.EnterHouseDefence();
+                LevelRecorder.Instance.plantCommander.ResetAllCooldown();
+                LevelRecorder.Instance.plantCommander.EnterHouseDefence();
                 LevelRecorder.Instance.SetRowTopThreat(zombie.Row);
             }
             GameEvents.OnReturnToPool(collision.name, collision.gameObject);
@@ -653,7 +657,7 @@ public class LevelManager : MonoBehaviour
     public void WhenPlantDieWithoutCommander(GameObject obj)
     {
         // 如果场上没有植物且未生成奖杯
-        if (plantSpawner.plantList.Count == 0 && !spawnTrophy)
+        if (plantCommander.plantList.Count == 0 && !spawnTrophy)
         {
             if (GameState.PlayerFaction == GameFaction.Zombie)
                 CompletedGameDirect(obj);
@@ -831,7 +835,7 @@ public class LevelManager : MonoBehaviour
         // 种植初始植物
         ReforcementPlant(levelConfig.originPlants);
 
-        if (levelConfig.zombieFaction)
+        if (GameState.PlayerFaction == GameFaction.Zombie)
             zombieUI.SetActive(true);
         else
         {

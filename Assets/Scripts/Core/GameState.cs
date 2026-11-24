@@ -18,26 +18,71 @@ public static class GameState
     /// </summary>
     public static bool IsGameOver { get; set; }
 
-    /// <summary>
-    /// 唯一性单位哈希表
-    /// </summary>
-    private static readonly HashSet<Type> onlyOneUnits = new();
-    public static void AddOnlyOneUnit(Type unit)
+    private static readonly Dictionary<PlantType, int> plantCounts = new();
+
+    public static void AddLimitExistPlant(PlantType type)
+        => plantCounts[type] = plantCounts.TryGetValue(type, out var c) ? c + 1 : 1;
+
+    public static void RemoveLimitExistPlant(PlantType type)
     {
-        if (unit == null) return;
-        onlyOneUnits.Add(unit);
+        if (!plantCounts.TryGetValue(type, out var c))
+            return;
+        if (c <= 1)
+            plantCounts.Remove(type);
+        else
+            plantCounts[type] = c - 1;
     }
 
-    public static void RemoveOnlyOneUnit(Type unit)
+    public static int CountLimitExistPlant(PlantType type)
+        => plantCounts.TryGetValue(type, out var c) ? c : 0;
+
+    public static bool IsPlantAtLimit(PlantType type)
+        => PlantRules.limitExistPlant.TryGetValue(type, out var max)
+           && CountLimitExistPlant(type) >= max;
+
+
+    private static readonly Dictionary<ZombieType, int> zombieCounts = new();
+
+    public static void AddLimitExistZombie(ZombieType type)
+        => zombieCounts[type] = zombieCounts.TryGetValue(type, out var c) ? c + 1 : 1;
+
+    public static void RemoveLimitExistZombie(ZombieType type)
     {
-        if (unit == null) return;
-        onlyOneUnits.Remove(unit);
+        if (!zombieCounts.TryGetValue(type, out var c)) return;
+        if (c <= 1) zombieCounts.Remove(type);
+        else zombieCounts[type] = c - 1;
     }
 
-    public static bool ExistOnlyOneUnit(Type unit)
+    public static int CountLimitExistZombie(ZombieType type)
+        => zombieCounts.TryGetValue(type, out var c) ? c : 0;
+
+    public static bool IsZombieAtLimit(ZombieType type)
+        => ZombieRules.limitExistZombie.TryGetValue(type, out var max)
+           && CountLimitExistZombie(type) >= max;
+
+    private static readonly Dictionary<ConstructionType, int> constructionCounts = new();
+
+    public static void AddLimitExistConstruction(ConstructionType type)
+        => constructionCounts[type] = constructionCounts.TryGetValue(type, out var c) ? c + 1 : 1;
+
+    public static void RemoveLimitExistConstruction(ConstructionType type)
     {
-        if (unit == null) return false;
-        return onlyOneUnits.Contains(unit);
+        if (!constructionCounts.TryGetValue(type, out var c)) return;
+        if (c <= 1) constructionCounts.Remove(type);
+        else constructionCounts[type] = c - 1;
     }
-    public static void ClearOnlyOneUnits() => onlyOneUnits.Clear();
+
+    public static int CountLimitExistConstruction(ConstructionType type)
+        => constructionCounts.TryGetValue(type, out var c) ? c : 0;
+
+    public static bool IsConstructionAtLimit(ConstructionType type)
+        => ConstructionRules.limitExistConstruction.TryGetValue(type, out var max)
+           && CountLimitExistConstruction(type) >= max;
+
+    public static void ClearUnitCounts()
+    {
+        plantCounts.Clear();
+        zombieCounts.Clear();
+        constructionCounts.Clear();
+    }
 }

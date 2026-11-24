@@ -91,10 +91,23 @@ public class Squash : BasePlant, IAttackableCharacter
         coll.enabled = false;
         yield return new WaitForSeconds(0.3f);
         animator.SetTrigger("Down");
-        Vector2 downPos = transform.position;
+        Vector3 downPos = transform.position;
         downPos.y -= 1f;
-        transform.DOMove(downPos, 0.05f).SetLink(gameObject);
-        AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
+        transform.DOMove(downPos, 0.05f).OnComplete(() =>
+        {
+            if (GridManager.Instance.CheckGrid(CellPosition) == MapCellType.Pool)
+            {
+                GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
+                splash.transform.position = downPos + new Vector3(0, -0.2f);
+                AudioManager.Instance.sfxPool.PlaySFX("zombie_entering_water");
+                ReturnPool();
+            }
+            else
+            {
+                ScreenShake.Instance.Shake(0.1f, 0.15f);
+                AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
+            }
+        }).SetLink(gameObject);
     }
 
     protected void JumpAnimation()
@@ -144,8 +157,11 @@ public class Squash : BasePlant, IAttackableCharacter
         float percent = Random.Range(0.0f, 100.0f);
         if (percent < resurrectPercent)
         {
-            GameObject plant = ObjectPool.Instance.GetFromPool(name);
-            Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, CellPosition);
+            if (GridManager.Instance.PlantPlaceable(this, CellPosition, true))
+            {
+                GameObject plant = ObjectPool.Instance.GetFromPool(name);
+                Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, CellPosition);
+            }
         }
     }
 

@@ -7,12 +7,6 @@ public class BlackFootballZombie : FootballZombie
         base.TakeDamageEvent(attacker, damage, hitPoint, damageType);
     }
 
-    protected override void DeadEvent()
-    {
-        base.DeadEvent();
-        GameState.RemoveOnlyOneUnit(GetType());
-    }
-
     protected override int DamageCalculate(int damage)
     {
         int calculateDamage = base.DamageCalculate(damage);

@@ -20,14 +20,13 @@ public class Thunderstorm : LevelMechanism
     private Color darkColor;
     private bool hasDarkColor;
 
-    public void OnEnable()
+    protected override void MechanismEvent()
     {
         canvas.worldCamera = Camera.main;
         canvas.sortingLayerName = "UI";
         canvas.planeDistance = 10;
         if (coroutine != null)
             StopCoroutine(coroutine);
-
         coroutine = StartCoroutine(ThunderstormCoroutine());
     }
 

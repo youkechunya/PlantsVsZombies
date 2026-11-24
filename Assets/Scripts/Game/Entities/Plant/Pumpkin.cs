@@ -38,6 +38,11 @@ public class Pumpkin : WallNut
             return;
         }
         protectedPlant.Health += recoverPerTime;
+        GameObject heal = ObjectPool.Instance.GetFromPool("Heal");
+        Vector3 ground = transform.position;
+        ground.y -= 0.3f;
+        heal.transform.position = ground;
+        heal.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
     }
 
     public override void InstantDead(GameObject attacker)

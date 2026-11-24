@@ -42,7 +42,7 @@ public class PlantTip : BaseTip
         requireBaseType = basePlant.requirePlantType;
         levelConfig = LevelManager.Instance.levelConfig;
         rowBase = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
-        if (!plantType.HasFlag(PlantType.BaseRequired))
+        if (!PlantRules.baseRequiredPlant.Contains(plantType))
         {
             if (levelConfig.enableColumnLikeYouSeeEm)
             {
@@ -78,7 +78,7 @@ public class PlantTip : BaseTip
 
     protected override bool TipShowableCondition()
     {
-        return GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true) && !plantType.HasFlag(PlantType.BaseRequired);
+        return GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true) && !PlantRules.baseRequiredPlant.Contains(plantType);
     }
 
     protected override bool PlaceCondition()
@@ -89,7 +89,7 @@ public class PlantTip : BaseTip
     protected override Vector3 CalculateTargetPositionOffset(Vector3 position)
     {
         // 如果是普通植物
-        if (!plantType.HasFlag(PlantType.LilyPad) && !plantType.HasFlag(PlantType.Pot))
+        if (!PlantRules.groundPlant.Contains(plantType))
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
             if (baseGroundPlant != null)
@@ -141,7 +141,7 @@ public class PlantTip : BaseTip
         place = true;
         LevelManager.Instance.selectedSeed = false;
 
-        if (levelConfig.enableColumnLikeYouSeeEm && !plantType.HasFlag(PlantType.BaseRequired))
+        if (levelConfig.enableColumnLikeYouSeeEm && !PlantRules.baseRequiredPlant.Contains(plantType))
         {
             for (int i = 0; i < tips.Count; i++)
             {
@@ -181,7 +181,7 @@ public class PlantTip : BaseTip
         HandlePlaceSpecialEffect(baseCharacter);
         GridManager.Instance.UpdateGridAfterPlacePlant(baseCharacter, cellPosition, false);
         // 处理睡莲关系
-        if (!(baseCharacter.plantType.HasFlag(PlantType.LilyPad) || baseCharacter.plantType.HasFlag(PlantType.Pot)))
+        if (!PlantRules.groundPlant.Contains(baseCharacter.plantType))
         {
             AttachToBaseGroundPlant(baseCharacter);
         }
@@ -257,8 +257,7 @@ public class PlantTip : BaseTip
     /// </summary>
     private void AttachToBaseGroundPlant(BasePlant plant)
     {
-        if (plant.plantType.HasFlag(PlantType.CoffeeBean) || plant.plantType.HasFlag(PlantType.Stackable)
-            || plant.plantType.HasFlag(PlantType.LowFly) || plant.plantType.HasFlag(PlantType.HighFly))
+        if (PlantRules.cannotAttachToBaseGroundPlant.Contains(plant.plantType))
             return;
         BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
         if (baseGroundPlant != null)
@@ -310,7 +309,7 @@ public class PlantTip : BaseTip
 
         AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
 
-        if (plantType.HasFlag(PlantType.BaseRequired))
+        if (PlantRules.baseRequiredPlant.Contains(plantType))
         {
             UpdateBasePlantsLight(1);
         }

@@ -5918,7 +5918,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  onlyOne: 0
   characterConfig: {fileID: 11400000, guid: ff97c82eb1908444681557def8bf00d3, type: 2}
   spawnOffset: {x: -0.05, y: 0.1, z: 0}
   epicUnit: 0
@@ -5950,6 +5949,7 @@ MonoBehaviour:
   regularUnit: 0
   charredPlants: []
   ironArmor: []
+  constructionType: 2
   dirtRise: {fileID: 6324666148433096706}
   cooldown: 12
   eachBrainCost: 25

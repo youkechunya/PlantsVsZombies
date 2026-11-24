@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ConstructionTip : BaseTip
 {
@@ -56,7 +55,7 @@ public class ConstructionTip : BaseTip
     {
         bool isInExtendableCol;
         // 僵尸方从右往左算
-        if (levelConfig.zombieFaction)
+        if (GameState.PlayerFaction == GameFaction.Zombie)
         {
             isInExtendableCol = cellPosition.x >= levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].Cols - levelConfig.maxConstructionExtendCols;
         }
@@ -135,8 +134,7 @@ public class ConstructionTip : BaseTip
         SetPlantFinalPosition(characterObj, cellCenterWorldPos);
 
         baseConstruction.CellPosition = cellPosition;
-        if (baseConstruction.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
-            baseConstruction.OriginRank = 3;
+
         HandlePlaceSpecialEffect(baseConstruction);
         GridManager.Instance.UpdateGridAfterPlaceConstruction(baseConstruction, cellPosition);
     }
@@ -274,7 +272,7 @@ public class ConstructionTip : BaseTip
         GridConfig.Grid grid = levelConfig.gridConfig.grids[mapIndex];
 
         // 起始列
-        if (levelConfig.zombieFaction)
+        if (GameState.PlayerFaction == GameFaction.Zombie)
         {
             if (cell.x == grid.bottomRightCorner.y)
                 return true;
@@ -300,6 +298,6 @@ public class ConstructionTip : BaseTip
             return false;
 
         BaseConstruction construction = GridManager.Instance.GetConstruction(cell);
-        return construction is BrainTombstone || construction is SpawnTombstone;
+        return construction is RegularTombstone;
     }
 }

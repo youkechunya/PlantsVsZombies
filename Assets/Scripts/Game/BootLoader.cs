@@ -14,8 +14,16 @@ public class BootLoader : MonoBehaviour
     [SerializeField] private GameObject text;
 
     private bool loadingCompleted = false;
+    private Coroutine loadingCoroutine;
 
-    IEnumerator Start()
+    private void OnEnable()
+    {
+        if (loadingCoroutine != null)
+            StopCoroutine(loadingCoroutine);
+        loadingCoroutine = StartCoroutine(Loading());
+    }
+
+    IEnumerator Loading()
     {
         logo.anchoredPosition = new Vector2(0, 800f);
         logo.DOLocalMoveY(200, 2f);

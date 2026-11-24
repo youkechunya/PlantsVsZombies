@@ -122,7 +122,7 @@ MonoBehaviour:
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
   explosionSound: {fileID: 8300000, guid: 2a9f61312e79f9148b7652553a7b58b8, type: 3}
   explosionRange: 0.75
-  explosionDamage: 300
+  explosionDamage: 100
   attenuation: 0
 --- !u!1 &4793755602486548564
 GameObject:

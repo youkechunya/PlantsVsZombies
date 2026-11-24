@@ -88,7 +88,7 @@ public class ZombieTip : BaseTip
         BaseConstruction construction = GridManager.Instance.GetConstruction(cellPosition);
         if (construction != null)
         {
-            if (construction.TryGetComponent<SpawnTombstone>(out var spawnTombstone))
+            if (construction.TryGetComponent<SpawnerTombstone>(out var spawnTombstone))
             {
                 onTombstoneSpawn = spawnTombstone != null;
 
@@ -139,13 +139,13 @@ public class ZombieTip : BaseTip
     {
         if (onTombstoneSpawn)
         {
-            SpawnTombstone spawnTombstone = (SpawnTombstone)GridManager.Instance.GetConstruction(cellPosition);
+            SpawnerTombstone spawnTombstone = (SpawnerTombstone)GridManager.Instance.GetConstruction(cellPosition);
             spawnTombstone.NextZombie(zombieType);
         }
         else
             ZombieSpawner.Instance.PlayerAddZombie(zombieType, row, cellPosition);
-        if (baseZombie.onlyOne)
-            GameState.AddOnlyOneUnit(baseZombie.GetType());
+        if (ZombieRules.limitExistZombie.ContainsKey(baseZombie.zombieType))
+            GameState.AddLimitExistZombie(baseZombie.zombieType);
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
     }
 

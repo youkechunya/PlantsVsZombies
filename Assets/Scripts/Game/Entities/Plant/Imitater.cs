@@ -19,12 +19,10 @@ public class Imitater : BasePlant
         GameObject particle = ObjectPool.Instance.GetFromPool(imitateParticle.name);
         particle.transform.position = transform.position;
         BasePlant plant = GridManager.Instance.GetMainPlant(CellPosition);
-        if (plant == null)
-            plant = this;
-        else if (plant.plantType.HasFlag(PlantType.BaseRequired))
+        if (plant == null || PlantRules.baseRequiredPlant.Contains(plant.plantType))
             plant = this;
         GameObject newSeed = LevelManager.Instance.InitialDisposableSeed(plant.seedData, plant.GetRank(), false);
-        newSeed.transform.position = transform.position;
+        newSeed.transform.position = transform.position; 
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 }

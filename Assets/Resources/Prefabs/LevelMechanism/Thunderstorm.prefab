@@ -45,6 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06d5a44c6ca168d4b8eca981af04b3fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  originActive: 1
+  changeWave: 0
   canvas: {fileID: 5359679141928423825}
   dark: {fileID: 8493801315110490873}
 --- !u!1 &3419015453980217027

@@ -207,7 +207,6 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visibleUpdatable: 1
 --- !u!1 &1048519110746123478
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,13 +776,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5b35bbb6bf215948ab6ad5596f699f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  armorType: 0
   objectPoolInitialized: 0
   originSize: 0.36
+  health: 0
   brightness: 1
   spriteList: []
   sortingGroup: {fileID: 0}
+  row: 0
   cost: 0
-  armorType: 0
   characterConfig: {fileID: 11400000, guid: 351b3a259a914714c8506c50cd136bb4, type: 2}
   spawnOffset: {x: 0, y: -0.2, z: 0}
   epicUnit: 0
@@ -794,8 +795,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
-  iceTrap: {fileID: 0}
-  iceTrapPosition: {fileID: 0}
+  centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
   getArmor: 0
@@ -811,14 +811,14 @@ MonoBehaviour:
   diving: 0
   bungi: 0
   giant: 0
+  cannotBeEat: 0
   tallWall: 0
   regularUnit: 0
   charredPlants: []
   ironArmor: []
   seedData: {fileID: 11400000, guid: 7ed34f0807512a2489c9e413872990cd, type: 2}
-  cellPosition: {x: 999, y: 999, z: 0}
   baseGroundPlant: {fileID: 0}
-  plantType: 0
+  plantType: 10
   requirePlantType: 0
   movable: 0
   wateringCan: {fileID: 0}

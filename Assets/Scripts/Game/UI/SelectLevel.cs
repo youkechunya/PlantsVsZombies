@@ -68,7 +68,7 @@ public class SelectLevel : MonoBehaviour
             else
             {
                 SelectedGame selectedBoard;
-                if (levelConfig.zombieFaction)
+                if (levelConfig.plantSeeds != null && levelConfig.plantSeeds.Count != 0)
                     selectedBoard = parentMenu.selectedZombieGameBoard.GetComponent<SelectedGame>();
                 else
                     selectedBoard = parentMenu.selectedPlantGameBoard.GetComponent<SelectedGame>();

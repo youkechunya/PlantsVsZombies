@@ -26,8 +26,6 @@ public class SeedData : ScriptableObject
     public int cost;
     [Header("冷却时长")]
     public float cooldown;
-    [Header("卡片类型")]
-    public PlantCategory objectType;
 
     [Space(10)]
     [Header("卡片ID")]

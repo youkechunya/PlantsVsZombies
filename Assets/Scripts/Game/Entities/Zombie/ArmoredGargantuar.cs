@@ -61,10 +61,4 @@ public class ArmoredGargantuar : GargantuarZombie
         zombie.spawner = spawner;
         newZombie.GetComponent<VeterancySystem>().OriginRank(OriginRank);
     }
-
-    protected override void DeadEvent()
-    {
-        GameState.RemoveOnlyOneUnit(GetType());
-        base.DeadEvent();
-    }
 }

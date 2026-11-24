@@ -303,30 +303,29 @@ public class GridManager : MonoBehaviour
         }
 
         bool result = true;
-        // 先判断互斥的
-        if (plant.plantType.HasFlag(PlantType.Gravebuster))
+        if (plant.plantType == PlantType.GraveBuster)
         {
             return HasTombstone(position);
         }
-        else if (plant.plantType.HasFlag(PlantType.CoffeeBean))
+        else if (plant.plantType == PlantType.CoffeeBean)
         {
             return true;
         }
-        else if (plant.plantType.HasFlag(PlantType.CannotPlaceOnPot))
+        else if (PlantRules.cannotPlaceOnPot.Contains(plant.plantType))
         {
             BaseGroundPlant groundPlant = GetGroundPlant(position);
-            if (groundPlant != null && groundPlant.plantType.HasFlag(PlantType.Pot))
+            if (groundPlant != null && groundPlant.plantType == PlantType.Pot)
             {
                 //Debug.Log("传入植物不可种植在花盆上");
                 return false;
             }
         }
-        else if (plant.plantType.HasFlag(PlantType.LowFly))
+        else if (PlantRules.lowFlyPlant.Contains(plant.plantType))
         {
             BasePlant lowFlyPlant = GetLowFlyPlant(position);
             return lowFlyPlant == null;
         }
-        else if (plant.plantType.HasFlag(PlantType.HighFly))
+        else if (PlantRules.highFlyPlant.Contains(plant.plantType))
         {
             BasePlant highFlyPlant = GetHighFlyPlant(position);
             return highFlyPlant == null;
@@ -353,17 +352,20 @@ public class GridManager : MonoBehaviour
     {
         PlantType plantType = plant.plantType;
 
-        if (plantType.HasFlag(PlantType.LilyPad))
+        if (PlantRules.unTakeUpASlotPlant.Contains(plantType))
+            return true;
+
+        if (plantType == PlantType.LilyPad)
         {
             //Debug.Log("睡莲不可种植在陆地上");
             return false;
         }
 
-        if (plantType.HasFlag(PlantType.Pot))
+        if (plantType == PlantType.Pot)
             return !HasGroundPlant(position) && !HasMainPlant(position) && !HasTombstone(position)
                    && CheckLegalGrid(position);
 
-        if (plantType.HasFlag(PlantType.Stackable))
+        if (PlantRules.stackablePlant.Contains(plantType))
         {
             return !ContainStackablePlant(plant.GetType(), position)
                 && !HasTombstone(position);
@@ -371,7 +373,7 @@ public class GridManager : MonoBehaviour
 
         if (firstPlace)
         {
-            if (plantType.HasFlag(PlantType.BaseRequired))
+            if (PlantRules.baseRequiredPlant.Contains(plantType))
             {
                 if (plant is CobCannon)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
@@ -392,7 +394,7 @@ public class GridManager : MonoBehaviour
             }
         }
 
-        if (plant.plantType.HasFlag(PlantType.Aquatic))
+        if (PlantRules.aquaticPlant.Contains(plant.plantType))
         {
             //Debug.Log("水生植物不可种植在陆地上");
             return false;
@@ -405,22 +407,25 @@ public class GridManager : MonoBehaviour
     {
         PlantType plantType = plant.plantType;
 
-        if (plantType.HasFlag(PlantType.LilyPad))
+        if (PlantRules.unTakeUpASlotPlant.Contains(plantType) && HasGroundPlant(position))
+            return true;
+
+        if (plantType == PlantType.LilyPad)
             return !HasGroundPlant(position) && !HasMainPlant(position) && CheckLegalGrid(position);
 
-        if (plantType.HasFlag(PlantType.Pot))
+        if (plantType == PlantType.Pot)
         {
             //Debug.Log("花盆不可种植在水上");
             return false;
         }
 
-        if (plantType.HasFlag(PlantType.Stackable))
+        if (PlantRules.stackablePlant.Contains(plantType))
         {
             return !ContainStackablePlant(plant.GetType(), position)
                    && HasGroundPlant(position);
         }
 
-        if (plantType.HasFlag(PlantType.CannotPlaceOnLilyPad))
+        if (PlantRules.cannotPlaceOnLilyPad.Contains(plantType) && HasGroundPlant(position))
         {
             //Debug.Log("传入植物不可种植在睡莲上");
             return false;
@@ -428,25 +433,25 @@ public class GridManager : MonoBehaviour
 
         if (firstPlace)
         {
-            if (plantType.HasFlag(PlantType.BaseRequired))
+            if (PlantRules.baseRequiredPlant.Contains(plantType))
             {
-                if (plant is CobCannon)
+                if (plantType == PlantType.CobCannon)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
                         && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
-                else if (plant is Cattail)
+                else if (plantType == PlantType.Cattail)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position) && !HasMainPlant(position);
                 else
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position);
             }
         }
         else
-        {
-            if (plant is CobCannon)
+        {   
+            if (plantType == PlantType.CobCannon)
                 return !HasMainPlant(position) && HasGroundPlant(position)
                     && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
         }
 
-        if (plant.plantType.HasFlag(PlantType.Aquatic))
+        if (PlantRules.aquaticPlant.Contains(plant.plantType))
             return !HasMainPlant(position) && !HasGroundPlant(position);
         else
             return !HasMainPlant(position) && HasGroundPlant(position);
@@ -456,13 +461,16 @@ public class GridManager : MonoBehaviour
     {
         PlantType plantType = plant.plantType;
 
-        if (plantType.HasFlag(PlantType.LilyPad))
+        if (PlantRules.unTakeUpASlotPlant.Contains(plantType) && HasGroundPlant(position))
+            return true;
+
+        if (plantType == PlantType.LilyPad)
             return false;
 
-        if (plantType.HasFlag(PlantType.Pot))
+        if (plantType == PlantType.Pot)
             return !HasGroundPlant(position) && !HasTombstone(position) && CheckLegalGrid(position);
 
-        if (plantType.HasFlag(PlantType.Stackable))
+        if (PlantRules.stackablePlant.Contains(plant.plantType) && HasGroundPlant(position))
         {
             return !ContainStackablePlant(plant.GetType(), position)
                    && HasGroundPlant(position);
@@ -470,7 +478,7 @@ public class GridManager : MonoBehaviour
 
         if (firstPlace)
         {
-            if (plantType.HasFlag(PlantType.BaseRequired))
+            if (PlantRules.baseRequiredPlant.Contains(plant.plantType))
             {
                 if (plant is CobCannon)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
@@ -486,7 +494,7 @@ public class GridManager : MonoBehaviour
                     && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
         }
 
-        if (plant.plantType.HasFlag(PlantType.Aquatic))
+        if (PlantRules.aquaticPlant.Contains(plant.plantType))
         {
             //Debug.Log("水生植物不可种植在屋顶上");
             return false;
@@ -1152,9 +1160,9 @@ public class GridManager : MonoBehaviour
     /// <param name="isMove"></param>
     public void UpdateGridAfterPlacePlant(BasePlant plant, Vector3Int position, bool isMove)
     {
-        if (plant.onlyOne)
-            GameState.AddOnlyOneUnit(plant.GetType());
-        if (plant.plantType.HasFlag(PlantType.BaseRequired))
+        if (PlantRules.limitExistPlant.ContainsKey(plant.plantType))
+            GameState.AddLimitExistPlant(plant.plantType);
+        if (PlantRules.baseRequiredPlant.Contains(plant.plantType))
         {
             if (plant is Cattail cattail)
             {
@@ -1193,29 +1201,29 @@ public class GridManager : MonoBehaviour
                 AddMainPlant(plant, position);
             }
         }
-        if (plant.plantType.HasFlag(PlantType.LilyPad))
+        if (plant.plantType == PlantType.LilyPad)
         {
             AddGroundPlant(plant.GetComponent<LilyPad>(), position);
         }
-        else if (plant.plantType.HasFlag(PlantType.Pot))
+        else if (plant.plantType == PlantType.Pot)
         {
             AddGroundPlant(plant.GetComponent<Pot>(), position);
         }
-        else if (plant.plantType.HasFlag(PlantType.Stackable))
+        else if (PlantRules.stackablePlant.Contains(plant.plantType))
         {
             AddStackablePlant(plant, position);
         }
-        else if (plant.plantType.HasFlag(PlantType.CoffeeBean))
-        {
-            // 空置，无需操作
-        }
-        else if (plant.plantType.HasFlag(PlantType.LowFly))
+        else if (PlantRules.lowFlyPlant.Contains(plant.plantType))
         {
             AddLowFlyPlant(plant, position);
         }
-        else if (plant.plantType.HasFlag(PlantType.HighFly))
+        else if (PlantRules.highFlyPlant.Contains(plant.plantType))
         {
             AddHighFlyPlant(plant, position);
+        }
+        else if (PlantRules.unTakeUpASlotPlant.Contains(plant.plantType))
+        {
+
         }
         else
         {
@@ -1226,9 +1234,9 @@ public class GridManager : MonoBehaviour
 
     public void UpdateGridAfterRemovePlant(BasePlant plant, Vector3Int position)
     {
-        if (plant.onlyOne)
-            GameState.RemoveOnlyOneUnit(plant.GetType());
-        if (plant.plantType.HasFlag(PlantType.BaseRequired))
+        if (PlantRules.limitExistPlant.ContainsKey(plant.plantType))
+            GameState.RemoveLimitExistPlant(plant.plantType);
+        if (PlantRules.baseRequiredPlant.Contains(plant.plantType))
         {
             if (plant is CobCannon)
             {
@@ -1242,19 +1250,19 @@ public class GridManager : MonoBehaviour
                 RemoveMainPlant(position);
             }
         }
-        if (plant.plantType.HasFlag(PlantType.LilyPad) || plant.plantType.HasFlag(PlantType.Pot))
+        if (PlantRules.groundPlant.Contains(plant.plantType))
         {
             RemoveGroundPlant(position);
         }
-        else if (plant.plantType.HasFlag(PlantType.Stackable))
+        else if (PlantRules.stackablePlant.Contains(plant.plantType))
         {
             RemoveStackablePlant(plant, position);
         }
-        else if (plant.plantType.HasFlag(PlantType.LowFly))
+        else if (PlantRules.lowFlyPlant.Contains(plant.plantType))
         {
             RemoveLowFlyPlant(position);
         }
-        else if (plant.plantType.HasFlag(PlantType.HighFly))
+        else if (PlantRules.highFlyPlant.Contains(plant.plantType))
         {
             RemoveHighFlyPlant(position);
         }
@@ -1266,15 +1274,15 @@ public class GridManager : MonoBehaviour
 
     public void UpdateGridAfterPlaceConstruction(BaseConstruction construction, Vector3Int position)
     {
-        if (construction.onlyOne)
-            GameState.AddOnlyOneUnit(construction.GetType());
+        if (ConstructionRules.limitExistConstruction.ContainsKey(construction.constructionType))
+            GameState.AddLimitExistConstruction(construction.constructionType);
         AddConstruction(construction, position);
     }
 
     public void UpdateGridAfterRemoveConstruction(BaseConstruction construction, Vector3Int position)
     {
-        if (construction.onlyOne)
-            GameState.RemoveOnlyOneUnit(construction.GetType());
+        if (ConstructionRules.limitExistConstruction.ContainsKey(construction.constructionType))
+            GameState.RemoveLimitExistConstruction(construction.constructionType);
         RemoveConstruction(position);
     }
     #endregion

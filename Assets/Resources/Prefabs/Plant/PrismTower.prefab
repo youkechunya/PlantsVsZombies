@@ -415,7 +415,6 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  onlyOne: 0
   characterConfig: {fileID: 11400000, guid: a92e1bc3525be0543b64b52e9e21c4c0, type: 2}
   spawnOffset: {x: 0, y: 0, z: 0}
   epicUnit: 0
@@ -449,7 +448,7 @@ MonoBehaviour:
   ironArmor: []
   seedData: {fileID: 11400000, guid: 58931e70de56f9442b432e5f15db6413, type: 2}
   baseGroundPlant: {fileID: 0}
-  plantType: 0
+  plantType: 57
   requirePlantType: 0
   movable: 0
   wateringCan: {fileID: 0}

@@ -110,9 +110,9 @@ public class WallNut : BasePlant
         }
         base.TakeDamage(attacker, damage, hitPoint, damageType);
 
-        if (LevelRecorder.Instance.plantSpawner != null)
+        if (LevelRecorder.Instance.plantCommander != null)
         {
-            LevelRecorder.Instance.plantSpawner.PlantGetContribution(CellPosition, damage);
+            LevelRecorder.Instance.plantCommander.PlantGetContribution(CellPosition, damage);
         }
     }
 

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class ImageSprite : MonoBehaviour
@@ -17,7 +17,7 @@ public class ImageSprite : MonoBehaviour
     {
         if (LevelManager.Instance != null)
         {
-            if (LevelManager.Instance.levelConfig.zombieFaction)
+            if (GameState.PlayerFaction == GameFaction.Zombie)
             {
                 image.sprite = zombieSprite;
             }

@@ -2,37 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class LevelChanger : LevelMechanism
 {
-    [Header("切换关卡的波次")]
-    [SerializeField] protected int changeWave;
-
     [Header("切换的关卡信息")]
     [SerializeField] protected LevelConfig levelConfig;
 
     private Coroutine changeAnimationCoroutine;
 
-    private void Start()
+    protected override void MechanismEvent()
     {
-        ZombieSpawner.Instance.OnWaveChanged += ChangeLevel;
-    }
-
-    private void OnDisable()
-    {
-        ZombieSpawner.Instance.OnWaveChanged -= ChangeLevel;
-    }
-
-    private void ChangeLevel()
-    {
-        if (ZombieSpawner.Instance.Wave == changeWave)
-        {
-            ZombieSpawner.Instance.OnWaveChanged -= ChangeLevel;
-            if (changeAnimationCoroutine != null)
-                StopCoroutine(changeAnimationCoroutine);
-            changeAnimationCoroutine = StartCoroutine(ChangeAnimation());
-        }
+        if (changeAnimationCoroutine != null)
+            StopCoroutine(changeAnimationCoroutine);
+        changeAnimationCoroutine = StartCoroutine(ChangeAnimation());
     }
 
     private IEnumerator ChangeAnimation()

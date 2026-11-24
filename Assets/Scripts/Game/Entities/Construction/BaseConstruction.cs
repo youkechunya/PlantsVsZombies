@@ -2,6 +2,9 @@
 
 public class BaseConstruction : BaseCharacter
 {
+    public ConstructionType constructionType;
+
+    public override bool IsAtLimit() => GameState.IsConstructionAtLimit(constructionType);
 
     private Vector3Int cellPosition;
     public Vector3Int CellPosition

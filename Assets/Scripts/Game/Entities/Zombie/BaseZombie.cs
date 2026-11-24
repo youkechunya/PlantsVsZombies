@@ -146,6 +146,8 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         }
     }
 
+    public override bool IsAtLimit() => GameState.IsZombieAtLimit(zombieType);
+
     protected override void Awake()
     {
         base.Awake();
@@ -547,8 +549,8 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         DeadInfluentToLevel(attacker);
         DeadEvent();
 
-        if (onlyOne)
-            GameState.RemoveOnlyOneUnit(GetType());
+        if (ZombieRules.limitExistZombie.ContainsKey(zombieType))
+            GameState.RemoveLimitExistZombie(zombieType);
     }
 
     /// <summary>
@@ -672,10 +674,10 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             if (attacker.TryGetComponent(out BasePlant plant))
             {
                 // 如果玩家是僵尸阵营
-                if (LevelManager.Instance.levelConfig.zombieFaction)
+                if (GameState.PlayerFaction == GameFaction.Zombie)
                 {
-                    if (LevelRecorder.Instance.plantSpawner != null)
-                        LevelRecorder.Instance.plantSpawner.PlantGetContribution(plant.CellPosition, cost);
+                    if (LevelRecorder.Instance.plantCommander != null)
+                        LevelRecorder.Instance.plantCommander.PlantGetContribution(plant.CellPosition, cost);
 
 
                     Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 10);

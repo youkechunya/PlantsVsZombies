@@ -19,15 +19,13 @@ public class PlantCommanderData : ScriptableObject
 
     [Tooltip("攻击型植物的种植列范围")]
     public Vector2 frontAttackPlant = new(0, 6);
-    public Vector2 centerAttackPlant = new(0, 6);
     public Vector2 rearAttackPlant = new(0, 6);
 
     [Tooltip("防御型植物的种植列范围")]
     public Vector2 defencePlant = new(3, 6);
 
     [Tooltip("辅助型植物的种植列范围")]
-    public Vector2 attackAssistPlant = new(3, 6);
-    public Vector2 specialAssistPlant = new(0, 9);
+    public Vector2 assistPlant = new(0, 9);
 
     [Header("行动节奏")]
     [Tooltip("AI 每次行动的最小间隔（秒）")]
@@ -38,18 +36,22 @@ public class PlantCommanderData : ScriptableObject
     public float enterHouseDefentDuration = 1f;
 
 
-    public int GetMinCol(PlantCategory c) => Mathf.RoundToInt(Mathf.Min(GetRange(c).x, GetRange(c).y));
-    public int GetMaxCol(PlantCategory c) => Mathf.RoundToInt(Mathf.Max(GetRange(c).x, GetRange(c).y)) + 1;
+    public int GetMinCol(PlantType plantType) => Mathf.RoundToInt(Mathf.Min(GetRange(plantType).x, GetRange(plantType).y));
+    public int GetMaxCol(PlantType plantType) => Mathf.RoundToInt(Mathf.Max(GetRange(plantType).x, GetRange(plantType).y)) + 1;
 
-    private Vector2 GetRange(PlantCategory category) => category switch
+    private Vector2 GetRange(PlantType plantType)
     {
-        PlantCategory.Produce => producePlant,
-        PlantCategory.FrontAttack => frontAttackPlant,
-        PlantCategory.CenterAttack => centerAttackPlant,
-        PlantCategory.RearAttack => rearAttackPlant,
-        PlantCategory.Defence => defencePlant,
-        PlantCategory.AttackAssist => attackAssistPlant,
-        PlantCategory.SpecialAssist => specialAssistPlant,
-        _ => producePlant
-    };
+        if (PlantRules.producePlant.Contains(plantType))
+            return producePlant;
+        else if (PlantRules.frontAttackablePlant.Contains(plantType))
+            return frontAttackPlant;
+        else if (PlantRules.rearAttackablePlant.Contains(plantType))
+            return rearAttackPlant;
+        else if (PlantRules.defencePlant.Contains(plantType))
+            return defencePlant;
+        else if (PlantRules.assistPlant.Contains(plantType))
+            return assistPlant;
+        else
+            return producePlant;
+    }
 }
