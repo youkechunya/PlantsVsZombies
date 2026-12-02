@@ -1,6 +1,4 @@
-﻿using UnityEngine.Rendering;
-
-public class BobsledZombie : BaseZombie
+﻿public class BobsledZombie : BaseZombie
 {
     private int pushingCount = 0;
 
@@ -29,7 +27,8 @@ public class BobsledZombie : BaseZombie
         if (pushingCount == 2)
         {
             animator.SetTrigger("Jump");
-            bobsled.bePushing = false;
+            if (bobsled != null)
+                bobsled.bePushing = false;
             sortingGroup.sortingOrder = Row * Util.eachRowSortingOrder + 6;
         }
         pushingCount++;

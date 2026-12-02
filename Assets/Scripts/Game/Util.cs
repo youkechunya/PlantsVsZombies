@@ -1,6 +1,8 @@
 ﻿using DG.Tweening;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// 游戏工具包
@@ -442,5 +444,23 @@ public static class Util
         }
         result = default;
         return false;
+    }
+
+    public static void BreakCellAllPlant(Vector3Int cellPosition)
+    {
+        BasePlant mainPlant = GridManager.Instance.GetMainPlant(cellPosition);
+        if (mainPlant != null)
+            mainPlant.InstantDead(null);
+
+        BasePlant groundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
+        if (groundPlant != null)
+            groundPlant.InstantDead(null);
+
+        List<BasePlant> stackablePlants = GridManager.Instance.GetAllStackablePlant(cellPosition);
+        foreach (var plant in stackablePlants)
+        {
+            if (plant != null)
+                plant.InstantDead(null);
+        }
     }
 }

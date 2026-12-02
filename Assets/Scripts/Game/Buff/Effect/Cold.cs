@@ -44,10 +44,9 @@ public class Cold : BuffEffectAsset
         {
             buff.target.masterSpeed.RemoveModifier(deceleratedModifier);
             buff.target.UpdateSpeed();
+
             if (deceleratedPercent <= 0.01f)
-            {
-                buff.target.MeltFrozen();
-            }
+                buff.target.MeltFrozen(buff.caster);
         }
 
         public void OnTick(BaseBuff buff)

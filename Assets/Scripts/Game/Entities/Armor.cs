@@ -198,13 +198,18 @@ public class Armor : MonoBehaviour
     /// <param name="activeArmor"></param>
     private void PlayHitSound(ArmorData activeArmor)
     {
-        if (activeArmor.hitSounds.Length == 0)
+        if (activeArmor.hitSounds == null || activeArmor.hitSounds.Length == 0)
             return;
         if (AudioManager.Instance == null || AudioManager.Instance.sfxPool == null)
             return;
 
         int randomSound = Random.Range(0, activeArmor.hitSounds.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(activeArmor.hitSounds[randomSound].name);
+        AudioClip clip = activeArmor.hitSounds[randomSound];
+
+        if (clip == null)
+            return;
+
+        AudioManager.Instance.sfxPool.PlaySFX(clip.name);
     }
 
     /// <summary>

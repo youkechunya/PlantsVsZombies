@@ -55,7 +55,7 @@ public class PlantCommander : MonoBehaviour
                     maxConsume = plantSeed[i].cost;
             }
 
-            commanderData = LevelManager.Instance.difficultPlantCommanderDatas[DifficultManager.currentDifficult - 1];
+            commanderData = DifficultManager.Instance.GetPlantCommanderDatas();
             sun = commanderData.originSun;
             placeDuration = commanderData.actionDuration;
             nextRemoveTimeRemain = commanderData.updateUselessPlantDuration;

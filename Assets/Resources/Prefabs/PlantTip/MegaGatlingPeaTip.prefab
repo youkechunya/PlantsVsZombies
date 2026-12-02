@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3967817096885184127}
   - component: {fileID: 529737400892351425}
   m_Layer: 0
-  m_Name: SuperGatlingPeaTip
+  m_Name: MegaGatlingPeaTip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

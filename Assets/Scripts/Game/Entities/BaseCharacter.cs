@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class BaseCharacter : DamageableObject
 {
@@ -14,6 +15,7 @@ public class BaseCharacter : DamageableObject
 
     public Attribute attack = new(20);
     public Attribute masterSpeed = new(1f);
+    public float currentSpeed;
     public Attribute damageMultiplier = new(1f);
     /// <summary>
     /// 防御力
@@ -215,10 +217,12 @@ public class BaseCharacter : DamageableObject
         iceTrap = newIceTrap;
     }
 
-    public void MeltFrozen()
+    public void MeltFrozen(BaseCharacter caster)
     {
         CancelFrozen();
-        buffManager.AddBuff(BuffType.Cold, null);
+
+        if (caster != null)
+            buffManager.AddBuff(BuffType.Cold, caster);
     }
 
     public void CancelFrozen()
@@ -240,7 +244,11 @@ public class BaseCharacter : DamageableObject
     public void BeLocked()
     {
         if (locked != null)
+        {
+            UpdateSortingLayer();
+            locked.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
             locked.SetActive(true);
+        }
     }
 
     public void CancelLocked()
@@ -438,6 +446,14 @@ public class BaseCharacter : DamageableObject
 
     protected virtual void Update()
     {
+        if (!Pause)
+        {
+            float targetSpeed = masterSpeed.GetValue();
+
+            if (!Mathf.Approximately(animator.speed, targetSpeed))
+                animator.speed = targetSpeed;
+        }
+
         if (!elite)
             return;
 
@@ -593,16 +609,7 @@ public class BaseCharacter : DamageableObject
 
         IsDead = true;
 
-        // 死亡动画必须能播，否则 DeadAlpha 永远不会触发，尸体回不了池。
-        // 原来这两句放在方法末尾，被下面四条 return 全部跳过了。
-        animator.speed = 1;
-
-        // 尸体不该再被植物索敌
-        var deathColliders = GetComponents<Collider2D>();
-        foreach (var col in deathColliders)
-        {
-            col.enabled = false;
-        }
+        buffManager.RemoveAllBuff();
 
         if (attacker == null)
             return;
@@ -613,11 +620,10 @@ public class BaseCharacter : DamageableObject
         }
         else
         {
-            if (GameState.PlayerFaction == GameFaction.Zombie)
+            if (GameState.PlayerFaction == GameFaction.Zombie || LevelManager.Instance.levelConfig.zombieCommanderAppear)
                 Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 4);
         }
 
-        CancelFrozen();
         OnDeath?.Invoke();
 
         if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
@@ -642,8 +648,6 @@ public class BaseCharacter : DamageableObject
             }
             veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
         }
-
-        buffManager.RemoveAllBuff();
     }
 
     public virtual void InstantDead(GameObject caster) { }
@@ -735,5 +739,6 @@ public class BaseCharacter : DamageableObject
     public void UpdateSpeed()
     {
         animator.speed = masterSpeed.GetValue();
+        currentSpeed = animator.speed;
     }
 }

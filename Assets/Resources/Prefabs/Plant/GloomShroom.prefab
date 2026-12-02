@@ -36358,7 +36358,7 @@ MonoBehaviour:
   row: 0
   cost: 0
   characterConfig: {fileID: 11400000, guid: 138493fa73744ba4aa7bfe4b2092d081, type: 2}
-  spawnOffset: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: 0, y: 0.05, z: 0}
   epicUnit: 1
   mainPoint: {fileID: 0}
   controllable: 1

@@ -10,7 +10,7 @@ public class BackupDancer : BaseZombie
         {
             dancingZombie = value;
 
-            if (dancingZombie == null)
+            if (dancingZombie == null || !dancingZombie.isActiveAndEnabled)
             {
                 Pause = false;
                 Vector3 transformRotate = transform.eulerAngles;
@@ -64,25 +64,25 @@ public class BackupDancer : BaseZombie
             case 0:
                 if (bewitched)
                 {
-                    if (transform.position.x > dancingZombie.transform.position.x - 1.15f)
-                        position.x = dancingZombie.transform.position.x - 1.15f;
+                    if (transform.position.x > dancingZombie.transform.position.x - 1.1f)
+                        position.x = dancingZombie.transform.position.x - 1.1f;
                 }
                 else
                 {
-                    if (transform.position.x < dancingZombie.transform.position.x - 1.15f)
-                        position.x = dancingZombie.transform.position.x - 1.15f;
+                    if (transform.position.x < dancingZombie.transform.position.x - 1.1f)
+                        position.x = dancingZombie.transform.position.x - 1.1f;
                 }
                 break;
             case 1:
                 if (bewitched)
                 {
-                    if (transform.position.x > dancingZombie.transform.position.x + 1.15f)
-                        position.x = dancingZombie.transform.position.x + 1.15f;
+                    if (transform.position.x > dancingZombie.transform.position.x + 1.1f)
+                        position.x = dancingZombie.transform.position.x + 1.1f;
                 }
                 else
                 {
-                    if (transform.position.x < dancingZombie.transform.position.x + 1.15f)
-                        position.x = dancingZombie.transform.position.x + 1.15f;
+                    if (transform.position.x < dancingZombie.transform.position.x + 1.1f)
+                        position.x = dancingZombie.transform.position.x + 1.1f;
                 }
                 break;
             case 2:
@@ -121,8 +121,8 @@ public class BackupDancer : BaseZombie
 
     protected override void Dead(GameObject attacker)
     {
-        base.Dead(attacker);
         LostControl();
+        base.Dead(attacker);
     }
 
     private void LostControl()

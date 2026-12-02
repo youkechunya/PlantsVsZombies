@@ -16,6 +16,8 @@ public class CobCannonTarget : MonoBehaviour
         }
     }
 
+    protected static readonly bool MobileMode = Application.isMobilePlatform;
+
     private void OnEnable()
     {
         firstClick = false;
@@ -33,7 +35,7 @@ public class CobCannonTarget : MonoBehaviour
 
         if (PointerInput.PressedThisFrame)
         {
-            if (!firstClick)
+            if (!firstClick && MobileMode)
             {
                 firstClick = true;
                 return;

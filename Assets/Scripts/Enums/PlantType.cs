@@ -241,4 +241,8 @@
     /// 布拉提诺豌豆
     /// </summary>
     BratinoRocketPea,
+    /// <summary>
+    /// 礼盒
+    /// </summary>
+    Present,
 }

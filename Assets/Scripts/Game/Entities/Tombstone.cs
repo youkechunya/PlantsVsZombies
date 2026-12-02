@@ -60,8 +60,8 @@ public class Tombstone : MonoBehaviour
         // 随机等级
         int randomRank = UnityEngine.Random.Range(1, 4);
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
-        zombieConfig.UpdateSortingLayer();
         zombieConfig.Row = row;
+        zombieConfig.UpdateSortingLayer();
         zombieConfig.OriginRank = randomRank;
         zombieConfig.WaitingStart = true;
         if (zombieConfig is RegularZombie regularZombie)

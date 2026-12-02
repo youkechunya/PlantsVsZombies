@@ -95,8 +95,11 @@ public class GargantuarZombie : BaseZombie
         {
             // 对格子所有植物的伤害判定
             BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
+            int guard = 0;
             do
             {
+                if (++guard > 8)
+                    break;
                 if (basePlant == null)
                     break;
                 if (basePlant.IsInvincible)
@@ -104,14 +107,7 @@ public class GargantuarZombie : BaseZombie
                 if (basePlant.ForceProtecting)
                     break;
 
-                if (basePlant is CharredPlant || basePlant is IceShroom)
-                {
-                    basePlant.InstantDead(gameObject);
-                }
-                else
-                {
-                    basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, DamageType.Physics);
-                }
+                basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, DamageType.Physics);
                 basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
             } while (basePlant != null);
 

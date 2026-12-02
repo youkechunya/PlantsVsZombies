@@ -57,7 +57,7 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
     /// <summary>
-    /// 当前旗帜波次
+    /// 当前即将进行的旗帜波次
     /// </summary>
     private int currentFlagWave = 1;
     public event Action OnWaveChanged;
@@ -111,8 +111,8 @@ public class ZombieSpawner : MonoBehaviour
             }
 
             levelName.text = levelConfig.levelName;
-            difficultName.text = DifficultManager.DifficultName;
-            difficultName.color = DifficultManager.Color;
+            difficultName.text = DifficultManager.Instance.GetCurrentDifficultConfig().difficultName;
+            difficultName.color = DifficultManager.Instance.GetCurrentDifficultConfig().color;
 
             // 生成地面碰撞体
             int totalRow = 0;
@@ -267,7 +267,7 @@ public class ZombieSpawner : MonoBehaviour
         {
             if (boss.spawnWhenStart)
             {
-                SpawnBossZombie(boss);
+                SpawnBoss(boss.zombieData);
             }
         }
         yield return new WaitForSeconds(levelConfig.firstWaveAppearTime);
@@ -282,9 +282,9 @@ public class ZombieSpawner : MonoBehaviour
         zombieGroanCoroutine = StartCoroutine(ZombieGroan());
     }
 
-    private void SpawnBossZombie(LevelConfig.Boss boss)
+    public void SpawnBoss(ZombieData boss)
     {
-        GameObject newBoss = ObjectPool.Instance.GetFromPool(boss.zombieData.type.ToString());
+        GameObject newBoss = ObjectPool.Instance.GetFromPool(boss.type.ToString());
         BaseZombie bossConfig = newBoss.GetComponent<BaseZombie>();
         bossConfig.sortingGroup.sortingOrder = 9999;
         bossConfig.masterSpeed.ResetValue();
@@ -389,7 +389,7 @@ public class ZombieSpawner : MonoBehaviour
             {
                 if (Wave == boss.appearWave && !boss.spawnWhenStart)
                 {
-                    SpawnBossZombie(boss);
+                    SpawnBoss(boss.zombieData);
                 }
             }
 
@@ -681,14 +681,13 @@ public class ZombieSpawner : MonoBehaviour
         // 每轮总波数
         float totalWavePerRound = (float)levelConfig.totalWave / (float)levelConfig.flagWave;
         // c = int(int((当前波数 + 已完成波数 * 每轮总波数) * 0.8) / 2) + 1
-        float floatLevelCap = (wave + currentFlagWave * totalWavePerRound) * 0.8f / 2f + 1f;
+        float floatLevelCap = (wave + (currentFlagWave - 1) * totalWavePerRound) * 0.8f / 2f + 1f;
         // 旗帜波判定
         if (Wave == LevelConfig.totalWave / LevelConfig.flagWave * currentFlagWave)
         {
             floatLevelCap *= 2.5f;
             currentFlagWave++;
             hugeWaveText.SetActive(true);
-            Debug.Log($"当前为旗帜波，级别上限为：{levelCap}");
         }
 
         // 关卡额外倍率
@@ -698,7 +697,8 @@ public class ZombieSpawner : MonoBehaviour
         }
 
         // 难度额外倍率
-        floatLevelCap *= DifficultManager.LevelCapMagnification;
+        floatLevelCap *= DifficultManager.Instance.GetCurrentDifficultConfig().levelCapMagnification;
+        floatLevelCap += DifficultManager.Instance.GetCurrentDifficultConfig().extraLevelCap;
 
         // 关卡动态倍率
         floatLevelCap *= spawnMagnification;

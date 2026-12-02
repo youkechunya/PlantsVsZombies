@@ -28,6 +28,8 @@ public class Ice : MonoBehaviour
 
     private int belongMapIndex;
 
+    public GameObject iceCap;
+
     private void Update()
     {
         if (returnDuration > 0)
@@ -37,7 +39,7 @@ public class Ice : MonoBehaviour
         }
 
         List<GridConfig.Grid> grids = LevelManager.Instance.levelConfig.gridConfig.grids;
-        for (int i = grids[belongMapIndex].topLeftCorner.y; i < grids[belongMapIndex].bottomRightCorner.y; i++)
+        for (int i = grids[belongMapIndex].topLeftCorner.y; i <= grids[belongMapIndex].bottomRightCorner.y; i++)
         {
             GridManager.Instance.RemoveIce(new Vector3Int(i, Row));
         }

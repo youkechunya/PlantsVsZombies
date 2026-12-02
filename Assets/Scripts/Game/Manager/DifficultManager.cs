@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class DifficultManager : MonoBehaviour
 {
@@ -18,72 +19,66 @@ public class DifficultManager : MonoBehaviour
 
     public static int currentDifficult = 1;
 
-    /// <summary>
-    /// 初始阳光倍率
-    /// </summary>
-    public static float OriginSunMagnification { get; private set; }
-    /// <summary>
-    /// 僵尸级别上限倍率
-    /// </summary>
-    public static float LevelCapMagnification { get; private set; }
-    /// <summary>
-    /// 手推车冷却时间
-    /// </summary>
-    public static float WheelbarrowCooldown { get; private set; }
-    /// <summary>
-    /// 旗帜数量倍率
-    /// </summary>
-    public static float FlagMagnification { get; private set; }
-    /// <summary>
-    /// 难度名称
-    /// </summary>
-    public static string DifficultName { get; private set; }
-    /// <summary>
-    /// 颜色
-    /// </summary>
-    public static Color Color { get; private set; }
+    [SerializeField] private List<DifficultConfig> difficultConfigs = new();
+    [SerializeField] private List<PlantCommanderData> plantCommanderDatas = new();
+    [SerializeField] private List<ZombieCommanderData> zombieCommanderDatas = new();
 
     public static void ChangeDifficult(int value)
     {
-        switch (value)
-        {
-            case 1:
-                DifficultName = "休闲";
-                OriginSunMagnification = 10;
-                LevelCapMagnification = 0.8f;
-                WheelbarrowCooldown = 0f;
-                Color = Color.green;
-                break;
-            case 2:
-                DifficultName = "普通";
-                OriginSunMagnification = 5;
-                LevelCapMagnification = 1f;
-                WheelbarrowCooldown = 5f;
-                Color = Color.grey;
-                break;
-            case 3:
-                DifficultName = "困难";
-                OriginSunMagnification = 3;
-                LevelCapMagnification = 1.15f;
-                WheelbarrowCooldown = 10f;
-                Color = Color.blue;
-                break;
-            case 4:
-                DifficultName = "噩梦";
-                OriginSunMagnification = 2;
-                LevelCapMagnification = 1.3f;
-                WheelbarrowCooldown = 5f;
-                Color = Color.red;
-                break;
-            case 5:
-                DifficultName = "终结";
-                OriginSunMagnification = 1;
-                LevelCapMagnification = 1.5f;
-                WheelbarrowCooldown = 3f;
-                Color = Color.red + Color.blue;
-                break;
-        }
         currentDifficult = value;
+    }
+
+    public DifficultConfig GetCurrentDifficultConfig()
+    {
+        if (difficultConfigs == null || difficultConfigs.Count == 0)
+            return null;
+
+        int index = currentDifficult - 1;
+
+        if (LevelManager.Instance != null && LevelManager.Instance.levelConfig != null)
+        {
+            if (LevelManager.Instance.levelConfig.gameFaction == GameFaction.Plant)
+                index = currentDifficult - 1;
+            else
+                index = 0;
+        }
+        return difficultConfigs[Mathf.Clamp(index, 0, difficultConfigs.Count - 1)];
+    }
+
+    public PlantCommanderData GetPlantCommanderDatas()
+    {
+        if (plantCommanderDatas == null || plantCommanderDatas.Count == 0)
+            return null;
+
+        int index = currentDifficult - 1;
+
+        if (LevelManager.Instance != null && LevelManager.Instance.levelConfig != null)
+        {
+            if (LevelManager.Instance.levelConfig.gameFaction == GameFaction.Zombie)
+                index = currentDifficult - 1;
+            else
+                index = 0;
+        }
+
+        return plantCommanderDatas[Mathf.Clamp(index, 0, plantCommanderDatas.Count - 1)];
+    }
+
+    public ZombieCommanderData GetZombieCommanderData()
+    {
+        if (zombieCommanderDatas == null || zombieCommanderDatas.Count == 0)
+            return null;
+
+        int index = currentDifficult - 1;
+
+        if (LevelManager.Instance != null && LevelManager.Instance.levelConfig != null)
+        {
+            if (LevelManager.Instance.levelConfig.gameFaction == GameFaction.Plant)
+                index = currentDifficult - 1;
+            else
+                index = 0;
+        }
+
+        return zombieCommanderDatas[Mathf.Clamp(index, 0, zombieCommanderDatas.Count - 1)];
     }
 
     /// <summary>

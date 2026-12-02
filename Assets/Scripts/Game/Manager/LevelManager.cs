@@ -227,9 +227,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TMP_Text houseHealthText;
     private const int enterHousePayForPlant = 1000;
 
-    public List<PlantCommanderData> difficultPlantCommanderDatas;
-    public List<ZombieCommanderData> difficultZombieCommanderDatas;
-
     [SerializeField] private GameObject poolShadow;
 
     [SerializeField] private LevelInfo levelInfo;
@@ -270,7 +267,8 @@ public class LevelManager : MonoBehaviour
                 AudioManager.Instance.bgmPlayer.PlayMusic(levelConfig.selectMusic, true, true);
 
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
-            TextController.Instance.ShowText($"当前难度：{DifficultManager.DifficultName}", DifficultManager.Color);
+            TextController.Instance.ShowText($"当前难度：{DifficultManager.Instance.GetCurrentDifficultConfig().difficultName}",
+                DifficultManager.Instance.GetCurrentDifficultConfig().color);
             StartSeedSelection();
         }
 
@@ -351,6 +349,9 @@ public class LevelManager : MonoBehaviour
         AudioManager.Instance.adjutant.adjutantIndex = adjutantType;
         adjutantColor = levelPackage.adjutantColor;
         SeedManager.Instance.Initialized(levelPackage.factionConfig);
+        var props = FindObjectsOfType<PropMovement>();
+        foreach (var prop in props)
+            prop.Initialized();
     }
 
     private void BuildBackground()

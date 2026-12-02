@@ -53,6 +53,9 @@ public class LevelConfig : ScriptableObject
     }
 
     [Header("--------------关卡基本配置---------------")]
+    [Header("玩家阵营")]
+    public GameFaction gameFaction;
+
     [Header("关卡类型")]
     public LevelType type;
 

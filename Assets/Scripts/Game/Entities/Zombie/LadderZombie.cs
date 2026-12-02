@@ -9,6 +9,9 @@ public class LadderZombie : BaseZombie
     private readonly int placeLadderHash = Animator.StringToHash("Place");
     private readonly int ladderHash = Animator.StringToHash("HasLadder");
 
+    private Vector3Int ladderCell;
+    private Vector3 ladderPlacePosition;
+
     protected override void WaitingEvent()
     {
         animator.SetBool("Moving", false);
@@ -59,6 +62,8 @@ public class LadderZombie : BaseZombie
                     }
                     else
                     {
+                        ladderCell = plant.CellPosition;
+                        ladderPlacePosition = plant.transform.position;
                         animator.SetBool(placeLadderHash, true);
                         animator.SetBool(ladderHash, false);
                     }
@@ -87,6 +92,8 @@ public class LadderZombie : BaseZombie
 
                 if (plant is WallNut && plant is not Garlic)
                 {
+                    ladderCell = plant.CellPosition;
+                    ladderPlacePosition = plant.transform.position;
                     animator.SetBool(placeLadderHash, true);
                     animator.SetBool(ladderHash, false);
                 }
@@ -97,22 +104,37 @@ public class LadderZombie : BaseZombie
 
     public void PlaceLadder()
     {
-        if (targetEnemy == null) return;
-        if (targetEnemy.TryGetComponent(out BasePlant plant))
+        if (targetEnemy == null)
+            return;
+
+        if (!targetEnemy.TryGetComponent(out BasePlant plant))
+            return;
+
+        if (plant.CellPosition != ladderCell || GridManager.Instance.GetMainPlant(ladderCell) == null)
         {
-            if (plant.Pause || GridManager.Instance.GetLadder(plant.CellPosition) != null)
-            {
-                animator.SetBool(placeLadderHash, false);
-                animator.SetBool(ladderHash, true);
-                return;
-            }
-            place = true;
-            GameObject ladder = ObjectPool.Instance.GetFromPool(ladderPrefab.name);
-            ladder.transform.position = plant.transform.position + new Vector3(0.2f, -0.1f);
-            Ladder ladderAction = ladder.GetComponent<Ladder>();
-            ladderAction.PlaceLadder(plant.CellPosition);
-            ladderSpriteRenderer.sprite = null;
+            animator.SetBool(placeLadderHash, false);
+            animator.SetBool(ladderHash, true);
+            return;
         }
+
+        if (plant.Pause
+            || GridManager.Instance.GetLadder(ladderCell) != null
+            || GridManager.Instance.GetStackablePlant(typeof(Pumpkin), ladderCell) != null)
+        {
+            animator.SetBool(placeLadderHash, false);
+            animator.SetBool(ladderHash, true);
+            return;
+        }
+
+        place = true;
+
+        GameObject ladder = ObjectPool.Instance.GetFromPool(ladderPrefab.name);
+        ladder.transform.position = ladderPlacePosition + new Vector3(0.2f, -0.1f);
+
+        Ladder ladderAction = ladder.GetComponent<Ladder>();
+        ladderAction.PlaceLadder(ladderCell);
+
+        ladderSpriteRenderer.sprite = null;
     }
 
     private void BreakLadder()

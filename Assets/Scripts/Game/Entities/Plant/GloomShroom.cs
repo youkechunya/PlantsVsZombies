@@ -32,10 +32,16 @@ public class GloomShroom : FumePlant
 
     protected override bool Detected(Vector2 dir)
     {
-        var enemyCount = detector.DetectInCircle(
-            new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, false),
-            belongMap);
-        return enemyCount != null && enemyCount.Count != 0;
+        List<BaseCharacter> result = detector.DetectInCircle(
+         new DetectParams(transform.position, transform.right, detectedRange, -1, enemyLayer, false, DivingDetect, false),
+         belongMap);
+
+        detectedListCache.Clear();
+
+        if (result != null)
+            detectedListCache.AddRange(result);
+
+        return detectedListCache.Count != 0;
     }
 
     /// <summary>

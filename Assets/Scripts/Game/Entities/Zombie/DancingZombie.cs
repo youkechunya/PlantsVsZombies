@@ -244,7 +244,7 @@ public class DancingZombie : BaseZombie
                 backupConfig.buffManager.AddBuff(BuffType.Bewitched, this);
             backupConfig.DancingZombie = this;
             backupConfig.Row = backupRow;
-            backupConfig.masterSpeed = masterSpeed;
+            backupConfig.masterSpeed = new Attribute(masterSpeed.GetValue());
             backupConfig.UpdateSortingLayer();
             existDancerList.Add(backupConfig);
             if (!bewitched && spawner != null)

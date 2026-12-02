@@ -122,4 +122,11 @@ public static class PointerInput
         activeTouchId = -1;
         Pressed = false;
     }
+
+    public static void Reset()
+    {
+        activeTouchId = -1;
+        Pressed = false;
+        PressedThisFrame = false;
+    }
 }

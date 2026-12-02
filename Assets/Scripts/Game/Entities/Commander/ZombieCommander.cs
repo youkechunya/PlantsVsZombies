@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class ZombieCommander : MonoBehaviour
 {
@@ -29,7 +30,7 @@ public class ZombieCommander : MonoBehaviour
                     maxConsume = zombieSeed[i].cost;
             }
 
-            commanderData = LevelManager.Instance.difficultZombieCommanderDatas[DifficultManager.currentDifficult - 1];
+            commanderData = DifficultManager.Instance.GetZombieCommanderData();
             brain = commanderData.originBrain;
             placeDuration = commanderData.actionDuration;
             lowBrainThreshold = maxConsume;
@@ -113,27 +114,35 @@ public class ZombieCommander : MonoBehaviour
 
         if (character is BaseConstruction construction)
         {
-            List<Vector3Int> placeableCellPosition = new();
+            List<Vector3Int> placeable = new();
+
             for (int i = 0; i < levelConfig.gridConfig.grids.Count; i++)
             {
-                var grid = levelConfig.gridConfig.grids[i];
+                GridConfig.Grid grid = levelConfig.gridConfig.grids[i];
+
                 for (int j = grid.topLeftCorner.x; j <= grid.bottomRightCorner.x; j++)
                 {
                     for (int k = grid.topLeftCorner.y; k <= grid.bottomRightCorner.y; k++)
                     {
-                        var cellPosition = new Vector3Int(k, j);
-                        if (GridManager.Instance.ConstructionPlaceable(construction, cellPosition) && IsCellAllowed(cellPosition))
+                        Vector3Int cellPosition = new(k, j);
+
+                        if (Util.GetRowInMapIndex(cellPosition.y, levelConfig.gridConfig) != i)
+                            continue;
+
+                        if (GridManager.Instance.ConstructionPlaceable(construction, cellPosition)
+                            && IsCellAllowed(cellPosition))
                         {
-                            placeableCellPosition.Add(cellPosition);
+                            placeable.Add(cellPosition);
                         }
                     }
                 }
             }
 
-            if (placeableCellPosition.Count <= 0)
+            if (placeable.Count == 0)
                 return;
-            int randomPosition = Random.Range(0, placeableCellPosition.Count);
-            PlaceConstruction(seedIndex, placeableCellPosition[randomPosition]);
+
+            Vector3Int cell = placeable[Random.Range(0, placeable.Count)];
+            PlaceConstruction(seedIndex, cell);
         }
         else if (character is BaseZombie zombie)
         {
@@ -228,20 +237,18 @@ public class ZombieCommander : MonoBehaviour
         return candidates[Random.Range(0, candidates.Count)];
     }
 
-
     private void PlaceConstruction(int seedIndex, Vector3Int cellPosition)
     {
-        // 获取网格在世界坐标的中心位置
-        Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
-        GameObject characterObj = ObjectPool.Instance.GetFromPool(zombieSeed[seedIndex].prefab.name);
+        Util.BreakCellAllPlant(cellPosition);
+        Vector3 cellCenter = GridManager.GetCellCenterWorld(cellPosition);
 
+        GameObject characterObj = ObjectPool.Instance.GetFromPool(zombieSeed[seedIndex].prefab.name);
         BaseConstruction baseConstruction = characterObj.GetComponent<BaseConstruction>();
 
         baseConstruction.Row = cellPosition.y;
         baseConstruction.UpdateSortingLayer();
-        SetConstructionFinalPosition(baseConstruction, cellCenterWorldPos);
-
         baseConstruction.CellPosition = cellPosition;
+        SetConstructionFinalPosition(baseConstruction, cellCenter);
 
         HandlePlaceSpecialEffect(baseConstruction, cellPosition);
         GridManager.Instance.UpdateGridAfterPlaceConstruction(baseConstruction, cellPosition);

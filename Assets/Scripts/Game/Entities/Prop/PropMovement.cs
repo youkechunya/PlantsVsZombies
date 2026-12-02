@@ -46,13 +46,16 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
         if (prop != null)
             prop.enabled = false;
 
-        cooldownDuration = DifficultManager.WheelbarrowCooldown;
-
         if (MobileMode)
             focusLines = new FocusLines();
 
         if (LevelRecorder.Instance != null)
             onRoof = LevelManager.Instance.levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof;
+    }
+
+    public void Initialized()
+    {
+        cooldownDuration = DifficultManager.Instance.GetCurrentDifficultConfig().wheelbarrowCooldown;
     }
 
     private void Update()

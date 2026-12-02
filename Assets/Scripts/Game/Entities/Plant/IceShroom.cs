@@ -34,52 +34,58 @@ public class IceShroom : BasePlant
             return;
 
         readyEffect = true;
-        GameObject boomParticle = ObjectPool.Instance.GetFromPool("SnowParticle");
-        boomParticle.transform.position = transform.position;
-        CameraEvents.Instance.ColorScreen(iceColor);
 
-        affectedZombies.Clear();
-        affectedZombies.AddRange(FindObjectsOfType<BaseZombie>());
-
-        foreach (var zombie in affectedZombies)
+        try
         {
-            if (zombie == null || LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")
-                continue;
+            GameObject boomParticle = ObjectPool.Instance.GetFromPool("SnowParticle");
+            boomParticle.transform.position = transform.position;
+            CameraEvents.Instance.ColorScreen(iceColor);
+        }
+        finally
+        {
+            affectedZombies.Clear();
+            affectedZombies.AddRange(FindObjectsOfType<BaseZombie>());
 
-            if (!zombie.GetComponent<Collider2D>().enabled)
-                continue;
-
-            if (Elite)
-                zombie.buffManager.AddBuff(BuffType.Poison, this);
-
-            if (zombie.flying)
-                zombie.buffManager.AddBuff(BuffType.Cold, this);
-            else
+            foreach (var zombie in affectedZombies)
             {
-                zombie.buffManager.AddBuff(BuffType.Frozen, this);
-                if (zombie is not BossDriver)
-                    zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0), DamageType.Physics);
+                if (zombie == null || LayerMask.LayerToName(zombie.gameObject.layer) != "Zombie")
+                    continue;
+
+                if (!zombie.GetComponent<Collider2D>().enabled)
+                    continue;
+
+                if (Elite)
+                    zombie.buffManager.AddBuff(BuffType.Poison, this);
+
+                if (zombie.flying)
+                    zombie.buffManager.AddBuff(BuffType.Cold, this);
+                else
+                {
+                    zombie.buffManager.AddBuff(BuffType.Frozen, this);
+                    if (zombie is not BossDriver)
+                        zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0), DamageType.Physics);
+                }
+
+                if (radiance)
+                    Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
             }
 
-            if (radiance)
-                Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
-        }
-
-        bossBalls.Clear();
-        bossBalls.AddRange(FindObjectsOfType<BossBall>());
-        foreach (var ball in bossBalls)
-        {
-            if (ball.isFireBall)
+            bossBalls.Clear();
+            bossBalls.AddRange(FindObjectsOfType<BossBall>());
+            foreach (var ball in bossBalls)
             {
-                ball.Eliminate();
+                if (ball.isFireBall)
+                {
+                    ball.Eliminate();
+                }
             }
-        }
 
-        affectedZombies.Clear();
-        if (baseGroundPlant != null)
-            baseGroundPlant.RemoveFromBaseGroundPlant();
-        GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
-        GameEvents.OnReturnToPool(gameObject.name, gameObject);
+            affectedZombies.Clear();
+            if (baseGroundPlant != null)
+                baseGroundPlant.RemoveFromBaseGroundPlant();
+            GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        }
     }
     protected override void Dead(GameObject attacker)
     {
@@ -93,16 +99,20 @@ public class IceShroom : BasePlant
 
     public override void InstantDead(GameObject attacker)
     {
-        if (shroom.IsSleeping)
+        if (shroom.IsSleeping || readyEffect)
         {
             DirectDead();
+            return;
         }
-        else
-            FrozenZombie();
+
+        FrozenZombie();
     }
 
     protected void DirectDead()
     {
+        if (!gameObject.activeInHierarchy)
+            return;
+
         if (baseGroundPlant != null)
         {
             baseGroundPlant.RemoveFromBaseGroundPlant();

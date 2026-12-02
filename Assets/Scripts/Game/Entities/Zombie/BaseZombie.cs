@@ -417,6 +417,9 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         if (waitingStart)
             return;
 
+        if (!gameObject.activeInHierarchy)
+            return;
+
         if (IsDead)
             return;
 
@@ -537,13 +540,12 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         if (IsDead)
             return;
 
+        base.Dead(attacker);
         int armLayer = animator.GetLayerIndex(armLayerName);
         if (armLayer != -1)
             animator.SetLayerWeight(armLayer, 0);
-        base.Dead(attacker);
         if (Util.HasParameter(animator, armLayerName))
             animator.SetBool(lostArmHash, false);
-        animator.Update(0f);
 
         DeadInWaveInfluence();
         DeadInfluentToLevel(attacker);
@@ -558,24 +560,19 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     /// </summary>
     protected virtual void DeadEvent()
     {
-        if (gameObject.activeInHierarchy)
-        {
-            if (deadCoroutine != null)
-                StopCoroutine(deadCoroutine);
-            deadCoroutine = StartCoroutine(DeadIEnumerator());
-        }
+        if (!gameObject.activeInHierarchy || !isActiveAndEnabled)
+            return;
+
+        if (deadCoroutine != null)
+            StopCoroutine(deadCoroutine);
+
+        deadCoroutine = StartCoroutine(DeadIEnumerator());
     }
 
     private IEnumerator DeadIEnumerator()
     {
-        // 兜底：动画速度是 0 的话死亡动画永远播不完，
-        // DeadAlpha 不会触发，尸体就永远挂在场上。
         if (animator == null || animator.speed <= 0f)
-        {
-            LastZombieDieEvent?.Invoke(gameObject);
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
-            yield break;
-        }
+            masterSpeed.ResetValue();
 
         if (Util.HasParameter(animator, "Nauseous"))
         {

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [DefaultExecutionOrder(-100)]
 public class GridManager : MonoBehaviour
@@ -445,7 +446,7 @@ public class GridManager : MonoBehaviour
             }
         }
         else
-        {   
+        {
             if (plantType == PlantType.CobCannon)
                 return !HasMainPlant(position) && HasGroundPlant(position)
                     && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
@@ -534,7 +535,10 @@ public class GridManager : MonoBehaviour
         switch (cellType)
         {
             case MapCellType.Ground:
-                result = result && !HasCrate(position) && !HasConstruction(position) && !HasMainPlant(position) && !HasTombstone(position) && !HasGroundPlant(position);
+                if (ConstructionRules.breakPlantConstructions.Contains(construction.constructionType))
+                    result = result && !HasCrate(position) && !HasConstruction(position) && !HasTombstone(position);
+                else
+                    result = result && !HasCrate(position) && !HasConstruction(position) && !HasMainPlant(position) && !HasTombstone(position) && !HasGroundPlant(position);
                 break;
             case MapCellType.Pool:
                 return false;
@@ -1274,18 +1278,35 @@ public class GridManager : MonoBehaviour
 
     public void UpdateGridAfterPlaceConstruction(BaseConstruction construction, Vector3Int position)
     {
-        if (ConstructionRules.limitExistConstruction.ContainsKey(construction.constructionType))
+        if (ConstructionRules.limitExistConstructions.ContainsKey(construction.constructionType))
             GameState.AddLimitExistConstruction(construction.constructionType);
         AddConstruction(construction, position);
     }
 
     public void UpdateGridAfterRemoveConstruction(BaseConstruction construction, Vector3Int position)
     {
-        if (ConstructionRules.limitExistConstruction.ContainsKey(construction.constructionType))
+        if (ConstructionRules.limitExistConstructions.ContainsKey(construction.constructionType))
             GameState.RemoveLimitExistConstruction(construction.constructionType);
         RemoveConstruction(position);
     }
     #endregion
+
+    public BasePlant GetPlantInPosition(PlantType findPlant, Vector3Int cellPosition)
+    {
+        var info = GetMainPlant(cellPosition);
+        if (info != null && info.plantType == findPlant)
+            return info;
+        var stackablePlants = GetAllStackablePlant(cellPosition);
+        if (stackablePlants != null && stackablePlants.Count > 0)
+        {
+            foreach (var plant in stackablePlants)
+            {
+                if (plant.plantType == findPlant)
+                    return plant;
+            }
+        }
+        return null;
+    }
 
 #if UNITY_EDITOR
     private void OnDrawGizmos()

@@ -75,6 +75,11 @@ public class TombstoneManager : MonoBehaviour
 
     public void CreateTombstone(Vector3Int position)
     {
+        if (GridManager.Instance.HasConstruction(position) || GridManager.Instance.GetMapCellType(position) == MapCellType.Pool)
+            return;
+
+        Util.BreakCellAllPlant(position);
+
         int randomStone = Random.Range(0, tombstones.Length);
 
         GameObject obj = ObjectPool.Instance.GetFromPool(tombstone.name);
@@ -103,21 +108,6 @@ public class TombstoneManager : MonoBehaviour
 
             if (GridManager.Instance.HasTombstone(cell) || GridManager.Instance.GetMapCellType(cell) == MapCellType.Pool)
                 continue;
-
-            BasePlant mainPlant = GridManager.Instance.GetMainPlant(cell);
-            if (mainPlant != null)
-                mainPlant.InstantDead(null);
-
-            BasePlant groundPlant = GridManager.Instance.GetGroundPlant(cell);
-            if (groundPlant != null)
-                groundPlant.InstantDead(null);
-
-            List<BasePlant> stackablePlants = GridManager.Instance.GetAllStackablePlant(cell);
-            foreach (var plant in stackablePlants)
-            {
-                if (plant != null)
-                    plant.InstantDead(null);
-            }
 
             CreateTombstone(cell);
             return true;

@@ -21,8 +21,8 @@ public class ExtraSetting : MonoBehaviour
     private void OnEnable()
     {
         difficultSlider.value = DifficultManager.currentDifficult;
-        difficultText.text = DifficultManager.DifficultName;
-        difficultText.color = DifficultManager.Color;
+        difficultText.text = DifficultManager.Instance.GetCurrentDifficultConfig().difficultName;
+        difficultText.color = DifficultManager.Instance.GetCurrentDifficultConfig().color;
         fullScreen = GlobalManager.Instance.fullScreen;
         fullScreenCheckbox.sprite = fullScreen ? checkboxSelected : checkbox;
         autoCollectorCheckbox.sprite = GlobalManager.Instance.autoCollect ? checkboxSelected : checkbox;
@@ -32,8 +32,8 @@ public class ExtraSetting : MonoBehaviour
     public void ChangedDifficult()
     {
         DifficultManager.ChangeDifficult((int)difficultSlider.value);
-        difficultText.text = DifficultManager.DifficultName;
-        difficultText.color = DifficultManager.Color;
+        difficultText.text = DifficultManager.Instance.GetCurrentDifficultConfig().difficultName;
+        difficultText.color = DifficultManager.Instance.GetCurrentDifficultConfig().color;
     }
 
     public void ChangeScreen()

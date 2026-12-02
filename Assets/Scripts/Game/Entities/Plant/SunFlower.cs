@@ -84,6 +84,10 @@ public class SunFlower : BasePlant
 
     protected virtual void ProduceSun()
     {
+        if (upgradeCount == 1)
+        {
+            produceCount = Random.Range(1, 3);
+        }
         for (int i = 0; i < produceCount; i++)
         {
             Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, eachSunCost);
@@ -114,7 +118,7 @@ public class SunFlower : BasePlant
     {
         if (Elite)
         {
-            produceCount = 4;
+            produceCount = 2;
             return;
         }
         if (upgradeCount == 0)
@@ -123,7 +127,7 @@ public class SunFlower : BasePlant
         }
         else if (upgradeCount == 1)
         {
-            produceCount = 2;
+            produceCount = 1;
         }
     }
 }

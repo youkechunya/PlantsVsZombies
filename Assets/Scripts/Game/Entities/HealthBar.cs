@@ -16,9 +16,6 @@ public class HealthBar : MonoBehaviour
     private void Awake()
     {
         bar = transform.GetChild(0).gameObject;
-        Canvas canvas = GetComponent<Canvas>();
-        canvas.sortingLayerName = "Character";
-        canvas.sortingOrder = 999;
         character = GetComponentInParent<BaseCharacter>();
         healthSlider = GetComponent<Slider>();
         healthSlider.interactable = false;

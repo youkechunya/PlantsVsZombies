@@ -282,4 +282,14 @@ public static class PlantRules
         PlantType.GoldMagnet,
         PlantType.Imitater,
     };
+
+    /// <summary>
+    /// 适用坚果包扎术的植物
+    /// </summary>
+    public static readonly HashSet<PlantType> repairablePlant = new()
+    {
+        PlantType.WallNut,
+        PlantType.TallNut,
+        PlantType.Pumpkin,
+    };
 }

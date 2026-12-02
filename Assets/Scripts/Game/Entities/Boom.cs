@@ -64,6 +64,9 @@ public class Boom : MonoBehaviour
         {
             if (collider.TryGetComponent<BaseZombie>(out var zombie))
             {
+                if (!zombie.gameObject.activeInHierarchy)
+                    continue;
+
                 if (!InExplosionRange(zombie))
                     continue;
 

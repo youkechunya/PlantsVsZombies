@@ -52,7 +52,15 @@ public class BlizzardShooter : StraightShotPlant
             GameObject frozenCloud = ObjectPool.Instance.GetFromPool(this.frozenCloud.name);
             Vector3 targetPosition;
             if (target.TryGetComponent(out BaseZombie zombie))
-                targetPosition = zombie.centerPoint.transform.position;
+            {
+                if (zombie.centerPoint != null)
+                    targetPosition = zombie.centerPoint.transform.position;
+                else
+                {
+                    targetPosition = transform.position;
+                    targetPosition.x += detectedRange;
+                }
+            }
             else
                 targetPosition = target.transform.position;
             frozenCloud.transform.position = targetPosition;

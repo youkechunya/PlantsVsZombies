@@ -78,12 +78,18 @@ public class PlantTip : BaseTip
 
     protected override bool TipShowableCondition()
     {
-        return GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true) && !PlantRules.baseRequiredPlant.Contains(plantType);
+        bool baseCondition = GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true) && !PlantRules.baseRequiredPlant.Contains(plantType);
+        if (PlantRules.repairablePlant.Contains(plantType))
+            return baseCondition || GridManager.Instance.GetPlantInPosition(plantType, cellPosition) != null;
+        return baseCondition;
     }
 
     protected override bool PlaceCondition()
     {
-        return GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true);
+        bool baseCondition = GridManager.Instance.PlantPlaceable(basePlant, cellPosition, true);
+        if (PlantRules.repairablePlant.Contains(plantType))
+            return baseCondition || GridManager.Instance.GetPlantInPosition(plantType, cellPosition) != null;
+        return baseCondition;
     }
 
     protected override Vector3 CalculateTargetPositionOffset(Vector3 position)
@@ -163,27 +169,36 @@ public class PlantTip : BaseTip
 
     private void PlacePlant(Vector3Int cellPosition)
     {
-        // 获取网格在世界坐标的中心位置
-        Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
-        GameObject characterObj = ObjectPool.Instance.GetFromPool(character.name);
-
-        BasePlant baseCharacter = characterObj.GetComponent<BasePlant>();
-
-        baseCharacter.Row = cellPosition.y;
-        baseCharacter.UpdateSortingLayer();
-        SetPlantFinalPosition(characterObj, cellCenterWorldPos);
-
-        // 将当前信息赋给 cellPosition 脚本
-        baseCharacter.CellPosition = cellPosition;
-        baseCharacter.OriginRank = originRank;
-        if (baseCharacter.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
-            baseCharacter.OriginRank = 3;
-        HandlePlaceSpecialEffect(baseCharacter);
-        GridManager.Instance.UpdateGridAfterPlacePlant(baseCharacter, cellPosition, false);
-        // 处理睡莲关系
-        if (!PlantRules.groundPlant.Contains(baseCharacter.plantType))
+        BasePlant cellPlant = GridManager.Instance.GetPlantInPosition(plantType, cellPosition);
+        if (PlantRules.repairablePlant.Contains(plantType) && cellPlant != null)
         {
-            AttachToBaseGroundPlant(baseCharacter);
+            cellPlant.Health = (int)cellPlant.maxHealth.GetValue();
+            HandlePlaceSpecialEffect(cellPlant);
+        }
+        else
+        {
+            // 获取网格在世界坐标的中心位置
+            Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
+            GameObject characterObj = ObjectPool.Instance.GetFromPool(character.name);
+
+            BasePlant baseCharacter = characterObj.GetComponent<BasePlant>();
+
+            baseCharacter.Row = cellPosition.y;
+            baseCharacter.UpdateSortingLayer();
+            SetPlantFinalPosition(characterObj, cellCenterWorldPos);
+
+            // 将当前信息赋给 cellPosition 脚本
+            baseCharacter.CellPosition = cellPosition;
+            baseCharacter.OriginRank = originRank;
+            if (baseCharacter.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
+                baseCharacter.OriginRank = 3;
+            HandlePlaceSpecialEffect(baseCharacter);
+            GridManager.Instance.UpdateGridAfterPlacePlant(baseCharacter, cellPosition, false);
+            // 处理睡莲关系
+            if (!PlantRules.groundPlant.Contains(baseCharacter.plantType))
+            {
+                AttachToBaseGroundPlant(baseCharacter);
+            }
         }
     }
 

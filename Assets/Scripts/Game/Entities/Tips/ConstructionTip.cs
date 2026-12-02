@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class ConstructionTip : BaseTip
 {
@@ -9,6 +10,8 @@ public class ConstructionTip : BaseTip
     private Seed seed;
 
     private LevelConfig levelConfig;
+
+    private BaseConstruction baseConstruction;
 
     protected override void Awake()
     {
@@ -25,6 +28,7 @@ public class ConstructionTip : BaseTip
     public override void Initialized()
     {
         base.Initialized();
+        baseConstruction = (BaseConstruction)DamageableObject;
         levelConfig = LevelManager.Instance.levelConfig;
         rowBase = levelConfig.gridConfig.grids[LevelRecorder.Instance.CurrentMap].topLeftCorner.x;
         if (levelConfig.enableColumnLikeYouSeeEm)
@@ -65,7 +69,7 @@ public class ConstructionTip : BaseTip
         }
 
         return IsCellAllowed(cellPosition) && isInExtendableCol
-        && GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition);
+        && GridManager.Instance.ConstructionPlaceable(baseConstruction, cellPosition);
     }
 
     protected override void PlaceByPlayer()
@@ -107,22 +111,25 @@ public class ConstructionTip : BaseTip
 
                 if (!IsCellAllowed(cellPosition))
                     continue;
-                if (!GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition))
+                if (!GridManager.Instance.ConstructionPlaceable(baseConstruction, cellPosition))
                     continue;
 
-                PlacePlant(cellPosition);
+                PlaceConstruction(cellPosition);
             }
         }
         else
-            PlacePlant(cellPosition);
+            PlaceConstruction(cellPosition);
 
         SeedFinishSelected();
 
         base.ExecutePlaceTip();
     }
 
-    private void PlacePlant(Vector3Int cellPosition)
+    private void PlaceConstruction(Vector3Int cellPosition)
     {
+        if (ConstructionRules.breakPlantConstructions.Contains(this.baseConstruction.constructionType))
+            Util.BreakCellAllPlant(cellPosition);
+
         // 获取网格在世界坐标的中心位置
         Vector3 cellCenterWorldPos = GridManager.GetCellCenterWorld(cellPosition);
         GameObject characterObj = ObjectPool.Instance.GetFromPool(character.name);
@@ -131,7 +138,7 @@ public class ConstructionTip : BaseTip
 
         baseConstruction.Row = cellPosition.y;
         baseConstruction.UpdateSortingLayer();
-        SetPlantFinalPosition(characterObj, cellCenterWorldPos);
+        SetConstructionFinalPosition(characterObj, cellCenterWorldPos);
 
         baseConstruction.CellPosition = cellPosition;
 
@@ -142,12 +149,12 @@ public class ConstructionTip : BaseTip
     /// <summary>
     /// 设置植物的最终位置
     /// </summary>
-    private void SetPlantFinalPosition(GameObject character, Vector3 cellCenterWorldPos)
+    private void SetConstructionFinalPosition(GameObject character, Vector3 cellCenterWorldPos)
     {
         // 使用精确的浮点数中心位置
         Vector3 placePos = cellCenterWorldPos;
 
-        placePos = CalculateTargetPositionOffset(placePos);
+        placePos = CalculateTargetPositionOffset(placePos) + character.GetComponent<BaseCharacter>().spawnOffset;
 
         if (placePos == targetPosition)
             character.transform.position = targetPosition;
@@ -238,7 +245,7 @@ public class ConstructionTip : BaseTip
             for (int i = 0; i < tips.Count; i++)
             {
                 Vector3Int cellPosition = new(col, rowBase + i);
-                if (!GridManager.Instance.ConstructionPlaceable((BaseConstruction)DamageableObject, cellPosition))
+                if (!GridManager.Instance.ConstructionPlaceable(baseConstruction, cellPosition))
                 {
                     tips[i].SetActive(false);
                     continue;

@@ -71,7 +71,7 @@ public class GlobalManager : MonoBehaviour
 
     private readonly int advantureLevelCount = 43;
     public bool[] advantureCompleted;
-    private readonly int miniGameCount = 17;
+    private readonly int miniGameCount = 18;
     public bool[] miniGameCompleted;
     private readonly int challengeCount = 14;
     public bool[] challengeCompleted;
@@ -112,6 +112,7 @@ public class GlobalManager : MonoBehaviour
     {
         mainCamera = Camera.main;
         rain = rainObj.GetComponentsInChildren<ParticleSystem>();
+        StopRain();
     }
 
     private void Update()
@@ -162,7 +163,6 @@ public class GlobalManager : MonoBehaviour
     {
         InTheGame = false;
         transform.position = new Vector3(0, 0, 0);
-        rainObj.SetActive(false);
         SceneManager.LoadSceneAsync(LoadingManager.START_MENU);
     }
 

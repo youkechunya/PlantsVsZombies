@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
 public abstract class LevelMechanism : MonoBehaviour
 {
@@ -31,5 +32,39 @@ public abstract class LevelMechanism : MonoBehaviour
             MechanismEvent();
             ZombieSpawner.Instance.OnWaveChanged -= ArrivalWave;
         }
+    }
+
+    private void OnApplicationPause(bool pause)
+    {
+        if (!pause)
+            RecoverFromBackground();
+    }
+
+    private void OnApplicationFocus(bool focus)
+    {
+        if (focus)
+            RecoverFromBackground();
+    }
+
+    private void RecoverFromBackground()
+    {
+        Debug.Log($"[切屏恢复] timeScale={Time.timeScale} pause={PauseManager.Instance.isPause}");
+
+        // 时间被冻住（暂停状态没配对）
+        if (!PauseManager.Instance.isPause)
+            Time.timeScale = PauseManager.Instance.GameSpeed;
+
+        // 音频被系统静音
+        AudioListener.pause = false;
+
+        // 触摸设备被 Input System 后台禁用
+        if (Touchscreen.current != null)
+            InputSystem.ResetDevice(Touchscreen.current, true);
+
+        if (Mouse.current != null)
+            InputSystem.ResetDevice(Mouse.current, true);
+
+        // 自己缓存的指针状态
+        PointerInput.Reset();
     }
 }

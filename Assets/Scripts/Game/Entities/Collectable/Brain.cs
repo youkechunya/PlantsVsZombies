@@ -34,7 +34,7 @@ public class Brain : Collectable
             AudioManager.Instance.sfxPool.PlaySFX("points");
             transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
             {
-                LevelRecorder.Instance.zombieCommander.brain += brainValue;
+                SunManager.Instance.Sun += brainValue;
                 GameEvents.OnReturnToPool(gameObject.name, gameObject);
             }).SetLink(gameObject);
             transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);

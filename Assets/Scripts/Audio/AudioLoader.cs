@@ -14,6 +14,11 @@ public class AudioLoader : MonoBehaviour
 
     private AsyncOperationHandle<IList<AudioClip>> loadHandle;
 
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
+
     public IEnumerator LoadAllAudio()
     {
         IsReady = false;
@@ -56,7 +61,7 @@ public class AudioLoader : MonoBehaviour
     // 释放资源，否则内存泄漏
     private void OnDestroy()
     {
-        if (loadHandle.IsValid())
+        if (loadHandle.IsValid() && !Application.isPlaying)
         {
             Addressables.Release(loadHandle);
         }

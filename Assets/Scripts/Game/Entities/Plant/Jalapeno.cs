@@ -42,7 +42,7 @@ public class Jalapeno : CharredPlant
 
         int leftEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].topLeftCorner.y;
         int rightEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
-        for (int i = leftEdge; i < rightEdge; i++)
+        for (int i = leftEdge; i <= rightEdge; i++)
         {
             GridManager.Instance.RemoveIce(new Vector3Int(i, row));
         }

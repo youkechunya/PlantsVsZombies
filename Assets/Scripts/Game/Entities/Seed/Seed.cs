@@ -180,7 +180,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         }
         else if (seedChooseName != "" && seedChooseName.Trim() != "")
         {
-            LevelManager.Instance.selectedSeed = true;
             // 生成植物
             GameObject spawnedPlant = ObjectPool.Instance.GetFromPool($"{seedChooseName}Tip");
             if (spawnedPlant == null)
@@ -204,6 +203,8 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
                 constructionTip.InitializedConfig(this, cost);
             tip.Initialized();
 
+            LevelManager.Instance.selectedSeed = true;
+
             isSelected = true;
             currentPlantTip = tip;
 
@@ -217,9 +218,14 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     /// </summary>
     public virtual void FinishSelected()
     {
+        if (currentPlantTip != null)
+        {
+            currentPlantTip.Cancel();
+            currentPlantTip = null;
+        }
+
         isSelected = false;
         isSpawning = false;
-        currentPlantTip = null;
         LevelManager.Instance.selectedSeed = false;
     }
 

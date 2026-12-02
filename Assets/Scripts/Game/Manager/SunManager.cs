@@ -43,7 +43,7 @@ public class SunManager : MonoBehaviour
             config = value;
 
             int levelSun = Config.originSun;
-            levelSun = (int)(levelSun * DifficultManager.OriginSunMagnification);
+            levelSun = (int)(levelSun * DifficultManager.Instance.GetCurrentDifficultConfig().originSunMagnification);
             sunText.text = levelSun.ToString();
         }
     }

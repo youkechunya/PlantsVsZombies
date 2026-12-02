@@ -128,10 +128,12 @@ public class BuffManager : MonoBehaviour
 
     private void RemoveBuff(BaseBuff buff)
     {
-        if (buff == null) return;
+        if (buff == null)
+            return;
+        if (!activeBuffs.Remove(buff))
+            return;
 
         buff.OnRemove();
-        activeBuffs.Remove(buff);
         MarkColorDirty();
     }
 

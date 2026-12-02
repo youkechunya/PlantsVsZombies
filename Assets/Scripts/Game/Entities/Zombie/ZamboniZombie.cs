@@ -45,6 +45,8 @@ public class ZamboniZombie : BaseZombie
         }
     }
 
+    [SerializeField] private Sprite iceCapSprite;
+
     private void IceGenerator()
     {
         if (!beDestroyByJalapeno && IsDead)
@@ -64,6 +66,17 @@ public class ZamboniZombie : BaseZombie
                 newIce.endWidth = 0.8f;
                 newIce.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
                 newIce.SetPosition(1, new Vector3(LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y, transform.position.y - 0.27f));
+                GameObject iceCap = new()
+                {
+                    name = "IceCap"
+                };
+                SpriteRenderer iceCapSpriteRenderer = iceCap.AddComponent<SpriteRenderer>();
+                iceCapSpriteRenderer.sprite = iceCapSprite;
+                iceCapSpriteRenderer.sortingOrder = 1;
+                iceCap.transform.position = newIce.GetPosition(0);
+                iceCap.transform.localScale = Vector3.one * 1.1f;
+                iceCap.transform.SetParent(newIce.transform);
+                ice.iceCap = iceCap;
                 ZombieSpawner.Instance.iceLineRenderers[Row] = ice;
             }
             else
@@ -75,7 +88,9 @@ public class ZamboniZombie : BaseZombie
                 {
                     existIce.SetPosition(0, newEndPos);
                 }
-                existIce.GetComponent<Ice>().ReturnDuration = 30f;
+                Ice ice = existIce.GetComponent<Ice>();
+                ice.ReturnDuration = 30f;
+                ice.iceCap.transform.position = newEndPos;
             }
         }
     }
@@ -137,12 +152,13 @@ public class ZamboniZombie : BaseZombie
         else
             CurrentMoveSpeed = baseMoveSpeed * 2 / 5;
         transform.position += CurrentMoveSpeed * Time.deltaTime * -transform.right;
-        ice.SetPosition(1, new Vector3(transform.position.x, transform.position.y - 0.27f, 0));
+
+        if (!(LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof && transform.position.x < 1.33f))
+            ice.SetPosition(1, new Vector3(transform.position.x, transform.position.y - 0.27f, 0));
 
         Vector3Int cellPosition = GridManager.grid.WorldToCell(transform.position);
         if (cellPosition.x >= 0 && cellPosition.x <= xRange)
         {
-            cellPosition.x += 1;
             GridManager.Instance.AddIce(cellPosition);
         }
 

@@ -76,7 +76,7 @@ public static class GameState
         => constructionCounts.TryGetValue(type, out var c) ? c : 0;
 
     public static bool IsConstructionAtLimit(ConstructionType type)
-        => ConstructionRules.limitExistConstruction.TryGetValue(type, out var max)
+        => ConstructionRules.limitExistConstructions.TryGetValue(type, out var max)
            && CountLimitExistConstruction(type) >= max;
 
     public static void ClearUnitCounts()

@@ -46,7 +46,7 @@ public class SelectLevel : MonoBehaviour
             {
                 levelConfig = levelConfig,
                 Adjutant = (AdjutantType)Random.Range(1, 3),
-                factionConfig = GlobalManager.Instance.defaultPlant
+                factionConfig = levelConfig.factionConfig == null ? GlobalManager.Instance.defaultPlant : levelConfig.factionConfig,
             };
             GlobalManager.Instance.currentLevelPackage = levelPackage;
             SceneManager.LoadSceneAsync(LoadingManager.GAME);
@@ -68,7 +68,7 @@ public class SelectLevel : MonoBehaviour
             else
             {
                 SelectedGame selectedBoard;
-                if (levelConfig.plantSeeds != null && levelConfig.plantSeeds.Count != 0)
+                if (levelConfig.gameFaction == GameFaction.Zombie)
                     selectedBoard = parentMenu.selectedZombieGameBoard.GetComponent<SelectedGame>();
                 else
                     selectedBoard = parentMenu.selectedPlantGameBoard.GetComponent<SelectedGame>();
