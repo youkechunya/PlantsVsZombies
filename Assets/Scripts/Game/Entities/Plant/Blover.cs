@@ -40,7 +40,7 @@ public class Blover : BasePlant
             if (Elite)
             {
                 zombie.buffManager.AddBuff(BuffType.Frozen, this);
-                zombie.TakeDamage(null, 100, zombie.transform.position + new Vector3(0.1f, 0, 0), DamageType.Physics);
+                zombie.TakeDamage(null, 50, zombie.transform.position + new Vector3(0.1f, 0, 0), DamageType.Physics);
             }
         }
         FogManager.Instance.Blowed = true;

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [DefaultExecutionOrder(-100)]
 public class InputManager : MonoBehaviour
@@ -17,28 +17,34 @@ public class InputManager : MonoBehaviour
 
     public Game gameInput;
 
+    public InputState CurrentInputState {  get; private set; }
+
     public void SwitchToPlaceableObj()
     {
         DisableAll();
         gameInput.PlaceableObj.Enable();
+        CurrentInputState = InputState.Place;
     }
 
     public void SwitchToShovel()
     {
         DisableAll();
         gameInput.Shovel.Enable();
+        CurrentInputState = InputState.Shovel;
     }
 
     public void SwitchToWheelBarrow()
     {
         DisableAll();
         gameInput.WheelBarrow.Enable();
+        CurrentInputState = InputState.WheelBarrow;
     }
 
     public void SwitchToWateringCan()
     {
         DisableAll();
         gameInput.WateringCan.Enable();
+        CurrentInputState = InputState.WateringCan;
     }
 
     public void DisableAll()
@@ -47,5 +53,6 @@ public class InputManager : MonoBehaviour
         gameInput.Shovel.Disable();
         gameInput.WheelBarrow.Disable();
         gameInput.WateringCan.Disable();
+        CurrentInputState = InputState.Default;
     }
 }

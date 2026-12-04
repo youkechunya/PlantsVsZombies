@@ -169,6 +169,7 @@ MonoBehaviour:
   row: 0
   cost: 0
   characterConfig: {fileID: 11400000, guid: a8e134e3df7304b4f826030707de39bc, type: 2}
+  currentSpeed: 0
   spawnOffset: {x: 0, y: 0.2, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
@@ -467,7 +468,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1361,7 +1362,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2795ad3449df9604fad9f4b63a375284, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

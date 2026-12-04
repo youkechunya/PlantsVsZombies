@@ -1,6 +1,8 @@
-﻿public class AloneCherryBomb : CharredPlant
+﻿using UnityEngine;
+
+public class AloneCherryBomb : CharredPlant
 {
-    protected int spawnSunValue = 50;
+    protected int spawnSunValue = 25;
 
     protected override void ExtraInitialized()
     {
@@ -12,7 +14,9 @@
     {
         effectRows = new System.Collections.Generic.HashSet<int> { row };
         base.Boom();
-        Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, 50);
+        var colls = new Collider2D[32];
+        int hitCount = Physics2D.OverlapCircleNonAlloc(transform.position, explodeRange, colls);
+        Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, spawnSunValue * hitCount);
     }
 
     /// <summary>
@@ -22,18 +26,18 @@
     {
         if (Elite)
         {
-            spawnSunValue = 150;
+            spawnSunValue = 75;
             damage = 900;
             return;
         }
         if (upgradeCount == 0)
         {
-            spawnSunValue = 50;
+            spawnSunValue = 25;
             damage = 500;
         }
         else if (upgradeCount == 1)
         {
-            spawnSunValue = 75;
+            spawnSunValue = 50;
         }
     }
 

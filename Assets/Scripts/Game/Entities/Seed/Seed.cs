@@ -220,7 +220,10 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     {
         if (currentPlantTip != null)
         {
-            currentPlantTip.Cancel();
+            // 放置成功的 tip 会自己回收，只有还没放置的残留才需要取消
+            if (!currentPlantTip.Placed)
+                currentPlantTip.Cancel();
+
             currentPlantTip = null;
         }
 

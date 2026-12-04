@@ -74,6 +74,8 @@ public class DancingZombie : BaseZombie
 
     public override void ReturnToPool()
     {
+        ReleaseDancers();
+
         if (OnBewitched != null)
             OnBewitched -= BewitchedEvent;
         if (splotlightObj != null)
@@ -114,16 +116,6 @@ public class DancingZombie : BaseZombie
                 RotationMyself();
         }
         base.UpdateAttacking();
-    }
-
-    protected override void Dead(GameObject attacker)
-    {
-        foreach (var dancer in existDancerList)
-        {
-            dancer.DancingZombie = null;
-        }
-        existDancerList = new();
-        base.Dead(attacker);
     }
 
     private bool CheckBackupAttacking()
@@ -322,12 +314,35 @@ public class DancingZombie : BaseZombie
         StartSpawn();
     }
 
+    protected override void Dead(GameObject attacker)
+    {
+        ReleaseDancers();
+        base.Dead(attacker);
+    }
+
     public override void InstantDead(GameObject caster)
     {
+        ReleaseDancers();
+
         if (splotlightObj != null)
             GameEvents.OnReturnToPool(splotlightObj.name, splotlightObj);
+
         base.InstantDead(caster);
     }
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);
+
+    private void ReleaseDancers()
+    {
+        if (existDancerList == null)
+            return;
+
+        foreach (var dancer in existDancerList)
+        {
+            if (dancer != null)
+                dancer.DancingZombie = null;
+        }
+
+        existDancerList.Clear();
+    }
 }

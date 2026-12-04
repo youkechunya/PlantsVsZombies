@@ -54,7 +54,10 @@ public class ZamboniZombie : BaseZombie
             LineRenderer existIce = ZombieSpawner.Instance.GetIceLine(Row);
             if (existIce == null)
             {
-                GameObject obj = new();
+                GameObject obj = new()
+                {
+                    name = "Ice" + row
+                };
                 Ice ice = obj.AddComponent<Ice>();
                 ice.ReturnDuration = 30f;
                 ice.Row = Row;

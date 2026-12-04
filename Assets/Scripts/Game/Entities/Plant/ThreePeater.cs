@@ -51,6 +51,9 @@ public class ThreePeater : StraightShotPlant
         if (!PointerOnSelf)
             return;
 
+        if (InputManager.Instance.CurrentInputState != InputState.Default)
+            return;
+
         UpdateLight(3f);
         if (PointerInput.PressedThisFrame)
         {

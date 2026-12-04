@@ -79,7 +79,17 @@ public class Squash : BasePlant, IAttackableCharacter
     {
         Vector2 direction = (collider.transform.position - transform.position).normalized;
 
-        jumpOffset = collider.GetComponent<BaseCharacter>().mainPoint.transform.position.x - transform.position.x - 0.1f;
+        if (collider.TryGetComponent(out BaseCharacter character))
+        {
+            if (character.mainPoint != null)
+            {
+                jumpOffset = character.mainPoint.transform.position.x - transform.position.x - 0.1f;
+            }
+            else
+            {
+                jumpOffset = character.transform.position.x - transform.position.x - 0.1f;
+            }
+        }
 
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"squash_hmm{randomSound}");

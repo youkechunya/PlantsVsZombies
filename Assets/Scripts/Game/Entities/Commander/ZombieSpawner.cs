@@ -846,7 +846,14 @@ public class ZombieSpawner : MonoBehaviour
         Vector3 spawnPosition = new(position.x, levelConfig.gridConfig.grids[mapIndex].TopRowY - mapRow * levelConfig.gridConfig.grids[mapIndex].EachRowOffset);
         if (zombie is BungiZombie bungiZombie)
         {
-            bungiZombie.CellPosition = new Vector3Int((int)position.x, (int)position.y);
+            // 世界坐标 → 格子坐标，行号强制用本次生成的行
+            Vector3Int targetCell = GridManager.WorldToCell(position, mapIndex);
+            int minCol = levelConfig.gridConfig.grids[mapIndex].topLeftCorner.y;
+            int maxCol = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
+
+            bungiZombie.CellPosition = new Vector3Int(
+                Mathf.Clamp(targetCell.x, minCol, maxCol),
+                spawnRow);
         }
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;

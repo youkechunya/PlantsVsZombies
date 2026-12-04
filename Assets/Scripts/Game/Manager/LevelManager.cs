@@ -545,7 +545,7 @@ public class LevelManager : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         seedBank.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
-        seedChooser.DOAnchorPosY(-70, 0.3f).SetLink(gameObject);
+        seedChooser.DOAnchorPosY(470, 0.3f).SetLink(gameObject);
     }
 
     IEnumerator UnSelectedSeed()
@@ -602,7 +602,10 @@ public class LevelManager : MonoBehaviour
                     TextController.Instance.ShowText("植物方指挥官已死亡！", Color.red + Color.blue);
                 }
                 else
+                {
+                    GameState.IsGameOver = true;
                     LostGame();
+                }
             }
 
             BaseZombie zombie = (BaseZombie)character;

@@ -12,10 +12,12 @@ public class HealthBar : MonoBehaviour
     public Image border;
 
     private GameObject bar;
+    private Canvas barCanvas;
 
     private void Awake()
     {
         bar = transform.GetChild(0).gameObject;
+        barCanvas = transform.GetComponent<Canvas>();
         character = GetComponentInParent<BaseCharacter>();
         healthSlider = GetComponent<Slider>();
         healthSlider.interactable = false;
@@ -37,6 +39,8 @@ public class HealthBar : MonoBehaviour
         if (border == null)
             border = transform.Find("Border").GetComponent<Image>();
         border.color = character.IgnoreNextDamage ? Color.yellow : Color.black;
+        if (character != null)
+            barCanvas.sortingOrder = character.sortingGroup.sortingOrder + 1;
         bar.SetActive(GlobalManager.Instance.showHealthBar);
     }
 

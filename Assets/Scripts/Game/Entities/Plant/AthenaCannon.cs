@@ -90,7 +90,12 @@ public class AthenaCannon : StraightShotPlant
         if (target != null)
         {
             if (target.TryGetComponent(out BaseZombie zombie))
-                mercuryStrike.transform.position = zombie.groundDetectedPosition.position;
+            {
+                if (zombie.groundDetectedPosition != null)
+                    mercuryStrike.transform.position = zombie.groundDetectedPosition.position;
+                else
+                    mercuryStrike.transform.position = target.transform.position;
+            }
             else
                 mercuryStrike.transform.position = target.transform.position;
         }

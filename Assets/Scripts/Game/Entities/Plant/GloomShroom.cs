@@ -12,6 +12,9 @@ public class GloomShroom : FumePlant
     [SerializeField] private GameObject[] explosion;
     private readonly string[] explosionSound = new string[2] { "cherrybomb", "doomshroom" };
 
+    private bool cherryExplosionReady;
+    private bool doomExplosionReady;
+
     protected override void Awake()
     {
         base.Awake();
@@ -28,6 +31,35 @@ public class GloomShroom : FumePlant
         if (shroom.IsSleeping)
             return;
         base.Update();
+
+        if (InputManager.Instance.CurrentInputState != InputState.Default)
+        {
+            UpdateLight(1f);
+            return;
+        }
+
+        if (cherryExplosionReady || doomExplosionReady)
+        {
+            if (!PointerOnSelf)
+                return;
+
+            UpdateLight(3f);
+            if (PointerInput.PressedThisFrame)
+            {
+                if (doomExplosionReady)
+                {
+                    GeneratorHitParticle(explosion[1].name, 3f, explosionSound[1], 500);
+                    doomExplosionReady = false;
+                    return;
+                }
+                if (cherryExplosionReady)
+                {
+                    cherryExplosionReady = false;
+                    GeneratorHitParticle(explosion[0].name, 1.4f, explosionSound[0], 300);
+                    return;
+                }
+            }
+        }
     }
 
     protected override bool Detected(Vector2 dir)
@@ -64,10 +96,13 @@ public class GloomShroom : FumePlant
 
         if (!Elite) return;
 
+        if (cherryExplosionReady || doomExplosionReady)
+            return;
+
         if (attackCount % 50 == 0 && attackCount % 150 != 0)
-            GeneratorHitParticle(explosion[0].name, 1.4f, explosionSound[0]);
+            cherryExplosionReady = true;
         else if (attackCount % 150 == 0)
-            GeneratorHitParticle(explosion[1].name, 3f, explosionSound[1]);
+            doomExplosionReady = true;
     }
 
     protected override void SpecialEffect()
@@ -94,7 +129,7 @@ public class GloomShroom : FumePlant
         ParticleSpeedChanger(detectedRange);
     }
 
-    private void GeneratorHitParticle(string name, float radius, string soundName)
+    private void GeneratorHitParticle(string name, float radius, string soundName, int damage)
     {
         ScreenShake.Instance.Shake(0.15f, 0.2f);
         GameObject boomParticle = ObjectPool.Instance.GetFromPool(name);
@@ -102,7 +137,7 @@ public class GloomShroom : FumePlant
         GameObject boom = ObjectPool.Instance.GetFromPool(explosionTrigger.name);
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        boomConfig.InitializedBoom(radius, gameObject, enemyLayer, new HashSet<int> { -1 }, radiance: false);
+        boomConfig.InitializedBoom(radius, gameObject, enemyLayer, new HashSet<int> { -1 }, radiance: false, damage: damage, damageType: DamageType.Physics);
         AudioManager.Instance.sfxPool.PlaySFX(soundName);
     }
 

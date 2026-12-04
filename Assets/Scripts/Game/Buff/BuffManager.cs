@@ -12,15 +12,6 @@ public class BuffManager : MonoBehaviour
     private Color cachedColor;
     private bool colorDirty = true;
 
-    private readonly List<BuffType> eliteImmunityBuff = new()
-    {
-        BuffType.Cold,
-        BuffType.Fragile,
-        BuffType.ShortFear,
-        BuffType.MiddleFear,
-        BuffType.LongFear
-    };
-
     private void Awake()
     {
         character = GetComponent<BaseCharacter>();
@@ -74,9 +65,6 @@ public class BuffManager : MonoBehaviour
     public void AddBuff(BuffType buffType, BaseCharacter caster)
     {
         if (!CanApplyBuff(buffType))
-            return;
-
-        if (character.Elite && eliteImmunityBuff.Contains(buffType))
             return;
 
         var buff = BuffLibrary.GetBuff(buffType);

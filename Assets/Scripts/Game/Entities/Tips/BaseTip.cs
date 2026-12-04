@@ -19,6 +19,11 @@ public class BaseTip : MonoBehaviour, IReturnable
     /// </summary>
     protected bool place;
     /// <summary>
+    /// 是否已经放置成功
+    /// </summary>
+    public bool Placed => place;
+
+    /// <summary>
     /// 鼠标位置
     /// </summary>
     protected Vector3 mousePos;

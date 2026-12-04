@@ -27,16 +27,6 @@ public class SeedManager : MonoBehaviour
     private Vector3 currentChoosePos;
 
     /// <summary>
-    /// 卡槽第一个格子的位置
-    /// </summary>
-    private readonly Vector3 bankOriginPos = new(426.45f, -69.15f);
-
-    /// <summary>
-    /// 卡槽里相邻两张卡的间距
-    /// </summary>
-    private readonly float seedOffset = (1531f - 426f) / (14f - 1f);
-
-    /// <summary>
     /// 选卡槽第一格
     /// </summary>
     private readonly Vector3 firstSeedChooseCard = new(331.55f, -292.825f);
@@ -94,11 +84,6 @@ public class SeedManager : MonoBehaviour
     /// 卡槽
     /// </summary>
     public Dictionary<int, SeedChoose> seedChooses = new();
-
-    /// <summary>
-    /// 空槽列表
-    /// </summary>
-    [SerializeField] private List<GameObject> blankList;
 
     [Header("原版固定卡组")]
     [SerializeField] private FactionConfig originPlantSeedDatas;
@@ -170,7 +155,7 @@ public class SeedManager : MonoBehaviour
             else
                 factionCardObjects.Add(Instantiate(blank, seedChooserBoard.transform));
         }
-        currentChoosePos = GetNextBlankPosition();
+        currentChoosePos = GetNextBlankAnchoredPos();
 
         factionInitialized = true;
         ShowFactionCardGroup();
@@ -183,12 +168,11 @@ public class SeedManager : MonoBehaviour
     /// <summary>
     /// 下一张卡该放的位置（卡槽第 currentSize 格）
     /// </summary>
-    private Vector3 GetNextBlankPosition()
+    private Vector2 GetNextBlankAnchoredPos()
     {
-        return new Vector3(
-            bankOriginPos.x + seedOffset * currentSize,
-            bankOriginPos.y,
-            bankOriginPos.z);
+        if (bankBlanks.Count == 0)
+            return Vector2.zero;
+        return bankBlanks[0].GetComponent<RectTransform>().anchoredPosition;
     }
 
     private void SetupCameraAndCanvas()
@@ -398,58 +382,73 @@ public class SeedManager : MonoBehaviour
 
     private IEnumerator ChooseSeedAnimation(SeedChoose seed, bool checkDisable, bool animated)
     {
-        if (seed == null)
-            yield break;
+        if (seed == null) yield break;
+        if (checkDisable && seed.Disable) yield break;
 
-        if (checkDisable && seed.Disable)
-            yield break;
-
-        // 使种子不可再次被选中
         seed.Disable = true;
         seed.disableMask.SetActive(seed.Disable);
 
-        // 这一张卡放哪格，放完之后 currentChoosePos 指向下一格
-        currentChoosePos = GetNextBlankPosition();
+        // 目标空槽（卡槽里的第一个空槽）
+        GameObject targetBlank = bankBlanks.Count > 0 ? bankBlanks[0] : null;
         int position = currentSize++;
 
-        // 生成对应卡片
+        // 生成卡片：先挂到 Canvas 根节点，避免布局干扰
         GameObject obj = Instantiate(defaultSeed, animated ? transform : seedBank.transform);
         ConfigureSeedCard(obj, seed.seedData);
-
         Seed objSeed = obj.GetComponent<Seed>();
         selectedSeedList.Add(objSeed);
 
-        if (animated)
+        RectTransform objTransform = obj.GetComponent<RectTransform>();
+
+        if (animated && targetBlank != null)
         {
-            RectTransform objTransform = obj.GetComponent<RectTransform>();
-            objTransform.anchorMin = new Vector3(0, 1);
-            objTransform.anchorMax = new Vector3(0, 1);
-            objTransform.position = seed.transform.GetComponent<RectTransform>().position;
+            // 初始位置：选卡槽卡片的位置（世界坐标对齐）
+            objTransform.anchorMin = new Vector2(0, 1);
+            objTransform.anchorMax = new Vector2(0, 1);
+            objTransform.pivot = new Vector2(0.5f, 0.5f); // 保持默认，下面按左上角对齐也可以
+
+            // 把卡片放到与 seed 卡片左上角对齐的位置（Canvas 坐标系）
+            Vector2 startPos = GetPivotAnchoredPosInParent(
+                seed.GetComponent<RectTransform>(),
+                (RectTransform)transform); // Canvas 根
+            objTransform.anchoredPosition = startPos;
             objTransform.localScale = new Vector3(1.7f, 1.7f, 1.7f);
-            objTransform.DOAnchorPos(currentChoosePos, 0.1f).SetLink(gameObject);
 
-            yield return new WaitForSeconds(0.1f);
+            // 目标位置：空槽左上角在 Canvas 坐标系下的 anchoredPosition
+            Vector2 endPos = GetPivotAnchoredPosInParent(
+                targetBlank.GetComponent<RectTransform>(),
+                (RectTransform)transform);
 
-            // 这 0.1 秒以内如果被随机重置了，卡片已经被销毁
-            if (obj == null)
-                yield break;
+            // 飞行动画（用 Canvas 坐标系，不受父级布局影响）
+            yield return objTransform.DOAnchorPos(endPos, 0.1f)
+                .SetLink(gameObject)
+                .WaitForCompletion();
 
+            if (obj == null) yield break;
+
+            // 落地：挂回卡槽，并直接对齐空槽的 anchoredPosition
             obj.transform.SetParent(seedBank.transform);
+            objTransform.anchorMin = new Vector2(0, 1);
+            objTransform.anchorMax = new Vector2(0, 1);
+            objTransform.anchoredPosition =
+                targetBlank.GetComponent<RectTransform>().anchoredPosition;
             objTransform.localScale = Vector3.one;
         }
         else
         {
-            RectTransform objTransform = obj.GetComponent<RectTransform>();
-            objTransform.anchorMin = new Vector3(0, 1);
-            objTransform.anchorMax = new Vector3(0, 1);
-            objTransform.anchoredPosition = currentChoosePos;
+            // 非动画：直接挂卡槽并对齐空槽
+            obj.transform.SetParent(seedBank.transform);
+            objTransform.anchorMin = new Vector2(0, 1);
+            objTransform.anchorMax = new Vector2(0, 1);
+            if (targetBlank != null)
+                objTransform.anchoredPosition =
+                    targetBlank.GetComponent<RectTransform>().anchoredPosition;
             objTransform.localScale = Vector3.one;
         }
 
         DestroyLastBlankSlot();
 
-        if (obj == null)
-            yield break;
+        if (obj == null) yield break;
 
         obj.transform.SetSiblingIndex(position);
 
@@ -517,19 +516,11 @@ public class SeedManager : MonoBehaviour
         {
             GameObject blankObj = Instantiate(blank, seedBank.transform);
 
-            RectTransform rect = blankObj.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0, 1);
-            rect.anchorMax = new Vector2(0, 1);
-            rect.anchoredPosition = new Vector2(
-                bankOriginPos.x + seedOffset * i,
-                bankOriginPos.y);
-            rect.localScale = Vector3.one;
-
             bankBlanks.Add(blankObj);
         }
 
         currentSize = 0;
-        currentChoosePos = GetNextBlankPosition();
+        currentChoosePos = GetNextBlankAnchoredPos();
     }
 
     public void CancelSeed(Seed seed)
@@ -542,50 +533,48 @@ public class SeedManager : MonoBehaviour
 
     IEnumerator CancelSeedAnimation(Seed seed)
     {
-        if (seed == null)
-            yield break;
+        if (seed == null) yield break;
 
         string seedCardName = seed.SeedChooseName;
-        if (seedCardName == "" || seedCardName.Trim() == "")
+        if (string.IsNullOrWhiteSpace(seedCardName))
             seedCardName = seed.SkillName;
-
-        if (seedCardName == "" || seedCardName.Trim() == "")
+        if (string.IsNullOrWhiteSpace(seedCardName))
             yield break;
 
         Transform seedCard = seedChooserBoard.transform.Find(seedCardName);
-        if (seedCard == null)
-            yield break;
+        if (seedCard == null) yield break;
 
-        // 获取种子在选卡槽的卡片
         SeedChoose seedChoose = seedCard.GetComponent<SeedChoose>();
 
-        // 获取对应选卡槽卡片在选卡槽的相对位置
-        Vector3 returnPos = seedChoose.GetComponent<RectTransform>().anchoredPosition;
+        // 目标：选卡槽卡片左上角在 Canvas 坐标系下的 anchoredPosition
+        Vector2 returnPos = GetPivotAnchoredPosInParent(
+            seedChoose.GetComponent<RectTransform>(),
+            (RectTransform)transform);
 
-        // 转换卡片的相对坐标
-        returnPos = AnchoredSwitcher(returnPos);
-
-        // 将卡片从卡槽中抽出
-        seed.transform.SetParent(transform);
+        // 把卡片从卡槽抽出，挂到 Canvas
+        RectTransform seedRect = seed.GetComponent<RectTransform>();
+        seed.transform.SetParent(transform, true);
         selectedSeedList.Remove(seed);
-        seed.GetComponent<RectTransform>().DOAnchorPos(returnPos, 0.1f).SetLink(gameObject);
 
-        // 生成一个空槽
+        // 当前卡片在 Canvas 下的 anchoredPosition 作为起点
+        // SetParent(worldPositionStays:true) 后 anchoredPosition 已自动换算好
+        seedRect.DOAnchorPos(returnPos, 0.1f).SetLink(gameObject);
+
+        // 生成空槽
         GameObject blank = Instantiate(this.blank, seedBank.transform);
         bankBlanks.Add(blank);
 
         currentSize--;
-        currentChoosePos = GetNextBlankPosition();
+        currentChoosePos = GetNextBlankAnchoredPos();
 
         RectTransform blankRect = blank.GetComponent<RectTransform>();
         blankRect.anchorMin = new Vector2(0, 1);
         blankRect.anchorMax = new Vector2(0, 1);
-        blankRect.anchoredPosition = currentChoosePos;
+        blankRect.anchoredPosition = currentChoosePos; // 若改成 Vector2 版本则天然正确
         blankRect.localScale = Vector3.one;
 
         yield return new WaitForSeconds(0.1f);
 
-        // 使选卡槽的对应卡片可被选中
         seedChoose.Disable = false;
         seedChoose.disableMask.SetActive(seedChoose.Disable);
 
@@ -665,6 +654,7 @@ public class SeedManager : MonoBehaviour
     {
         StopAllCoroutines();
 
+        // 清场
         foreach (var seed in selectedSeedList.ToList())
         {
             if (seed == null) continue;
@@ -675,14 +665,63 @@ public class SeedManager : MonoBehaviour
         selectedCards.Clear();
 
         BuildBankBlanks();
-
         ResetAllCardDisabled();
 
         for (int i = 0; i < bankSize; i++)
         {
             var available = selectedableSeeds.Where(s => !s.Disable).ToList();
             if (available.Count == 0) break;
-            ChooseSeed(available[Random.Range(0, available.Count)]);
+
+            SeedChoose pick = available[Random.Range(0, available.Count)];
+
+            // 同步占位：标记 Disable、取槽、消费槽
+            pick.Disable = true;
+            pick.disableMask.SetActive(true);
+
+            GameObject targetBlank = bankBlanks.Count > 0 ? bankBlanks[0] : null;
+            if (targetBlank == null) break;
+
+            int position = currentSize++;
+            Vector2 endAnchoredPos = targetBlank.GetComponent<RectTransform>().anchoredPosition;
+
+            bankBlanks.RemoveAt(0);
+            Destroy(targetBlank);
+
+            // 直接生成卡片到卡槽，不做飞行动画
+            GameObject obj = Instantiate(defaultSeed, seedBank.transform);
+            ConfigureSeedCard(obj, pick.seedData);
+            Seed objSeed = obj.GetComponent<Seed>();
+            selectedSeedList.Add(objSeed);
+
+            RectTransform objTransform = obj.GetComponent<RectTransform>();
+            objTransform.anchorMin = new Vector2(0, 1);
+            objTransform.anchorMax = new Vector2(0, 1);
+            objTransform.anchoredPosition = endAnchoredPos;
+            objTransform.localScale = Vector3.one;
+            obj.transform.SetSiblingIndex(position);
+
+            if (!selectedCards.ContainsKey(pick.cardID))
+                selectedCards.Add(pick.cardID, objSeed);
         }
+    }
+
+    /// <summary>
+    /// 求 target 的 pivot 世界位置在 moverParent 坐标系下的 anchoredPosition
+    /// 前提：mover 的锚点是左上角 (0,1)
+    /// </summary>
+    public static Vector2 GetPivotAnchoredPosInParent(RectTransform target, RectTransform moverParent)
+    {
+        // target 的 pivot 世界坐标
+        Vector3 targetPivotWorld = target.position;
+
+        // 转成 moverParent 的局部坐标（相对 pivot）
+        Vector2 localPos = moverParent.InverseTransformPoint(targetPivotWorld);
+
+        // 局部坐标 -> 相对左上角锚点的 anchoredPosition
+        Rect pr = moverParent.rect;
+        Vector2 anchorTopLeftLocal = new(
+            -pr.width * moverParent.pivot.x,
+             pr.height * (1f - moverParent.pivot.y));
+        return localPos - anchorTopLeftLocal;
     }
 }

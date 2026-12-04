@@ -5,7 +5,7 @@ public class Ice : MonoBehaviour
 {
     public LineRenderer line;
 
-    private float returnDuration;
+    [SerializeField] private float returnDuration;
     public float ReturnDuration
     {
         get => returnDuration;

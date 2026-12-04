@@ -6,7 +6,7 @@ public class WinterMelonpult : Pult
     {
         if (upgradeCount >= 1)
         {
-            if (attackCount % 5 == 0)
+            if (attackCount % 10 == 0)
             {
                 currentProjectile = projectile[1];
             }
@@ -17,7 +17,7 @@ public class WinterMelonpult : Pult
         }
         if (elite)
         {
-            if (attackCount % 10 == 0)
+            if (attackCount % 20 == 0)
             {
                 for (int i = 0; i < 30; i++)
                 {
