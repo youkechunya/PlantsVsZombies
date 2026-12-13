@@ -125,6 +125,8 @@ public class SeedManager : MonoBehaviour
     {
         canvas = GetComponent<Canvas>();
 
+        plantList.Clear();
+
         bool isOriginFaction = factionConfig.playerFactionType == FactionType.DefaultPlant
             || factionConfig.playerFactionType == FactionType.DefaultZombie
             || factionConfig.playerFactionType == FactionType.Plant_Compaign
@@ -134,6 +136,8 @@ public class SeedManager : MonoBehaviour
 
         foreach (var seed in factionConfig.seedDatas)
         {
+            if (seed == null)
+                continue;
             plantList.Add(seed.id, seed);
         }
 
@@ -614,7 +618,10 @@ public class SeedManager : MonoBehaviour
         {
             SeedData data = plantList[id];
             if (data == null)
+            {
+
                 continue;
+            }
 
             if (seedChooses.TryGetValue(data.id, out SeedChoose choose) && choose != null)
                 ChooseOriginSeed(choose);

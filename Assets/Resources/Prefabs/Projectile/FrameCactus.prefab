@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
-  baseDamage: 20
+  baseDamage: 10
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0

@@ -24,6 +24,7 @@ public class BossDriver : BaseZombie
     [SerializeField] protected int unlockActions = 0;
 
     [SerializeField] protected GameObject[] spawnableZombie;
+    [SerializeField] protected List<GameObject> eliteSpawnableZombie;
     protected int spawnZombieLeftIndex = 0;
     protected int spawnZombieRightIndex = 1;
     [SerializeField] protected Transform spawnPosition;
@@ -75,7 +76,6 @@ public class BossDriver : BaseZombie
         currentActionIndex = 0;
         stage = 1;
         Row = -1;
-        controllable = false;
     }
 
     protected override void UpdateEvent()
@@ -107,7 +107,7 @@ public class BossDriver : BaseZombie
         // 如果已经发射了火球
         if (fireBall)
         {
-            controllable = false;
+            Controllable = false;
             fireBall = false;
             moveDown = false;
             animator.SetBool("MoveDown", moveDown);
@@ -212,15 +212,15 @@ public class BossDriver : BaseZombie
             for (int j = 0; j <= 4; j++)
             {
                 cell = new Vector3Int(i, j);
-                if (GridManager.Instance.GetAnyPlant(cell))
+                if (GridManager.Instance.ExistAnyPlant(cell))
                 {
+                    animator.SetBool("Trample", false);
                     animator.SetBool("Trample", true);
-                    int row;
-                    if (j == 0)
-                        row = 2;
-                    else
-                        row = j + 1;
+
+                    int row = j == 0 ? 2 : j + 1;
                     animator.SetInteger("EffectRow", row);
+
+                    actionCompleted = false;
                     currentTime = Random.Range(minActionDuration, maxActionDuration);
                     AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
                     return;
@@ -266,7 +266,7 @@ public class BossDriver : BaseZombie
         {
             moveDown = true;
             moveDownCount++;
-            controllable = true;
+            Controllable = true;
             animator.SetBool("MoveDown", moveDown);
             AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
         }
@@ -351,7 +351,7 @@ public class BossDriver : BaseZombie
                     unlockActions = 2;
                     shiningCoroutine = StartCoroutine(DeadLighting());
                     spawnZombieLeftIndex = 7;
-                    spawnZombieRightIndex = 11;
+                    spawnZombieRightIndex = spawnableZombie.Length;
                     moveDownCount = 99;
                     minActionDuration = 3.5f;
                     maxActionDuration = 5.5f;

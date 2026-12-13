@@ -187,10 +187,11 @@ public static class Util
             // 播放种植声音
             AudioManager.Instance.sfxPool.PlaySFX("plant1");
         }
-        if (!PlantRules.cannotAttachToBaseGroundPlant.Contains(basePlant.plantType))
+        if (!PlantRules.groundPlant.Contains(basePlant.plantType) && !PlantRules.cannotAttachToBaseGroundPlant.Contains(basePlant.plantType))
         {
             BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
-            if (baseGroundPlant != null)
+
+            if (baseGroundPlant != null && baseGroundPlant != basePlant)
             {
                 baseGroundPlant.Plant = basePlant;
                 basePlant.baseGroundPlant = baseGroundPlant;

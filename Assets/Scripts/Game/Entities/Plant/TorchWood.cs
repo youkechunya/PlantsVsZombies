@@ -89,6 +89,12 @@ public class TorchWood : BasePlant
             return;
         }
 
+        if (projectile.Row != row)
+            return;
+
+        if (projectile.throwable)
+            return;
+
         // 根据子弹类型决定转换目标
         GameObject targetPrefab = null;
 

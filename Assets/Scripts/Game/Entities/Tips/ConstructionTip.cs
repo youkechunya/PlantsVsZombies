@@ -1,14 +1,8 @@
 ﻿using System;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ConstructionTip : BaseTip
 {
-    /// <summary>
-    /// 种子脚本
-    /// </summary>
-    private Seed seed;
-
     private LevelConfig levelConfig;
 
     private BaseConstruction baseConstruction;
@@ -187,29 +181,6 @@ public class ConstructionTip : BaseTip
 
         // 播放种植声音
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
-    }
-
-    private void SeedFinishSelected()
-    {
-        if (seed != null)
-        {
-            seed.FinishSelected();
-            seed = null;
-        }
-
-        if (LevelManager.Instance != null)
-        {
-            LevelManager.Instance.selectedSeed = false;
-        }
-        else
-        {
-            Debug.LogWarning("LevelManager.Instance 为 null，无法设置 selectedSeed");
-            var levelManager = FindObjectOfType<LevelManager>();
-            if (levelManager != null)
-            {
-                levelManager.selectedSeed = false;
-            }
-        }
     }
 
     public override void Cancel()

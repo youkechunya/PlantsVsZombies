@@ -1473,6 +1473,7 @@ MonoBehaviour:
   row: 0
   cost: 0
   characterConfig: {fileID: 11400000, guid: 9cee5cc22c3c5c14cae216f9cb9c7b12, type: 2}
+  currentSpeed: 0
   spawnOffset: {x: 0, y: -0.1, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
@@ -1509,7 +1510,7 @@ MonoBehaviour:
   requirePlantType: 0
   movable: 0
   wateringCan: {fileID: 0}
-  detectedRange: 1.4
+  detectedRange: 1.6
   projectileLayer:
     serializedVersion: 2
     m_Bits: 4096

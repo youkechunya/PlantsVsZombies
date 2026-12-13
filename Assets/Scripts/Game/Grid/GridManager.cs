@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [DefaultExecutionOrder(-100)]
 public class GridManager : MonoBehaviour
@@ -769,7 +768,7 @@ public class GridManager : MonoBehaviour
         }
     }
 
-    public BasePlant GetAnyPlant(Vector3Int position)
+    public BasePlant GetPlant(Vector3Int position)
     {
         BasePlant plant = GetMainPlant(position);
         if (plant != null && !plant.IsDead)
@@ -790,8 +789,66 @@ public class GridManager : MonoBehaviour
         {
             return groundPlant;
         }
+        return null;
+    }
+
+    public bool ExistAnyPlant(Vector3Int position)
+    {
+        BasePlant plant = GetMainPlant(position);
+        if (plant != null && !plant.IsDead)
+        {
+            return true;
+        }
+        List<BasePlant> plants = GetAllStackablePlant(position);
+        if (plants != null)
+        {
+            foreach (var stackablePlant in plants)
+            {
+                if (stackablePlant != null)
+                    return true;
+            }
+        }
+        BaseGroundPlant groundPlant = GetGroundPlant(position);
+        if (groundPlant != null && !groundPlant.IsDead)
+        {
+            return true;
+        }
         plant = GetLowFlyPlant(position);
-        return plant;
+        return plant != null;
+    }
+
+    public List<BasePlant> GetAllPlantWillBeAttackInGround(Vector3Int position)
+    {
+        var result = GetAllPlantAtGround(position);
+        BasePlant plant = GetLowFlyPlant(position);
+        if (plant != null && !plant.IsDead && !result.Contains(plant))
+            result.Add(plant);
+        return result;
+    }
+
+    public List<BasePlant> GetAllPlantAtGround(Vector3Int position)
+    {
+        List<BasePlant> result = new();
+        BasePlant plant = GetMainPlant(position);
+        if (plant != null && !plant.IsDead)
+        {
+            result.Add(plant);
+        }
+        List<BasePlant> plants = GetAllStackablePlant(position);
+        if (plants != null)
+        {
+            foreach (var stackablePlant in plants)
+            {
+                if (stackablePlant != null)
+                    result.Add(stackablePlant);
+            }
+        }
+        BaseGroundPlant groundPlant = GetGroundPlant(position);
+        if (groundPlant != null && !groundPlant.IsDead)
+        {
+            result.Add(groundPlant);
+        }
+        return result;
     }
 
     public BasePlant GetAnyPlantExclude(Vector3Int position, BasePlant basePlant)
@@ -863,7 +920,7 @@ public class GridManager : MonoBehaviour
     public bool CheckCratePlaceable(Vector3Int position)
     {
         bool result = true;
-        result = result && GetAnyPlant(position) == null;
+        result = result && !ExistAnyPlant(position);
         result = result && !HasCrate(position);
         return result;
     }

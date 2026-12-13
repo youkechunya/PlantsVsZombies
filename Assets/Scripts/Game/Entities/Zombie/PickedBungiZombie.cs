@@ -49,7 +49,7 @@ public class PickedBungiZombie : BaseZombie
             for (int j = top; j <= bottom; j++)
             {
                 cell = new Vector3Int(i, j);
-                if (GridManager.Instance.GetAnyPlant(cell))
+                if (GridManager.Instance.ExistAnyPlant(cell))
                     plants.Add(cell);
             }
         }
@@ -82,7 +82,7 @@ public class PickedBungiZombie : BaseZombie
 
     public void Move()
     {
-        BasePlant plant = GridManager.Instance.GetAnyPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetPlant(cellPosition);
         if (plant != null)
         {
             plant.Pause = true;
@@ -105,6 +105,7 @@ public class PickedBungiZombie : BaseZombie
 
     protected override void Update()
     {
+        base.Update();
         if (!elite)
             return;
 

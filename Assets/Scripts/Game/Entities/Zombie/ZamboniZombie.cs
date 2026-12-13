@@ -41,78 +41,28 @@ public class ZamboniZombie : BaseZombie
         set
         {
             beDestroyByJalapeno = value;
-            IceGenerator();
+            if (ice != null && value)
+                ice.ResetIce();
         }
     }
 
     [SerializeField] private Sprite iceCapSprite;
 
-    private void IceGenerator()
-    {
-        if (!beDestroyByJalapeno && IsDead)
-        {
-            LineRenderer existIce = ZombieSpawner.Instance.GetIceLine(Row);
-            if (existIce == null)
-            {
-                GameObject obj = new()
-                {
-                    name = "Ice" + row
-                };
-                Ice ice = obj.AddComponent<Ice>();
-                ice.ReturnDuration = 30f;
-                ice.Row = Row;
-                LineRenderer newIce = obj.AddComponent<LineRenderer>();
-                ice.line = newIce;
-                newIce.textureMode = LineTextureMode.Tile;
-                newIce.material = iceMaterial;
-                newIce.startWidth = 0.8f;
-                newIce.endWidth = 0.8f;
-                newIce.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
-                newIce.SetPosition(1, new Vector3(LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y, transform.position.y - 0.27f));
-                GameObject iceCap = new()
-                {
-                    name = "IceCap"
-                };
-                SpriteRenderer iceCapSpriteRenderer = iceCap.AddComponent<SpriteRenderer>();
-                iceCapSpriteRenderer.sprite = iceCapSprite;
-                iceCapSpriteRenderer.sortingOrder = 1;
-                iceCap.transform.position = newIce.GetPosition(0);
-                iceCap.transform.localScale = Vector3.one * 1.1f;
-                iceCap.transform.SetParent(newIce.transform);
-                ice.iceCap = iceCap;
-                ZombieSpawner.Instance.iceLineRenderers[Row] = ice;
-            }
-            else
-            {
-                Vector3 currentEndPos = existIce.GetPosition(0);
-                Vector3 newEndPos = new(transform.position.x + 0.245f, transform.position.y - 0.27f);
-
-                if (currentEndPos.x > newEndPos.x)
-                {
-                    existIce.SetPosition(0, newEndPos);
-                }
-                Ice ice = existIce.GetComponent<Ice>();
-                ice.ReturnDuration = 30f;
-                ice.iceCap.transform.position = newEndPos;
-            }
-        }
-    }
-
     [SerializeField] private ParticleSystem explosion;
 
     [SerializeField] private Material iceMaterial;
-    [SerializeField] private LineRenderer ice;
+    [SerializeField] private Ice ice;
     private bool startMoving;
 
     [SerializeField] private AudioClip[] hitSounds;
 
     public int xRange;
 
+    private bool icePrefilled;
+
     protected override void WaitingEvent()
     {
         CurrentMoveSpeed = 0;
-        ice.SetPosition(0, new Vector3(0, 0, 0));
-        ice.SetPosition(1, new Vector3(0, 0, 0));
     }
 
     protected override void ExtraInitialized()
@@ -125,22 +75,20 @@ public class ZamboniZombie : BaseZombie
         CurrentMoveSpeed = baseMoveSpeed;
         detectedBoxSize = new Vector3(currentDetectRange, 3f);
         UpdateZamboniAppearance(0);
-
-        GameObject obj = new();
-        ice = obj.AddComponent<LineRenderer>();
-        ice.textureMode = LineTextureMode.Tile;
-        ice.material = iceMaterial;
-        ice.startWidth = 0.8f;
-        ice.endWidth = 0.8f;
-        ice.sortingLayerName = "Character";
-        ice.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
-        ice.SetPosition(1, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
+        ice = null;
+        icePrefilled = false;
     }
 
     protected override void Update()
     {
         if (WaitingStart || IsDead)
             return;
+
+        if (!icePrefilled)
+        {
+            icePrefilled = true;
+            PreFillIceToRight();
+        }
 
         if ((LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof) && !needTurnRowAnimation)
         {
@@ -156,8 +104,7 @@ public class ZamboniZombie : BaseZombie
             CurrentMoveSpeed = baseMoveSpeed * 2 / 5;
         transform.position += CurrentMoveSpeed * Time.deltaTime * -transform.right;
 
-        if (!(LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof && transform.position.x < 1.33f))
-            ice.SetPosition(1, new Vector3(transform.position.x, transform.position.y - 0.27f, 0));
+        UpdateIce();
 
         Vector3Int cellPosition = GridManager.grid.WorldToCell(transform.position);
         if (cellPosition.x >= 0 && cellPosition.x <= xRange)
@@ -182,6 +129,80 @@ public class ZamboniZombie : BaseZombie
                     plant.TakeDamage(gameObject, (int)plant.maxHealth.GetValue(), transform.position, DamageType.Physics);
                 }
             }
+        }
+    }
+
+    private void PreFillIceToRight()
+    {
+        Vector3Int startCell = GridManager.grid.WorldToCell(transform.position);
+        int maxCol = LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y;
+
+        for (int col = startCell.x + 1; col <= maxCol; col++)
+            GridManager.Instance.AddIce(new Vector3Int(col, Row));
+    }
+
+    private void UpdateIce()
+    {
+        // 先判断是否获取到当前行的冰道
+        if (ice == null)
+        {
+            // 尝试获取冰道
+            if (ZombieSpawner.Instance.iceLineRenderers.TryGetValue(row, out Ice ice))
+            {
+                this.ice = ice;
+            }
+            // 否则新建一条冰道
+            else
+            {
+                GameObject newIce = new()
+                {
+                    name = "Ice" + row
+                };
+                // 配置 LineRenderer
+                LineRenderer iceLineRenderer = newIce.AddComponent<LineRenderer>();
+                iceLineRenderer.textureMode = LineTextureMode.Tile;
+                iceLineRenderer.material = iceMaterial;
+                iceLineRenderer.startWidth = 0.8f;
+                iceLineRenderer.endWidth = 0.8f;
+                iceLineRenderer.sortingLayerName = "Character";
+                iceLineRenderer.SetPosition(0, new Vector3(LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y, transform.position.y - 0.27f));
+                iceLineRenderer.SetPosition(1, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
+                // 配置 Ice 脚本组件
+                Ice iceScript = newIce.AddComponent<Ice>();
+                iceScript.ReturnDuration = 30f;
+                iceScript.line = iceLineRenderer;
+                iceScript.Row = row;
+                // 生成终点物体
+                GameObject iceCap = new()
+                {
+                    name = "IceCap"
+                };
+                SpriteRenderer iceCapSpriteRenderer = iceCap.AddComponent<SpriteRenderer>();
+                iceCapSpriteRenderer.sprite = iceCapSprite;
+                iceCapSpriteRenderer.sortingLayerName = "Character";
+                iceCapSpriteRenderer.sortingOrder = 1;
+                iceCap.transform.position = iceLineRenderer.GetPosition(0);
+                iceCap.transform.localScale = Vector3.one * 1.1f;
+                iceCap.transform.SetParent(newIce.transform);
+                iceScript.iceCap = iceCap;
+                ZombieSpawner.Instance.iceLineRenderers.Add(row, iceScript);
+                this.ice = iceScript;
+            }
+        }
+        // 更新冰道的位置
+        else
+        {
+            // 如果冰道终点在冰车左面则不更新冰道
+            if (ice.line.GetPosition(1).x < transform.position.x)
+                return;
+
+            // 如果在屋顶且在斜坡也不更新冰道
+            if (LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof && transform.position.x < 1.33f)
+                return;
+
+            ice.ReturnDuration = 30f;
+            ice.line.SetPosition(1, new Vector3(transform.position.x + 0.36f, transform.position.y - 0.27f, 0));
+            ice.iceCap.transform.position = new Vector3(transform.position.x + 0.386f, transform.position.y - 0.27f);
         }
     }
 
@@ -226,7 +247,6 @@ public class ZamboniZombie : BaseZombie
         {
             // 触发死亡
             Dead(attacker);
-            IceGenerator();
             return;
         }
         charred = false;
@@ -242,8 +262,6 @@ public class ZamboniZombie : BaseZombie
 
     private IEnumerator DeadIEnumerator()
     {
-        ice.SetPosition(0, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
-        ice.SetPosition(1, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
         currentMoveSpeed = 0;
         // 如果是被地刺等击杀
         if (caltrop)
@@ -263,7 +281,6 @@ public class ZamboniZombie : BaseZombie
             LastZombieDieEvent?.Invoke(gameObject);
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
         }
-        Destroy(ice);
     }
 
     public void Explosion()

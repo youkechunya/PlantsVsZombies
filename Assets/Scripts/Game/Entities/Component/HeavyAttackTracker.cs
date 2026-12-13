@@ -1,25 +1,32 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class HeavyAttackTracker : MonoBehaviour
 {
     protected int heavyMaxStackCount = 48;
     protected float heavyResetDuration = 3f;
     public int attackCount = 0;
-    protected Coroutine resetCoroutine;
-    // 重型子弹事件
+
+    private float _resetTimer;
+    private bool _isTiming;
+
     public void AttackEvent()
     {
-        if (resetCoroutine != null)
-            StopCoroutine(resetCoroutine);
-        resetCoroutine = StartCoroutine(ResetDamage());
+        _resetTimer = heavyResetDuration;
+        _isTiming = true;
+
         if (attackCount < heavyMaxStackCount)
             attackCount++;
     }
 
-    protected IEnumerator ResetDamage()
+    private void Update()
     {
-        yield return new WaitForSeconds(heavyResetDuration);
-        attackCount = 0;
+        if (!_isTiming) return;
+
+        _resetTimer -= Time.deltaTime;
+        if (_resetTimer <= 0f)
+        {
+            attackCount = 0;
+            _isTiming = false;
+        }
     }
 }

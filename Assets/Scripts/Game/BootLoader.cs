@@ -13,7 +13,6 @@ public class BootLoader : MonoBehaviour
     [SerializeField] private Slider loadingSlider;
     [SerializeField] private GameObject text;
 
-    private bool loadingCompleted = false;
     private Coroutine loadingCoroutine;
 
     private void OnEnable()
@@ -32,38 +31,39 @@ public class BootLoader : MonoBehaviour
         sliderTransform.DOLocalMoveY(-400, 2f);
         text.SetActive(false);
 
-        if (loadingSlider != null)
-        {
-            loadingSlider.minValue = 0f;
-            loadingSlider.maxValue = 1f;
-            loadingSlider.value = 0f;
-        }
+        loadingSlider.minValue = 0f;
+        loadingSlider.maxValue = 1f;
+        loadingSlider.value = 0f;
 
-        Coroutine loadRoutine = StartCoroutine(audioLoader.LoadAllAudio());
+        yield return audioLoader.LoadAllAudio();
 
-        // 加载期间每帧刷新 Slider
-        while (!audioLoader.IsDone)
+        loadingSlider.value = 1f;
+        text.SetActive(true);
+
+        yield return LoadSceneAsync(LoadingManager.START_MENU);
+    }
+
+    IEnumerator LoadSceneAsync(string sceneName)
+    {
+        AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
+        op.allowSceneActivation = false;      // 先不让它激活，慢慢加载
+
+        // 前 90% 是加载场景，最后 10% 留给激活
+        while (op.progress < 0.9f)
         {
-            if (loadingSlider != null)
-                loadingSlider.value = audioLoader.Progress;
+            loadingSlider.value = Mathf.Clamp01(op.progress / 0.9f);
             yield return null;
         }
 
-        if (loadingSlider != null)
-            loadingSlider.value = 1f;
+        loadingSlider.value = 1f;
 
-        yield return loadRoutine;
+        // 让进度条至少完整显示一小会儿，别一闪就切
+        yield return new WaitForSecondsRealtime(0.5f);
 
-        loadingCompleted = true;
-        text.SetActive(true);
-    }
+        // 真正切换（这一帧仍然会有开销，但只剩激活那一步）
+        op.allowSceneActivation = true;
 
-    private void Update()
-    {
-        if (!loadingCompleted)
-            return;
-
-        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
-            SceneManager.LoadScene(LoadingManager.START_MENU);
+        while (!op.isDone)
+            yield return null;
     }
 }

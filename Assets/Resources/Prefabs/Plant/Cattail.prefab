@@ -1901,7 +1901,8 @@ MonoBehaviour:
   row: 0
   cost: 0
   characterConfig: {fileID: 11400000, guid: 726b3ef2bef6c8b4598c24f9fbde600f, type: 2}
-  spawnOffset: {x: 0, y: -0.2, z: 0}
+  currentSpeed: 0
+  spawnOffset: {x: 0, y: 0, z: 0}
   epicUnit: 1
   mainPoint: {fileID: 0}
   controllable: 1

@@ -47,8 +47,11 @@ public class Prop : MonoBehaviour
 
             if (damageableObject is BaseGroundPlant groundPlant)
             {
-                if (groundPlant.Plant != null)
-                    currentFocusObject = groundPlant.Plant;
+                BasePlant onTop = groundPlant.Plant;
+
+                // 只认真正还挂在它上面的植物，防止 Plant 引用是残留的旧对象
+                if (onTop != null && onTop.baseGroundPlant == groundPlant)
+                    currentFocusObject = onTop;
             }
 
             currentFocusObject.UpdateLight(4f);

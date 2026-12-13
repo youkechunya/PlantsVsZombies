@@ -7,6 +7,8 @@ public class KappaShroom : PuffShroom
 
     protected MapCellType cellType;
 
+    protected override bool AntiAirAndGround => true;
+
     protected override void ChangeCellEvent()
     {
         cellType = GridManager.Instance.GetMapCellType(CellPosition);

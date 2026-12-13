@@ -21,7 +21,7 @@ public class Present : BasePlant
     {
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         float random = Random.Range(0.0f, 100.0f);
-        if (random <= 75.0f)
+        if (random <= 70.0f)
         {
             int randomPlant = Random.Range(0, plants.Count);
             int randomRank = Random.Range(1, 4);
@@ -31,7 +31,8 @@ public class Present : BasePlant
         else if (random <= 99.5f)
         {
             int randomZombie = Random.Range(0, zombies.Count);
-            ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, row, transform.position);
+            int randomRank = Random.Range(1, 4);
+            ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, row, transform.position, randomRank);
         }
         else
         {

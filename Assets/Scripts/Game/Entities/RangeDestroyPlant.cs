@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class RangeDestroyPlant : MonoBehaviour
 {
@@ -12,27 +11,22 @@ public class RangeDestroyPlant : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.TryGetComponent<BasePlant>(out var plant))
+        if (collision.TryGetComponent<BasePlant>(out var targetPlant))
         {
-            if (plant == null)
+            if (targetPlant == null)
                 return;
 
             // 对格子所有植物的伤害判定
-            BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
-            do
+            var plants = GridManager.Instance.GetAllPlantAtGround(targetPlant.CellPosition);
+            if (plants != null && plants.Count > 0)
             {
-                if (basePlant == null)
-                    break;
-                if (basePlant is CharredPlant || basePlant is IceShroom)
+                foreach (var plant in plants)
                 {
-                    basePlant.InstantDead(gameObject);
+                    if (plant == null)
+                        continue;
+                    plant.InstantDead(gameObject);
                 }
-                else
-                {
-                    basePlant.TakeDamage(null, basePlant.Health, transform.position, DamageType.Physics);
-                }
-                basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
-            } while (basePlant != null);
+            }
 
             coll.enabled = false;
         }

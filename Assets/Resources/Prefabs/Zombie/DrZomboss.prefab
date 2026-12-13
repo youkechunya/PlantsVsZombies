@@ -5042,12 +5042,11 @@ MonoBehaviour:
   sortingGroup: {fileID: 0}
   row: 0
   cost: 0
-  onlyOne: 1
   characterConfig: {fileID: 11400000, guid: 76a21a5aa6676184b938fd8a193598bd, type: 2}
+  currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
   epicUnit: 1
   mainPoint: {fileID: 729781656726669994}
-  controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
@@ -6120,7 +6119,6 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   border: {fileID: 0}
-  visibleUpdatable: 1
 --- !u!1 &8868365393683864139
 GameObject:
   m_ObjectHideFlags: 0

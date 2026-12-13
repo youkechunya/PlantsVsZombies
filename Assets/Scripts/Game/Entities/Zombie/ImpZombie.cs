@@ -13,6 +13,7 @@ public class ImpZombie : BaseZombie
     {
         base.ExtraInitialized();
         animator.SetBool("Moving", true);
+        animator.SetBool("BeThrowed", false);
         flying = false;
     }
 
@@ -32,5 +33,13 @@ public class ImpZombie : BaseZombie
 
     public void EndFly() => flying = false;
 
-    public void BeThrowed() => animator.SetTrigger("BeThrowed");
+    public void BeThrowed() => animator.SetBool("BeThrowed", true);
+
+    public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
+    {
+        if (flying && damageType != DamageType.True)
+            return;
+
+        base.TakeDamage(attacker, damage, hitPoint, damageType);
+    }
 }

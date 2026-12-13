@@ -42,19 +42,17 @@ public class CatapultZombie : BaseZombie
             Dead(null);
         }
 
-        // 近战检测
-        MeleeCheck();
-
         // 远程攻击检测
         BasketballCheck();
     }
 
-    private void MeleeCheck()
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        RaycastHit2D meleeHit = DetectedEnemy(0.02f, enemyLayer, false);
-        if (meleeHit.collider != null)
+        if (isDead)
+            return;
+        if (collision != null)
         {
-            if (meleeHit.collider.TryGetComponent(out BasePlant plant))
+            if (collision.TryGetComponent(out BasePlant plant))
             {
                 if (plant is Caltrop)
                     TakeDamage(null, (int)maxHealth.GetValue(), transform.position, DamageType.Physics);
@@ -71,9 +69,11 @@ public class CatapultZombie : BaseZombie
             for (int i = -6; i <= 2; i++)
             {
                 Vector3Int cell = new(i, Row);
-                targetObj = GridManager.Instance.GetAnyPlant(cell);
+                targetObj = GridManager.Instance.GetPlant(cell);
                 if (targetObj != null)
                 {
+                    if (targetObj.CompareTag("ZombieIgnore"))
+                        return;
                     targetEnemy = targetObj.gameObject;
                     ChangeState(ZombieState.Attacking);
                     break;
@@ -94,7 +94,7 @@ public class CatapultZombie : BaseZombie
             for (int i = 0; i <= 8; i++)
             {
                 Vector3Int cell = new(i, Row);
-                targetObj = GridManager.Instance.GetAnyPlant(cell);
+                targetObj = GridManager.Instance.GetPlant(cell);
                 if (targetObj != null)
                 {
                     targetEnemy = targetObj.gameObject;

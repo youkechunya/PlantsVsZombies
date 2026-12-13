@@ -187,10 +187,6 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             deadHP = (int)(maxHealth.GetValue() / 3);
         }
 
-        if (upgradeCount != 2)
-            Elite = false;
-        controllable = !Elite;
-
         gameObject.layer = Util.GetFirstLayerIndex(Util.zombieLayer);
         tag = Util.zombieTag;
         enemyLayer = Util.plantLayer;
@@ -384,6 +380,9 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     /// <returns></returns>
     protected RaycastHit2D DetectedEnemy(float detectRange, LayerMask enemyLayer, bool ignoreSomething)
     {
+        if (detectedPoint == null)
+            return new RaycastHit2D();
+
         int count = Physics2D.BoxCastNonAlloc(detectedPoint.position, detectedBoxSize, 0, -transform.right, enemyHitBuffer, detectRange, enemyLayer);
         for (int i = 0; i < count; i++)
         {

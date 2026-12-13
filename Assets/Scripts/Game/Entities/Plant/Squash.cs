@@ -10,6 +10,11 @@ public class Squash : BasePlant, IAttackableCharacter
     private float resurrectPercent = 0;
     protected float jumpOffset;
 
+    /// <summary>
+    /// 盒子检测的复用缓冲，避免每次分配
+    /// </summary>
+    private readonly Collider2D[] detectBuffer = new Collider2D[16];
+
     [field: SerializeField]
     public DamageModifier DamageModifier { get; set; }
 
@@ -34,45 +39,85 @@ public class Squash : BasePlant, IAttackableCharacter
 
     protected override void UpdateIdle()
     {
-        // 获取范围内的僵尸
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.right, 1.2f, enemyLayer);
-
-        if (hit.collider == null)
-        {
-            hit = Physics2D.Raycast(transform.position, -transform.right, 0.5f, enemyLayer);
-            if (hit.collider == null)
-                return;
-        }
-
-        if (!hit.collider.TryGetComponent(out BaseCharacter character))
+        if (attackTrigger)
             return;
 
-        if (character.IsDead)
+        BaseCharacter character = FindTargetInBox();
+
+        if (character == null)
             return;
 
-        if (character.flying)
-            return;
-
+        // Row 为 -1 的（比如僵王）不分行，直接砸
         if (character.Row == -1)
         {
-            Jump(hit);
+            Jump(character);
+            return;
         }
 
         if (Row != character.Row)
             return;
 
-        Jump(hit);
+        Jump(character);
     }
 
-    protected void Jump(RaycastHit2D hit)
+    /// <summary>
+    /// 盒子检测：以自身为中心，向右 1.2、向左 0.5 的范围
+    /// </summary>
+    private BaseCharacter FindTargetInBox()
     {
-        if (!attackTrigger)
+        Vector2 center = new(transform.position.x + 0.35f, transform.position.y);
+        Vector2 size = new(1.7f, 0.8f);
+
+        int count = Physics2D.OverlapBoxNonAlloc(center, size, 0f, detectBuffer, enemyLayer);
+
+        BaseCharacter nearest = null;
+        float nearestDistance = float.MaxValue;
+
+        for (int i = 0; i < count; i++)
         {
-            movable = false;
-            attackTrigger = true;
-            IsInvincible = true;
-            StartCoroutine(Jump(hit.collider));
+            Collider2D hit = detectBuffer[i];
+
+            if (hit == null)
+                continue;
+
+            if (!hit.TryGetComponent(out BaseCharacter character))
+                continue;
+
+            if (character.IsDead)
+                continue;
+
+            if (character.flying)
+                continue;
+
+            // 只认同一行的，或者不分行的
+            if (character.Row != -1 && character.Row != Row)
+                continue;
+
+            float distance = Mathf.Abs(character.transform.position.x - transform.position.x);
+
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearest = character;
+            }
         }
+
+        return nearest;
+    }
+
+    protected void Jump(BaseCharacter character)
+    {
+        if (attackTrigger)
+            return;
+
+        
+        if (!character.TryGetComponent<Collider2D>(out var collider))
+            return;
+
+        movable = false;
+        attackTrigger = true;
+        IsInvincible = true;
+        StartCoroutine(Jump(collider));
     }
 
     private IEnumerator Jump(Collider2D collider)

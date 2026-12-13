@@ -4,11 +4,6 @@ using UnityEngine;
 
 public class PlantTip : BaseTip
 {
-    /// <summary>
-    /// 种子脚本
-    /// </summary>
-    private Seed seed;
-
     private int originRank;
 
     private PlantType plantType;
@@ -279,29 +274,6 @@ public class PlantTip : BaseTip
         {
             baseGroundPlant.Plant = plant;
             plant.baseGroundPlant = baseGroundPlant;
-        }
-    }
-
-    private void SeedFinishSelected()
-    {
-        if (seed != null)
-        {
-            seed.FinishSelected();
-            seed = null;
-        }
-
-        if (LevelManager.Instance != null)
-        {
-            LevelManager.Instance.selectedSeed = false;
-        }
-        else
-        {
-            Debug.LogWarning("LevelManager.Instance 为 null，无法设置 selectedSeed");
-            var levelManager = FindObjectOfType<LevelManager>();
-            if (levelManager != null)
-            {
-                levelManager.selectedSeed = false;
-            }
         }
     }
 

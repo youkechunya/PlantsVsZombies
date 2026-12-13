@@ -67,6 +67,9 @@ public class ChangeMap : MonoBehaviour
 
     public void Change()
     {
+        if (!LevelManager.Instance.IsStart)
+            return;
+
         if (LevelRecorder.Instance.CurrentMap < LevelManager.Instance.levelConfig.mapConfig.maps.Count - 1)
         {
             LevelRecorder.Instance.CurrentMap++;

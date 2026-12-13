@@ -28,7 +28,7 @@ public class FootballZombie : BaseZombie
         if (Elite && firstAttack == 0)
         {
             firstAttack++;
-            damageableObject.TakeDamage(gameObject, damageableObject.Health, transform.position, DamageType.Physics);
+            damageableObject.TakeDamage(gameObject, 9999999, transform.position, DamageType.Physics);
         }
         else
         {

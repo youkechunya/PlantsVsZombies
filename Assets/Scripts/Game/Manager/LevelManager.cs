@@ -1,4 +1,5 @@
-﻿using DG.Tweening;
+﻿#region using
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+#endregion
 
 public class LevelManager : MonoBehaviour
 {
@@ -26,9 +28,10 @@ public class LevelManager : MonoBehaviour
 
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed += OnShowHealthBar;
         GameEvents.OnGameStart += GameStart;
-        GameEvents.OnGameStart += ZombieSpawner;
+        GameEvents.OnGameStart += ZombieSpawnerSummon;
     }
 
+    #region UI
     /// <summary>
     /// 传送带
     /// </summary>
@@ -41,6 +44,33 @@ public class LevelManager : MonoBehaviour
     /// 种子选取槽
     /// </summary>
     public RectTransform seedChooser;
+    /// <summary>
+    /// 游戏结束界面
+    /// </summary>
+    [SerializeField] private GameObject gameOverBoard;
+    /// <summary>
+    /// 开始按钮
+    /// </summary>
+    [SerializeField] private StartButton startButton;
+    /// <summary>
+    /// 时缓按钮
+    /// </summary>
+    [SerializeField] private Button timeDecelerationButton;
+    /// <summary>
+    /// 血量显示按钮
+    /// </summary>
+    [SerializeField] private Button showHealthBarButton;
+
+    [SerializeField] private Canvas levelCanvas;
+
+    [SerializeField] private GameObject plantUI;
+    [SerializeField] private GameObject zombieUI;
+    [SerializeField] private GameObject nextMapButton;
+
+    [SerializeField] private GameObject poolShadow;
+
+    [SerializeField] private LevelInfo levelInfo;
+    #endregion
 
     /// <summary>
     /// 网格，用于运行时给 GridManager 赋值 grid
@@ -56,11 +86,6 @@ public class LevelManager : MonoBehaviour
     }
 
     public bool inStartAnimating;
-
-    /// <summary>
-    /// 游戏结束界面
-    /// </summary>
-    [SerializeField] private GameObject gameOverBoard;
 
     /// <summary>
     /// 初始植物列表
@@ -134,19 +159,6 @@ public class LevelManager : MonoBehaviour
 
     public Light2D ambientLighting;
 
-    /// <summary>
-    /// 开始按钮
-    /// </summary>
-    [SerializeField] private StartButton startButton;
-    /// <summary>
-    /// 时缓按钮
-    /// </summary>
-    [SerializeField] private Button timeDecelerationButton;
-    /// <summary>
-    /// 血量显示按钮
-    /// </summary>
-    [SerializeField] private Button showHealthBarButton;
-
     private Coroutine selectedSeedCoroutine;
 
     public bool selectedSeed;
@@ -156,7 +168,7 @@ public class LevelManager : MonoBehaviour
     /// 副官
     /// </summary>
     public AdjutantType adjutant;
-    private Color adjutantColor;
+    public Color adjutantColor;
 
     [SerializeField] private Transform map;
     public Dictionary<int, GameObject> rows = new();
@@ -166,38 +178,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject defaultParachSeed;
     [SerializeField] private SeedData rainSeed;
 
-    [SerializeField] private Canvas levelCanvas;
-
-    [SerializeField] private GameObject plantUI;
-    [SerializeField] private GameObject zombieUI;
-    [SerializeField] private GameObject nextMapButton;
-
-    private int currentWave;
-    /// <summary>
-    /// 用于触发增援植物
-    /// </summary>
-    public int CurrentWave
-    {
-        get => currentWave;
-        set
-        {
-            currentWave = value;
-
-            if (levelConfig.reinforcementPlants.Count == 0 || reforcementCount >= levelConfig.reinforcementPlants.Count)
-                return;
-
-            if (currentWave == levelConfig.reinforcementPlants[reforcementCount].wave)
-            {
-                ReforcementPlant(levelConfig.reinforcementPlants[reforcementCount].plants);
-                if (levelConfig.reinforcementPlants[reforcementCount].adjutantText.Length > 0)
-                {
-                    AudioManager.Instance.adjutant.PlaySound(AdjutantSound.ReinforcementsHaveArrived);
-                    StartCoroutine(ShowText(levelConfig.reinforcementPlants[reforcementCount].adjutantText, adjutantColor));
-                }
-                reforcementCount++;
-            }
-        }
-    }
     private int reforcementCount = 0;
 
     public bool eliteReverseTeamEffect;
@@ -227,12 +207,9 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TMP_Text houseHealthText;
     private const int enterHousePayForPlant = 1000;
 
-    [SerializeField] private GameObject poolShadow;
-
-    [SerializeField] private LevelInfo levelInfo;
-
     [SerializeField] private Material backgroundMaterial;
 
+    #region 初始化
     private void OnEnable()
     {
         // 注册事件
@@ -267,8 +244,16 @@ public class LevelManager : MonoBehaviour
                 AudioManager.Instance.bgmPlayer.PlayMusic(levelConfig.selectMusic, true, true);
 
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
-            TextController.Instance.ShowText($"当前难度：{DifficultManager.Instance.GetCurrentDifficultConfig().difficultName}",
-                DifficultManager.Instance.GetCurrentDifficultConfig().color);
+
+            if (levelConfig.taskBrief != null)
+            {
+                if (levelConfig.taskBrief.location.Trim() != null || levelConfig.taskBrief.date.Trim() != null)
+                {
+                    TextController.Instance.ShowText($"- {levelConfig.taskBrief.location}，{levelConfig.taskBrief.date}", adjutantColor);
+                }
+            }
+
+            TextController.Instance.ShowText($"当前难度：{DifficultManager.Instance.GetCurrentDifficultConfig().difficultName}", adjutantColor);
             StartSeedSelection();
         }
 
@@ -278,6 +263,26 @@ public class LevelManager : MonoBehaviour
             {
                 Instantiate(levelMechanism);
             }
+        }
+
+        if (levelConfig.reinforcementPlants.Count > 0)
+            zombieSpawner.OnWaveChanged += RainforcePlant;
+    }
+
+    private void RainforcePlant()
+    {
+        if (reforcementCount >= levelConfig.reinforcementPlants.Count)
+            return;
+
+        if (ZombieSpawner.Instance.Wave == levelConfig.reinforcementPlants[reforcementCount].wave)
+        {
+            ReforcementPlant(levelConfig.reinforcementPlants[reforcementCount].plants);
+            if (levelConfig.reinforcementPlants[reforcementCount].adjutantText.Length > 0)
+            {
+                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.ReinforcementsHaveArrived);
+                StartCoroutine(ShowText(levelConfig.reinforcementPlants[reforcementCount].adjutantText, adjutantColor));
+            }
+            reforcementCount++;
         }
     }
 
@@ -304,6 +309,7 @@ public class LevelManager : MonoBehaviour
         zombieSpawner.LevelConfig = levelConfig;
         SunManager.Instance.Config = levelConfig;
         startButton.levelConfig = levelConfig;
+        TextController.Instance.LevelConfig = levelConfig;
         LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
         recorder.Initialized(levelConfig);
     }
@@ -485,6 +491,15 @@ public class LevelManager : MonoBehaviour
             selectedSeedCoroutine = StartCoroutine(UnSelectedSeed());
         }
     }
+    #endregion
+
+    private void Update()
+    {
+        if (Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            CompletedGameDirect(gameObject);
+        }
+    }
 
     private void OnDestroy()
     {
@@ -499,7 +514,7 @@ public class LevelManager : MonoBehaviour
         GameEvents.OnSunManagerInitial -= NatureSunSpawn;
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed -= OnShowHealthBar;
         GameEvents.OnGameStart -= GameStart;
-        GameEvents.OnGameStart -= ZombieSpawner;
+        GameEvents.OnGameStart -= ZombieSpawnerSummon;
 
         CleanupZombieEvents();
         StopAllCoroutines();
@@ -572,7 +587,7 @@ public class LevelManager : MonoBehaviour
             seedBank.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
     }
 
-    public void ZombieSpawner()
+    public void ZombieSpawnerSummon()
     {
         zombieSpawner.SummonZombie();
     }
@@ -593,6 +608,7 @@ public class LevelManager : MonoBehaviour
             if (GameState.PlayerFaction == GameFaction.Zombie && plantCommanderDie)
                 return;
 
+            Debug.Log(collision.name + "进家");
             HouseHealth--;
             if (HouseHealth <= 0)
             {
@@ -794,10 +810,10 @@ public class LevelManager : MonoBehaviour
                     break;
                 }
 
-                randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
-                float randomX = UnityEngine.Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x,
+                randomMap = Random.Range(0, levelConfig.gridConfig.grids.Count);
+                float randomX = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x,
                     levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x);
-                float randomY = UnityEngine.Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.y,
+                float randomY = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.y,
                     levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y);
                 cellPosition = GridManager.grid.WorldToCell(new(randomX, randomY));
                 retryCount++;
@@ -947,7 +963,7 @@ public class LevelManager : MonoBehaviour
 
     public GameObject InitialDisposableSeed(SeedData seedData, int rank, bool isRainSeed)
     {
-        GameObject seed = Instantiate(defaultDisposableSeed, seedRoot.transform);
+        GameObject seed = Instantiate(defaultDisposableSeed, levelCanvas.transform);
         seed.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
         seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
         seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);

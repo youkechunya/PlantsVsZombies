@@ -109,7 +109,6 @@ public class WallNut : BasePlant
             UpdateSpeed();
         }
         base.TakeDamage(attacker, damage, hitPoint, damageType);
-
         if (LevelRecorder.Instance.plantCommander != null)
         {
             LevelRecorder.Instance.plantCommander.PlantGetContribution(CellPosition, damage);

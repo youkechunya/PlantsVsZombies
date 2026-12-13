@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.Rendering;
 
 public class Pumpkin : WallNut
 {
@@ -47,7 +46,7 @@ public class Pumpkin : WallNut
 
     public override void InstantDead(GameObject attacker)
     {
-        if (Elite && OnSavePosition())
+        if (Elite && OnSavePosition() && protectedPlant != null)
             return;
 
         base.InstantDead(attacker);

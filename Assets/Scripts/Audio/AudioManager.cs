@@ -91,13 +91,8 @@ public class AudioManager : MonoBehaviour
         {
             AudioClip clip = loadedClips[i];
             if (!audioDict.TryAdd(clip.name, clip))
-            {
                 Debug.LogWarning($"重复音效名称: {clip.name}");
-            }
-            Debug.Log($"注册 {clip.name} 音效。");
         }
-
-        Debug.Log($"AudioManager 初始化完成，共注册 {audioDict.Count} 个音效。");
     }
 
     /// <summary>

@@ -85,7 +85,7 @@ public class BungiZombie : BaseZombie
                 for (int j = 0; j <= 4; j++)
                 {
                     cell = new Vector3Int(i, j);
-                    if (GridManager.Instance.GetAnyPlant(cell))
+                    if (GridManager.Instance.ExistAnyPlant(cell))
                         plants.Add(cell);
                 }
             }
@@ -110,6 +110,7 @@ public class BungiZombie : BaseZombie
         }
         Vector3 targetPosition = moveToPosition + new Vector3(0, 9);
         targetObj = ObjectPool.Instance.GetFromPool(target.name);
+        targetObj.GetComponent<SpriteRenderer>().sortingOrder = Row * Util.eachRowSortingOrder;
         targetObj.transform.position = targetPosition;
         transform.position = targetPosition;
         // 标靶下落
@@ -143,6 +144,7 @@ public class BungiZombie : BaseZombie
         }
         Vector3 targetPosition = moveToPosition + new Vector3(0, 9);
         targetObj = ObjectPool.Instance.GetFromPool(target.name);
+        targetObj.GetComponent<SpriteRenderer>().sortingOrder = Row * Util.eachRowSortingOrder;
         targetObj.transform.position = targetPosition;
         transform.position = targetPosition;
         int randomZombie = Random.Range(0, zombieDatas.Count);
@@ -221,7 +223,7 @@ public class BungiZombie : BaseZombie
 
     public void Move()
     {
-        BasePlant plant = GridManager.Instance.GetAnyPlant(cellPosition);
+        BasePlant plant = GridManager.Instance.GetPlant(cellPosition);
         if (plant != null)
         {
             plant.Pause = true;
@@ -247,6 +249,8 @@ public class BungiZombie : BaseZombie
 
     protected override void Update()
     {
+        base.Update();
+
         if (!elite)
             return;
 

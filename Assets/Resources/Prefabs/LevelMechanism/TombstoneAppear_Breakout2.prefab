@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   originActive: 0
-  changeWave: 34
+  changeWave: 44
   mapIndex: 1
   leftCol: 2
   rightCol: 8

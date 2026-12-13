@@ -317,7 +317,6 @@ public class ZombieSpawner : MonoBehaviour
             }
             // 进行当前一波
             Wave++;
-            LevelManager.Instance.CurrentWave++;
 
             // 墓碑生成判定
             // 先判断是否自然生成
@@ -702,10 +701,9 @@ public class ZombieSpawner : MonoBehaviour
 
         // 关卡动态倍率
         floatLevelCap *= spawnMagnification;
-        
+
         levelCap = (int)floatLevelCap;
 
-        // 保底额度
         levelCap += levelConfig.originLevelCap;
 
         // 钱箱子额度
@@ -715,8 +713,9 @@ public class ZombieSpawner : MonoBehaviour
             getMoneyTimes = 0;
         }
 
-        // 保底 1 点
-        levelCap = Mathf.Max(1, levelCap);
+        int atLeast = levelConfig.originLevelCap > 0 ? levelConfig.originLevelCap : 1;
+        // 保底额度
+        levelCap = Mathf.Max(atLeast, levelCap);
     }
 
     /// <summary>
@@ -858,6 +857,38 @@ public class ZombieSpawner : MonoBehaviour
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
+        OnSpawnNewZombie(newZombie);
+        if (LevelRecorder.Instance != null)
+            LevelRecorder.Instance.AddZombie(spawnRow, zombie);
+
+        eachRowCount[rowDict[spawnRow]]++;
+    }
+
+    public void SpawnZombie(string zombieName, int spawnRow, Vector3 position, int randomRank)
+    {
+        GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
+        BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
+        zombie.PlayerSpawn = true;
+        zombie.Row = spawnRow;
+        zombie.UpdateSortingLayer();
+        int mapIndex = Util.GetRowInMapIndex(spawnRow, levelConfig.gridConfig);
+        // 在当前地图的行信息
+        int mapRow = spawnRow - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
+        Vector3 spawnPosition = new(position.x, levelConfig.gridConfig.grids[mapIndex].TopRowY - mapRow * levelConfig.gridConfig.grids[mapIndex].EachRowOffset);
+        if (zombie is BungiZombie bungiZombie)
+        {
+            // 世界坐标 → 格子坐标，行号强制用本次生成的行
+            Vector3Int targetCell = GridManager.WorldToCell(position, mapIndex);
+            int minCol = levelConfig.gridConfig.grids[mapIndex].topLeftCorner.y;
+            int maxCol = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
+
+            bungiZombie.CellPosition = new Vector3Int(
+                Mathf.Clamp(targetCell.x, minCol, maxCol),
+                spawnRow);
+        }
+        newZombie.transform.position = spawnPosition + zombie.spawnOffset;
+        zombie.WaitingStart = false;
+        newZombie.GetComponent<VeterancySystem>().OriginRank(randomRank);
         OnSpawnNewZombie(newZombie);
         if (LevelRecorder.Instance != null)
             LevelRecorder.Instance.AddZombie(spawnRow, zombie);

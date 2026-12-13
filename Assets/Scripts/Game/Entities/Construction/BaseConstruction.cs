@@ -16,6 +16,13 @@ public class BaseConstruction : BaseCharacter
             ChangeCellEvent();
         }
     }
+
+    protected override void ExtraInitialized()
+    {
+        base.ExtraInitialized();
+        Controllable = false;
+    }
+
     protected virtual void ChangeCellEvent() { }
 
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)

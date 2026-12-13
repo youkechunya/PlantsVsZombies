@@ -1,6 +1,4 @@
-﻿using UnityEngine;
-
-public class Pot : BaseGroundPlant
+﻿public class Pot : BaseGroundPlant
 {
     protected bool plantOriginFirepower;
     protected bool plantOriginArmor;

@@ -218,14 +218,11 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     /// </summary>
     public virtual void FinishSelected()
     {
-        if (currentPlantTip != null)
-        {
-            // 放置成功的 tip 会自己回收，只有还没放置的残留才需要取消
-            if (!currentPlantTip.Placed)
-                currentPlantTip.Cancel();
+        BaseTip tip = currentPlantTip;
+        currentPlantTip = null;
 
-            currentPlantTip = null;
-        }
+        if (tip != null && !tip.Placed)
+            tip.Cancel();
 
         isSelected = false;
         isSpawning = false;

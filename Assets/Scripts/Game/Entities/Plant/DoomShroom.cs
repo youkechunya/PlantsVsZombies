@@ -53,26 +53,16 @@ public class DoomShroom : CharredPlant
         }
 
         // 对格子所有植物的伤害判定
-        BasePlant basePlant = GridManager.Instance.GetAnyPlant(CellPosition);
-        do
+        var plants = GridManager.Instance.GetAllPlantWillBeAttackInGround(CellPosition);
+        if (plants != null && plants.Count > 0)
         {
-            if (basePlant == null)
-                break;
-            if (basePlant.IsInvincible)
-                break;
-            if (basePlant.ForceProtecting)
-                break;
-
-            if (basePlant is CharredPlant || basePlant is IceShroom)
+            foreach (var plant in plants)
             {
-                basePlant.InstantDead(gameObject);
+                if (plant == null)
+                    continue;
+                plant.InstantDead(gameObject);
             }
-            else
-            {
-                basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, DamageType.Physics);
-            }
-            basePlant = GridManager.Instance.GetAnyPlantExclude(CellPosition, this);
-        } while (basePlant != null);
+        }
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         GridManager.Instance.AddCrater(CellPosition);
         GameEvents.OnReturnToPool(gameObject.name, gameObject);

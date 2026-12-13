@@ -6,7 +6,7 @@ public class Cattail : StraightShotPlant
     protected override bool Detected(Vector2 dir)
     {
         var list = detector.DetectInCircle(
-            new DetectParams(transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, AntiAirAndGround),
+            new DetectParams(transform.position, transform.right, detectedRange, -1, enemyLayer, false, DivingDetect, AntiAirAndGround),
             belongMap);
         return list != null && list.Count != 0;
     }
@@ -23,7 +23,7 @@ public class Cattail : StraightShotPlant
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(-1, gameObject, track: true);
+            projectile.InitializedProjectile(-1, gameObject, track: true, antiAirAndGround: true);
         }
     }
 

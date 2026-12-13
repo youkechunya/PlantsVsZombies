@@ -45,6 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   originActive: 0
-  changeWave: 30
+  changeWave: 35
   rainColor: {r: 0.5698112, g: 0.5698112, b: 0.5698112, a: 1}
   turningTimer: 3

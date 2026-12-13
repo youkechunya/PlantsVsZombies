@@ -1,8 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class FrameProjectile : BaseProjectile
 {
-    protected float existTime = 3f;
+    protected float existTime = 1f;
     protected float currentTime = 0;
     protected bool attacking;
 

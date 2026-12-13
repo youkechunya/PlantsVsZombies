@@ -23,6 +23,7 @@ public class GargantuarZombie : BaseZombie
     [SerializeField] protected Transform explosionPosition;
 
     [SerializeField] protected GameObject impPrefab;
+    protected bool throwAnimate;
     protected bool throwedImp;
 
     [SerializeField] protected SpriteRenderer telephonepole;
@@ -40,6 +41,7 @@ public class GargantuarZombie : BaseZombie
         attackSound = "gargantuar_thump";
         targetEnemy = null;
         throwedImp = false;
+        throwAnimate = false;
         int impLayer = animator.GetLayerIndex("Imp");
         animator.SetLayerWeight(impLayer, 1);
         int randomTelephonepole = Random.Range(0, telephonepoleSprite.Length);
@@ -52,11 +54,11 @@ public class GargantuarZombie : BaseZombie
 
         if (transform.position.x <= 2.25f)
             return;
-        if (throwedImp)
+        if (throwAnimate)
             return;
         if (health < maxHealth.GetValue() / 2)
         {
-            throwedImp = true;
+            throwAnimate = true;
             animator.SetTrigger("Throw");
         }
     }
@@ -65,8 +67,8 @@ public class GargantuarZombie : BaseZombie
     {
         if (!throwedImp)
         {
-            int nauseousLayer = animator.GetLayerIndex("Imp");
-            animator.SetLayerWeight(nauseousLayer, 0);
+            int impLayer = animator.GetLayerIndex("Imp");
+            animator.SetLayerWeight(impLayer, 0);
         }
         // 如果是被灰烬植物秒杀
         if (charred)
@@ -91,25 +93,19 @@ public class GargantuarZombie : BaseZombie
         if (targetEnemy == null || damageableObject == null)
             return;
 
-        if (damageableObject is BasePlant plant)
+        if (damageableObject is BasePlant targetPlant)
         {
             // 对格子所有植物的伤害判定
-            BasePlant basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
-            int guard = 0;
-            do
+            var plants = GridManager.Instance.GetAllPlantWillBeAttackInGround(targetPlant.CellPosition);
+            if (plants != null && plants.Count > 0)
             {
-                if (++guard > 8)
-                    break;
-                if (basePlant == null)
-                    break;
-                if (basePlant.IsInvincible)
-                    break;
-                if (basePlant.ForceProtecting)
-                    break;
-
-                basePlant.TakeDamage(gameObject, basePlant.Health, transform.position, DamageType.Physics);
-                basePlant = GridManager.Instance.GetAnyPlant(plant.CellPosition);
-            } while (basePlant != null);
+                foreach (var plant in plants)
+                {
+                    if (plant == null)
+                        continue;
+                    plant.TakeDamage(gameObject, 9999999, transform.position, DamageType.Physics);
+                }
+            }
 
             if (Elite)
             {
@@ -144,20 +140,21 @@ public class GargantuarZombie : BaseZombie
 
     public virtual void SpawnImp()
     {
+        throwedImp = true;
         GameObject zombie = ObjectPool.Instance.GetFromPool(impPrefab.name);
         Vector3 spawnPoint = transform.position + new Vector3(-2.2f, 0.35f);
         spawner.OnSpawnNewZombie(zombie);
         ImpZombie zombieConfig = zombie.GetComponent<ImpZombie>();
-        zombieConfig.BeThrowed();
         zombieConfig.UpdateSortingLayer();
         zombieConfig.Row = Row;
         zombieConfig.OriginRank = GetRank();
         zombieConfig.WaitingStart = false;
+        zombieConfig.BeThrowed();
         if (upgradeCount >= 1)
             zombieConfig.gargantuar = this;
         zombie.transform.position = spawnPoint;
-        float offset = Random.Range(-0.25f, 0.1f);
-        zombie.transform.DOMoveX(transform.position.x - 3.75f + offset, 0.5f).SetLink(gameObject);
+        float offset = Random.Range(-0.7f, 0f);
+        zombie.transform.DOMoveX(offset, 0.3f).SetLink(gameObject);
         animator.SetBool("ThrowedImp", throwedImp);
     }
 

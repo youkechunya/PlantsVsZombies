@@ -59,7 +59,7 @@ public class PolevaulterZombie : BaseZombie
             if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
                 return;
 
-            var cell = GridManager.Instance.GetAnyPlant(plant.CellPosition);
+            var cell = GridManager.Instance.GetPlant(plant.CellPosition);
             jumpable = cell != null && !cell.tallWall;
         }
         else if (character is BaseZombie zombie && zombie != null)

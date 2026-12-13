@@ -16,6 +16,8 @@ public class BaseGroundPlant : BasePlant
         {
             if (value == null)
                 RemovePlantEvent();
+            if (value == this)
+                return;
             plant = value;
             if (plant != null)
             {

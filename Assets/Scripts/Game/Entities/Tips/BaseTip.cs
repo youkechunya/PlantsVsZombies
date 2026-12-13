@@ -10,6 +10,11 @@ public class BaseTip : MonoBehaviour, IReturnable
     protected SpriteRenderer spriteRenderer;
 
     /// <summary>
+    /// 种子脚本
+    /// </summary>
+    protected Seed seed;
+
+    /// <summary>
     /// 最大鼠标偏移位置（判断是否在屏幕内）
     /// </summary>
     protected const float MAX_POSITION_MAGNITUDE = 100f;
@@ -296,6 +301,17 @@ public class BaseTip : MonoBehaviour, IReturnable
         }
         tips.Clear();
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
+    }
+
+    protected void SeedFinishSelected()
+    {
+        Seed current = seed;
+        seed = null;
+
+        if (current != null)
+            current.FinishSelected();
+
+        LevelManager.Instance.selectedSeed = false;
     }
 
     public virtual void Cancel()

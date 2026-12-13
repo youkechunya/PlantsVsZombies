@@ -328,19 +328,19 @@ public class WheelBarrow : Prop
         RefreshFocus();
         UpdateCellPosition();
 
-        if (currentPlant == null || tip == null || !isPick || !GridManager.Instance.CheckLegalGrid(cellPosition))
+        if (currentPlant == null || tip == null || !isPick)
             return;
 
-        currentPlant.RestoreLight();
-        if (CanPlacePlant())
+        // 点到不能种植的地方 → 跟电脑右键一样取消
+        if (!GridManager.Instance.CheckLegalGrid(cellPosition) ||
+            !GridManager.Instance.PlantPlaceable(currentPlant, cellPosition, false))
         {
-            ExecutePlacePlant();
-
+            CancelEvent();
             return;
         }
 
-        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.CannotDeployHere);
-        AudioManager.Instance.sfxPool.PlaySFX("buzzer");
+        currentPlant.RestoreLight();
+        ExecutePlacePlant();
     }
 
     /// <summary>
@@ -356,6 +356,10 @@ public class WheelBarrow : Prop
     /// </summary>
     private void ExecutePlacePlant()
     {
+        // 先更新植物的格子坐标，否则搬运之后它仍然带着旧格子的 CellPosition，
+        // 后续挂底盘、死亡清理都会按旧格子算，引用就错位了
+        currentPlant.CellPosition = cellPosition;
+
         GridManager.Instance.UpdateGridAfterPlacePlant(currentPlant, cellPosition, true);
         HandlePlaceSpecialEffect();
         // 处理睡莲关系
@@ -421,14 +425,19 @@ public class WheelBarrow : Prop
     /// </summary>
     private void AttachToBaseGroundPlant()
     {
+        if (PlantRules.groundPlant.Contains(currentPlant.plantType))
+            return;
+
         if (PlantRules.cannotAttachToBaseGroundPlant.Contains(currentPlant.plantType))
             return;
+
         BaseGroundPlant baseGroundPlant = GridManager.Instance.GetGroundPlant(cellPosition);
-        if (baseGroundPlant != null)
-        {
-            baseGroundPlant.Plant = currentPlant;
-            currentPlant.baseGroundPlant = baseGroundPlant;
-        }
+
+        if (baseGroundPlant == null || baseGroundPlant == currentPlant)
+            return;
+
+        baseGroundPlant.Plant = currentPlant;
+        currentPlant.baseGroundPlant = baseGroundPlant;
     }
 
     /// <summary>

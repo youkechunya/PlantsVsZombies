@@ -44,5 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8bbf2f7709a5e44eab10c15a293c79c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  changeWave: 30
+  originActive: 0
+  changeWave: 35
   magnification: 5

@@ -3,11 +3,6 @@ using UnityEngine;
 
 public class ZombieTip : BaseTip
 {
-    /// <summary>
-    /// 种子脚本
-    /// </summary>
-    private Seed seed;
-
     private BaseZombie baseZombie;
     private ZombieType zombieType;
 
@@ -147,29 +142,6 @@ public class ZombieTip : BaseTip
         if (ZombieRules.limitExistZombie.ContainsKey(baseZombie.zombieType))
             GameState.AddLimitExistZombie(baseZombie.zombieType);
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
-    }
-
-    private void SeedFinishSelected()
-    {
-        if (seed != null)
-        {
-            seed.FinishSelected();
-            seed = null;
-        }
-
-        if (LevelManager.Instance != null)
-        {
-            LevelManager.Instance.selectedSeed = false;
-        }
-        else
-        {
-            Debug.LogWarning("LevelManager.Instance 为 null，无法设置 selectedSeed");
-            var levelManager = FindObjectOfType<LevelManager>();
-            if (levelManager != null)
-            {
-                levelManager.selectedSeed = false;
-            }
-        }
     }
 
     public override void Cancel()

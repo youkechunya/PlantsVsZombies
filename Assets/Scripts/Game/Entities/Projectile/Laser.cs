@@ -105,7 +105,18 @@ public class Laser : MonoBehaviour
         this.damage = damage;
         this.target = target.GetComponent<DamageableObject>();
         transform.position = Vector2.zero;
-        Vector2 endPosition = this.target is BaseZombie zombie ? zombie.centerPoint.position : target.transform.position;
+        Vector2 endPosition;
+        if (this.target is BaseZombie zombie)
+        {
+            if (zombie.centerPoint != null)
+                endPosition = zombie.centerPoint.position;
+            else
+                endPosition = zombie.transform.position;
+        }
+        else
+        {
+            endPosition = target.transform.position;
+        }
         line.SetPosition(0, startPosition);
         line.SetPosition(1, endPosition);
 

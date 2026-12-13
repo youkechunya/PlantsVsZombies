@@ -35,7 +35,8 @@ public class BaseCharacter : DamageableObject
         set
         {
             isDead = value;
-            controllable = false;
+            if (value)
+                Controllable = false;
         }
     }
 
@@ -67,10 +68,18 @@ public class BaseCharacter : DamageableObject
     /// </summary>
     [HideInInspector] public Transform mainPoint;
 
+    private bool controller = true;
     /// <summary>
     /// 是否可被控制
     /// </summary>
-    public bool controllable = true;
+    public bool Controllable
+    {
+        get => controller;
+        set
+        {
+            controller = value;
+        }
+    }
 
     [HideInInspector] public BuffManager buffManager;
 
@@ -125,10 +134,6 @@ public class BaseCharacter : DamageableObject
         set
         {
             elite = value;
-            if (elite)
-            {
-                controllable = false;
-            }
             SpecialEffect();
         }
     }
@@ -266,7 +271,6 @@ public class BaseCharacter : DamageableObject
             tag = Util.plantTag;
             enemyLayer = Util.zombieLayer;
             transform.rotation = Quaternion.Euler(0, 180, 0);
-            controllable = false;
             OnBewitched?.Invoke();
         }
         else
@@ -493,7 +497,7 @@ public class BaseCharacter : DamageableObject
     {
         OnDeath = null;
         transform.localScale = originSize * Vector3.one;
-        controllable = true;
+        Controllable = true;
         veterancySystem.enabled = false;
         if (veterancySystem.OnVeterancyUp != null)
         {
@@ -513,6 +517,7 @@ public class BaseCharacter : DamageableObject
 
         Elite = false;
         IsDead = false;
+        Controllable = true;
         ForceProtecting = false;
         fragile = false;
         radiance = false;
@@ -543,9 +548,6 @@ public class BaseCharacter : DamageableObject
         // 启用资历脚本
         veterancySystem.enabled = true;
         upgradeCount = 0;
-
-        // 可被控制
-        controllable = !Elite;
 
         // 注册事件
         if (veterancySystem.OnVeterancyUp == null)
@@ -609,6 +611,8 @@ public class BaseCharacter : DamageableObject
 
         IsDead = true;
 
+        OnDeath?.Invoke();
+
         buffManager.RemoveAllBuff();
 
         if (attacker == null)
@@ -623,8 +627,6 @@ public class BaseCharacter : DamageableObject
             if (GameState.PlayerFaction == GameFaction.Zombie || LevelManager.Instance.levelConfig.zombieCommanderAppear)
                 Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 4);
         }
-
-        OnDeath?.Invoke();
 
         if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
         {

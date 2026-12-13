@@ -80,7 +80,13 @@ public class Trophy : MonoBehaviour
         else
         {
             LevelPackage levelPackage = GlobalManager.Instance.currentLevelPackage;
-            levelPackage.levelConfig = LevelManager.Instance.levelConfig.nextLevelConfig;
+            LevelConfig next = LevelManager.Instance.levelConfig.nextLevelConfig;
+
+            levelPackage.levelConfig = next;
+
+            if (next.factionConfig != null)
+                levelPackage.factionConfig = next.factionConfig;
+
             SceneManager.LoadSceneAsync(LoadingManager.GAME);
         }
     }

@@ -64,6 +64,9 @@ public class BuffManager : MonoBehaviour
 
     public void AddBuff(BuffType buffType, BaseCharacter caster)
     {
+        if (!character.Controllable)
+            return;
+
         if (!CanApplyBuff(buffType))
             return;
 
@@ -154,19 +157,6 @@ public class BuffManager : MonoBehaviour
         MarkColorDirty();
     }
 
-    public bool ExistBuff(BuffType buffType)
-    {
-        var targetBuff = BuffLibrary.GetBuff(buffType);
-        if (targetBuff == null) return false;
-
-        foreach (var buff in activeBuffs)
-        {
-            if (buff.buffData == targetBuff)
-                return true;
-        }
-        return false;
-    }
-
     private void MarkColorDirty()
     {
         colorDirty = true;
@@ -183,5 +173,26 @@ public class BuffManager : MonoBehaviour
             character.UpdateColor(finalColor);
         }
         colorDirty = false;
+    }
+
+    /// <summary>
+    /// 颜色判定：层数不够的 buff 不算生效
+    /// </summary>
+    public bool ExistBuff(BuffType buffType)
+    {
+        var targetBuff = BuffLibrary.GetBuff(buffType);
+        if (targetBuff == null) return false;
+
+        for (int i = 0; i < activeBuffs.Count; i++)
+        {
+            var buff = activeBuffs[i];
+
+            if (buff.buffData != targetBuff)
+                continue;
+
+            return buff.Layer >= buff.buffData.displayMinLayer;
+        }
+
+        return false;
     }
 }

@@ -21,8 +21,18 @@ public class SpikeRock : Caltrop
         RaycastHit2D[] hits = Physics2D.BoxCastAll(transform.position + offset, boxSize, 0, transform.up, upDistance, enemyLayer);
         foreach (var hit in hits)
         {
+            if (hit.collider == null)
+                continue;
+
             if (hit.collider.TryGetComponent(out BaseCharacter character))
+            {
+                if (character == null)
+                    continue;
+                if (character.Row != row)
+                    continue;
+
                 character.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
+            }
         }
         if (veterancySystem.Rank >= 2)
         {

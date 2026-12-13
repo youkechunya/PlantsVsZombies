@@ -19,7 +19,7 @@ public class StraightShotPlant : AttackerPlant
         BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
         if (projectile != null)
         {
-            projectile.InitializedProjectile(Row, gameObject);
+            projectile.InitializedProjectile(Row, gameObject, antiAirAndGround: AntiAirAndGround);
         }
     }
 }

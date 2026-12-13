@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Ice : MonoBehaviour
 {
-    public LineRenderer line;
+    [HideInInspector] public LineRenderer line;
 
     [SerializeField] private float returnDuration;
     public float ReturnDuration
@@ -28,7 +28,7 @@ public class Ice : MonoBehaviour
 
     private int belongMapIndex;
 
-    public GameObject iceCap;
+    [HideInInspector] public GameObject iceCap;
 
     private void Update()
     {
@@ -43,6 +43,12 @@ public class Ice : MonoBehaviour
         {
             GridManager.Instance.RemoveIce(new Vector3Int(i, Row));
         }
-        Destroy(gameObject);
+        ResetIce();
+    }
+
+    public void ResetIce()
+    {
+        line.SetPosition(1, line.GetPosition(0));
+        iceCap.transform.position = line.GetPosition(0);
     }
 }
