@@ -166,12 +166,11 @@ public class ObjectPool : MonoBehaviour
             {
             $"Prefabs/ConstructionTip/{normalizedKey}",
             $"Prefabs/Construction/{normalizedKey}",
-            $"Prefabs/Unit/{normalizedKey}",
             $"Prefabs/PlantTip/{normalizedKey}",
             $"Prefabs/Plant/{normalizedKey}",
             $"Prefabs/ZombieTip/{normalizedKey}",
             $"Prefabs/Zombie/{normalizedKey}",
-            $"Prefabs/Projectile/{normalizedKey}",
+            $"Prefabs/Bullet/{normalizedKey}",
             $"Prefabs/RedAlert2/{normalizedKey}",
             $"Prefabs/RedAlert2/Skill/{normalizedKey}",
             $"Prefabs/Particle/{normalizedKey}",

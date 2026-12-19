@@ -65,7 +65,7 @@ public class Attribute
                     break;
             }
         }
-        _finalValue *= 1 + sumPercent;
+        _finalValue *= (1 + sumPercent);
         _finalValue *= multiple;
         finalValue = _finalValue;
     }

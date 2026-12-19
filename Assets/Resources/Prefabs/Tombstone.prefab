@@ -314,6 +314,7 @@ MonoBehaviour:
   - {fileID: 4359377191940448949, guid: 67608c97c8c50184680623a0e3f9afa7, type: 3}
   spawner: {fileID: 0}
   row: 0
+  mask: {fileID: 2138167719429303581}
 --- !u!95 &488533767792153544
 Animator:
   serializedVersion: 5
@@ -5195,7 +5196,7 @@ GameObject:
   - component: {fileID: 2138167719429303581}
   - component: {fileID: 6719641125338178466}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Mask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5210,8 +5211,8 @@ Transform:
   m_GameObject: {fileID: 4447039971350765857}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.021, y: 0.3736, z: 1.3960301}
-  m_LocalScale: {x: 1, y: 1.3953248, z: 1}
+  m_LocalPosition: {x: 0, y: 0.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 932587469042159297}

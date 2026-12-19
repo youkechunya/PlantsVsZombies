@@ -91,6 +91,16 @@ public class LevelRecorder : MonoBehaviour
 
     public Grid grid;
 
+    private int plantCount = 0;
+    public int PlantCount
+    {
+        get { return plantCount; }
+        set
+        {
+            plantCount = value;
+        }
+    }
+
     private void Update()
     {
         foreach (var item in rowInfos)

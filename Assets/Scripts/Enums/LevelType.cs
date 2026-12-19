@@ -1,7 +1,8 @@
-public enum LevelType
+﻿public enum LevelType
 {
     Advantage,
     MiniGame,
     Challenge,
-    Campaign
+    Campaign,
+    Survive
 }

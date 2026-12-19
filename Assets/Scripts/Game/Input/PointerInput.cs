@@ -26,6 +26,8 @@ public static class PointerInput
     /// </summary>
     public static bool PressedThisFrame { get; private set; }
 
+    private static bool pressConsumed;
+
     public static void Tick()
     {
         bool wasPressed = Pressed;
@@ -35,7 +37,8 @@ public static class PointerInput
         else
             TickPointer();
 
-        PressedThisFrame = Pressed && !wasPressed;
+        PressedThisFrame = Pressed && !wasPressed && !pressConsumed;
+        pressConsumed = false;
     }
 
     /// <summary>
@@ -127,6 +130,16 @@ public static class PointerInput
     {
         activeTouchId = -1;
         Pressed = false;
+        PressedThisFrame = false;
+    }
+
+    /// <summary>
+    /// 这次按下已经被别的交互消费掉（选道具、移动植物等），
+    /// 这一帧不要再让植物/僵尸把它当成点击
+    /// </summary>
+    public static void ConsumePress()
+    {
+        pressConsumed = true;
         PressedThisFrame = false;
     }
 }

@@ -24,7 +24,6 @@ public class ScreenFader : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
         SetAlpha(0f);
     }
 

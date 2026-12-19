@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class MercuryStrike : MonoBehaviour
@@ -27,7 +27,7 @@ public class MercuryStrike : MonoBehaviour
 
         if (owner != null)
             return;
-        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, explosionRange * 5);
+        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, explosionRange * 3);
         foreach (Collider2D coll in colls)
         {
             if (coll.TryGetComponent(out AthenaCannon athenaCannon))

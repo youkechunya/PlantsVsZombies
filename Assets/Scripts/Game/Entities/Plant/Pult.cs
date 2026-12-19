@@ -15,8 +15,8 @@ public class Pult : AttackerPlant
     protected override void SpawnProjectile()
     {
         GameObject bullet = ObjectPool.Instance.GetFromPool(currentProjectile.name);
-        BaseProjectile projectile = bullet.GetComponentInChildren<BaseProjectile>(true);
-        if (projectile != null)
+        BaseBullet baseBullet = bullet.GetComponentInChildren<BaseBullet>(true);
+        if (baseBullet != null)
         {
             Vector3 throwPosition;
             if (target != null)
@@ -32,7 +32,7 @@ public class Pult : AttackerPlant
             else
                 throwPosition = shootPoint.position;
             throwPosition.y -= 0.1f;
-            projectile.InitializedProjectile(Row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
+            baseBullet.InitializedProjectile(Row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
         }
     }
 

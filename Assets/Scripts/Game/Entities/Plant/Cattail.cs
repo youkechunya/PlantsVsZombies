@@ -20,7 +20,7 @@ public class Cattail : StraightShotPlant
         GameObject pea = ObjectPool.Instance.GetFromPool(currentProjectile.name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
-        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+        BaseBullet projectile = pea.GetComponentInChildren<BaseBullet>(true);
         if (projectile != null)
         {
             projectile.InitializedProjectile(-1, gameObject, track: true, antiAirAndGround: true);

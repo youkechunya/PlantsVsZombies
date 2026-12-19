@@ -58,15 +58,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "CameraSpeedUp",
-                    "type": "Button",
-                    "id": "a187f8f6-02a3-4a58-a20e-5db7fb6122a5",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -122,17 +113,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "SpeedDeceleration",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "ef2a8116-3fcb-40ef-baac-2094d571a20a",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraSpeedUp",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

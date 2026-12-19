@@ -57,7 +57,7 @@ public class BlizzardShooter : StraightShotPlant
                     targetPosition = zombie.centerPoint.transform.position;
                 else
                 {
-                    targetPosition = transform.position;
+                    targetPosition = zombie.transform.position;
                     targetPosition.x += detectedRange;
                 }
             }

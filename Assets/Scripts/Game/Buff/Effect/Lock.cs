@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(menuName = "PVZ/Buff/Lock")]
 public class Lock : BuffEffectAsset
@@ -23,7 +23,8 @@ public class Lock : BuffEffectAsset
         {
             deceleratedModifier = new(deceleratedPercent, modifierType, null);
             buff.target.defense.AddModifier(deceleratedModifier);
-            buff.target.BeLocked();
+            if (deceleratedPercent < 0)
+                buff.target.BeLocked();
         }
 
         public void OnLayerIncrease(BaseBuff buff)
@@ -34,7 +35,8 @@ public class Lock : BuffEffectAsset
         public void OnRemove(BaseBuff buff)
         {
             buff.target.defense.RemoveModifier(deceleratedModifier);
-            buff.target.CancelLocked();
+            if (deceleratedPercent < 0)
+                buff.target.CancelLocked();
         }
 
         public void OnTick(BaseBuff buff)

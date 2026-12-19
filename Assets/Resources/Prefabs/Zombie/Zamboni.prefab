@@ -568,12 +568,12 @@ MonoBehaviour:
   spawnOffset: {x: 0, y: 0.45, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
-  controllable: 1
   buffManager: {fileID: 0}
   slowable: 0
   frozenable: 0
   butteringable: 0
   bewitchedable: 1
+  poisonable: 1
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0

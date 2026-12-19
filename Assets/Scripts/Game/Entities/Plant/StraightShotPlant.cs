@@ -16,7 +16,7 @@ public class StraightShotPlant : AttackerPlant
         GameObject pea = ObjectPool.Instance.GetFromPool(currentProjectile.name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
-        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+        BaseBullet projectile = pea.GetComponentInChildren<BaseBullet>(true);
         if (projectile != null)
         {
             projectile.InitializedProjectile(Row, gameObject, antiAirAndGround: AntiAirAndGround);

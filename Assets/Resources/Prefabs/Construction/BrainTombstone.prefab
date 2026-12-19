@@ -73,7 +73,7 @@ SpriteRenderer:
   m_SortingLayerID: -439117075
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 727572850, guid: d723a32007c9e0a48a066a869ca9b7d8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 957cd2481718c214aa8a8f878c514304, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5923,12 +5923,12 @@ MonoBehaviour:
   spawnOffset: {x: -0.05, y: 0.1, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
-  controllable: 0
   buffManager: {fileID: 0}
   slowable: 0
   frozenable: 0
   butteringable: 0
   bewitchedable: 0
+  poisonable: 1
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0

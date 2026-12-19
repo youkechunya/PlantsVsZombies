@@ -100,7 +100,7 @@ public class ThreePeater : StraightShotPlant
             // 设置初始坐标和旋转角
             pea.transform.SetPositionAndRotation(new Vector2(x, shootPoint.position.y), Quaternion.identity);
             // 获取子弹脚本
-            BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+            BaseBullet projectile = pea.GetComponentInChildren<BaseBullet>(true);
             // 子弹所属行
             int projectileRow = 0;
             // 子弹需要被移动到的 y 坐标

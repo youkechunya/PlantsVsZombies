@@ -83,7 +83,7 @@ public class SplitPea : StraightShotPlant
         GameObject splitPea = ObjectPool.Instance.GetFromPool(this.splitPea.name);
         splitPea.transform.DOKill();
         splitPea.transform.SetPositionAndRotation(splitShootPoint.position, Quaternion.Euler(0, 180, 0));
-        BaseProjectile splitProjectile = splitPea.GetComponentInChildren<BaseProjectile>(true);
+        BaseBullet splitProjectile = splitPea.GetComponentInChildren<BaseBullet>(true);
         if (splitProjectile != null)
         {
             splitProjectile.InitializedProjectile(Row, gameObject);
@@ -113,7 +113,7 @@ public class SplitPea : StraightShotPlant
         }
         else if (upgradeCount == 1)
         {
-            currentProjectile = projectile[1];
+            splitPea = projectile[2];
         }
     }
 }

@@ -68,7 +68,7 @@ public class GlobalManager : MonoBehaviour
 
     private readonly int advantureLevelCount = 43;
     public bool[] advantureCompleted;
-    private readonly int miniGameCount = 19;
+    private readonly int miniGameCount = 20;
     public bool[] miniGameCompleted;
     private readonly int challengeCount = 14;
     public bool[] challengeCompleted;
@@ -160,6 +160,9 @@ public class GlobalManager : MonoBehaviour
     {
         InTheGame = false;
         transform.position = new Vector3(0, 0, 0);
+        pendingSwitch = false;
+        pendingLevelConfig = null;
+        StopRain();
         SceneManager.LoadSceneAsync(LoadingManager.START_MENU);
     }
 

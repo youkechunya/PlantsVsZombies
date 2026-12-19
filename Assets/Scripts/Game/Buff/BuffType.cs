@@ -17,4 +17,7 @@
     MercuryPower = 14,
     PuffSporeInfection = 15,
     FireControlDome = 16,
+    DrZombossCheer = 17,
+    FlagZombieCheer = 18,
+    FlagZombieDefence = 19,
 }

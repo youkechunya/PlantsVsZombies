@@ -54,6 +54,9 @@ public class CatapultZombie : BaseZombie
         {
             if (collision.TryGetComponent(out BasePlant plant))
             {
+                if (plant.Row != row)
+                    return;
+
                 if (plant is Caltrop)
                     TakeDamage(null, (int)maxHealth.GetValue(), transform.position, DamageType.Physics);
                 plant.TakeDamage(null, (int)plant.maxHealth.GetValue(), transform.position, DamageType.Physics);
@@ -142,7 +145,7 @@ public class CatapultZombie : BaseZombie
     public override void Attack()
     {
         GameObject bullet = ObjectPool.Instance.GetFromPool(currentProjectile.name);
-        BaseProjectile projectile = bullet.GetComponentInChildren<BaseProjectile>(true);
+        BaseBullet projectile = bullet.GetComponentInChildren<BaseBullet>(true);
         if (projectile != null)
         {
             Vector3 throwPosition;

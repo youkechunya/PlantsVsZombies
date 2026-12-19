@@ -39,42 +39,53 @@ public class SelectLevel : MonoBehaviour
 
     public void SelectedGame()
     {
-        // 卡片冒险
-        if (parentMenu == null || parentMenu.selectedPlantGameBoard == null || parentMenu.selectedZombieGameBoard == null)
+        if (levelConfig.type == LevelType.Survive)
         {
-            LevelPackage levelPackage = new()
-            {
-                levelConfig = levelConfig,
-                Adjutant = (AdjutantType)Random.Range(1, 3),
-                factionConfig = levelConfig.factionConfig == null ? GlobalManager.Instance.defaultPlant : levelConfig.factionConfig,
-            };
-            GlobalManager.Instance.currentLevelPackage = levelPackage;
-            SceneManager.LoadSceneAsync(LoadingManager.GAME);
+            SelectedGame selectedBoard;
+            selectedBoard = parentMenu.survivalSelectGameBoard.GetComponent<SelectedGame>();
+            selectedBoard.title.text = levelConfig.levelName;
+            selectedBoard.levelConfig = levelConfig;
+            selectedBoard.gameObject.SetActive(true);
         }
-        // 战役模式
         else
         {
-            if (levelConfig.factionConfig != null)
+            // 卡片冒险
+            if (parentMenu == null || parentMenu.selectedPlantGameBoard == null || parentMenu.selectedZombieGameBoard == null)
             {
                 LevelPackage levelPackage = new()
                 {
                     levelConfig = levelConfig,
-                    Adjutant = 0,
-                    factionConfig = levelConfig.factionConfig
+                    Adjutant = (AdjutantType)Random.Range(1, 3),
+                    factionConfig = levelConfig.factionConfig == null ? GlobalManager.Instance.defaultPlant : levelConfig.factionConfig,
                 };
                 GlobalManager.Instance.currentLevelPackage = levelPackage;
                 SceneManager.LoadSceneAsync(LoadingManager.GAME);
             }
+            // 战役模式
             else
             {
-                SelectedGame selectedBoard;
-                if (levelConfig.gameFaction == GameFaction.Zombie)
-                    selectedBoard = parentMenu.selectedZombieGameBoard.GetComponent<SelectedGame>();
+                if (levelConfig.factionConfig != null)
+                {
+                    LevelPackage levelPackage = new()
+                    {
+                        levelConfig = levelConfig,
+                        Adjutant = 0,
+                        factionConfig = levelConfig.factionConfig
+                    };
+                    GlobalManager.Instance.currentLevelPackage = levelPackage;
+                    SceneManager.LoadSceneAsync(LoadingManager.GAME);
+                }
                 else
-                    selectedBoard = parentMenu.selectedPlantGameBoard.GetComponent<SelectedGame>();
-                selectedBoard.title.text = levelConfig.levelName;
-                selectedBoard.levelConfig = levelConfig;
-                selectedBoard.gameObject.SetActive(true);
+                {
+                    SelectedGame selectedBoard;
+                    if (levelConfig.gameFaction == GameFaction.Zombie)
+                        selectedBoard = parentMenu.selectedZombieGameBoard.GetComponent<SelectedGame>();
+                    else
+                        selectedBoard = parentMenu.selectedPlantGameBoard.GetComponent<SelectedGame>();
+                    selectedBoard.title.text = levelConfig.levelName;
+                    selectedBoard.levelConfig = levelConfig;
+                    selectedBoard.gameObject.SetActive(true);
+                }
             }
         }
     }

@@ -38,7 +38,6 @@ public class Chomper : BasePlant, IAttackableCharacter
         base.ExtraInitialized();
         hit = default;
         target = null;
-        Elite = false;
         eatingDuration = baseEatingDuration;
         detectedRange = 1.2f;
         animator.SetBool("Swallow", false);
@@ -137,7 +136,7 @@ public class Chomper : BasePlant, IAttackableCharacter
         AudioManager.Instance.sfxPool.PlaySFX("bigchomp");
         if (target.giant || target.cannotBeEat)
         {
-            target.TakeDamage(gameObject, chompDamage, transform.position, DamageType.Physics);
+            target.TakeDamage(gameObject, (int)(chompDamage * DamageModifier.GetModifier(target.armorType)), transform.position, DamageType.Physics);
             animator.SetBool("Chomping", false);
             ChangeState(PlantState.Idle);
         }

@@ -164,7 +164,7 @@ public class ZamboniZombie : BaseZombie
                 iceLineRenderer.material = iceMaterial;
                 iceLineRenderer.startWidth = 0.8f;
                 iceLineRenderer.endWidth = 0.8f;
-                iceLineRenderer.sortingLayerName = "Character";
+                iceLineRenderer.sortingLayerName = "Default";
                 iceLineRenderer.SetPosition(0, new Vector3(LevelManager.Instance.levelConfig.gridConfig.grids[belongMap].bottomRightCorner.y, transform.position.y - 0.27f));
                 iceLineRenderer.SetPosition(1, new Vector3(transform.position.x + 0.245f, transform.position.y - 0.27f));
                 // 配置 Ice 脚本组件
@@ -179,7 +179,7 @@ public class ZamboniZombie : BaseZombie
                 };
                 SpriteRenderer iceCapSpriteRenderer = iceCap.AddComponent<SpriteRenderer>();
                 iceCapSpriteRenderer.sprite = iceCapSprite;
-                iceCapSpriteRenderer.sortingLayerName = "Character";
+                iceCapSpriteRenderer.sortingLayerName = "Default";
                 iceCapSpriteRenderer.sortingOrder = 1;
                 iceCap.transform.position = iceLineRenderer.GetPosition(0);
                 iceCap.transform.localScale = Vector3.one * 1.1f;

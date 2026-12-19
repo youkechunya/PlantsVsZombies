@@ -19,6 +19,7 @@ public class StartMenu : MonoBehaviour
 
     public GameObject selectedPlantGameBoard;
     public GameObject selectedZombieGameBoard;
+    public GameObject survivalSelectGameBoard;
 
     // 实现按任意键进行操作的 InputAction
     private InputAction anyInputAction;
@@ -57,8 +58,8 @@ public class StartMenu : MonoBehaviour
         tree.DOAnchorPos(new Vector2(238, 0), 0.5f).SetLink(tree.gameObject);
         tombStone.DOAnchorPos(new Vector2(-365, 280), 0.5f).SetLink(tombStone.gameObject);
         woodSign1.DOAnchorPos(new Vector2(0, 56), 1f).SetLink(woodSign1.gameObject);
-        woodSign2.DOAnchorPos(new Vector2(0, -40.8f), 1f).SetLink(woodSign2.gameObject);
-        woodSign3.DOAnchorPos(new Vector2(-96.8f, -83.7f), 1f).OnComplete(() =>
+        woodSign2.DOAnchorPos(new Vector2(0, -40.8f), 1.05f).SetLink(woodSign2.gameObject);
+        woodSign3.DOAnchorPos(new Vector2(-96.8f, -83.7f), 1.1f).OnComplete(() =>
         {
             woodSignAnimator.enabled = true;
         }).SetLink(woodSign3.gameObject);

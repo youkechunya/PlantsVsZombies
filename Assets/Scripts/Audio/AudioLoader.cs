@@ -14,11 +14,6 @@ public class AudioLoader : MonoBehaviour
 
     private AsyncOperationHandle<IList<AudioClip>> loadHandle;
 
-    private void Awake()
-    {
-        DontDestroyOnLoad(gameObject);
-    }
-
     public IEnumerator LoadAllAudio()
     {
         IsReady = false;

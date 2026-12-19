@@ -36,6 +36,9 @@ public class CobCannon : BasePlant, IAttackableCharacter
     {
         base.Update();
 
+        if (InputManager.Instance.CurrentInputState != InputState.Default)
+            return;
+
         if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
             CancelTarget();
 
@@ -58,7 +61,7 @@ public class CobCannon : BasePlant, IAttackableCharacter
         targetObj.GetComponent<CobCannonTarget>().cobCannon = this;
     }
 
-    private void CancelTarget()
+    public void CancelTarget()
     {
         if (targetObj == null)
             return;

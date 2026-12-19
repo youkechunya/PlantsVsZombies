@@ -129,4 +129,16 @@ public class DifficultManager : MonoBehaviour
         }
         return resultRank;
     }
+
+    /// <summary>
+    /// 仅用于显示：按玩家在设置里选的难度取，不受僵尸模式固定用休闲的影响
+    /// </summary>
+    public DifficultConfig GetDisplayDifficultConfig()
+    {
+        if (difficultConfigs == null || difficultConfigs.Count == 0)
+            return null;
+
+        int index = Mathf.Clamp(currentDifficult - 1, 0, difficultConfigs.Count - 1);
+        return difficultConfigs[index];
+    }
 }

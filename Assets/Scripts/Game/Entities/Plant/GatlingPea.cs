@@ -14,7 +14,7 @@ public class GatlingPea : StraightShotPlant
                 GameObject pea = ObjectPool.Instance.GetFromPool(this.currentProjectile.name);
                 pea.transform.DOKill();
                 pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.Euler(0, 0, angle));
-                BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+                BaseBullet projectile = pea.GetComponentInChildren<BaseBullet>(true);
                 if (projectile != null)
                 {
                     projectile.InitializedProjectile(-1, gameObject, antiAir: false, needChangeRow: false);

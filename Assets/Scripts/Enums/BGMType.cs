@@ -14,4 +14,5 @@
     Garden = 11,
     MiniGame = 12,
     Puzzle = 13,
+    Title = 14,
 }

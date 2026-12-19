@@ -409,7 +409,7 @@ public static class Util
     /// <typeparam name="T"></typeparam>
     /// <param name="seed"></param>
     /// <returns></returns>
-    public static bool TryGetSeedObjectType<T>(SeedData seed,out T result)
+    public static bool TryGetSeedObjectType<T>(SeedData seed, out T result)
     {
         if (!seed.prefab.TryGetComponent<BaseCharacter>(out var character))
         {
@@ -436,7 +436,7 @@ public static class Util
         return false;
     }
 
-    public static bool TryGetSeedScriptType<T>(SeedData seed,out T result)
+    public static bool TryGetSeedScriptType<T>(SeedData seed, out T result)
     {
         if (seed.prefab.TryGetComponent(out T t))
         {
@@ -463,5 +463,17 @@ public static class Util
             if (plant != null)
                 plant.InstantDead(null);
         }
+    }
+
+    public static string GetArmorTypeName(ArmorType armorType)
+    {
+        return armorType switch
+        {
+            ArmorType.None => "无甲",
+            ArmorType.Stone => "石头",
+            ArmorType.Concrete => "混凝土",
+            ArmorType.Metal => "金属",
+            _ => ""
+        };
     }
 }

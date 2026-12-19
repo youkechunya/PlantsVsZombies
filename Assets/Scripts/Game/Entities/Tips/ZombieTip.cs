@@ -83,7 +83,7 @@ public class ZombieTip : BaseTip
         BaseConstruction construction = GridManager.Instance.GetConstruction(cellPosition);
         if (construction != null)
         {
-            if (construction.TryGetComponent<SpawnerTombstone>(out var spawnTombstone))
+            if (construction.TryGetComponent<AggressiveTombstone>(out var spawnTombstone))
             {
                 onTombstoneSpawn = spawnTombstone != null;
 
@@ -134,7 +134,7 @@ public class ZombieTip : BaseTip
     {
         if (onTombstoneSpawn)
         {
-            SpawnerTombstone spawnTombstone = (SpawnerTombstone)GridManager.Instance.GetConstruction(cellPosition);
+            AggressiveTombstone spawnTombstone = (AggressiveTombstone)GridManager.Instance.GetConstruction(cellPosition);
             spawnTombstone.NextZombie(zombieType);
         }
         else

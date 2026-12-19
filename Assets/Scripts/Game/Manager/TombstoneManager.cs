@@ -80,6 +80,15 @@ public class TombstoneManager : MonoBehaviour
 
         Util.BreakCellAllPlant(position);
 
+        int mapIndex = Util.GetRowInMapIndex(position.y, LevelManager.Instance.levelConfig.gridConfig);
+        if (LevelManager.Instance.levelConfig.mapConfig.maps[mapIndex].onRoof)
+        {
+            if (position.x > 4)
+                GridManager.Instance.RoofRightGrid(mapIndex);
+            else
+                GridManager.Instance.RoofLeftGrid(mapIndex);
+        }
+
         int randomStone = Random.Range(0, tombstones.Length);
 
         GameObject obj = ObjectPool.Instance.GetFromPool(tombstone.name);

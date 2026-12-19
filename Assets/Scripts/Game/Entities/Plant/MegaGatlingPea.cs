@@ -4,7 +4,7 @@ using UnityEngine;
 public class MegaGatlingPea : StraightShotPlant
 {
     protected float ultimateMovePercent = 2.0f;
-    protected int ultimateMoveShootCount = 500;
+    protected int ultimateMoveShootCount = 300;
     protected int ultimateMoveCurrentShootCount = 0;
     protected bool ultimateMoving;
     protected readonly int ultimateMoveHash = Animator.StringToHash("UltimateMove");
@@ -29,7 +29,7 @@ public class MegaGatlingPea : StraightShotPlant
                 pea.transform.DOKill();
                 float angle = Random.Range(-15f, 15f);
                 pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.Euler(0, 0, angle));
-                BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+                BaseBullet projectile = pea.GetComponentInChildren<BaseBullet>(true);
                 if (projectile != null)
                 {
                     projectile.InitializedProjectile(-1, gameObject, antiAir: false, needChangeRow: false);

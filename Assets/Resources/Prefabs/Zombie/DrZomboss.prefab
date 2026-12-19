@@ -5052,6 +5052,7 @@ MonoBehaviour:
   frozenable: 1
   butteringable: 0
   bewitchedable: 0
+  poisonable: 0
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
@@ -5111,6 +5112,18 @@ MonoBehaviour:
   - {fileID: 5566788125363180140, guid: 8c2d2bfbfddbc4646b670db49866a47e, type: 3}
   - {fileID: 8051999762624285635, guid: ac238bb764197d94388e3c198f419ecb, type: 3}
   - {fileID: 8411287170833380781, guid: b99eb767acec31944b97a793936dbe55, type: 3}
+  eliteSpawnableZombie:
+  - {fileID: 4359377191940448949, guid: b7bd5e268d2a73e41ab220e0be60b904, type: 3}
+  - {fileID: 8084010533795683017, guid: fb85b0775a4397045a381d33e4e2bbe9, type: 3}
+  - {fileID: 1485516516796538350, guid: b53e60c270674e142961936c788e2c7e, type: 3}
+  - {fileID: 7775004569337815202, guid: 1a7071e0446b4ea43b4e923d433edcdb, type: 3}
+  - {fileID: 4246996252137700284, guid: 4d957f92af8b79741b1f4250630f6055, type: 3}
+  - {fileID: 8051999762624285635, guid: ac238bb764197d94388e3c198f419ecb, type: 3}
+  - {fileID: 5566788125363180140, guid: 8c2d2bfbfddbc4646b670db49866a47e, type: 3}
+  - {fileID: 8411287170833380781, guid: b99eb767acec31944b97a793936dbe55, type: 3}
+  - {fileID: 3679294465661160004, guid: 9d7d0be08902b2b48a09075f25ac6422, type: 3}
+  - {fileID: 1238278635366505907, guid: 7063abf3f2ac5ab40980dd6eec8bc2a6, type: 3}
+  - {fileID: 2735822321451610138, guid: e68c965ddce57e84cb635aa4d227460d, type: 3}
   spawnPosition: {fileID: 1790644891959240861}
   ball:
   - {fileID: 754434776613583572, guid: 8981d5dd1365d6943ace3485668566eb, type: 3}

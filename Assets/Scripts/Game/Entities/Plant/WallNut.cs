@@ -185,9 +185,13 @@ public class WallNut : BasePlant
         movable = false;
         IsInvincible = true;
 
-        float offset = character.mainPoint.transform.position.x - transform.position.x - 0.1f;
+        float offset;
+        if (character.mainPoint != null)
+            offset = character.mainPoint.transform.position.x - transform.position.x - 0.1f;
+        else
+            offset = character.transform.position.x - transform.position.x - 0.1f;
 
-        yield return new WaitForSeconds(1.26f / masterSpeed.GetValue());
+            yield return new WaitForSeconds(1.26f / masterSpeed.GetValue());
         Vector2 jumpPos = transform.position;
         jumpPos += new Vector2(offset, 1f);
         transform.DOMove(jumpPos, 0.1f).SetLink(gameObject);

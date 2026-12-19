@@ -17,7 +17,7 @@ public class DifficultConfig : ScriptableObject
     /// 僵尸每波的额外级别加成
     /// </summary>
     [Header("僵尸每波的额外级别加成")]
-    public float extraLevelCap = 0;
+    public int extraLevelCap = 0;
     /// <summary>
     /// 僵尸基础血量加成
     /// </summary>

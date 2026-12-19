@@ -15,10 +15,10 @@ public class AthenaCannon : StraightShotPlant
     {
         base.Awake();
         GameObject powerTip = ObjectPool.Instance.GetFromPool(this.powerTip.name);
+        this.powerTip = powerTip;
         powerTip.transform.position = transform.position;
         powerTip.transform.SetParent(transform);
         powerTip.SetActive(false);
-        this.powerTip = powerTip;
     }
 
     protected override bool Detected(Vector2 dir)
@@ -106,8 +106,12 @@ public class AthenaCannon : StraightShotPlant
     public override void GetPowerBuff()
     {
         if (buffManager.ExistBuff(BuffType.MercuryPower))
+        {
             if (powerTip != null)
+            {
                 powerTip.SetActive(true);
+            }
+        }
     }
 
     public override void LostPowerBuff()

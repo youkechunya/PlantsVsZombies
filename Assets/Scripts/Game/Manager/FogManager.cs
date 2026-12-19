@@ -78,9 +78,9 @@ public class FogManager : MonoBehaviour
             if (gridConfig.grids[i].fogShape == null)
                 continue;
 
-            // 不切 CurrentMap —— 切了相机会跟着跳。
-            // 下面用的格子已经加了地图起始偏移，是全局坐标，
-            // GridManager.GetCellCenterWorld 会自己挑对应的网格。
+            // 迷雾要按普通矩形网格铺，不能受屋顶左右斜坡的等距/翻转布局影响
+            GridManager.Instance.ResetGridToFlat(i);
+
             GameObject root = new()
             {
                 name = "FogRoot" + i
@@ -116,7 +116,9 @@ public class FogManager : MonoBehaviour
                 }
             }
 
-            root.transform.DOMoveX(0.37f, 2f).OnComplete(() => root.transform.position = new(0.37f, levelConfig.mapConfig.maps[i].mapPosition.y + 0.4f)).SetLink(root);
+            Vector3 targetLocal = new(0.37f - transform.position.x, levelConfig.mapConfig.maps[i].mapPosition.y + 0.4f - transform.position.y);
+
+            root.transform.DOLocalMove(targetLocal, 2f).OnComplete(() => root.transform.position = targetLocal).SetLink(root);
         }
     }
 

@@ -2,7 +2,7 @@
 
 public class HeavyAttackTracker : MonoBehaviour
 {
-    protected int heavyMaxStackCount = 48;
+    protected int heavyMaxStackCount = 28;
     protected float heavyResetDuration = 3f;
     public int attackCount = 0;
 

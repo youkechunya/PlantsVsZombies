@@ -80,7 +80,7 @@ public class LevelPackage
             }
             else
             {
-                adjutantColor = Color.green;
+                adjutantColor = Color.white;
             }
         }
     }

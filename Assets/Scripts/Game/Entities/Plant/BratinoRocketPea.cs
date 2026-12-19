@@ -12,7 +12,7 @@ public class BratinoRocketPea : Pult
     protected override void SpawnProjectile()
     {
         GameObject bullet = ObjectPool.Instance.GetFromPool(currentProjectile.name);
-        BaseProjectile projectile = bullet.GetComponentInChildren<BaseProjectile>(true);
+        BaseBullet projectile = bullet.GetComponentInChildren<BaseBullet>(true);
         if (projectile != null)
         {
             Vector3 throwPosition;

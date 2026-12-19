@@ -22,7 +22,7 @@ public class WinterMelonpult : Pult
                 for (int i = 0; i < 30; i++)
                 {
                     GameObject bullet = ObjectPool.Instance.GetFromPool(this.projectile[0].name);
-                    BaseProjectile projectile = bullet.GetComponentInChildren<BaseProjectile>(true);
+                    BaseBullet projectile = bullet.GetComponentInChildren<BaseBullet>(true);
                     if (projectile != null)
                     {
                         Vector3 throwPosition;

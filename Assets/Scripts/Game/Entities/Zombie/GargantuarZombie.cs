@@ -154,7 +154,9 @@ public class GargantuarZombie : BaseZombie
             zombieConfig.gargantuar = this;
         zombie.transform.position = spawnPoint;
         float offset = Random.Range(-0.7f, 0f);
-        zombie.transform.DOMoveX(offset, 0.3f).SetLink(gameObject);
+
+        // 补间挂在僵尸自己身上：巨人中途死了也不会把抛飞补间连带干掉
+        zombie.transform.DOMoveX(offset, 0.3f).SetLink(zombie);
         animator.SetBool("ThrowedImp", throwedImp);
     }
 

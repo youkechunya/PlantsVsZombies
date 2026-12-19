@@ -57,7 +57,7 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
     /// <summary>
-    /// 当前即将进行的旗帜波次
+    /// 当前即将进行的旗帜波次，初始是 1
     /// </summary>
     private int currentFlagWave = 1;
     public event Action OnWaveChanged;
@@ -111,8 +111,10 @@ public class ZombieSpawner : MonoBehaviour
             }
 
             levelName.text = levelConfig.levelName;
-            difficultName.text = DifficultManager.Instance.GetCurrentDifficultConfig().difficultName;
-            difficultName.color = DifficultManager.Instance.GetCurrentDifficultConfig().color;
+
+            DifficultConfig displayConfig = DifficultManager.Instance.GetDisplayDifficultConfig();
+            difficultName.text = displayConfig.difficultName;
+            difficultName.color = displayConfig.color;
 
             // 生成地面碰撞体
             int totalRow = 0;
@@ -163,6 +165,8 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private TMP_Text levelName;
     [SerializeField] private TMP_Text difficultName;
 
+    [SerializeField] private ZombieData flagZombie;
+
     /// <summary>
     /// 当前总的生成的僵尸列表
     /// </summary>
@@ -187,7 +191,7 @@ public class ZombieSpawner : MonoBehaviour
     private int originRank = 1;
 
     private Tombstone[] tombstones;
-    private SpawnerTombstone[] spawnTombstones;
+    private AggressiveTombstone[] spawnTombstones;
 
     [SerializeField] private Transform mapTransform;
 
@@ -299,7 +303,7 @@ public class ZombieSpawner : MonoBehaviour
     IEnumerator SummonZombieIEnumerator()
     {
         // 当没到最后一波时
-        while (Wave < LevelConfig.totalWave)
+        while (levelConfig.type == LevelType.Survive || wave < LevelConfig.totalWave)
         {
             if (PauseManager.Instance.isPause)
             {
@@ -367,6 +371,11 @@ public class ZombieSpawner : MonoBehaviour
             if (GameState.PlayerFaction == GameFaction.Plant)
                 originRank = DifficultManager.CalculateZombieSpawnerOriginRank(Wave, levelConfig.totalWave, originRank);
 
+            // 如果是最后一波
+            if (levelConfig.type != LevelType.Survive && Wave == LevelConfig.totalWave)
+            {
+                yield return new WaitForSeconds(3f);
+            }
             // 如果是一大波
             if (Wave == LevelConfig.totalWave / LevelConfig.flagWave * (currentFlagWave - 1))
             {
@@ -377,11 +386,7 @@ public class ZombieSpawner : MonoBehaviour
                     tombstone.spawner = this;
                     tombstone.OnSpawnZombie?.Invoke(false);
                 }
-            }
-            // 如果是最后一波
-            if (Wave == LevelConfig.totalWave)
-            {
-                yield return new WaitForSeconds(3f);
+                SpawnFlagZombie();
             }
 
             foreach (var boss in levelConfig.bossList)
@@ -392,7 +397,7 @@ public class ZombieSpawner : MonoBehaviour
                 }
             }
 
-            spawnTombstones = FindObjectsOfType<SpawnerTombstone>();
+            spawnTombstones = FindObjectsOfType<AggressiveTombstone>();
             foreach (var tombstone in spawnTombstones)
             {
                 tombstone.OnSpawnZombie?.Invoke();
@@ -403,6 +408,16 @@ public class ZombieSpawner : MonoBehaviour
             SpawnPlayerZombie(playerSummonZombieList);
             playerSummonZombieList.Clear();
             StartCoroutine(OnWaveMoving());
+        }
+    }
+
+    private void SpawnFlagZombie()
+    {
+        for (int i = 0; i < levelConfig.mapConfig.maps.Count; i++)
+        {
+            int randomRow = UnityEngine.Random.Range(levelConfig.gridConfig.grids[i].topLeftCorner.x, levelConfig.gridConfig.grids[i].bottomRightCorner.x);
+            float randomSpeedModifier = UnityEngine.Random.Range(0.5f, 1f);
+            SpawnZombie(flagZombie.type.ToString(), randomSpeedModifier, randomRow);
         }
     }
 
@@ -673,18 +688,20 @@ public class ZombieSpawner : MonoBehaviour
         if (LevelConfig.flagWave == 0)
         {
             Debug.LogError("警告！当前关卡未设置旗帜波！");
+            this.levelCap = 1;
             return;
         }
 
-        // 每波级别上限 = int(int((当前波数 + 已完成波数 * 每轮总波数) * 0.8) / 2) + 1，旗帜波再* 2.5并向下取整。
-        // 每轮总波数
-        float totalWavePerRound = (float)levelConfig.totalWave / (float)levelConfig.flagWave;
-        // c = int(int((当前波数 + 已完成波数 * 每轮总波数) * 0.8) / 2) + 1
-        float floatLevelCap = (wave + (currentFlagWave - 1) * totalWavePerRound) * 0.8f / 2f + 1f;
+        // 每波级别上限 = int(int((当前波数 + 已完成波数 * 每轮总波数) * 0.8) / 2) + 1，旗帜波再 * 2.5 并向下取整。
+        // 每大波内的总小波数（每轮总波数）
+        int totalWavePerRound = levelConfig.totalWave / levelConfig.flagWave;
+        int waveInRound = wave + (currentFlagWave - 1) * totalWavePerRound;
+        // c = int(int((当前波数 + 已完成轮数 * 每轮总波数) * 0.8) / 2) + 1
+        int levelCap = (int)(waveInRound * 0.8f) / 2 + 1;
         // 旗帜波判定
-        if (Wave == LevelConfig.totalWave / LevelConfig.flagWave * currentFlagWave)
+        if (Wave == totalWavePerRound * currentFlagWave)
         {
-            floatLevelCap *= 2.5f;
+            levelCap = (int)(levelCap * 2.5f);
             currentFlagWave++;
             hugeWaveText.SetActive(true);
         }
@@ -692,17 +709,12 @@ public class ZombieSpawner : MonoBehaviour
         // 关卡额外倍率
         if (wave > levelConfig.protectWaveNumber)
         {
-            floatLevelCap *= levelConfig.spawnMagnification;
+            levelCap = (int)(levelCap * levelConfig.spawnMagnification);
         }
 
         // 难度额外倍率
-        floatLevelCap *= DifficultManager.Instance.GetCurrentDifficultConfig().levelCapMagnification;
-        floatLevelCap += DifficultManager.Instance.GetCurrentDifficultConfig().extraLevelCap;
-
-        // 关卡动态倍率
-        floatLevelCap *= spawnMagnification;
-
-        levelCap = (int)floatLevelCap;
+        levelCap = (int)(levelCap * DifficultManager.Instance.GetCurrentDifficultConfig().levelCapMagnification);
+        levelCap += DifficultManager.Instance.GetCurrentDifficultConfig().extraLevelCap;
 
         levelCap += levelConfig.originLevelCap;
 
@@ -716,6 +728,9 @@ public class ZombieSpawner : MonoBehaviour
         int atLeast = levelConfig.originLevelCap > 0 ? levelConfig.originLevelCap : 1;
         // 保底额度
         levelCap = Mathf.Max(atLeast, levelCap);
+        if (levelConfig.type == LevelType.Survive)
+            levelCap = Mathf.Min(levelCap, 500);
+        this.levelCap = levelCap;
     }
 
     /// <summary>
@@ -724,16 +739,22 @@ public class ZombieSpawner : MonoBehaviour
     /// <returns></returns>
     IEnumerator OnWaveMoving()
     {
-        if (Wave == LevelConfig.totalWave)
+        if (levelConfig.type != LevelType.Survive && Wave == LevelConfig.totalWave)
         {
             LevelManager.Instance.LastWaveSpawn = true;
         }
-        while (slider.value < (float)Wave / (float)LevelConfig.totalWave)
+        float progress = levelConfig.type == LevelType.Survive
+            // 如果是生存模式，用当前轮次的进度条
+            ? (float)((Wave - 1) % LevelConfig.totalWave + 1) / LevelConfig.totalWave
+            // 如果不是，则正常走
+            : (float)Wave / LevelConfig.totalWave;
+
+        while (slider.value < progress)
         {
             slider.value += Time.deltaTime / 10;
             yield return null;
         }
-        slider.value = (float)Wave / (float)LevelConfig.totalWave;
+        slider.value = progress;
     }
 
     /// <summary>
@@ -807,9 +828,6 @@ public class ZombieSpawner : MonoBehaviour
         BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
         zombie.Row = spawnRow;
         zombie.UpdateSortingLayer();
-        float speedModifierPercent = speedModifier + (LevelConfig.zombieSpeedMagnification - 1);
-        zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
-        newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
         float randomOffset = UnityEngine.Random.Range(-0.5f, 0.5f);
         int mapIndex = Util.GetRowInMapIndex(spawnRow, levelConfig.gridConfig);
         // 在当前地图的行信息
@@ -818,6 +836,9 @@ public class ZombieSpawner : MonoBehaviour
             levelConfig.gridConfig.grids[mapIndex].TopRowY - mapRow * levelConfig.gridConfig.grids[mapIndex].EachRowOffset);
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
+        float speedModifierPercent = speedModifier + (LevelConfig.zombieSpeedMagnification - 1);
+        zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
+        newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
         newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
         OnSpawnNewZombie(newZombie);
         if (LevelRecorder.Instance != null)

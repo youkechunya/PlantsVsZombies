@@ -10,7 +10,7 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     /// <summary>
     /// 子弹
     /// </summary>
-    protected GameObject currentProjectile;
+    [SerializeField] protected GameObject currentProjectile;
     /// <summary>
     /// 发射点
     /// </summary>

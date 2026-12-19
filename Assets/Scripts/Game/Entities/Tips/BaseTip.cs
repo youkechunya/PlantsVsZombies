@@ -102,6 +102,12 @@ public class BaseTip : MonoBehaviour, IReturnable
         // 订阅事件
         SubscribeEvents();
 
+        if (MobileMode && PointerInput.Pressed)
+        {
+            pressing = true;
+            UpdatePointerState();
+        }
+
         onRoof = LevelManager.Instance.levelConfig.mapConfig.maps[LevelRecorder.Instance.CurrentMap].onRoof;
 
         if (MobileMode)
@@ -123,6 +129,13 @@ public class BaseTip : MonoBehaviour, IReturnable
         // 如果已经种植则直接跳出
         if (place)
             return;
+
+        if (MobileMode && pressing && !PointerInput.Pressed)
+        {
+            pressing = false;
+            ReleasePlace();
+            return;
+        }
 
         // 获取鼠标的世界坐标
         mousePos = MainCamera.ScreenToWorldPoint(PointerInput.Position);
@@ -246,16 +259,8 @@ public class BaseTip : MonoBehaviour, IReturnable
         focusLines?.Show(cellPosition);
     }
 
-    /// <summary>
-    /// 移动端：松手，真正放置
-    /// </summary>
-    private void OnRelease(InputAction.CallbackContext _)
+    private void ReleasePlace()
     {
-        if (!pressing)
-            return;
-
-        pressing = false;
-
         if (this == null || gameObject == null || !gameObject.activeInHierarchy)
             return;
 
@@ -278,6 +283,18 @@ public class BaseTip : MonoBehaviour, IReturnable
             focusLines?.Hide();
             Cancel();
         }
+    }
+
+    /// <summary>
+    /// 移动端：松手，真正放置
+    /// </summary>
+    private void OnRelease(InputAction.CallbackContext _)
+    {
+        if (!pressing)
+            return;
+
+        pressing = false;
+        ReleasePlace();
     }
 
     protected virtual bool PlaceCondition() { return false; }

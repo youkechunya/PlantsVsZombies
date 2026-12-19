@@ -4355,15 +4355,16 @@ MonoBehaviour:
   row: 0
   cost: 0
   characterConfig: {fileID: 11400000, guid: 729f3c85ba5277341915643645da6be0, type: 2}
+  currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
   epicUnit: 1
   mainPoint: {fileID: 0}
-  controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
+  poisonable: 1
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
@@ -4394,6 +4395,7 @@ MonoBehaviour:
   cooldown: 24
   sun: {fileID: 3059534656983569702, guid: 03ef500fd8d463c41a7832859f2f3c45, type: 3}
   eachSunCost: 25
+  buffImage: {fileID: 21300000, guid: 2e7e5cffe2af87f428a14184eb2a5c40, type: 3}
 --- !u!114 &2279495872062494981
 MonoBehaviour:
   m_ObjectHideFlags: 0

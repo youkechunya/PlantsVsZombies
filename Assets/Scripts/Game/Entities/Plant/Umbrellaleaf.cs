@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class Umbrellaleaf : BasePlant
@@ -23,7 +23,7 @@ public class Umbrellaleaf : BasePlant
     private void Defend()
     {
         List<BaseCharacter> enemiesInRange = GetBungiEnemiesInRange();
-        List<BaseProjectile> projectileInRange = GetProjectileInRange();
+        List<BaseBullet> projectileInRange = GetProjectileInRange();
 
         if (enemiesInRange.Count == 0 && projectileInRange.Count == 0)
         {
@@ -91,9 +91,9 @@ public class Umbrellaleaf : BasePlant
 
         return result;
     }
-    private List<BaseProjectile> GetProjectileInRange()
+    private List<BaseBullet> GetProjectileInRange()
     {
-        List<BaseProjectile> result = new();
+        List<BaseBullet> result = new();
 
         colls = Physics2D.OverlapCircleAll(transform.position, detectedRange, projectileLayer);
 
@@ -104,7 +104,7 @@ public class Umbrellaleaf : BasePlant
         {
             if (coll == null) continue;
 
-            BaseProjectile projectile = coll.GetComponentInChildren<BaseProjectile>();
+            BaseBullet projectile = coll.GetComponentInChildren<BaseBullet>();
             if (projectile == null)
                 continue;
 
@@ -132,7 +132,7 @@ public class Umbrellaleaf : BasePlant
         AudioManager.Instance.sfxPool.PlaySFX("boing");
         enemy.BounceOff(gameObject);
     }
-    private void LaunchProjectile(BaseProjectile projectile)
+    private void LaunchProjectile(BaseBullet projectile)
     {
         if (projectile == null) return;
 
@@ -140,7 +140,7 @@ public class Umbrellaleaf : BasePlant
         if (Elite)
         {
             GameObject bullet = ObjectPool.Instance.GetFromPool(projectile.transform.parent.name);
-            BaseProjectile newProjectile = bullet.GetComponentInChildren<BaseProjectile>(true);
+            BaseBullet newProjectile = bullet.GetComponentInChildren<BaseBullet>(true);
             if (newProjectile != null)
             {
                 Vector3 throwPosition;

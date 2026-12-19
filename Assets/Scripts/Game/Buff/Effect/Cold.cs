@@ -24,12 +24,15 @@ public class Cold : BuffEffectAsset
             if (buff.caster == null || buff.target == null)
                 return;
 
-            if (deceleratedPercent <= 0.01f)
+            if (deceleratedPercent < 1)
             {
-                buff.target.Frozen();
-                AudioManager.Instance.sfxPool.PlaySFX("frozen");
+                if (deceleratedPercent <= 0.01f)
+                {
+                    buff.target.Frozen();
+                    AudioManager.Instance.sfxPool.PlaySFX("frozen");
+                }
+                buff.target.buffManager.RemoveBuff(BuffType.Heatstroke);
             }
-            buff.target.buffManager.RemoveBuff(BuffType.Heatstroke);
             deceleratedModifier = new(deceleratedPercent, modifierType, buff.caster.gameObject);
             buff.target.masterSpeed.AddModifier(deceleratedModifier);
             buff.target.UpdateSpeed();

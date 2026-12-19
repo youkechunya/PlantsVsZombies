@@ -67,7 +67,7 @@ public class SpikeRock : Caltrop
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(transform.position, Quaternion.Euler(rotation));
         pea.transform.DOMove(spawnPoint, 0.5f).SetLink(gameObject);
-        BaseProjectile projectile = pea.GetComponentInChildren<BaseProjectile>(true);
+        BaseBullet projectile = pea.GetComponentInChildren<BaseBullet>(true);
         if (projectile != null)
         {
             float targetAngle = 0;

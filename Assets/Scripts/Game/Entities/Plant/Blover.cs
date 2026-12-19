@@ -44,8 +44,19 @@ public class Blover : BasePlant
             }
         }
         FogManager.Instance.Blowed = true;
-        FogManager.Instance.transform.DOKill();
-        FogManager.Instance.transform.DOMoveX(20, 1f).SetLink(gameObject);
+
+        Transform fogRoot = FogManager.Instance.transform;
+        fogRoot.DOKill();
+
+        // 出场动画没播完就吹雾：把每个根节点的补间停掉，本地坐标归位
+        for (int i = 0; i < fogRoot.childCount; i++)
+        {
+            Transform child = fogRoot.GetChild(i);
+            child.DOKill();
+            child.localPosition = new Vector3(0f, child.localPosition.y, child.localPosition.z);
+        }
+
+        fogRoot.DOMoveX(20, 1f).SetLink(gameObject);
     }
 
     public void BlowFinish()

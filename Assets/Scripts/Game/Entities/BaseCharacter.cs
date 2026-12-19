@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
+using UnityEngine.InputSystem;
 
 public class BaseCharacter : DamageableObject
 {
@@ -87,6 +87,7 @@ public class BaseCharacter : DamageableObject
     public bool frozenable = true;
     public bool butteringable = true;
     public bool bewitchedable = true;
+    public bool poisonable = true;
 
     private GameObject iceTrap;
     private Transform iceTrapPosition;
@@ -450,6 +451,11 @@ public class BaseCharacter : DamageableObject
 
     protected virtual void Update()
     {
+        if (Keyboard.current.jKey.wasPressedThisFrame)
+        {
+            Debug.Log(name + "是否存在火控穹顶的Buff：" + buffManager.ExistBuff(BuffType.FireControlDome));
+        }
+
         if (!Pause)
         {
             float targetSpeed = masterSpeed.GetValue();
@@ -515,6 +521,7 @@ public class BaseCharacter : DamageableObject
         getSpeed = false;
         ClearBuffIcon();
 
+        upgradeCount = 0;
         Elite = false;
         IsDead = false;
         Controllable = true;

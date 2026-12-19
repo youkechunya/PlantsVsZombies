@@ -37,6 +37,7 @@ public class BootLoader : MonoBehaviour
 
         yield return audioLoader.LoadAllAudio();
 
+        AudioManager.Instance.bgmPlayer.PlayMusic(BGMType.Title);
         loadingSlider.value = 1f;
         text.SetActive(true);
 

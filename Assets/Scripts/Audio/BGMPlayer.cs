@@ -21,7 +21,7 @@ public class BGMPlayer : MonoBehaviour
         GameEvents.OnGameUnPause += UnPause;
         GameEvents.OnGameOver += Pause;
         GameEvents.OnBGMPlay += PlayMusic;
-        GameEvents.OnReturnToMenu += StopMusic;
+        GameEvents.OnReturnToMenu += ReturnToMenu;
     }
 
     private void OnDisable()
@@ -30,7 +30,7 @@ public class BGMPlayer : MonoBehaviour
         GameEvents.OnGameUnPause -= UnPause;
         GameEvents.OnGameOver -= Pause;
         GameEvents.OnBGMPlay -= PlayMusic;
-        GameEvents.OnReturnToMenu -= StopMusic;
+        GameEvents.OnReturnToMenu -= ReturnToMenu;
     }
 
     public void PlayMusic(BGMType clips, bool loop = true, bool restart = false)
@@ -122,6 +122,11 @@ public class BGMPlayer : MonoBehaviour
     {
         StopAllCoroutines();
         bgm.Pause();
+    }
+
+    private void ReturnToMenu()
+    {
+        PlayMusic(BGMType.Title);
     }
 
     /// <summary>

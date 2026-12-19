@@ -1171,15 +1171,16 @@ MonoBehaviour:
   row: 0
   cost: 0
   characterConfig: {fileID: 11400000, guid: d2abe52c8daa6b645ba2521cf859644e, type: 2}
+  currentSpeed: 0
   spawnOffset: {x: 0, y: 0.175, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
-  controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
+  poisonable: 1
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
@@ -1210,7 +1211,7 @@ MonoBehaviour:
   projectile:
   - {fileID: 6421076655213661521, guid: 244c6c83f6209244380c7a16780397ae, type: 3}
   - {fileID: 8721384146218113356, guid: 4581df86a1f4a8640b8d7c30c8ce8857, type: 3}
-  - {fileID: 8298989358322131962, guid: 4d88b44907ff15049ad902a9e19d4de0, type: 3}
+  - {fileID: 6362734554193020647, guid: a2d5ccdf373ca9d458a01e8432e19510, type: 3}
   shootPoint: {fileID: 8031893494681907488}
   shootDuration: 1.4
   shootCount: 1

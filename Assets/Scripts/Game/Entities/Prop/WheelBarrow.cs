@@ -199,6 +199,7 @@ public class WheelBarrow : Prop
         InitializePlantTip();
 
         isPick = true;
+        PointerInput.ConsumePress();
     }
 
     /// <summary>
@@ -274,8 +275,8 @@ public class WheelBarrow : Prop
         }
 
         // 设置位置和父物体
-        currentPlant.transform.position = propMovement.bankPosition.position + new Vector3(0.1f, 0.24f);
-        currentPlant.transform.SetParent(objectPool);
+        currentPlant.transform.position = transform.position + new Vector3(0.1f, 0.24f);
+        currentPlant.transform.SetParent(transform.parent);
 
         // 订阅死亡事件
         currentPlant.OnPlantDeadOnWheelBarrow += PlantDeadOnWheelBarrow;
@@ -331,7 +332,6 @@ public class WheelBarrow : Prop
         if (currentPlant == null || tip == null || !isPick)
             return;
 
-        // 点到不能种植的地方 → 跟电脑右键一样取消
         if (!GridManager.Instance.CheckLegalGrid(cellPosition) ||
             !GridManager.Instance.PlantPlaceable(currentPlant, cellPosition, false))
         {
@@ -341,6 +341,7 @@ public class WheelBarrow : Prop
 
         currentPlant.RestoreLight();
         ExecutePlacePlant();
+        PointerInput.ConsumePress();
     }
 
     /// <summary>
@@ -360,6 +361,7 @@ public class WheelBarrow : Prop
         // 后续挂底盘、死亡清理都会按旧格子算，引用就错位了
         currentPlant.CellPosition = cellPosition;
 
+        currentPlant.transform.SetParent(objectPool);
         GridManager.Instance.UpdateGridAfterPlacePlant(currentPlant, cellPosition, true);
         HandlePlaceSpecialEffect();
         // 处理睡莲关系

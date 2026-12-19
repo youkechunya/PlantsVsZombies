@@ -5,11 +5,15 @@ public class ObstructsHandler : MonoBehaviour, IPointerEnterHandler, IPointerExi
 {
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!LevelManager.Instance.IsStart)
+            return;
         SeedManager.Instance.FrontCanvas();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        if (!LevelManager.Instance.IsStart)
+            return;
         SeedManager.Instance.BehindCanvas();
     }
 }

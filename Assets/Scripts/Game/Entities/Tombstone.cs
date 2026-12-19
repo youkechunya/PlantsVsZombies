@@ -16,6 +16,10 @@ public class Tombstone : MonoBehaviour
     public ZombieSpawner spawner;
     public int row;
 
+    [SerializeField] private Transform mask;
+
+    private bool beChomping = false;
+
     /// <summary>
     /// 生成僵尸（是否为魅惑僵尸）
     /// </summary>
@@ -24,6 +28,7 @@ public class Tombstone : MonoBehaviour
     private void OnEnable()
     {
         OnSpawnZombie += SpawnZombie;
+        ResetMask();
     }
 
     private void OnDisable()
@@ -35,6 +40,8 @@ public class Tombstone : MonoBehaviour
 
     private void SpawnZombie(bool bewitched)
     {
+        if (beChomping)
+            return;
         StartCoroutine(SpawnAnimation(bewitched));
     }
 
@@ -90,5 +97,20 @@ public class Tombstone : MonoBehaviour
         }).SetLink(zombie);
         if (LevelRecorder.Instance != null)
             LevelRecorder.Instance.AddZombie(row, zombieConfig);
+    }
+
+    public void Chomp(float duration)
+    {
+        beChomping = true;
+        mask.DOLocalMoveY(-0.325f, duration);
+        mask.DOScaleY(0f, duration);
+    }
+
+    public void ResetMask()
+    {
+        beChomping = false;
+        mask.DOKill();
+        mask.localPosition = new Vector3(0f, 0.18f, 0f);
+        mask.localScale = Vector3.one;
     }
 }

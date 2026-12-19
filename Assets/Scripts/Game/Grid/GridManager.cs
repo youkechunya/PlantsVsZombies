@@ -184,6 +184,18 @@ public class GridManager : MonoBehaviour
         grid.transform.localPosition = config.gridConfig.grids[mapIndex].gridPosition + new Vector2(-0.05f, -1f);
         grid.transform.rotation = Quaternion.Euler(208f, 42f, -61.7f);
     }
+
+    /// <summary>
+    /// 把主网格恢复成该地图的默认矩形布局（忽略屋顶斜坡的等距/翻转配置）
+    /// </summary>
+    public void ResetGridToFlat(int mapIndex)
+    {
+        GridConfig.Grid data = config.gridConfig.grids[mapIndex];
+        grid.cellLayout = GridLayout.CellLayout.Rectangle;
+        grid.cellSize = data.gridCellSize;
+        grid.cellGap = data.gridCellGap;
+        grid.transform.SetLocalPositionAndRotation(data.gridPosition, Quaternion.Euler(180, 0, 0));
+    }
     #endregion
 
     #region 格子
@@ -1232,6 +1244,7 @@ public class GridManager : MonoBehaviour
                     BasePlant needRemovePlant = GetGroundPlant(position);
                     GameEvents.OnReturnToPool(needRemovePlant.name, needRemovePlant.gameObject);
                     RemoveGroundPlant(position);
+                    LevelRecorder.Instance.PlantCount--;
                 }
                 AddMainPlant(plant, position);
             }
@@ -1247,6 +1260,7 @@ public class GridManager : MonoBehaviour
                     BasePlant needRemovePlant2 = GetMainPlant(cellFrontPosition);
                     GameEvents.OnReturnToPool(needRemovePlant2.name, needRemovePlant2.gameObject);
                     RemoveMainPlant(cellFrontPosition);
+                    LevelRecorder.Instance.PlantCount -= 2;
                 }
                 AddMainPlant(plant, position);
                 AddMainPlant(plant, cellFrontPosition);
@@ -1258,6 +1272,7 @@ public class GridManager : MonoBehaviour
                     BasePlant needRemovePlant = GetMainPlant(position);
                     GameEvents.OnReturnToPool(needRemovePlant.name, needRemovePlant.gameObject);
                     RemoveMainPlant(position);
+                    LevelRecorder.Instance.PlantCount--;
                 }
                 AddMainPlant(plant, position);
             }
@@ -1290,6 +1305,7 @@ public class GridManager : MonoBehaviour
         {
             AddMainPlant(plant, position);
         }
+        LevelRecorder.Instance.PlantCount++;
         plant.CellPosition = position;
     }
 
@@ -1331,6 +1347,7 @@ public class GridManager : MonoBehaviour
         {
             RemoveMainPlant(position);
         }
+        LevelRecorder.Instance.PlantCount--;
     }
 
     public void UpdateGridAfterPlaceConstruction(BaseConstruction construction, Vector3Int position)

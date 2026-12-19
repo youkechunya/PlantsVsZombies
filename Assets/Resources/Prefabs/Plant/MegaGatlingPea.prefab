@@ -3347,10 +3347,10 @@ MonoBehaviour:
   row: 0
   cost: 0
   characterConfig: {fileID: 11400000, guid: c9ef101ec6a2bef4382e9142b60becfe, type: 2}
+  currentSpeed: 0
   spawnOffset: {x: 0, y: 0.15, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
-  controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
@@ -3387,8 +3387,6 @@ MonoBehaviour:
   - {fileID: 6421076655213661521, guid: 244c6c83f6209244380c7a16780397ae, type: 3}
   - {fileID: 6362734554193020647, guid: a2d5ccdf373ca9d458a01e8432e19510, type: 3}
   - {fileID: 9017557408697985570, guid: 30a5af1bf4447124a8e15632c4f47c3b, type: 3}
-  - {fileID: 2831597384177803417, guid: f97c908cab56215418e52687dc6c7d48, type: 3}
-  - {fileID: 8721384146218113356, guid: 4581df86a1f4a8640b8d7c30c8ce8857, type: 3}
   - {fileID: 3472207003960239339, guid: 3bd91a724db624e4e9d592a2f793a82f, type: 3}
   - {fileID: 8298989358322131962, guid: 4d88b44907ff15049ad902a9e19d4de0, type: 3}
   shootPoint: {fileID: 5280357078978864862}

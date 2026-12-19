@@ -63,6 +63,8 @@ public class BossDriver : BaseZombie
     [SerializeField] protected GameObject deadExplosion;
     protected string explosionSound = "bossexplosion";
 
+    protected bool invincible;
+
     protected override void WaitingEvent()
     {
 
@@ -132,6 +134,7 @@ public class BossDriver : BaseZombie
                     spawnZombieRightIndex = 7;
                     break;
             }
+            invincible = false;
         }
         else
         {
@@ -235,32 +238,7 @@ public class BossDriver : BaseZombie
             animator.SetBool("Trample", false);
             animator.SetBool("Bungi", false);
             animator.SetBool("ThrowCar", false);
-            int action;
-            if (unlockActions == 1)
-                action = 0;
-            else
-            {
-                float random = Random.Range(0.0f, 100.0f);
-                if (random <= 30.0f)
-                    action = 0;
-                else
-                    action = 1;
-            }
-            switch (action)
-            {
-                // 蹦极
-                case 0:
-                    animator.SetBool("Bungi", true);
-                    AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
-                    break;
-                // 砸车
-                case 1:
-                    int randomPositionIndex = Random.Range(0, throwCarPosition.Count);
-                    transform.DOMove(throwCarPosition[randomPositionIndex], 2f);
-                    animator.SetBool("ThrowCar", true);
-                    AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
-                    break;
-            }
+            ExtraEvent();
         }
         else if (currentActionIndex == nextMoveDownActions)
         {
@@ -272,25 +250,82 @@ public class BossDriver : BaseZombie
         }
         else
         {
-            // 随机行生成僵尸
-            effectRow = Random.Range(1, 6);
-            animator.SetBool("SpawnZombie", true);
-            animator.SetInteger("EffectRow", effectRow);
-            if (effectRow == 1 || effectRow == 2 || effectRow == 3)
+            float random = Random.Range(0.0f, 100.0f);
+            if (LevelRecorder.Instance.PlantCount > 30 && random <= 30f)
             {
-                AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
+                ExtraEvent();
+            }
+            else if (ZombieSpawner.Instance.zombieList.Count >= 5 && random <= 30f)
+            {
+                animator.SetBool("Trample", false);
+                animator.SetBool("Trample", true);
+
+                animator.SetInteger("EffectRow", 2);
+
+                BaseZombie[] zombies = FindObjectsOfType<BaseZombie>();
+                foreach (var zombie in zombies)
+                {
+                    zombie.buffManager.RemoveAllBuff();
+                    zombie.buffManager.AddBuff(BuffType.DrZombossCheer, this);
+                }
             }
             else
             {
-                AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
+                // 随机行生成僵尸
+                effectRow = Random.Range(1, 6);
+                animator.SetBool("SpawnZombie", true);
+                animator.SetInteger("EffectRow", effectRow);
+                if (effectRow == 1 || effectRow == 2 || effectRow == 3)
+                {
+                    AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
+                }
+                else
+                {
+                    AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
+                }
             }
         }
         actionCompleted = false;
         currentActionIndex++;
         if (moveDown)
-            currentTime = Random.Range(6f, 9f);
+        {
+            if (elite)
+                currentTime = Random.Range(2f, 4f);
+            else
+                currentTime = Random.Range(6f, 9f);
+        }
         else
             currentTime = Random.Range(minActionDuration, maxActionDuration);
+    }
+
+    protected void ExtraEvent()
+    {
+        int action;
+        if (unlockActions == 1)
+            action = 0;
+        else
+        {
+            float random = Random.Range(0.0f, 100.0f);
+            if (random <= 30.0f)
+                action = 0;
+            else
+                action = 1;
+        }
+        switch (action)
+        {
+            // 蹦极
+            case 0:
+                animator.SetBool("Bungi", true);
+                AudioManager.Instance.sfxPool.PlaySFX("hydraulic_short");
+                break;
+            // 砸车
+            case 1:
+                int randomPositionIndex = Random.Range(0, throwCarPosition.Count);
+                transform.DOMove(throwCarPosition[randomPositionIndex], 2f);
+                animator.SetBool("ThrowCar", true);
+                AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
+                break;
+        }
     }
 
     protected void ResetState()
@@ -310,6 +345,8 @@ public class BossDriver : BaseZombie
         transform.DOMove(new Vector3(7f, 3.61f), 2f);
     }
 
+    protected Coroutine brokenCoroutine;
+
     protected override void OnHealthChanged()
     {
         switch (stage)
@@ -326,7 +363,7 @@ public class BossDriver : BaseZombie
                     maxActionDuration = 7.5f;
                     minActions = 8;
                     maxActions = 14;
-                    moveDownCount = 99;
+                    ChangeStateEvent();
                 }
                 break;
             case 2:
@@ -341,7 +378,7 @@ public class BossDriver : BaseZombie
                     maxActionDuration = 6.5f;
                     minActions = 10;
                     maxActions = 16;
-                    moveDownCount = 99;
+                    ChangeStateEvent();
                 }
                 break;
             case 3:
@@ -352,14 +389,41 @@ public class BossDriver : BaseZombie
                     shiningCoroutine = StartCoroutine(DeadLighting());
                     spawnZombieLeftIndex = 7;
                     spawnZombieRightIndex = spawnableZombie.Length;
-                    moveDownCount = 99;
-                    minActionDuration = 3.5f;
-                    maxActionDuration = 5.5f;
-                    minActions = 12;
-                    maxActions = 20;
+                    if (elite)
+                    {
+                        minActionDuration = 1.5f;
+                        maxActionDuration = 3.5f;
+                        minActions = 24;
+                        maxActions = 35;
+                    }
+                    else
+                    {
+                        minActionDuration = 3.5f;
+                        maxActionDuration = 5.5f;
+                        minActions = 12;
+                        maxActions = 20;
+                    }
+                    ChangeStateEvent();
                 }
                 break;
         }
+    }
+
+    protected void ChangeStateEvent()
+    {
+        moveDownCount = 99;
+        invincible = true;
+        if (brokenCoroutine != null)
+            StopCoroutine(brokenCoroutine);
+        brokenCoroutine = StartCoroutine(BrokenExplosion());
+    }
+
+    protected override int DamageCalculate(int damage)
+    {
+        if (invincible)
+            return 0;
+        else
+            return base.DamageCalculate(damage);
     }
 
     protected IEnumerator DeadLighting()
@@ -376,7 +440,14 @@ public class BossDriver : BaseZombie
     protected void SpawnZombie()
     {
         int zombie = Random.Range(spawnZombieLeftIndex, spawnZombieRightIndex);
-        spawner.SpawnZombie(spawnableZombie[zombie].name, effectRow - 1, spawnPosition.position);
+        if (elite)
+        {
+            spawner.SpawnZombie(eliteSpawnableZombie[zombie].name, effectRow - 1, spawnPosition.position, 3);
+        }
+        else
+        {
+            spawner.SpawnZombie(spawnableZombie[zombie].name, effectRow - 1, spawnPosition.position);
+        }
     }
 
     protected override void Dead(GameObject attacker)
@@ -423,6 +494,19 @@ public class BossDriver : BaseZombie
             AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
             yield return new WaitForSeconds(0.2f);
         }
+    }
+
+    IEnumerator BrokenExplosion()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            GameObject deadExplosion = ObjectPool.Instance.GetFromPool(this.deadExplosion.name);
+            float xOffset = Random.Range(-1f, 1.25f);
+            float yOffset = Random.Range(-1.5f, 3.5f);
+            deadExplosion.transform.position = trophySpawnPoint.transform.position + new Vector3(xOffset, yOffset);
+            yield return new WaitForSeconds(0.2f);
+        }
+        AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
     }
 
     protected void DriverAnimation()

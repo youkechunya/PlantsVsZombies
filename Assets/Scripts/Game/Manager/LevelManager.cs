@@ -253,7 +253,7 @@ public class LevelManager : MonoBehaviour
                 }
             }
 
-            TextController.Instance.ShowText($"当前难度：{DifficultManager.Instance.GetCurrentDifficultConfig().difficultName}", adjutantColor);
+            TextController.Instance.ShowText($"当前难度：{DifficultManager.Instance.GetDisplayDifficultConfig().difficultName}", adjutantColor);
             StartSeedSelection();
         }
 
@@ -294,7 +294,25 @@ public class LevelManager : MonoBehaviour
             levelInfo.InitializedContent(levelConfig.taskBrief);
         bool hasMultipleMap = levelConfig.mapConfig.maps.Count > 1;
         nextMapButton.SetActive(hasMultipleMap);
-        HouseHealth = levelConfig.houseHealth;
+        if (levelConfig.gameFaction == GameFaction.Plant)
+            HouseHealth = 1;
+        else
+        {
+            switch (DifficultManager.currentDifficult)
+            {
+                case 1:
+                case 2:
+                    HouseHealth = levelConfig.houseHealth;
+                    break;
+                case 3:
+                case 4:
+                    HouseHealth = levelConfig.houseHealth * 2;
+                    break;
+                case 5:
+                    HouseHealth = levelConfig.houseHealth * 3;
+                    break;
+            }
+        }
         bool extraHouseHealth = houseHealth > 1;
         houseHealthText.gameObject.SetActive(extraHouseHealth);
     }
@@ -561,6 +579,10 @@ public class LevelManager : MonoBehaviour
 
         seedBank.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
         seedChooser.DOAnchorPosY(470, 0.3f).SetLink(gameObject);
+
+        // 可选卡的关卡同样要处理锁卡槽（originSeedID）
+        if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
+            SeedManager.Instance.ChooseOriginSeed(levelConfig.originSeedID);
     }
 
     IEnumerator UnSelectedSeed()
@@ -605,25 +627,23 @@ public class LevelManager : MonoBehaviour
             if (character.bewitched)
                 return;
 
-            if (GameState.PlayerFaction == GameFaction.Zombie && plantCommanderDie)
-                return;
-
-            Debug.Log(collision.name + "进家");
-            HouseHealth--;
-            if (HouseHealth <= 0)
+            if (!(GameState.PlayerFaction == GameFaction.Zombie && plantCommanderDie))
             {
-                if (GameState.PlayerFaction == GameFaction.Zombie)
+                HouseHealth--;
+                if (HouseHealth <= 0)
                 {
-                    PlantCommanderDie = true;
-                    TextController.Instance.ShowText("植物方指挥官已死亡！", Color.red + Color.blue);
-                }
-                else
-                {
-                    GameState.IsGameOver = true;
-                    LostGame();
+                    if (GameState.PlayerFaction == GameFaction.Zombie)
+                    {
+                        PlantCommanderDie = true;
+                        TextController.Instance.ShowText("植物方指挥官已死亡！", Color.red + Color.blue);
+                    }
+                    else
+                    {
+                        GameState.IsGameOver = true;
+                        LostGame();
+                    }
                 }
             }
-
             BaseZombie zombie = (BaseZombie)character;
 
             if (LevelRecorder.Instance != null)

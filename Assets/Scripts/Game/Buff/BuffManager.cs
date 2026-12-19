@@ -77,12 +77,17 @@ public class BuffManager : MonoBehaviour
 
     private bool CanApplyBuff(BuffType buffType)
     {
+        if (character is BaseZombie zombie && zombie.WaitingStart)
+            return false;
+
         return buffType switch
         {
             BuffType.Cold => character.slowable,
             BuffType.Frozen => character.frozenable,
             BuffType.Buttering => character.butteringable,
             BuffType.Bewitched => character.bewitchedable,
+            BuffType.Poison => character.poisonable,
+            BuffType.Radiation => character.poisonable,
             _ => true
         };
     }
@@ -112,8 +117,8 @@ public class BuffManager : MonoBehaviour
         }
 
         BaseBuff newBuff = new(buff, caster, character);
-        newBuff.OnAdd();
         activeBuffs.Add(newBuff);
+        newBuff.OnAdd();
         MarkColorDirty();
     }
 
@@ -194,5 +199,19 @@ public class BuffManager : MonoBehaviour
         }
 
         return false;
+    }
+
+    public void RemoveBuffFromCaster(BaseCharacter caster)
+    {
+        if (caster == null) return;
+
+        for (int i = activeBuffs.Count - 1; i >= 0; i--)
+        {
+            var buff = activeBuffs[i];
+            if (buff.caster == caster)
+            {
+                RemoveBuff(buff);
+            }
+        }
     }
 }

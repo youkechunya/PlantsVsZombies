@@ -47,7 +47,8 @@ public class Boom : MonoBehaviour
     /// <param name="blockable">该爆炸是否能被挡住</param>
     /// <param name="attackAllCase">是否能攻击一切（true 代表能直接攻击到包括飞行和遁地）</param>
     public void InitializedBoom(float boomRadius, GameObject owner, LayerMask enemyLayer, HashSet<int> effectRows,
-        int damage = 1800, DamageType damageType = DamageType.True, bool isJalapeno = false, bool radiance = false, bool blockable = false, bool attackAllCase = true)
+        int damage = 1800, DamageType damageType = DamageType.True, bool isJalapeno = false, bool radiance = false, bool blockable = false, bool attackAllCase = true,
+        DamageableObject ignoreObject = null)
     {
         this.BoomRadius = boomRadius;
         this.Owner = owner;
@@ -62,56 +63,75 @@ public class Boom : MonoBehaviour
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, boomRadius, enemyLayer);
         foreach (Collider2D collider in colliders)
         {
-            if (collider.TryGetComponent<BaseZombie>(out var zombie))
+            if (collider.TryGetComponent<BaseCharacter>(out var character))
             {
-                if (!zombie.gameObject.activeInHierarchy)
+                if (character == ignoreObject)
                     continue;
 
-                if (!InExplosionRange(zombie))
-                    continue;
-
-                if (owner != null && zombie.charredPlants.Contains(owner))
-                    continue;
-
-                bool isDigging = zombie is DiggerZombie digger && digger.digging;
-                if (!attackAllCase && (zombie.flying || isDigging))
-                    continue;
-
-                if (collider.TryGetComponent(out ZamboniZombie zamboni))
+                int actualDamage = damage;
+                if (Owner != null && Owner.TryGetComponent(out AttackerPlant attackerPlant) && attackerPlant.DamageModifier != null)
+                    actualDamage = (int)(damage * attackerPlant.DamageModifier.GetModifier(character.armorType));
+                if (character is BaseZombie zombie)
                 {
-                    zamboni.BeDestroyByJalapeno = isJalapeno;
-                }
-                if (zombie.epicUnit)
-                    DamageType = DamageType.Physics;
-                else
-                    DamageType = damageType;
-                zombie.charred = damageType == DamageType.True;
-                if (IsJalapeno)
-                {
-                    zombie.CancelFrozen();
-                }
-                if (radiance)
-                    Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
-                zombie.TakeDamage(Owner, damage, transform.position, DamageType);
-                if (owner != null)
-                    zombie.charredPlants.Add(owner);
-                effectCharacter.Add(zombie);
-            }
-            else if (collider.TryGetComponent<BasePlant>(out var plant))
-            {
-                if (plant == null)
-                    continue;
-                if (plant.charredPlants.Contains(owner))
-                    continue;
-                if (DamageType == DamageType.True && plant.Health <= damage)
-                    plant.InstantDead(gameObject);
-                else
-                    plant.TakeDamage(Owner, damage, transform.position, DamageType);
-                plant.charredPlants.Add(owner);
-                effectCharacter.Add(plant);
+                    if (!zombie.gameObject.activeInHierarchy)
+                        continue;
 
-                if (radiance)
-                    Util.SpawnSunOrBrain(ObjectName.Sun, plant.transform.position, 5);
+                    if (!InExplosionRange(zombie))
+                        continue;
+
+                    if (owner != null && zombie.charredPlants.Contains(owner))
+                        continue;
+
+                    bool isDigging = zombie is DiggerZombie digger && digger.digging;
+                    if (!attackAllCase && (zombie.flying || isDigging))
+                        continue;
+
+                    if (collider.TryGetComponent(out ZamboniZombie zamboni))
+                    {
+                        zamboni.BeDestroyByJalapeno = isJalapeno;
+                    }
+                    if (zombie.epicUnit)
+                        DamageType = DamageType.Physics;
+                    else
+                        DamageType = damageType;
+                    zombie.charred = damageType == DamageType.True;
+                    if (IsJalapeno)
+                    {
+                        zombie.CancelFrozen();
+                    }
+                    if (radiance)
+                        Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
+                    zombie.TakeDamage(Owner, actualDamage, transform.position, DamageType);
+                    if (owner != null)
+                        zombie.charredPlants.Add(owner);
+                    effectCharacter.Add(zombie);
+                }
+                else if (character is BasePlant plant)
+                {
+                    if (plant == null)
+                        continue;
+                    if (plant.charredPlants.Contains(owner))
+                        continue;
+                    if (DamageType == DamageType.True && plant.Health <= actualDamage)
+                        plant.InstantDead(gameObject);
+                    else
+                        plant.TakeDamage(Owner, actualDamage, transform.position, DamageType);
+                    plant.charredPlants.Add(owner);
+                    effectCharacter.Add(plant);
+
+                    if (radiance)
+                        Util.SpawnSunOrBrain(ObjectName.Sun, plant.transform.position, 5);
+                }
+                else if (character is BaseConstruction construction)
+                {
+                    if (construction == null)
+                        continue;
+                    if (construction.charredPlants.Contains(owner))
+                        continue;
+                    construction.TakeDamage(Owner, actualDamage, transform.position, DamageType.Physics);
+                    construction.charredPlants.Add(owner);
+                    effectCharacter.Add(construction);
+                }
             }
             else if (collider.TryGetComponent(out BossBall ball))
             {

@@ -45,6 +45,9 @@ public class SeedManager : MonoBehaviour
     [Header("空槽")]
     public GameObject blank;
 
+    [Header("全量卡池（锁卡槽用，卡组里没有的卡也能塞进卡槽）")]
+    [SerializeField] private List<SeedData> seedCatalog = new();
+
     /// <summary>
     /// 卡片预制体
     /// </summary>
@@ -375,16 +378,16 @@ public class SeedManager : MonoBehaviour
             StartCoroutine(ChooseSeedAnimation(seed, true, true));
     }
 
-    public void ChooseOriginSeed(SeedChoose seed)
+    public void ChooseOriginSeed(SeedChoose seed, bool locked = false)
     {
         if (seed == null)
             return;
 
         if (currentSize < bankSize)
-            StartCoroutine(ChooseSeedAnimation(seed, false, true));
+            StartCoroutine(ChooseSeedAnimation(seed, false, true, locked));
     }
 
-    private IEnumerator ChooseSeedAnimation(SeedChoose seed, bool checkDisable, bool animated)
+    private IEnumerator ChooseSeedAnimation(SeedChoose seed, bool checkDisable, bool animated, bool originLocked = false)
     {
         if (seed == null) yield break;
         if (checkDisable && seed.Disable) yield break;
@@ -400,37 +403,33 @@ public class SeedManager : MonoBehaviour
         GameObject obj = Instantiate(defaultSeed, animated ? transform : seedBank.transform);
         ConfigureSeedCard(obj, seed.seedData);
         Seed objSeed = obj.GetComponent<Seed>();
+        objSeed.originLocked = originLocked;
         selectedSeedList.Add(objSeed);
 
         RectTransform objTransform = obj.GetComponent<RectTransform>();
 
         if (animated && targetBlank != null)
         {
-            // 初始位置：选卡槽卡片的位置（世界坐标对齐）
             objTransform.anchorMin = new Vector2(0, 1);
             objTransform.anchorMax = new Vector2(0, 1);
-            objTransform.pivot = new Vector2(0.5f, 0.5f); // 保持默认，下面按左上角对齐也可以
+            objTransform.pivot = new Vector2(0.5f, 0.5f);
 
-            // 把卡片放到与 seed 卡片左上角对齐的位置（Canvas 坐标系）
             Vector2 startPos = GetPivotAnchoredPosInParent(
                 seed.GetComponent<RectTransform>(),
-                (RectTransform)transform); // Canvas 根
+                (RectTransform)transform);
             objTransform.anchoredPosition = startPos;
             objTransform.localScale = new Vector3(1.7f, 1.7f, 1.7f);
 
-            // 目标位置：空槽左上角在 Canvas 坐标系下的 anchoredPosition
             Vector2 endPos = GetPivotAnchoredPosInParent(
                 targetBlank.GetComponent<RectTransform>(),
                 (RectTransform)transform);
 
-            // 飞行动画（用 Canvas 坐标系，不受父级布局影响）
             yield return objTransform.DOAnchorPos(endPos, 0.1f)
                 .SetLink(gameObject)
                 .WaitForCompletion();
 
             if (obj == null) yield break;
 
-            // 落地：挂回卡槽，并直接对齐空槽的 anchoredPosition
             obj.transform.SetParent(seedBank.transform);
             objTransform.anchorMin = new Vector2(0, 1);
             objTransform.anchorMax = new Vector2(0, 1);
@@ -440,7 +439,6 @@ public class SeedManager : MonoBehaviour
         }
         else
         {
-            // 非动画：直接挂卡槽并对齐空槽
             obj.transform.SetParent(seedBank.transform);
             objTransform.anchorMin = new Vector2(0, 1);
             objTransform.anchorMax = new Vector2(0, 1);
@@ -509,21 +507,28 @@ public class SeedManager : MonoBehaviour
     /// <summary>
     /// 清空卡槽并铺满空槽
     /// </summary>
-    private void BuildBankBlanks()
+    /// <param name="occupied">已经占住卡槽的格数（锁卡槽带来的卡），这些格不铺空槽</param>
+    private void BuildBankBlanks(int occupied = 0)
     {
         foreach (Transform child in seedBank.transform)
+        {
+            // 锁卡槽带来的卡不能被清掉
+            if (occupied > 0 && child.TryGetComponent(out Seed lockedSeed) && lockedSeed.originLocked)
+                continue;
+
             Destroy(child.gameObject);
+        }
 
         bankBlanks.Clear();
 
-        for (int i = 0; i < bankSize; i++)
+        for (int i = occupied; i < bankSize; i++)
         {
             GameObject blankObj = Instantiate(blank, seedBank.transform);
 
             bankBlanks.Add(blankObj);
         }
 
-        currentSize = 0;
+        currentSize = occupied;
         currentChoosePos = GetNextBlankAnchoredPos();
     }
 
@@ -531,6 +536,13 @@ public class SeedManager : MonoBehaviour
     {
         if (seed == null || !selectedSeedList.Contains(seed))
             return;
+
+        // 锁卡槽带来的卡不允许取消
+        if (seed.originLocked)
+        {
+            AudioManager.Instance.sfxPool.PlaySFX("buzzer");
+            return;
+        }
 
         StartCoroutine(CancelSeedAnimation(seed));
     }
@@ -614,18 +626,50 @@ public class SeedManager : MonoBehaviour
 
     public void ChooseOriginSeed(int[] originList)
     {
+        if (originList == null)
+            return;
+
         foreach (var id in originList)
         {
-            SeedData data = plantList[id];
+            SeedData data = FindSeedData(id);
+
             if (data == null)
             {
-
+                Debug.LogWarning($"[锁卡] 找不到 id={id} 的种子（卡组和全量卡池里都没有）");
                 continue;
             }
 
-            if (seedChooses.TryGetValue(data.id, out SeedChoose choose) && choose != null)
-                ChooseOriginSeed(choose);
+            if (!seedChooses.TryGetValue(data.id, out SeedChoose choose) || choose == null)
+            {
+                // 卡组里没有、选卡槽里也没建，这里临时补一张灰卡当作来源
+                choose = CreateSeedCard(data, factionCardObjects);
+                choose.Disable = true;
+
+                if (choose.disableMask != null)
+                    choose.disableMask.SetActive(true);
+
+                Debug.Log($"[锁卡] 为 {data.name} 动态补建了一张选卡槽卡片");
+            }
+
+            ChooseOriginSeed(choose, true);      // 锁卡：玩家不能取消
         }
+    }
+
+    /// <summary>
+    /// 先在本关卡组里找，找不到就去全量卡池里找
+    /// </summary>
+    private SeedData FindSeedData(int id)
+    {
+        if (plantList.TryGetValue(id, out SeedData data) && data != null)
+            return data;
+
+        foreach (var seed in seedCatalog)
+        {
+            if (seed != null && seed.id == id)
+                return seed;
+        }
+
+        return null;
     }
 
     public void FrontCanvas()
@@ -661,27 +705,44 @@ public class SeedManager : MonoBehaviour
     {
         StopAllCoroutines();
 
-        // 清场
         foreach (var seed in selectedSeedList.ToList())
         {
             if (seed == null) continue;
+            if (seed.originLocked) continue;
+
+            selectedSeedList.Remove(seed);
+            selectedCards.Remove(seed.seedData.id);
             seed.transform.SetParent(transform);
             Destroy(seed.gameObject);
         }
-        selectedSeedList.Clear();
-        selectedCards.Clear();
 
-        BuildBankBlanks();
+        int occupied = selectedSeedList.Count;
+
+        BuildBankBlanks(occupied);
         ResetAllCardDisabled();
 
-        for (int i = 0; i < bankSize; i++)
+        // 锁卡的来源卡片要保持禁用，防止随机抽到重复
+        foreach (var seed in selectedSeedList)
         {
-            var available = selectedableSeeds.Where(s => !s.Disable).ToList();
+            if (seed == null || !seed.originLocked)
+                continue;
+
+            if (seedChooses.TryGetValue(seed.seedData.id, out SeedChoose lockedChoose) && lockedChoose != null)
+            {
+                lockedChoose.Disable = true;
+
+                if (lockedChoose.disableMask != null)
+                    lockedChoose.disableMask.SetActive(true);
+            }
+        }
+
+        for (int i = occupied; i < bankSize; i++)
+        {
+            var available = selectedableSeeds.Where(s => s != null && !s.Disable).ToList();
             if (available.Count == 0) break;
 
             SeedChoose pick = available[Random.Range(0, available.Count)];
 
-            // 同步占位：标记 Disable、取槽、消费槽
             pick.Disable = true;
             pick.disableMask.SetActive(true);
 

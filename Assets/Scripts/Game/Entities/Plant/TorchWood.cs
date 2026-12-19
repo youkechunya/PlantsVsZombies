@@ -22,7 +22,7 @@ public class TorchWood : BasePlant
     /// </summary>
     [SerializeField] private GameObject level2Enhancement;
 
-    private readonly HashSet<BaseProjectile> peas = new();
+    private readonly HashSet<BaseBullet> peas = new();
 
     public override void ReturnToPool()
     {
@@ -76,7 +76,7 @@ public class TorchWood : BasePlant
     private void OnTriggerStay2D(Collider2D collision)
     {
         // 获取子弹组件
-        BaseProjectile projectile = collision.GetComponentInChildren<BaseProjectile>();
+        BaseBullet projectile = collision.GetComponentInChildren<BaseBullet>();
         if (projectile == null)
             return;
 
@@ -121,7 +121,7 @@ public class TorchWood : BasePlant
             ConvertProjectile(projectile, collision.gameObject, targetPrefab);
     }
 
-    private void ConvertProjectile(BaseProjectile original, GameObject originalObj, GameObject targetPrefab)
+    private void ConvertProjectile(BaseBullet original, GameObject originalObj, GameObject targetPrefab)
     {
         // 获取经验
         veterancySystem.Experiment += 20;
@@ -132,7 +132,7 @@ public class TorchWood : BasePlant
         // 设置新子弹的坐标和旋转角
         newProjectile.transform.SetPositionAndRotation(spawnPoint, spawnRotate);
         // 获取新子弹的子弹脚本
-        BaseProjectile newConfig = newProjectile.GetComponentInChildren<BaseProjectile>(true);
+        BaseBullet newConfig = newProjectile.GetComponentInChildren<BaseBullet>(true);
         // 配置子弹
         newConfig.InitializedProjectile(original.Row, original.Shooter,
             needChangeRow: original.needChangeRow, changeRowY: original.changeRowY, changeRowPosition: original.changeRowPosition);
@@ -144,7 +144,7 @@ public class TorchWood : BasePlant
         peas.Add(newConfig);
     }
 
-    private void ProjectileReturnToPool(BaseProjectile obj)
+    private void ProjectileReturnToPool(BaseBullet obj)
     {
         peas.Remove(obj);
         obj.OnReturnToPool -= ProjectileReturnToPool;

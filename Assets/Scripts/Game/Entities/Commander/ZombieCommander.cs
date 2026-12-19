@@ -148,8 +148,8 @@ public class ZombieCommander : MonoBehaviour
         {
             if (!ZombieRules.unspawnableInTombstone.Contains(zombie.zombieType))
             {
-                SpawnerTombstone[] spawnerTombstones = FindObjectsOfType<SpawnerTombstone>();
-                List<SpawnerTombstone> empty = new();
+                AggressiveTombstone[] spawnerTombstones = FindObjectsOfType<AggressiveTombstone>();
+                List<AggressiveTombstone> empty = new();
 
                 for (int i = 0; i < spawnerTombstones.Length; i++)
                 {

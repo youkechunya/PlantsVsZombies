@@ -80,15 +80,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""CameraSpeedUp"",
-                    ""type"": ""Button"",
-                    ""id"": ""a187f8f6-02a3-4a58-a20e-5db7fb6122a5"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -144,17 +135,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""SpeedDeceleration"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""ef2a8116-3fcb-40ef-baac-2094d571a20a"",
-                    ""path"": ""<Mouse>/rightButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""CameraSpeedUp"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -374,7 +354,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
         m_GamePlay_SpeedDeceleration = m_GamePlay.FindAction("SpeedDeceleration", throwIfNotFound: true);
         m_GamePlay_OptionMenu = m_GamePlay.FindAction("OptionMenu", throwIfNotFound: true);
         m_GamePlay_ShowHealthBar = m_GamePlay.FindAction("ShowHealthBar", throwIfNotFound: true);
-        m_GamePlay_CameraSpeedUp = m_GamePlay.FindAction("CameraSpeedUp", throwIfNotFound: true);
         // PlaceableObj
         m_PlaceableObj = asset.FindActionMap("PlaceableObj", throwIfNotFound: true);
         m_PlaceableObj_Place = m_PlaceableObj.FindAction("Place", throwIfNotFound: true);
@@ -458,7 +437,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
     private readonly InputAction m_GamePlay_SpeedDeceleration;
     private readonly InputAction m_GamePlay_OptionMenu;
     private readonly InputAction m_GamePlay_ShowHealthBar;
-    private readonly InputAction m_GamePlay_CameraSpeedUp;
     public struct GamePlayActions
     {
         private @Game m_Wrapper;
@@ -469,7 +447,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
         public InputAction @SpeedDeceleration => m_Wrapper.m_GamePlay_SpeedDeceleration;
         public InputAction @OptionMenu => m_Wrapper.m_GamePlay_OptionMenu;
         public InputAction @ShowHealthBar => m_Wrapper.m_GamePlay_ShowHealthBar;
-        public InputAction @CameraSpeedUp => m_Wrapper.m_GamePlay_CameraSpeedUp;
         public InputActionMap Get() { return m_Wrapper.m_GamePlay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -497,9 +474,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @ShowHealthBar.started += instance.OnShowHealthBar;
             @ShowHealthBar.performed += instance.OnShowHealthBar;
             @ShowHealthBar.canceled += instance.OnShowHealthBar;
-            @CameraSpeedUp.started += instance.OnCameraSpeedUp;
-            @CameraSpeedUp.performed += instance.OnCameraSpeedUp;
-            @CameraSpeedUp.canceled += instance.OnCameraSpeedUp;
         }
 
         private void UnregisterCallbacks(IGamePlayActions instance)
@@ -522,9 +496,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
             @ShowHealthBar.started -= instance.OnShowHealthBar;
             @ShowHealthBar.performed -= instance.OnShowHealthBar;
             @ShowHealthBar.canceled -= instance.OnShowHealthBar;
-            @CameraSpeedUp.started -= instance.OnCameraSpeedUp;
-            @CameraSpeedUp.performed -= instance.OnCameraSpeedUp;
-            @CameraSpeedUp.canceled -= instance.OnCameraSpeedUp;
         }
 
         public void RemoveCallbacks(IGamePlayActions instance)
@@ -766,7 +737,6 @@ public partial class @Game: IInputActionCollection2, IDisposable
         void OnSpeedDeceleration(InputAction.CallbackContext context);
         void OnOptionMenu(InputAction.CallbackContext context);
         void OnShowHealthBar(InputAction.CallbackContext context);
-        void OnCameraSpeedUp(InputAction.CallbackContext context);
     }
     public interface IPlaceableObjActions
     {

@@ -160,7 +160,7 @@ public class PrismTower : StraightShotPlant
         }
 
         // 同行里还有更靠近僵尸的塔，就让那座打，自己退成连锁节点
-        if (!IsClosestToTarget())
+        if (!IsClosestToTarget(target.transform.position))
         {
             target = null;
             return false;
@@ -171,14 +171,9 @@ public class PrismTower : StraightShotPlant
 
     /// <summary>
     /// 自己是不是同行里离 target 最近的光棱塔。
-    /// 距离相同时用 InstanceID 破平，保证同一时刻只有一座能开火。
     /// </summary>
-    private bool IsClosestToTarget()
+    private bool IsClosestToTarget(Vector3 targetPos)
     {
-        if (target == null)
-            return false;
-
-        Vector3 targetPos = target.transform.position;
         float mySqr = (targetPos - transform.position).sqrMagnitude;
 
         for (int i = allTowers.Count - 1; i >= 0; i--)
@@ -305,13 +300,20 @@ public class PrismTower : StraightShotPlant
     }
 
     /// <summary>
-    /// 自己这一行有没有僵尸。不修改 target。
+    /// 自己这一行有没有僵尸
     /// </summary>
     private bool HasTargetInOwnRow()
     {
-        return detector.FindClosestInBox(new DetectParams(
+        BaseCharacter closest = detector.FindClosestInBox(new DetectParams(
             transform.position, transform.right, detectedRange, Row, enemyLayer,
-            onlyAntiAir, DivingDetect, AntiAirAndGround)) != null;
+            onlyAntiAir, DivingDetect, AntiAirAndGround));
+
+        if (closest == null)
+            return false;
+
+        // 同行里有更靠近目标的塔时，那座塔会开火；
+        // 自己虽然也看得到目标，但按 IsClosestToTarget 不会出手，应该允许被拉进连锁
+        return IsClosestToTarget(closest.transform.position);
     }
 
     /// <summary>

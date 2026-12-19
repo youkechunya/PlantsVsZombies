@@ -102,4 +102,4 @@ MonoBehaviour:
     m_Bits: 512
   fadingSprite: {fileID: 0}
   cellPosition: {x: 0, y: 0, z: 0}
-  lifeTime: 4
+  lifeTime: 90

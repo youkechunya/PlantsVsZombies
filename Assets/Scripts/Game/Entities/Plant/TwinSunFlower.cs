@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TwinSunFlower : SunFlower
 {
@@ -9,8 +9,28 @@ public class TwinSunFlower : SunFlower
     /// </summary>
     protected float effectRange = 1f;
 
-    protected List<Collider2D> units = new();
-    protected List<Collider2D> newUnits = new();
+    // 记录当前正被本植物照射的目标
+    private readonly HashSet<BaseCharacter> affectedTargets = new();
+
+    // 本植物在其身上创建的图标
+    private readonly Dictionary<BaseCharacter, GameObject> affectedIcons = new();
+
+    // 每帧复用，避免 GC
+    private readonly List<BaseCharacter> tempList = new();
+
+    // 复用 OverlapCircle 结果缓冲
+    private readonly Collider2D[] overlapBuffer = new Collider2D[32];
+
+    [SerializeField] protected Sprite buffImage;
+
+    // 图标在 BuffGetter 下的固定名字，用于查重
+    private string BuffIconName;
+
+    protected override void Awake()
+    {
+        BuffIconName = buffImage.name;
+        base.Awake();
+    }
 
     protected override void ExtraInitialized()
     {
@@ -22,50 +42,118 @@ public class TwinSunFlower : SunFlower
     {
         base.UpdateAction();
 
-        if (upgradeCount >= 1)
+        if (upgradeCount < 1)
         {
-            newUnits = Physics2D.OverlapCircleAll(transform.position, effectRange, Util.plantLayer).ToList();
+            if (affectedTargets.Count > 0)
+                RemoveAllEffect();
+            return;
+        }
 
-            // 添加新加入的物体
-            foreach (var coll in newUnits)
+        SyncRadiance();
+    }
+
+    /// <summary>
+    /// 每帧同步：范围内设 radiance=true，离开范围设 false
+    /// </summary>
+    private void SyncRadiance()
+    {
+        int count = Physics2D.OverlapCircleNonAlloc(
+            transform.position, effectRange, overlapBuffer, Util.plantLayer);
+
+        for (int i = 0; i < count; i++)
+        {
+            if (!overlapBuffer[i].TryGetComponent(out BaseCharacter character))
+                continue;
+
+            if (affectedTargets.Add(character))
+                character.radiance = true;
+
+            TryShowBuffIcon(character);
+        }
+
+        // 收集本帧范围内的目标
+        tempList.Clear();
+        for (int i = 0; i < count; i++)
+        {
+            if (overlapBuffer[i].TryGetComponent(out BaseCharacter character))
+                tempList.Add(character);
+        }
+
+        // 已记录但不在范围内 / 目标失效：设 false + 删图标
+        List<BaseCharacter> toRemove = null;
+        foreach (var target in affectedTargets)
+        {
+            if (target == null)
             {
-                if (!units.Contains(coll))
-                {
-                    units.Add(coll);
-                    if (coll.TryGetComponent(out BaseCharacter character))
-                        character.radiance = true;
-                }
+                toRemove ??= new List<BaseCharacter>();
+                toRemove.Add(target);
+                continue;
             }
-
-            List<Collider2D> temp = units.ToList();
-            // 移除出范围的物体
-            foreach (var coll in temp)
+            if (!tempList.Contains(target))
             {
-                if (!newUnits.Contains(coll))
-                {
-                    units.Remove(coll);
-                    if (coll.TryGetComponent(out BaseCharacter character))
-                        character.radiance = false;
-                }
+                target.radiance = false;
+                RemoveIcon(target);
+                toRemove ??= new List<BaseCharacter>();
+                toRemove.Add(target);
             }
         }
+
+        if (toRemove != null)
+            foreach (var t in toRemove)
+                affectedTargets.Remove(t);
     }
 
-    protected override void PauseEvent()
+    /// <summary>
+    /// 目标已有光芒效果且图标不存在时，创建图标
+    /// </summary>
+    private void TryShowBuffIcon(BaseCharacter target)
     {
-        RemoveAllEffect();
+        // 本植物已为该目标建过图标
+        if (affectedIcons.TryGetValue(target, out var existing) && existing != null)
+            return;
+
+        Transform getter = target.transform.Find("BuffGetter");
+        if (getter == null) return;
+
+        // 名字查重（防止别的 TwinSunFlower 已建过同名图标）
+        if (getter.Find(BuffIconName) != null)
+            return;
+
+        GameObject icon = Instantiate(new GameObject(BuffIconName), getter);
+        icon.AddComponent<Image>().sprite = buffImage;
+
+        affectedIcons[target] = icon;
     }
 
+    /// <summary>
+    /// 移除某个目标身上的本植物图标
+    /// </summary>
+    private void RemoveIcon(BaseCharacter target)
+    {
+        if (target != null && affectedIcons.TryGetValue(target, out var icon) && icon != null)
+            Destroy(icon);
+
+        affectedIcons.Remove(target);
+    }
+
+    /// <summary>
+    /// 移除所有效果
+    /// </summary>
     protected void RemoveAllEffect()
     {
-        List<Collider2D> temp = units.ToList();
-        // 移除出范围的物体
-        foreach (var coll in temp)
+        foreach (var kv in affectedIcons)
         {
-            units.Remove(coll);
-            if (coll.TryGetComponent(out BaseCharacter character))
-                character.radiance = false;
+            if (kv.Value != null)
+                Destroy(kv.Value);
         }
+        affectedIcons.Clear();
+
+        foreach (var target in affectedTargets)
+        {
+            if (target == null) continue;
+            target.radiance = false;
+        }
+        affectedTargets.Clear();
     }
 
     public override void ReturnToPool()
@@ -74,11 +162,17 @@ public class TwinSunFlower : SunFlower
         base.ReturnToPool();
     }
 
+    protected override void PauseEvent()
+    {
+        RemoveAllEffect();
+        base.PauseEvent();
+    }
+
     protected override void SpecialEffect()
     {
         if (Elite)
         {
-            produceCount = 8;
+            produceCount = 4;
             return;
         }
         if (upgradeCount == 0)
@@ -90,5 +184,4 @@ public class TwinSunFlower : SunFlower
             produceCount = 2;
         }
     }
-
 }

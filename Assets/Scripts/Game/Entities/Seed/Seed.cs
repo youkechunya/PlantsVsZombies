@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
+public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IPointerExitHandler
 {
     [HideInInspector] public SeedData seedData;
     [Header("对应单位")]
@@ -64,6 +64,11 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     {
         this.unlock = unlock;
     }
+
+    /// <summary>
+    /// 强制放进卡槽的卡，玩家不能取消
+    /// </summary>
+    public bool originLocked;
 
     protected virtual void OnEnable()
     {
@@ -136,6 +141,12 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         // 再次点击取消
         if (isSelected && currentPlantTip != null)
         {
+            if (originLocked)
+            {
+                AudioManager.Instance.sfxPool.PlaySFX("buzzer");
+                return;
+            }
+
             currentPlantTip.Cancel();
             return;
         }
@@ -254,10 +265,16 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         textRectTransform.sizeDelta = new Vector2(text.preferredWidth + 10, 12);
     }
 
-    public void OnPointerClick(PointerEventData eventData)
+    public void OnPointerDown(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left)
             return;
+
+        mouseFocus = true;
+
+        if (isSelected || currentPlantTip != null)
+            return;
+
         Selected();
     }
 

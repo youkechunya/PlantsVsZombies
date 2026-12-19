@@ -307,12 +307,12 @@ MonoBehaviour:
   spawnOffset: {x: 0, y: -0.1, z: 0}
   epicUnit: 0
   mainPoint: {fileID: 0}
-  controllable: 1
   buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
+  poisonable: 1
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
   upgradeCount: 0
@@ -340,6 +340,7 @@ MonoBehaviour:
   requirePlantType: 0
   movable: 0
   wateringCan: {fileID: 0}
+  buffImage: {fileID: 21300000, guid: 9d5946c81355ac34d972b0041475cff4, type: 3}
 --- !u!61 &1389203984481735246
 BoxCollider2D:
   m_ObjectHideFlags: 0
