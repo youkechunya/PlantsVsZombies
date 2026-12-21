@@ -73,6 +73,7 @@ public class GloomShroom : FumePlant
         if (result != null)
             detectedListCache.AddRange(result);
 
+        detectedListCache.RemoveAll(c => c == null || c is BaseConstruction);
         return detectedListCache.Count != 0;
     }
 

@@ -29,6 +29,8 @@ public class LevelManager : MonoBehaviour
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed += OnShowHealthBar;
         GameEvents.OnGameStart += GameStart;
         GameEvents.OnGameStart += ZombieSpawnerSummon;
+
+        seedChooserHiddenPos = seedChooser.anchoredPosition;
     }
 
     #region UI
@@ -44,6 +46,7 @@ public class LevelManager : MonoBehaviour
     /// 种子选取槽
     /// </summary>
     public RectTransform seedChooser;
+    private Vector2 seedChooserHiddenPos;
     /// <summary>
     /// 游戏结束界面
     /// </summary>
@@ -82,7 +85,13 @@ public class LevelManager : MonoBehaviour
     public bool IsStart
     {
         get => isStart;
-        set => isStart = value;
+        set
+        {
+            isStart = value;
+
+            if (value)
+                selectingCard = false;
+        }
     }
 
     public bool inStartAnimating;
@@ -115,7 +124,7 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// 关卡配置
     /// </summary>
-    [HideInInspector] public LevelConfig levelConfig;
+    public LevelConfig levelConfig;
 
     private bool lastWaveSpawn;
     public bool LastWaveSpawn
@@ -182,6 +191,11 @@ public class LevelManager : MonoBehaviour
 
     public bool eliteReverseTeamEffect;
 
+    /// <summary>
+    /// 正在选卡
+    /// </summary>
+    private bool selectingCard;
+
     private IEnumerator ShowText(string[] texts, Color color)
     {
         foreach (var text in texts)
@@ -213,7 +227,8 @@ public class LevelManager : MonoBehaviour
     private void OnEnable()
     {
         // 注册事件
-        GameEvents.OnSunManagerInitial += NatureSunSpawn;
+        GameEvents.OnSunManagerInitial += NatureSunGenerate;
+        GameEvents.OnReturnToMenu += SaveSurvival;
 
         SetupCameraAndCanvas();
 
@@ -228,8 +243,6 @@ public class LevelManager : MonoBehaviour
 
         DisplayLevelName();
 
-        SpawnPreviewZombie();
-
         // 生成墓碑
         TombstoneManager.Instance.SpawnOriginTombstone(levelConfig);
 
@@ -239,17 +252,16 @@ public class LevelManager : MonoBehaviour
         }
         else
         {
-            // 播放选卡音乐
-            if (levelConfig.selectMusic != BGMType.None)
-                AudioManager.Instance.bgmPlayer.PlayMusic(levelConfig.selectMusic, true, true);
-
             AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
 
             if (levelConfig.taskBrief != null)
             {
-                if (levelConfig.taskBrief.location.Trim() != null || levelConfig.taskBrief.date.Trim() != null)
+                string location = levelConfig.taskBrief.location?.Trim();
+                string date = levelConfig.taskBrief.date?.Trim();
+
+                if (!string.IsNullOrEmpty(location) || !string.IsNullOrEmpty(date))
                 {
-                    TextController.Instance.ShowText($"- {levelConfig.taskBrief.location}，{levelConfig.taskBrief.date}", adjutantColor);
+                    TextController.Instance.ShowText($"- {location}，{date}", adjutantColor);
                 }
             }
 
@@ -288,7 +300,9 @@ public class LevelManager : MonoBehaviour
 
     private void SettingExtraInfo()
     {
-        bool hasTask = levelConfig.taskBrief != null;
+        bool hasTask = levelConfig.taskBrief != null
+            && levelConfig.taskBrief.tasks != null
+            && levelConfig.taskBrief.tasks.Count != 0;
         levelInfo.gameObject.SetActive(hasTask);
         if (hasTask)
             levelInfo.InitializedContent(levelConfig.taskBrief);
@@ -305,11 +319,13 @@ public class LevelManager : MonoBehaviour
                     HouseHealth = levelConfig.houseHealth;
                     break;
                 case 3:
+                    HouseHealth = (int)(levelConfig.houseHealth * 1.2f);
+                    break;
                 case 4:
-                    HouseHealth = levelConfig.houseHealth * 2;
+                    HouseHealth = (int)(levelConfig.houseHealth * 1.5f);
                     break;
                 case 5:
-                    HouseHealth = levelConfig.houseHealth * 3;
+                    HouseHealth = levelConfig.houseHealth * 2;
                     break;
             }
         }
@@ -421,24 +437,45 @@ public class LevelManager : MonoBehaviour
 
     private void SpawnPreviewZombie()
     {
-        // 生成僵尸预览
-        int zombieTypeCount = levelConfig.zombieList.Count;
+        int previewRank = levelConfig.type == LevelType.Endless
+            ? DifficultManager.CalculateEndlessZombieOriginRank(zombieSpawner.CurrentRound, levelConfig.originZombieRank)
+            : levelConfig.originZombieRank;
+        // 先获取所有可生成的僵尸
+        List<ZombieData> previewList = levelConfig.zombieList;
+        // 如果当前是生存模式
+        if (levelConfig.type == LevelType.Endless)
+        {
+            previewList = previewList
+                .Where(z => ZombieRules.GetMinAppearRound(z.type) <= zombieSpawner.CurrentRound)
+                .ToList();
+        }
+        if (zombieSpawner != null && zombieSpawner.AllowedZombieTypes.Any())
+        {
+            // 获取当前轮次可生成的僵尸类型
+            HashSet<ZombieType> allowed = new(zombieSpawner.AllowedZombieTypes);
+            // 过滤到只剩可生成的僵尸
+            previewList = previewList.Where(z => allowed.Contains(z.type)).ToList();
+        }
+
+        int zombieTypeCount = previewList.Count;
         float y = UnityEngine.Random.Range(-2.46f, 1.64f);
         List<BaseZombie> zombies = new();
         for (int i = 0; i < zombieTypeCount; i++)
         {
-            if (levelConfig.zombieList[i].type == ZombieType.Bobsled)
+            if (previewList[i].type == ZombieType.Bobsled)
                 continue;
             float x = UnityEngine.Random.Range(6.4f, 7.7f);
-            GameObject waitingZombie = ObjectPool.Instance.GetFromPool(levelConfig.zombieList[i].name);
+            GameObject waitingZombie = ObjectPool.Instance.GetFromPool(previewList[i].name);
             waitingZombie.transform.position = new Vector3(x, y);
             if (waitingZombie.TryGetComponent(out BaseZombie zombie))
             {
                 zombie.WaitingStart = true;
+                zombie.OriginRank = previewRank;
                 zombies.Add(zombie);
             }
             y = UnityEngine.Random.Range(-2.46f, 1.64f);
         }
+
         zombies = zombies.OrderByDescending(z => z.mainPoint.position.y).ToList();
         for (int i = 0; i < zombies.Count; i++)
         {
@@ -472,10 +509,20 @@ public class LevelManager : MonoBehaviour
         levelNameTween?.Kill();
         levelName.color = new Color(1, 1, 1, 0);
 
-        SeedManager.Instance.RestoreCards(GlobalManager.Instance.carriedSeeds);
+        EndlessData survivalData = GlobalManager.Instance.pendingSurvivalData;
+        if (survivalData != null)
+        {
+            bool locked = !levelConfig.selectable
+                && levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0;
+            SeedManager.Instance.RestoreCardsByIds(survivalData.selectedCard, locked);
+        }
+        else
+        {
+            SeedManager.Instance.RestoreCards(GlobalManager.Instance.carriedSeeds);
+        }
 
         seedBank.anchoredPosition = new Vector2(seedBank.anchoredPosition.x, -70);
-        seedChooser.transform.position = new Vector3(transform.position.x, -9999);
+        seedChooser.anchoredPosition = seedChooserHiddenPos;
 
         if (GameState.PlayerFaction == GameFaction.Zombie)
             zombieUI.SetActive(true);
@@ -483,9 +530,25 @@ public class LevelManager : MonoBehaviour
             plantUI.SetActive(true);
 
         seedBank.anchoredPosition = new Vector2(seedBank.anchoredPosition.x, -70);
-        startButton.BeginBattle();
 
+        if (survivalData != null)
+        {
+            zombieSpawner.RestoreWave(survivalData.currentWave, survivalData.currentRound,
+                survivalData.nextWaveRemain, survivalData.remainForcedEnterSelectedDuration);
+            zombieSpawner.RestoreAllowedZombieTypes(survivalData.allowedZombieTypes);
+        }
+
+        startButton.BeginBattle();
         SunManager.Instance.Sun = GlobalManager.Instance.carriedSun;
+
+        if (survivalData != null)
+        {
+            EndlessSaveSystem.Restore(survivalData, levelConfig);
+            SeedManager.Instance.RestoreCardCooldowns(survivalData.selectedCard, survivalData.selectedCardCooldown);
+            zombieSpawner.RefreshWaveProgress();
+            zombieSpawner.RestoreFlagDisplay();
+            GlobalManager.Instance.pendingSurvivalData = null;
+        }
 
         GlobalManager.Instance.pendingSwitch = false;
 
@@ -495,8 +558,36 @@ public class LevelManager : MonoBehaviour
             ScreenFader.Instance.FadeFromBlack();
     }
 
-    private void StartSeedSelection()
+    public void StartSeedSelection()
     {
+        if (selectingCard)
+            return;
+
+        if (levelConfig.type == LevelType.Endless)
+        {
+            ObjectPool.Instance.TrimPools(12);
+            Resources.UnloadUnusedAssets();
+            System.GC.Collect();
+        }
+
+        selectingCard = true;
+        CancelHeldSeed();
+
+        zombieSpawner.LowerAllFlags();
+        if (levelConfig.type == LevelType.Endless)
+        {
+            zombieSpawner.CurrentRound++;
+            LastWaveSpawn = false;
+            zombieSpawner.RollAllowedZombieTypes(zombieSpawner.CurrentRound);
+            GameEvents.OnReselectCard?.Invoke();
+        }
+        SpawnPreviewZombie();
+
+        // 播放选卡音乐
+        if (levelConfig.selectMusic != BGMType.None)
+            AudioManager.Instance.bgmPlayer.PlayMusic(levelConfig.selectMusic, true, true);
+        IsStart = false;
+        SeedManager.Instance.FrontCanvas();
         if (selectedSeedCoroutine != null)
             StopCoroutine(selectedSeedCoroutine);
         if (levelConfig.selectable)
@@ -529,10 +620,11 @@ public class LevelManager : MonoBehaviour
         {
             showHealthBarButton.onClick.RemoveAllListeners();
         }
-        GameEvents.OnSunManagerInitial -= NatureSunSpawn;
+        GameEvents.OnSunManagerInitial -= NatureSunGenerate;
         InputManager.Instance.gameInput.GamePlay.ShowHealthBar.performed -= OnShowHealthBar;
         GameEvents.OnGameStart -= GameStart;
         GameEvents.OnGameStart -= ZombieSpawnerSummon;
+        GameEvents.OnReturnToMenu -= SaveSurvival;
 
         CleanupZombieEvents();
         StopAllCoroutines();
@@ -578,6 +670,7 @@ public class LevelManager : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         seedBank.DOAnchorPosY(-70, 0.4f).SetLink(gameObject);
+        seedChooser.anchoredPosition = seedChooserHiddenPos;
         seedChooser.DOAnchorPosY(470, 0.3f).SetLink(gameObject);
 
         // 可选卡的关卡同样要处理锁卡槽（originSeedID）
@@ -593,7 +686,7 @@ public class LevelManager : MonoBehaviour
         yield return null;
         if (levelConfig.originSeedID != null && levelConfig.originSeedID.Length > 0)
         {
-            seedChooser.transform.position = new(transform.position.x, -9999);
+            seedChooser.anchoredPosition = seedChooserHiddenPos;
             SeedManager.Instance.ChooseOriginSeed(levelConfig.originSeedID);
         }
         // 注意！！！这里一定要重置时间！！！
@@ -666,6 +759,14 @@ public class LevelManager : MonoBehaviour
 
     private void LostGame()
     {
+        if (levelConfig.type == LevelType.Endless)
+        {
+            RecordSurvivalHighestFlags();
+
+            int archiveID = GlobalManager.Instance.currentArchiveID;
+            if (archiveID > 0)
+                EndlessSaveSystem.Delete(levelConfig.levelID, archiveID);
+        }
         gameOverBoard.SetActive(true);
         GameEvents.OnGameOver?.Invoke();
     }
@@ -692,6 +793,16 @@ public class LevelManager : MonoBehaviour
                 LostGame();
         }
         obj.GetComponent<BaseZombie>().LastZombieDieEvent -= WhenZombieDieInLastWave;
+    }
+
+    public void WhenZombieDieInLastWaveInSurvival(GameObject obj)
+    {
+        // 如果场上没有僵尸
+        if (zombieSpawner.zombieList.Count == 0 && zombieSpawner.Wave == zombieSpawner.TotalWave)
+        {
+            StartSeedSelection();
+        }
+        obj.GetComponent<BaseZombie>().LastZombieDieEvent -= WhenZombieDieInLastWaveInSurvival;
     }
 
     public void WhenPlantDieWithoutCommander(GameObject obj)
@@ -739,7 +850,7 @@ public class LevelManager : MonoBehaviour
         else
         {
             StopCoroutine(selectedSeedCoroutine);
-            GlobalManager.Instance.ui.GetOptionMenu().ReturnToMenu();
+            GlobalManager.Instance.ui.GetOptionMenu().ReturnToMenuOrSave();
         }
     }
 
@@ -799,9 +910,9 @@ public class LevelManager : MonoBehaviour
         SaveSystem.Instance.SaveProgressImmediately();
     }
 
-    public void SpawnCrate() => StartCoroutine(SpawnCrateIEnumerator());
+    public void GenerateCrate() => StartCoroutine(GenerateCrateIEnumerator());
 
-    private IEnumerator SpawnCrateIEnumerator()
+    private IEnumerator GenerateCrateIEnumerator()
     {
         // 添加最大重试次数限制
         int MAX_RETRY_COUNT = 100;
@@ -861,7 +972,7 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void NatureSunSpawn()
+    private void NatureSunGenerate()
     {
         // 只有白天才自然生成阳光
         SunManager.Instance.NaturalSun = levelConfig.mapConfig.spawnSun;
@@ -913,13 +1024,13 @@ public class LevelManager : MonoBehaviour
             }
         }
 
-        // 判断是否生成箱子
-        if (levelConfig.spawnCrate)
-            SpawnCrate();
+        // 判断是否生成箱子（强制生成或允许生成）
+        if (levelConfig.forceGeneraterCrate || (levelConfig.spawnCrate && GlobalManager.Instance.naturalGenerateCrate))
+            GenerateCrate();
         if (levelConfig.disposableSeeds.Count > 0)
         {
             // 生成一次性卡片
-            StartCoroutine(SpawnDisposableSeed());
+            StartCoroutine(GenerateDisposableSeed());
         }
         if (levelConfig.conveyorBeltPlants.Count > 0)
         {
@@ -996,7 +1107,7 @@ public class LevelManager : MonoBehaviour
         return seed;
     }
 
-    public IEnumerator SpawnDisposableSeed()
+    public IEnumerator GenerateDisposableSeed()
     {
         if (levelConfig.disposableSeeds.Count == 0)
             yield break;
@@ -1074,7 +1185,10 @@ public class LevelManager : MonoBehaviour
 
         if (zombie.TryGetComponent(out BaseZombie zombieConfig))
         {
-            zombieConfig.LastZombieDieEvent += WhenZombieDieInLastWave;
+            if (levelConfig.type == LevelType.Endless)
+                zombieConfig.LastZombieDieEvent += WhenZombieDieInLastWaveInSurvival;
+            else
+                zombieConfig.LastZombieDieEvent += WhenZombieDieInLastWave;
         }
     }
 
@@ -1104,5 +1218,97 @@ public class LevelManager : MonoBehaviour
     private void OnShowHealthBar(InputAction.CallbackContext ctx)
     {
         ShowHealthBar();
+    }
+
+    private void SaveSurvival()
+    {
+        if (levelConfig == null || levelConfig.type != LevelType.Endless)
+            return;
+        if (!IsStart)
+            return;
+        if (GameState.IsGameOver)
+            return;
+
+        int archiveID = GlobalManager.Instance.currentArchiveID;
+        if (archiveID <= 0)
+            return;
+
+        RecordSurvivalHighestFlags();
+
+        EndlessData data = EndlessSaveSystem.Capture();
+
+        // 自动存档时保留原存档名
+        EndlessData old = EndlessSaveSystem.Load(levelConfig.levelID, archiveID);
+        data.archiveName = old != null ? old.archiveName : string.Empty;
+
+        EndlessSaveSystem.Save(levelConfig.levelID, archiveID, data);
+    }
+
+    /// <summary>
+    /// 取消当前捏在手里的种子
+    /// </summary>
+    private void CancelHeldSeed()
+    {
+        // 卡槽里的卡：植物/僵尸/建筑卡有提示体，技能卡没有，直接收掉
+        foreach (Seed seed in SeedManager.Instance.selectedSeedList)
+        {
+            if (seed == null)
+                continue;
+
+            if (seed.currentPlantTip != null)
+                seed.currentPlantTip.Cancel();
+
+            if (seed.isSpawning)
+                seed.FinishSelected();
+        }
+
+        // 已经生成了技能本体的
+        foreach (BaseSkill skill in FindObjectsOfType<BaseSkill>())
+        {
+            if (skill != null && skill.gameObject.activeInHierarchy)
+                skill.Cancel(default);
+        }
+
+        // 铲子/手推车/水壶
+        foreach (Prop prop in FindObjectsOfType<Prop>(true))
+        {
+            if (prop != null)
+                prop.CancelEvent();
+        }
+
+        selectedSeed = false;
+        selectedProp = false;
+        InputManager.Instance.DisableAll();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused)
+            SaveSurvival();
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveSurvival();
+    }
+
+    /// <summary>
+    /// 把当前通关旗数写入该无尽关卡的最高纪录
+    /// </summary>
+    private void RecordSurvivalHighestFlags()
+    {
+        if (levelConfig == null || levelConfig.type != LevelType.Endless || zombieSpawner == null)
+            return;
+
+        int index = levelConfig.levelID - 1;
+        if (index < 0 || index >= GlobalManager.Instance.survivalHighestFlags.Length)
+            return;
+
+        int completed = zombieSpawner.CurrentFlagWave - 1;
+        if (completed <= GlobalManager.Instance.survivalHighestFlags[index])
+            return;
+
+        GlobalManager.Instance.survivalHighestFlags[index] = completed;
+        SaveSystem.Instance.SaveProgressImmediately();
     }
 }

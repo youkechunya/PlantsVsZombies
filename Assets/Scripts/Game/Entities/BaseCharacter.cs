@@ -412,8 +412,21 @@ public class BaseCharacter : DamageableObject
 
     public virtual bool IsAtLimit() => false;
 
+    protected virtual void SurvivalPause()
+    {
+        Pause = true;
+    }
+    private void SurvivalUnPause()
+    {
+        Pause = false;
+    }
+
+
     protected override void Awake()
     {
+        GameEvents.OnReselectCard += SurvivalPause;
+        GameEvents.OnRestartGame += SurvivalUnPause;
+
         base.Awake();
 
         veterancySystem = GetComponent<VeterancySystem>();
@@ -451,18 +464,12 @@ public class BaseCharacter : DamageableObject
 
     protected virtual void Update()
     {
-        if (Keyboard.current.jKey.wasPressedThisFrame)
-        {
-            Debug.Log(name + "是否存在火控穹顶的Buff：" + buffManager.ExistBuff(BuffType.FireControlDome));
-        }
+        if (Pause)
+            return;
+        float targetSpeed = masterSpeed.GetValue();
 
-        if (!Pause)
-        {
-            float targetSpeed = masterSpeed.GetValue();
-
-            if (!Mathf.Approximately(animator.speed, targetSpeed))
-                animator.speed = targetSpeed;
-        }
+        if (!Mathf.Approximately(animator.speed, targetSpeed))
+            animator.speed = targetSpeed;
 
         if (!elite)
             return;
@@ -749,5 +756,11 @@ public class BaseCharacter : DamageableObject
     {
         animator.speed = masterSpeed.GetValue();
         currentSpeed = animator.speed;
+    }
+
+    protected virtual void OnDestroy()
+    {
+        GameEvents.OnReselectCard -= SurvivalPause;
+        GameEvents.OnRestartGame -= SurvivalUnPause;
     }
 }

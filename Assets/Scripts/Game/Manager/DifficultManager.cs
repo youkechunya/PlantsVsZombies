@@ -141,4 +141,46 @@ public class DifficultManager : MonoBehaviour
         int index = Mathf.Clamp(currentDifficult - 1, 0, difficultConfigs.Count - 1);
         return difficultConfigs[index];
     }
+
+    /// <summary>
+    /// 无尽模式：按轮数计算僵尸的初始星级
+    /// </summary>
+    public static int CalculateEndlessZombieOriginRank(int round, int currentRank)
+    {
+        int resultRank = currentRank;
+        int veteranRound, eliteRound;
+
+        switch (currentDifficult)
+        {
+            // 休闲
+            case 1:
+                veteranRound = 15; eliteRound = 30;
+                break;
+            // 普通
+            case 2:
+                veteranRound = 10; eliteRound = 20;
+                break;
+            // 困难
+            case 3:
+                veteranRound = 7; eliteRound = 18;
+                break;
+            // 噩梦
+            case 4:
+                veteranRound = 5; eliteRound = 10;
+                break;
+            // 终结
+            case 5:
+                veteranRound = 3; eliteRound = 7;
+                break;
+            default:
+                return resultRank;
+        }
+
+        if (round >= eliteRound)
+            resultRank = Mathf.Max(resultRank, 3);
+        else if (round >= veteranRound)
+            resultRank = Mathf.Max(resultRank, 2);
+
+        return resultRank;
+    }
 }

@@ -12,6 +12,8 @@ public class LevelInfo : MonoBehaviour
     {
         if (taskBrief == null)
             return;
+        if (taskBrief.tasks == null || taskBrief.tasks.Count == 0)
+            return;
 
         StringBuilder stringBuilder = new();
         stringBuilder.Append(taskBrief.mainText);

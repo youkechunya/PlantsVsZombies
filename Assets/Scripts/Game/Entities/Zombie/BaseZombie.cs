@@ -148,6 +148,12 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
     public override bool IsAtLimit() => GameState.IsZombieAtLimit(zombieType);
 
+    protected override void SurvivalPause()
+    {
+        if (!waitingStart)
+            Pause = true;
+    }
+
     protected override void Awake()
     {
         base.Awake();

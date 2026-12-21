@@ -23,6 +23,8 @@ public abstract class FumePlant : AttackerPlant
             new DetectParams(
                 transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, AntiAirAndGround)
             , detectedListCache);
+
+        detectedListCache.RemoveAll(c => c == null || c is BaseConstruction);
         return enemyCount != 0;
     }
 

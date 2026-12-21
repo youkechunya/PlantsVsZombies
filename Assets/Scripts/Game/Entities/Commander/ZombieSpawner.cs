@@ -36,6 +36,9 @@ public class ZombieSpawner : MonoBehaviour
             Instance = this;
         else
             Destroy(gameObject);
+
+        GameEvents.OnReselectCard += SurvivalHideFlag;
+        GameEvents.OnRestartGame += SurvivalResetFlag;
     }
 
     /// <summary>
@@ -56,16 +59,44 @@ public class ZombieSpawner : MonoBehaviour
             OnWaveChanged?.Invoke();
         }
     }
+    [SerializeField] private int totalWave;
+    public int TotalWave => totalWave;
+    /// <summary>
+    /// 最近一次完整刷出僵尸的波次
+    /// </summary>
+    private int spawnedWave;
+    public int SpawnedWave => spawnedWave;
+
+    private int currentRound = 0;
+    public int CurrentRound
+    {
+        get => currentRound;
+        set
+        {
+            currentRound = value;
+            if (forceSelectCardCoroutine != null)
+                StopCoroutine(forceSelectCardCoroutine);
+        }
+    }
     /// <summary>
     /// 当前即将进行的旗帜波次，初始是 1
     /// </summary>
     private int currentFlagWave = 1;
+    public int CurrentFlagWave
+    {
+        get => currentFlagWave;
+        set
+        {
+            currentFlagWave = value;
+        }
+    }
     public event Action OnWaveChanged;
 
     /// <summary>
     /// 波次间隔
     /// </summary>
     [SerializeField] private float nextWaveRemain;
+    public float NextWaveRemain => nextWaveRemain;
     private readonly float waveIntervalMin = 25f;
     private readonly float waveIntervalMax = 31f;
 
@@ -105,6 +136,8 @@ public class ZombieSpawner : MonoBehaviour
                     rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
                     rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
                     rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                    Transform part2 = f.transform.Find("Part2");
+                    flagPartDefaultPos.Add(part2 != null ? ((RectTransform)part2).anchoredPosition : Vector2.zero);
                     flagBar.flags.Add(f);
                 }
                 flagBar.flagPart.SetSiblingIndex(slider.transform.childCount - 1);
@@ -161,6 +194,8 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private Slider slider;
     public FlagBar flagBar;
     [SerializeField] private GameObject flag;
+    private readonly List<Vector2> flagPartDefaultPos = new();
+
     [SerializeField] private GameObject hugeWaveText;
     [SerializeField] private TMP_Text levelName;
     [SerializeField] private TMP_Text difficultName;
@@ -236,6 +271,19 @@ public class ZombieSpawner : MonoBehaviour
 
     public float spawnMagnification = 1f;
 
+    private Coroutine forceSelectCardCoroutine;
+    /// <summary>
+    /// 生存模式下是否提前进入选卡
+    /// </summary>
+    public bool selectCardAdvance;
+
+    public readonly float forcedEnterSelectedDuration = 49f;
+    public float startForcedRemainTime;
+    public float ForcedRemainTime =>
+    forceSelectCardCoroutine == null
+        ? 0f
+        : Mathf.Max(0f, forcedEnterSelectedDuration - (Time.time - startForcedRemainTime));
+
     private void Start()
     {
         slider.gameObject.SetActive(false);
@@ -260,6 +308,10 @@ public class ZombieSpawner : MonoBehaviour
 
     public void SummonZombie()
     {
+        if (levelConfig.type == LevelType.Endless)
+            totalWave = levelConfig.totalWave * currentRound;
+        else
+            totalWave = levelConfig.totalWave;
         if (delayCoroutine != null)
             StopCoroutine(delayCoroutine);
         delayCoroutine = StartCoroutine(Delay());
@@ -274,7 +326,12 @@ public class ZombieSpawner : MonoBehaviour
                 SpawnBoss(boss.zombieData);
             }
         }
-        yield return new WaitForSeconds(levelConfig.firstWaveAppearTime);
+        float wait = levelConfig.firstWaveAppearTime;
+        while (wait > 0f && !resumed)
+        {
+            wait -= Time.deltaTime;
+            yield return null;
+        }
         slider.gameObject.SetActive(true);
         // 首波僵尸出现音效
         AudioManager.Instance.sfxPool.PlaySFX("awooga");
@@ -303,7 +360,7 @@ public class ZombieSpawner : MonoBehaviour
     IEnumerator SummonZombieIEnumerator()
     {
         // 当没到最后一波时
-        while (levelConfig.type == LevelType.Survive || wave < LevelConfig.totalWave)
+        while (wave < totalWave)
         {
             if (PauseManager.Instance.isPause)
             {
@@ -369,12 +426,26 @@ public class ZombieSpawner : MonoBehaviour
             CalculateWaveTotalHP();
 
             if (GameState.PlayerFaction == GameFaction.Plant)
-                originRank = DifficultManager.CalculateZombieSpawnerOriginRank(Wave, levelConfig.totalWave, originRank);
+            {
+                if (levelConfig.type == LevelType.Endless)
+                    originRank = DifficultManager.CalculateEndlessZombieOriginRank(CurrentRound, originRank);
+                else
+                    originRank = DifficultManager.CalculateZombieSpawnerOriginRank(Wave, levelConfig.totalWave, originRank);
+            }
 
             // 如果是最后一波
-            if (levelConfig.type != LevelType.Survive && Wave == LevelConfig.totalWave)
+            if (Wave == totalWave)
             {
-                yield return new WaitForSeconds(3f);
+                // 如果不是生存模式
+                if (levelConfig.type != LevelType.Endless)
+                    yield return new WaitForSeconds(3f);
+                else
+                {
+                    if (forceSelectCardCoroutine != null)
+                        StopCoroutine(forceSelectCardCoroutine);
+                    forceSelectCardCoroutine = StartCoroutine(ForceReturnToSelectCard(forcedEnterSelectedDuration));
+                    startForcedRemainTime = Time.time;
+                }
             }
             // 如果是一大波
             if (Wave == LevelConfig.totalWave / LevelConfig.flagWave * (currentFlagWave - 1))
@@ -407,8 +478,15 @@ public class ZombieSpawner : MonoBehaviour
             RandomSpawnZombie(waveInfo);
             SpawnPlayerZombie(playerSummonZombieList);
             playerSummonZombieList.Clear();
+            spawnedWave = Wave;
             StartCoroutine(OnWaveMoving());
         }
+    }
+
+    private IEnumerator ForceReturnToSelectCard(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        LevelManager.Instance.StartSeedSelection();
     }
 
     private void SpawnFlagZombie()
@@ -582,6 +660,11 @@ public class ZombieSpawner : MonoBehaviour
         {
             // 筛选出可选僵尸种类并通过战力值降序排序
             var option = LevelConfig.zombieList.Where(z => z.powerValue <= remainCap)
+                .Where(z => levelConfig.type != LevelType.Endless
+                         || allowedZombieTypes.Count == 0
+                         || allowedZombieTypes.Contains(z.type))
+                .Where(z => levelConfig.type != LevelType.Endless
+                         || ZombieRules.GetMinAppearRound(z.type) <= CurrentRound)
                 .OrderByDescending(z => z.powerValue)
                 .ToList();
 
@@ -702,7 +785,7 @@ public class ZombieSpawner : MonoBehaviour
         if (Wave == totalWavePerRound * currentFlagWave)
         {
             levelCap = (int)(levelCap * 2.5f);
-            currentFlagWave++;
+            CurrentFlagWave++;
             hugeWaveText.SetActive(true);
         }
 
@@ -728,7 +811,7 @@ public class ZombieSpawner : MonoBehaviour
         int atLeast = levelConfig.originLevelCap > 0 ? levelConfig.originLevelCap : 1;
         // 保底额度
         levelCap = Mathf.Max(atLeast, levelCap);
-        if (levelConfig.type == LevelType.Survive)
+        if (levelConfig.type == LevelType.Endless)
             levelCap = Mathf.Min(levelCap, 500);
         this.levelCap = levelCap;
     }
@@ -739,22 +822,20 @@ public class ZombieSpawner : MonoBehaviour
     /// <returns></returns>
     IEnumerator OnWaveMoving()
     {
-        if (levelConfig.type != LevelType.Survive && Wave == LevelConfig.totalWave)
+        if (Wave == totalWave)
         {
             LevelManager.Instance.LastWaveSpawn = true;
         }
-        float progress = levelConfig.type == LevelType.Survive
-            // 如果是生存模式，用当前轮次的进度条
-            ? (float)((Wave - 1) % LevelConfig.totalWave + 1) / LevelConfig.totalWave
-            // 如果不是，则正常走
-            : (float)Wave / LevelConfig.totalWave;
+
+        float progress = GetWaveProgress();
 
         while (slider.value < progress)
         {
             slider.value += Time.deltaTime / 10;
             yield return null;
         }
-        slider.value = progress;
+
+        RefreshWaveProgress();
     }
 
     /// <summary>
@@ -928,5 +1009,206 @@ public class ZombieSpawner : MonoBehaviour
         {
             ice.ReturnDuration = 0.2f;
         }
+    }
+
+    private void SurvivalHideFlag()
+    {
+        slider.gameObject.SetActive(false);
+    }
+
+    private void SurvivalResetFlag()
+    {
+        slider.gameObject.SetActive(true);
+        slider.value = 0;
+        LowerAllFlags();
+    }
+
+    /// <summary>
+    /// 把进度条上的所有旗帜放回未升起状态
+    /// </summary>
+    public void LowerAllFlags()
+    {
+        if (flagBar == null)
+            return;
+
+        for (int i = 0; i < flagBar.flags.Count; i++)
+        {
+            GameObject flag = flagBar.flags[i];
+            if (flag == null)
+                continue;
+
+            if (flag.TryGetComponent<Animator>(out var animator))
+                animator.Play("BeforePlace", 0, 0f);
+
+            if (i < flagPartDefaultPos.Count)
+            {
+                Transform part2 = flag.transform.Find("Part2");
+                if (part2 is RectTransform rect)
+                    rect.anchoredPosition = flagPartDefaultPos[i];
+            }
+        }
+    }
+
+    public void RestoreZombie(EndlessData.ZombieData zd)
+    {
+        GameObject go = ObjectPool.Instance.GetFromPool(zd.prefabName);
+        if (go == null) return;
+
+        BaseZombie zombie = go.GetComponent<BaseZombie>();
+        zombie.Row = zd.row;
+        zombie.UpdateSortingLayer();
+        go.transform.position = zd.position;
+        zombie.WaitingStart = false;
+
+        VeterancySystem veterancy = go.GetComponent<VeterancySystem>();
+        veterancy.OriginRank(zd.rank);
+        veterancy.Experiment = zd.experiment;
+
+        if (zombie.armor != null)
+            zombie.armor.RestoreArmorHPs(zd.armorHps);
+        zombie.Health = zd.currentHealth;
+
+        if (zd.bewitched)
+            zombie.buffManager.AddBuff(BuffType.Bewitched, null);
+
+        OnSpawnNewZombie(go);
+        if (LevelRecorder.Instance != null)
+            LevelRecorder.Instance.AddZombie(zd.row, zombie);
+        if (rowDict.TryGetValue(zd.row, out int idx))
+            eachRowCount[idx]++;
+    }
+
+    private bool resumed;
+
+    public void RestoreWave(int savedWave, int savedRound, float savedNextWaveRemain, float remainForcedEnterSelectedDuration)
+    {
+        currentRound = Mathf.Max(
+            Mathf.Max(1, savedRound),
+            savedWave > 0 ? Mathf.CeilToInt((float)savedWave / levelConfig.totalWave) : 1);
+        int perRoundWave = levelConfig.totalWave / levelConfig.flagWave;
+        CurrentFlagWave = perRoundWave > 0 ? savedWave / perRoundWave + 1 : 1;
+        totalWave = levelConfig.totalWave * currentRound;
+        spawnedWave = savedWave;
+        Wave = savedWave;
+        LevelManager.Instance.LastWaveSpawn = wave == totalWave;
+
+        if (wave == totalWave)
+        {
+            if (remainForcedEnterSelectedDuration <= 0f)
+                remainForcedEnterSelectedDuration = forcedEnterSelectedDuration;
+
+            if (forceSelectCardCoroutine != null)
+                StopCoroutine(forceSelectCardCoroutine);
+
+            startForcedRemainTime = Time.time - (forcedEnterSelectedDuration - remainForcedEnterSelectedDuration);
+            forceSelectCardCoroutine = StartCoroutine(ForceReturnToSelectCard(remainForcedEnterSelectedDuration));
+        }
+
+        nextWaveRemain = savedNextWaveRemain;
+        resumed = true;
+    }
+
+    private float GetWaveProgress()
+    {
+        int current = spawnedWave;
+
+        if (levelConfig.type == LevelType.Endless)
+        {
+            if (current == currentRound * levelConfig.totalWave)
+                return 1f;
+            return (float)(current % levelConfig.totalWave) / levelConfig.totalWave;
+        }
+
+        return (float)current / LevelConfig.totalWave;
+    }
+
+    public void RefreshWaveProgress()
+    {
+        slider.value = GetWaveProgress();
+
+        if (levelConfig.type == LevelType.Endless)
+            levelName.text = $"{levelConfig.levelName}(已完成 {currentFlagWave - 1} 旗)";
+    }
+
+    /// <summary>
+    /// 读档后用当前轮次/旗帜波数把已经触发的旗子摆成升起状态
+    /// </summary>
+    public void RestoreFlagDisplay()
+    {
+        if (levelConfig.type != LevelType.Endless || flagBar == null || flagBar.flags.Count == 0)
+            return;
+
+        int flagCount = levelConfig.flagWave;
+        int passed = (CurrentFlagWave - 1) - (currentRound - 1) * flagCount;
+        passed = Mathf.Clamp(passed, 0, flagCount);
+
+        for (int i = 0; i < passed; i++)
+        {
+            int index = (flagCount - 1) - i;
+            if (index < 0 || index >= flagBar.flags.Count)
+                continue;
+
+            if (flagBar.flags[index].TryGetComponent<Animator>(out var animator))
+                animator.Play("FlagTrigger", 0, 1f);
+        }
+    }
+
+    private readonly HashSet<ZombieType> allowedZombieTypes = new();
+    public IEnumerable<ZombieType> AllowedZombieTypes => allowedZombieTypes;
+    /// <summary>
+    /// 按第几次选卡随机本轮准许出现的僵尸类型
+    /// </summary>
+    public void RollAllowedZombieTypes(int round)
+    {
+        allowedZombieTypes.Clear();
+        if (levelConfig.type != LevelType.Endless)
+            return;
+
+        List<ZombieData> pool = levelConfig.zombieList
+            .Where(z => z != null
+                     && !ZombieRules.notSelectableZombie.Contains(z.type)
+                     && ZombieRules.GetMinAppearRound(z.type) <= round)
+            .ToList();
+        if (pool.Count == 0)
+            return;
+
+        // 必出普僵
+        AddAllowed(ZombieType.RegularZombie, pool);
+
+        // 0~4 随机：等于 0 出读报，否则出路障
+        AddAllowed(UnityEngine.Random.Range(0, 5) == 0 ? ZombieType.NewspaperZombie : ZombieType.ConeHeadZombie, pool);
+
+        // 类型总数 = 轮数<8 ? 轮数+1 : 9
+        int target = round < 8 ? round + 1 : 9;
+
+        // 从剩余候选中不重复随机补足
+        while (allowedZombieTypes.Count < target)
+        {
+            List<ZombieData> rest = pool.Where(z => !allowedZombieTypes.Contains(z.type)).ToList();
+            if (rest.Count == 0)
+                break;
+            allowedZombieTypes.Add(rest[UnityEngine.Random.Range(0, rest.Count)].type);
+        }
+    }
+
+    private void AddAllowed(ZombieType type, List<ZombieData> pool)
+    {
+        if (pool.Any(z => z.type == type))
+            allowedZombieTypes.Add(type);
+    }
+
+    public void RestoreAllowedZombieTypes(List<int> types)
+    {
+        allowedZombieTypes.Clear();
+        if (types == null)
+            return;
+        foreach (int t in types)
+            allowedZombieTypes.Add((ZombieType)t);
+    }
+
+    private void OnDestroy()
+    {
+        GameEvents.OnReselectCard -= SurvivalHideFlag;
+        GameEvents.OnRestartGame -= SurvivalResetFlag;
     }
 }

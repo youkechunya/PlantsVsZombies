@@ -110,6 +110,7 @@ public class LevelConfig : ScriptableObject
 
     [Space(50)]
     [Header("--------------僵尸出怪配置---------------")]
+    [Header("如果是生存模式，则总波数为每次选卡后的总波数")]
     [Header("总波数")]
     public int totalWave;
 
@@ -171,7 +172,10 @@ public class LevelConfig : ScriptableObject
 
     [Space(50)]
     [Header("--------------箱子配置---------------")]
-    [Header("是否生成箱子")]
+    [Header("是否强制该关生成箱子")]
+    public bool forceGeneraterCrate = false;
+
+    [Header("是否允许生成箱子（可被设置影响）")]
     public bool spawnCrate = true;
 
     [Header("每个箱子生成的时间间隔")]
@@ -219,6 +223,9 @@ public class LevelConfig : ScriptableObject
 
     [Space(50)]
     [Header("--------------植物指挥官配置---------------")]
+    [Header("初始阳光")]
+    public int plantCommanderOriginSun = 50;
+
     [Header("植物指挥官携带卡片")]
     public List<SeedData> plantSeeds;
 

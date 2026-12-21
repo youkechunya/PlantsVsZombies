@@ -63,7 +63,7 @@ public class GlobalManager : MonoBehaviour
     public bool openAlmanac;
 
     public bool[] unlockPlant = new bool[54];
-    public bool[] encounteredZombie = new bool[27];
+    public bool[] encounteredZombie = new bool[28];
     public bool unLockWheelBarrow;
 
     private readonly int advantureLevelCount = 43;
@@ -94,7 +94,14 @@ public class GlobalManager : MonoBehaviour
 
     public BuffColorConfig buffColorConfig;
 
-    public bool autoCollect;
+    /// <summary>
+    /// 自动收集
+    /// </summary>
+    public bool autoCollect = true;
+    /// <summary>
+    /// 是否自然生成箱子
+    /// </summary>
+    public bool naturalGenerateCrate = true;
 
     [SerializeField] private GameObject rainObj;
     private ParticleSystem[] rain;
@@ -104,6 +111,19 @@ public class GlobalManager : MonoBehaviour
     public LevelConfig pendingLevelConfig;
     public int carriedSun;
     public List<SeedData> carriedSeeds;
+
+    /// <summary>
+    /// 生存模式数据
+    /// </summary>
+    public EndlessData pendingSurvivalData;
+    /// <summary>
+    /// 各无尽关卡最高完成旗数（下标 = levelID - 1）
+    /// </summary>
+    public int[] survivalHighestFlags = new int[6];
+    /// <summary>
+    /// 当前无尽模式绑定的存档位（1~5，0=还没选）
+    /// </summary>
+    public int currentArchiveID;
 
     private void Start()
     {

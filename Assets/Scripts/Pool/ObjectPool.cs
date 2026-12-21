@@ -201,8 +201,16 @@ public class ObjectPool : MonoBehaviour
         if (activeObject == null || activeObject.Count == 0)
             return;
 
+        activeObject.RemoveWhere(o => o == null);
+
         var tempList = new List<GameObject>(activeObject);
-        tempList.ForEach(i => ReturnToPool(i.name, i));
+        foreach (var i in tempList)
+        {
+            if (i == null)
+                continue;
+
+            ReturnToPool(i.name, i);
+        }
     }
 
     /// <summary>
@@ -213,14 +221,40 @@ public class ObjectPool : MonoBehaviour
         if (activeObject == null || activeObject.Count == 0)
             return;
 
+        // 清掉被 Destroy 掉但还留在集合里的死引用
+        activeObject.RemoveWhere(o => o == null);
+
         var tempList = new List<GameObject>(activeObject);
         foreach (var i in tempList)
         {
+            if (i == null)
+                continue;
+
             if (!i.TryGetComponent(out IPreviewObject previewObject))
                 continue;
 
             if (previewObject.WaitingStart)
                 ReturnToPool(i.name, i);
         }
+    }
+
+    /// <summary>
+    /// 裁剪对象池，每个池最多留 maxPerKey 个，超出的销毁
+    /// </summary>
+    public void TrimPools(int maxPerKey = 12)
+    {
+        foreach (var kv in poolDict)
+        {
+            Queue<GameObject> queue = kv.Value;
+            while (queue.Count > maxPerKey)
+            {
+                GameObject obj = queue.Dequeue();
+                if (obj != null)
+                    Destroy(obj);
+            }
+        }
+
+        // 清掉已被 Destroy 但还挂在 activeObject 里的死引用
+        activeObject.RemoveWhere(o => o == null);
     }
 }

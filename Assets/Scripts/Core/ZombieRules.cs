@@ -17,9 +17,9 @@ public static class ZombieRules
         ZombieType.DolphinriderZombie,
         // 特殊僵尸
         ZombieType.DiggerZombie,
-        ZombieType.Zamboni, 
+        ZombieType.Zamboni,
         ZombieType.BalloonZombie,
-        ZombieType.CatapultZombie, 
+        ZombieType.CatapultZombie,
         ZombieType.Imp,
         ZombieType.Gargantuar,
         ZombieType.GigaGargantuar
@@ -44,7 +44,7 @@ public static class ZombieRules
     /// </summary>
     public static readonly HashSet<ZombieType> spawnOnPoolOnly = new()
     {
-        ZombieType.SnorkelZombie, 
+        ZombieType.SnorkelZombie,
         ZombieType.DolphinriderZombie
     };
 
@@ -77,5 +77,35 @@ public static class ZombieRules
         ConstructionType.SpawnerTombstone,
     };
 
+    /// <summary>
+    /// 不参与“出怪类型”随机的僵尸
+    /// </summary>
+    public static readonly HashSet<ZombieType> notSelectableZombie = new()
+    {
+        ZombieType.FlagZombie,
+        ZombieType.DrZomboss,
+        ZombieType.BackupDancer,
+        ZombieType.Imp,
+        ZombieType.Bobsled,
+        ZombieType.YetiZombie,
+        ZombieType.DuckyTubeZombie,
+        ZombieType.PeashooterZombie,
+        ZombieType.WallnutZombie,
+        ZombieType.JalapenoZombie,
+        ZombieType.GatlinPeaZombie,
+        ZombieType.SquashZombie,
+        ZombieType.TallNutZombie,
+        ZombieType.BungiZombie,
+    };
 
+    public static readonly Dictionary<ZombieType, int> minAppearRound = new()
+    {
+        [ZombieType.Gargantuar] = 3,
+        [ZombieType.GigaGargantuar] = 7,
+        [ZombieType.ArmoredGargantuar] = 11,
+        [ZombieType.BlackFootballZombie] = 11,
+    };
+
+    public static int GetMinAppearRound(ZombieType type)
+        => minAppearRound.TryGetValue(type, out int r) ? r : 1;
 }

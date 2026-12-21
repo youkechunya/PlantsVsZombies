@@ -48,13 +48,18 @@ public class MagnetShroom : BasePlant
         }
     }
 
-    protected void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
+
         if (currentIrons != null)
         {
             for (int i = 0; i < currentIrons.Length; i++)
             {
-                currentIrons[i].transform.DOKill(); // 停止所有动画
+                if (currentIrons[i] == null)
+                    continue;
+
+                currentIrons[i].transform.DOKill();
                 Destroy(currentIrons[i].gameObject);
             }
         }

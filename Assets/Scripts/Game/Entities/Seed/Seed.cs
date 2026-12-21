@@ -21,7 +21,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
     /// <summary>
     /// 当前冷却剩余时间
     /// </summary>
-    [SerializeField] protected float currentCooldown = 0;
+    public float currentCooldown = 0;
     [SerializeField] protected TMP_Text cooldownRemain;
     private int lastCooldownPercent = -1;
 
@@ -90,6 +90,9 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
         // 植物不可点击的遮罩
         disable.SetActive(SunManager.Instance.Sun < cost || currentCooldown > 0 || isSelected || isCoolingDown || !unlock);
 
+        if (!LevelManager.Instance.IsStart)
+            return;
+
         if (PauseManager.Instance.isPause)
             return;
 
@@ -99,14 +102,12 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
             UpdateCooldownVisual();
             return;
         }
-
         if (currentCooldown > 0)
         {
             currentCooldown -= Time.deltaTime;
             UpdateCooldownVisual();
             return;
         }
-
         cooldownRemain.gameObject.SetActive(false);
         currentCooldown = 0;
         coolDownImage.fillAmount = 0;
@@ -151,15 +152,18 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
             return;
         }
 
-        if (!mouseFocus || isSpawning || isCoolingDown || LevelManager.Instance.selectedSeed || LevelManager.Instance.selectedProp)
-            return;
-
         if (!LevelManager.Instance.IsStart)
         {
+            if (LevelManager.Instance.inStartAnimating)
+                return;
+
             GameEvents.OnGameStart -= StartGame;
             SeedManager.Instance.CancelSeed(this);
             return;
         }
+
+        if (!mouseFocus || isSpawning || isCoolingDown || LevelManager.Instance.selectedSeed || LevelManager.Instance.selectedProp)
+            return;
 
         if (currentCooldown > 0 || SunManager.Instance.Sun < cost || !unlock)
         {
@@ -242,6 +246,9 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
 
     public virtual void StartCooldown()
     {
+        if (!LevelManager.Instance.IsStart)
+            return;
+
         if (isCoolingDown)
             return;
 
@@ -288,7 +295,34 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
     {
         if (!seedData.originCooling)
             return;
+
+        // 无尽只有第一轮给初始冷却，后面每轮重选不重置冷却
+        if (LevelConfig != null && LevelConfig.type == LevelType.Endless
+            && ZombieSpawner.Instance.CurrentRound > 1)
+            return;
+
         isSpawning = false;
         StartCooldown();
+    }
+
+    public void RestoreCooldown(float value)
+    {
+        currentCooldown = Mathf.Max(0f, value);
+        isCoolingDown = currentCooldown > 0f;
+
+        if (currentCooldown > 0f)
+        {
+            UpdateCooldownVisual();
+        }
+        else
+        {
+            coolDownImage.fillAmount = 0f;
+            cooldownRemain.gameObject.SetActive(false);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        GameEvents.OnGameStart -= StartGame;
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Armor : MonoBehaviour
@@ -322,5 +323,44 @@ public class Armor : MonoBehaviour
         var mainParticle = particle.main;
         mainParticle.startSize = size;
         particle.Play();
+    }
+
+    /// <summary>
+    /// 导出各防具当前血量（顺序和内部 armors 一致）
+    /// </summary>
+    public List<int> GetArmorHPs()
+    {
+        List<int> result = new();
+        if (armors == null)
+            return result;
+
+        foreach (ArmorData armor in armors)
+        {
+            if (armor != null)
+                result.Add(armor.currentHP);
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// 读档恢复各防具血量并刷新外观
+    /// </summary>
+    public void RestoreArmorHPs(List<int> hps)
+    {
+        if (hps == null || armors == null)
+            return;
+
+        for (int i = 0; i < armors.Length; i++)
+        {
+            ArmorData armor = armors[i];
+            if (armor == null)
+                continue;
+
+            int hp = i < hps.Count ? hps[i] : armor.maxHP;
+            armor.currentHP = Mathf.Clamp(hp, 0, armor.maxHP);
+
+            SpriteRenderer renderer = armor.armor.GetComponent<SpriteRenderer>();
+            renderer.sprite = armor.currentHP <= 0 ? null : armor.GetCurrentAppearance();
+        }
     }
 }

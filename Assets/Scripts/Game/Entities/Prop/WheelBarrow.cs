@@ -510,7 +510,7 @@ public class WheelBarrow : Prop
         // 进入冷却
         if (!levelConfig.wheelBarrowNoCooling)
         {
-            StartCoroutine(propMovement.Cooldown());
+            propMovement.StartCooldown();
         }
 
         tip = null;

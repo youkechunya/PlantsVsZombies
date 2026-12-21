@@ -53,16 +53,11 @@ public class FireControlDome : BasePlant
 
             inRangeThisFrame.Add(target);
 
-            if (affectedTargets.Add(target))
-            {
-                // 新进入范围：施加 buff
-                target.buffManager.AddBuff(BuffType.FireControlDome, this);
-            }
+            affectedTargets.Add(target);
+            if (target.buffManager.ExistBuff(BuffType.FireControlDome))
+                target.buffManager.RefreshBuff(BuffType.FireControlDome);
             else
-            {
-                // 仍在范围：刷新持续时间
                 target.buffManager.AddBuff(BuffType.FireControlDome, this);
-            }
 
             TryShowBuffIcon(target);
         }
@@ -104,8 +99,9 @@ public class FireControlDome : BasePlant
         if (getter.Find(BuffIconName) != null)
             return;
 
-        GameObject icon = Instantiate(new GameObject(BuffIconName), getter);
-        icon.AddComponent<Image>().sprite = buffImage;
+        GameObject icon = new(BuffIconName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        icon.transform.SetParent(getter, false);
+        icon.GetComponent<Image>().sprite = buffImage;
 
         affectedIcons[target] = icon;
     }

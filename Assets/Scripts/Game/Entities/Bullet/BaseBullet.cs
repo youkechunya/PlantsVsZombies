@@ -390,6 +390,9 @@ public class BaseBullet : MonoBehaviour, IReturnable
     /// </summary>
     protected virtual void HitSpecialEffect(BaseCharacter beHitObject)
     {
+        if (beHitObject == null)
+            return;
+
         if (radiance && !hasSpawnSun)
         {
             if (!beHitObject.TryGetComponent(out BaseConstruction _))
@@ -582,5 +585,46 @@ public class BaseBullet : MonoBehaviour, IReturnable
             return zombie.IsArmorBlockBuff(transform.position);
         }
         return false;
+    }
+
+    public EndlessData.BulletData CaptureData()
+    {
+        if (!initialized)
+            return null;
+
+        BasePlant shooterPlant = shooter != null ? shooter.GetComponent<BasePlant>() : null;
+
+        return new EndlessData.BulletData
+        {
+            prefabName = transform.parent.name.Replace("(Clone)", "").Trim(),
+            position = transform.parent.position,
+            rotation = transform.parent.eulerAngles.z,
+            row = row,
+            throwable = throwable,
+            antiAir = antiAir,
+            antiAirAndGround = antiAirAndGround,
+            damageType = damageType,
+            needRotate = needRotate,
+            spike = spike,
+            startPosition = startPosition,
+            targetPosition = targetPosition,
+            track = track,
+            needChangeRow = needChangeRow,
+            changeRowY = changeRowY,
+            changeRowPosition = changeRowPosition,
+            shooterPrefabName = shooterPlant != null ? shooterPlant.name.Replace("(Clone)", "").Trim() : null,
+            shooterCell = shooterPlant != null ? shooterPlant.CellPosition : Vector3Int.zero,
+        };
+    }
+
+    public void RestoreData(EndlessData.BulletData data, GameObject shooterObj)
+    {
+        transform.parent.SetPositionAndRotation(data.position, Quaternion.Euler(0, 0, data.rotation));
+        InitializedProjectile(
+            data.row, shooterObj,
+            data.throwable, data.antiAir, data.antiAirAndGround, data.damageType,
+            data.needRotate, data.rotation, data.spike,
+            data.startPosition, null, data.targetPosition, data.track,
+            data.needChangeRow, data.changeRowY, data.changeRowPosition);
     }
 }

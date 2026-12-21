@@ -56,7 +56,7 @@ public class PlantCommander : MonoBehaviour
             }
 
             commanderData = DifficultManager.Instance.GetPlantCommanderDatas();
-            sun = commanderData.originSun;
+            sun = commanderData.originSun + levelConfig.plantCommanderOriginSun;
             placeDuration = commanderData.actionDuration;
             nextRemoveTimeRemain = commanderData.updateUselessPlantDuration;
             lowSunThreshold = maxConsume;
@@ -120,6 +120,15 @@ public class PlantCommander : MonoBehaviour
     private readonly int overflowAttackPlant = 20;
 
     public Dictionary<int, GameObject> plantList = new();
+
+    /// <summary>
+    /// 阳光紧缺时，低费防御卡的价格上限
+    /// </summary>
+    [SerializeField] private int cheapDefenceCost = 75;
+    /// <summary>
+    /// 阳光紧缺但还买得起向日葵时，穿插一张低费防御的概率
+    /// </summary>
+    [SerializeField] private float lowSunDefenceChance = 0.35f;
 
     /// <summary>
     /// 是否处于反击状态
@@ -232,14 +241,15 @@ public class PlantCommander : MonoBehaviour
         }
 
         // 先选卡（选卡失败就不重置计时器，下帧继续尝试，避免空转 5 秒）
-        int seedIndex = ChooseSeedIndex();
+        PickWeightedCellRow(out _, out int targetRow);
+        int seedIndex = ChooseSeedIndex(targetRow);
         if (seedIndex < 0)
         {
             // 所有卡都不可用 → 不重置计时，稍后再试
             return;
         }
 
-        Vector3Int cell = FindPlaceableCell(seedIndex);
+        Vector3Int cell = FindPlaceableCell(seedIndex, targetRow);
         if (cell.x < 0)
         {
             if (nextRemoveTimeRemain <= 0)
@@ -332,77 +342,104 @@ public class PlantCommander : MonoBehaviour
     /// <summary>
     /// 选卡：阳光不足优先向日葵；否则从可用的攻击卡里随机
     /// </summary>
-    private int ChooseSeedIndex()
+    private int ChooseSeedIndex(int targetRow)
     {
-        // 阳光不足，优先向日葵
-        if (sun < lowSunThreshold && producePlantIndex != -1)
-        {
-            if (IsCardUsable(producePlantIndex))
-                return producePlantIndex;
-            else
-                return -1;
-        }
-
-        // 随机挑一张可用卡（排除向日葵，避免阳光充足时乱种）
         List<int> candidates = new();
         for (int i = 0; i < plantSeed.Count; i++)
         {
             if (i == producePlantIndex)
                 continue;
-            if (Util.TryGetSeedObjectType(plantSeed[i], out PlantType result))
-                if (PlantRules.cherryPlant.Contains(result))
-                    continue;
+
+            if (Util.TryGetSeedObjectType(plantSeed[i], out PlantType result)
+                && PlantRules.cherryPlant.Contains(result))
+                continue;
+
+            if (!IsDefenceSeed(i))
+                continue;
+
+            if (!CanPlantInRow(i, targetRow))
+                continue;
+
             if (IsCardUsable(i))
                 candidates.Add(i);
         }
 
-        if (candidates.Count == 0) return -1;
+        if (sun < lowSunThreshold)
+        {
+            int produceCost = producePlantIndex != -1 ? plantSeed[producePlantIndex].cost : 0;
+            bool canProduce = producePlantIndex != -1 && IsCardUsable(producePlantIndex);
+
+            int cheapDefence = -1;
+            int cheapCost = int.MaxValue;
+            foreach (int index in candidates)
+            {
+                int cost = plantSeed[index].cost;
+                if (cost > cheapDefenceCost || cost >= cheapCost)
+                    continue;
+
+                cheapDefence = index;
+                cheapCost = cost;
+            }
+
+            // 已经有产阳光植物在干活，花掉一张低费防御也不会绝收
+            bool producerRunning = producePlantCount > 0;
+
+            if (canProduce)
+            {
+                bool canAffordBoth = sun - produceCost >= cheapCost;
+                if (cheapDefence >= 0 && (canAffordBoth || producerRunning)
+                    && UnityEngine.Random.value < lowSunDefenceChance)
+                    return cheapDefence;
+
+                return producePlantIndex;
+            }
+
+            if (cheapDefence >= 0 && (producerRunning || sun - cheapCost >= produceCost))
+                return cheapDefence;
+
+            return -1;
+        }
+        // 阳光充足：先把产阳光植物补到目标数量，别让经济掉链子
+        if (producePlantIndex != -1
+            && producePlantCount < existProducePlantAtLease
+            && IsCardUsable(producePlantIndex))
+            return producePlantIndex;
+
+        if (candidates.Count == 0)
+            return -1;
+
         return candidates[UnityEngine.Random.Range(0, candidates.Count)];
     }
 
     /// <summary>
     /// 找一个可种植的格子。
     /// </summary>
-    private Vector3Int FindPlaceableCell(int seedIndex)
+    private Vector3Int FindPlaceableCell(int seedIndex, int targetRow)
     {
-        // 获取索引对应的植物
         BasePlant prefabPlant = plantSeed[seedIndex].prefab.GetComponent<BasePlant>();
-        // 判断该植物是否为生产类植物
         bool isProducePlant = (seedIndex == producePlantIndex);
 
-        // 随机地图
         int randomMap = UnityEngine.Random.Range(0, levelConfig.gridConfig.grids.Count);
 
-        // 如果是生产类植物
         if (isProducePlant)
         {
             if (Util.TryGetSeedObjectType(plantSeed[seedIndex], out PlantType result))
             {
-                // 直接随机找一个格子种下去
                 return FindRandomCell(randomMap, prefabPlant,
-                commanderData.GetMinCol(result),
-                commanderData.GetMaxCol(result));
-            }
-        }
-        else
-        {
-            if (PickWeightedCellRow(out _, out int row))
-            {
-                if (Util.TryGetSeedObjectType(plantSeed[seedIndex], out PlantType result))
-                {
-                    Vector3Int cell = FindCellInRow(
-                    prefabPlant,
-                    row,
                     commanderData.GetMinCol(result),
                     commanderData.GetMaxCol(result));
-
-                    if (cell.x >= 0)
-                        return cell;
-                }
             }
-
         }
-        // 保底：随机地图随便找
+        else if (targetRow >= 0 && Util.TryGetSeedObjectType(plantSeed[seedIndex], out PlantType result))
+        {
+            Vector3Int cell = FindCellInRow(prefabPlant, targetRow,
+                commanderData.GetMinCol(result),
+                commanderData.GetMaxCol(result));
+
+            if (cell.x >= 0)
+                return cell;
+        }
+
         int maxCol = levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y;
         int minCol = levelConfig.gridConfig.grids[randomMap].topLeftCorner.y;
         return FindRandomCell(randomMap, prefabPlant, minCol, maxCol);
@@ -803,5 +840,49 @@ public class PlantCommander : MonoBehaviour
     public void SetPlantRemainText()
     {
         plantCountText.text = "剩余植物数：" + plantList.Count;
+    }
+
+    /// <summary>
+    /// 是不是攻击 / 防御型植物
+    /// </summary>
+    private bool IsDefenceSeed(int seedIndex)
+    {
+        if (!Util.TryGetSeedObjectType(plantSeed[seedIndex], out PlantType type))
+            return false;
+
+        return PlantRules.frontAttackablePlant.Contains(type)
+            || PlantRules.rearAttackablePlant.Contains(type)
+            || PlantRules.defencePlant.Contains(type);
+    }
+
+    /// <summary>
+    /// 该行是不是水路（泳池行）
+    /// </summary>
+    private bool IsPoolRow(int row)
+    {
+        if (row < 0) return false;
+
+        int mapIndex = Util.GetRowInMapIndex(row, levelConfig.gridConfig);
+        GridConfig.Grid grid = levelConfig.gridConfig.grids[mapIndex];
+        return grid.poolRows != null && grid.poolRows.Contains(row);
+    }
+
+    /// <summary>
+    /// 这张卡能不能种在这一行（水路要水生植物或睡莲垫）
+    /// </summary>
+    private bool CanPlantInRow(int seedIndex, int row)
+    {
+        if (row < 0)
+            return true;
+
+        if (!Util.TryGetSeedObjectType(plantSeed[seedIndex], out PlantType type))
+            return true;
+
+        bool aquatic = PlantRules.aquaticPlant.Contains(type);
+
+        if (IsPoolRow(row))
+            return aquatic || FindSeed(typeof(LilyPad)) >= 0;
+
+        return !aquatic;
     }
 }

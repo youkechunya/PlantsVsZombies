@@ -5,12 +5,15 @@ using UnityEngine.UI;
 
 public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
+    public RectTransform moveRectTransform;
+    private bool animating;
+
     public Sprite origin;
     public Sprite highlight;
     public Image image;
 
     public bool needSound = true;
-    private Vector3 pressOffset = new(1, -1);
+    private Vector3 pressOffset = new(2, -2);
     private readonly float animationDuration = 0.1f;
 
     private Vector3 originalAnchoredPosition;
@@ -21,15 +24,13 @@ public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (image == null)
             image = GetComponent<Image>();
 
-        if (image == null)
+        if (moveRectTransform == null)
+            moveRectTransform = GetComponent<RectTransform>();
+
+        if (image == null && moveRectTransform == null)
         {
             enabled = false;
             return;
-        }
-
-        if (image.TryGetComponent<RectTransform>(out var rectTransform))
-        {
-            originalAnchoredPosition = rectTransform.anchoredPosition;
         }
     }
 
@@ -39,7 +40,8 @@ public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExit
             image.sprite = origin;
 
         // 恢复位置（如果还在按下状态）
-        ResetPosition();
+        if (animating)
+            ResetPosition();
     }
 
     private void OnDestroy()
@@ -68,15 +70,15 @@ public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (image == null) return;
+        if (animating || moveRectTransform == null)
+            return;
 
         currentTweener?.Kill();
 
-        if (image.TryGetComponent<RectTransform>(out var rectTransform))
-        {
-            Vector3 targetPos = originalAnchoredPosition + pressOffset;
-            currentTweener = rectTransform.DOAnchorPos(targetPos, animationDuration);
-        }
+        animating = true;
+        originalAnchoredPosition = moveRectTransform.anchoredPosition;
+        Vector3 targetPos = originalAnchoredPosition + pressOffset;
+        currentTweener = moveRectTransform.DOAnchorPos(targetPos, animationDuration).SetLink(gameObject);
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -86,13 +88,30 @@ public class ButtonHighLight : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     private void ResetPosition()
     {
-        if (image == null) return;
+        if (!animating)
+            return;
 
         currentTweener?.Kill();
 
-        if (image.TryGetComponent<RectTransform>(out var rectTransform))
+        if (moveRectTransform != null)
         {
-            currentTweener = rectTransform.DOAnchorPos(originalAnchoredPosition, animationDuration);
+            currentTweener = moveRectTransform.DOAnchorPos(originalAnchoredPosition, animationDuration)
+                .OnComplete(() => animating = false)
+                .SetLink(gameObject);
         }
+        else
+        {
+            animating = false;
+        }
+    }
+
+    private void OnDisable()
+    {
+        currentTweener?.Kill();
+
+        if (animating && moveRectTransform != null)
+            moveRectTransform.anchoredPosition = originalAnchoredPosition;
+
+        animating = false;
     }
 }

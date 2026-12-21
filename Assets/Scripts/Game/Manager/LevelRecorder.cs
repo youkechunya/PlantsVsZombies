@@ -165,6 +165,9 @@ public class LevelRecorder : MonoBehaviour
 
     public void AddZombie(int row, BaseZombie zombie)
     {
+        if (row < 0)
+            return;
+
         if (!rowInfos[row].allZombieType.Contains(zombie.zombieData.type))
             rowInfos[row].allZombieType.Add(zombie.zombieData.type);
 
@@ -181,6 +184,9 @@ public class LevelRecorder : MonoBehaviour
 
     public void RemoveZombie(int row, BaseZombie zombie)
     {
+        if (row < 0)
+            return;
+
         if (rowInfos[row].zombieCount.ContainsKey(zombie.zombieData.type))
             rowInfos[row].zombieCount[zombie.zombieData.type]--;
 
@@ -189,6 +195,9 @@ public class LevelRecorder : MonoBehaviour
 
     public float CalculateThreat(int row)
     {
+        if (row < 0)
+            return 0;
+
         float result = 1.0f;
         RowInfomation rowInfo = rowInfos[row];
         if ((rowInfo.attackPlantCount == 0 && rowInfo.zombieList.Count != 0) || rowInfo.inTopThreat)
@@ -205,6 +214,9 @@ public class LevelRecorder : MonoBehaviour
 
     private float CalculateXWeight(int row)
     {
+        if (row < 0)
+            return 0;
+
         RowInfomation rowInfo = rowInfos[row];
         if (rowInfo.zombieList.Count == 0) return 0f;
 
@@ -256,12 +268,18 @@ public class LevelRecorder : MonoBehaviour
 
     public void AddAttackPlant(int row)
     {
+        if (row < 0)
+            return;
+
         RowInfomation rowInfo = rowInfos[row];
         rowInfo.attackPlantCount++;
     }
 
     public void LostAttackPlant(int row)
     {
+        if (row < 0)
+            return;
+
         RowInfomation rowInfo = rowInfos[row];
         rowInfo.attackPlantCount--;
     }

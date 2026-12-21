@@ -1,6 +1,5 @@
 ﻿using DG.Tweening;
 using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -20,12 +19,17 @@ public class SunManager : MonoBehaviour
         sunText = GameObject.Find("Sun").GetComponent<TMP_Text>();
     }
 
+    public int maxSun = 10000;
+
     private int sun;
     public int Sun
     {
         get => sun;
         set
         {
+            if (value > maxSun)
+                value = maxSun;
+
             sun = value;
             sunText.text = sun.ToString();
         }
@@ -78,6 +82,9 @@ public class SunManager : MonoBehaviour
 
     private void Update()
     {
+        if (!LevelManager.Instance.IsStart)
+            return;
+
         if (!naturalSun)
             return;
 

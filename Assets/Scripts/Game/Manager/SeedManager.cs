@@ -122,6 +122,11 @@ public class SeedManager : MonoBehaviour
     /// </summary>
     private List<GameObject> currentCardGroup;
 
+    /// <summary>
+    /// 卡片被取消时暂存的剩余冷却（cardID → 剩余秒数）
+    /// </summary>
+    private readonly Dictionary<int, float> cachedCooldowns = new();
+
     private Canvas canvas;
 
     public void Initialized(FactionConfig factionConfig)
@@ -404,6 +409,11 @@ public class SeedManager : MonoBehaviour
         ConfigureSeedCard(obj, seed.seedData);
         Seed objSeed = obj.GetComponent<Seed>();
         objSeed.originLocked = originLocked;
+        if (cachedCooldowns.TryGetValue(seed.cardID, out float remain))
+        {
+            objSeed.RestoreCooldown(remain);
+            cachedCooldowns.Remove(seed.cardID);
+        }
         selectedSeedList.Add(objSeed);
 
         RectTransform objTransform = obj.GetComponent<RectTransform>();
@@ -594,6 +604,8 @@ public class SeedManager : MonoBehaviour
         seedChoose.Disable = false;
         seedChoose.disableMask.SetActive(seedChoose.Disable);
 
+        cachedCooldowns[seedChoose.cardID] = seed.currentCooldown;
+
         if (seed.gameObject.activeInHierarchy)
             Destroy(seed.gameObject);
 
@@ -701,6 +713,53 @@ public class SeedManager : MonoBehaviour
         }
     }
 
+    public void RestoreCardCooldowns(List<int> cardIds, List<float> cooldowns)
+    {
+        if (cardIds == null || cooldowns == null)
+            return;
+
+        foreach (Seed seed in selectedSeedList)
+        {
+            if (seed == null || seed.seedData == null)
+                continue;
+
+            int index = cardIds.IndexOf(seed.seedData.id);
+            if (index < 0 || index >= cooldowns.Count)
+                continue;
+
+            seed.RestoreCooldown(cooldowns[index]);
+        }
+    }
+
+    /// <summary>
+    /// 按存档里的卡牌 id 恢复卡槽（礼盒这种不在卡组里的卡，从全量卡池里找并补建选卡槽）
+    /// </summary>
+    public void RestoreCardsByIds(List<int> ids, bool locked = false)
+    {
+        if (ids == null)
+            return;
+
+        foreach (int id in ids)
+        {
+            SeedData data = FindSeedData(id);
+            if (data == null)
+            {
+                Debug.LogWarning($"[存档] 找不到 id={id} 的种子，跳过");
+                continue;
+            }
+
+            if (!seedChooses.TryGetValue(id, out SeedChoose choose) || choose == null)
+            {
+                choose = CreateSeedCard(data, factionCardObjects);
+                choose.Disable = true;
+                if (choose.disableMask != null)
+                    choose.disableMask.SetActive(true);
+            }
+
+            ChooseOriginSeed(choose, locked);
+        }
+    }
+
     public void RandomChooseSeed()
     {
         StopAllCoroutines();
@@ -759,6 +818,11 @@ public class SeedManager : MonoBehaviour
             GameObject obj = Instantiate(defaultSeed, seedBank.transform);
             ConfigureSeedCard(obj, pick.seedData);
             Seed objSeed = obj.GetComponent<Seed>();
+            if (cachedCooldowns.TryGetValue(pick.cardID, out float remain))
+            {
+                objSeed.RestoreCooldown(remain);
+                cachedCooldowns.Remove(pick.cardID);
+            }
             selectedSeedList.Add(objSeed);
 
             RectTransform objTransform = obj.GetComponent<RectTransform>();

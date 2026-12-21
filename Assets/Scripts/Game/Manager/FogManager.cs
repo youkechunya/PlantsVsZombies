@@ -86,7 +86,7 @@ public class FogManager : MonoBehaviour
                 name = "FogRoot" + i
             };
             root.transform.SetParent(transform);
-            root.transform.localPosition = new Vector3(6f, levelConfig.mapConfig.maps[i].mapPosition.y / 100f + 0.4f);
+            root.transform.localPosition = new Vector3(6f, levelConfig.mapConfig.maps[i].mapPosition.y + 0.4f - transform.position.y);
             for (int y = 0; y < gridConfig.grids[i].fogShape.Rows; y++)
             {
                 for (int x = 0; x < gridConfig.grids[i].fogShape.Cols; x++)
@@ -118,7 +118,7 @@ public class FogManager : MonoBehaviour
 
             Vector3 targetLocal = new(0.37f - transform.position.x, levelConfig.mapConfig.maps[i].mapPosition.y + 0.4f - transform.position.y);
 
-            root.transform.DOLocalMove(targetLocal, 2f).OnComplete(() => root.transform.position = targetLocal).SetLink(root);
+            root.transform.DOLocalMove(targetLocal, 2f).SetLink(root);
         }
     }
 

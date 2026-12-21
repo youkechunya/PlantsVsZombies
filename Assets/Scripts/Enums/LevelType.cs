@@ -4,5 +4,5 @@
     MiniGame,
     Challenge,
     Campaign,
-    Survive
+    Endless
 }

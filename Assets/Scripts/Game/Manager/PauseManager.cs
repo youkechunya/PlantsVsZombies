@@ -80,6 +80,7 @@ public class PauseManager : MonoBehaviour
         GameEvents.OnGameUnPause += UnPause;
         GameEvents.OnGameOver += Pause;
         GameEvents.OnReturnToMenu += ReturnToMenu;
+        GameEvents.OnRestartGame += UnPause;
         InputManager.Instance.gameInput.GamePlay.SpeedDeceleration.performed += SpeedDeceleration;
         initialized = false;
     }

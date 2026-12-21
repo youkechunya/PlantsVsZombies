@@ -115,12 +115,12 @@ public class TwinSunFlower : SunFlower
         Transform getter = target.transform.Find("BuffGetter");
         if (getter == null) return;
 
-        // 名字查重（防止别的 TwinSunFlower 已建过同名图标）
         if (getter.Find(BuffIconName) != null)
             return;
 
-        GameObject icon = Instantiate(new GameObject(BuffIconName), getter);
-        icon.AddComponent<Image>().sprite = buffImage;
+        GameObject icon = new(BuffIconName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        icon.transform.SetParent(getter, false);
+        icon.GetComponent<Image>().sprite = buffImage;
 
         affectedIcons[target] = icon;
     }

@@ -51,16 +51,13 @@ public static class GameEvents
     /// </summary>
     public static Action OnGameOver;
 
-    public static void ClearAll()
-    {
-        OnGamePause = null;
-        OnGameUnPause = null;
-        OnBGMPlay = null;
-        OnReturnToMenu = null;
-        OnSelectedSeed = null;
-        OnReturnToPool = null;
-        OnSunManagerInitial = null;
-        OnGameStart = null;
-        OnGameOver = null;
-    }
+    /// <summary>
+    /// 生存模式中重新选卡事件
+    /// </summary>
+    public static Action OnReselectCard;
+
+    /// <summary>
+    /// 生存模式中开始游戏事件
+    /// </summary>
+    public static Action OnRestartGame;
 }

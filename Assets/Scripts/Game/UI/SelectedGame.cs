@@ -37,11 +37,13 @@ public class SelectedGame : MonoBehaviour
 
     public void StartGame()
     {
+        if (levelConfig.type == LevelType.Endless)
+            GlobalManager.Instance.currentArchiveID = 0;
         LevelPackage levelPackage = new()
         {
             levelConfig = levelConfig,
             Adjutant = adjutants[adjutantDropdown.value],
-            factionConfig = factionConfigs[factionDropdown.value]
+            factionConfig = factionDropdown == null ? factionConfigs[0] : factionConfigs[factionDropdown.value]
         };
         if (propDropdown != null && props != null)
             levelPackage.propType = props[propDropdown.value];

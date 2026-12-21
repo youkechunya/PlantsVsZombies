@@ -214,4 +214,23 @@ public class BuffManager : MonoBehaviour
             }
         }
     }
+
+    /// <summary>
+    /// 刷新已有 Buff 的持续时间；没有就什么都不做
+    /// </summary>
+    public void RefreshBuff(BuffType buffType)
+    {
+        BuffData data = BuffLibrary.GetBuff(buffType);
+        if (data == null)
+            return;
+
+        for (int i = 0; i < activeBuffs.Count; i++)
+        {
+            if (activeBuffs[i].buffData == data)
+            {
+                activeBuffs[i].RefreshDuration();
+                return;
+            }
+        }
+    }
 }

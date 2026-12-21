@@ -19,6 +19,9 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
     private bool cooldowning;
     private float cooldownDuration;
+    private float cooldownRemain;
+    public float CooldownRemain => cooldownRemain;
+    public void StartCooldown() => cooldownRemain = cooldownDuration;
     [SerializeField] private Image cooldownMask;
 
     private Camera mainCamera;
@@ -60,7 +63,11 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
     private void Update()
     {
+        if (!LevelManager.Instance.IsStart)
+            return;
+
         SnapToPointer();
+        UpdateCooldown();
 
         if (!MobileMode)
             return;
@@ -79,6 +86,23 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
                 GridManager.Instance.RoofRightGrid(LevelRecorder.Instance.CurrentMap);
         }
         RefreshFocusPreview();
+    }
+
+    private void UpdateCooldown()
+    {
+        if (cooldownMask == null)
+            return;
+        cooldowning = true;
+        if (cooldownRemain > 0)
+        {
+            cooldownRemain -= Time.deltaTime;
+            cooldownRemain = Mathf.Max(cooldownRemain, 0f);
+            cooldownMask.fillAmount = cooldownRemain / cooldownDuration;
+            return;
+        }
+        cooldowning = false;
+        cooldownRemain = 0f;
+        cooldownMask.fillAmount = 0f;
     }
 
     private void RefreshFocusPreview()
@@ -215,6 +239,7 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     protected void OnSelectingProp(InputAction.CallbackContext _, PropType targetType)
     {
         if (this == null || gameObject == null) return;
+        if (!LevelManager.Instance.IsStart) return;
         if (LevelManager.Instance.selectedSeed) return;
         if (LevelManager.Instance.selectedProp) return;
 
@@ -278,18 +303,15 @@ public class PropMovement : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
         updatedOffset.y = Screen.height / 1080f * offset.y;
     }
 
-
-    public IEnumerator Cooldown()
+    public void RestoreCooldown(float remain)
     {
-        float timer = cooldownDuration;
-        cooldowning = true;
-        while (timer > 0)
-        {
-            timer -= Time.deltaTime;
-            cooldownMask.fillAmount = timer / cooldownDuration;
-            yield return null;
-        }
-        cooldowning = false;
+        if (remain <= 0f)
+            return;
+
+        if (cooldownDuration <= 0f)
+            cooldownDuration = DifficultManager.Instance.GetCurrentDifficultConfig().wheelbarrowCooldown;
+
+        cooldownRemain = remain;
     }
 
     /// <summary>

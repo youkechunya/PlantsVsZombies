@@ -65,6 +65,13 @@ public class BossDriver : BaseZombie
 
     protected bool invincible;
 
+    /// <summary>
+    /// 最大植物容忍数：超过这个值僵王将有概率触发蹦极和砸车
+    /// </summary>
+    [SerializeField] protected int maximumPlantTolerance;
+    protected bool eliteReduceTolerance;
+    protected int eliteReduceToleranceCount;
+
     protected override void WaitingEvent()
     {
 
@@ -78,6 +85,31 @@ public class BossDriver : BaseZombie
         currentActionIndex = 0;
         stage = 1;
         Row = -1;
+
+        eliteReduceTolerance = false;
+        switch (DifficultManager.currentDifficult)
+        {
+            case 1:
+                maximumPlantTolerance = 80;
+                eliteReduceToleranceCount = 40;
+                break;
+            case 2:
+                maximumPlantTolerance = 70;
+                eliteReduceToleranceCount = 30;
+                break;
+            case 3:
+                maximumPlantTolerance = 60;
+                eliteReduceToleranceCount = 20;
+                break;
+            case 4:
+                maximumPlantTolerance = 50;
+                eliteReduceToleranceCount = 15;
+                break;
+            case 5:
+                maximumPlantTolerance = 40;
+                eliteReduceToleranceCount = 10;
+                break;
+        }
     }
 
     protected override void UpdateEvent()
@@ -251,7 +283,7 @@ public class BossDriver : BaseZombie
         else
         {
             float random = Random.Range(0.0f, 100.0f);
-            if (LevelRecorder.Instance.PlantCount > 30 && random <= 30f)
+            if (LevelRecorder.Instance.PlantCount > maximumPlantTolerance && random <= 30f)
             {
                 ExtraEvent();
             }
@@ -524,5 +556,14 @@ public class BossDriver : BaseZombie
     protected void FootStandSound()
     {
         AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
+    }
+
+    protected override void SpecialEffect()
+    {
+        if (elite && !eliteReduceTolerance)
+        {
+            eliteReduceTolerance = true;
+            maximumPlantTolerance -= eliteReduceToleranceCount;
+        }
     }
 }

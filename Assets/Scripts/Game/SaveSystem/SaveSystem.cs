@@ -70,6 +70,9 @@ public class SaveSystem : MonoBehaviour
 
         saveData.fullScreen = GlobalManager.Instance.fullScreen;
         saveData.autoCollect = GlobalManager.Instance.autoCollect;
+        saveData.naturalGenerateCrate = GlobalManager.Instance.naturalGenerateCrate;
+
+        saveData.survivalHighestFlags = GlobalManager.Instance.survivalHighestFlags;
 
         string data = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(Path.Combine(directoryInfo.FullName, saveFileName + ".json"), data);
@@ -122,24 +125,13 @@ public class SaveSystem : MonoBehaviour
             {
                 GlobalManager.Instance.unlockPlant[i] = saveData.unlockPlant[i];
             }
-            // 十六关补丁，如果通过十六关直接解锁睡莲
-            if (GlobalManager.Instance.advantureCompleted[15])
-                GlobalManager.Instance.unlockPlant[18] = true;
-            // 二十五关补丁，如果通过二十五关直接解锁海蘑菇
-            if (GlobalManager.Instance.advantureCompleted[24])
-                GlobalManager.Instance.unlockPlant[27] = true;
-            // 三十四关补丁，如果通过三十四关直接解锁卷心菜投手
-            if (GlobalManager.Instance.advantureCompleted[33])
-                GlobalManager.Instance.unlockPlant[36] = true;
         }
         if (saveData.encounteredZombie != null)
         {
             // 加载遇见的僵尸进度
-            for (int i = 0; i < saveData.encounteredZombie.Length; i++)
-            {
+            int count = Mathf.Min(saveData.encounteredZombie.Length, GlobalManager.Instance.encounteredZombie.Length);
+            for (int i = 0; i < count; i++)
                 GlobalManager.Instance.encounteredZombie[i] = saveData.encounteredZombie[i];
-            }
-            GlobalManager.Instance.encounteredZombie[1] = true;
         }
         // 加载冒险关卡解锁进度
         foreach (var completed in GlobalManager.Instance.advantureCompleted)
@@ -165,6 +157,16 @@ public class SaveSystem : MonoBehaviour
         GlobalManager.Instance.fullScreen = saveData.fullScreen;
         // 加载自动收集
         GlobalManager.Instance.autoCollect = saveData.autoCollect;
+        // 加载箱子生成设定
+        GlobalManager.Instance.naturalGenerateCrate = saveData.naturalGenerateCrate;
+        if (saveData.survivalHighestFlags != null)
+        {
+            for (int i = 0; i < saveData.survivalHighestFlags.Length
+                            && i < GlobalManager.Instance.survivalHighestFlags.Length; i++)
+            {
+                GlobalManager.Instance.survivalHighestFlags[i] = saveData.survivalHighestFlags[i];
+            }
+        }
         if (!Application.isMobilePlatform)
         {
             Screen.SetResolution(1536, 864, saveData.fullScreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);

@@ -19,6 +19,8 @@ public class OptionMenu : MonoBehaviour
     /// </summary>
     [SerializeField] private GameObject confirmReturnToMenu;
 
+    [SerializeField] private GameObject endlessSaveBoard;
+
     public void CheckAlmanac()
     {
         AudioManager.Instance.sfxPool.PlaySFX(SfxType.graveButton);
@@ -37,6 +39,19 @@ public class OptionMenu : MonoBehaviour
     public void ConfirmRestart() => confirmRestart.SetActive(true);
 
     public void ConfirmReturnToMenu() => confirmReturnToMenu.SetActive(true);
+
+    public void ReturnToMenuOrSave()
+    {
+        if (LevelManager.Instance != null && LevelManager.Instance.levelConfig.type == LevelType.Endless)
+        {
+            confirmReturnToMenu.SetActive(false);
+            endlessSaveBoard.SetActive(true);
+        }
+        else
+        {
+            ReturnToMenu();
+        }
+    }
 
     public void ReturnToMenu()
     {

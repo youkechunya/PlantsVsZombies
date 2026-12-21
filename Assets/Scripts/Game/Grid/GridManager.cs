@@ -342,6 +342,11 @@ public class GridManager : MonoBehaviour
             BasePlant highFlyPlant = GetHighFlyPlant(position);
             return highFlyPlant == null;
         }
+        // 南瓜的特殊判定
+        if (plant.plantType == PlantType.Pumpkin)
+        {
+            result = result && !HasSpecificPlant(typeof(CobCannon), position);
+        }
         MapCellType cellType = GetMapCellType(position);
         switch (cellType)
         {
@@ -387,9 +392,11 @@ public class GridManager : MonoBehaviour
         {
             if (PlantRules.baseRequiredPlant.Contains(plantType))
             {
-                if (plant is CobCannon)
+                if (plantType == PlantType.CobCannon)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
-                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                        && !ContainStackablePlant(typeof(Pumpkin), position)
+                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0))
+                        && !ContainStackablePlant(typeof(Pumpkin), position + new Vector3Int(1, 0));
                 else
                 {
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position);
@@ -398,11 +405,13 @@ public class GridManager : MonoBehaviour
         }
         else
         {
-            if (plant is CobCannon)
+            if (plantType == PlantType.CobCannon)
             {
                 Vector3Int frontPos = position + new Vector3Int(1, 0);
                 return !HasMainPlant(position) && !HasTombstone(position)
-                    && !HasMainPlant(frontPos) && !HasTombstone(frontPos);
+                    && !ContainStackablePlant(typeof(Pumpkin), position)
+                    && !HasMainPlant(frontPos) && !HasTombstone(frontPos)
+                    && !ContainStackablePlant(typeof(Pumpkin), frontPos);
             }
         }
 
@@ -449,7 +458,9 @@ public class GridManager : MonoBehaviour
             {
                 if (plantType == PlantType.CobCannon)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
-                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                        && !ContainStackablePlant(typeof(Pumpkin), position)
+                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0))
+                        && !ContainStackablePlant(typeof(Pumpkin), position + new Vector3Int(1, 0));
                 else if (plantType == PlantType.Cattail)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position) && !HasMainPlant(position);
                 else
@@ -460,7 +471,9 @@ public class GridManager : MonoBehaviour
         {
             if (plantType == PlantType.CobCannon)
                 return !HasMainPlant(position) && HasGroundPlant(position)
-                    && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
+                    && !ContainStackablePlant(typeof(Pumpkin), position)
+                    && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0))
+                    && !ContainStackablePlant(typeof(Pumpkin), position + new Vector3Int(1, 0));
         }
 
         if (PlantRules.aquaticPlant.Contains(plant.plantType))
@@ -492,18 +505,22 @@ public class GridManager : MonoBehaviour
         {
             if (PlantRules.baseRequiredPlant.Contains(plant.plantType))
             {
-                if (plant is CobCannon)
+                if (plantType == PlantType.CobCannon)
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position)
-                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0));
+                        && !ContainStackablePlant(typeof(Pumpkin), position)
+                        && HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position + new Vector3Int(1, 0))
+                        && !ContainStackablePlant(typeof(Pumpkin), position + new Vector3Int(1, 0));
                 else
                     return HasSpecificPlant(Util.GetBasePlantType(plant.requirePlantType), position);
             }
         }
         else
         {
-            if (plant is CobCannon)
+            if (plantType == PlantType.CobCannon)
                 return !HasMainPlant(position) && HasGroundPlant(position)
-                    && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0));
+                        && !ContainStackablePlant(typeof(Pumpkin), position)
+                        && !HasMainPlant(position + new Vector3Int(1, 0)) && HasGroundPlant(position + new Vector3Int(1, 0))
+                        && !ContainStackablePlant(typeof(Pumpkin), position + new Vector3Int(1, 0));
         }
 
         if (PlantRules.aquaticPlant.Contains(plant.plantType))
@@ -755,7 +772,7 @@ public class GridManager : MonoBehaviour
 
     #region 获取植物
     /// <summary>
-    /// 查看该格子是否存在指定植物
+    /// 查看该格子是否存在指定植物，注意：无法查看叠种植物，请移步 ContainStackablePlant() 方法
     /// </summary>
     /// <param name="plantType"></param>
     /// <param name="position"></param>
@@ -1248,7 +1265,7 @@ public class GridManager : MonoBehaviour
                 }
                 AddMainPlant(plant, position);
             }
-            else if (plant is CobCannon)
+            else if (plant.plantType == PlantType.CobCannon)
             {
                 Vector3Int cellFrontPosition = position;
                 cellFrontPosition.x += 1;
@@ -1315,7 +1332,7 @@ public class GridManager : MonoBehaviour
             GameState.RemoveLimitExistPlant(plant.plantType);
         if (PlantRules.baseRequiredPlant.Contains(plant.plantType))
         {
-            if (plant is CobCannon)
+            if (plant.plantType == PlantType.CobCannon)
             {
                 Vector3Int cellFrontPosition = position;
                 cellFrontPosition.x += 1;

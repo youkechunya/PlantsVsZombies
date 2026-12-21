@@ -235,6 +235,7 @@ public class AlmanacBoard : MonoBehaviour
                 switch (info.prefabName)
                 {
                     case "普通僵尸":
+                    case "旗帜僵尸":
                     case "路障僵尸":
                     case "撑杆跳僵尸":
                     case "铁桶僵尸":
@@ -283,6 +284,9 @@ public class AlmanacBoard : MonoBehaviour
                         break;
                     case "小鬼僵尸":
                         newObj.transform.localPosition = new Vector3(3, -15, 0);
+                        break;
+                    case "僵王博士":
+                        newObj.transform.localPosition = new Vector3(127, 176, 0);
                         break;
                 }
             }

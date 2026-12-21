@@ -289,4 +289,38 @@ public class PotatoMine : BasePlant, IAttackableCharacter
     {
         growTime /= 1.4f;
     }
+
+    public override string SaveState()
+    {
+        return ready
+            ? "ready"
+            : "grow:" + timer.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    public override void LoadState(string state)
+    {
+        if (string.IsNullOrEmpty(state))
+            return;
+
+        if (state == "ready")
+        {
+            if (growCoroutine != null)
+            {
+                StopCoroutine(growCoroutine);
+                growCoroutine = null;
+            }
+
+            timer = growTime;
+            tag = "AbsoluteImmunity";
+            IsInvincible = true;
+            ready = true;
+            animator.Play("PotatoMineReady", 0, 1f);
+        }
+        else if (state.StartsWith("grow:") &&
+                 float.TryParse(state[5..], System.Globalization.NumberStyles.Float,
+                     System.Globalization.CultureInfo.InvariantCulture, out float t))
+        {
+            timer = Mathf.Clamp(t, 0f, growTime);
+        }
+    }
 }

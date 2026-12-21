@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.GraphicsBuffer;
 
 public class Buff : MonoBehaviour
 {
@@ -156,7 +157,14 @@ public class Buff : MonoBehaviour
 
     private void SetBuffGetter()
     {
-        GameObject buff = Instantiate(new GameObject(), getBuffObj.transform.Find("BuffGetter").transform);
-        buff.AddComponent<Image>().sprite = buffImage;
+        Transform getter = getBuffObj.transform.Find("BuffGetter");
+        if (getter == null) return;
+
+        if (getter.Find(name) != null)
+            return;
+
+        GameObject icon = new(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        icon.transform.SetParent(getter, false);
+        icon.GetComponent<Image>().sprite = buffImage;
     }
 }

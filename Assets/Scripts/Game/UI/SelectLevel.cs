@@ -1,6 +1,7 @@
 ﻿using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class SelectLevel : MonoBehaviour
 {
@@ -39,13 +40,19 @@ public class SelectLevel : MonoBehaviour
 
     public void SelectedGame()
     {
-        if (levelConfig.type == LevelType.Survive)
+        if (levelConfig.type == LevelType.Endless)
         {
-            SelectedGame selectedBoard;
-            selectedBoard = parentMenu.survivalSelectGameBoard.GetComponent<SelectedGame>();
-            selectedBoard.title.text = levelConfig.levelName;
-            selectedBoard.levelConfig = levelConfig;
-            selectedBoard.gameObject.SetActive(true);
+            EndlessBoard survivalBoard = parentMenu.survivalSelectGameBoard.GetComponent<EndlessBoard>();
+            survivalBoard.title.text = levelConfig.levelName;
+            survivalBoard.levelConfig = levelConfig;
+
+            Transform bg = transform.Find("Background");
+            Transform icon = transform.Find("Image");
+            survivalBoard.SetVisual(
+                bg != null ? bg.GetComponent<Image>().sprite : null,
+                icon != null ? icon.GetComponent<Image>().sprite : null);
+
+            survivalBoard.gameObject.SetActive(true);
         }
         else
         {

@@ -122,7 +122,7 @@ public static class Util
     /// <param name="plant"></param>
     /// <param name="cellPosition"></param>
     /// <param name="originRank"></param>
-    public static void DirectPlacement(GameObject plant, LevelConfig levelConfig, Vector3Int cellPosition, int originRank = 1)
+    public static void DirectPlacement(GameObject plant, LevelConfig levelConfig, Vector3Int cellPosition, int originRank = 1, bool needSpecialEffect = true)
     {
         int row = cellPosition.y;
         int mapIndex = GetRowInMapIndex(row, levelConfig.gridConfig);
@@ -162,30 +162,33 @@ public static class Util
         basePlant.Row = cellPosition.y;
         basePlant.UpdateSortingLayer();
 
-        if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
+        if (needSpecialEffect)
         {
-            GameObject water = ObjectPool.Instance.GetFromPool("Water");
-            Vector3 ground = targetPosition;
-            ground.y -= 0.3f;
-            water.transform.position = ground;
-            // 播放种植声音
-            AudioManager.Instance.sfxPool.PlaySFX("plant_water");
+            if (GridManager.Instance.CheckGrid(cellPosition) == MapCellType.Pool)
+            {
+                GameObject water = ObjectPool.Instance.GetFromPool("Water");
+                Vector3 ground = targetPosition;
+                ground.y -= 0.3f;
+                water.transform.position = ground;
+                // 播放种植声音
+                AudioManager.Instance.sfxPool.PlaySFX("plant_water");
 
-            // 如果当前格存在漂浮物
-            GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
-            // 设置为父物体
-            basePlant.transform.SetParent(floatObj.transform);
-        }
-        else
-        {
-            // 获取种植土特效
-            GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
-            // 获取种植土特效的位置
-            Vector3 ground = targetPosition;
-            ground.y -= 0.3f;
-            dirt.transform.position = ground;
-            // 播放种植声音
-            AudioManager.Instance.sfxPool.PlaySFX("plant1");
+                // 如果当前格存在漂浮物
+                GameObject floatObj = GridManager.Instance.GetFloatObj(cellPosition);
+                // 设置为父物体
+                basePlant.transform.SetParent(floatObj.transform);
+            }
+            else
+            {
+                // 获取种植土特效
+                GameObject dirt = ObjectPool.Instance.GetFromPool("Dirt");
+                // 获取种植土特效的位置
+                Vector3 ground = targetPosition;
+                ground.y -= 0.3f;
+                dirt.transform.position = ground;
+                // 播放种植声音
+                AudioManager.Instance.sfxPool.PlaySFX("plant1");
+            }
         }
         if (!PlantRules.groundPlant.Contains(basePlant.plantType) && !PlantRules.cannotAttachToBaseGroundPlant.Contains(basePlant.plantType))
         {
@@ -277,7 +280,7 @@ public static class Util
     /// </summary>
     /// <param name="row"></param>
     /// <param name="levelConfig"></param>
-    public static LawnMover SpawnCleaner(int row, LevelConfig levelConfig)
+    public static LawnMover SpawnCleaner(int row, LevelConfig levelConfig, bool animate = true)
     {
         int mapIndex = GetRowInMapIndex(row, levelConfig.gridConfig);
         float topY = levelConfig.gridConfig.grids[mapIndex].TopRowY + 0.2f;
@@ -297,10 +300,13 @@ public static class Util
             else
                 cleaner = ObjectPool.Instance.GetFromPool(ObjectName.LawnMower);
         }
-        cleaner.transform.SetPositionAndRotation(new Vector2(-3.7f, y), Quaternion.identity);
+        cleaner.transform.SetPositionAndRotation(new Vector2(animate ? -3.7f : -3.18f, y), Quaternion.identity);
         LawnMover mover = cleaner.GetComponent<LawnMover>();
         mover.BelongRow = row;
-        cleaner.transform.DOMoveX(-3.18f, 0.5f).SetLink(cleaner);
+
+        if (animate)
+            cleaner.transform.DOMoveX(-3.18f, 0.5f).SetLink(cleaner);
+
         return mover;
     }
 

@@ -33,4 +33,23 @@ public class BaseShroom : MonoBehaviour
         if (basePlant != null && basePlant is CharredPlant)
             basePlant.IsInvincible = true;
     }
+
+    /// <summary>
+    /// 读档恢复睡眠状态
+    /// </summary>
+    public void RestoreSleep(bool sleeping)
+    {
+        isSleeping = sleeping;
+        animator.SetBool("Sleep", sleeping);
+
+        if (sleeping)
+        {
+            if (basePlant != null)
+                basePlant.IsInvincible = false;
+        }
+        else if (basePlant != null && basePlant is CharredPlant)
+        {
+            basePlant.IsInvincible = true;
+        }
+    }
 }

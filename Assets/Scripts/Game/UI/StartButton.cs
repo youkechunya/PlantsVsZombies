@@ -24,11 +24,21 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     private bool spawnLawnMover;
 
+    private void Awake()
+    {
+        GameEvents.OnReselectCard += HideUI;
+    }
+
     private void OnEnable()
     {
         buttons.SetActive(false);
         remainText.SetActive(false);
         spawnLawnMover = false;
+    }
+
+    private void OnDestroy()
+    {
+        GameEvents.OnReselectCard -= HideUI;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -54,10 +64,9 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public IEnumerator StartGameIEnumerator()
     {
         SeedManager.Instance.StoreSelectedCardList();
-        LevelManager.Instance.IsStart = true;
         LevelManager.Instance.inStartAnimating = true;
 
-        seedChooseBoard.DOAnchorPos(new Vector2(-304, -9130), 3.3f).SetLink(gameObject);
+        seedChooseBoard.DOAnchorPos(new Vector2(seedChooseBoard.anchoredPosition.x, -9130), 3.3f);
         yield return new WaitForSeconds(0.5f);
 
         CameraEvents.OnReturnToOriginPosition?.Invoke();
@@ -76,6 +85,8 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void BeginBattle()
     {
+        if (levelConfig.type == LevelType.Endless)
+            GameEvents.OnRestartGame?.Invoke();
         SeedManager.Instance.StoreSelectedCardList();
         LevelManager.Instance.IsStart = true;
         LevelManager.Instance.inStartAnimating = false;
@@ -93,6 +104,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         buttons.SetActive(true);
         remainText.SetActive(true);
+
         ObjectPool.Instance.ReturnAllPreviewObject();
         GlobalManager.Instance.InTheGame = true;
 
@@ -121,7 +133,13 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         for (int i = 0; i < grids.Count; i++)
         {
             for (int j = grids[i].topLeftCorner.x; j <= grids[i].bottomRightCorner.x; j++)
-                Util.SpawnCleaner(j, levelConfig);
+                Util.SpawnCleaner(j, levelConfig, GlobalManager.Instance.pendingSurvivalData == null);
         }
+    }
+
+    private void HideUI()
+    {
+        buttons.SetActive(false);
+        remainText.SetActive(false);
     }
 }

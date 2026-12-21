@@ -32,6 +32,7 @@ public class StartMenu : MonoBehaviour
     [SerializeField] private Animator woodSignAnimator;
 
     [SerializeField] private StartMenu otherCanvas;
+    [SerializeField] private GameObject otherCanvasTip;
 
     private void Awake()
     {
@@ -128,8 +129,16 @@ public class StartMenu : MonoBehaviour
         anyInputAction?.Dispose();
     }
 
+    public void BeforeOtherCanvasTip()
+    {
+        if (otherCanvasTip != null)
+            otherCanvasTip.SetActive(true);
+    }
+
     public void OtherCanvas()
     {
+        if (otherCanvasTip != null)
+            otherCanvasTip.SetActive(false);
         otherCanvas.gameObject.SetActive(true);
         otherCanvas.ResetMenu();
         gameObject.SetActive(false);

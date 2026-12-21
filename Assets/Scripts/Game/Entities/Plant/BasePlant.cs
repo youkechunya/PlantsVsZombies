@@ -44,6 +44,29 @@ public abstract class BasePlant : BaseCharacter
     protected int rainingRecover = 50;
     protected float rainingTimer = 5f;
 
+    /// <summary>
+    /// 导出植物特有状态（存档用）
+    /// </summary>
+    public virtual string SaveState()
+    {
+        if (TryGetComponent(out BaseShroom shroom))
+            return shroom.IsSleeping ? "sleep" : "awake";
+
+        return string.Empty;
+    }
+
+    /// <summary>
+    /// 读档恢复植物特有状态
+    /// </summary>
+    public virtual void LoadState(string state)
+    {
+        if (string.IsNullOrEmpty(state))
+            return;
+
+        if (TryGetComponent(out BaseShroom shroom))
+            shroom.RestoreSleep(state == "sleep");
+    }
+
     public override bool IsAtLimit() => GameState.IsPlantAtLimit(plantType);
 
     protected override void ExtraInitialized()
