@@ -309,11 +309,6 @@ public class GridManager : MonoBehaviour
             return false;
         }
 
-        if (HasConstruction(position))
-        {
-            return false;
-        }
-
         bool result = true;
         if (plant.plantType == PlantType.GraveBuster)
         {
@@ -530,52 +525,6 @@ public class GridManager : MonoBehaviour
         }
         else
             return !HasMainPlant(position) && HasGroundPlant(position);
-    }
-
-    public bool ConstructionPlaceable(BaseConstruction construction, Vector3Int position)
-    {
-        if (construction == null)
-        {
-            //Debug.Log("传入建筑为空，不可放置");
-            return false;
-        }
-
-        if (!CheckLegalGrid(position))
-        {
-            //Debug.Log("传入建筑的种植位置不合法，不可放置");
-            return false;
-        }
-
-        if (HasCrater(position))
-        {
-            //Debug.Log("传入建筑的种植位置存在弹坑，不可放置");
-            return false;
-        }
-
-        if (HasIce(position))
-        {
-            //Debug.Log("传入建筑的种植位置存在冰道，不可放置");
-            return false;
-        }
-
-        bool result = true;
-        MapCellType cellType = GetMapCellType(position);
-        switch (cellType)
-        {
-            case MapCellType.Ground:
-                if (ConstructionRules.breakPlantConstructions.Contains(construction.constructionType))
-                    result = result && !HasCrate(position) && !HasConstruction(position) && !HasTombstone(position);
-                else
-                    result = result && !HasCrate(position) && !HasConstruction(position) && !HasMainPlant(position) && !HasTombstone(position) && !HasGroundPlant(position);
-                break;
-            case MapCellType.Pool:
-                return false;
-            case MapCellType.Roof:
-                return false;
-            default:
-                return false;
-        }
-        return result;
     }
 
     /// <summary>
@@ -1204,43 +1153,6 @@ public class GridManager : MonoBehaviour
     }
     #endregion
 
-    #region 建筑
-    /// <summary>
-    /// 查看该格子是否存在建筑
-    /// </summary>
-    /// <param name="position"></param>
-    /// <returns></returns>
-    public bool HasConstruction(Vector3Int position)
-    {
-        var info = GetConstruction(position);
-        return info != null;
-    }
-
-    public BaseConstruction GetConstruction(Vector3Int position)
-    {
-        var info = GetBoxInfo(position);
-        if (info == null)
-            return null;
-        return info.construction;
-    }
-
-    public void AddConstruction(BaseConstruction construction, Vector3Int position)
-    {
-        var info = GetBoxInfo(position);
-        if (info == null)
-            return;
-        info.construction = construction;
-    }
-
-    public void RemoveConstruction(Vector3Int position)
-    {
-        var info = GetBoxInfo(position);
-        if (info == null)
-            return;
-        info.construction = null;
-    }
-    #endregion
-
     #region 更新
     /// <summary>
     /// 更新种植后的网格，标记为 是否为移动植物
@@ -1367,19 +1279,6 @@ public class GridManager : MonoBehaviour
         LevelRecorder.Instance.PlantCount--;
     }
 
-    public void UpdateGridAfterPlaceConstruction(BaseConstruction construction, Vector3Int position)
-    {
-        if (ConstructionRules.limitExistConstructions.ContainsKey(construction.constructionType))
-            GameState.AddLimitExistConstruction(construction.constructionType);
-        AddConstruction(construction, position);
-    }
-
-    public void UpdateGridAfterRemoveConstruction(BaseConstruction construction, Vector3Int position)
-    {
-        if (ConstructionRules.limitExistConstructions.ContainsKey(construction.constructionType))
-            GameState.RemoveLimitExistConstruction(construction.constructionType);
-        RemoveConstruction(position);
-    }
     #endregion
 
     public BasePlant GetPlantInPosition(PlantType findPlant, Vector3Int cellPosition)

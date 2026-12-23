@@ -1,9 +1,7 @@
 ﻿using DG.Tweening;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class BaseCharacter : DamageableObject
 {
@@ -40,29 +38,6 @@ public class BaseCharacter : DamageableObject
         }
     }
 
-    public bool epicUnit;
-    protected float getInvulnerateDuration = 30f;
-    protected float nextInvulnerateTime = 30f;
-    private bool ignoreNextDamage;
-    public bool IgnoreNextDamage
-    {
-        get => ignoreNextDamage;
-        set
-        {
-            ignoreNextDamage = value;
-        }
-    }
-
-    protected float currentRecoverTime = 0;
-    /// <summary>
-    /// 精英自回血间隔
-    /// </summary>
-    protected float eliteRecoverDuration = 1;
-    /// <summary>
-    /// 精英自回血量
-    /// </summary>
-    protected int eliteRecoverPerTime = 1;
-
     /// <summary>
     /// 本体位置
     /// </summary>
@@ -87,130 +62,15 @@ public class BaseCharacter : DamageableObject
     public bool frozenable = true;
     public bool butteringable = true;
     public bool bewitchedable = true;
-    public bool poisonable = true;
 
     private GameObject iceTrap;
     private Transform iceTrapPosition;
 
     [HideInInspector] public Transform centerPoint;
-    private GameObject locked;
 
     [SerializeField] private GameObject butter;
 
-    private Coroutine forceProtectingCoroutine;
-    public bool ForceProtecting { get; private set; }
-
-    public void ForceShield(float duration)
-    {
-        ForceProtecting = true;
-        if (forceProtectingCoroutine != null)
-            StopCoroutine(forceProtectingCoroutine);
-        forceProtectingCoroutine = StartCoroutine(ForceProtectingIEnumerator(duration));
-    }
-
-    private IEnumerator ForceProtectingIEnumerator(float duration)
-    {
-        float timer = 0;
-        float a;
-        while (timer < duration)
-        {
-            a = Mathf.Abs(Mathf.Cos(timer)) / 2 + 0.5f;
-            UpdateColor(new Color(0, a, 1, 1));
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        ForceProtecting = false;
-    }
-
-    #region 等级
-    protected VeterancySystem veterancySystem;
-    /// <summary>
-    /// 升级次数
-    /// </summary>
-    [HideInInspector] public int upgradeCount = 0;
-    protected bool elite;
-    public bool Elite
-    {
-        get => elite;
-        set
-        {
-            elite = value;
-            SpecialEffect();
-        }
-    }
-    private int originRank = 1;
-    public int OriginRank
-    {
-        get => originRank;
-        set
-        {
-            originRank = value;
-            if (veterancySystem == null)
-                veterancySystem = GetComponent<VeterancySystem>();
-            veterancySystem.OriginRank(originRank);
-        }
-    }
-    private bool isInvincible = false;
-    public bool IsInvincible
-    {
-        get => isInvincible;
-        set
-        {
-            isInvincible = value;
-        }
-    }
-    #endregion
-
-    #region Buff
-    [Header("Buff")]
-    [HideInInspector] public bool getArmor;
-    private bool getFirepower;
-    public bool GetFirepower
-    {
-        get => getFirepower;
-        set
-        {
-            if (!getFirepower)
-            {
-                getFirepower = true;
-                attack.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
-                FirepowerUpgrade();
-            }
-        }
-    }
-    private bool getSpeed;
-    public bool GetSpeed
-    {
-        get => getSpeed;
-        set
-        {
-            if (!getSpeed)
-            {
-                getSpeed = true;
-                masterSpeed.AddModifier(new AttributeModifier(0.4f, ModifierType.Percent, null));
-                UnitSpeedUpgrade();
-            }
-        }
-    }
-
-    protected virtual void FirepowerUpgrade() { }
-    protected virtual void UnitSpeedUpgrade() { }
-
-    [HideInInspector] public bool fragile;
-    [HideInInspector] public bool radiance;
     [HideInInspector] public bool bewitched;
-    private bool fear;
-    public bool Fear
-    {
-        get { return fear; }
-        set
-        {
-            fear = value;
-            FearEvent();
-        }
-    }
-    protected virtual void FearEvent() { }
-
     public void Frozen()
     {
         CancelFrozen();
@@ -245,22 +105,6 @@ public class BaseCharacter : DamageableObject
             buffManager.RemoveBuff(BuffType.Frozen);
         }
         buffManager.RemoveBuff(BuffType.Cold);
-    }
-
-    public void BeLocked()
-    {
-        if (locked != null)
-        {
-            UpdateSortingLayer();
-            locked.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
-            locked.SetActive(true);
-        }
-    }
-
-    public void CancelLocked()
-    {
-        if (locked != null)
-            locked.SetActive(false);
     }
 
     public void Betrayal()
@@ -308,12 +152,6 @@ public class BaseCharacter : DamageableObject
 
         butter.SetActive(false);
     }
-
-    public virtual void GetPowerBuff() { }
-
-    public virtual void LostPowerBuff() { }
-
-    #endregion
 
     [Header("敌人阵营")]
     public LayerMask enemyLayer;
@@ -429,9 +267,6 @@ public class BaseCharacter : DamageableObject
 
         base.Awake();
 
-        veterancySystem = GetComponent<VeterancySystem>();
-        if (veterancySystem == null)
-            veterancySystem = gameObject.AddComponent<VeterancySystem>();
         buffManager = GetComponent<BuffManager>();
         if (buffManager == null)
         {
@@ -444,22 +279,7 @@ public class BaseCharacter : DamageableObject
         centerPoint = transform.Find("CenterPoint");
 
         maxHealth.baseValue = characterConfig.maxHealth;
-        epicUnit = characterConfig.epicUnit;
         cost = characterConfig.unitValue;
-
-        // 计分板只计玩家方
-        if (ScoreManager.Instance != null)
-            if (Util.GetLayerMaskName(enemyLayer) != GameState.PlayerFaction.ToString())
-                ScoreManager.Instance.AddNewType(GetType());
-
-        if (centerPoint == null && mainPoint == null)
-            return;
-        GameObject locked = ObjectPool.Instance.GetFromPool("Locked");
-        locked.transform.position = centerPoint == null ? mainPoint.position : centerPoint.position;
-        locked.GetComponent<SpriteRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
-        locked.transform.SetParent(transform);
-        locked.SetActive(false);
-        this.locked = locked;
     }
 
     protected virtual void Update()
@@ -470,40 +290,6 @@ public class BaseCharacter : DamageableObject
 
         if (!Mathf.Approximately(animator.speed, targetSpeed))
             animator.speed = targetSpeed;
-
-        if (!elite)
-            return;
-
-        if (epicUnit) EpicGetInvulnerate();
-
-        if (Health >= maxHealth.GetValue())
-            return;
-
-        if (currentRecoverTime > 0f)
-        {
-            currentRecoverTime -= Time.deltaTime;
-            return;
-        }
-        Health += eliteRecoverPerTime;
-        currentRecoverTime = eliteRecoverDuration;
-        GameObject heal = ObjectPool.Instance.GetFromPool("Heal");
-        Vector3 ground = transform.position;
-        ground.y -= 0.3f;
-        heal.transform.position = ground;
-        heal.GetComponent<ParticleSystemRenderer>().sortingOrder = sortingGroup.sortingOrder + 1;
-    }
-
-    protected void EpicGetInvulnerate()
-    {
-        if (nextInvulnerateTime > 0)
-        {
-            nextInvulnerateTime -= Time.deltaTime;
-            return;
-        }
-        if (IgnoreNextDamage)
-            return;
-        nextInvulnerateTime = getInvulnerateDuration;
-        IgnoreNextDamage = true;
     }
 
     public override void ReturnToPool()
@@ -511,39 +297,21 @@ public class BaseCharacter : DamageableObject
         OnDeath = null;
         transform.localScale = originSize * Vector3.one;
         Controllable = true;
-        veterancySystem.enabled = false;
-        if (veterancySystem.OnVeterancyUp != null)
-        {
-            veterancySystem.OnVeterancyUp -= VeterancyUp;
-        }
         initial = false;
     }
 
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
-        // 重置 buff 状态
-        getArmor = false;
-        getFirepower = false;
-        getSpeed = false;
-        ClearBuffIcon();
 
-        upgradeCount = 0;
-        Elite = false;
         IsDead = false;
         Controllable = true;
-        ForceProtecting = false;
-        fragile = false;
-        radiance = false;
-        Fear = false;
         bewitched = false;
 
         flying = false;
-        IgnoreNextDamage = false;
         inPool = false;
         isGrab = false;
         bungi = false;
-        IsInvincible = false;
 
         Pause = false;
 
@@ -559,28 +327,9 @@ public class BaseCharacter : DamageableObject
         // 重置伤害修正
         damageMultiplier.ResetValue();
 
-        // 启用资历脚本
-        veterancySystem.enabled = true;
-        upgradeCount = 0;
-
-        // 注册事件
-        if (veterancySystem.OnVeterancyUp == null)
-        {
-            veterancySystem.OnVeterancyUp += VeterancyUp;
-        }
-
         if (Util.HasParameter(animator, "Idle") && Util.GetParameterType(animator, "Idle") == AnimatorControllerParameterType.Trigger)
             animator.SetTrigger("Idle");
 
-    }
-
-    private void ClearBuffIcon()
-    {
-        GameObject buffGetter = transform.Find("BuffGetter").gameObject;
-        for (int i = 0; i < buffGetter.transform.childCount; i++)
-        {
-            Destroy(buffGetter.transform.GetChild(i).gameObject);
-        }
     }
 
     /// <summary>
@@ -595,23 +344,14 @@ public class BaseCharacter : DamageableObject
         if (!initial)
             return;
 
-        if (IsInvincible)
-            return;
-
-        if (ForceProtecting)
-            return;
-
-        if (IgnoreNextDamage)
-        {
-            IgnoreNextDamage = false;
-            return;
-        }
         base.TakeDamage(attacker, damage, hitPoint, damageType);
     }
 
     protected override int DamageCalculate(int damage)
     {
-        return DamageFormula.Apply(damage, getArmor, defense.GetValue(), fragile);
+        if (CompareTag("AbsoluteImmunity"))
+            return 0;
+        return DamageFormula.Apply(damage, defense.GetValue());
     }
 
     /// <summary>
@@ -628,42 +368,6 @@ public class BaseCharacter : DamageableObject
         OnDeath?.Invoke();
 
         buffManager.RemoveAllBuff();
-
-        if (attacker == null)
-            return;
-
-        if (LayerMask.LayerToName(gameObject.layer) == GameState.PlayerFaction.ToString())
-        {
-            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
-        }
-        else
-        {
-            if (GameState.PlayerFaction == GameFaction.Zombie || LevelManager.Instance.levelConfig.zombieCommanderAppear)
-                Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 4);
-        }
-
-        if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
-        {
-            if (attacker.TryGetComponent<BasePlant>(out var plant))
-            {
-                if (plant is CharredPlant)
-                    return;
-                if (plant.baseGroundPlant != null)
-                {
-                    if (plant.baseGroundPlant is LilyPad)
-                    {
-                        plant.baseGroundPlant.veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 0.6f);
-                        return;
-                    }
-                    else if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
-                    {
-                        veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 2f);
-                        return;
-                    }
-                }
-            }
-            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
-        }
     }
 
     public virtual void InstantDead(GameObject caster) { }
@@ -682,75 +386,6 @@ public class BaseCharacter : DamageableObject
             .OnComplete(() => InstantDead(caster))
             .SetLink(gameObject);
     }
-
-    #region 升级资历相关
-    /// <summary>
-    /// 资历升级
-    /// </summary>
-    private void VeterancyUp()
-    {
-        if (LayerMask.LayerToName(gameObject.layer) == GameState.PlayerFaction.ToString())
-        {
-            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitPromoted);
-        }
-        AudioManager.Instance.sfxPool.PlaySFX(SfxType.upgrade);
-        StartCoroutine(VeterancyUpIEnumerator(brightness));
-        VeterancyUpEvent();
-    }
-
-    /// <summary>
-    /// 升级闪光
-    /// </summary>
-    /// <param name="brightness"></param>
-    /// <returns></returns>
-    private IEnumerator VeterancyUpIEnumerator(float brightness)
-    {
-        for (int i = 0; i < 12; i++)
-        {
-            UpdateLight(brightness);
-            yield return new WaitForSeconds(0.05f);
-            UpdateLight(1f);
-            yield return new WaitForSeconds(0.05f);
-        }
-    }
-
-    /// <summary>
-    /// 资历提升后的强化
-    /// </summary>
-    public void VeterancyUpEvent()
-    {
-        masterSpeed.AddModifier(new AttributeModifier(0.2f, ModifierType.Percent, null));
-        ProperityUpgrade();
-        SpecialUpgrade();
-    }
-
-    /// <summary>
-    /// 同类物种的通用升级模板（如豌豆射速，向日葵产光速，僵尸移速等）
-    /// </summary>
-    protected virtual void ProperityUpgrade() { }
-
-    /// <summary>
-    /// 升级的特殊变化
-    /// </summary>
-    protected virtual void SpecialUpgrade()
-    {
-        upgradeCount++;
-        if (upgradeCount == 2) Elite = true;
-        SpecialEffect();
-    }
-
-    /// <summary>
-    /// 升级效果
-    /// </summary>
-    protected virtual void SpecialEffect() { }
-
-    public int GetRank()
-    {
-        if (veterancySystem == null)
-            veterancySystem = GetComponent<VeterancySystem>();
-        return veterancySystem.Rank;
-    }
-    #endregion
 
     public void UpdateSpeed()
     {

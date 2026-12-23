@@ -176,7 +176,6 @@ public class ZombieSpawner : MonoBehaviour
                 }
                 totalRow += levelConfig.gridConfig.grids[i].Rows;
             }
-            originRank = levelConfig.originZombieRank;
 
 
             int rowIndex = 0;
@@ -220,13 +219,7 @@ public class ZombieSpawner : MonoBehaviour
     /// </summary>
     public int getMoneyTimes = 0;
 
-    /// <summary>
-    /// 僵尸生成的等级
-    /// </summary>
-    private int originRank = 1;
-
     private Tombstone[] tombstones;
-    private AggressiveTombstone[] spawnTombstones;
 
     [SerializeField] private Transform mapTransform;
 
@@ -284,6 +277,17 @@ public class ZombieSpawner : MonoBehaviour
         ? 0f
         : Mathf.Max(0f, forcedEnterSelectedDuration - (Time.time - startForcedRemainTime));
 
+    /// <summary>
+    /// 每行距离上次、上上次被选中的次数
+    /// </summary>
+    private readonly Dictionary<int, int> rowLastPicked = new();
+    private readonly Dictionary<int, int> rowSecondLastPicked = new();
+
+    /// <summary>
+    /// 每行小推车最近一次被用掉的波数（没丢过车 = 0）
+    /// </summary>
+    private readonly Dictionary<int, int> rowLastMowerWave = new();
+
     private void Start()
     {
         slider.gameObject.SetActive(false);
@@ -294,10 +298,10 @@ public class ZombieSpawner : MonoBehaviour
         // 下一波倒计时
         nextWaveRemain -= Time.deltaTime;
 
-        if (Keyboard.current.mKey.wasPressedThisFrame)
-        {
-            RandomSpawnZombie(GetWaveZombie());
-        }
+        //if (Keyboard.current.mKey.wasPressedThisFrame)
+        //{
+        //    RandomSpawnZombie(GetWaveZombie());
+        //}
         if (Wave > 0 && nextGroanTime > 0)
         {
             nextGroanTime -= Time.deltaTime;
@@ -353,7 +357,6 @@ public class ZombieSpawner : MonoBehaviour
         Vector3 spawnPosition = new(7, 3.61f);
         newBoss.transform.position = spawnPosition;
         bossConfig.WaitingStart = false;
-        newBoss.GetComponent<VeterancySystem>().OriginRank(originRank);
         OnSpawnNewZombie(newBoss);
     }
 
@@ -425,14 +428,6 @@ public class ZombieSpawner : MonoBehaviour
             // 计算当前波僵尸总血量
             CalculateWaveTotalHP();
 
-            if (GameState.PlayerFaction == GameFaction.Plant)
-            {
-                if (levelConfig.type == LevelType.Endless)
-                    originRank = DifficultManager.CalculateEndlessZombieOriginRank(CurrentRound, originRank);
-                else
-                    originRank = DifficultManager.CalculateZombieSpawnerOriginRank(Wave, levelConfig.totalWave, originRank);
-            }
-
             // 如果是最后一波
             if (Wave == totalWave)
             {
@@ -466,12 +461,6 @@ public class ZombieSpawner : MonoBehaviour
                 {
                     SpawnBoss(boss.zombieData);
                 }
-            }
-
-            spawnTombstones = FindObjectsOfType<AggressiveTombstone>();
-            foreach (var tombstone in spawnTombstones)
-            {
-                tombstone.OnSpawnZombie?.Invoke();
             }
 
             // 生成僵尸
@@ -560,7 +549,7 @@ public class ZombieSpawner : MonoBehaviour
             // 遍历僵尸数量
             for (int j = 0; j < waveInfo[i].count; j++)
             {
-                int randomRow = spawnableRow[UnityEngine.Random.Range(0, spawnableRow.Count)];
+                int randomRow = PickSpawnRow(spawnableRow);
                 // 因为雪橇车小队不是用僵尸生成而是雪橇车生成，所以要单独讨论
                 if (type == ZombieType.Bobsled)
                 {
@@ -920,7 +909,6 @@ public class ZombieSpawner : MonoBehaviour
         float speedModifierPercent = speedModifier + (LevelConfig.zombieSpeedMagnification - 1);
         zombie.masterSpeed.AddModifier(new AttributeModifier(speedModifierPercent, ModifierType.Percent, null));
         newZombie.GetComponent<Animator>().speed = zombie.masterSpeed.GetValue();
-        newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
         OnSpawnNewZombie(newZombie);
         if (LevelRecorder.Instance != null)
             LevelRecorder.Instance.AddZombie(spawnRow, zombie);
@@ -958,39 +946,6 @@ public class ZombieSpawner : MonoBehaviour
         }
         newZombie.transform.position = spawnPosition + zombie.spawnOffset;
         zombie.WaitingStart = false;
-        newZombie.GetComponent<VeterancySystem>().OriginRank(originRank);
-        OnSpawnNewZombie(newZombie);
-        if (LevelRecorder.Instance != null)
-            LevelRecorder.Instance.AddZombie(spawnRow, zombie);
-
-        eachRowCount[rowDict[spawnRow]]++;
-    }
-
-    public void SpawnZombie(string zombieName, int spawnRow, Vector3 position, int randomRank)
-    {
-        GameObject newZombie = ObjectPool.Instance.GetFromPool(zombieName);
-        BaseZombie zombie = newZombie.GetComponent<BaseZombie>();
-        zombie.PlayerSpawn = true;
-        zombie.Row = spawnRow;
-        zombie.UpdateSortingLayer();
-        int mapIndex = Util.GetRowInMapIndex(spawnRow, levelConfig.gridConfig);
-        // 在当前地图的行信息
-        int mapRow = spawnRow - levelConfig.gridConfig.grids[mapIndex].topLeftCorner.x;
-        Vector3 spawnPosition = new(position.x, levelConfig.gridConfig.grids[mapIndex].TopRowY - mapRow * levelConfig.gridConfig.grids[mapIndex].EachRowOffset);
-        if (zombie is BungiZombie bungiZombie)
-        {
-            // 世界坐标 → 格子坐标，行号强制用本次生成的行
-            Vector3Int targetCell = GridManager.WorldToCell(position, mapIndex);
-            int minCol = levelConfig.gridConfig.grids[mapIndex].topLeftCorner.y;
-            int maxCol = levelConfig.gridConfig.grids[mapIndex].bottomRightCorner.y;
-
-            bungiZombie.CellPosition = new Vector3Int(
-                Mathf.Clamp(targetCell.x, minCol, maxCol),
-                spawnRow);
-        }
-        newZombie.transform.position = spawnPosition + zombie.spawnOffset;
-        zombie.WaitingStart = false;
-        newZombie.GetComponent<VeterancySystem>().OriginRank(randomRank);
         OnSpawnNewZombie(newZombie);
         if (LevelRecorder.Instance != null)
             LevelRecorder.Instance.AddZombie(spawnRow, zombie);
@@ -1059,10 +1014,6 @@ public class ZombieSpawner : MonoBehaviour
         zombie.UpdateSortingLayer();
         go.transform.position = zd.position;
         zombie.WaitingStart = false;
-
-        VeterancySystem veterancy = go.GetComponent<VeterancySystem>();
-        veterancy.OriginRank(zd.rank);
-        veterancy.Experiment = zd.experiment;
 
         if (zombie.armor != null)
             zombie.armor.RestoreArmorHPs(zd.armorHps);
@@ -1205,6 +1156,138 @@ public class ZombieSpawner : MonoBehaviour
         foreach (int t in types)
             allowedZombieTypes.Add((ZombieType)t);
     }
+
+    public void OnMowerUsed(int row)
+    {
+        rowLastMowerWave[row] = Wave;
+    }
+
+    /// <summary>
+    /// 出怪选行：行权重 + 上次/上上次被选中的平滑权重
+    /// </summary>
+    private int PickSpawnRow(List<int> spawnableRow)
+    {
+        // 判断当前是否为最后一波
+        bool isLastWave = levelConfig.type != LevelType.Endless && Wave == totalWave;
+
+        //  获取行索引
+        List<int> rows = new(rowDict.Keys);
+        // 每一行的权重
+        float[] weights = new float[rows.Count];
+        // 总权重
+        float sumWeight = 0f;
+
+        // 遍历每一行
+        for (int i = 0; i < rows.Count; i++)
+        {
+            int row = rows[i];
+            float weight = 0f;
+
+            // 如果对于该僵尸而言当前行是可生成的
+            if (spawnableRow.Contains(row))
+            {
+                // 如果是最后一波则将权重设为 1 
+                if (isLastWave)
+                {
+                    weight = 1f;
+                }
+                else
+                {
+                    // 获取当前行的小推车丢失的波
+                    int lastMowerWave = rowLastMowerWave.TryGetValue(row, out int wave) ? wave : 0;
+                    // 计算当前行距离丢失小推车的波次
+                    int mowerTest = Wave - lastMowerWave;
+                    // 如果小于等于 1（刚丢车不久），则权重设为 0.01，3波后恢复
+                    if (mowerTest <= 1)
+                        weight = 0.01f;
+                    else if (mowerTest <= 2)
+                        weight = 0.5f;
+                    else
+                        weight = 1f;
+                }
+            }
+
+            weights[i] = weight;
+            sumWeight += weight;
+        }
+
+        // 如果总权重小于 0（多半出 bug 了），纯随机
+        if (sumWeight <= 0f)
+            return spawnableRow[UnityEngine.Random.Range(0, spawnableRow.Count)];
+
+        // 平滑权重数组
+        float[] smooth = new float[rows.Count];
+        float sumSmooth = 0f;
+
+        for (int i = 0; i < rows.Count; i++)
+        {
+            // 如果当前行权重小于等于 0 ，跳过
+            if (weights[i] <= 0f)
+                continue;
+
+            int row = rows[i];
+            // 计算当前行的权重在总权重中的比例
+            float weightP = weights[i] / sumWeight;
+            if (weightP < 0.000001f)
+                continue;
+
+            // 当前行距离上次被选取
+            int last = rowLastPicked.TryGetValue(row, out int l) ? l : 0;
+            // 当前行距离上上次被选取
+            int secondLast = rowSecondLastPicked.TryGetValue(row, out int s) ? s : 0;
+
+            // LastPicked 对结果的影响因子称为 PLast
+            float pLast = (6f * last * weightP + 6f * weightP - 3f) / 4f;
+            // SecondLastPicked 对结果的影响因子称为 PSecondLast
+            float pSecondLast = (secondLast * weightP + weightP - 1f) / 4f;
+
+            smooth[i] = weightP * Mathf.Clamp(pLast + pSecondLast, 0.01f, 100f);
+            sumSmooth += smooth[i];
+        }
+
+        // 如果总权重小于等于 0 则在最后一行生成
+        if (sumSmooth <= 0f)
+            return rows[^1];
+
+        // 生成一个随机数
+        float rand = UnityEngine.Random.value * sumSmooth;
+        int pickedIndex = rows.Count - 1;
+        // 遍历每一行
+        for (int i = 0; i < rows.Count; i++)
+        {
+            // 如果当前行的平滑权重小于等于 0 则直接跳过
+            if (smooth[i] <= 0f)
+                continue;
+            rand -= smooth[i];
+            // 如果减到当前行是随机数小于等于 0 了，就选中当前行的索引
+            if (rand <= 0f)
+            {
+                pickedIndex = i;
+                break;
+            }
+        }
+
+        // 第 j 行插入事件
+        int pickedRow = rows[pickedIndex];
+        // 遍历每一行
+        for (int i = 0; i < rows.Count; i++)
+        {
+            // 如果当前行的权重小于等于 0 则直接跳过
+            if (weights[i] <= 0f)
+                continue;
+
+            int row = rows[i];
+            // 如果某一行发生出怪，则所有行的上次和上上次被选取增加1，然后本行距离上次被选取（即当次选取）为 0 ，上上次被选取改为上次被选取。
+            rowLastPicked[row] = (rowLastPicked.TryGetValue(row, out int l) ? l : 0) + 1;
+            rowSecondLastPicked[row] = (rowSecondLastPicked.TryGetValue(row, out int s) ? s : 0) + 1;
+        }
+
+        rowSecondLastPicked[pickedRow] = rowLastPicked[pickedRow];
+        rowLastPicked[pickedRow] = 0;
+
+        return pickedRow;
+    }
+
 
     private void OnDestroy()
     {

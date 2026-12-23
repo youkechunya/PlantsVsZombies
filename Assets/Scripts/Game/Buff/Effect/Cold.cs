@@ -31,7 +31,6 @@ public class Cold : BuffEffectAsset
                     buff.target.Frozen();
                     AudioManager.Instance.sfxPool.PlaySFX("frozen");
                 }
-                buff.target.buffManager.RemoveBuff(BuffType.Heatstroke);
             }
             deceleratedModifier = new(deceleratedPercent, modifierType, buff.caster.gameObject);
             buff.target.masterSpeed.AddModifier(deceleratedModifier);

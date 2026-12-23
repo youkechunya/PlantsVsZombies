@@ -48,34 +48,7 @@ public class Garlic : WallNut
             return;
 
         zombie.GarlicChangeRow();
-        if (Elite)
-        {
-            zombie.buffManager.AddBuff(BuffType.Poison, this);
-        }
-        else
-        {
-            zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.True);
-        }
+        zombie.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.True);
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            if (upgradeAdd)
-                return;
-            upgradeAdd = true;
-            attack.AddModifier(damageUpgrade);
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            attack.RemoveModifier(damageUpgrade);
-        }
-        else if (upgradeCount == 1)
-        {
-            upgradeAdd = true;
-            attack.AddModifier(damageUpgrade);
-        }
-    }
 }

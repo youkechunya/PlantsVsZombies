@@ -12,12 +12,6 @@ public class CursorManager : MonoBehaviour
     private EventSystem eventSystem;
     // 事件数据
     private PointerEventData pointerData;
-    // 图片组件
-    Image image;
-    // 默认外观
-    [SerializeField] private Sprite defaultSprite;
-    // 悬浮外观
-    [SerializeField] private Sprite hoverSprite;
 
     private readonly List<RaycastResult> results = new();
 
@@ -28,15 +22,12 @@ public class CursorManager : MonoBehaviour
             gameObject.SetActive(false);
             return;
         }
-        image = GetComponent<Image>();
         eventSystem = EventSystem.current;
         pointerData = new PointerEventData(eventSystem);
     }
 
     private void Update()
     {
-        // 将系统鼠标隐藏
-        Cursor.visible = false;
         // 鼠标偏移
         Vector3 mousePosition = PointerInput.Position + new Vector2(58.5f * transform.localScale.x, -95.5f * transform.localScale.x);
         transform.position = mousePosition;
@@ -59,10 +50,5 @@ public class CursorManager : MonoBehaviour
             if (results[i].gameObject == gameObject)
                 results.RemoveAt(i);
         }
-
-        bool foundButton = results.Count > 0 && results[0].gameObject.CompareTag("Button");
-
-        // 切换光标样式
-        image.sprite = foundButton ? hoverSprite : defaultSprite;
     }
 }

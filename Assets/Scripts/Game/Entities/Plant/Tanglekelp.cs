@@ -72,48 +72,10 @@ public class Tanglekelp : BasePlant
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            alivePercent = 50f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            alivePercent = 0f;
-        }
-        else if (upgradeCount == 1)
-        {
-            alivePercent = 30f;
-        }
-    }
 
     public void ResetState()
     {
         isSpawn = false;
-    }
-
-    public void EliteSpawn()
-    {
-        GameObject zombie = ObjectPool.Instance.GetFromPool(target.name);
-        BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
-        zombieConfig.UpdateSortingLayer();
-        zombieConfig.Row = Row;
-        zombieConfig.OriginRank = 3;
-        zombieConfig.buffManager.AddBuff(BuffType.Bewitched, this);
-        Vector3 offset = new(0, 0);
-        switch (zombieConfig.zombieType)
-        {
-            case ZombieType.SnorkelZombie:
-                offset = new(0, 0.44f);
-                break;
-            case ZombieType.DolphinriderZombie:
-                offset = new(0, 0.4f);
-                break;
-        }
-        zombie.transform.position = transform.position + new Vector3(0, 0.05f) + offset;
-        target = null;
     }
 
     private void OnDrawGizmos()

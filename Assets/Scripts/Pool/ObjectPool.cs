@@ -32,6 +32,11 @@ public class ObjectPool : MonoBehaviour
     private readonly Dictionary<string, GameObject> prefabCache = new();
 
     /// <summary>
+    /// 默认预生成数量
+    /// </summary>
+    private readonly int defaultCount = 2;
+
+    /// <summary>
     /// 从对象池里获取指定 key 对象
     /// </summary>
     /// <param name="key">预制体名称</param>
@@ -70,8 +75,8 @@ public class ObjectPool : MonoBehaviour
         {
             // 新建一个对象池
             Queue<GameObject> newPool = new();
-            // 默认新建 5 个进池
-            for (int i = 0; i < 5; i++)
+            // 默认新建几个进池
+            for (int i = 0; i < defaultCount; i++)
             {
                 GameObject prefab = GetPrefabByKey(key);
                 if (prefab == null)

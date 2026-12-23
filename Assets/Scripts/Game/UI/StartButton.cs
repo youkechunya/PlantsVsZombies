@@ -66,7 +66,7 @@ public class StartButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         SeedManager.Instance.StoreSelectedCardList();
         LevelManager.Instance.inStartAnimating = true;
 
-        seedChooseBoard.DOAnchorPos(new Vector2(seedChooseBoard.anchoredPosition.x, -9130), 3.3f);
+        seedChooseBoard.DOAnchorPos(new Vector2(seedChooseBoard.anchoredPosition.x, -9130), 3.3f).SetLink(gameObject);
         yield return new WaitForSeconds(0.5f);
 
         CameraEvents.OnReturnToOriginPosition?.Invoke();

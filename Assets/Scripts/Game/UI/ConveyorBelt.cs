@@ -115,7 +115,6 @@ public class ConveyorBelt : MonoBehaviour
         seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(450, 0f);
         ConveyorbeltSeed disposableSeed = seed.GetComponent<ConveyorbeltSeed>();
         disposableSeed.unit = seedData.prefab;
-        disposableSeed.originRank = levelConfig.originPlantRank;
         disposableSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
         disposableSeed.LevelConfig = LevelConfig;
         return seed;

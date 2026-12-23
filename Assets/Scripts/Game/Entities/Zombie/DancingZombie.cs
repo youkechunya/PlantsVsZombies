@@ -231,7 +231,6 @@ public class DancingZombie : BaseZombie
             boomParticle.transform.position = backup.transform.position;
             BackupDancer backupConfig = backup.GetComponent<BackupDancer>();
             backupConfig.DancerIndex = dancer;
-            backupConfig.OriginRank = veterancySystem.Rank;
             if (bewitched)
                 backupConfig.buffManager.AddBuff(BuffType.Bewitched, this);
             backupConfig.DancingZombie = this;
@@ -243,16 +242,6 @@ public class DancingZombie : BaseZombie
                 spawner.OnSpawnNewZombie(backup);
         }
         deadDancerList.Clear();
-
-        if (Elite)
-        {
-            tombstones = FindObjectsOfType<Tombstone>();
-            foreach (var tombstone in tombstones)
-            {
-                tombstone.spawner = spawner;
-                tombstone.OnSpawnZombie?.Invoke(bewitched);
-            }
-        }
 
         spawning = true;
         animator.SetBool("SpawnDancer", false);

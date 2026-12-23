@@ -84,50 +84,14 @@ public class SunFlower : BasePlant
 
     protected virtual void ProduceSun()
     {
-        if (upgradeCount == 1)
-        {
-            produceCount = Random.Range(1, 3);
-        }
         for (int i = 0; i < produceCount; i++)
         {
             Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, eachSunCost);
-            veterancySystem.Experiment += (int)(eachSunCost * 0.6f);
-
-            // 如果玩家是僵尸阵容
-            if (GameState.PlayerFaction == GameFaction.Zombie)
-            {
-                LevelRecorder.Instance.plantCommander.PlantGetContribution(CellPosition, eachSunCost);
-            }
-
         }
     }
 
     protected override void UpdateIdle() { }
 
-    protected override void ProperityUpgrade()
-    {
-        produceSpeed *= 1.4f;
-    }
 
-    protected override void UnitSpeedUpgrade()
-    {
-        produceSpeed *= 1.2f;
-    }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            produceCount = 2;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            produceCount = 1;
-        }
-        else if (upgradeCount == 1)
-        {
-            produceCount = 1;
-        }
-    }
 }

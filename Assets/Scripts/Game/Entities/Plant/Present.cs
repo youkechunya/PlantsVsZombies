@@ -24,15 +24,13 @@ public class Present : BasePlant
         if (random <= 70.0f)
         {
             int randomPlant = Random.Range(0, plants.Count);
-            int randomRank = Random.Range(1, 4);
             GameObject plant = ObjectPool.Instance.GetFromPool(plants[randomPlant].name);
-            Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, CellPosition, randomRank);
+            Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, CellPosition);
         }
         else if (random <= 99.5f)
         {
             int randomZombie = Random.Range(0, zombies.Count);
-            int randomRank = Random.Range(1, 4);
-            ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, row, transform.position, randomRank);
+            ZombieSpawner.Instance.SpawnZombie(zombies[randomZombie].name, row, transform.position);
         }
         else
         {

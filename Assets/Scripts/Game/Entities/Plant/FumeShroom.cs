@@ -34,43 +34,4 @@ public class FumeShroom : FumePlant
         base.Update();
     }
 
-    /// <summary>
-    /// 重写命中逻辑：精英时附带冰冻/减速
-    /// </summary>
-    protected override void OnHitZombie(BaseCharacter character)
-    {
-        base.OnHitZombie(character);
-
-        if (!Elite) return;
-
-        bool frozen = Random.Range(0f, 100f) <= 4f;
-        if (frozen)
-            character.buffManager.AddBuff(BuffType.Frozen, this);
-        else
-            character.buffManager.AddBuff(BuffType.Cold, this);
-    }
-
-    /// <summary>
-    /// 资历提升的特殊变化
-    /// </summary>
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            detectedRange = 8f;
-            ParticleSpeedChanger(detectedRange * 2);
-            ParticleColorChanger(snowColor);
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            detectedRange = baseDetectedRange;
-            ParticleColorChanger(normalColor);
-        }
-        else if (upgradeCount == 1)
-        {
-            detectedRange = 8f;
-        }
-        ParticleSpeedChanger(detectedRange * 2);
-    }
 }

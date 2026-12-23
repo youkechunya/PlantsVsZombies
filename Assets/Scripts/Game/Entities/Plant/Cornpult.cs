@@ -31,26 +31,4 @@ public class Cornpult : Pult
         }
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            cobPercent = 5f;
-            butterPercent = 100f;
-            currentProjectile = projectile[1];
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            butterPercent = 25f;
-            cobPercent = 0f;
-            currentProjectile = projectile[0];
-        }
-        else if (upgradeCount == 1)
-        {
-            butterPercent = 100f;
-            cobPercent = 1f;
-            currentProjectile = projectile[1];
-        }
-    }
 }

@@ -57,9 +57,6 @@ public class LevelRecorder : MonoBehaviour
 
     public bool startGame;
 
-    public PlantCommander plantCommander;
-    public ZombieCommander zombieCommander;
-
     private readonly Dictionary<int, RowInfomation> rowInfos = new();
 
     private LevelConfig levelConfig;
@@ -115,14 +112,6 @@ public class LevelRecorder : MonoBehaviour
                 item.Value.inTopThreat = false;
             }
         }
-        bool counter = false;
-        foreach (var item in rowInfos)
-        {
-            if (item.Value.inTopThreat)
-                counter = true;
-        }
-        if (plantCommander != null)
-            plantCommander.Counter = counter;
     }
 
     public void Initialized(LevelConfig levelConfig)
@@ -136,28 +125,8 @@ public class LevelRecorder : MonoBehaviour
                 rowInfos.Add(j, new());
             }
         }
-        if (GameState.PlayerFaction == GameFaction.Zombie)
-        {
-            GameObject plantCommander = new();
-            PlantCommander plantCommanderConfig = plantCommander.AddComponent<PlantCommander>();
-            plantCommanderConfig.LevelConfig = levelConfig;
-            plantCommanderConfig.name = "PlantCommander";
-            plantCommanderConfig.plantCountText = LevelManager.Instance.plantRemainText;
-            this.plantCommander = plantCommanderConfig;
-            LevelManager.Instance.plantCommander = plantCommanderConfig;
-        }
-        else
+        if (GameState.PlayerFaction != GameFaction.Zombie)
             LevelManager.Instance.plantRemainText.gameObject.SetActive(false);
-
-        if (levelConfig.zombieCommanderAppear)
-        {
-            GameObject zombieCommander = new();
-            ZombieCommander zombieCommanderConfig = zombieCommander.AddComponent<ZombieCommander>();
-            zombieCommanderConfig.LevelConfig = levelConfig;
-            zombieCommanderConfig.name = "ZombieCommander";
-            this.zombieCommander = zombieCommanderConfig;
-            LevelManager.Instance.zombieCommander = zombieCommanderConfig;
-        }
 
         grid = GridManager.grid;
         CurrentMap = 0;

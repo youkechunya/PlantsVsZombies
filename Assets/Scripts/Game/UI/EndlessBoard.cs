@@ -129,9 +129,7 @@ public class EndlessBoard : MonoBehaviour
         if (data.difficult >= 1)
             DifficultManager.ChangeDifficult(data.difficult);
 
-        FactionConfig faction = levelConfig.factionConfig == null
-            ? GlobalManager.Instance.defaultPlant
-            : levelConfig.factionConfig;
+        FactionConfig faction = GlobalManager.Instance.defaultPlant;
 
         List<SeedData> seeds = new();
         foreach (int id in data.selectedCard)
@@ -144,7 +142,6 @@ public class EndlessBoard : MonoBehaviour
         GlobalManager.Instance.currentLevelPackage = new LevelPackage
         {
             levelConfig = levelConfig,
-            Adjutant = data.adjutant,
             factionConfig = faction,
             propType = data.propType,
         };

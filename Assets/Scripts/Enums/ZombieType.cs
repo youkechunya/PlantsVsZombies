@@ -180,14 +180,4 @@
     /// 僵王手上的蹦极
     /// </summary>
     PickedBungiZombie,
-
-    /// <summary>
-    /// 弓箭手僵尸
-    /// </summary>
-    ArcherZombie,
-
-    /// <summary>
-    /// 自爆僵尸
-    /// </summary>
-    DemolitionZombie,
 }

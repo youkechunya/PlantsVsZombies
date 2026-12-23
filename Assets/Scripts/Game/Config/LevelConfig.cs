@@ -9,7 +9,6 @@ public class LevelConfig : ScriptableObject
     {
         public Vector3Int position;
         public GameObject plant;
-        public int originVeterancy = 1;
         public SeedData seed;
     }
 
@@ -99,12 +98,6 @@ public class LevelConfig : ScriptableObject
     [Header("下一关配置（没有会返回大厅）")]
     public LevelConfig nextLevelConfig;
 
-    [Header("关卡阵营配置")]
-    public FactionConfig factionConfig;
-
-    [Header("任务简报")]
-    public TaskBrief taskBrief;
-
     [Header("关卡机制")]
     public List<GameObject> levelMechanisms;
 
@@ -135,9 +128,6 @@ public class LevelConfig : ScriptableObject
     [Header("保护波数（即不受出怪倍率影响的波数）")]
     public int protectWaveNumber = 5;
 
-    [Header("僵尸初始星级")]
-    public int originZombieRank = 1;
-
     [Space(50)]
     [Header("--------------玩家卡片配置---------------")]
     [Header("可否选卡")]
@@ -164,25 +154,8 @@ public class LevelConfig : ScriptableObject
     [Header("一次性种子生成时间")]
     public float disposableSeedSpawnDuration = 60;
 
-    [Header("植物初始星级")]
-    public int originPlantRank = 1;
-
     [Header("增援植物【(0，0)为左下第一格】")]
     public List<ReforcementPlants> reinforcementPlants;
-
-    [Space(50)]
-    [Header("--------------箱子配置---------------")]
-    [Header("是否强制该关生成箱子")]
-    public bool forceGeneraterCrate = false;
-
-    [Header("是否允许生成箱子（可被设置影响）")]
-    public bool spawnCrate = true;
-
-    [Header("每个箱子生成的时间间隔")]
-    public float spawnCrateDuration = 150;
-
-    [Header("初始箱子")]
-    public List<OriginCrate> originCrates;
 
     [Space(50)]
     [Header("--------------通关配置---------------")]
@@ -220,20 +193,4 @@ public class LevelConfig : ScriptableObject
     [Header("--------------房屋配置---------------")]
     [Header("房屋血量")]
     public int houseHealth = 1;
-
-    [Space(50)]
-    [Header("--------------植物指挥官配置---------------")]
-    [Header("初始阳光")]
-    public int plantCommanderOriginSun = 50;
-
-    [Header("植物指挥官携带卡片")]
-    public List<SeedData> plantSeeds;
-
-    [Header("--------------僵尸指挥官配置---------------")]
-    [Header("是否出现僵尸指挥官")]
-    public bool zombieCommanderAppear;
-    [Header("僵尸指挥官携带卡片")]
-    public List<SeedData> zombieSeeds;
-    [Header("建筑可延伸的最大列数")]
-    public int maxConstructionExtendCols;
 }

@@ -137,28 +137,6 @@ public class Umbrellaleaf : BasePlant
         if (projectile == null) return;
 
         AudioManager.Instance.sfxPool.PlaySFX("boing");
-        if (Elite)
-        {
-            GameObject bullet = ObjectPool.Instance.GetFromPool(projectile.transform.parent.name);
-            BaseBullet newProjectile = bullet.GetComponentInChildren<BaseBullet>(true);
-            if (newProjectile != null)
-            {
-                Vector3 throwPosition;
-                GameObject targetObj;
-                if (projectile.Shooter != null)
-                {
-                    throwPosition = projectile.Shooter.transform.position + new Vector3(0.5f, -0.2f);
-                    targetObj = projectile.Shooter;
-                }
-                else
-                {
-                    throwPosition = transform.position;
-                    targetObj = null;
-                }
-                newProjectile.InitializedProjectile(Row, gameObject, throwable: projectile.throwable, damageType: projectile.damageType,
-                    startPosition: transform.position, targetPosition: throwPosition, targetObj: targetObj);
-            }
-        }
         GameEvents.OnReturnToPool(projectile.transform.parent.name, projectile.transform.parent.gameObject);
     }
 

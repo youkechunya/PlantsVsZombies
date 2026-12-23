@@ -12,7 +12,6 @@ public class ExtraSetting : MonoBehaviour
     [SerializeField] private GameObject fullScreenOption;
 
     [SerializeField] private Image autoCollectorCheckbox;
-    [SerializeField] private Image generateCrateCheckbox;
 
     [SerializeField] private Sprite checkbox;
     [SerializeField] private Sprite checkboxSelected;
@@ -27,7 +26,6 @@ public class ExtraSetting : MonoBehaviour
         fullScreen = GlobalManager.Instance.fullScreen;
         fullScreenCheckbox.sprite = fullScreen ? checkboxSelected : checkbox;
         autoCollectorCheckbox.sprite = GlobalManager.Instance.autoCollect ? checkboxSelected : checkbox;
-        generateCrateCheckbox.sprite = GlobalManager.Instance.naturalGenerateCrate ? checkboxSelected : checkbox;
         fullScreenOption.SetActive(!MobileMode);
     }
 
@@ -57,12 +55,6 @@ public class ExtraSetting : MonoBehaviour
     {
         GlobalManager.Instance.autoCollect = !GlobalManager.Instance.autoCollect;
         autoCollectorCheckbox.sprite = GlobalManager.Instance.autoCollect ? checkboxSelected : checkbox;
-    }
-
-    public void ChangeGenerateCrate()
-    {
-        GlobalManager.Instance.naturalGenerateCrate = !GlobalManager.Instance.naturalGenerateCrate;
-        generateCrateCheckbox.sprite = GlobalManager.Instance.naturalGenerateCrate ? checkboxSelected : checkbox;
     }
 
     public void UnlockAllProgress()

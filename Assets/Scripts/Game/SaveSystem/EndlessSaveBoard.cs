@@ -129,7 +129,15 @@ public class EndlessSaveBoard : MonoBehaviour
         GlobalManager.Instance.currentArchiveID = archiveID;
     }
 
-    private void FinishSaveAndReturn()
+    /// <summary>
+    /// 确认覆盖：进改名界面，原名会预填好
+    /// </summary>
+    public void ConfirmOverride()
+    {
+        OpenNameInput();
+    }
+
+    public void FinishSaveAndReturn()
     {
         if (confirmOverrideDataBoard != null)
             confirmOverrideDataBoard.SetActive(false);

@@ -103,21 +103,6 @@ public class PickedBungiZombie : BaseZombie
             animator.SetTrigger("Grab");
     }
 
-    protected override void Update()
-    {
-        base.Update();
-        if (!elite)
-            return;
-
-        if (currentRecoverTime > 0f)
-        {
-            currentRecoverTime -= Time.deltaTime;
-            return;
-        }
-        Health += eliteRecoverPerTime;
-        currentRecoverTime = eliteRecoverDuration;
-    }
-
     protected override void DeadEvent()
     {
         LastZombieDieEvent?.Invoke(gameObject);

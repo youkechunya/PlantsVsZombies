@@ -110,8 +110,6 @@ public static class Util
         float xOffset = UnityEngine.Random.Range(-0.75f, 0.75f);
         if (obj.TryGetComponent(out Sun sunScript))
             sunScript.SunValue = value;
-        if (obj.TryGetComponent(out Brain brainScript))
-            brainScript.BrainValue = value;
         ParabolicMotion(obj.transform, spawnPoint, new Vector2(spawnPoint.x + xOffset, spawnPoint.y));
         return obj;
     }
@@ -121,8 +119,7 @@ public static class Util
     /// </summary>
     /// <param name="plant"></param>
     /// <param name="cellPosition"></param>
-    /// <param name="originRank"></param>
-    public static void DirectPlacement(GameObject plant, LevelConfig levelConfig, Vector3Int cellPosition, int originRank = 1, bool needSpecialEffect = true)
+    public static void DirectPlacement(GameObject plant, LevelConfig levelConfig, Vector3Int cellPosition, bool needSpecialEffect = true)
     {
         int row = cellPosition.y;
         int mapIndex = GetRowInMapIndex(row, levelConfig.gridConfig);
@@ -201,8 +198,6 @@ public static class Util
             }
         }
         plant.transform.position = targetPosition;
-
-        plant.GetComponent<VeterancySystem>().InstantUpgrade(originRank - 1);
     }
 
     /// <summary>
@@ -426,7 +421,6 @@ public static class Util
         object value = character switch
         {
             BasePlant p => p.plantType,
-            BaseConstruction c => c.constructionType,
             BaseZombie z => z.zombieType,
             _ => null
         };
@@ -471,15 +465,4 @@ public static class Util
         }
     }
 
-    public static string GetArmorTypeName(ArmorType armorType)
-    {
-        return armorType switch
-        {
-            ArmorType.None => "无甲",
-            ArmorType.Stone => "石头",
-            ArmorType.Concrete => "混凝土",
-            ArmorType.Metal => "金属",
-            _ => ""
-        };
-    }
 }

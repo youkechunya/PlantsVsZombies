@@ -84,7 +84,6 @@ public class MagnetShroom : BasePlant
         {
             // 清除铁器外观
             currentIrons[i].sprite = null;
-            veterancySystem.Experiment += 25;
         }
         // 清除查找标记
         detected = false;
@@ -370,28 +369,6 @@ public class MagnetShroom : BasePlant
         return result;
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            absortCount = 3;
-            cooldown = 9f;
-            detectedRadius = baseDetectedRadius * 1.44f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            absortCount = 1;
-            cooldown = baseCooldown;
-            detectedRadius = baseDetectedRadius;
-        }
-        else if (upgradeCount == 1)
-        {
-            absortCount = 2;
-            cooldown = 12f;
-            detectedRadius = baseDetectedRadius * 1.2f;
-        }
-    }
 
     /// <summary>
     /// 检查是否吸到铁器

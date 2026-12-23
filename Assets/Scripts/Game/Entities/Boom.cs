@@ -69,8 +69,6 @@ public class Boom : MonoBehaviour
                     continue;
 
                 int actualDamage = damage;
-                if (Owner != null && Owner.TryGetComponent(out AttackerPlant attackerPlant) && attackerPlant.DamageModifier != null)
-                    actualDamage = (int)(damage * attackerPlant.DamageModifier.GetModifier(character.armorType));
                 if (character is BaseZombie zombie)
                 {
                     if (!zombie.gameObject.activeInHierarchy)
@@ -90,10 +88,7 @@ public class Boom : MonoBehaviour
                     {
                         zamboni.BeDestroyByJalapeno = isJalapeno;
                     }
-                    if (zombie.epicUnit)
-                        DamageType = DamageType.Physics;
-                    else
-                        DamageType = damageType;
+                    DamageType = damageType;
                     zombie.charred = damageType == DamageType.True;
                     if (IsJalapeno)
                     {
@@ -121,16 +116,6 @@ public class Boom : MonoBehaviour
 
                     if (radiance)
                         Util.SpawnSunOrBrain(ObjectName.Sun, plant.transform.position, 5);
-                }
-                else if (character is BaseConstruction construction)
-                {
-                    if (construction == null)
-                        continue;
-                    if (construction.charredPlants.Contains(owner))
-                        continue;
-                    construction.TakeDamage(Owner, actualDamage, transform.position, DamageType.Physics);
-                    construction.charredPlants.Add(owner);
-                    effectCharacter.Add(construction);
                 }
             }
             else if (collider.TryGetComponent(out BossBall ball))

@@ -507,7 +507,6 @@ MonoBehaviour:
   cooldownRemain: {fileID: 8289176031927011507}
   seedChooseName: 
   skillName: 
-  originRank: 3
   description: {fileID: 0}
   titleText: 
 --- !u!1 &6499444784858025675

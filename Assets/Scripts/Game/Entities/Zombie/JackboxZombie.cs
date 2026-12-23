@@ -102,14 +102,6 @@ public class JackboxZombie : BaseZombie
         boomParticle.transform.position = transform.position;
         InitializedExplosion(DamageType.True, 999999, explodeRange);
         AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
-        if (upgradeCount == 1)
-        {
-            InitializedExplosion(DamageType.Physics, 50, hugeExplodeRange);
-        }
-        else if (Elite)
-        {
-            InitializedExplosion(DamageType.Physics, 100, hugeExplodeRange);
-        }
         InstantDead(gameObject);
     }
 
@@ -127,11 +119,6 @@ public class JackboxZombie : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX(surpriseSound[random]);
     }
 
-    protected override void ProperityUpgrade()
-    {
-        base.ProperityUpgrade();
-        explodeRange *= 1.2f;
-    }
 
     private void OnBoxLost()
     {

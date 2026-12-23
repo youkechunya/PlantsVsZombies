@@ -75,7 +75,7 @@ public class TombstoneManager : MonoBehaviour
 
     public void CreateTombstone(Vector3Int position)
     {
-        if (GridManager.Instance.HasConstruction(position) || GridManager.Instance.GetMapCellType(position) == MapCellType.Pool)
+        if (GridManager.Instance.GetMapCellType(position) == MapCellType.Pool)
             return;
 
         Util.BreakCellAllPlant(position);

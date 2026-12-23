@@ -20,7 +20,6 @@ public class BaseShroom : MonoBehaviour
         {
             animator.SetBool("Sleep", true);
             isSleeping = true;
-            basePlant.IsInvincible = false;
         }
     }
 
@@ -30,8 +29,6 @@ public class BaseShroom : MonoBehaviour
     {
         isSleeping = false;
         animator.SetBool("Sleep", false);
-        if (basePlant != null && basePlant is CharredPlant)
-            basePlant.IsInvincible = true;
     }
 
     /// <summary>
@@ -41,15 +38,5 @@ public class BaseShroom : MonoBehaviour
     {
         isSleeping = sleeping;
         animator.SetBool("Sleep", sleeping);
-
-        if (sleeping)
-        {
-            if (basePlant != null)
-                basePlant.IsInvincible = false;
-        }
-        else if (basePlant != null && basePlant is CharredPlant)
-        {
-            basePlant.IsInvincible = true;
-        }
     }
 }

@@ -72,17 +72,8 @@ public class DiggerZombie : BaseZombie
         {
             if (hasPickaxe)
             {
-                if (Elite)
-                {
-                    RaycastHit2D hit = DetectedEnemy(9f, enemyLayer, false);
-                    if (hit.collider != null)
-                        return;
-                }
-                else
-                {
-                    if (transform.position.x > -2.45f)
-                        return;
-                }
+                if (transform.position.x > -2.45f)
+                    return;
             }
 
             rotate = hasPickaxe;
@@ -107,7 +98,6 @@ public class DiggerZombie : BaseZombie
                 BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
                 zombieConfig.rotate = rotate;
                 zombieConfig.WaitingStart = false;
-                zombieConfig.OriginRank = veterancySystem.Rank;
                 zombieConfig.spawner = spawner;
                 zombieConfig.Row = Row;
                 zombieConfig.UpdateSortingLayer();
@@ -162,24 +152,6 @@ public class DiggerZombie : BaseZombie
         transform.eulerAngles = transformRotate;
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            Spawnable = true;
-            spawnIndex = 1;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            Spawnable = false;
-        }
-        else if (upgradeCount == 1)
-        {
-            spawnIndex = 0;
-            Spawnable = true;
-        }
-    }
 
     protected override void DeadEvent()
     {

@@ -144,30 +144,6 @@ public abstract class BasePlant : BaseCharacter
         if (IsDead)
             return;
 
-        if (IsInvincible)
-            return;
-
-        if (ForceProtecting)
-            return;
-
-        if (IgnoreNextDamage)
-        {
-            IgnoreNextDamage = false;
-            return;
-        }
-
-        // 只要不是南瓜且受到非穿透伤害
-        if (this is not Pumpkin && damageType != DamageType.Penetrate)
-        {
-            // 检测该格子是否有南瓜
-            BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), CellPosition);
-            if (pumpkin != null && pumpkin.Elite)
-            {
-                pumpkin.TakeDamage(attacker, damage, transform.position, damageType);
-                return;
-            }
-        }
-
         base.TakeDamage(attacker, damage, hitPoint, damageType);
 
         Health -= DamageCalculate(damage);
@@ -181,23 +157,9 @@ public abstract class BasePlant : BaseCharacter
 
     public override void InstantDead(GameObject caster)
     {
-        if (ForceProtecting)
-            return;
-
-        BasePlant pumpkin = GridManager.Instance.GetStackablePlant(typeof(Pumpkin), CellPosition);
-        if (this is not Pumpkin && pumpkin != null && pumpkin.veterancySystem.Rank > 1)
-        {
-            pumpkin.TakeDamage(null, 500, transform.position, DamageType.Physics);
-            return;
-        }
-
         if (isDead)
             return;
 
-        if (LayerMask.LayerToName(gameObject.layer) == GameState.PlayerFaction.ToString())
-        {
-            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitLost);
-        }
         if (baseGroundPlant != null)
         {
             baseGroundPlant.RemoveFromBaseGroundPlant();
@@ -247,14 +209,8 @@ public abstract class BasePlant : BaseCharacter
         }
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
 
-        // 对精英坚果的特殊判断
-        bool isEliteWallNut = (this is WallNut wallNut && wallNut.Elite && this is not TallNut && this is not Pumpkin);
-
-        if (!isEliteWallNut)
-        {
-            AudioManager.Instance.sfxPool.PlaySFX("gulp");
-            GameEvents.OnReturnToPool(gameObject.name, gameObject);
-        }
+        AudioManager.Instance.sfxPool.PlaySFX("gulp");
+        GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
     protected virtual void DeadEvent(GameObject attacker)
@@ -274,14 +230,9 @@ public abstract class BasePlant : BaseCharacter
 
     public void RemoveFromField()
     {
-        if (LevelManager.Instance != null && GameState.PlayerFaction == GameFaction.Zombie &&
-            LevelRecorder.Instance != null && LevelRecorder.Instance.plantCommander != null)
+        if (LevelManager.Instance != null && GameState.PlayerFaction == GameFaction.Zombie)
         {
-            LevelRecorder.Instance.plantCommander.PlantDead(CellPosition);
-            LevelRecorder.Instance.plantCommander.plantList.Remove(gameObject.GetInstanceID());
-            LevelRecorder.Instance.plantCommander.SetPlantRemainText();
             LastPlantDieEvent?.Invoke(gameObject);
         }
-
     }
 }

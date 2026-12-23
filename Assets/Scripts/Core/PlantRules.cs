@@ -43,7 +43,6 @@ public static class PlantRules
         PlantType.Cornpult,
         PlantType.CoffeeBean,
         PlantType.Melonpult,
-        PlantType.KappaShroom,
 
         PlantType.LilyPad,
         PlantType.Pot,
@@ -159,7 +158,6 @@ public static class PlantRules
     /// </summary>
     public static readonly HashSet<PlantType> lowFlyPlant = new()
     {
-        PlantType.KappaShroom,
     };
 
     /// <summary>

@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreviewObject
+public abstract class BaseZombie : BaseCharacter, IPreviewObject
 {
     /// <summary>
     /// 防具损坏事件
@@ -27,6 +27,13 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     /// 前方目标检测缓冲
     /// </summary>
     private static readonly RaycastHit2D[] enemyHitBuffer = new RaycastHit2D[16];
+    private int lastDetectFrame = -1;
+    private RaycastHit2D lastDetectHit;
+    private float lastDetectRange;
+    private LayerMask lastDetectLayer;
+    private bool lastDetectIgnore;
+    private bool lastDetected;
+
 
     private bool waitingStart;
     public bool WaitingStart
@@ -46,9 +53,6 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             }
         }
     }
-
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
 
     protected abstract void WaitingEvent();
     protected virtual void StartEvent()
@@ -250,6 +254,10 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
     protected void GroundUpdater()
     {
+        // 隔帧错开，每只僵尸两帧才查一次地面
+        if (((Time.frameCount + GetInstanceID()) & 1) != 0)
+            return;
+
         float moveSpeed = 5f;
 
         // 向下检测
@@ -386,6 +394,30 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
     /// <returns></returns>
     protected RaycastHit2D DetectedEnemy(float detectRange, LayerMask enemyLayer, bool ignoreSomething)
     {
+        // 同一只僵尸同一组参数，两帧才真查一次，中间那帧用上次结果
+        if (lastDetectFrame >= 0
+            && Time.frameCount - lastDetectFrame < 2
+            && Mathf.Approximately(lastDetectRange, detectRange)
+            && lastDetectLayer == enemyLayer
+            && lastDetectIgnore == ignoreSomething)
+        {
+            detectedTarget = lastDetected;
+            return lastDetectHit;
+        }
+
+        RaycastHit2D hit = DetectedEnemyRaw(detectRange, enemyLayer, ignoreSomething);
+
+        lastDetectFrame = Time.frameCount;
+        lastDetectRange = detectRange;
+        lastDetectLayer = enemyLayer;
+        lastDetectIgnore = ignoreSomething;
+        lastDetectHit = hit;
+        lastDetected = detectedTarget;
+        return hit;
+    }
+
+    private RaycastHit2D DetectedEnemyRaw(float detectRange, LayerMask enemyLayer, bool ignoreSomething)
+    {
         if (detectedPoint == null)
             return new RaycastHit2D();
 
@@ -401,9 +433,6 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
                 continue;
 
             if (damageableObject.Row != Row)
-                continue;
-
-            if (collider.CompareTag("AbsoluteImmunity"))
                 continue;
 
             if (ignoreSomething)
@@ -427,18 +456,6 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
 
         if (IsDead)
             return;
-
-        if (ForceProtecting)
-            return;
-
-        if (IsInvincible)
-            return;
-
-        if (IgnoreNextDamage)
-        {
-            IgnoreNextDamage = false;
-            return;
-        }
 
         // 基类的为视觉效果
         base.TakeDamage(attacker, damage, hitPoint, damageType);
@@ -654,10 +671,6 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    protected override void ProperityUpgrade()
-    {
-        attack.AddModifier(new AttributeModifier(0.1f, ModifierType.Percent, null));
-    }
 
     public override void InstantDead(GameObject caster)
     {
@@ -669,23 +682,8 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    private void DeadInfluentToLevel(GameObject attacker)
+    private void DeadInfluentToLevel(GameObject _)
     {
-        if (LevelManager.Instance != null && attacker != null)
-        {
-            if (attacker.TryGetComponent(out BasePlant plant))
-            {
-                // 如果玩家是僵尸阵营
-                if (GameState.PlayerFaction == GameFaction.Zombie)
-                {
-                    if (LevelRecorder.Instance.plantCommander != null)
-                        LevelRecorder.Instance.plantCommander.PlantGetContribution(plant.CellPosition, cost);
-
-
-                    Util.SpawnSunOrBrain(ObjectName.Brain, transform.position, cost / 10);
-                }
-            }
-        }
         if (LevelRecorder.Instance != null)
             LevelRecorder.Instance.RemoveZombie(Row, this);
     }
@@ -702,7 +700,7 @@ public abstract class BaseZombie : BaseCharacter, IAttackableCharacter, IPreview
         if (targetEnemy == null || damageableObject == null)
             return;
 
-        int damage = (int)(attack.GetValue() * DamageModifier.GetModifier(damageableObject.armorType));
+        int damage = (int)attack.GetValue();
 
         if (damageableObject is BasePlant plant)
         {

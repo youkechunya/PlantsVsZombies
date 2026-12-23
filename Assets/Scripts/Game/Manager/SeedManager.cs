@@ -66,7 +66,7 @@ public class SeedManager : MonoBehaviour
     /// <summary>
     /// 可选种子数量
     /// </summary>
-    private readonly int bankSize = 14;
+    private readonly int bankSize = 9;
 
     /// <summary>
     /// 当前选中的植物数量
@@ -79,7 +79,7 @@ public class SeedManager : MonoBehaviour
     private readonly Dictionary<int, Seed> selectedCards = new();
 
     /// <summary>
-    /// 可选植物列表
+    /// 当前原版卡池
     /// </summary>
     private readonly Dictionary<int, SeedData> plantList = new();
 
@@ -88,27 +88,14 @@ public class SeedManager : MonoBehaviour
     /// </summary>
     public Dictionary<int, SeedChoose> seedChooses = new();
 
-    [Header("原版固定卡组")]
+    [Header("原版卡组")]
     [SerializeField] private FactionConfig originPlantSeedDatas;
     [SerializeField] private FactionConfig originZombieSeedDatas;
-
-    /// <summary>
-    /// 阵营卡组生成的选卡槽对象
-    /// </summary>
-    private readonly List<GameObject> factionCardObjects = new();
 
     /// <summary>
     /// 原版卡组生成的选卡槽对象
     /// </summary>
     private readonly List<GameObject> originCardObjects = new();
-
-    /// <summary>
-    /// 是否已经初始化过阵营卡组
-    /// </summary>
-    private bool factionInitialized = false;
-
-    [SerializeField] private GameObject originSeedButton;
-    [SerializeField] private GameObject factionSeedButton;
 
     private readonly List<SeedChoose> selectedableSeeds = new();
 
@@ -118,31 +105,28 @@ public class SeedManager : MonoBehaviour
     private readonly List<GameObject> bankBlanks = new();
 
     /// <summary>
-    /// 当前显示的那一组卡（factionCardObjects 或 originCardObjects）
-    /// </summary>
-    private List<GameObject> currentCardGroup;
-
-    /// <summary>
     /// 卡片被取消时暂存的剩余冷却（cardID → 剩余秒数）
     /// </summary>
     private readonly Dictionary<int, float> cachedCooldowns = new();
 
     private Canvas canvas;
 
-    public void Initialized(FactionConfig factionConfig)
+    public void Initialized()
     {
         canvas = GetComponent<Canvas>();
 
+        FactionConfig originConfig = GameState.PlayerFaction == GameFaction.Plant
+            ? originPlantSeedDatas
+            : originZombieSeedDatas;
+
+        if (originConfig == null)
+        {
+            Debug.LogError("原版卡组没有配置");
+            return;
+        }
+
         plantList.Clear();
-
-        bool isOriginFaction = factionConfig.playerFactionType == FactionType.DefaultPlant
-            || factionConfig.playerFactionType == FactionType.DefaultZombie
-            || factionConfig.playerFactionType == FactionType.Plant_Compaign
-            || factionConfig.playerFactionType == FactionType.Zombie_Compaign;
-        originSeedButton.SetActive(!isOriginFaction);
-        factionSeedButton.SetActive(!isOriginFaction);
-
-        foreach (var seed in factionConfig.seedDatas)
+        foreach (var seed in originConfig.seedDatas)
         {
             if (seed == null)
                 continue;
@@ -150,30 +134,10 @@ public class SeedManager : MonoBehaviour
         }
 
         BuildBankBlanks();
-
-        bool isDefaultPlant = factionConfig.playerFactionType == FactionType.DefaultPlant;
-
-        int cardCount = isDefaultPlant
-            ? GlobalManager.Instance.unlockPlant.Length
-            : factionConfig.seedDatas.Count;
-
-        for (int i = 0; i < cardCount; i++)
-        {
-            bool unlocked = !isDefaultPlant || GlobalManager.Instance.unlockPlant[i];
-            SeedData data = i < factionConfig.seedDatas.Count ? factionConfig.seedDatas[i] : null;
-
-            if (unlocked && data != null)
-                CreateSeedCard(data, factionCardObjects);
-            else
-                factionCardObjects.Add(Instantiate(blank, seedChooserBoard.transform));
-        }
+        CreateOriginCards(originConfig);
         currentChoosePos = GetNextBlankAnchoredPos();
-
-        factionInitialized = true;
-        ShowFactionCardGroup();
-
+        RebuildSelectableSeeds();
         SetupCameraAndCanvas();
-
         RegisterEvent();
     }
 
@@ -242,70 +206,28 @@ public class SeedManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 显示原版固定卡组
+    /// 现在只有原版卡组，保留供场景里的旧按钮调用
     /// </summary>
     public void ShowOriginCardGroup()
     {
-        EnsureOriginCardsCreated();
-
-        ShowGroup(originCardObjects, factionCardObjects);
     }
 
     /// <summary>
-    /// 显示阵营卡组
-    /// </summary>
-    public void ShowFactionCardGroup()
-    {
-        if (!factionInitialized)
-            return;
-
-        ShowGroup(factionCardObjects, originCardObjects);
-    }
-
-    /// <summary>
-    /// 切换显示的卡组，并同步可选卡列表
-    /// </summary>
-    private void ShowGroup(List<GameObject> show, List<GameObject> hide)
-    {
-        foreach (var obj in hide)
-        {
-            if (obj != null)
-                obj.SetActive(false);
-        }
-
-        foreach (var obj in show)
-        {
-            if (obj != null)
-                obj.SetActive(true);
-        }
-
-        currentCardGroup = show;
-        RebuildSelectableSeeds();
-    }
-
-    /// <summary>
-    /// 按当前显示的卡组重建可选卡列表
+    /// 重建可选卡列表
     /// </summary>
     private void RebuildSelectableSeeds()
     {
         selectedableSeeds.Clear();
 
-        if (currentCardGroup == null)
-            return;
-
-        foreach (var obj in currentCardGroup)
+        foreach (var obj in originCardObjects)
         {
             if (obj != null && obj.TryGetComponent(out SeedChoose choose))
                 selectedableSeeds.Add(choose);
         }
     }
 
-    /// <summary>
-    /// 把两组卡片的禁用状态全部清掉
-    /// </summary>
     private void ResetAllCardDisabled()
     {
-        ResetGroupCardDisabled(factionCardObjects);
         ResetGroupCardDisabled(originCardObjects);
     }
 
@@ -324,34 +246,22 @@ public class SeedManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 确保原版卡组对象已经生成
-    /// </summary>
-    private void EnsureOriginCardsCreated()
+    private void CreateOriginCards(FactionConfig originConfig)
     {
-        if (originCardObjects.Count > 0)
-            return;
+        bool isPlant = GameState.PlayerFaction == GameFaction.Plant;
+        int cardCount = isPlant
+            ? GlobalManager.Instance.unlockPlant.Length
+            : originConfig.seedDatas.Count;
 
-        if (GameState.PlayerFaction == GameFaction.Plant)
-            CreateSeedDatas(originPlantSeedDatas);
-        else
-            CreateSeedDatas(originZombieSeedDatas);
-
-        foreach (var obj in originCardObjects)
+        for (int i = 0; i < cardCount; i++)
         {
-            if (obj != null)
-                obj.SetActive(false);
-        }
-    }
+            bool unlocked = !isPlant || GlobalManager.Instance.unlockPlant[i];
+            SeedData data = i < originConfig.seedDatas.Count ? originConfig.seedDatas[i] : null;
 
-    private void CreateSeedDatas(FactionConfig factionConfig)
-    {
-        for (int i = 0; i < factionConfig.seedDatas.Count; i++)
-        {
-            if (factionConfig.seedDatas[i] == null)
-                continue;
-
-            CreateSeedCard(factionConfig.seedDatas[i], originCardObjects);
+            if (unlocked && data != null)
+                CreateSeedCard(data, originCardObjects);
+            else
+                originCardObjects.Add(Instantiate(blank, seedChooserBoard.transform));
         }
     }
 
@@ -490,12 +400,8 @@ public class SeedManager : MonoBehaviour
         objSeed.coolDownImage = obj.transform.Find("Cooldown").GetComponent<Image>();
         objSeed.cooldown = seedData.cooldown;
 
-        if (!objSeed.unit.TryGetComponent(out BaseSkill _))
-            objSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
-        else
-            objSeed.SkillName = seedData.prefab.name.Replace("(Clone)", "");
+        objSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
 
-        objSeed.originRank = config.originPlantRank;
         objSeed.LevelConfig = config;
         objSeed.titleText = seedData.objectName;
 
@@ -654,7 +560,7 @@ public class SeedManager : MonoBehaviour
             if (!seedChooses.TryGetValue(data.id, out SeedChoose choose) || choose == null)
             {
                 // 卡组里没有、选卡槽里也没建，这里临时补一张灰卡当作来源
-                choose = CreateSeedCard(data, factionCardObjects);
+                choose = CreateSeedCard(data, originCardObjects);
                 choose.Disable = true;
 
                 if (choose.disableMask != null)
@@ -750,7 +656,7 @@ public class SeedManager : MonoBehaviour
 
             if (!seedChooses.TryGetValue(id, out SeedChoose choose) || choose == null)
             {
-                choose = CreateSeedCard(data, factionCardObjects);
+                choose = CreateSeedCard(data, originCardObjects);
                 choose.Disable = true;
                 if (choose.disableMask != null)
                     choose.disableMask.SetActive(true);

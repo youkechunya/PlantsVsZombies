@@ -45,11 +45,6 @@ public class FlagZombie : RegularZombie
             buffGetter.Add(zombie);
         }
 
-        foreach (var getter in buffGetter)
-        {
-            getter.buffManager.AddBuff(BuffType.FlagZombieCheer, this);
-            getter.buffManager.AddBuff(BuffType.FlagZombieDefence, this);
-        }
     }
 
     public override void InstantDead(GameObject caster)
@@ -70,9 +65,6 @@ public class FlagZombie : RegularZombie
         {
             if (getter == null)
                 continue;
-
-            getter.buffManager.RemoveBuff(BuffType.FlagZombieCheer);
-            getter.buffManager.RemoveBuff(BuffType.FlagZombieDefence);
         }
         buffGetter.Clear();
     }

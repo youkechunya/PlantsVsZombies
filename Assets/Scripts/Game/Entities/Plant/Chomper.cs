@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class Chomper : BasePlant, IAttackableCharacter
+public class Chomper : BasePlant
 {
     private readonly float baseEatingDuration = 44.1f;
     /// <summary>
@@ -27,11 +27,6 @@ public class Chomper : BasePlant, IAttackableCharacter
     private bool chomping;
 
     protected int chompDamage = 40;
-
-    private int swallowGetExp = 0;
-
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
 
     protected override void ExtraInitialized()
     {
@@ -136,47 +131,26 @@ public class Chomper : BasePlant, IAttackableCharacter
         AudioManager.Instance.sfxPool.PlaySFX("bigchomp");
         if (target.giant || target.cannotBeEat)
         {
-            target.TakeDamage(gameObject, (int)(chompDamage * DamageModifier.GetModifier(target.armorType)), transform.position, DamageType.Physics);
+            target.TakeDamage(gameObject, chompDamage, transform.position, DamageType.Physics);
             animator.SetBool("Chomping", false);
             ChangeState(PlantState.Idle);
         }
         else
         {
             eatingRemain = eatingDuration;
-            if (Elite)
-            {
-                float random = Random.Range(0.0f, 100.0f);
-                if (random <= 20.0f)
-                    eatingRemain = 1f;
-            }
             chomping = true;
-            swallowGetExp = target.cost * target.GetComponent<VeterancySystem>().Rank;
             target.InstantDead(gameObject);
             animator.SetBool("Chomping", true);
             animator.SetBool("Swallow", false);
         }
     }
 
-    /// <summary>
-    /// 资历提升的普通变化
-    /// </summary>
-    protected override void ProperityUpgrade()
-    {
-        eatingDuration /= 1.4f;
-        detectedRange *= 1.2f;
-    }
 
     protected void Swallow()
     {
-        veterancySystem.Experiment += swallowGetExp;
-        swallowGetExp = 0;
         ChangeState(PlantState.Idle);
         target = null;
         chomping = false;
     }
 
-    protected override void UnitSpeedUpgrade()
-    {
-        eatingDuration /= 1.2f;
-    }
 }

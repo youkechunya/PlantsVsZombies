@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PotatoMine : BasePlant, IAttackableCharacter
+public class PotatoMine : BasePlant
 {
     bool ready;
 
@@ -64,9 +64,6 @@ public class PotatoMine : BasePlant, IAttackableCharacter
 
     [SerializeField] private float timer = 0;
 
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
-
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
@@ -101,7 +98,6 @@ public class PotatoMine : BasePlant, IAttackableCharacter
     {
         ready = false;
         isFlickering = false;
-        IsInvincible = false;
         currentFlickerInterval = MAX_FLICKER_INTERVAL;
         hasExploded = false;
         growTime = baseGrowTime;
@@ -185,7 +181,6 @@ public class PotatoMine : BasePlant, IAttackableCharacter
         AudioManager.Instance.sfxPool.PlaySFX("dirt_rise");
         tag = "AbsoluteImmunity";
         animator.SetTrigger("Ready");
-        IsInvincible = true;
         yield return new WaitForSeconds(growAnimation.length);
         ready = true;
     }
@@ -212,7 +207,7 @@ public class PotatoMine : BasePlant, IAttackableCharacter
         if (!collision.TryGetComponent(out BaseZombie zombie))
             return;
 
-        if (collision.CompareTag(tag) || collision.CompareTag("AbsoluteImmunity"))
+        if (collision.CompareTag(tag))
             return;
 
         if (zombie.flying)
@@ -229,11 +224,7 @@ public class PotatoMine : BasePlant, IAttackableCharacter
         GameObject boom = ObjectPool.Instance.GetFromPool("BoomTrigger");
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
-        HashSet<int> effectRows;
-        if (upgradeCount == 0)
-            effectRows = new HashSet<int> { row };
-        else
-            effectRows = new HashSet<int> { row - 1, row, row + 1 };
+        HashSet<int> effectRows = new HashSet<int> { row };
         boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, damageType: DamageType.Physics, radiance: false);
         AudioManager.Instance.sfxPool.PlaySFX("potato_mine");
 
@@ -243,16 +234,6 @@ public class PotatoMine : BasePlant, IAttackableCharacter
             baseGroundPlant.RemoveFromBaseGroundPlant();
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
 
-        if (veterancySystem.Rank == 3)
-        {
-            float random = Random.Range(0.0f, 100.0f);
-            if (random < 50.0f)
-            {
-                GameObject plant = ObjectPool.Instance.GetFromPool(name);
-                Util.DirectPlacement(plant, LevelManager.Instance.levelConfig, CellPosition);
-            }
-        }
-
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
@@ -260,35 +241,8 @@ public class PotatoMine : BasePlant, IAttackableCharacter
 
     protected override void UpdateIdle() { }
 
-    protected override void UnitSpeedUpgrade()
-    {
-        growTime /= 1.2f;
-    }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            explodeRange = 1.2f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            explodeRange = baseExplodeRange;
-        }
-        else if (upgradeCount == 1)
-        {
-            explodeRange = 1.2f;
-        }
-    }
 
-    /// <summary>
-    /// 资历提升的普通变化
-    /// </summary>
-    protected override void ProperityUpgrade()
-    {
-        growTime /= 1.4f;
-    }
 
     public override string SaveState()
     {
@@ -312,7 +266,6 @@ public class PotatoMine : BasePlant, IAttackableCharacter
 
             timer = growTime;
             tag = "AbsoluteImmunity";
-            IsInvincible = true;
             ready = true;
             animator.Play("PotatoMineReady", 0, 1f);
         }

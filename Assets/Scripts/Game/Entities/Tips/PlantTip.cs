@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class PlantTip : BaseTip
 {
-    private int originRank;
-
     private PlantType plantType;
     private BasePlantType requireBaseType;
 
@@ -17,15 +15,13 @@ public class PlantTip : BaseTip
 
     protected override void Awake()
     {
-        originRank = 1;
         character = Resources.Load<GameObject>($"Prefabs/Plant/{name.Replace("Tip(Clone)", "").Trim()}");
         base.Awake();
     }
 
-    public void InitializedConfig(Seed seed, int originRank, int cost)
+    public void InitializedConfig(Seed seed, int cost)
     {
         this.seed = seed;
-        this.originRank = originRank;
         this.cost = cost;
     }
 
@@ -118,7 +114,7 @@ public class PlantTip : BaseTip
 
         if (seed != null)
         {
-            if (seed is ConveyorbeltSeed || seed is DisposableSeed || seed is ParachSeed)
+            if (seed is ConveyorbeltSeed || seed is DisposableSeed)
             {
                 Destroy(seed.gameObject);
             }
@@ -184,9 +180,6 @@ public class PlantTip : BaseTip
 
             // 将当前信息赋给 cellPosition 脚本
             baseCharacter.CellPosition = cellPosition;
-            baseCharacter.OriginRank = originRank;
-            if (baseCharacter.regularUnit && LevelManager.Instance.eliteReverseTeamEffect)
-                baseCharacter.OriginRank = 3;
             HandlePlaceSpecialEffect(baseCharacter);
             GridManager.Instance.UpdateGridAfterPlacePlant(baseCharacter, cellPosition, false);
             // 处理睡莲关系
@@ -293,8 +286,6 @@ public class PlantTip : BaseTip
         {
             Debug.LogWarning($"SeedFinishSelected 执行失败: {e.Message}");
         }
-
-        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
 
         if (PlantRules.baseRequiredPlant.Contains(plantType))
         {

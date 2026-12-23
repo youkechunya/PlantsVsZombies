@@ -70,7 +70,6 @@ public class Trophy : MonoBehaviour
 
     IEnumerator WinGame()
     {
-        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.MissionAccomplished);
         yield return new WaitForSeconds(4);
         white.transform.DOScale(new Vector3(50, 50, 50), 4f).SetLink(gameObject);
         yield return new WaitForSeconds(3);
@@ -83,9 +82,6 @@ public class Trophy : MonoBehaviour
             LevelConfig next = LevelManager.Instance.levelConfig.nextLevelConfig;
 
             levelPackage.levelConfig = next;
-
-            if (next.factionConfig != null)
-                levelPackage.factionConfig = next.factionConfig;
 
             SceneManager.LoadSceneAsync(LoadingManager.GAME);
         }

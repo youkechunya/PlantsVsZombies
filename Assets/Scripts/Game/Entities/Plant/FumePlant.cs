@@ -24,7 +24,7 @@ public abstract class FumePlant : AttackerPlant
                 transform.position, transform.right, detectedRange, row, enemyLayer, false, DivingDetect, AntiAirAndGround)
             , detectedListCache);
 
-        detectedListCache.RemoveAll(c => c == null || c is BaseConstruction);
+        detectedListCache.RemoveAll(c => c == null);
         return enemyCount != 0;
     }
 
@@ -53,7 +53,6 @@ public abstract class FumePlant : AttackerPlant
         foreach (var target in targets)
         {
             if (target == null) continue;
-            if (target is BaseConstruction) continue;
             OnHitZombie(target);
         }
     }
@@ -64,8 +63,6 @@ public abstract class FumePlant : AttackerPlant
     protected virtual void OnHitZombie(BaseCharacter character)
     {
         character.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
-        if (radiance)
-            Util.SpawnSunOrBrain(ObjectName.Sun, character.transform.position, 5);
     }
 
     /// <summary>

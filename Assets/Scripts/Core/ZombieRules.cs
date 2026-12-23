@@ -58,25 +58,6 @@ public static class ZombieRules
         [ZombieType.DrZomboss] = 1,
     };
 
-
-    /// <summary>
-    /// 生产型建筑
-    /// </summary>
-    public static readonly HashSet<ConstructionType> produceConstruction = new()
-    {
-        ConstructionType.BrainTombstone,
-    };
-
-    public static readonly HashSet<ConstructionType> defenceConstruction = new()
-    {
-        ConstructionType.HeavyTombstone,
-    };
-
-    public static readonly HashSet<ConstructionType> attackableConstruction = new()
-    {
-        ConstructionType.SpawnerTombstone,
-    };
-
     /// <summary>
     /// 不参与“出怪类型”随机的僵尸
     /// </summary>

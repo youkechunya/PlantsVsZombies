@@ -7,7 +7,6 @@ public class SuddenHugeZombieWave : LevelMechanism
 
     protected override void MechanismEvent()
     {
-        FindAnyObjectByType<ZombieCommander>().brain += 5000;
         FindAnyObjectByType<ZombieSpawner>().spawnMagnification *= 3f;
     }
 }

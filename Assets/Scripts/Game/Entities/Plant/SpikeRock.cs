@@ -7,9 +7,6 @@ public class SpikeRock : Caltrop
     [SerializeField] private Transform shootPoint;
     [SerializeField] private GameObject[] projectile;
 
-    private readonly float bulletDuration = 1.5f;
-    private float currentTime = 1.5f;
-
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
@@ -33,31 +30,6 @@ public class SpikeRock : Caltrop
 
                 character.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
             }
-        }
-        if (veterancySystem.Rank >= 2)
-        {
-            SpawnProjectile(projectile[1].name, shootPoint.position, new Vector3(0, 0, 90));
-        }
-    }
-
-    protected override void Update()
-    {
-        if (Pause)
-            return;
-        base.Update();
-        if (!Elite)
-            return;
-        if (currentTime > 0)
-        {
-            currentTime -= Time.deltaTime;
-            return;
-        }
-        currentTime = bulletDuration;
-        for (int i = 0; i < 3; i++)
-        {
-            float ranY = Random.Range(0.2f, 0.5f);
-            Vector2 spawnPoint = transform.position + new Vector3(-0.45f, ranY);
-            SpawnProjectile(projectile[0].name, spawnPoint, new Vector3(0, 0, 0));
         }
     }
 
@@ -89,10 +61,6 @@ public class SpikeRock : Caltrop
         {
             if (collider.TryGetComponent(out BaseCharacter character))
             {
-                // 绝对免疫判定
-                if (collider.CompareTag("AbsoluteImmunity"))
-                    continue;
-
                 list.Add(character.gameObject);
             }
         }

@@ -46,9 +46,6 @@ public class Pumpkin : WallNut
 
     public override void InstantDead(GameObject attacker)
     {
-        if (Elite && OnSavePosition() && protectedPlant != null)
-            return;
-
         base.InstantDead(attacker);
     }
 
@@ -68,25 +65,6 @@ public class Pumpkin : WallNut
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            recoverDuration = 1f;
-            recoverPerTime = 30;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            recoverDuration = 3f;
-            recoverPerTime = 15;
-        }
-        else if (upgradeCount == 1)
-        {
-            recoverDuration = 2f;
-            recoverPerTime = 20;
-        }
-    }
 
     /// <summary>
     /// 当前格子是否安全

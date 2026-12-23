@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using UnityEngine;
 
 [DefaultExecutionOrder(100)] // 延迟执行
@@ -51,7 +50,6 @@ public class SaveSystem : MonoBehaviour
         {
             directoryInfo.Create();
         }
-
         saveData.bgmVolume = AudioManager.Instance.BGMVolume;
         saveData.sfxVolume = AudioManager.Instance.SFXVolume;
         saveData.timeState = PauseManager.Instance.lastState;
@@ -70,7 +68,6 @@ public class SaveSystem : MonoBehaviour
 
         saveData.fullScreen = GlobalManager.Instance.fullScreen;
         saveData.autoCollect = GlobalManager.Instance.autoCollect;
-        saveData.naturalGenerateCrate = GlobalManager.Instance.naturalGenerateCrate;
 
         saveData.survivalHighestFlags = GlobalManager.Instance.survivalHighestFlags;
 
@@ -157,8 +154,6 @@ public class SaveSystem : MonoBehaviour
         GlobalManager.Instance.fullScreen = saveData.fullScreen;
         // 加载自动收集
         GlobalManager.Instance.autoCollect = saveData.autoCollect;
-        // 加载箱子生成设定
-        GlobalManager.Instance.naturalGenerateCrate = saveData.naturalGenerateCrate;
         if (saveData.survivalHighestFlags != null)
         {
             for (int i = 0; i < saveData.survivalHighestFlags.Length

@@ -23,12 +23,16 @@ public class CobCannonTarget : MonoBehaviour
     private MobileState mobileState = MobileState.None;
 
     private bool wasPressed;
+    private Vector2 pressStartScreen;
+    private bool dragged;
 
     private void OnEnable()
     {
         focusLines = new FocusLines();
         mobileState = MobileState.None;
-        wasPressed = false;
+        wasPressed = PointerInput.Pressed;
+        pressStartScreen = PointerInput.Position;
+        dragged = false;
     }
 
     private void Update()
@@ -47,24 +51,48 @@ public class CobCannonTarget : MonoBehaviour
         bool pressed = PointerInput.Pressed;
         bool releasedThisFrame = wasPressed && !pressed;
 
-        // 持续更新目标位置（任何状态下都跟随指针，保证 Selected 时位置也对）
+        // 持续更新目标位置（任何状态下都跟随指针）
         UpdateTargetPosition();
 
         switch (mobileState)
         {
             case MobileState.None:
-                if (releasedThisFrame)
+                if (pressed)
                 {
-                    mobileState = MobileState.Selected;
+                    // 刚按下记一下起点，用来区分“点击”和“拖动”
+                    if (!wasPressed)
+                    {
+                        pressStartScreen = PointerInput.Position;
+                        dragged = false;
+                    }
+                    float threshold = Screen.width * 0.02f;
+                    if ((PointerInput.Position - pressStartScreen).sqrMagnitude > threshold * threshold)
+                        dragged = true;
+
                     UpdateFocusLines();
+                }
+                else if (releasedThisFrame)
+                {
+                    if (dragged)
+                    {
+                        // 从玉米炮上拖过来，松手直接发射
+                        ReleaseOrCancel();
+                    }
+                    else
+                    {
+                        // 只是点了一下，松手先选中，不发射
+                        mobileState = MobileState.Selected;
+                        UpdateFocusLines();
+                    }
                 }
                 break;
 
             case MobileState.Selected:
+                // 选中后线跟着指针走；再按一下就进入瞄准
                 if (PointerInput.PressedThisFrame)
-                {
                     mobileState = MobileState.Aiming;
-                }
+
+                UpdateFocusLines();
                 break;
 
             case MobileState.Aiming:
@@ -72,9 +100,10 @@ public class CobCannonTarget : MonoBehaviour
                 {
                     UpdateFocusLines();
                 }
-                // 松手 → 释放
                 else if (releasedThisFrame)
                 {
+                    // 松手这一帧先画线再发射，保证能看到落点
+                    UpdateFocusLines();
                     ReleaseOrCancel();
                 }
                 break;
@@ -98,18 +127,19 @@ public class CobCannonTarget : MonoBehaviour
     {
         mobileState = MobileState.None;
 
-        Vector3Int cellPosition = GridManager.grid.WorldToCell(transform.position);
-        if (!GridManager.Instance.CheckLegalGrid(cellPosition))
+        if (cobCannon == null)
         {
             focusLines.Hide();
-            cobCannon.CancelTarget();
             focusLines.Dispose();
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
             return;
         }
 
-        if (cobCannon == null)
+        Vector3Int cellPosition = GridManager.grid.WorldToCell(transform.position);
+        if (!GridManager.Instance.CheckLegalGrid(cellPosition))
         {
+            focusLines.Hide();
+            cobCannon.CancelTarget();
             focusLines.Dispose();
             GameEvents.OnReturnToPool(gameObject.name, gameObject);
             return;

@@ -10,10 +10,8 @@ public class SelectedGame : MonoBehaviour
 
     public TMP_Text title;
 
-    [SerializeField] private TMP_Dropdown adjutantDropdown;
     [SerializeField] private TMP_Dropdown factionDropdown;
     [SerializeField] private TMP_Dropdown propDropdown;
-    [SerializeField] private List<AdjutantType> adjutants;
     [SerializeField] private List<FactionConfig> factionConfigs;
     [SerializeField] private List<PropType> props;
 
@@ -42,7 +40,6 @@ public class SelectedGame : MonoBehaviour
         LevelPackage levelPackage = new()
         {
             levelConfig = levelConfig,
-            Adjutant = adjutants[adjutantDropdown.value],
             factionConfig = factionDropdown == null ? factionConfigs[0] : factionConfigs[factionDropdown.value]
         };
         if (propDropdown != null && props != null)
@@ -60,33 +57,6 @@ public class SelectedGame : MonoBehaviour
 public class LevelPackage
 {
     public LevelConfig levelConfig;
-    private AdjutantType adjutant;
-    public AdjutantType Adjutant
-    {
-        get { return adjutant; }
-        set
-        {
-            adjutant = value;
-
-            if (adjutant == AdjutantType.Eva)
-            {
-                adjutantColor = Color.blue;
-            }
-            else if (adjutant == AdjutantType.Sofia)
-            {
-                adjutantColor = Color.red;
-            }
-            else if (adjutant == AdjutantType.Yuri)
-            {
-                adjutantColor = Color.red + Color.blue;
-            }
-            else
-            {
-                adjutantColor = Color.white;
-            }
-        }
-    }
-    public Color adjutantColor;
     public FactionConfig factionConfig;
     public PropType propType;
 }

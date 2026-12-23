@@ -29,25 +29,13 @@ public class Sun : Collectable
         if (!base.Collect())
             return false;
 
-        if (LevelRecorder.Instance.plantCommander == null)
+        AudioManager.Instance.sfxPool.PlaySFX("points");
+        transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
         {
-            AudioManager.Instance.sfxPool.PlaySFX("points");
-            transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
-            {
-                SunManager.Instance.Sun += sunValue;
-                GameEvents.OnReturnToPool(gameObject.name, gameObject);
-            }).SetLink(gameObject);
-            transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);
-        }
-        else
-        {
-            transform.DOMove(SunManager.Instance.bankCollector.position, 1f).OnComplete(() =>
-            {
-                LevelRecorder.Instance.plantCommander.sun += sunValue;
-                GameEvents.OnReturnToPool(gameObject.name, gameObject);
-            }).SetLink(gameObject);
-            transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);
-        }
+            SunManager.Instance.Sun += sunValue;
+            GameEvents.OnReturnToPool(gameObject.name, gameObject);
+        }).SetLink(gameObject);
+        transform.DOScale(Vector3.zero, 1f).SetLink(gameObject);
         return true;
     }
 }

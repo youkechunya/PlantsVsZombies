@@ -17,27 +17,8 @@ public class Jalapeno : CharredPlant
              * LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].EachRowOffset;
         for (int i = 0; i < 23; i++)
         {
-            if (Elite)
-            {
-                SummonBoom(explosionPosition, row, explodeRange);
-                SummonBoom(explosionPosition + new Vector3(0, 0.9f, 0), row - 1, explodeRange);
-                SummonBoom(explosionPosition + new Vector3(0, -0.9f, 0), row + 1, explodeRange);
-                explosionPosition += new Vector3(0.8f, 0, 0);
-            }
-            else
-            {
-                SummonBoom(explosionPosition, row, explodeRange);
-                explosionPosition += new Vector3(0.8f, 0, 0);
-            }
-        }
-        explosionPosition = transform.position + new Vector3(0, -4.2f, 0);
-        if (veterancySystem.Rank >= 2 || Elite)
-        {
-            for (int i = 0; i < 14; i++)
-            {
-                SummonBoom(explosionPosition, -1, 0.1f);
-                explosionPosition += new Vector3(0, 0.9f, 0);
-            }
+            SummonBoom(explosionPosition, row, explodeRange);
+            explosionPosition += new Vector3(0.8f, 0, 0);
         }
 
         int leftEdge = LevelManager.Instance.levelConfig.gridConfig.grids[mapIndex].topLeftCorner.y;
@@ -72,8 +53,4 @@ public class Jalapeno : CharredPlant
         boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, new HashSet<int> { row }, isJalapeno: true, radiance: false);
     }
 
-    protected override void SpecialEffect()
-    {
-
-    }
 }

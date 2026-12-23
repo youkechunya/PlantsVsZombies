@@ -64,12 +64,9 @@ public class Tombstone : MonoBehaviour
         Vector3 spawnPoint = transform.position;
         spawnPoint += new Vector3(0.2f, -0.3f);
         spawner.OnSpawnNewZombie(zombie);
-        // 随机等级
-        int randomRank = UnityEngine.Random.Range(1, 4);
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
         zombieConfig.Row = row;
         zombieConfig.UpdateSortingLayer();
-        zombieConfig.OriginRank = randomRank;
         zombieConfig.WaitingStart = true;
         if (zombieConfig is RegularZombie regularZombie)
         {
@@ -102,8 +99,8 @@ public class Tombstone : MonoBehaviour
     public void Chomp(float duration)
     {
         beChomping = true;
-        mask.DOLocalMoveY(-0.325f, duration);
-        mask.DOScaleY(0f, duration);
+        mask.DOLocalMoveY(-0.325f, duration).SetLink(gameObject);
+        mask.DOScaleY(0f, duration).SetLink(gameObject);
     }
 
     public void ResetMask()

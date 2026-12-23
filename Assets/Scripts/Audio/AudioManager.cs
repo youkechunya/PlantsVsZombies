@@ -24,11 +24,6 @@ public class AudioManager : MonoBehaviour
             Debug.LogError("SFXPool 未赋值！！！这个要自己手动赋值的！");
             return;
         }
-        if (adjutant == null)
-        {
-            Debug.LogError("你的副官语言未赋值！！！这个要自己手动赋值的！");
-            return;
-        }
     }
 
     /// <summary>
@@ -69,7 +64,6 @@ public class AudioManager : MonoBehaviour
 
     public BGMPlayer bgmPlayer;
     public SFXPool sfxPool;
-    public Adjutant adjutant;
 
     /// <summary>
     /// 音效字典（用于通过名字快速查找对应音效）

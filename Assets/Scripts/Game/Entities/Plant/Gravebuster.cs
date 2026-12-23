@@ -83,7 +83,6 @@ public class Gravebuster : BasePlant
         spawnPoint += new Vector3(0f, -0.3f);
         BaseZombie zombieConfig = zombie.GetComponent<BaseZombie>();
         zombieConfig.WaitingStart = false;
-        zombieConfig.OriginRank = veterancySystem.Rank;
         zombieConfig.buffManager.AddBuff(BuffType.Bewitched, this);
         zombieConfig.Row = Row;
         zombie.transform.position = spawnPoint;

@@ -19,16 +19,6 @@ public class ThreePeater : StraightShotPlant
 
     protected int edgeRowIndex;
 
-    protected HeavyAttackTracker heavyAttackTracker;
-
-    protected override void Awake()
-    {
-        heavyAttackTracker = GetComponent<HeavyAttackTracker>();
-        if (heavyAttackTracker == null)
-            heavyAttackTracker = gameObject.AddComponent<HeavyAttackTracker>();
-        base.Awake();
-    }
-
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
@@ -39,29 +29,6 @@ public class ThreePeater : StraightShotPlant
     {
         eachRowYOffset = levelConfig.gridConfig.grids[belongMap].EachRowOffset;
         edgeRowIndex = levelConfig.gridConfig.grids[belongMap].bottomRightCorner.x;
-    }
-
-    protected override void Update()
-    {
-        base.Update();
-
-        if (veterancySystem.Rank != 2)
-            return;
-
-        if (!PointerOnSelf)
-            return;
-
-        if (InputManager.Instance.CurrentInputState != InputState.Default)
-            return;
-
-        UpdateLight(3f);
-        if (PointerInput.PressedThisFrame)
-        {
-            ChangePea();
-            GameObject shining = ObjectPool.Instance.GetFromPool("Shining");
-            shining.transform.position = transform.position;
-            AudioManager.Instance.sfxPool.PlaySFX("prize");
-        }
     }
 
     protected override bool Detected(Vector2 dir)
@@ -153,34 +120,4 @@ public class ThreePeater : StraightShotPlant
         }
     }
 
-    protected void ChangePea()
-    {
-        if (veterancySystem.Rank == 2)
-        {
-            if (currentPeaIndex == 1)
-                currentPeaIndex = 2;
-            else
-                currentPeaIndex = 1;
-
-            currentProjectile = projectile[currentPeaIndex];
-        }
-    }
-
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            currentProjectile = projectile[3];
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            currentProjectile = projectile[0];
-        }
-        else if (upgradeCount == 1)
-        {
-            currentPeaIndex = 1;
-            currentProjectile = projectile[currentPeaIndex];
-        }
-    }
 }

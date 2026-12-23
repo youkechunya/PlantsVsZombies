@@ -5,12 +5,5 @@ public class TallNut : WallNut
     public override void TakeDamage(GameObject attacker, int damage, Vector2 hitPoint, DamageType damageType)
     {
         base.TakeDamage(attacker, damage, hitPoint, damageType);
-        if (Elite)
-        {
-            if (attacker == null)
-                return;
-            if (attacker.TryGetComponent(out BaseCharacter character))
-                character.TakeDamage(gameObject, damage / 4, transform.position, DamageType.Physics);
-        }
     }
 }

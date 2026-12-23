@@ -80,20 +80,6 @@ public class ZombieTip : BaseTip
     {
         bool result = true;
         onTombstoneSpawn = false;
-        BaseConstruction construction = GridManager.Instance.GetConstruction(cellPosition);
-        if (construction != null)
-        {
-            if (construction.TryGetComponent<AggressiveTombstone>(out var spawnTombstone))
-            {
-                onTombstoneSpawn = spawnTombstone != null;
-
-                if (onTombstoneSpawn)
-                    result = result && !spawnTombstone.HasNextZombie();
-
-                if (ZombieRules.unspawnableInTombstone.Contains(zombieType))
-                    result = false;
-            }
-        }
         if (GridManager.Instance.GetMapCellType(cellPosition) == MapCellType.Pool)
         {
             result = result && ZombieRules.swimmableZombie.Contains(zombieType);
@@ -112,7 +98,7 @@ public class ZombieTip : BaseTip
 
         if (seed != null)
         {
-            if (seed is ConveyorbeltSeed || seed is DisposableSeed || seed is ParachSeed)
+            if (seed is ConveyorbeltSeed || seed is DisposableSeed)
             {
                 Destroy(seed.gameObject);
             }
@@ -132,13 +118,7 @@ public class ZombieTip : BaseTip
 
     private void PlaceZombie(int row)
     {
-        if (onTombstoneSpawn)
-        {
-            AggressiveTombstone spawnTombstone = (AggressiveTombstone)GridManager.Instance.GetConstruction(cellPosition);
-            spawnTombstone.NextZombie(zombieType);
-        }
-        else
-            ZombieSpawner.Instance.PlayerAddZombie(zombieType, row, cellPosition);
+        ZombieSpawner.Instance.PlayerAddZombie(zombieType, row, cellPosition);
         if (ZombieRules.limitExistZombie.ContainsKey(baseZombie.zombieType))
             GameState.AddLimitExistZombie(baseZombie.zombieType);
         AudioManager.Instance.sfxPool.PlaySFX("plant1");
@@ -160,8 +140,6 @@ public class ZombieTip : BaseTip
         {
             Debug.LogWarning($"SeedFinishSelected 执行失败: {e.Message}");
         }
-
-        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.Cancel);
 
         base.Cancel();
     }

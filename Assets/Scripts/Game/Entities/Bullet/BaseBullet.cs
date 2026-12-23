@@ -287,10 +287,6 @@ public class BaseBullet : MonoBehaviour, IReturnable
             if (collider == null) continue;
             if (!collider.TryGetComponent(out BaseCharacter character)) continue;
 
-            // 绝对免疫判定
-            if (collider.CompareTag("AbsoluteImmunity"))
-                continue;
-
             // 不锁潜水和在地下的矿工
             if (character.diving || (character is DiggerZombie digger && digger.digging))
                 continue;
@@ -334,13 +330,6 @@ public class BaseBullet : MonoBehaviour, IReturnable
         // 攻击者的独立伤害乘区
         if (shooter != null)
             resultDamage = (int)(baseDamage * shooter.GetComponent<BaseCharacter>().damageMultiplier.GetValue());
-
-        // 伤害修正比
-        if (shooter.TryGetComponent<IAttackableCharacter>(out var attacker))
-            if (attacker.DamageModifier != null)
-            {
-                resultDamage = (int)(resultDamage * attacker.DamageModifier.GetModifier(beHitObject.armorType));
-            }
 
         return resultDamage;
     }
@@ -392,17 +381,6 @@ public class BaseBullet : MonoBehaviour, IReturnable
     {
         if (beHitObject == null)
             return;
-
-        if (radiance && !hasSpawnSun)
-        {
-            if (!beHitObject.TryGetComponent(out BaseConstruction _))
-            {
-                hasSpawnSun = true;
-
-                if (ObjectPool.Instance != null)
-                    Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, 5);
-            }
-        }
 
         if (hitParticle != null && ObjectPool.Instance != null)
         {
@@ -519,7 +497,7 @@ public class BaseBullet : MonoBehaviour, IReturnable
         this.shooter = shooter;
         Row = row;
         this.throwable = throwable;
-        radiance = shooter.GetComponent<BaseCharacter>().radiance;
+        radiance = false;
         hasSpawnSun = false;
         this.antiAir = antiAir;
         this.antiAirAndGround = antiAirAndGround;

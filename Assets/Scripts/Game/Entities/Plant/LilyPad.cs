@@ -13,19 +13,7 @@ public class LilyPad : BaseGroundPlant
     /// </summary>
     private bool dying;
 
-    /// <summary>
-    /// 延迟到本帧末尾再处理整格连锁，避免正在被移除的那株植物再进来一次
-    /// </summary>
-    private bool pendingDie;
-
-    protected override void UpdateIdle()
-    {
-        if (Plant == null || !Elite || Plant.Elite || Plant.GetRank() == 3)
-            return;
-
-        Plant.Elite = true;
-        Plant.movable = false;
-    }
+    protected override void UpdateIdle() { }
 
     public override void InstantDead(GameObject attacker)
     {
@@ -92,31 +80,10 @@ public class LilyPad : BaseGroundPlant
         {
             // 先断开 Plant 引用
             base.RemoveFromBaseGroundPlant();
-
-            if (!elite)
-                return;
-
-            // 三叶草这类植物是自己把自己回池的，移除流程还在它身上，
-            // 这时候立刻连锁会重入，改成下一帧再处理
-            pendingDie = true;
         }
         finally
         {
             removingFromBase = false;
         }
-    }
-
-    private void LateUpdate()
-    {
-        if (!pendingDie)
-            return;
-
-        pendingDie = false;
-
-        if (!gameObject.activeInHierarchy)
-            return;
-
-        RemoveFromField();
-        InstantDead(gameObject);
     }
 }

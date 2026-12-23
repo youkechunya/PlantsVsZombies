@@ -107,14 +107,6 @@ public class GargantuarZombie : BaseZombie
                 }
             }
 
-            if (Elite)
-            {
-                ScreenShake.Instance.Shake(0.15f, 0.2f);
-                GameObject boomParticle = ObjectPool.Instance.GetFromPool(explosion.name);
-                boomParticle.transform.position = explosionPosition.position;
-                AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
-                InitializedExplosion(DamageType.Physics, 250, explodeRange);
-            }
         }
 
         // 攻击后立即检查植物是否被摧毁
@@ -147,11 +139,8 @@ public class GargantuarZombie : BaseZombie
         ImpZombie zombieConfig = zombie.GetComponent<ImpZombie>();
         zombieConfig.UpdateSortingLayer();
         zombieConfig.Row = Row;
-        zombieConfig.OriginRank = GetRank();
         zombieConfig.WaitingStart = false;
         zombieConfig.BeThrowed();
-        if (upgradeCount >= 1)
-            zombieConfig.gargantuar = this;
         zombie.transform.position = spawnPoint;
         float offset = Random.Range(-0.7f, 0f);
 

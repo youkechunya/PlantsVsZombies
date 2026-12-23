@@ -77,13 +77,7 @@ public class Shovel : Prop
             }
             else if (plant != null)
             {
-                BaseGroundPlant groundPlant = plant.baseGroundPlant;
-
-                // 精英睡莲：铲上面的植物时，睡莲和整格一起消失
-                if (groundPlant is LilyPad && groundPlant.Elite)
-                    RemoveCellPlants(groundPlant, false);
-                else
-                    ShovelPlant(plant, true);
+                ShovelPlant(plant, true);
             }
         }
 
@@ -132,7 +126,6 @@ public class Shovel : Prop
         }
 
         AudioManager.Instance.sfxPool.PlaySFX("plant2");
-        AudioManager.Instance.adjutant.PlaySound(AdjutantSound.UnitSold);
 
         plant.RemoveFromField();
         GridManager.Instance.UpdateGridAfterRemovePlant(plant, cellPosition);

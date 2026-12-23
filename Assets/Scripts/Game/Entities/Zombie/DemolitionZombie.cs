@@ -63,9 +63,4 @@ public class DemolitionZombie : BaseZombie
         boomConfig.InitializedBoom(range, gameObject, enemyLayer, new HashSet<int> { -1 }, damage: damage, damageType: damageType, radiance: false, blockable: true);
     }
 
-    protected override void ProperityUpgrade()
-    {
-        base.ProperityUpgrade();
-        explodeRange *= 1.2f;
-    }
 }

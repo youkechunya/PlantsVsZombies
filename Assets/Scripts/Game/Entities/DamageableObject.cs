@@ -7,8 +7,6 @@ using UnityEngine.Rendering;
 
 public class DamageableObject : MonoBehaviour, IReturnable
 {
-    public ArmorType armorType;
-
     [HideInInspector] public bool objectPoolInitialized;
 
     public float originSize = 1f;
@@ -295,10 +293,6 @@ public class DamageableObject : MonoBehaviour, IReturnable
             if (gameObject.activeInHierarchy)
                 flashCoroutine = StartCoroutine(FlashIEnumerator());
         }
-        if (ScoreManager.Instance != null)
-            if (attacker != null)
-                if (attacker.TryGetComponent(out BaseCharacter character))
-                    ScoreManager.Instance.AddScore(character.GetType(), lostHealth);
     }
 
     protected virtual int DamageCalculate(int damage)
@@ -318,10 +312,6 @@ public class DamageableObject : MonoBehaviour, IReturnable
             return;
 
         animator.speed = 1;
-        if (attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
-        {
-            veterancySystem.Experiment += (int)(cost);
-        }
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 

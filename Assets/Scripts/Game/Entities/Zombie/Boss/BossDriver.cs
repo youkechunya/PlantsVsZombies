@@ -298,7 +298,6 @@ public class BossDriver : BaseZombie
                 foreach (var zombie in zombies)
                 {
                     zombie.buffManager.RemoveAllBuff();
-                    zombie.buffManager.AddBuff(BuffType.DrZombossCheer, this);
                 }
             }
             else
@@ -321,10 +320,7 @@ public class BossDriver : BaseZombie
         currentActionIndex++;
         if (moveDown)
         {
-            if (elite)
-                currentTime = Random.Range(2f, 4f);
-            else
-                currentTime = Random.Range(6f, 9f);
+            currentTime = Random.Range(6f, 9f);
         }
         else
             currentTime = Random.Range(minActionDuration, maxActionDuration);
@@ -353,7 +349,7 @@ public class BossDriver : BaseZombie
             // 砸车
             case 1:
                 int randomPositionIndex = Random.Range(0, throwCarPosition.Count);
-                transform.DOMove(throwCarPosition[randomPositionIndex], 2f);
+                transform.DOMove(throwCarPosition[randomPositionIndex], 2f).SetLink(gameObject);
                 animator.SetBool("ThrowCar", true);
                 AudioManager.Instance.sfxPool.PlaySFX("hydraulic");
                 break;
@@ -374,7 +370,7 @@ public class BossDriver : BaseZombie
 
     protected void ResetPosition()
     {
-        transform.DOMove(new Vector3(7f, 3.61f), 2f);
+        transform.DOMove(new Vector3(7f, 3.61f), 2f).SetLink(gameObject);
     }
 
     protected Coroutine brokenCoroutine;
@@ -421,20 +417,10 @@ public class BossDriver : BaseZombie
                     shiningCoroutine = StartCoroutine(DeadLighting());
                     spawnZombieLeftIndex = 7;
                     spawnZombieRightIndex = spawnableZombie.Length;
-                    if (elite)
-                    {
-                        minActionDuration = 1.5f;
-                        maxActionDuration = 3.5f;
-                        minActions = 24;
-                        maxActions = 35;
-                    }
-                    else
-                    {
-                        minActionDuration = 3.5f;
-                        maxActionDuration = 5.5f;
-                        minActions = 12;
-                        maxActions = 20;
-                    }
+                    minActionDuration = 3.5f;
+                    maxActionDuration = 5.5f;
+                    minActions = 12;
+                    maxActions = 20;
                     ChangeStateEvent();
                 }
                 break;
@@ -472,14 +458,7 @@ public class BossDriver : BaseZombie
     protected void SpawnZombie()
     {
         int zombie = Random.Range(spawnZombieLeftIndex, spawnZombieRightIndex);
-        if (elite)
-        {
-            spawner.SpawnZombie(eliteSpawnableZombie[zombie].name, effectRow - 1, spawnPosition.position, 3);
-        }
-        else
-        {
-            spawner.SpawnZombie(spawnableZombie[zombie].name, effectRow - 1, spawnPosition.position);
-        }
+        spawner.SpawnZombie(spawnableZombie[zombie].name, effectRow - 1, spawnPosition.position);
     }
 
     protected override void Dead(GameObject attacker)
@@ -489,21 +468,6 @@ public class BossDriver : BaseZombie
 
         IsDead = true;
         DeadEvent();
-
-        if (attacker == null)
-            return;
-        if (!attacker.TryGetComponent<VeterancySystem>(out var veterancySystem))
-            return;
-        veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank);
-        if (!attacker.TryGetComponent<BasePlant>(out var plant))
-            return;
-        if (plant.baseGroundPlant == null)
-            return;
-        if (plant.baseGroundPlant is Pot && plant.baseGroundPlant.Elite)
-        {
-            veterancySystem.Experiment += (int)(cost * this.veterancySystem.Rank * 2f);
-            return;
-        }
     }
 
     protected override void DeadEvent()
@@ -558,12 +522,4 @@ public class BossDriver : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX("gargantuar_thump");
     }
 
-    protected override void SpecialEffect()
-    {
-        if (elite && !eliteReduceTolerance)
-        {
-            eliteReduceTolerance = true;
-            maximumPlantTolerance -= eliteReduceToleranceCount;
-        }
-    }
 }

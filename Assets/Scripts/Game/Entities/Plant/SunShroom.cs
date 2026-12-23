@@ -19,7 +19,6 @@ public class SunShroom : SunFlower
     }
 
     [SerializeField] private GameObject[] sunList;
-    private int unLockSunCount = 1;
 
     private BaseShroom shroom;
 
@@ -52,23 +51,7 @@ public class SunShroom : SunFlower
     protected override void ProduceSun()
     {
         Produced++;
-
-        if (!Elite)
-        {
-            NormalSun();
-        }
-        else
-        {
-            float randomType = Random.Range(0.0f, 100.0f);
-            if (randomType >= 10f)
-            {
-                NormalSun();
-            }
-            else
-            {
-                SpecialSun();
-            }
-        }
+        NormalSun();
     }
 
     private void NormalSun()
@@ -76,16 +59,7 @@ public class SunShroom : SunFlower
         for (int i = 0; i < produceCount; i++)
         {
             Util.SpawnSunOrBrain(ObjectName.Sun, transform.position, eachSunCost);
-            veterancySystem.Experiment += (int)(eachSunCost * 0.6f);
         }
-    }
-
-    private void SpecialSun()
-    {
-        int randomSun = Random.Range(1, unLockSunCount);
-        GameObject sun = Util.SpawnSunOrBrain(sunList[randomSun].name, transform.position, eachSunCost);
-        sun.GetComponent<SpecialSun>().enemyLayer = enemyLayer;
-        sun.GetComponent<SpecialSun>().Spawner = gameObject;
     }
 
     private IEnumerator GrowAnimation()
@@ -99,22 +73,4 @@ public class SunShroom : SunFlower
         yield return new WaitForSeconds(1f);
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            produceCount = 2;
-            unLockSunCount = 4;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            produceCount = 1;
-            unLockSunCount = 1;
-        }
-        else if (upgradeCount == 1)
-        {
-            produceCount = 2;
-        }
-    }
 }

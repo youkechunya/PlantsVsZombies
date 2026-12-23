@@ -102,6 +102,5 @@ MonoBehaviour:
   cost: 0
   targetPosition: {x: 0, y: 0, z: 0}
   seed: {fileID: 0}
-  originRank: 0
   plantType: 38
   requireBaseType: 0

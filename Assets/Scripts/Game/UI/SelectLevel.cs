@@ -62,8 +62,7 @@ public class SelectLevel : MonoBehaviour
                 LevelPackage levelPackage = new()
                 {
                     levelConfig = levelConfig,
-                    Adjutant = (AdjutantType)Random.Range(1, 3),
-                    factionConfig = levelConfig.factionConfig == null ? GlobalManager.Instance.defaultPlant : levelConfig.factionConfig,
+                    factionConfig = GlobalManager.Instance.defaultPlant,
                 };
                 GlobalManager.Instance.currentLevelPackage = levelPackage;
                 SceneManager.LoadSceneAsync(LoadingManager.GAME);
@@ -71,28 +70,14 @@ public class SelectLevel : MonoBehaviour
             // 战役模式
             else
             {
-                if (levelConfig.factionConfig != null)
-                {
-                    LevelPackage levelPackage = new()
-                    {
-                        levelConfig = levelConfig,
-                        Adjutant = 0,
-                        factionConfig = levelConfig.factionConfig
-                    };
-                    GlobalManager.Instance.currentLevelPackage = levelPackage;
-                    SceneManager.LoadSceneAsync(LoadingManager.GAME);
-                }
+                SelectedGame selectedBoard;
+                if (levelConfig.gameFaction == GameFaction.Zombie)
+                    selectedBoard = parentMenu.selectedZombieGameBoard.GetComponent<SelectedGame>();
                 else
-                {
-                    SelectedGame selectedBoard;
-                    if (levelConfig.gameFaction == GameFaction.Zombie)
-                        selectedBoard = parentMenu.selectedZombieGameBoard.GetComponent<SelectedGame>();
-                    else
-                        selectedBoard = parentMenu.selectedPlantGameBoard.GetComponent<SelectedGame>();
-                    selectedBoard.title.text = levelConfig.levelName;
-                    selectedBoard.levelConfig = levelConfig;
-                    selectedBoard.gameObject.SetActive(true);
-                }
+                    selectedBoard = parentMenu.selectedPlantGameBoard.GetComponent<SelectedGame>();
+                selectedBoard.title.text = levelConfig.levelName;
+                selectedBoard.levelConfig = levelConfig;
+                selectedBoard.gameObject.SetActive(true);
             }
         }
     }

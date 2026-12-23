@@ -39,15 +39,6 @@ public class PaperZombie : BaseZombie
 
         int randomSound = Random.Range(1, 3);
         AudioManager.Instance.sfxPool.PlaySFX($"newspaper_rarrgh{randomSound}");
-
-        if (!Elite)
-            return;
-
-        BasePlant[] plants = FindObjectsOfType<BasePlant>();
-        foreach (var plant in plants)
-        {
-            plant.buffManager.AddBuff(BuffType.LongFear, this);
-        }
     }
 
     protected override void WaitingEvent() => animator.SetBool("Moving", false);

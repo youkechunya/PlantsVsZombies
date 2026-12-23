@@ -23,7 +23,6 @@ public class SaveData
 
     public bool fullScreen;
     public bool autoCollect;
-    public bool naturalGenerateCrate;
 
     public int[] survivalHighestFlags;
 }

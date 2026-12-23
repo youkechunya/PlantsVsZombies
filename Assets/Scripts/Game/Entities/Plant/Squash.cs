@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Squash : BasePlant, IAttackableCharacter
+public class Squash : BasePlant
 {
     private Collider2D coll;
     private bool attackTrigger;
@@ -14,9 +14,6 @@ public class Squash : BasePlant, IAttackableCharacter
     /// 盒子检测的复用缓冲，避免每次分配
     /// </summary>
     private readonly Collider2D[] detectBuffer = new Collider2D[16];
-
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
 
     protected override void Awake()
     {
@@ -29,7 +26,6 @@ public class Squash : BasePlant, IAttackableCharacter
         base.ExtraInitialized();
         attackTrigger = false;
         coll.enabled = true;
-        IsInvincible = false;
     }
 
     protected override void UpdateAction()
@@ -116,7 +112,6 @@ public class Squash : BasePlant, IAttackableCharacter
 
         movable = false;
         attackTrigger = true;
-        IsInvincible = true;
         StartCoroutine(Jump(collider));
     }
 
@@ -220,20 +215,4 @@ public class Squash : BasePlant, IAttackableCharacter
         }
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            resurrectPercent = 75f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            resurrectPercent = 0f;
-        }
-        else if (upgradeCount == 1)
-        {
-            resurrectPercent = 30f;
-        }
-    }
 }

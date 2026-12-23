@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class AttackerPlant : BasePlant, IAttackableCharacter
+public abstract class AttackerPlant : BasePlant
 {
     /// <summary>
     /// 可发射子弹
@@ -84,9 +84,6 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     protected bool onlyAntiAir;
     protected virtual bool AntiAirAndGround => false;
     protected virtual bool DivingDetect => false;
-
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
 
     protected List<BaseCharacter> detectedListCache = new();
 
@@ -205,16 +202,6 @@ public abstract class AttackerPlant : BasePlant, IAttackableCharacter
     {
         ShootCompleted = true;
         currentShootCount = 0;
-    }
-
-    protected override void ProperityUpgrade()
-    {
-        shootSpeed *= 1.4f;
-    }
-
-    protected override void UnitSpeedUpgrade()
-    {
-        shootSpeed *= 1.2f;
     }
 
     protected void PlayShootSound()

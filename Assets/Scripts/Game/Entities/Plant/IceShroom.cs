@@ -15,7 +15,6 @@ public class IceShroom : BasePlant
     {
         base.Awake();
         shroom = GetComponent<BaseShroom>();
-        IsInvincible = true;
     }
 
     protected override void ExtraInitialized()
@@ -54,9 +53,6 @@ public class IceShroom : BasePlant
                 if (!zombie.GetComponent<Collider2D>().enabled)
                     continue;
 
-                if (Elite)
-                    zombie.buffManager.AddBuff(BuffType.Poison, this);
-
                 if (zombie.flying)
                     zombie.buffManager.AddBuff(BuffType.Cold, this);
                 else
@@ -65,9 +61,6 @@ public class IceShroom : BasePlant
                     if (zombie is not BossDriver)
                         zombie.TakeDamage(null, 20, zombie.transform.position + new Vector3(0.1f, 0, 0), DamageType.Physics);
                 }
-
-                if (radiance)
-                    Util.SpawnSunOrBrain(ObjectName.Sun, zombie.transform.position, 5);
             }
 
             bossBalls.Clear();

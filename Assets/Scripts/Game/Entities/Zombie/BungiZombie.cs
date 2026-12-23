@@ -55,7 +55,7 @@ public class BungiZombie : BaseZombie
             GrabPlant();
         else
         {
-            int randomAction = Random.Range(0, upgradeCount + 2);
+            int randomAction = Random.Range(0, 2);
             switch (randomAction)
             {
                 case 0:
@@ -63,12 +63,6 @@ public class BungiZombie : BaseZombie
                     break;
                 case 1:
                     SpawnZombie(spawnableNormalZombies, false);
-                    break;
-                case 2:
-                    SpawnZombie(spawnableEliteZombies, false);
-                    break;
-                case 3:
-                    SpawnZombie(spawnableNormalZombies, true);
                     break;
             }
         }
@@ -156,7 +150,6 @@ public class BungiZombie : BaseZombie
         spawnZombie = zombie.GetComponent<BaseZombie>();
         spawnZombie.bungi = true;
         spawnZombie.WaitingStart = true;
-        spawnZombie.OriginRank = veterancySystem.Rank;
         spawnZombie.Row = Row;
         spawnZombie.UpdateSortingLayer();
         if (explosion)
@@ -245,22 +238,6 @@ public class BungiZombie : BaseZombie
         yield return new WaitForSeconds(stayingTime);
         if (Util.HasParameter(animator, "Grab"))
             animator.SetTrigger("Grab");
-    }
-
-    protected override void Update()
-    {
-        base.Update();
-
-        if (!elite)
-            return;
-
-        if (currentRecoverTime > 0f)
-        {
-            currentRecoverTime -= Time.deltaTime;
-            return;
-        }
-        Health += eliteRecoverPerTime;
-        currentRecoverTime = eliteRecoverDuration;
     }
 
     protected override void DeadEvent()

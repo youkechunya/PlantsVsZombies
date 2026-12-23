@@ -17,12 +17,6 @@ public class Starfruit : StraightShotPlant
             StarProjectile projectile = pea.GetComponentInChildren<StarProjectile>(true);
             if (projectile != null)
             {
-                projectile.StarType = StarType.Normal;
-                if (Elite)
-                {
-                    int randomType = Random.Range(0, 7);
-                    projectile.StarType = (StarType)randomType;
-                }
                 projectile.InitializedProjectile(-1, gameObject);
             }
         }
@@ -48,20 +42,4 @@ public class Starfruit : StraightShotPlant
         return false;
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            ShootCount = 2;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            ShootCount = 1;
-        }
-        else if (upgradeCount == 1)
-        {
-            ShootCount = 2;
-        }
-    }
 }

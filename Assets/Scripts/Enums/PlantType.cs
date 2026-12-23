@@ -198,50 +198,6 @@
     /// </summary>
     Imitater,
     /// <summary>
-    /// 超级机枪射手
-    /// </summary>
-    MegaGatlingPea,
-    /// <summary>
-    /// 豌豆大兵
-    /// </summary>
-    SoldierPea,
-    /// <summary>
-    /// 斗牛犬射手
-    /// </summary>
-    BulldogShooter,
-    /// <summary>
-    /// 光棱射手
-    /// </summary>
-    LightPrism,
-    /// <summary>
-    /// 水兵菇
-    /// </summary>
-    KappaShroom,
-    /// <summary>
-    /// 雅典娜炮
-    /// </summary>
-    AthenaCannon,
-    /// <summary>
-    /// 暴风雪射手
-    /// </summary>
-    BlizzardShooter,
-    /// <summary>
-    /// 光棱塔
-    /// </summary>
-    PrismTower,
-    /// <summary>
-    /// 火神穹顶
-    /// </summary>
-    FireControlDome,
-    /// <summary>
-    /// 阳光樱桃
-    /// </summary>
-    AloneCherryBomb,
-    /// <summary>
-    /// 布拉提诺豌豆
-    /// </summary>
-    BratinoRocketPea,
-    /// <summary>
     /// 礼盒
     /// </summary>
     Present,

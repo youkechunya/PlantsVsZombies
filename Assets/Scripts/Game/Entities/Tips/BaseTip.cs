@@ -228,10 +228,6 @@ public class BaseTip : MonoBehaviour, IReturnable
         {
             PlaceByPlayer();
         }
-        else
-        {
-            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.CannotDeployHere);
-        }
     }
 
     /// <summary>
@@ -279,7 +275,6 @@ public class BaseTip : MonoBehaviour, IReturnable
         }
         else
         {
-            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.CannotDeployHere);
             focusLines?.Hide();
             Cancel();
         }

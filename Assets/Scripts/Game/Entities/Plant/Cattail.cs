@@ -13,10 +13,7 @@ public class Cattail : StraightShotPlant
 
     protected override void SpawnProjectile()
     {
-        if (currentShootCount >= 2 && Elite)
-            currentProjectile = this.projectile[1];
-        else
-            currentProjectile = this.projectile[0];
+        currentProjectile = this.projectile[0];
         GameObject pea = ObjectPool.Instance.GetFromPool(currentProjectile.name);
         pea.transform.DOKill();
         pea.transform.SetPositionAndRotation(shootPoint.position, Quaternion.identity);
@@ -27,20 +24,4 @@ public class Cattail : StraightShotPlant
         }
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            ShootCount = 4;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            ShootCount = 2;
-        }
-        else if (upgradeCount == 1)
-        {
-            ShootCount = 4;
-        }
-    }
 }

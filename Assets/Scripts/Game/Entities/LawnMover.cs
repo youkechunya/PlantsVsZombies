@@ -94,6 +94,8 @@ public class LawnMover : MonoBehaviour
 
     public void Active()
     {
+        if (ZombieSpawner.Instance != null)
+            ZombieSpawner.Instance.OnMowerUsed(BelongRow);
         AudioManager.Instance.sfxPool.PlaySFX("lawnmower");
         moving = true;
         animator.SetTrigger("Moving");

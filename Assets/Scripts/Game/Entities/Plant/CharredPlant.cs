@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class CharredPlant : BasePlant, IAttackableCharacter
+public class CharredPlant : BasePlant
 {
     [SerializeField] protected float baseExplodeRange = 1.18f;
     /// <summary>
@@ -37,14 +37,10 @@ public class CharredPlant : BasePlant, IAttackableCharacter
     /// </summary>
     protected bool readyExplosion;
 
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
-
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
         explodeRange = baseExplodeRange;
-        IsInvincible = true;
         readyExplosion = false;
         explosionSound = "cherrybomb";
     }
@@ -71,25 +67,6 @@ public class CharredPlant : BasePlant, IAttackableCharacter
 
     protected override void UpdateAction() { }
 
-    /// <summary>
-    /// 资历提升的特殊变化
-    /// </summary>
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            explodeRange = 1.8f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            explodeRange = baseExplodeRange;
-        }
-        else if (upgradeCount == 1)
-        {
-            explodeRange = 1.8f;
-        }
-    }
 
     protected override void Dead(GameObject attacker)
     {

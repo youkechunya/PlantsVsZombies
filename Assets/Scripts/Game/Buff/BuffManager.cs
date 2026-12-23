@@ -86,8 +86,6 @@ public class BuffManager : MonoBehaviour
             BuffType.Frozen => character.frozenable,
             BuffType.Buttering => character.butteringable,
             BuffType.Bewitched => character.bewitchedable,
-            BuffType.Poison => character.poisonable,
-            BuffType.Radiation => character.poisonable,
             _ => true
         };
     }

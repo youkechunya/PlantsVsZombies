@@ -16,14 +16,6 @@ public class EndlessData
         /// </summary>
         public Vector3Int cellPosition;
         /// <summary>
-        /// 当前等级
-        /// </summary>
-        public int rank;
-        /// <summary>
-        /// 当前拥有经验值
-        /// </summary>
-        public int experiment;
-        /// <summary>
         /// 当前血量
         /// </summary>
         public int currentHealth;
@@ -48,8 +40,6 @@ public class EndlessData
         /// 僵尸所处位置
         /// </summary>
         public Vector3 position;
-        public int rank;
-        public int experiment;
         public int currentHealth;
         /// <summary>
         /// 是否被魅惑
@@ -147,10 +137,6 @@ public class EndlessData
     /// 手推车的冷却
     /// </summary>
     public float wheelBarrowCooldown;
-    /// <summary>
-    /// 副官
-    /// </summary>
-    public AdjutantType adjutant;
     /// <summary>
     /// 当前持有阳光数
     /// </summary>

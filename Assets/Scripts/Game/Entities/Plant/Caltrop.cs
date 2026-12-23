@@ -1,15 +1,12 @@
 ﻿using UnityEngine;
 
-public class Caltrop : BasePlant, IAttackableCharacter
+public class Caltrop : BasePlant
 {
     protected Vector2 boxSize = new(0.6f, 0.3f);
     protected Vector3 offset = new(0, 0.2f, 0);
     protected readonly float upDistance = 0.2f;
 
     protected int baseDamage = 20;
-
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
 
     protected override void ExtraInitialized()
     {
@@ -45,23 +42,7 @@ public class Caltrop : BasePlant, IAttackableCharacter
         {
             if (hit.collider.TryGetComponent(out BaseCharacter character))
                 character.TakeDamage(gameObject, (int)attack.GetValue(), transform.position, DamageType.Penetrate);
-
-            if (!Elite)
-                continue;
-
-            float random = Random.Range(0.0f, 100.0f);
-            if (random < 20)
-            {
-                GameObject pow = ObjectPool.Instance.GetFromPool("Pow");
-                pow.transform.position = hit.collider.transform.position;
-                hit.collider.transform.position += new Vector3(0.5f, 0);
-                AudioManager.Instance.sfxPool.PlaySFX("bonk");
-            }
         }
     }
 
-    protected override void ProperityUpgrade()
-    {
-        attack.AddModifier(new AttributeModifier(1.5f, ModifierType.Mutiple, null));
-    }
 }

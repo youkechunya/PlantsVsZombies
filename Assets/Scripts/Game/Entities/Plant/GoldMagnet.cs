@@ -76,10 +76,7 @@ public class GoldMagnet : BasePlant
         for (int i = 0; i < magnetCount; i++)
         {
             int randomSeed = Random.Range(0, seedDataBase.Length);
-            int randomRank = 1;
-            if (Elite)
-                randomRank = Random.Range(1, 4);
-            GameObject newSeed = LevelManager.Instance.InitialDisposableSeed(seedDataBase[randomSeed], randomRank, false);
+            GameObject newSeed = LevelManager.Instance.InitialDisposableSeed(seedDataBase[randomSeed], false);
             newSeed.transform.position = transform.position;
         }
         if (magnetCount != 0)
@@ -90,20 +87,4 @@ public class GoldMagnet : BasePlant
         ChangeState(PlantState.Idle);
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            restDuration = 12f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            restDuration = 30f;
-        }
-        else if (upgradeCount == 1)
-        {
-            restDuration = 24f;
-        }
-    }
 }

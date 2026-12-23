@@ -32,7 +32,7 @@ public class PolevaulterZombie : BaseZombie
         }
 
         // 检测前方敌人
-        RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, true);
+        RaycastHit2D hit = DetectedEnemy(isJump ? currentDetectRange : 0.15f, enemyLayer, true);
         if (hit.collider == null || hit.collider.gameObject == null)
             return;
 

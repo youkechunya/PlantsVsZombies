@@ -21,7 +21,7 @@ public class Imitater : BasePlant
         BasePlant plant = GridManager.Instance.GetMainPlant(CellPosition);
         if (plant == null || PlantRules.baseRequiredPlant.Contains(plant.plantType))
             plant = this;
-        GameObject newSeed = LevelManager.Instance.InitialDisposableSeed(plant.seedData, plant.GetRank(), false);
+        GameObject newSeed = LevelManager.Instance.InitialDisposableSeed(plant.seedData, false);
         newSeed.transform.position = transform.position; 
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }

@@ -11,19 +11,6 @@ public class CherryBomb : CharredPlant
     protected override void Boom()
     {
         effectRows = new System.Collections.Generic.HashSet<int> { row - 1, row, row + 1, };
-        if (Elite)
-        {
-            float random = Random.Range(0.0f, 100.0f);
-            if (random <= 30.0f)
-            {
-                Spawn(cherryBomb.name);
-            }
-            else
-            {
-                Spawn(potatoMine.name);
-            }
-        }
-
         base.Boom();
     }
 

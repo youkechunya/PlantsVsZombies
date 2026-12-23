@@ -46,9 +46,6 @@ public class AlmanacBoard : MonoBehaviour
     // 植物对应的宝开语）
     [SerializeField] private TMP_Text plantPopCapQuote;
     private RectTransform plantPopCapQuoteRectTransform;
-    // 植物的伤害修正比
-    [SerializeField] private TMP_Text plantDamageModifierData;
-    private RectTransform plantDamageModifierDataRectTransform;
     /// <summary>
     /// 当前展示的植物
     /// </summary>
@@ -82,9 +79,6 @@ public class AlmanacBoard : MonoBehaviour
     // 僵尸对应的宝开语）
     [SerializeField] private TMP_Text zombiePopCapQuote;
     private RectTransform zombiePopCapQuoteRectTransform;
-    // 僵尸的伤害修正比
-    [SerializeField] private TMP_Text zombieDamageModifierData;
-    private RectTransform zombieDamageModifierDataRectTransform;
     /// <summary>
     /// 当前展示的僵尸
     /// </summary>
@@ -103,7 +97,6 @@ public class AlmanacBoard : MonoBehaviour
         plantDataRectTransform = plantData.GetComponent<RectTransform>();
         plantExtraDataRectTransform = plantExtraData.GetComponent<RectTransform>();
         plantPopCapQuoteRectTransform = plantPopCapQuote.GetComponent<RectTransform>();
-        plantDamageModifierDataRectTransform = plantDamageModifierData.GetComponent<RectTransform>();
 
         zombieContentLayoutGroup = zombieContent.GetComponent<VerticalLayoutGroup>();
         zombieContentRectTransform = zombieContent.GetComponent<RectTransform>();
@@ -111,7 +104,6 @@ public class AlmanacBoard : MonoBehaviour
         zombieDataRectTransform = zombieData.GetComponent<RectTransform>();
         zombieExtraDataRectTransform = zombieExtraData.GetComponent<RectTransform>();
         zombiePopCapQuoteRectTransform = zombiePopCapQuote.GetComponent<RectTransform>();
-        zombieDamageModifierDataRectTransform = zombieDamageModifierData.GetComponent<RectTransform>();
     }
 
     public void ReturnMenu()
@@ -186,21 +178,21 @@ public class AlmanacBoard : MonoBehaviour
         if (info.type == AlmanacCardType.Plant)
         {
             currentShowPlant = UpdateDisplay(info, plantGroundSprite, plantDatabase, currentShowPlant, plantGameObject,
-                plantName, plantDescription, plantData, plantPopCapQuote, plantExtraData, plantDamageModifierData);
-            RebuildLayout(plantDescriptionRectTransform, plantDataRectTransform, plantPopCapQuoteRectTransform, plantExtraDataRectTransform, plantDamageModifierDataRectTransform,
+                plantName, plantDescription, plantData, plantPopCapQuote, plantExtraData);
+            RebuildLayout(plantDescriptionRectTransform, plantDataRectTransform, plantPopCapQuoteRectTransform, plantExtraDataRectTransform,
                 plantContentLayoutGroup, plantContentRectTransform);
         }
         else
         {
             currentShowZombie = UpdateDisplay(info, zombieGroundSprite, zombieDatabase, currentShowZombie, zombieGameObject,
-                zombieName, zombieDescription, zombieData, zombiePopCapQuote, zombieExtraData, zombieDamageModifierData);
-            RebuildLayout(zombieDescriptionRectTransform, zombieDataRectTransform, zombiePopCapQuoteRectTransform, zombieExtraDataRectTransform, zombieDamageModifierDataRectTransform,
+                zombieName, zombieDescription, zombieData, zombiePopCapQuote, zombieExtraData);
+            RebuildLayout(zombieDescriptionRectTransform, zombieDataRectTransform, zombiePopCapQuoteRectTransform, zombieExtraDataRectTransform,
                 zombieContentLayoutGroup, zombieContentRectTransform);
         }
     }
 
     private GameObject UpdateDisplay(AlmanacInformation info, Image groundSprite, Dictionary<string, GameObject> dataBase, GameObject currentShow, GameObject gameObject,
-        TMP_Text name, TMP_Text description, TMP_Text data, TMP_Text popCapQuote, TMP_Text extraData, TMP_Text damageModifierData)
+        TMP_Text name, TMP_Text description, TMP_Text data, TMP_Text popCapQuote, TMP_Text extraData)
     {
         // 获取草坪
         groundSprite.sprite = info.groundSprite;
@@ -300,29 +292,11 @@ public class AlmanacBoard : MonoBehaviour
         data.SetText(info.objectData);
         popCapQuote.SetText(info.objectPopCapQuote);
         extraData.SetText(info.objectExtraData);
-        BaseCharacter character = Resources.Load<BaseCharacter>($"Prefabs/Plant/{info.prefab.name.Replace("(Clone)", "").Trim()}");
-        if (character == null)
-            character = Resources.Load<BaseCharacter>($"Prefabs/Zombie/{info.prefab.name.Replace("(Clone)", "").Trim()}");
-        StringBuilder stringBuilder = new();
-        if (character != null)
-        {
-            stringBuilder.Append("注意：由于当前版本植物与僵尸数量不多，因此僵尸与植物暂时均为无甲\n");
-            stringBuilder.Append($"护甲等级：{Util.GetArmorTypeName(character.armorType)}\n");
-            if (character.TryGetComponent(out IAttackableCharacter attackableCharacter))
-            {
-                stringBuilder.Append("伤害修正比：\n");
-                stringBuilder.Append($"对无甲：{attackableCharacter.DamageModifier.none} %\n");
-                stringBuilder.Append($"对石头：{attackableCharacter.DamageModifier.stone} %\n");
-                stringBuilder.Append($"对混凝土：{attackableCharacter.DamageModifier.concrete} %\n");
-                stringBuilder.Append($"对金属：{attackableCharacter.DamageModifier.metal} %\n");
-            }
-        }
-        damageModifierData.SetText(stringBuilder.ToString());
 
         return currentShow;
     }
 
-    private void RebuildLayout(RectTransform description, RectTransform data, RectTransform popCapQuote, RectTransform extraData, RectTransform damageModifierData,
+    private void RebuildLayout(RectTransform description, RectTransform data, RectTransform popCapQuote, RectTransform extraData,
         VerticalLayoutGroup group, RectTransform content)
     {
         // 刷新布局，不然字体的位置会错乱
@@ -330,15 +304,13 @@ public class AlmanacBoard : MonoBehaviour
         ForceRebuildLayout(data);
         ForceRebuildLayout(popCapQuote);
         ForceRebuildLayout(extraData);
-        ForceRebuildLayout(damageModifierData);
 
         // 设置滚动框的大小
         float descriptionHeight = description.rect.height;
         float dataHeight = data.rect.height;
         float baokaiLanguageHeight = popCapQuote.rect.height;
         float extraHeight = extraData.rect.height;
-        float damageModifierHeight = damageModifierData.rect.height;
-        float contentHeight = descriptionHeight + dataHeight + baokaiLanguageHeight + extraHeight + damageModifierHeight + group.spacing * 4;
+        float contentHeight = descriptionHeight + dataHeight + baokaiLanguageHeight + extraHeight + group.spacing * 4;
         content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, contentHeight);
     }
 

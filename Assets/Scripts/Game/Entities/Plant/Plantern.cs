@@ -11,13 +11,6 @@ public class Plantern : BasePlant
 
     protected float fearRadius = 1.2f;
 
-    /// <summary>
-    /// 每次获得经验的时间
-    /// </summary>
-    protected float getExpDuration = 1f;
-    protected int expGetPerTime = 1;
-    protected float currentTime = 0f;
-
     protected override void ExtraInitialized()
     {
         base.ExtraInitialized();
@@ -29,8 +22,6 @@ public class Plantern : BasePlant
         if (Pause)
             return;
         base.Update();
-        EliteEffect();
-        ExpGetter();
     }
 
     protected override void UpdateAction() { }
@@ -58,35 +49,6 @@ public class Plantern : BasePlant
         inRangeFogsCellCache.UnionWith(inRangeFogsCell);
     }
 
-    protected void EliteEffect()
-    {
-        if (!Elite)
-            return;
-
-        Collider2D[] colls = Physics2D.OverlapCircleAll(transform.position, fearRadius, enemyLayer);
-        if (colls.Length <= 0)
-            return;
-
-        foreach (var enemy in colls)
-        {
-            if (enemy.TryGetComponent(out BaseCharacter character))
-            {
-                character.buffManager.AddBuff(BuffType.ShortFear, this);
-            }
-        }
-    }
-
-    protected void ExpGetter()
-    {
-        if (currentTime > 0f || inRangeFogsCellCache.Count == 0)
-        {
-            currentTime -= Time.deltaTime;
-            return;
-        }
-        veterancySystem.Experiment += expGetPerTime;
-        currentTime = getExpDuration;
-    }
-
     public override void ReturnToPool()
     {
         ClearAffectedFog();
@@ -107,23 +69,4 @@ public class Plantern : BasePlant
         inRangeFogsCellCache.Clear();
     }
 
-    /// <summary>
-    /// 资历提升的特殊变化
-    /// </summary>
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            lightingRadius = 3f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            lightingRadius = 2f;
-        }
-        else if (upgradeCount == 1)
-        {
-            lightingRadius = 3f;
-        }
-    }
 }

@@ -295,7 +295,6 @@ MonoBehaviour:
   cooldownRemain: {fileID: 0}
   seedChooseName: 
   skillName: 
-  originRank: 1
   description: {fileID: 0}
   titleText: 
   currentPlantTip: {fileID: 0}

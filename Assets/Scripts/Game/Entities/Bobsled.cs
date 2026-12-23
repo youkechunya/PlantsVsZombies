@@ -165,7 +165,6 @@ public class Bobsled : MonoBehaviour
         bobsledAppearance.sprite = breakAppearance;
         foreach (var zombie in bobsledZombies)
         {
-            zombie.IsInvincible = false;
             zombie.LostBobsled();
         }
         yield return new WaitForSeconds(1f);

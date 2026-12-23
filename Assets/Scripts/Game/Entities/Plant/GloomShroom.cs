@@ -73,61 +73,8 @@ public class GloomShroom : FumePlant
         if (result != null)
             detectedListCache.AddRange(result);
 
-        detectedListCache.RemoveAll(c => c == null || c is BaseConstruction);
+        detectedListCache.RemoveAll(c => c == null);
         return detectedListCache.Count != 0;
-    }
-
-    /// <summary>
-    /// 命中处理：升级1后减速 + 精英爆炸
-    /// </summary>
-    protected override void OnHitZombie(BaseCharacter character)
-    {
-        base.OnHitZombie(character);
-
-        if (upgradeCount >= 1)
-            character.buffManager.AddBuff(BuffType.Cold, this);
-    }
-
-    /// <summary>
-    /// 喷雾后额外触发精英爆炸
-    /// </summary>
-    protected override void OnAttackTriggered()
-    {
-        base.OnAttackTriggered();
-
-        if (!Elite) return;
-
-        if (cherryExplosionReady || doomExplosionReady)
-            return;
-
-        if (attackCount % 50 == 0 && attackCount % 150 != 0)
-            cherryExplosionReady = true;
-        else if (attackCount % 150 == 0)
-            doomExplosionReady = true;
-    }
-
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            detectedRange = 2f;
-            ParticleSpeedChanger(detectedRange);
-            ParticleColorChanger(snowColor);
-            return;
-        }
-
-        if (upgradeCount == 0)
-        {
-            detectedRange = baseDetectedRange;
-            ParticleColorChanger(normalColor);
-        }
-        else if (upgradeCount == 1)
-        {
-            detectedRange = baseDetectedRange;
-            ParticleColorChanger(snowColor);
-        }
-
-        ParticleSpeedChanger(detectedRange);
     }
 
     private void GeneratorHitParticle(string name, float radius, string soundName, int damage)
@@ -142,9 +89,4 @@ public class GloomShroom : FumePlant
         AudioManager.Instance.sfxPool.PlaySFX(soundName);
     }
 
-    protected override void ProperityUpgrade()
-    {
-        base.ProperityUpgrade();
-        attack.AddModifier(new AttributeModifier(0.25f, ModifierType.Percent, null));
-    }
 }

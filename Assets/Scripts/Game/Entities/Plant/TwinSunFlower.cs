@@ -42,14 +42,8 @@ public class TwinSunFlower : SunFlower
     {
         base.UpdateAction();
 
-        if (upgradeCount < 1)
-        {
-            if (affectedTargets.Count > 0)
-                RemoveAllEffect();
-            return;
-        }
-
-        SyncRadiance();
+        if (affectedTargets.Count > 0)
+            RemoveAllEffect();
     }
 
     /// <summary>
@@ -65,8 +59,7 @@ public class TwinSunFlower : SunFlower
             if (!overlapBuffer[i].TryGetComponent(out BaseCharacter character))
                 continue;
 
-            if (affectedTargets.Add(character))
-                character.radiance = true;
+            affectedTargets.Add(character);
 
             TryShowBuffIcon(character);
         }
@@ -91,7 +84,6 @@ public class TwinSunFlower : SunFlower
             }
             if (!tempList.Contains(target))
             {
-                target.radiance = false;
                 RemoveIcon(target);
                 toRemove ??= new List<BaseCharacter>();
                 toRemove.Add(target);
@@ -148,11 +140,6 @@ public class TwinSunFlower : SunFlower
         }
         affectedIcons.Clear();
 
-        foreach (var target in affectedTargets)
-        {
-            if (target == null) continue;
-            target.radiance = false;
-        }
         affectedTargets.Clear();
     }
 
@@ -168,20 +155,4 @@ public class TwinSunFlower : SunFlower
         base.PauseEvent();
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            produceCount = 4;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            produceCount = 2;
-        }
-        else if (upgradeCount == 1)
-        {
-            produceCount = 2;
-        }
-    }
 }

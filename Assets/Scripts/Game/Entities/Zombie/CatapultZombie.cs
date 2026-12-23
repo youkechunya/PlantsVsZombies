@@ -167,19 +167,4 @@ public class CatapultZombie : BaseZombie
         AudioManager.Instance.sfxPool.PlaySFX("basketball");
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            currentProjectile = projectile[1];
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            currentProjectile = projectile[0];
-        }
-        else if (upgradeCount == 1)
-        {
-        }
-    }
 }

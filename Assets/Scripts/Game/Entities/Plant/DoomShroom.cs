@@ -46,12 +46,6 @@ public class DoomShroom : CharredPlant
         craterConfig.OriginSprite = craterSprites[(int)GridManager.Instance.GetCellType(CellPosition)];
         craterConfig.fadingSprite = craterFadingSprites[(int)GridManager.Instance.GetCellType(CellPosition)];
 
-        if (Elite)
-        {
-            GameObject radiation = ObjectPool.Instance.GetFromPool(radiationObj.name);
-            radiation.transform.position = transform.position;
-        }
-
         // 对格子所有植物的伤害判定
         var plants = GridManager.Instance.GetAllPlantWillBeAttackInGround(CellPosition);
         if (plants != null && plants.Count > 0)
@@ -68,25 +62,6 @@ public class DoomShroom : CharredPlant
         GameEvents.OnReturnToPool(gameObject.name, gameObject);
     }
 
-    /// <summary>
-    /// 资历提升的特殊变化
-    /// </summary>
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            explodeRange = 99f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            explodeRange = baseExplodeRange;
-        }
-        else if (upgradeCount == 1)
-        {
-            explodeRange = 99f;
-        }
-    }
 
     protected override void Dead(GameObject attacker)
     {

@@ -42,8 +42,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
 
     protected bool mouseFocus;
 
-    public int originRank = 1;
-
     protected LevelConfig levelConfig;
     public LevelConfig LevelConfig
     {
@@ -120,8 +118,6 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
             return GameState.IsPlantAtLimit(plant.plantType);
         if (characterConfig is BaseZombie zombie)
             return GameState.IsZombieAtLimit(zombie.zombieType);
-        if (characterConfig is BaseConstruction construction)
-            return GameState.IsConstructionAtLimit(construction.constructionType);
         return false;
     }
 
@@ -171,29 +167,7 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
             return;
         }
 
-        // 技能卡
-        if (skillName != "" && skillName.Trim() != "")
-        {
-            LevelManager.Instance.selectedSeed = true;
-            // 生成植物
-            GameObject spawnedSkill = ObjectPool.Instance.GetFromPool(skillName);
-            if (spawnedSkill == null)
-            {
-                Debug.LogError($"生成技能失败: {skillName}");
-                return;
-            }
-
-            if (!spawnedSkill.TryGetComponent(out BaseSkill baseSkill))
-            {
-                Debug.LogError($"技能没加脚本！{skillName}");
-                return;
-            }
-
-            isSelected = true;
-            baseSkill.Initialized(this, cost);
-            isSpawning = true;
-        }
-        else if (seedChooseName != "" && seedChooseName.Trim() != "")
+        if (seedChooseName != "" && seedChooseName.Trim() != "")
         {
             // 生成植物
             GameObject spawnedPlant = ObjectPool.Instance.GetFromPool($"{seedChooseName}Tip");
@@ -211,11 +185,9 @@ public class Seed : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IP
             }
 
             if (tip is PlantTip plantTip)
-                plantTip.InitializedConfig(this, originRank, cost);
+                plantTip.InitializedConfig(this, cost);
             if (tip is ZombieTip zombieTip)
                 zombieTip.InitializedConfig(this, cost);
-            if (tip is ConstructionTip constructionTip)
-                constructionTip.InitializedConfig(this, cost);
             tip.Initialized();
 
             LevelManager.Instance.selectedSeed = true;

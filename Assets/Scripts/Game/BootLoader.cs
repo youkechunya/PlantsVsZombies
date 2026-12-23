@@ -9,7 +9,6 @@ public class BootLoader : MonoBehaviour
 {
     [SerializeField] private AudioLoader audioLoader;
 
-    [SerializeField] private RectTransform logo;
     [SerializeField] private Slider loadingSlider;
     [SerializeField] private GameObject text;
 
@@ -24,11 +23,9 @@ public class BootLoader : MonoBehaviour
 
     IEnumerator Loading()
     {
-        logo.anchoredPosition = new Vector2(0, 800f);
-        logo.DOLocalMoveY(200, 2f);
         RectTransform sliderTransform = loadingSlider.GetComponent<RectTransform>();
         sliderTransform.anchoredPosition = new Vector2(0, -700);
-        sliderTransform.DOLocalMoveY(-400, 2f);
+        sliderTransform.DOLocalMoveY(-400, 2f).SetLink(gameObject);
         text.SetActive(false);
 
         loadingSlider.minValue = 0f;

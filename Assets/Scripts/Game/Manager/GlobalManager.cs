@@ -62,7 +62,7 @@ public class GlobalManager : MonoBehaviour
     private bool openMenu;
     public bool openAlmanac;
 
-    public bool[] unlockPlant = new bool[54];
+    public bool[] unlockPlant = new bool[49];
     public bool[] encounteredZombie = new bool[28];
     public bool unLockWheelBarrow;
 

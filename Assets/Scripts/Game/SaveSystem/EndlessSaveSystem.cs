@@ -60,13 +60,10 @@ public static class EndlessSaveSystem
             if (plant == null || !plant.gameObject.activeInHierarchy || plant.IsDead)
                 continue;
 
-            VeterancySystem veterancy = plant.GetComponent<VeterancySystem>();
             data.plantDatas.Add(new EndlessData.PlantData
             {
                 prefabName = plant.name.Replace("(Clone)", "").Trim(),
                 cellPosition = plant.CellPosition,
-                rank = veterancy != null ? veterancy.Rank : 1,
-                experiment = veterancy != null ? veterancy.Experiment : 0,
                 currentHealth = plant.Health,
                 state = plant.SaveState(),
             });
@@ -83,14 +80,11 @@ public static class EndlessSaveSystem
             if (zombie == null || zombie.IsDead)
                 continue;
 
-            VeterancySystem veterancy = obj.GetComponent<VeterancySystem>();
             data.zombieDatas.Add(new EndlessData.ZombieData
             {
                 prefabName = zombie.zombieType.ToString(),
                 row = zombie.Row,
                 position = zombie.transform.position,
-                rank = veterancy != null ? veterancy.Rank : 1,
-                experiment = veterancy != null ? veterancy.Experiment : 0,
                 currentHealth = zombie.Health,
                 bewitched = zombie.buffManager.ExistBuff(BuffType.Bewitched),
                 armorHps = zombie.armor != null ? zombie.armor.GetArmorHPs() : null,
@@ -141,7 +135,6 @@ public static class EndlessSaveSystem
                 break;
             }
         }
-        data.adjutant = package.Adjutant;
         data.carriedSun = SunManager.Instance.Sun;
         data.difficult = DifficultManager.currentDifficult;
 
@@ -163,13 +156,7 @@ public static class EndlessSaveSystem
                 if (obj == null)
                     continue;
 
-                Util.DirectPlacement(obj, levelConfig, pd.cellPosition, 1, false);
-
-                if (obj.TryGetComponent<VeterancySystem>(out var veterancy))
-                {
-                    veterancy.OriginRank(pd.rank);
-                    veterancy.Experiment = pd.experiment;
-                }
+                Util.DirectPlacement(obj, levelConfig, pd.cellPosition, false);
 
                 BasePlant plant = obj.GetComponent<BasePlant>();
                 plant.Health = pd.currentHealth;

@@ -33,25 +33,6 @@ public class Cactus : StraightShotPlant
         base.UpdateAction();
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            projectileAttackableCount = 3;
-            ShootCount = 2;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            projectileAttackableCount = 1;
-            ShootCount = 1;
-        }
-        else if (upgradeCount == 1)
-        {
-            projectileAttackableCount = 1;
-            ShootCount = 2;
-        }
-    }
 
     private void UpdateStretchAnimation()
     {

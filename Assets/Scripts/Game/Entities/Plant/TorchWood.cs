@@ -98,18 +98,10 @@ public class TorchWood : BasePlant
         // 根据子弹类型决定转换目标
         GameObject targetPrefab = null;
 
-        // 如果是火焰豌豆
-        if (projectile is FirePea && veterancySystem.Rank >= 2)
-        {
-            targetPrefab = level2Enhancement;
-        }
         // 如果是普通豌豆
-        else if (projectile is Pea)
+        if (projectile is Pea)
         {
-            if (Elite)
-                targetPrefab = level2Enhancement;
-            else
-                targetPrefab = level1Enhancement;
+            targetPrefab = level1Enhancement;
         }
         // 如果是寒冰豌豆
         else if (projectile is SnowPea)
@@ -123,8 +115,6 @@ public class TorchWood : BasePlant
 
     private void ConvertProjectile(BaseBullet original, GameObject originalObj, GameObject targetPrefab)
     {
-        // 获取经验
-        veterancySystem.Experiment += 20;
         // 获取初始坐标和旋转角
         originalObj.transform.GetPositionAndRotation(out Vector3 spawnPoint, out Quaternion spawnRotate);
         // 生成新子弹

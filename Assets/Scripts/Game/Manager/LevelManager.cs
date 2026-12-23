@@ -71,8 +71,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject nextMapButton;
 
     [SerializeField] private GameObject poolShadow;
-
-    [SerializeField] private LevelInfo levelInfo;
     #endregion
 
     /// <summary>
@@ -105,14 +103,6 @@ public class LevelManager : MonoBehaviour
     /// 僵尸生成器
     /// </summary>
     public ZombieSpawner zombieSpawner;
-    /// <summary>
-    /// 植物指挥官
-    /// </summary>
-    [HideInInspector] public PlantCommander plantCommander;
-    /// <summary>
-    /// 僵尸指挥官
-    /// </summary>
-    [HideInInspector] public ZombieCommander zombieCommander;
     /// <summary>
     /// 胜利奖杯
     /// </summary>
@@ -147,37 +137,12 @@ public class LevelManager : MonoBehaviour
 
     public TMP_Text plantRemainText;
 
-    private bool plantCommanderDie;
-    public bool PlantCommanderDie
-    {
-        get => plantCommanderDie;
-        set
-        {
-            plantCommanderDie = value;
-
-            if (plantCommander == null)
-                return;
-
-            foreach (var pair in plantCommander.plantList)
-            {
-                if (pair.Value != null)
-                    SubscribeForFinalPlant(pair.Value);
-            }
-        }
-    }
-
     public Light2D ambientLighting;
 
     private Coroutine selectedSeedCoroutine;
 
     public bool selectedSeed;
     public bool selectedProp;
-
-    /// <summary>
-    /// 副官
-    /// </summary>
-    public AdjutantType adjutant;
-    public Color adjutantColor;
 
     [SerializeField] private Transform map;
     public Dictionary<int, GameObject> rows = new();
@@ -195,15 +160,6 @@ public class LevelManager : MonoBehaviour
     /// 正在选卡
     /// </summary>
     private bool selectingCard;
-
-    private IEnumerator ShowText(string[] texts, Color color)
-    {
-        foreach (var text in texts)
-        {
-            TextController.Instance.ShowText(text, color);
-            yield return new WaitForSeconds(1f);
-        }
-    }
 
     [SerializeField] private TMP_Text levelName;
     private Tween levelNameTween;
@@ -252,20 +208,6 @@ public class LevelManager : MonoBehaviour
         }
         else
         {
-            AudioManager.Instance.adjutant.PlaySound(AdjutantSound.EstablishingBattleFieldControl);
-
-            if (levelConfig.taskBrief != null)
-            {
-                string location = levelConfig.taskBrief.location?.Trim();
-                string date = levelConfig.taskBrief.date?.Trim();
-
-                if (!string.IsNullOrEmpty(location) || !string.IsNullOrEmpty(date))
-                {
-                    TextController.Instance.ShowText($"- {location}，{date}", adjutantColor);
-                }
-            }
-
-            TextController.Instance.ShowText($"当前难度：{DifficultManager.Instance.GetDisplayDifficultConfig().difficultName}", adjutantColor);
             StartSeedSelection();
         }
 
@@ -289,23 +231,12 @@ public class LevelManager : MonoBehaviour
         if (ZombieSpawner.Instance.Wave == levelConfig.reinforcementPlants[reforcementCount].wave)
         {
             ReforcementPlant(levelConfig.reinforcementPlants[reforcementCount].plants);
-            if (levelConfig.reinforcementPlants[reforcementCount].adjutantText.Length > 0)
-            {
-                AudioManager.Instance.adjutant.PlaySound(AdjutantSound.ReinforcementsHaveArrived);
-                StartCoroutine(ShowText(levelConfig.reinforcementPlants[reforcementCount].adjutantText, adjutantColor));
-            }
             reforcementCount++;
         }
     }
 
     private void SettingExtraInfo()
     {
-        bool hasTask = levelConfig.taskBrief != null
-            && levelConfig.taskBrief.tasks != null
-            && levelConfig.taskBrief.tasks.Count != 0;
-        levelInfo.gameObject.SetActive(hasTask);
-        if (hasTask)
-            levelInfo.InitializedContent(levelConfig.taskBrief);
         bool hasMultipleMap = levelConfig.mapConfig.maps.Count > 1;
         nextMapButton.SetActive(hasMultipleMap);
         if (levelConfig.gameFaction == GameFaction.Plant)
@@ -343,7 +274,6 @@ public class LevelManager : MonoBehaviour
         zombieSpawner.LevelConfig = levelConfig;
         SunManager.Instance.Config = levelConfig;
         startButton.levelConfig = levelConfig;
-        TextController.Instance.LevelConfig = levelConfig;
         LevelRecorder recorder = gameObject.AddComponent<LevelRecorder>();
         recorder.Initialized(levelConfig);
     }
@@ -384,11 +314,7 @@ public class LevelManager : MonoBehaviour
         GameState.PlayerFaction = levelPackage.factionConfig.playerFaction;
         // 分配关卡配置
         AllocateLevelConfig();
-        AdjutantType adjutantType = levelPackage.Adjutant;
-        adjutant = adjutantType;
-        AudioManager.Instance.adjutant.adjutantIndex = adjutantType;
-        adjutantColor = levelPackage.adjutantColor;
-        SeedManager.Instance.Initialized(levelPackage.factionConfig);
+        SeedManager.Instance.Initialized();
         var props = FindObjectsOfType<PropMovement>();
         foreach (var prop in props)
             prop.Initialized();
@@ -437,9 +363,6 @@ public class LevelManager : MonoBehaviour
 
     private void SpawnPreviewZombie()
     {
-        int previewRank = levelConfig.type == LevelType.Endless
-            ? DifficultManager.CalculateEndlessZombieOriginRank(zombieSpawner.CurrentRound, levelConfig.originZombieRank)
-            : levelConfig.originZombieRank;
         // 先获取所有可生成的僵尸
         List<ZombieData> previewList = levelConfig.zombieList;
         // 如果当前是生存模式
@@ -470,7 +393,6 @@ public class LevelManager : MonoBehaviour
             if (waitingZombie.TryGetComponent(out BaseZombie zombie))
             {
                 zombie.WaitingStart = true;
-                zombie.OriginRank = previewRank;
                 zombies.Add(zombie);
             }
             y = UnityEngine.Random.Range(-2.46f, 1.64f);
@@ -602,13 +524,13 @@ public class LevelManager : MonoBehaviour
     }
     #endregion
 
-    private void Update()
-    {
-        if (Keyboard.current.mKey.wasPressedThisFrame)
-        {
-            CompletedGameDirect(gameObject);
-        }
-    }
+    //private void Update()
+    //{
+    //    if (Keyboard.current.mKey.wasPressedThisFrame)
+    //    {
+    //        CompletedGameDirect(gameObject);
+    //    }
+    //}
 
     private void OnDestroy()
     {
@@ -720,17 +642,12 @@ public class LevelManager : MonoBehaviour
             if (character.bewitched)
                 return;
 
-            if (!(GameState.PlayerFaction == GameFaction.Zombie && plantCommanderDie))
+            if (!(GameState.PlayerFaction == GameFaction.Zombie))
             {
                 HouseHealth--;
                 if (HouseHealth <= 0)
                 {
-                    if (GameState.PlayerFaction == GameFaction.Zombie)
-                    {
-                        PlantCommanderDie = true;
-                        TextController.Instance.ShowText("植物方指挥官已死亡！", Color.red + Color.blue);
-                    }
-                    else
+                    if (GameState.PlayerFaction != GameFaction.Zombie)
                     {
                         GameState.IsGameOver = true;
                         LostGame();
@@ -743,16 +660,6 @@ public class LevelManager : MonoBehaviour
                 LevelRecorder.Instance.RemoveZombie(zombie.Row, zombie);
             if (ZombieRules.limitExistZombie.ContainsKey(zombie.zombieType))
                 GameState.RemoveLimitExistZombie(zombie.zombieType);
-            if (GameState.PlayerFaction == GameFaction.Zombie && !plantCommanderDie)
-            {
-                Util.SpawnSunOrBrain(ObjectName.Brain, collision.transform.position, zombie.cost);
-                Util.SpawnSunOrBrain(ObjectName.Sun, collision.transform.position, enterHousePayForPlant);
-                LawnMover lawnMover = Util.SpawnCleaner(zombie.Row, levelConfig);
-                lawnMover.Active();
-                LevelRecorder.Instance.plantCommander.ResetAllCooldown();
-                LevelRecorder.Instance.plantCommander.EnterHouseDefence();
-                LevelRecorder.Instance.SetRowTopThreat(zombie.Row);
-            }
             GameEvents.OnReturnToPool(collision.name, collision.gameObject);
         }
     }
@@ -808,7 +715,7 @@ public class LevelManager : MonoBehaviour
     public void WhenPlantDieWithoutCommander(GameObject obj)
     {
         // 如果场上没有植物且未生成奖杯
-        if (plantCommander.plantList.Count == 0 && !spawnTrophy)
+        if (!spawnTrophy)
         {
             if (GameState.PlayerFaction == GameFaction.Zombie)
                 CompletedGameDirect(obj);
@@ -822,7 +729,6 @@ public class LevelManager : MonoBehaviour
         {
             GlobalManager.Instance.StopRain();
         }
-        AudioManager.Instance.sfxPool.PlaySFX(SfxType.cheer);
         spawnTrophy = true;
         GameObject trophy = ObjectPool.Instance.GetFromPool("Trophy");
         trophy.transform.position = obj.transform.position;
@@ -910,68 +816,6 @@ public class LevelManager : MonoBehaviour
         SaveSystem.Instance.SaveProgressImmediately();
     }
 
-    public void GenerateCrate() => StartCoroutine(GenerateCrateIEnumerator());
-
-    private IEnumerator GenerateCrateIEnumerator()
-    {
-        // 添加最大重试次数限制
-        int MAX_RETRY_COUNT = 100;
-
-        while (true)
-        {
-            // 如果没有合法位置，等待后跳过本次生成
-            if (!GridManager.Instance.ExistLegalGridToPlaceCrate())
-            {
-                yield return new WaitForSeconds(levelConfig.spawnCrateDuration);
-                continue;
-            }
-
-            int randomMap = 0;
-            int row;
-            int retryCount = 0;
-            Vector3Int cellPosition = new(0, 0);
-
-            // 添加重试次数限制
-            do
-            {
-                // 如果重试次数过多，直接跳出循环
-                if (retryCount >= MAX_RETRY_COUNT)
-                {
-                    Debug.LogWarning("无法找到合法位置生成箱子，跳过本次生成");
-                    break;
-                }
-
-                randomMap = Random.Range(0, levelConfig.gridConfig.grids.Count);
-                float randomX = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.x,
-                    levelConfig.gridConfig.grids[randomMap].bottomRightCorner.x);
-                float randomY = Random.Range(levelConfig.gridConfig.grids[randomMap].topLeftCorner.y,
-                    levelConfig.gridConfig.grids[randomMap].bottomRightCorner.y);
-                cellPosition = GridManager.grid.WorldToCell(new(randomX, randomY));
-                retryCount++;
-            } while (!GridManager.Instance.CheckCratePlaceable(cellPosition));
-
-            // 如果找到了合法位置才生成
-            if (retryCount < MAX_RETRY_COUNT)
-            {
-                if (levelConfig.mapConfig.maps[randomMap].onRoof)
-                {
-                    if (cellPosition.x > 4)
-                        GridManager.Instance.RoofRightGrid(randomMap);
-                    else
-                        GridManager.Instance.RoofLeftGrid(randomMap);
-                }
-                row = cellPosition.y;
-                GameObject crate = ObjectPool.Instance.GetFromPool("Crate");
-                crate.GetComponent<Crate>().CellPosition = cellPosition;
-                crate.GetComponent<Crate>().row = row;
-                crate.transform.position = GridManager.GetCellCenterWorld(cellPosition);
-                GridManager.Instance.AddCrate(cellPosition);
-            }
-
-            yield return new WaitForSeconds(levelConfig.spawnCrateDuration);
-        }
-    }
-
     private void NatureSunGenerate()
     {
         // 只有白天才自然生成阳光
@@ -981,8 +825,6 @@ public class LevelManager : MonoBehaviour
     public void GameStart()
     {
         inStartAnimating = false;
-        // 初始箱子
-        OriginCrate(levelConfig.originCrates);
         // 种植初始植物
         ReforcementPlant(levelConfig.originPlants);
 
@@ -1024,9 +866,6 @@ public class LevelManager : MonoBehaviour
             }
         }
 
-        // 判断是否生成箱子（强制生成或允许生成）
-        if (levelConfig.forceGeneraterCrate || (levelConfig.spawnCrate && GlobalManager.Instance.naturalGenerateCrate))
-            GenerateCrate();
         if (levelConfig.disposableSeeds.Count > 0)
         {
             // 生成一次性卡片
@@ -1055,12 +894,6 @@ public class LevelManager : MonoBehaviour
                     else
                         GridManager.Instance.RoofLeftGrid(mapIndex);
                 }
-                GameObject newCrate = ObjectPool.Instance.GetFromPool(crate.crate.name);
-                Crate crateScript = newCrate.GetComponent<Crate>();
-                crateScript.CellPosition = checkPoint;
-                crateScript.row = row;
-                newCrate.transform.position = GridManager.GetCellCenterWorld(checkPoint);
-                GridManager.Instance.AddCrate(checkPoint);
             }
         }
     }
@@ -1082,17 +915,17 @@ public class LevelManager : MonoBehaviour
                 BasePlant basePlant = plantData.plant.GetComponent<BasePlant>();
                 if (!GridManager.Instance.PlantPlaceable(basePlant, checkPoint, false))
                 {
-                    InitialDisposableSeed(plantData.seed, plantData.originVeterancy, false);
+                    InitialDisposableSeed(plantData.seed, false);
                     continue;
                 }
                 GameObject plant = ObjectPool.Instance.GetFromPool(plantData.plant.name);
-                Util.DirectPlacement(plant, levelConfig, checkPoint, plantData.originVeterancy);
+                Util.DirectPlacement(plant, levelConfig, checkPoint);
             }
         }
         yield return null;
     }
 
-    public GameObject InitialDisposableSeed(SeedData seedData, int rank, bool isRainSeed)
+    public GameObject InitialDisposableSeed(SeedData seedData, bool isRainSeed)
     {
         GameObject seed = Instantiate(defaultDisposableSeed, levelCanvas.transform);
         seed.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
@@ -1101,7 +934,6 @@ public class LevelManager : MonoBehaviour
         DisposableSeed disposableSeed = seed.GetComponent<DisposableSeed>();
         disposableSeed.rainSeed = isRainSeed;
         disposableSeed.unit = seedData.prefab;
-        disposableSeed.originRank = rank;
         disposableSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
         disposableSeed.LevelConfig = levelConfig;
         return seed;
@@ -1113,31 +945,9 @@ public class LevelManager : MonoBehaviour
             yield break;
         while (true)
         {
-            float random = UnityEngine.Random.Range(0.0f, 100.0f);
-            int randomRank;
-            if (random < 60f)
-                randomRank = 1;
-            else if (random < 90f)
-                randomRank = 2;
-            else
-                randomRank = 3;
-            InitialDisposableSeed(GetWeightedSeedData(), randomRank, true);
+            InitialDisposableSeed(GetWeightedSeedData(), true);
             yield return new WaitForSeconds(levelConfig.disposableSeedSpawnDuration);
         }
-    }
-
-    public GameObject InitialParachSeed(SeedData seedData, int rank)
-    {
-        GameObject seed = Instantiate(defaultParachSeed, seedRoot.transform);
-        seed.transform.Find("Background").GetComponent<Image>().sprite = seedData.background;
-        seed.transform.Find("Icon").GetComponent<Image>().sprite = seedData.icon;
-        seed.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
-        ParachSeed disposableSeed = seed.GetComponent<ParachSeed>();
-        disposableSeed.unit = seedData.prefab;
-        disposableSeed.originRank = rank;
-        disposableSeed.SeedChooseName = seedData.prefab.name.Replace("(Clone)", "");
-        disposableSeed.LevelConfig = levelConfig;
-        return seed;
     }
 
     private SeedData GetWeightedSeedData()
@@ -1198,9 +1008,6 @@ public class LevelManager : MonoBehaviour
     /// <param name="zombie"></param>
     public void SubscribeForFinalPlant(GameObject plant)
     {
-        if (!plantCommanderDie)
-            return;
-
         if (plant == null || !plant.activeInHierarchy)
             return;
 
@@ -1260,13 +1067,6 @@ public class LevelManager : MonoBehaviour
 
             if (seed.isSpawning)
                 seed.FinishSelected();
-        }
-
-        // 已经生成了技能本体的
-        foreach (BaseSkill skill in FindObjectsOfType<BaseSkill>())
-        {
-            if (skill != null && skill.gameObject.activeInHierarchy)
-                skill.Cancel(default);
         }
 
         // 铲子/手推车/水壶

@@ -59,29 +59,9 @@ public static class GameState
         => ZombieRules.limitExistZombie.TryGetValue(type, out var max)
            && CountLimitExistZombie(type) >= max;
 
-    private static readonly Dictionary<ConstructionType, int> constructionCounts = new();
-
-    public static void AddLimitExistConstruction(ConstructionType type)
-        => constructionCounts[type] = constructionCounts.TryGetValue(type, out var c) ? c + 1 : 1;
-
-    public static void RemoveLimitExistConstruction(ConstructionType type)
-    {
-        if (!constructionCounts.TryGetValue(type, out var c)) return;
-        if (c <= 1) constructionCounts.Remove(type);
-        else constructionCounts[type] = c - 1;
-    }
-
-    public static int CountLimitExistConstruction(ConstructionType type)
-        => constructionCounts.TryGetValue(type, out var c) ? c : 0;
-
-    public static bool IsConstructionAtLimit(ConstructionType type)
-        => ConstructionRules.limitExistConstructions.TryGetValue(type, out var max)
-           && CountLimitExistConstruction(type) >= max;
-
     public static void ClearUnitCounts()
     {
         plantCounts.Clear();
         zombieCounts.Clear();
-        constructionCounts.Clear();
     }
 }

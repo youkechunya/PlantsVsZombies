@@ -4,39 +4,6 @@ public class WinterMelonpult : Pult
 {
     protected override void SpawnProjectile()
     {
-        if (upgradeCount >= 1)
-        {
-            if (attackCount % 10 == 0)
-            {
-                currentProjectile = projectile[1];
-            }
-            else
-            {
-                currentProjectile = projectile[0];
-            }
-        }
-        if (elite)
-        {
-            if (attackCount % 20 == 0)
-            {
-                for (int i = 0; i < 30; i++)
-                {
-                    GameObject bullet = ObjectPool.Instance.GetFromPool(this.projectile[0].name);
-                    BaseBullet projectile = bullet.GetComponentInChildren<BaseBullet>(true);
-                    if (projectile != null)
-                    {
-                        Vector3 throwPosition;
-                        float startX = -2.7f;
-                        if (target != null)
-                            startX = target.transform.position.x;
-                        float ranX = Random.Range(startX, 4.25f);
-                        float ranY = Random.Range(-2.5f, 2f);
-                        throwPosition = new(ranX, ranY);
-                        projectile.InitializedProjectile(Row, gameObject, throwable: true, damageType: DamageType.Penetrate, startPosition: shootPoint.position, targetPosition: throwPosition);
-                    }
-                }
-            }
-        }
         base.SpawnProjectile();
     }
 }

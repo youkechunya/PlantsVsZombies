@@ -16,8 +16,6 @@ public class TanglekelpGrab : MonoBehaviour
 
     public void Grab()
     {
-        if (spawner.Elite)
-            spawner.EliteSpawn();
         GameObject splash = ObjectPool.Instance.GetFromPool("Splash");
         splash.transform.position = transform.position + new Vector3(-0.12f, 0.25f);
         Target.GetComponent<BaseZombie>().InstantDead(gameObject);

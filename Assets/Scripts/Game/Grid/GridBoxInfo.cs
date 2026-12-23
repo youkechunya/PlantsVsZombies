@@ -58,9 +58,4 @@ public class GridBoxInfo
     /// 是否存在弹坑
     /// </summary>
     public bool hasCrater;
-
-    /// <summary>
-    /// 是否存在建筑
-    /// </summary>
-    public BaseConstruction construction;
 }

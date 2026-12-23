@@ -234,12 +234,6 @@ public class WheelBarrow : Prop
             return false;
         }
 
-        // 受力场护盾保护的不可移动
-        if (plant.ForceProtecting)
-        {
-            return false;
-        }
-
         return true;
     }
 
@@ -529,7 +523,6 @@ public class WheelBarrow : Prop
     {
         if (currentPlant != null)
         {
-            currentPlant.IsInvincible = false;
             currentPlant.transform.localScale = originScale;
 
             if (currentPlant.TryGetComponent<BasePlant>(out var plant))

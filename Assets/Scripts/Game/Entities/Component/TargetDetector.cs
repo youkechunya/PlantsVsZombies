@@ -87,6 +87,7 @@ public class TargetDetector : MonoBehaviour
             float d = toEnemy.sqrMagnitude;
             if (d < minDist) { minDist = d; closest = character; }
         }
+
         return closest;
     }
 

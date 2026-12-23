@@ -210,11 +210,7 @@ public class ZamboniZombie : BaseZombie
     {
         if (IsDead) return;
 
-        if (getArmor)
-            damage = (int)(damage / 1.5f);
         damage = (int)(damage / defense.GetValue());
-        if (fragile)
-            damage *= 2;
 
         int randomSound = Random.Range(0, hitSounds.Length);
         AudioManager.Instance.sfxPool.PlaySFX(hitSounds[randomSound].name);

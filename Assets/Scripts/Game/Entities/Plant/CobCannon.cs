@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CobCannon : BasePlant, IAttackableCharacter
+public class CobCannon : BasePlant
 {
     /// <summary>
     /// 装填间隔
@@ -22,9 +22,6 @@ public class CobCannon : BasePlant, IAttackableCharacter
     protected Vector3 targetPosition;
 
     protected float explosionRange = 1.1f;
-
-    [field: SerializeField]
-    public DamageModifier DamageModifier { get; set; }
 
     protected override void ExtraInitialized()
     {
@@ -97,14 +94,6 @@ public class CobCannon : BasePlant, IAttackableCharacter
         currentTime = loadingDuration;
         loaded = false;
         animator.SetBool("Loading", false);
-        if (elite)
-        {
-            float random = Random.Range(0.0f, 100.0f);
-            if (random <= 30f)
-            {
-                currentTime = 0.3f;
-            }
-        }
     }
 
     public void Action(Vector3 targetPosition)
@@ -114,25 +103,5 @@ public class CobCannon : BasePlant, IAttackableCharacter
         ChangeState(PlantState.Action);
     }
 
-    protected override void ProperityUpgrade()
-    {
-        loadingDuration *= 0.8f;
-    }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            explosionRange = 2.8f;
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            explosionRange = 1.1f;
-        }
-        else if (upgradeCount == 1)
-        {
-            explosionRange = 2.8f;
-        }
-    }
 }

@@ -98,22 +98,4 @@ public class SplitPea : StraightShotPlant
         }
     }
 
-    protected override void SpecialEffect()
-    {
-        if (Elite)
-        {
-            currentProjectile = projectile[1];
-            splitPea = projectile[2];
-            return;
-        }
-        if (upgradeCount == 0)
-        {
-            currentProjectile = projectile[0];
-            splitPea = projectile[0];
-        }
-        else if (upgradeCount == 1)
-        {
-            splitPea = projectile[2];
-        }
-    }
 }
