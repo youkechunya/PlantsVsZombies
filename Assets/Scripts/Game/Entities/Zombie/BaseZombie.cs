@@ -150,6 +150,11 @@ public abstract class BaseZombie : BaseCharacter, IPreviewObject
         }
     }
 
+    /// <summary>
+    /// 是否无视梯子
+    /// </summary>
+    protected virtual bool IgnoreLadder => false;
+
     public override bool IsAtLimit() => GameState.IsZombieAtLimit(zombieType);
 
     protected override void SurvivalPause()
@@ -328,7 +333,7 @@ public abstract class BaseZombie : BaseCharacter, IPreviewObject
                 return;
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
-                if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
+                if (!IgnoreLadder && GridManager.Instance.GetLadder(plant.CellPosition) != null)
                     return;
             }
             targetEnemy = hit.collider.gameObject;
@@ -361,7 +366,7 @@ public abstract class BaseZombie : BaseCharacter, IPreviewObject
             if (hit.collider.TryGetComponent(out BasePlant plant))
             {
                 // 如果存在梯子就跳过
-                if (GridManager.Instance.GetLadder(plant.CellPosition) != null)
+                if (!IgnoreLadder && GridManager.Instance.GetLadder(plant.CellPosition) != null)
                 {
                     ResetToWalking();
                     return;

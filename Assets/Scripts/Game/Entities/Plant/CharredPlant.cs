@@ -28,7 +28,7 @@ public class CharredPlant : BasePlant
     /// <summary>
     /// 爆炸声音
     /// </summary>
-    protected string explosionSound;
+    [SerializeField] protected AudioClip explosionSound;
 
     [SerializeField] protected int damage = 1800;
 
@@ -42,7 +42,6 @@ public class CharredPlant : BasePlant
         base.ExtraInitialized();
         explodeRange = baseExplodeRange;
         readyExplosion = false;
-        explosionSound = "cherrybomb";
     }
 
     protected virtual void Boom()
@@ -55,7 +54,7 @@ public class CharredPlant : BasePlant
         boom.transform.position = transform.position;
         Boom boomConfig = boom.GetComponent<Boom>();
         boomConfig.InitializedBoom(explodeRange, gameObject, enemyLayer, effectRows, radiance: false, damage: damage);
-        AudioManager.Instance.sfxPool.PlaySFX(explosionSound);
+        AudioManager.Instance.sfxPool.PlaySFX(explosionSound.name);
         GridManager.Instance.UpdateGridAfterRemovePlant(this, CellPosition);
         RemoveFromField();
         if (baseGroundPlant != null)

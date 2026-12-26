@@ -120,6 +120,14 @@ public static class PlantRules
     };
 
     /// <summary>
+    /// 两栖植物
+    /// </summary>
+    public static readonly HashSet<PlantType> amphibiousPlant = new()
+    {
+        PlantType.Cattail,
+    };
+
+    /// <summary>
     /// 可进行一次叠种的植物
     /// 既在同一格可以有多个植物但不能重复种植
     /// </summary>

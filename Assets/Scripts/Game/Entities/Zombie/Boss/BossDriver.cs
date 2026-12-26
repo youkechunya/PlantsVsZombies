@@ -72,6 +72,12 @@ public class BossDriver : BaseZombie
     protected bool eliteReduceTolerance;
     protected int eliteReduceToleranceCount;
 
+    protected readonly int spawnZombieEventHash = Animator.StringToHash("SpawnZombie");
+    protected readonly int trampleEventHash = Animator.StringToHash("Trample");
+    protected readonly int bungiEventHash = Animator.StringToHash("Bungi");
+    protected readonly int throwCarEventHash = Animator.StringToHash("ThrowCar");
+    protected readonly int moveDownEventHash = Animator.StringToHash("MoveDown");
+
     protected override void WaitingEvent()
     {
 
@@ -91,23 +97,18 @@ public class BossDriver : BaseZombie
         {
             case 1:
                 maximumPlantTolerance = 80;
-                eliteReduceToleranceCount = 40;
                 break;
             case 2:
                 maximumPlantTolerance = 70;
-                eliteReduceToleranceCount = 30;
                 break;
             case 3:
                 maximumPlantTolerance = 60;
-                eliteReduceToleranceCount = 20;
                 break;
             case 4:
                 maximumPlantTolerance = 50;
-                eliteReduceToleranceCount = 15;
                 break;
             case 5:
                 maximumPlantTolerance = 40;
-                eliteReduceToleranceCount = 10;
                 break;
         }
     }
@@ -144,7 +145,7 @@ public class BossDriver : BaseZombie
             Controllable = false;
             fireBall = false;
             moveDown = false;
-            animator.SetBool("MoveDown", moveDown);
+            animator.SetBool(moveDownEventHash, moveDown);
             nextMoveDownActions = Random.Range(minActions, maxActions);
             currentActionIndex = 0;
             switch (moveDownCount)

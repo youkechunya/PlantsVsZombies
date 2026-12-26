@@ -2,11 +2,6 @@
 
 public class ThreePeater : StraightShotPlant
 {
-    /// <summary>
-    /// 发射点
-    /// </summary>
-    [SerializeField] protected Transform[] shootPointList;
-
     protected LevelConfig levelConfig;
     /// <summary>
     /// 每一行的偏移

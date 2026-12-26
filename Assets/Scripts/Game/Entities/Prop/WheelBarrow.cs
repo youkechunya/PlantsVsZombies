@@ -326,8 +326,7 @@ public class WheelBarrow : Prop
         if (currentPlant == null || tip == null || !isPick)
             return;
 
-        if (!GridManager.Instance.CheckLegalGrid(cellPosition) ||
-            !GridManager.Instance.PlantPlaceable(currentPlant, cellPosition, false))
+        if (!CanPlacePlant())
         {
             CancelEvent();
             return;
@@ -343,7 +342,13 @@ public class WheelBarrow : Prop
     /// </summary>
     private bool CanPlacePlant()
     {
-        return GridManager.Instance.PlantPlaceable(currentPlant, cellPosition, false);
+        // 如果是水路两栖且不是需要基底的植物
+        if (PlantRules.amphibiousPlant.Contains(currentPlant.plantType))
+        {
+            return !GridManager.Instance.HasMainPlant(cellPosition) && !GridManager.Instance.HasTombstone(cellPosition);
+        }
+        else
+            return GridManager.Instance.PlantPlaceable(currentPlant, cellPosition, false);
     }
 
     /// <summary>
@@ -486,8 +491,8 @@ public class WheelBarrow : Prop
         currentPlant.OnPlantDeadOnWheelBarrow -= PlantDeadOnWheelBarrow;
 
         // 恢复植物逻辑
+        currentPlant.tag = beforeTag;
         currentPlant.Pause = false;
-        StartCoroutine(ReTaggedPlant(currentPlant));
     }
 
     /// <summary>
@@ -511,12 +516,6 @@ public class WheelBarrow : Prop
         currentPlant = null;
         isPick = false;
         propMovement.Cancel();
-    }
-
-    private IEnumerator ReTaggedPlant(BasePlant plant)
-    {
-        yield return null;
-        plant.tag = beforeTag;
     }
 
     private void PlantDeadOnWheelBarrow()

@@ -337,6 +337,11 @@ public class GridManager : MonoBehaviour
             BasePlant highFlyPlant = GetHighFlyPlant(position);
             return highFlyPlant == null;
         }
+        // 如果是水路两栖且不是需要基底的植物
+        else if (PlantRules.amphibiousPlant.Contains(plant.plantType) && !PlantRules.baseRequiredPlant.Contains(plant.plantType))
+        {
+            return !HasMainPlant(position) && !HasTombstone(position);
+        }
         // 南瓜的特殊判定
         if (plant.plantType == PlantType.Pumpkin)
         {

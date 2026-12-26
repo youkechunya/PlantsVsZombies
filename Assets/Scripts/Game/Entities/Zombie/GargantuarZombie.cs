@@ -29,6 +29,8 @@ public class GargantuarZombie : BaseZombie
     [SerializeField] protected SpriteRenderer telephonepole;
     [SerializeField] protected Sprite[] telephonepoleSprite;
 
+    protected override bool IgnoreLadder => true;
+
     protected override void WaitingEvent()
     {
         animator.SetBool("Moving", false);

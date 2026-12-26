@@ -835,6 +835,14 @@ public class ZombieSpawner : MonoBehaviour
         zombieCountText.text = "剩余僵尸数：" + zombieList.Count;
     }
 
+    public void RemoveZombie(GameObject zombie)
+    {
+        if (zombie == null)
+            return;
+        if (zombieList.Remove(zombie.GetInstanceID()))
+            SetZombieRemainText();
+    }
+
     protected IEnumerator ZombieGroan()
     {
         if (zombieList.Count <= 0 || nextGroanTime > 0)

@@ -20,7 +20,7 @@ public abstract class AttackerPlant : BasePlant
     /// <summary>
     /// 下次射击间隔
     /// </summary>
-    [SerializeField] private float shootDuration = 1.4f;
+    private float shootDuration = 1.36f;
     protected float ShootDuration
     {
         get => shootDuration;
@@ -71,7 +71,7 @@ public abstract class AttackerPlant : BasePlant
 
     [Space(10)]
 
-    protected string[] shootSound = new string[2] { "throw1", "throw2" };
+    [SerializeField] protected List<AudioClip> shootSound;
 
     protected int attackCount = 0;
 
@@ -206,10 +206,10 @@ public abstract class AttackerPlant : BasePlant
 
     protected void PlayShootSound()
     {
-        if (shootSound == null || shootSound.Length == 0)
+        if (shootSound == null || shootSound.Count == 0)
             return;
         // 播放声音
-        int randomSound = Random.Range(0, shootSound.Length);
-        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound]);
+        int randomSound = Random.Range(0, shootSound.Count);
+        AudioManager.Instance.sfxPool.PlaySFX(shootSound[randomSound].name);
     }
 }

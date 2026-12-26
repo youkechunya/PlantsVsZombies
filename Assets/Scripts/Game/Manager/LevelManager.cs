@@ -635,7 +635,11 @@ public class LevelManager : MonoBehaviour
         {
             if (collision == null)
                 return;
+            if (!collision.gameObject.activeInHierarchy)
+                return;
             if (!collision.TryGetComponent(out BaseCharacter character))
+                return;
+            if (!character.isActiveAndEnabled)
                 return;
             if (character.IsDead)
                 return;
@@ -660,6 +664,7 @@ public class LevelManager : MonoBehaviour
                 LevelRecorder.Instance.RemoveZombie(zombie.Row, zombie);
             if (ZombieRules.limitExistZombie.ContainsKey(zombie.zombieType))
                 GameState.RemoveLimitExistZombie(zombie.zombieType);
+            zombieSpawner.RemoveZombie(collision.gameObject);
             GameEvents.OnReturnToPool(collision.name, collision.gameObject);
         }
     }

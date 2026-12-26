@@ -23,7 +23,6 @@ public class DoomShroom : CharredPlant
     {
         base.ExtraInitialized();
         effectRows = new HashSet<int> { row, row + 1, row + 2, row - 1, row - 2 };
-        explosionSound = "doomshroom";
     }
 
     public void PlaySound()

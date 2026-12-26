@@ -504,20 +504,14 @@ MonoBehaviour:
   characterConfig: {fileID: 11400000, guid: c3f3f92cde7c4234da4ae3bcf8615234, type: 2}
   currentSpeed: 0
   spawnOffset: {x: 0, y: 0, z: 0}
-  epicUnit: 0
   mainPoint: {fileID: 0}
   buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
-  poisonable: 1
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
-  upgradeCount: 0
-  getArmor: 0
-  fragile: 0
-  radiance: 0
   bewitched: 0
   enemyLayer:
     serializedVersion: 2
@@ -543,6 +537,7 @@ MonoBehaviour:
   explodeRange: 0
   explosive: {fileID: 7176221975022981163, guid: f348648cc050a2949b1d8a0e5bccd659, type: 3}
   explosionTrigger: {fileID: 4387011503628941972, guid: 224a559745478f84e82867aac1a5c0bc, type: 3}
+  explosionSound: {fileID: 8300000, guid: 2a9f61312e79f9148b7652553a7b58b8, type: 3}
   damage: 1800
   potatoMine: {fileID: 8126283435811176278, guid: c5e0efd6fffc0b34fbd36147f4d72550, type: 3}
   cherryBomb: {fileID: 4256823008648199485}

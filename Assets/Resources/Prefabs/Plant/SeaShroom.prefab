@@ -510,20 +510,14 @@ MonoBehaviour:
   characterConfig: {fileID: 11400000, guid: 91ae0016f85f0c84c8762ca15d2f63fb, type: 2}
   currentSpeed: 0
   spawnOffset: {x: 0, y: -0.275, z: 0}
-  epicUnit: 0
   mainPoint: {fileID: 0}
   buffManager: {fileID: 0}
   slowable: 1
   frozenable: 1
   butteringable: 1
   bewitchedable: 1
-  poisonable: 1
   centerPoint: {fileID: 0}
   butter: {fileID: 0}
-  upgradeCount: 0
-  getArmor: 0
-  fragile: 0
-  radiance: 0
   bewitched: 0
   enemyLayer:
     serializedVersion: 2
@@ -550,11 +544,13 @@ MonoBehaviour:
   - {fileID: 3930298345931453090, guid: 0ca0d71c383b38c4d80655e59e9143bd, type: 3}
   currentProjectile: {fileID: 0}
   shootPoint: {fileID: 5965460052086072107}
-  shootDuration: 1.4
   shootCount: 1
   currentShootCount: 0
   baseDetectedRange: 3
   detectedRange: 0
+  shootSound:
+  - {fileID: 8300000, guid: af0f66a192fa61444a429699eee909cb, type: 3}
+  - {fileID: 8300000, guid: 999aba5b8d37bee4b933549b6ed05f1c, type: 3}
 --- !u!114 &5459161422261573600
 MonoBehaviour:
   m_ObjectHideFlags: 0

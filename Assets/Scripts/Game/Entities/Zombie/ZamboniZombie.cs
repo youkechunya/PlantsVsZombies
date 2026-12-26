@@ -106,10 +106,13 @@ public class ZamboniZombie : BaseZombie
 
         UpdateIce();
 
-        Vector3Int cellPosition = GridManager.grid.WorldToCell(transform.position);
+        Vector3Int cellPosition = GridManager.assistGrid.WorldToCell(transform.position);
+        cellPosition.x += 1;
         if (cellPosition.x >= 0 && cellPosition.x <= xRange)
         {
-            GridManager.Instance.AddIce(cellPosition);
+            // 除了屋顶且第五列内都会更新冰道
+            if (!(LevelManager.Instance.levelConfig.mapConfig.maps[belongMap].onRoof && cellPosition.x < 5))
+                GridManager.Instance.AddIce(new Vector3Int(cellPosition.x, Row));
         }
 
         RaycastHit2D hit = DetectedEnemy(currentDetectRange, enemyLayer, false);
